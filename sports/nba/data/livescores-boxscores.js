@@ -3789,9 +3789,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910046",
-      line: "Orlando Magic @ Washington Wizards (2:12 - 2nd)",
+      line: "Orlando Magic @ Washington Wizards (5:39 - 3rd)",
       completed: false,
-      statusText: "2:12 - 2nd",
+      statusText: "5:39 - 3rd",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -3807,9 +3807,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910047",
-      line: "Brooklyn Nets @ Charlotte Hornets (11/28 - 6:00 PM EST)",
+      line: "Brooklyn Nets @ Charlotte Hornets (End of 1st)",
       completed: false,
-      statusText: "11/28 - 6:00 PM EST",
+      statusText: "End of 1st",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
