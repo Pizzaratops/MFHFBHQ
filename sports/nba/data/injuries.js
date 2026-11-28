@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-28T23:37:41.896Z",
+  "updated": "2026-11-28T23:57:15.891Z",
   "players": {
     "Aday Mara": ["OKC","Out","OUT","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -98,7 +98,6 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Stephen Curry": ["GS","Out","OUT","2026-12-12","Abdomen",0,"2026-11-28"],
     "Steven Adams": ["HOU","Out","OUT","2026-11-30","Knee",0,"2026-11-28"],
-    "T.J. McConnell": ["IND","Out","GTD","2026-11-28","Hamstring",0,"2026-11-28"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-04","Heel",0,"2026-11-26"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
