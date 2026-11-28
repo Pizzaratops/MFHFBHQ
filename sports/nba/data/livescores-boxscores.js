@@ -3789,9 +3789,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910046",
-      line: "Orlando Magic @ Washington Wizards (11/28 - 5:00 PM EST)",
+      line: "Orlando Magic @ Washington Wizards (10:45 - 1st)",
       completed: false,
-      statusText: "11/28 - 5:00 PM EST",
+      statusText: "10:45 - 1st",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
