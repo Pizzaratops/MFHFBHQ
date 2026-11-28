@@ -3789,9 +3789,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910046",
-      line: "Orlando Magic @ Washington Wizards (2:59 - 1st)",
+      line: "Orlando Magic @ Washington Wizards (1:26 - 1st)",
       completed: false,
-      statusText: "2:59 - 1st",
+      statusText: "1:26 - 1st",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
