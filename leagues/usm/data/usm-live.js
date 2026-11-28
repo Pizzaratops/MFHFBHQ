@@ -1,7 +1,7 @@
 // US-Manager (basketball.de) — tägliche Übersicht, erzeugt von leagues/usm/scripts/sync-usm.js
 // (GitHub Action usm-sync.yml, täglich 12:30 Berlin nach dem FP-Update von basketball.de). Nicht von Hand bearbeiten.
 const USM_LIVE = {
- "updated": "2026-11-28T20:51:37.988Z",
+ "updated": "2026-11-28T22:29:11.346Z",
  "date": "2026-11-28",
  "gameday": "2026-11-27",
  "team": {
@@ -220,18 +220,7 @@ const USM_LIVE = {
    "played": 1
   }
  ],
- "sold": [
-  {
-   "name": "Boozer, Cameron",
-   "team": "Memphis Grizzlies",
-   "rookie": 0,
-   "sal": 8.48,
-   "gp": 16,
-   "last": 25,
-   "fp": 409.5,
-   "fpg": 25.59
-  }
- ],
+ "sold": [],
  "top": [
   {
    "rank": 1,
