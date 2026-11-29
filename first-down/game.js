@@ -470,7 +470,7 @@
       opts: ['Inside Zone', 'Play-Action', 'Iso mit Fullback'], a: 1, play: ['iz', 'pa', 'iso'],
       why: 'Acht Mann gegen sechs Blocker: Ein Lauf wird schwer. Aber hinten steht nur ein Safety. Play-Action lässt die Box auf den Lauf reinfallen und wirft dahinter. Genau deshalb konnten die Packers gegen Bagent (kein tiefer Ball) so spielen und Detroit gegen Caleb Williams nicht.' },
     { q: '3rd & 8. Linebacker und Nickelback stehen direkt an der Line: Die Defense will blitzen. Was callst du?', look: ['quick', 'blitz'], side: 'off',
-      opts: ['Tiefer Pass', 'Screen', 'Power'], a: 1, play: ['deep', 'screen', 'power'],
+      opts: ['Deep Pass', 'Screen', 'Power'], a: 1, play: ['deep', 'screen', 'power'],
       why: 'Sechs Rusher heißt: Der QB hat keine Zeit für lange Routen. Ein Screen lässt die Blitzer durch und wirft den Ball genau dorthin, wo sie fehlen. Ein kurzer Pass zur Hot Route wäre auch richtig.' },
     { q: '2nd & 10. Zwei Safeties stehen tief (Cover 2). Welcher Pass hat die besten Chancen?', look: ['mid', 'c2'], side: 'off',
       opts: ['Go (ganz tief)', 'Dig (12 Yards, dann quer)', 'Hitch (5 Yards)'], a: 1, play: ['deep', 'mid', 'quick'],

@@ -20,51 +20,51 @@ const KIDS_TEAMS = {
 
 // Wie der Spieler die Calls sieht: drei große Knöpfe, darunter kindgerechte Varianten
 const KIDS_CALLS = {
-  run: { label: '🏃 Laufen', sub: { iz: 'Durch die Mitte', oz: 'Außen herum' } },
-  pass: { label: '🎯 Werfen', sub: { quick: 'Ganz kurz', mid: 'Mittel weit', deep: 'Super weit' } },
-  trick: { label: '🎭 Trick', sub: { pa: 'Play-Action: so tun als ob, dann werfen', screen: 'Screen: hinter die Mauer' } },
+  run: { label: '🏃 Run', sub: { iz: 'Inside Zone: durch die Mitte', oz: 'Outside Zone: außen herum' } },
+  pass: { label: '🎯 Pass', sub: { quick: 'Quick: ganz kurz', mid: 'Intermediate: mittel weit', deep: 'Deep: super weit' } },
+  trick: { label: '🎭 Trick Play', sub: { pa: 'Play-Action: so tun als ob, dann werfen', screen: 'Screen: Ball kurz hinter die Blocker' } },
 };
 const KIDS_LOOKS = {
-  box: { t: 'Vorne stehen GANZ viele Verteidiger 😬', tip: 'Vorne ist alles voll. Hinten ist Platz: Werfen!' },
-  c2: { t: 'Hinten passen zwei Aufpasser auf 👀', tip: 'Weit werfen ist schwer. Vorne ist Platz: Laufen oder kurz werfen!' },
-  man: { t: 'Jeder Fänger hat einen Schatten 👥', tip: 'Schau genau: Einer schüttelt seinen Schatten ab!' },
-  blitz: { t: 'Die Verteidiger wollen alle losstürmen! 🐝', tip: 'Schnell sein! Ganz kurz werfen oder der Trick hinter die Mauer.' },
+  box: { t: 'Vorne stehen GANZ viele Verteidiger in der Box 😬', tip: 'Vorne ist alles voll. Hinten ist Platz: Pass!' },
+  c2: { t: 'Hinten passen zwei Safeties auf 👀', tip: 'Deep ist schwer. Vorne ist Platz: Run oder Quick Pass!' },
+  man: { t: 'Jeder Receiver hat einen Verteidiger direkt bei sich: Man Coverage 👥', tip: 'Schau genau: Einer schüttelt seinen Verteidiger ab!' },
+  blitz: { t: 'Die Verteidiger wollen alle losstürmen: Blitz! 🐝', tip: 'Schnell sein! Quick Pass oder Screen.' },
 };
 const KIDS_WHY = {
-  box: { run: 'Vorne war alles voll, da kommt man schwer durch.', pass: 'Vorne waren alle, hinten war Platz zum Fangen!', trick: 'Die Verteidiger sind auf den Trick reingefallen!' },
-  c2: { run: 'Vorne waren nur wenige, perfekt zum Laufen!', pass: 'Hinten haben zwei aufgepasst. Kurz klappt besser als weit.', trick: 'Die Aufpasser hinten haben den Trick durchschaut.' },
-  man: { run: 'Alle haben auf ihren Fänger geschaut, also Platz zum Laufen!', pass: 'Wer seinen Schatten abschüttelt, ist frei!', trick: 'Die Schatten haben gut aufgepasst.' },
-  blitz: { run: 'Viele kamen nach vorne. Mal klappt es, mal nicht.', pass: 'Der Ball musste schnell weg. Kurz ist super, weit wird knapp!', trick: 'Hinter die Mauer: Die Stürmer sind am Ball vorbeigerannt!' },
+  box: { run: 'Vorne war alles voll, da kommt man schwer durch.', pass: 'Vorne waren alle, hinten war Platz zum Fangen!', trick: 'Die Verteidiger sind auf das Trick Play reingefallen!' },
+  c2: { run: 'Vorne waren nur wenige, perfekt zum Laufen!', pass: 'Hinten haben zwei aufgepasst. Kurz klappt besser als weit.', trick: 'Die Safeties hinten haben das Trick Play durchschaut.' },
+  man: { run: 'Alle haben auf ihren Receiver geschaut, also Platz für den Run!', pass: 'Wer seinen Verteidiger abschüttelt, ist frei!', trick: 'Die Verteidiger in Man Coverage haben gut aufgepasst.' },
+  blitz: { run: 'Viele kamen nach vorne. Mal klappt es, mal nicht.', pass: 'Der Ball musste schnell weg. Kurz ist super, weit wird knapp!', trick: 'Screen: Die Blitzer sind am Ball vorbeigerannt!' },
 };
 
 // Lernkarten „Football in 5 Minuten“ (Bruno erzählt)
 const KIDS_LEARN = [
   { t: 'Das Ziel 🏁', x: 'Zwei Teams spielen auf einem langen Rasen. Jedes Team will den Ball ganz nach hinten in die bunte Zone tragen, die Endzone. Das ist ein Touchdown und bringt 6 Punkte. Danach gibt es meistens noch 1 Punkt mit einem Kick.', demo: { o: 'iz', d: 'c2', dec: { type: 'run', yards: 75 }, yl: 30 } },
   { t: 'Vier Versuche 🔢', x: 'Dein Team hat 4 Versuche. Schaffst du dabei 10 Yards nach vorne (ein Yard ist ungefähr ein großer Schritt), bekommst du wieder 4 neue Versuche. Die gelbe Linie zeigt dir, wo die 10 Yards geschafft sind.', demo: { o: 'iz', d: 'c2', dec: { type: 'run', yards: 11 } } },
-  { t: 'Wer ist wer? 🧢', x: 'Der Quarterback (QB) ist der Chef: Er bekommt den Ball und wirft oder gibt ihn ab. Der Running Back (HB) ist der Läufer. Die Wide Receiver (WR) sind die Fänger. Vorne stehen fünf starke Blocker, die den Weg frei machen.', demo: null, pic: 'positions' },
-  { t: 'Laufen 🏃', x: 'Beim Laufen gibt der QB den Ball dem Läufer. Der rennt durch eine Lücke. Am besten dorthin, wo keiner steht!', demo: { o: 'iz', d: 'c2', lane: 'best', dec: { type: 'run', yards: 6 } } },
-  { t: 'Werfen 🎯', x: 'Beim Werfen laufen die Fänger los. Der QB sucht den, der am meisten Platz hat, und wirft ihm den Ball zu. Fängt er ihn, geht es weiter nach vorne!', demo: { o: 'quick', d: 'c2', target: 'best', dec: { type: 'comp', yac: 4 } } },
+  { t: 'Wer ist wer? 🧢', x: 'Der Quarterback (QB) ist der Chef: Er bekommt den Ball und wirft oder gibt ihn ab. Der Running Back (HB) ist der Läufer. Die Wide Receiver (WR) fangen den Ball. Vorne stehen fünf starke Blocker, die den Weg frei machen.', demo: null, pic: 'positions' },
+  { t: 'Run 🏃', x: 'Beim Run gibt der QB den Ball dem Running Back. Der rennt durch eine Lücke. Am besten dorthin, wo keiner steht!', demo: { o: 'iz', d: 'c2', lane: 'best', dec: { type: 'run', yards: 6 } } },
+  { t: 'Pass 🎯', x: 'Beim Pass laufen die Receiver ihre Routen. Der QB sucht den, der am meisten Platz hat, und wirft ihm den Ball zu. Fängt er ihn, geht es weiter nach vorne!', demo: { o: 'quick', d: 'c2', target: 'best', dec: { type: 'comp', yac: 4 } } },
   { t: 'Die Verteidigung 🛡️', x: 'Die anderen wollen das verhindern. Sie halten den Läufer fest (das heißt Tackle) oder fangen den Ball selbst. Das ist eine Interception, dann haben sie den Ball!', demo: { o: 'mid', d: 'man', target: 'best', dec: { type: 'int' } } },
-  { t: 'Alle stürmen los! 🐝', x: 'Manchmal rennen ganz viele Verteidiger auf den QB zu. Das heißt Blitz. Dann muss der Ball schnell weg, sonst wird der QB umgeworfen (ein Sack).', demo: { o: 'deep', d: 'blitz', dec: { type: 'sack' } } },
-  { t: 'Der Trick 🎭', x: 'Bei Play-Action tut der QB so, als würde er den Ball dem Läufer geben. Die Verteidiger rennen zum Läufer, und hinten wird es frei. Dann wirft er!', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 8 } } },
+  { t: 'Blitz! 🐝', x: 'Manchmal rennen ganz viele Verteidiger auf den QB zu. Das heißt Blitz. Dann muss der Ball schnell weg, sonst wird der QB umgeworfen (ein Sack).', demo: { o: 'deep', d: 'blitz', dec: { type: 'sack' } } },
+  { t: 'Play-Action 🎭', x: 'Bei Play-Action tut der QB so, als würde er den Ball dem Läufer geben. Die Verteidiger rennen zum Läufer, und hinten wird es frei. Dann wirft er!', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 8 } } },
 ];
 
 // Brunos Trainingslager: 5 Level
 const KIDS_LEVELS = [
-  { n: 1, title: 'Laufen oder Werfen?', badge: '🥉', badgeName: 'Erster Touchdown', opp: 'wuermer', unlock: ['iz', 'quick'],
-    bruno: ['Hallo! Ich bin Bruno, der Football-Dachs 🦡. Ich zeige dir, wie Football geht!', 'Du kannst laufen oder werfen. Nach dem Start bleibt das Bild stehen: Dann tippst du die Lücke oder den Fänger an. Wenn du unsicher bist, frag mich mit dem 💡-Knopf!'],
+  { n: 1, title: 'Run oder Pass?', badge: '🥉', badgeName: 'Erster Touchdown', opp: 'wuermer', unlock: ['iz', 'quick'],
+    bruno: ['Hallo! Ich bin Bruno, der Football-Dachs 🦡. Ich zeige dir, wie Football geht!', 'Du kannst einen Run oder einen Pass spielen. Nach dem Snap bleibt das Bild stehen: Dann tippst du die Lücke oder den Receiver an. Wenn du unsicher bist, frag mich mit dem 💡-Knopf!'],
     drills: [{ o: 'iz', d: 'c2' }, { o: 'quick', d: 'c2' }, { o: 'quick', d: 'blitz' }] },
-  { n: 2, title: 'Zähl die Verteidiger!', badge: '🔍', badgeName: 'Adlerauge', opp: 'monster', unlock: ['oz', 'mid', 'deep'],
-    bruno: ['Schau vor dem Start, wo die Verteidiger stehen.', 'Vorne ganz viele? Dann werfen! Hinten zwei Aufpasser? Dann laufen!'],
+  { n: 2, title: 'Box Count!', badge: '🔍', badgeName: 'Adlerauge', opp: 'monster', unlock: ['oz', 'mid', 'deep'],
+    bruno: ['Schau vor dem Start, wo die Verteidiger stehen.', 'Vorne ganz viele in der Box? Dann Pass! Hinten zwei Safeties? Dann Run!'],
     drills: [{ o: 'iz', d: 'box' }, { o: 'deep', d: 'box' }, { o: 'oz', d: 'c2' }] },
-  { n: 3, title: 'Wer ist frei?', badge: '👀', badgeName: 'Schatten-Jäger', opp: 'kraken', unlock: [],
-    bruno: ['Manchmal hat jeder Fänger einen Schatten, der ihm überallhin folgt.', 'Einer schüttelt seinen Schatten immer ab. Finde ihn!'],
+  { n: 3, title: 'Wer ist frei?', badge: '👀', badgeName: 'Coverage-Knacker', opp: 'kraken', unlock: [],
+    bruno: ['Manchmal hat jeder Receiver einen Verteidiger, der ihm überallhin folgt. Das heißt Man Coverage.', 'Einer schüttelt seinen Verteidiger immer ab. Finde ihn!'],
     drills: [{ o: 'quick', d: 'man' }, { o: 'mid', d: 'c2' }, { o: 'mid', d: 'man' }] },
-  { n: 4, title: 'Alle stürmen los!', badge: '⚡', badgeName: 'Blitzschnell', opp: 'bienen', unlock: ['screen'],
-    bruno: ['Die Blitz-Bienen stürmen ständig los! 🐝', 'Dann muss der Ball ganz schnell weg. Oder du machst den Trick hinter die Mauer: Die Stürmer rennen am Ball vorbei!'],
+  { n: 4, title: 'Blitz!', badge: '⚡', badgeName: 'Blitzschnell', opp: 'bienen', unlock: ['screen'],
+    bruno: ['Die Blitz-Bienen stürmen ständig los! 🐝', 'Dann muss der Ball ganz schnell weg. Oder du spielst einen Screen: Der Ball geht kurz hinter die Blocker, und die Blitzer rennen vorbei!'],
     drills: [{ o: 'quick', d: 'blitz' }, { o: 'quick', d: 'blitz' }, { o: 'mid', d: 'blitz' }] },
-  { n: 5, title: 'Der große Trick', badge: '🏆', badgeName: 'Trick-Meister', opp: 'drachen', unlock: ['pa'],
-    bruno: ['Jetzt lernst du meinen Lieblings-Trick: Play-Action!', 'Tu so, als ob du läufst. Wenn vorne alle zum Läufer rennen, wirfst du nach hinten. Das klappt am besten, wenn vorne ganz viele stehen!'],
+  { n: 5, title: 'Das große Trick Play', badge: '🏆', badgeName: 'Trick-Play-Meister', opp: 'drachen', unlock: ['pa'],
+    bruno: ['Jetzt lernst du mein Lieblings-Trick-Play: Play-Action!', 'Tu so, als ob du läufst. Wenn vorne alle zum Läufer rennen, wirfst du nach hinten. Das klappt am besten, wenn vorne ganz viele stehen!'],
     drills: [{ o: 'pa', d: 'box' }, { o: 'pa', d: 'box' }, { o: 'deep', d: 'box' }] },
 ];
 

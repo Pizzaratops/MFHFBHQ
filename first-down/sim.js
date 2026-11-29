@@ -29,7 +29,8 @@
     return { start, segs, end: t, last: cur };
   }
   // Routen-Namen aus der Form des Wegs (für die Anzeige im Feld)
-  const ROUTE_KIDS = { SLANT: 'SCHRAEG', OUT: 'RAUS', IN: 'REIN', DIG: 'REIN', DRAG: 'QUER', POST: 'TIEF', CORNER: 'ECKE', GO: 'GANZ WEIT', SEAM: 'GANZ WEIT', HITCH: 'STOPP', COMEBACK: 'STOPP', FLAT: 'ZUR SEITE', WHEEL: 'BOGEN', LAUF: 'LAUF', 'LEAD-BLOCK': 'BLOCK' };
+  // Kids sehen dieselben (englischen) Routennamen wie die Erwachsenen (seit 29.11.2026)
+  const ROUTE_KIDS = {};
   function routeName(start, path, lab) {
     if (!path || !path.length) return null;
     const pts = [[0, 0]].concat(path.map(w => [w[0], w[1]]));
@@ -54,9 +55,9 @@
     oz: { node: 'o-run-oz', kind: 'run', name: 'Outside Zone', short: 'Lauf nach außen', icon: '🏃' },
     power: { node: 'o-run-power', kind: 'run', name: 'Power', short: 'Guard zieht rüber, stark bei kurzen Distanzen', icon: '💪' },
     iso: { node: 'o-run-iso', kind: 'run', name: 'Iso mit FB', short: 'Fullback räumt vorneweg', icon: '💪' },
-    quick: { node: 'o-pass-quick', kind: 'pass', name: 'Kurzer Pass', short: 'Slant, Ball nach 1 Sekunde weg', icon: '🎯' },
-    mid: { node: 'o-pass-mid', kind: 'pass', name: 'Mittlerer Pass', short: 'Dig hinter die Linebacker', icon: '🎯' },
-    deep: { node: 'o-pass-deep', kind: 'pass', name: 'Tiefer Pass', short: 'Post über den Safety, Big Play oder nichts', icon: '🚀' },
+    quick: { node: 'o-pass-quick', kind: 'pass', name: 'Quick Pass', short: 'Slant, Ball nach 1 Sekunde weg', icon: '🎯' },
+    mid: { node: 'o-pass-mid', kind: 'pass', name: 'Intermediate Pass', short: 'Dig hinter die Linebacker', icon: '🎯' },
+    deep: { node: 'o-pass-deep', kind: 'pass', name: 'Deep Pass', short: 'Post über den Safety, Big Play oder nichts', icon: '🚀' },
     screen: { node: 'o-pass-screen', kind: 'pass', name: 'Screen', short: 'Kurz zum HB, Blocker davor', icon: '🧱' },
     pa: { node: 'o-pass-pa', kind: 'pass', name: 'Play-Action', short: 'Run-Fake, dann werfen', icon: '🎭' },
   };
@@ -319,7 +320,7 @@
       const spec = dg.paths && dg.paths[a.id];
       if (['T', 'G', 'C', 'QB'].indexOf(a.lab) >= 0) return;
       const isRun = O.kind === 'run';
-      let name = spec && spec.block ? (a.lab === 'FB' ? 'LEAD-BLOCK' : null) : (isRun && (a.lab === 'HB')) ? 'LAUF' : routeName(a.start, spec && spec.path, a.lab);
+      let name = spec && spec.block ? (a.lab === 'FB' ? 'LEAD-BLOCK' : null) : (isRun && (a.lab === 'HB')) ? 'RUN' : routeName(a.start, spec && spec.path, a.lab);
       if (isRun && a.lab !== 'HB' && a.lab !== 'FB') return;
       if (!name && spec && spec.block) return;
       const tEnd = Math.min(a.tr.end, 4.5), pts = [];

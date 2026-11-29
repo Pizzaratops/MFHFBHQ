@@ -87,7 +87,7 @@ const CAREER_WEEKS = [
       { t: 'Hot Route', x: 'Wo ein Blitzer herkommt, fehlt hinten ein Verteidiger. Ein schneller Pass genau dorthin ({Hot Route}) ist die Antwort. Der Ball muss in einer Sekunde weg sein.', demo: { o: 'quick', d: 'blitz', target: 'best', dec: { type: 'comp', yac: 6 } }, more: 'o-pass-quick' },
       { t: 'Screen', x: 'Noch fieser: Beim {Screen} lässt deine Line die Blitzer absichtlich durch und baut vor dem HB eine Wand. Die Verteidiger rennen am Ball vorbei.', demo: { o: 'screen', d: 'blitz', dec: { type: 'comp', yac: 12 } }, more: 'o-pass-screen' },
     ],
-    tip: 'Merksatz: Blitz = Ball schnell weg. Kurzer Pass oder Screen.',
+    tip: 'Merksatz: Blitz = Ball schnell weg. Quick Pass oder Screen.',
     drills: [{ type: 'call', look: 'blitz' }, { type: 'read', o: 'quick', d: 'blitz' }, { type: 'call', look: 'man' }],
   },
   {
