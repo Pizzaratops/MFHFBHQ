@@ -3788,9 +3788,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910054",
-      line: "Miami Heat @ Cleveland Cavaliers (5:27 - 3rd)",
+      line: "Miami Heat @ Cleveland Cavaliers (2:59 - 3rd)",
       completed: false,
-      statusText: "5:27 - 3rd",
+      statusText: "2:59 - 3rd",
       away: {
         abbr: "MIA", name: "Miami Heat", score: null,
         players: [
@@ -3824,9 +3824,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910052",
-      line: "Boston Celtics @ San Antonio Spurs (2:11 - 2nd)",
+      line: "Boston Celtics @ San Antonio Spurs (Halftime)",
       completed: false,
-      statusText: "2:11 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
@@ -3842,9 +3842,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910053",
-      line: "Phoenix Suns @ Utah Jazz (11/29 - 5:00 PM EST)",
+      line: "Phoenix Suns @ Utah Jazz (9:06 - 1st)",
       completed: false,
-      statusText: "11/29 - 5:00 PM EST",
+      statusText: "9:06 - 1st",
       away: {
         abbr: "PHX", name: "Phoenix Suns", score: null,
         players: [

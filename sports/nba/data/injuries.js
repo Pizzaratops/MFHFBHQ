@@ -1,9 +1,9 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T21:54:45.756Z",
+  "updated": "2026-11-29T22:14:53.550Z",
   "players": {
-    "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
+    "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
     "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-11-30","Illness",0,"2026-11-29"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -68,7 +68,7 @@ const NBA_INJURIES = {
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Maxime Raynaud": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-25"],
     "Mitchell Robinson": ["BOS","Out","OUT","2026-11-30","Illness",0,"2026-11-29"],
-    "Moritz Wagner": ["BKN","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-29"],
+    "Moritz Wagner": ["BKN","Out","OUT","2026-12-02","Knee",0,"2026-11-29"],
     "Moses Moody": ["GS","Out","OUT","2026-12-01","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
     "Moussa Diabate": ["CHA","Day-To-Day","GTD","2026-11-30","Illness",0,"2026-11-29"],
@@ -83,7 +83,7 @@ const NBA_INJURIES = {
     "Reece Beekman": ["WSH","Out","OUT","2026-12-03","Shoulder",0,"2026-11-02"],
     "Richie Saunders": ["MEM","Out","OUT","2026-12-01","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
-    "Robert Williams III": ["POR","Day-To-Day","GTD","2026-11-29","Illness",0,"2026-11-29"],
+    "Robert Williams III": ["POR","Out","OUT","2026-12-01","Illness",0,"2026-11-29"],
     "Rocco Zikarsky": ["MIN","Day-To-Day","GTD","2026-12-04","Ankle",0,"2026-11-29"],
     "Rudy Gobert": ["MIN","Day-To-Day","GTD","2026-11-29","Foot",0,"2026-11-29"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
@@ -105,6 +105,6 @@ const NBA_INJURIES = {
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-01","Toe",0,"2026-11-29"],
     "Zach Edey": ["MEM","Out","OUT","2026-12-01","Ankle",0,"2026-11-29"],
     "Zach LaVine": ["SAC","Out","OUT","2026-11-30","Knee",0,"2026-11-29"],
-    "Zion Williamson": ["NO","Day-To-Day","GTD","2026-11-29","Thigh",0,"2026-11-29"]
+    "Zion Williamson": ["NO","Day-To-Day","OUT","2026-11-30","Thigh",0,"2026-11-29"]
   }
 };
