@@ -80,11 +80,11 @@
       const poNote = po.teams ? `Top ${po.teams} in die Playoffs (Linie)${po.weekStart ? ` · ab Woche ${po.weekStart}` : ''}` : '';
 
       const mm = maxModel(data, season, weeks);
-      const view = mm ? mode(ctx) : 'real';
+      const view = 'real';
+      const pr = mm ? perfectRecords(data, season, weeks, mm, median) : null;
       const eff = id => { const t = mm && mm.byTeam[id]; return t && t.effMax ? (100 * t.effPf / t.effMax) : null; };
       const missNote = mm && mm.missing.length ? ` Für Woche ${mm.missing.join(', ')} gibt es keine Bankdaten, dort zählen die echten Punkte.` : '';
-      const seg = mm ? `<div class="controls"><div class="seg" role="group">${[['real', 'Echt', ''], ['perfect', 'Perfekte Aufstellung', 'Bilanz, wenn jedes Team jede Woche optimal aufgestellt hätte (MaxPF gegen MaxPF des Gegners).'], ['maxpf', 'MaxPF', 'MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs.']].map(([v, l, t]) =>
-        `<button type="button" class="seg-btn${view === v ? ' active' : ''}" data-view="${v}" aria-pressed="${view === v}"${t ? ` title="${e(t)}"` : ''}>${l}</button>`).join('')}</div></div>` : '';
+      const seg = '';
 
       const teamCell = id => {
         const t = team(id);
@@ -103,78 +103,13 @@
       ${median ? `<div class="note explain">Bilanz <b>inkl. Median-Spiel</b>: jede Woche zusätzlich ein Sieg oder eine Niederlage gegen den Liga-Median, wie in Sleeper.</div>` : ''}
       ${note ? `<div class="note">${e(note)}</div>` : ''}`;
 
-      if (view === 'maxpf') {
-        const realRank = {}; rows.forEach((r, i) => { realRank[r.teamId] = i + 1; });
-        const realRec = {}; rows.forEach(r => { realRec[r.teamId] = r; });
-        const n = weeks.length;
-        const list = Object.keys(mm.byTeam).sort((a, b) => mm.byTeam[b].max - mm.byTeam[a].max);
-        return `${head}
-      <div class="note explain"><b>MaxPF</b> = Punkte der bestmöglichen Aufstellung jeder Woche, aus Startern und Bank. <b>Zählt nur für die Draft-Reihenfolge</b>, nicht für Tabelle und Playoffs: Wer die Playoffs verpasst, pickt umso früher, je niedriger sein MaxPF ist.${e(missNote)}</div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr>
-            <th class="num">#</th><th>Team</th><th class="num" title="${e('MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs.')}">MaxPF</th><th class="num">Ø/Woche</th>
-            <th class="num" title="Erzielte Punkte geteilt durch MaxPF">Effizienz</th><th class="num">Bilanz</th><th class="num" title="Platz in der echten Tabelle">Platz echt</th>
-          </tr></thead>
-          <tbody>
-            ${list.map((id, i) => {
-              const ef = eff(id), r = realRec[id] || { wins: 0, losses: 0, ties: 0 };
-              return `<tr>
-                <td class="num rank">${i + 1}</td>
-                ${teamCell(id)}
-                <td class="num strong">${ui.num(mm.byTeam[id].max)}</td>
-                <td class="num">${ui.num(n ? mm.byTeam[id].max / n : 0)}</td>
-                <td class="num">${ef != null ? ui.num(ef) + ' %' : '–'}</td>
-                <td class="num">${ui.record(r)}</td>
-                <td class="num">${realRank[id] || '–'}</td>
-              </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>`;
-      }
-
-      if (view === 'perfect') {
-        const pr = perfectRecords(data, season, weeks, mm, median);
-        const realRank = {}; rows.forEach((r, i) => { realRank[r.teamId] = i + 1; });
-        const realRec = {}; rows.forEach(r => { realRec[r.teamId] = r; });
-        const list = Object.keys(pr).sort((a, b) => (pr[b].wins + pr[b].ties / 2) - (pr[a].wins + pr[a].ties / 2) || mm.byTeam[b].max - mm.byTeam[a].max);
-        return `${head}
-      <div class="note explain">Bilanz, wenn <b>jedes Team jede Woche optimal aufgestellt</b> hätte: MaxPF gegen MaxPF des Gegners${median ? ', dazu gegen den Median der Max-PF-Werte' : ''}. Bei Gleichstand entscheidet MaxPF.${e(missNote)}</div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr>
-            <th class="num">#</th><th>Team</th><th class="num">Perfekt</th><th class="num">Echt</th>
-            <th class="num" title="Platz in der echten Tabelle">Platz echt</th><th class="num" title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs.">MaxPF</th><th class="num" title="Erzielte Punkte geteilt durch MaxPF">Effizienz</th>
-          </tr></thead>
-          <tbody>
-            ${list.map((id, i) => {
-              const p = pr[id], r = realRec[id] || { wins: 0, losses: 0, ties: 0 };
-              const d = (r.wins + r.ties / 2) - (p.wins + p.ties / 2);
-              const ef = eff(id);
-              return `<tr${po.teams && i === po.teams - 1 && i < list.length - 1 ? ' class="po-cut"' : ''}>
-                <td class="num rank">${i + 1}</td>
-                ${teamCell(id)}
-                <td class="num strong">${ui.record(p)}</td>
-                <td class="num">${ui.record(r)} <span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'muted'}" title="Siege echt minus Siege perfekt">${d > 0 ? '+' + d : d < 0 ? d : '±0'}</span></td>
-                <td class="num">${realRank[id] || '–'}</td>
-                <td class="num">${ui.num(mm.byTeam[id].max)}</td>
-                <td class="num">${ef != null ? ui.num(ef) + ' %' : '–'}</td>
-              </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
-      <div class="explain">Grüne Zahl bei „Echt“: mehr Siege als mit perfekten Aufstellungen auf beiden Seiten (Gegner haben Punkte auf der Bank gelassen), rot: weniger.</div>`;
-      }
-
       return `${head}
       <div class="table-wrap">
         <table class="table">
           <thead><tr>
             <th class="num">#</th><th>Team</th><th class="num">W-L-T</th>
             <th class="num">PF</th><th class="num">PA</th><th class="num">Diff</th>
-            ${mm ? '<th class="num" title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs.">MaxPF</th><th class="num" title="Erzielte Punkte geteilt durch MaxPF">Eff.</th>' : ''}
+            ${mm ? '<th class="num" title="Perfekte Aufstellung: Bilanz, wenn jedes Team jede Woche optimal aufgestellt hätte (MaxPF gegen MaxPF des Gegners). Kleine Zahl: Siege echt minus Siege perfekt.">Perfekt</th><th class="num" title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs. Für die Draft-Reihenfolge aufsteigend sortieren (zweimal klicken).">MaxPF</th><th class="num" title="MaxPF pro Woche">Ø MaxPF</th><th class="num" title="Erzielte Punkte geteilt durch MaxPF">Eff.</th>' : ''}
           </tr></thead>
           <tbody>
             ${rows.map((r, i) => {
@@ -187,13 +122,15 @@
                 <td class="num">${ui.num(r.pf)}</td>
                 <td class="num">${ui.num(r.pa)}</td>
                 <td class="num ${diff >= 0 ? 'up' : 'down'}">${ui.signed(diff)}</td>
-                ${mm ? `<td class="num">${mm.byTeam[r.teamId] ? ui.num(mm.byTeam[r.teamId].max) : '–'}</td><td class="num">${ef != null ? ui.num(ef) + ' %' : '–'}</td>` : ''}
+                ${mm ? (() => { const p = pr[r.teamId], d = p ? (r.wins + r.ties / 2) - (p.wins + p.ties / 2) : 0, mx = mm.byTeam[r.teamId];
+                  return `<td class="num" data-sort-value="${p ? p.wins + p.ties / 2 : ''}">${p ? `${ui.record(p)} <span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'muted'}" title="Siege echt minus Siege perfekt">${d > 0 ? '+' + d : d < 0 ? d : '±0'}</span>` : '–'}</td>
+                <td class="num strong">${mx ? ui.num(mx.max) : '–'}</td><td class="num">${mx && weeks.length ? ui.num(mx.max / weeks.length) : '–'}</td><td class="num">${ef != null ? ui.num(ef) + ' %' : '–'}</td>`; })() : ''}
               </tr>`;
             }).join('')}
           </tbody>
         </table>
       </div>
-      ${mm ? `<div class="explain">MaxPF = Punkte mit der bestmöglichen Aufstellung aus Startern und Bank, zählt nur für die Draft-Reihenfolge. Effizienz = erzielte Punkte geteilt durch MaxPF.${e(missNote)}</div>` : ''}`;
+      ${mm ? `<div class="explain">Spaltenköpfe anklicken zum Sortieren (zweiter Klick dreht die Richtung). <b>Perfekt</b> = Bilanz bei optimalen Aufstellungen auf beiden Seiten, grün: mehr Siege echt als perfekt. <b>MaxPF</b> = Punkte der bestmöglichen Aufstellung aus Startern und Bank, zählt nur für die Draft-Reihenfolge. Eff. = erzielte Punkte geteilt durch MaxPF.${e(missNote)}</div>` : ''}`;
     },
     mount(root, ctx) {
       root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
