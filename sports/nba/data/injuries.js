@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T18:10:43.502Z",
+  "updated": "2026-11-29T18:37:40.553Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -38,7 +38,7 @@ const NBA_INJURIES = {
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-11-29","Foot",0,"2026-11-29"],
     "Isaiah Stewart": ["MEM","Day-To-Day","GTD","2026-11-29","Hip",0,"2026-11-28"],
-    "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-18"],
+    "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Ja Morant": ["POR","Out","GTD","2026-11-29","Hamstring",0,"2026-11-29"],
     "Ja'Kobe Walter": ["TOR","Day-To-Day","GTD","2026-11-29","Quadriceps",0,"2026-11-29"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-29"],
