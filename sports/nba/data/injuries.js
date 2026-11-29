@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T18:50:51.468Z",
+  "updated": "2026-11-29T19:08:36.831Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -15,7 +15,7 @@ const NBA_INJURIES = {
     "Bennedict Mathurin": ["NO","Out","OUT","2026-11-30","Foot",0,"2026-11-29"],
     "Bradley Beal": ["LAC","Out","OUT","2026-11-29","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-11-30","Knee",0,"2026-11-29"],
-    "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-28"],
+    "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-29"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-13","Hand",0,"2026-11-12"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
