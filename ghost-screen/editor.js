@@ -1,10 +1,10 @@
 // ============================================================
 //  GHOST SCREEN — Zeichen-Editor (21.11.2026)
 // ============================================================
-//  Aufstellung: Spieler ziehen, Formation wählen, Ballführer festlegen.
+//  Aufstellung: Spieler ziehen, Formation wählen, Ballhandler festlegen.
 //  Schritte: Spieler antippen → auf das Feld tippen = Laufweg-Punkte.
 //  Punkte lassen sich ziehen. Pro Spieler „am Ende Screen stellen“,
-//  für den Ballführer Pass oder Wurf am Ende des Schritts.
+//  für den Ballhandler Pass oder Wurf am Ende des Schritts.
 //  Speichern im Browser (customs.js), Testen = Ansicht mit Stufen.
 // ============================================================
 (function () {
@@ -36,7 +36,7 @@
     $('editor').innerHTML = `
       <div class="ed-top">
         <div class="ed-names">
-          <input id="edName" class="ed-input ed-name" maxlength="40" placeholder="Name des Plays, z. B. Doppelblock" aria-label="Name des Plays">
+          <input id="edName" class="ed-input ed-name" maxlength="40" placeholder="Name des Plays, z. B. Double Screen" aria-label="Name des Plays">
           <input id="edShort" class="ed-input" maxlength="160" placeholder="Kurz: Worum geht es? (optional)" aria-label="Kurzbeschreibung">
         </div>
         <div class="ed-top-actions">
@@ -99,7 +99,7 @@
           <button type="button" class="ed-chip" data-ed="pt-back" ${n ? '' : 'disabled'}>↶ Letzter Punkt weg</button>
           <button type="button" class="ed-chip" data-ed="path-clear" ${n ? '' : 'disabled'}>Weg löschen</button>
         </div>
-        <label class="ed-check"><input type="checkbox" data-ed="screen" ${mv && mv.screen ? 'checked' : ''} ${n ? '' : 'disabled'}> Am Ende einen Screen (Block) stellen</label>
+        <label class="ed-check"><input type="checkbox" data-ed="screen" ${mv && mv.screen ? 'checked' : ''} ${n ? '' : 'disabled'}> Am Ende einen Screen stellen</label>
         ${sel === holder ? `<div class="ed-chips">
           <button type="button" class="ed-chip${E.mode === 'pass' ? ' on' : ''}" data-ed="pass-mode">🏀 Pass zu …</button>
           <button type="button" class="ed-chip${st.shot === sel ? ' on' : ''}" data-ed="shot">🎯 Wurf</button></div>` : ''}
@@ -110,7 +110,7 @@
     const shotTxt = st.shot ? `Wurf von ${st.shot.slice(1)} <button type="button" class="ed-x" data-ed="shot-del" aria-label="Wurf löschen">✕</button>` : '–';
     P.innerHTML = `<h3>Schritt ${E.k + 1}</h3>
       <label class="ed-label">Was passiert hier? (Text für die Kinder)
-        <textarea id="edText" class="ed-input" rows="3" maxlength="200" placeholder="z. B. 4 und 5 stellen einen Doppelblock für 2.">${esc(st.text || '')}</textarea></label>
+        <textarea id="edText" class="ed-input" rows="3" maxlength="200" placeholder="z. B. 4 und 5 stellen einen Double Screen für 2.">${esc(st.text || '')}</textarea></label>
       ${s.shot ? '<p class="ed-warn">Es wurde schon geworfen – nach dem Wurf passiert nichts mehr.</p>' : ''}
       ${sel ? selBox : `<p class="ed-note">👆 Tippe einen Spieler an, um seinen Laufweg in diesem Schritt zu zeichnen. Alle Laufwege eines Schritts passieren gleichzeitig, Pass und Wurf kommen am Ende des Schritts.</p>`}
       <div class="ed-summary"><div>Am Ende: ${passTxt}</div><div>${shotTxt}</div><div>Ball hat: ${holder.slice(1)}</div></div>

@@ -92,7 +92,7 @@
   // ---------- Korb ----------
   function drawHoop(ctx, swish) {
     const cx = Math.round(sx(0)), floorY = Math.round(sy(GS.RIM[1])), ry = floorY - RIMH;
-    // Ständer hinter der Grundlinie
+    // Ständer hinter der Baseline
     ctx.fillStyle = '#56607a'; ctx.fillRect(cx - 1, ry - 14, 2, Math.round(sy(-0.4)) - (ry - 14));
     ctx.fillStyle = '#3c4560'; ctx.fillRect(cx - 4, Math.round(sy(-0.4)), 8, 2);
     // Brett
@@ -238,7 +238,7 @@
       const u = (t - shot.t1) / 0.45;
       ball = { x: hoop.x, y: sy(GS.RIM[1]), elev: RIMH * (1 - u), shadow: true };
     }
-    // Zeichnen: Spieler, Ball vor dem Ballführer
+    // Zeichnen: Spieler, Ball vor dem Ballhandler
     list.forEach(s => {
       sprite(ctx, s);
       if (ball && ball.front && s.id === holder) { ballSprite(ctx, ball.x, ball.y, ball.elev, ball.shadow); ball.done = true; }
@@ -246,7 +246,7 @@
     if (ball && !ball.done) ballSprite(ctx, ball.x, ball.y, ball.elev, ball.shadow);
     // KORB!
     if (swish) {
-      const msg = shot.kind === 'three' ? 'DREIER!' : 'KORB!';
+      const msg = shot.kind === 'three' ? 'SPLASH!' : 'BUCKET!';
       const k = (t - shot.t1) / 1.2;
       const yy = Math.round(sy(3.6)) - Math.round(k * 8);
       const scale = 2;

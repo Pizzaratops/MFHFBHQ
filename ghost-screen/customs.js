@@ -105,20 +105,20 @@
       let best = null;
       OIDS.forEach(id => {
         if (id === s.by) return;
-        // nur wer sich in der Zeit bewegt (sonst wäre der Nachbar im Doppelblock „gemeint“)
+        // nur wer sich in der Zeit bewegt (sonst wäre der Nachbar im Double Screen „gemeint“)
         if (hyp(opos(id, s.t0), opos(id, s.t1 + 0.6)) < 1) return;
         for (let t = s.t0; t <= s.t1 + 0.6; t += 0.1) { const d = hyp(opos(id, t), opos(s.by, s.t0)); if (!best || d < best.d) best = { d, id }; }
       });
       s.for = best ? best.id : (s.by === 'O1' ? 'O2' : 'O1');
     });
     const o = kf;
-    // Mann-Deckung, etwas langsamer als die Angreifer: Verteidiger reagieren, Screens kosten Zeit
+    // Man-to-Man, etwas langsamer als die Angreifer: Verteidiger reagieren, Screens kosten Zeit
     const d = {}; OIDS.forEach((id, i) => { d['X' + (i + 1)] = [[0, 'man', id, { speed: 4.4 }]]; });
     const name = cp.name || 'Eigenes Play';
     return {
       id: opts.id || 'eigen-' + cp.id, name, cat: opts.cat || 'Eigene Plays', level: opts.level || 'Eigenes Play',
       short: cp.short || 'Selbst gezeichnet.', custom: cp, source: opts.source || 'local',
-      why: cp.short || 'Selbst gezeichnetes Play. In Stufe 2 verteidigt jeder Verteidiger automatisch seinen Gegenspieler (Mann-Deckung) – so siehst Du, ob die Screens und Schnitte wirklich jemanden frei machen.',
+      why: cp.short || 'Selbst gezeichnetes Play. In Stufe 2 verteidigt jeder Verteidiger automatisch seinen Gegenspieler (Man-to-Man) – so siehst Du, ob die Screens und Cuts wirklich jemanden frei machen.',
       points: ['Grüner Ring = frei. Wird bei Stufe 2 niemand frei, ändere Laufwege oder Timing.', 'Screens wirken, wenn der Mitspieler eng am Screener vorbeiläuft.', 'Mit „Bearbeiten“ kannst Du jederzeit weiterzeichnen.'],
       stages: [
         { tab: 'Ohne Verteidigung', defense: false, dur, o, ball, screens, steps },

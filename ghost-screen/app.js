@@ -315,7 +315,7 @@
   function renderStageInfo() {
     const st = S.c.stage, i = S.si;
     let h;
-    if (S.play.custom && i === 1) h = `<p><b>Stufe 2 – mit Verteidigung.</b> Jeder Verteidiger deckt automatisch seinen Gegenspieler (Mann-Deckung). Wird jemand frei (grüner Ring), funktioniert Dein Play.</p>`;
+    if (S.play.custom && i === 1) h = `<p><b>Stufe 2 – mit Verteidigung.</b> Jeder Verteidiger deckt automatisch seinen Gegenspieler (Man-to-Man). Wird jemand frei (grüner Ring), funktioniert Dein Play.</p>`;
     else if (i === 0) h = `<p><b>Stufe 1 – ohne Verteidigung.</b> Schau Dir erst nur die Laufwege an: Wer läuft wohin, wer passt wann?</p>`;
     else if (i === 1) h = `<p><b>Stufe 2 – mit Verteidigung.</b> So reagiert die Verteidigung normalerweise – und darum funktioniert die Aktion.</p>`;
     else {
