@@ -2,12 +2,8 @@
   "league": "ncaab",
   "date": "2026-11-28",
   "games": [
-    "Bethune-Cookman Wildcats @ San Francisco Dons (0:50 - 2nd)",
-    "Portland State Vikings @ Southern Illinois Salukis (0:10 - 2nd)",
-    "Saint Joseph's Hawks @ Monmouth Hawks (0:18 - 2nd)",
-    "South Carolina State Bulldogs @ Duquesne Dukes (12:06 - 2nd)",
-    "Stonehill Skyhawks @ Notre Dame Fighting Irish (17:42 - 2nd)",
-    "California Golden Bears @ Minnesota Golden Gophers (Halftime)",
+    "Louisville Cardinals @ Creighton Bluejays (12:54 - 2nd)",
+    "Loyola Marymount Lions @ UC San Diego Tritons (0:25 - 2nd)",
     "Siena Saints 89 @ Seton Hall Pirates 92 (Final)",
     "St. Thomas Tommies 76 @ Princeton Tigers 77 (Final)",
     "Elon Phoenix 72 @ NC State Wolfpack 96 (Final)",
@@ -33,12 +29,16 @@
     "Bucknell Bison 68 @ Pennsylvania Quakers 83 (Final)",
     "VMI Keydets 87 @ Richmond Spiders 89 (Final)",
     "St. Lawrence Saints 49 @ Cornell Big Red 82 (Final)",
+    "Bethune-Cookman Wildcats 74 @ San Francisco Dons 75 (Final)",
+    "Portland State Vikings 85 @ Southern Illinois Salukis 80 (Final)",
+    "Saint Joseph's Hawks 79 @ Monmouth Hawks 68 (Final)",
     "Utah Tech Trailblazers 52 @ Santa Clara Broncos 79 (Final)",
-    "Loyola Marymount Lions @ UC San Diego Tritons (11/28 - 10:00 PM EST)",
-    "Louisville Cardinals @ Creighton Bluejays (11/28 - 10:30 PM EST)"
+    "South Carolina State Bulldogs 53 @ Duquesne Dukes 79 (Final)",
+    "Stonehill Skyhawks 51 @ Notre Dame Fighting Irish 70 (Final)",
+    "California Golden Bears 66 @ Minnesota Golden Gophers 54 (Final)"
   ],
   "leagueAvg": {
-    "fg": 46.6,
-    "ft": 71.6
+    "fg": 47.1,
+    "ft": 69.4
   }
 }

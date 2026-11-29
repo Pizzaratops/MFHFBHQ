@@ -1,0 +1,474 @@
+{
+  "league": "ncaab",
+  "date": "2026-11-29",
+  "games": [
+    {
+      "id": "401911189",
+      "line": "Memphis Tigers @ Dayton Flyers (11/29 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 1:00 PM EST",
+      "away": {
+        "abbr": "Mem",
+        "name": "Memphis Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Dayt",
+        "name": "Dayton Flyers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927392",
+      "line": "Loyola Chicago Ramblers @ Massachusetts Minutemen (11/29 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 1:00 PM EST",
+      "away": {
+        "abbr": "LoyIL",
+        "name": "Loyola Chicago Ramblers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MASS",
+        "name": "Massachusetts Minutemen",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920238",
+      "line": "Dartmouth Big Green @ App State Mountaineers (11/29 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 1:00 PM EST",
+      "away": {
+        "abbr": "Dart",
+        "name": "Dartmouth Big Green",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "APP",
+        "name": "App State Mountaineers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920280",
+      "line": "Canisius Golden Griffins @ UIC Flames (11/29 - 1:30 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 1:30 PM EST",
+      "away": {
+        "abbr": "CAN",
+        "name": "Canisius Golden Griffins",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UIC",
+        "name": "UIC Flames",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925866",
+      "line": "IU Indianapolis Jaguars @ Tulsa Golden Hurricane (11/29 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 2:00 PM EST",
+      "away": {
+        "abbr": "IUIN",
+        "name": "IU Indianapolis Jaguars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tuls",
+        "name": "Tulsa Golden Hurricane",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924898",
+      "line": "Utah State Aggies @ New Mexico Lobos (11/29 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 2:00 PM EST",
+      "away": {
+        "abbr": "UtSt",
+        "name": "Utah State Aggies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NM",
+        "name": "New Mexico Lobos",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924745",
+      "line": "Quinnipiac Bobcats @ Yale Bulldogs (11/29 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 2:00 PM EST",
+      "away": {
+        "abbr": "QUIN",
+        "name": "Quinnipiac Bobcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Yale",
+        "name": "Yale Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401923263",
+      "line": "Davidson Wildcats @ Florida Atlantic Owls (11/29 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 2:00 PM EST",
+      "away": {
+        "abbr": "David",
+        "name": "Davidson Wildcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "FAU",
+        "name": "Florida Atlantic Owls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921098",
+      "line": "Rice Owls @ Arkansas State Red Wolves (11/29 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 2:00 PM EST",
+      "away": {
+        "abbr": "Rice",
+        "name": "Rice Owls",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ARST",
+        "name": "Arkansas State Red Wolves",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917984",
+      "line": "UL Monroe Warhawks @ Tulane Green Wave (11/29 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 2:00 PM EST",
+      "away": {
+        "abbr": "ULM",
+        "name": "UL Monroe Warhawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tul",
+        "name": "Tulane Green Wave",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401926869",
+      "line": "Milwaukee Panthers @ Oregon State Beavers (11/29 - 2:30 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 2:30 PM EST",
+      "away": {
+        "abbr": "MILW",
+        "name": "Milwaukee Panthers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OrSt",
+        "name": "Oregon State Beavers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925821",
+      "line": "Western Carolina Catamounts @ Charlotte 49ers (11/29 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 3:00 PM EST",
+      "away": {
+        "abbr": "WCU",
+        "name": "Western Carolina Catamounts",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UNCC",
+        "name": "Charlotte 49ers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401922254",
+      "line": "West Florida Argonauts @ Florida State Seminoles (11/29 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 3:00 PM EST",
+      "away": {
+        "abbr": "UWF",
+        "name": "West Florida Argonauts",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "FSU",
+        "name": "Florida State Seminoles",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920722",
+      "line": "Eastern Washington Eagles @ Wyoming Cowboys (11/29 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 3:00 PM EST",
+      "away": {
+        "abbr": "EWU",
+        "name": "Eastern Washington Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Wyo",
+        "name": "Wyoming Cowboys",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919043",
+      "line": "Tennessee State Tigers @ Oklahoma State Cowboys (11/29 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 3:00 PM EST",
+      "away": {
+        "abbr": "TNST",
+        "name": "Tennessee State Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OkSt",
+        "name": "Oklahoma State Cowboys",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911255",
+      "line": "South Florida Bulls @ Saint Louis Billikens (11/29 - 3:30 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 3:30 PM EST",
+      "away": {
+        "abbr": "SoFL",
+        "name": "South Florida Bulls",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StLou",
+        "name": "Saint Louis Billikens",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401922232",
+      "line": "Queens University Royals @ Houston Cougars (11/29 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 4:00 PM EST",
+      "away": {
+        "abbr": "QUC",
+        "name": "Queens University Royals",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Hou",
+        "name": "Houston Cougars",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401926145",
+      "line": "UTSA Roadrunners @ SIU Edwardsville Cougars (11/29 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 4:00 PM EST",
+      "away": {
+        "abbr": "UTSA",
+        "name": "UTSA Roadrunners",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SIUE",
+        "name": "SIU Edwardsville Cougars",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925831",
+      "line": "North Dakota State Bison @ Boise State Broncos (11/29 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 4:00 PM EST",
+      "away": {
+        "abbr": "NDSU",
+        "name": "North Dakota State Bison",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Bois",
+        "name": "Boise State Broncos",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917552",
+      "line": "Portland Pilots @ Stanford Cardinal (11/29 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 4:00 PM EST",
+      "away": {
+        "abbr": "Portl",
+        "name": "Portland Pilots",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Stan",
+        "name": "Stanford Cardinal",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925067",
+      "line": "Nicholls Colonels @ Texas State Bobcats (11/29 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 5:00 PM EST",
+      "away": {
+        "abbr": "NICH",
+        "name": "Nicholls Colonels",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TxSt",
+        "name": "Texas State Bobcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401916320",
+      "line": "Lipscomb Bisons @ Ohio State Buckeyes (11/29 - 5:30 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 5:30 PM EST",
+      "away": {
+        "abbr": "LIP",
+        "name": "Lipscomb Bisons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OhSt",
+        "name": "Ohio State Buckeyes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401929182",
+      "line": "South Dakota State Jackrabbits @ Fresno State Bulldogs (11/29 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 6:00 PM EST",
+      "away": {
+        "abbr": "SDST",
+        "name": "South Dakota State Jackrabbits",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Fres",
+        "name": "Fresno State Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925830",
+      "line": "Drake Bulldogs @ North Texas Mean Green (11/29 - 6:30 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 6:30 PM EST",
+      "away": {
+        "abbr": "Drake",
+        "name": "Drake Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "N TX",
+        "name": "North Texas Mean Green",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925898",
+      "line": "Norfolk State Spartans @ Washington Huskies (11/29 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 7:30 PM EST",
+      "away": {
+        "abbr": "NORF",
+        "name": "Norfolk State Spartans",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Wash",
+        "name": "Washington Huskies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911348",
+      "line": "Incarnate Word Cardinals @ Grand Canyon Lopes (11/29 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "11/29 - 8:00 PM EST",
+      "away": {
+        "abbr": "UIW",
+        "name": "Incarnate Word Cardinals",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GrCan",
+        "name": "Grand Canyon Lopes",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
