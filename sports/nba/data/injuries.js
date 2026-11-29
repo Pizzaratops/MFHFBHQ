@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T17:42:55.409Z",
+  "updated": "2026-11-29T18:01:11.698Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -56,7 +56,7 @@ const NBA_INJURIES = {
     "Joel Embiid": ["PHI","Day-To-Day","GTD","2026-12-01","Foot",0,"2026-11-29"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-11-28"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-11-29","Knee",0,"2026-11-21"],
-    "Jordan Clarkson": ["NY","Out","GTD","2026-11-29","Foot",0,"2026-11-28"],
+    "Jordan Clarkson": ["NY","Out","GTD","2026-11-29","Foot",0,"2026-11-29"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Giddey": ["CHI","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-29"],
     "Josh Hart": ["NY","Day-To-Day","GTD","2026-11-29","Calf",0,"2026-11-28"],
@@ -90,7 +90,7 @@ const NBA_INJURIES = {
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norman Powell": ["CHI","Out","GTD","2026-12-01","Hamstring",0,"2026-11-28"],
     "OG Anunoby": ["NY","Out","GTD","2026-11-29","Calf",0,"2026-11-29"],
-    "Paolo Banchero": ["ORL","Out","OUT","2026-11-29","Ankle",0,"2026-10-24"],
+    "Paolo Banchero": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-10-24"],
     "Quenton Jackson": ["IND","Day-To-Day","GTD","2026-12-01","Personal",0,"2026-11-29"],
     "Reece Beekman": ["WSH","Out","OUT","2026-12-03","Shoulder",0,"2026-11-02"],
     "Richie Saunders": ["MEM","Out","OUT","2026-12-01","Knee",0,"2026-11-07"],
