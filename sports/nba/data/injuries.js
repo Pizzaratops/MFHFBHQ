@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T21:15:00.439Z",
+  "updated": "2026-11-29T21:26:41.984Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -22,7 +22,7 @@ const NBA_INJURIES = {
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "Chris Youngblood": ["POR","Out","OUT","2026-12-05","Heel",0,"2026-11-29"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
-    "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-29"],
+    "Collin Murray-Boyles": ["TOR","Day-To-Day","","","",0,"2026-11-29"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-01","Calf",0,"2026-11-29"],
     "Dean Wade": ["PHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-29"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
@@ -108,6 +108,7 @@ const NBA_INJURIES = {
     "Yang Hansen": ["POR","Out","OUT","2026-12-01","Ankle",0,"2026-11-29"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-01","Toe",0,"2026-11-29"],
     "Zach Edey": ["MEM","Out","OUT","2026-12-01","Ankle",0,"2026-11-29"],
-    "Zach LaVine": ["SAC","Out","OUT","2026-11-30","Knee",0,"2026-11-29"]
+    "Zach LaVine": ["SAC","Out","OUT","2026-11-30","Knee",0,"2026-11-29"],
+    "Zion Williamson": ["NO","Day-To-Day","GTD","2026-11-29","Thigh",0,"2026-11-29"]
   }
 };
