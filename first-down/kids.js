@@ -242,7 +242,7 @@
     }
     const dr = l.drills[R.di], ctx = { yl: 30, toGo: 10, offTeam: myTeam(), defTeam: KIDS_TEAMS[l.opp], kids: true, playName: kidPlay(dr.o) }, seed = Math.floor(rnd() * 1e9);
     app.innerHTML = `<section class="c-play"><div class="c-crumb"><a href="#" data-act="hub">← Zurück</a> · Level ${l.n} · Training ${R.di + 1}/3</div>
-      <div class="g-grid c-grid"><div>${viewerHTML()}</div><div class="k-card" id="kPanel">${bruno(OPLAYS[dr.o].kind === 'run' ? 'Run! Nach dem Snap bleibt das Bild stehen. Tipp auf die Lücke, wo am wenigsten Verteidiger stehen!' : 'Pass! Nach dem Snap bleibt das Bild stehen. Such den Receiver mit viel Platz, am besten einen, der schon weit vorne ist!', 'happy')}<button class="k-big" data-act="ksnap">🏈 Start!</button></div></div></section>`;
+      <div class="g-grid c-grid"><div>${viewerHTML()}</div><div class="k-card" id="kPanel">${bruno(OPLAYS[dr.o].kind === 'run' ? 'Run (laufen)! Nach dem Snap (dem Start) bleibt das Bild stehen. Tipp auf die Lücke, wo am wenigsten Verteidiger stehen!' : 'Pass (werfen)! Nach dem Snap (dem Start) bleibt das Bild stehen. Such den Receiver mit viel Platz, am besten einen, der schon weit vorne ist!', 'happy')}<button class="k-big" data-act="ksnap">🏈 Start!</button></div></div></section>`;
     V = makeViewer();
     const ro = scoreRead(readOptions(dr.o, dr.d, seed), { toGo: 10 });
     const pre = buildSim(dr.o, dr.d, OPLAYS[dr.o].kind === 'run' ? { type: 'run', yards: 0 } : { type: 'inc' }, 30, { seed });
@@ -289,7 +289,7 @@
   const ctxNow = o => ({ yl: R.G.st.yl, toGo: R.G.st.toGo, offTeam: myTeam(), defTeam: KIDS_TEAMS[KIDS_LEVELS[R.n - 1].opp], kids: true, playName: o ? kidPlay(o) : null });
   function panel() {
     const G = R.G, p = $('#kPanel'), st = G.st, l = KIDS_LEVELS[R.n - 1];
-    if (G.phase === 'pat') { p.innerHTML = `${G.fb}${bruno('TOUCHDOWN! 🎉 Das sind 6 Punkte! Jetzt darfst du noch mal: Extra Point kicken oder die 2-Point Conversion versuchen?', 'wow')}<div class="g-cats k-cats"><button class="g-cat k-cat" data-kpat="kick"><b>🦶 Extra Point</b><span>1 Punkt · klappt fast immer</span></button><button class="g-cat k-cat" data-kpat="two"><b>💪 2-Point Conversion</b><span>2 Punkte · klappt ungefähr jedes zweite Mal</span></button></div>`; return; }
+    if (G.phase === 'pat') { p.innerHTML = `${G.fb}${bruno('TOUCHDOWN! 🎉 Das sind 6 Punkte! Jetzt darfst du noch mal: Extra Point (kicken) oder 2-Point Conversion (noch mal von ganz nah)?', 'wow')}<div class="g-cats k-cats"><button class="g-cat k-cat" data-kpat="kick"><b>🦶 Extra Point (Kick)</b><span>1 Punkt · klappt fast immer</span></button><button class="g-cat k-cat" data-kpat="two"><b>💪 2-Point Conversion (noch mal von der 2)</b><span>2 Punkte · klappt ungefähr jedes zweite Mal</span></button></div>`; return; }
     if (G.phase === 'over') { p.innerHTML = `${G.fb}${bruno(G.overMsg, 'wow')}<button class="k-big" data-act="knextdrive">${G.drive < 3 ? 'Nächster Angriff →' : 'Zum Ergebnis 🏆'}</button>`; return; }
     if (G.phase === 'anim') { p.innerHTML = bruno('Los geht\'s! 🏈', 'wow'); return; }
     if (!G.pend) {

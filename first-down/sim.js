@@ -29,8 +29,8 @@
     return { start, segs, end: t, last: cur };
   }
   // Routen-Namen aus der Form des Wegs (für die Anzeige im Feld)
-  // Kids sehen dieselben (englischen) Routennamen wie die Erwachsenen (seit 29.11.2026)
-  const ROUTE_KIDS = {};
+  // Kids: englischer Routenname + kindgerechte deutsche Beschreibung (seit 29.11.2026)
+  const ROUTE_KIDS = { SLANT: 'SLANT (SCHRAEG)', OUT: 'OUT (RAUS)', IN: 'IN (REIN)', DIG: 'DIG (REIN)', DRAG: 'DRAG (QUER)', POST: 'POST (TIEF)', CORNER: 'CORNER (ECKE)', GO: 'GO (GANZ WEIT)', SEAM: 'SEAM (GANZ WEIT)', HITCH: 'HITCH (STOPP)', COMEBACK: 'COMEBACK (STOPP)', FLAT: 'FLAT (ZUR SEITE)', WHEEL: 'WHEEL (BOGEN)', RUN: 'RUN (LAUFEN)', 'LEAD-BLOCK': 'LEAD-BLOCK (VORAUS BLOCKEN)' };
   function routeName(start, path, lab) {
     if (!path || !path.length) return null;
     const pts = [[0, 0]].concat(path.map(w => [w[0], w[1]]));
