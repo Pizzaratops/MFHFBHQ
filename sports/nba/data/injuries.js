@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T16:53:33.128Z",
+  "updated": "2026-11-29T17:42:55.409Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -12,7 +12,7 @@ const NBA_INJURIES = {
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bennedict Mathurin": ["NO","Out","GTD","2026-11-29","Foot",0,"2026-11-29"],
+    "Bennedict Mathurin": ["NO","Out","OUT","2026-11-30","Foot",0,"2026-11-29"],
     "Bradley Beal": ["LAC","Out","OUT","2026-11-29","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-11-30","Knee",0,"2026-11-29"],
     "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-28"],
@@ -76,7 +76,7 @@ const NBA_INJURIES = {
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Maxime Raynaud": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-25"],
     "Michael Ajayi": ["CHA","Day-To-Day","GTD","2026-11-28","Lower Leg",0,"2026-11-28"],
-    "Miles McBride": ["NY","Out","GTD","2026-11-29","Groin",0,"2026-11-28"],
+    "Miles McBride": ["NY","Out","GTD","2026-11-29","Groin",0,"2026-11-29"],
     "Mitchell Robinson": ["BOS","Out","GTD","2026-11-29","Illness",0,"2026-11-28"],
     "Mo Bamba": ["UTAH","Day-To-Day","GTD","2026-11-29","Illness",0,"2026-11-29"],
     "Moritz Wagner": ["BKN","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-29"],
