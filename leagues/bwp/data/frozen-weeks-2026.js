@@ -2004,127 +2004,127 @@ const FROZEN_WEEKS_2026 = {
   "1": {
    "bear-witch-project": {
     "act": 129.68,
-    "max": 147.3,
-    "est": true
+    "max": 148.2,
+    "est": false
    },
    "burrowhead-dancers": {
     "act": 68.56,
     "max": 109.4,
-    "est": true
+    "est": false
    },
    "fred-bulls": {
     "act": 93.66,
     "max": 104.9,
-    "est": true
+    "est": false
    },
    "lion-cereals": {
     "act": 57.8,
     "max": 67.5,
-    "est": true
+    "est": false
    },
    "vice-city-crackheads": {
     "act": 149,
     "max": 184.4,
-    "est": true
+    "est": false
    },
    "beastmode": {
     "act": 155.56,
     "max": 167.6,
-    "est": true
+    "est": false
    },
    "angry-ducks": {
     "act": 107.6,
     "max": 125.5,
-    "est": true
+    "est": false
    },
    "team-beermode": {
     "act": 137.84,
-    "max": 176.7,
-    "est": true
+    "max": 187,
+    "est": false
    },
    "running-bisons": {
     "act": 104.36,
     "max": 143.1,
-    "est": true
+    "est": false
    },
    "the-lamartrix": {
     "act": 143.46,
     "max": 171.5,
-    "est": true
+    "est": false
    },
    "charged-up": {
     "act": 92.82,
     "max": 119.5,
-    "est": true
+    "est": false
    },
    "london-nopunts": {
     "act": 105.12,
     "max": 133,
-    "est": true
+    "est": false
    }
   },
   "2": {
    "bear-witch-project": {
     "act": 94.4,
-    "max": 97.7,
-    "est": true
+    "max": 109.8,
+    "est": false
    },
    "burrowhead-dancers": {
     "act": 103.88,
     "max": 133.9,
-    "est": true
+    "est": false
    },
    "fred-bulls": {
     "act": 128.74,
     "max": 160,
-    "est": true
+    "est": false
    },
    "lion-cereals": {
     "act": 117.98,
     "max": 129.2,
-    "est": true
+    "est": false
    },
    "vice-city-crackheads": {
     "act": 150.08,
     "max": 169.7,
-    "est": true
+    "est": false
    },
    "beastmode": {
     "act": 142.22,
-    "max": 143.4,
-    "est": true
+    "max": 147.4,
+    "est": false
    },
    "angry-ducks": {
     "act": 124.18,
     "max": 139.4,
-    "est": true
+    "est": false
    },
    "team-beermode": {
     "act": 104.22,
-    "max": 124.5,
-    "est": true
+    "max": 125.7,
+    "est": false
    },
    "running-bisons": {
     "act": 140.56,
     "max": 163.8,
-    "est": true
+    "est": false
    },
    "the-lamartrix": {
     "act": 100.6,
     "max": 118.7,
-    "est": true
+    "est": false
    },
    "charged-up": {
     "act": 85.12,
-    "max": 88.9,
-    "est": true
+    "max": 85.9,
+    "est": false
    },
    "london-nopunts": {
     "act": 91.66,
     "max": 101.6,
-    "est": true
+    "est": false
    }
   }
  },
- "maxPfNote": "Max PF W1/W2 rekonstruiert (29.11.2026): Kader aus DRAFT_RESULTS_2026, ungedraftete Spieler mit Punkten dem Team aus den Snapshot-Startern bzw. ihrem heutigen Besitzer zugeordnet (Freiermuth, Mitchell, Vele -> Lion; Jaguars D/ST, A. Williams -> BWP; Strange -> Beastmode; Tucker -> Fred; Douglas -> Beermode; Bucs D/ST -> Lamartrix; K. Black -> Charged UP). Ohne Zuordnung: Bryce Young (W2 24,1), Mayer, Nailor, Brooks, Holani, Singletary, Darnold. Mindestens die echten Punkte."
+ "maxPfNote": "Max PF W1/W2 (29.11.2026) aus den Kadern rekonstruiert: Draft 02.09. (DRAFT_RESULTS_2026) plus alle Adds/Drops aus ESPN Recent Activity bis zum Draft-Reset 23.09. (W1: Stand bis Sa 12.09., W2: Stand bis So 20.09.), Spielerpunkte aus playerWeeklyPoints. Alle echten Ergebnisse <= Max PF (Plausibilitätscheck ok)."
 };

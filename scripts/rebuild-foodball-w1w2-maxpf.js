@@ -1,0 +1,22 @@
+// Einmal-Skript (29.11.2026): Max PF W1/W2 Foodball aus Draft + ESPN-Transaktionslog (Recent Activity 02.–23.09.) rekonstruiert. Ergebnis steht in frozen-weeks-2026.js (maxPf).
+const fs=require('fs');const R=''+require('path').join(__dirname,'..','leagues','bwp','data')+'/';const ev=f=>{const s=fs.readFileSync(R+f,'utf8');const n=[...s.matchAll(/^\s*const\s+([A-Z_0-9]+)\s*=/gm)].map(m=>m[1]);return new Function(s+';return {'+n.join(',')+'}')()};
+const F=ev('frozen-weeks-2026.js').FROZEN_WEEKS_2026,P=F.playerWeeklyPoints,D=ev('draft2026.js').DRAFT_RESULTS_2026,TM=ev('teams.js').LEAGUE_TEAMS,M=ev('max-pf.js').MAX_PF;
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');const idBy={};TM.forEach(t=>idBy[norm(t.name)]=t.id);const nm={};TM.forEach(t=>nm[t.id]=t.name);
+const T={BWP:'bear-witch-project',LION:'lion-cereals',CHG:'charged-up',BEAST:'beastmode',DUCK:'angry-ducks',LON:'london-nopunts',LAM:'the-lamartrix',BIS:'running-bisons',BEER:'team-beermode',VICE:'vice-city-crackheads',FRED:'fred-bulls',BUR:'burrowhead-dancers'};
+const roster={};Object.values(D).flat().filter(Boolean).forEach(p=>{const id=idBy[norm(p.team)];(roster[id]=roster[id]||new Map()).set(p.name,p.pos)});
+// [week-cutoff-group, team, op, player, pos]
+const E1=[['LION','-','Calvin Ridley'],['CHG','-','Brian Robinson Jr.'],['CHG','+','George Holani','RB'],['BIS','+','Jalen Nailor','WR'],['LION','+','Calvin Ridley','WR'],
+['BWP','+','Jaguars D/ST','DST'],['BWP','-','Chiefs D/ST'],['BWP','-','Daniel Jones'],['BWP','+','Sam Darnold','QB'],['BEER','+','Devaughn Vele','WR'],['LION','+','Adonai Mitchell','WR'],['LION','-','Calvin Ridley'],
+['BEAST','+','Tre Tucker','WR'],['LION','+','Pat Freiermuth','TE'],['LION','-','Adonai Mitchell'],['BWP','+','Michael Mayer','TE'],['BWP','-','Emmett Johnson'],['BEER','-','Devaughn Vele'],['BEER','+','Brenton Strange','TE'],['CHG','+','Chris Brooks','RB']];
+const E2=[['BEER','-','Jakobi Meyers'],['BEER','+','Kaelon Black','RB'],['BEAST','+','Buccaneers D/ST','DST'],['BEAST','-','Lions D/ST'],['LION','-','Kayshon Boutte'],['LION','+','Devaughn Vele','WR'],['BEAST','-','Tre Tucker'],['BEAST','+','Caleb Douglas','WR'],['LION','+','Adonai Mitchell','WR'],
+['BWP','-','Sam Darnold'],['BWP','+','Emmett Johnson','RB'],['BWP','+','Bryce Young','QB'],['BWP','-','Keaton Mitchell'],['CHG','-','Chargers D/ST'],['CHG','+','Chiefs D/ST','DST'],['CHG','-','Chris Rodriguez Jr.'],['CHG','+','Devin Singletary','RB'],['FRED','-','Isiah Pacheco'],['VICE','+','Jakobi Meyers','WR'],['BWP','+','Antonio Williams','WR'],['BUR','+','Chargers D/ST','DST']];
+const miss=[];const apply=E=>E.forEach(([t,op,n,pos])=>{const r=roster[T[t]];if(op==='+')r.set(n,pos);else{if(!r.has(n))miss.push(t+' -'+n);r.delete(n)}});
+const elig=pos=>({QB:['QB'],RB:['RB','FLEX'],WR:['WR','FLEX'],TE:['TE','FLEX'],DST:['DST'],'D/ST':['DST'],K:['K']}[pos]||[]);const slots=[['QB',1],['RB',2],['WR',2],['TE',1],['FLEX',1],['DST',1],['K',1]];
+function optimal(pool){const used=pool.map(()=>false);const order=slots.slice().sort((a,b)=>pool.filter(p=>p.e.includes(a[0])).length-pool.filter(p=>p.e.includes(b[0])).length);let t=0;for(const[s,n]of order)for(let k=0;k<n;k++){let bi=-1;pool.forEach((p,i)=>{if(!used[i]&&p.e.includes(s)&&(bi<0||p.pts>pool[bi].pts))bi=i});if(bi>=0){used[bi]=true;t+=pool[bi].pts}}return t}
+const out={1:{},2:{}};
+for(const [w,E] of [['1',E1],['2',E2]]){apply(E);for(const t of TM){const pool=[...roster[t.id]].map(([n,pos])=>({n,pts:(P[n]&&P[n].weeklyPoints[w])||0,e:elig(P[n]?P[n].pos:pos)}));const max=optimal(pool);const act=F.scores[w].find(r=>r.teamId===t.id).points;out[w][t.id]={act:Math.round(act*100)/100,max:Math.round(Math.max(max,act)*100)/100,est:false};console.log('W'+w,t.name.padEnd(24),'act',act.toFixed(1),'max',max.toFixed(1),act>max+0.01?'!!':'')}}
+const used=new Set();for(const t in roster)for(const n of roster[t].keys())used.add(n);
+console.log('missing drops:',miss.join(', '));console.log('scorers not on any roster:',Object.keys(P).filter(n=>!used.has(n)&&((P[n].weeklyPoints[1]||0)+(P[n].weeklyPoints[2]||0))>0).join(', '));
+const tot={};TM.forEach(t=>tot[t.id]=out[1][t.id].max+out[2][t.id].max);Object.entries(M.weeks).forEach(([w,o])=>{if(+w<3||+w>11)return;Object.entries(o).forEach(([t,v])=>tot[t]+=v.max)});
+Object.keys(tot).sort((a,b)=>tot[a]-tot[b]).forEach((t,i)=>console.log(String(i+1).padStart(2),nm[t].padEnd(26),tot[t].toFixed(1)));
+fs.writeFileSync('replay.json',JSON.stringify(out));
