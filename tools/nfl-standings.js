@@ -83,8 +83,8 @@
       const view = mm ? mode(ctx) : 'real';
       const eff = id => { const t = mm && mm.byTeam[id]; return t && t.effMax ? (100 * t.effPf / t.effMax) : null; };
       const missNote = mm && mm.missing.length ? ` Für Woche ${mm.missing.join(', ')} gibt es keine Bankdaten, dort zählen die echten Punkte.` : '';
-      const seg = mm ? `<div class="controls"><div class="seg" role="group">${[['real', 'Echt'], ['perfect', 'Perfekte Aufstellung']].map(([v, l]) =>
-        `<button type="button" class="seg-btn${view === v ? ' active' : ''}" data-view="${v}" aria-pressed="${view === v}">${l}</button>`).join('')}</div></div>` : '';
+      const seg = mm ? `<div class="controls"><div class="seg" role="group">${[['real', 'Echt', ''], ['perfect', 'MaxPF', 'MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs. Diese Ansicht zeigt die Bilanz, wenn jedes Team jede Woche optimal aufgestellt hätte.']].map(([v, l, t]) =>
+        `<button type="button" class="seg-btn${view === v ? ' active' : ''}" data-view="${v}" aria-pressed="${view === v}"${t ? ` title="${e(t)}"` : ''}>${l}</button>`).join('')}</div></div>` : '';
 
       const teamCell = id => {
         const t = team(id);
@@ -109,12 +109,12 @@
         const realRec = {}; rows.forEach(r => { realRec[r.teamId] = r; });
         const list = Object.keys(pr).sort((a, b) => (pr[b].wins + pr[b].ties / 2) - (pr[a].wins + pr[a].ties / 2) || mm.byTeam[b].max - mm.byTeam[a].max);
         return `${head}
-      <div class="note explain">Bilanz, wenn <b>jedes Team jede Woche optimal aufgestellt</b> hätte: Max PF gegen Max PF des Gegners${median ? ', dazu gegen den Median der Max-PF-Werte' : ''}. Bei Gleichstand entscheidet Max PF.${e(missNote)}</div>
+      <div class="note explain"><b>MaxPF</b> (nur für die Draft-Reihenfolge): Bilanz, wenn <b>jedes Team jede Woche optimal aufgestellt</b> hätte, MaxPF gegen MaxPF des Gegners${median ? ', dazu gegen den Median der Max-PF-Werte' : ''}. Bei Gleichstand entscheidet MaxPF.${e(missNote)}</div>
       <div class="table-wrap">
         <table class="table">
           <thead><tr>
             <th class="num">#</th><th>Team</th><th class="num">Perfekt</th><th class="num">Echt</th>
-            <th class="num" title="Platz in der echten Tabelle">Platz echt</th><th class="num">Max PF</th><th class="num" title="Erzielte Punkte geteilt durch Max PF">Effizienz</th>
+            <th class="num" title="Platz in der echten Tabelle">Platz echt</th><th class="num" title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs.">MaxPF</th><th class="num" title="Erzielte Punkte geteilt durch MaxPF">Effizienz</th>
           </tr></thead>
           <tbody>
             ${list.map((id, i) => {
@@ -143,7 +143,7 @@
           <thead><tr>
             <th class="num">#</th><th>Team</th><th class="num">W-L-T</th>
             <th class="num">PF</th><th class="num">PA</th><th class="num">Diff</th>
-            ${mm ? '<th class="num" title="Punkte mit der optimalen Aufstellung (Starter + Bank)">Max PF</th><th class="num" title="Erzielte Punkte geteilt durch Max PF">Eff.</th>' : ''}
+            ${mm ? '<th class="num" title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs.">MaxPF</th><th class="num" title="Erzielte Punkte geteilt durch MaxPF">Eff.</th>' : ''}
           </tr></thead>
           <tbody>
             ${rows.map((r, i) => {
@@ -162,7 +162,7 @@
           </tbody>
         </table>
       </div>
-      ${mm ? `<div class="explain">Max PF = Punkte mit der bestmöglichen Aufstellung aus Startern und Bank. Effizienz = erzielte Punkte geteilt durch Max PF.${e(missNote)}</div>` : ''}`;
+      ${mm ? `<div class="explain">MaxPF = Punkte mit der bestmöglichen Aufstellung aus Startern und Bank, zählt nur für die Draft-Reihenfolge. Effizienz = erzielte Punkte geteilt durch MaxPF.${e(missNote)}</div>` : ''}`;
     },
     mount(root, ctx) {
       root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {

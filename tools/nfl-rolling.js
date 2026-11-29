@@ -41,6 +41,17 @@
       });
       return { season, weeks, byTeam };
     }
+    if (mode === 'maxpf' && data.MAX_PF && data.MAX_PF.weeks) {
+      const cum = {};
+      weeks.forEach(w => {
+        const o = data.MAX_PF.weeks[w] || {};
+        Object.entries(o).forEach(([id, v]) => { cum[id] = (cum[id] || 0) + (v.max || 0); });
+        Object.keys(cum).map(id => ({ teamId: id, pts: cum[id], wk: (o[id] || {}).max || 0, mx: true }))
+          .sort((a, b) => b.pts - a.pts)
+          .forEach((r, i) => { (byTeam[r.teamId] = byTeam[r.teamId] || {})[w] = { ...r, rank: i + 1 }; });
+      });
+      return { season, weeks, byTeam };
+    }
     weeks.forEach(w => {
       let list = ui.standings(data.WEEKLY_SCORES, season, w, tb);
       if (mode === 'points') list = list.slice().sort((a, b) => b.pf - a.pf);
@@ -120,6 +131,7 @@
       tips: model.weeks.map(w => {
         const c = model.byTeam[id][w];
         if (!c) return '';
+        if (c.mx) return `${team(id).name} · W${w}: Platz ${c.rank} · MaxPF ${ui.num(c.pts)} kumuliert · diese Woche ${ui.num(c.wk)}`;
         if (c.from != null && c.from !== w) return `${team(id).name} · W${w}: Platz ${c.rank} · Ø ${ui.num(c.pts, 1)} Pkt (W${c.from}–W${w}) · diese Woche ${ui.num(c.wk)}`;
         if (c.from != null) return `${team(id).name} · W${w}: Platz ${c.rank} · Ø ${ui.num(c.pts, 1)} Pkt (erst ${w === c.from ? 1 : 2} Woche)`;
         return c.pts != null ? `${team(id).name} · W${w}: Platz ${c.rank} der Woche · ${ui.num(c.pts)} Pkt` : `${team(id).name} · W${w}: Platz ${c.rank} · ${recStr(c)} · ${ui.num(c.pf)} PF`;
@@ -148,10 +160,10 @@
       : (model.byTeam[a.id][lastW] || {}).rank - (model.byTeam[b.id][lastW] || {}).rank);
     const jx = jumps(ctx, model, set.mode);
     const hot = jx.hot;
-    const sub = { roll3: 'Rang nach dem Punkteschnitt der letzten 3 Wochen (Formkurve) – nach jeder Woche', standings: 'Tabellenplatz nach jeder Woche (Siege, Tiebreak: Punkte)', points: 'Rang nach kumulierten Punkten nach jeder Woche', week: 'Rang nach den Punkten der jeweiligen Woche · Tabelle nach Ø-Wochenrang sortiert' };
+    const sub = { roll3: 'Rang nach dem Punkteschnitt der letzten 3 Wochen (Formkurve) – nach jeder Woche', standings: 'Tabellenplatz nach jeder Woche (Siege, Tiebreak: Punkte)', points: 'Rang nach kumulierten Punkten nach jeder Woche', week: 'Rang nach den Punkten der jeweiligen Woche · Tabelle nach Ø-Wochenrang sortiert', maxpf: 'Rang nach kumuliertem MaxPF (bestmögliche Aufstellung) nach jeder Woche · zählt nur für die Draft-Reihenfolge' };
 
-    const seg = [['roll3', 'Rolling Ø 3 Wochen'], ['week', 'Punkte der Woche'], ['points', 'Punkte kumuliert'], ['standings', 'Tabelle (W-L)']].map(([v, l]) =>
-      `<button type="button" class="seg-btn${set.mode === v ? ' active' : ''}" data-mode="${v}" aria-pressed="${set.mode === v}">${l}</button>`).join('');
+    const seg = [['roll3', 'Rolling Ø 3 Wochen'], ['week', 'Punkte der Woche'], ['points', 'Punkte kumuliert'], ['standings', 'Tabelle (W-L)']].concat(ctx.data.MAX_PF ? [['maxpf', 'MaxPF']] : []).map(([v, l]) =>
+      `<button type="button" class="seg-btn${set.mode === v ? ' active' : ''}" data-mode="${v}" aria-pressed="${set.mode === v}"${v === 'maxpf' ? ' title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs. Rang 1 = höchstes MaxPF."' : ''}>${l}</button>`).join('');
 
     return `
       <div class="page-head">
@@ -204,7 +216,7 @@
     label: 'Rolling Rankings',
     icon: '📊',
     applies: { scoring: ['points'] },
-    data: ['teams', 'weekly-scores'],
+    data: ['teams', 'weekly-scores', '?max-pf'],
     render,
     mount(root, ctx) {
       const set = settings(ctx);
