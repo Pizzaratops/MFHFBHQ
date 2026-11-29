@@ -3828,9 +3828,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910047",
-      line: "Brooklyn Nets @ Charlotte Hornets (9:21 - 4th)",
+      line: "Brooklyn Nets @ Charlotte Hornets (5:30 - 4th)",
       completed: false,
-      statusText: "9:21 - 4th",
+      statusText: "5:30 - 4th",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
@@ -3846,9 +3846,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910048",
-      line: "Indiana Pacers @ Chicago Bulls (11/28 - 8:00 PM EST)",
+      line: "Indiana Pacers @ Chicago Bulls (10:26 - 1st)",
       completed: false,
-      statusText: "11/28 - 8:00 PM EST",
+      statusText: "10:26 - 1st",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -3864,9 +3864,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910049",
-      line: "Oklahoma City Thunder @ Milwaukee Bucks (11/28 - 8:00 PM EST)",
+      line: "Oklahoma City Thunder @ Milwaukee Bucks (10:58 - 1st)",
       completed: false,
-      statusText: "11/28 - 8:00 PM EST",
+      statusText: "10:58 - 1st",
       away: {
         abbr: "OKC", name: "Oklahoma City Thunder", score: null,
         players: [
