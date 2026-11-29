@@ -1,11 +1,10 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T21:39:40.066Z",
+  "updated": "2026-11-29T21:54:45.756Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
-    "Anthony Black": ["ORL","Day-To-Day","GTD","2026-11-29","Back",0,"2026-11-29"],
     "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-11-30","Illness",0,"2026-11-29"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -84,6 +83,7 @@ const NBA_INJURIES = {
     "Reece Beekman": ["WSH","Out","OUT","2026-12-03","Shoulder",0,"2026-11-02"],
     "Richie Saunders": ["MEM","Out","OUT","2026-12-01","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
+    "Robert Williams III": ["POR","Day-To-Day","GTD","2026-11-29","Illness",0,"2026-11-29"],
     "Rocco Zikarsky": ["MIN","Day-To-Day","GTD","2026-12-04","Ankle",0,"2026-11-29"],
     "Rudy Gobert": ["MIN","Day-To-Day","GTD","2026-11-29","Foot",0,"2026-11-29"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
