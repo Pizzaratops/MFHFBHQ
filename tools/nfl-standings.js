@@ -79,6 +79,24 @@
       const po = Object.assign({ teams: li.playoffTeams, weekStart: li.playoffWeekStart }, league.playoffs || {});
       const poNote = po.teams ? `Top ${po.teams} in die Playoffs (Linie)${po.weekStart ? ` · ab Woche ${po.weekStart}` : ''}` : '';
 
+      // H2H- und Median-Bilanz getrennt (29.11.2026): Foodball zeigt „vs Median“ als Bonus-Spalte,
+      // Median-Ligen (Sleeper) zeigen zusätzlich die Bilanz ohne Median-Spiel.
+      const split = {};
+      weeks.forEach(w => {
+        const list = data.WEEKLY_SCORES[season][w] || [];
+        const vals = list.map(r => r.points).sort((a, b) => a - b);
+        const med = vals.length ? (vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2) : 0;
+        list.forEach(r => {
+          const x = split[r.teamId] = split[r.teamId] || { h: { wins: 0, losses: 0, ties: 0 }, m: { wins: 0, losses: 0, ties: 0 } };
+          if (r.opponentId != null && r.opponentPoints != null) { if (r.points > r.opponentPoints) x.h.wins++; else if (r.points < r.opponentPoints) x.h.losses++; else x.h.ties++; }
+          const mr = r.medianResult || (r.points > med ? 'W' : r.points < med ? 'L' : 'T');
+          if (mr === 'W') x.m.wins++; else if (mr === 'L') x.m.losses++; else x.m.ties++;
+        });
+      });
+      const sum = (a, b) => ({ wins: a.wins + b.wins, losses: a.losses + b.losses, ties: a.ties + b.ties });
+      const splitCols = median
+        ? [['Ohne Median', 'Bilanz nur aus den direkten Duellen, ohne das wöchentliche Spiel gegen den Liga-Median.', x => x.h], ['vs Median', 'Bilanz im wöchentlichen Bonus-Spiel gegen den Liga-Median (obere Hälfte der Wochenpunkte = Sieg).', x => x.m]]
+        : [['vs Median', 'Bonus-Bilanz wie bei Sleeper: jede Woche ein Sieg, wenn das Team in der oberen Hälfte der Wochenpunkte liegt, sonst eine Niederlage. Zählt nicht für die Tabelle.', x => x.m], ['Mit Median', 'Bilanz inklusive Bonus-Spiel gegen den Median, so wie sie in einer Sleeper-Liga mit Median-Spiel aussähe. Zählt nicht für die Tabelle.', x => sum(x.h, x.m)]];
       const mm = maxModel(data, season, weeks);
       const view = 'real';
       const pr = mm ? perfectRecords(data, season, weeks, mm, median) : null;
@@ -108,6 +126,7 @@
         <table class="table">
           <thead><tr>
             <th class="num">#</th><th>Team</th><th class="num">W-L-T</th>
+            ${splitCols.map(([l, t]) => `<th class="num" title="${e(t)}">${l}</th>`).join('')}
             <th class="num">PF</th><th class="num">PA</th><th class="num">Diff</th>
             ${mm ? '<th class="num" title="Perfekte Aufstellung: Bilanz, wenn jedes Team jede Woche optimal aufgestellt hätte (MaxPF gegen MaxPF des Gegners). Kleine Zahl: Siege echt minus Siege perfekt.">Perfekt</th><th class="num" title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs. Für die Draft-Reihenfolge aufsteigend sortieren (zweimal klicken).">MaxPF</th><th class="num" title="MaxPF pro Woche">Ø MaxPF</th><th class="num" title="Erzielte Punkte geteilt durch MaxPF">Eff.</th>' : ''}
           </tr></thead>
@@ -119,6 +138,7 @@
                 <td class="num rank">${i + 1}</td>
                 ${teamCell(r.teamId)}
                 <td class="num strong">${ui.record(r)}${r.h2h ? ` <span class="muted" title="Direkter Vergleich unter den Teams mit gleicher Bilanz">(${r.h2h.w}-${r.h2h.l}${r.h2h.t ? '-' + r.h2h.t : ''})</span>` : ''}</td>
+                ${splitCols.map(([, , f]) => `<td class="num">${split[r.teamId] ? ui.record(f(split[r.teamId])) : '–'}</td>`).join('')}
                 <td class="num">${ui.num(r.pf)}</td>
                 <td class="num">${ui.num(r.pa)}</td>
                 <td class="num ${diff >= 0 ? 'up' : 'down'}">${ui.signed(diff)}</td>
