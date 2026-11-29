@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T05:01:05.210Z",
+  "updated": "2026-11-29T15:48:55.358Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -25,7 +25,7 @@ const NBA_INJURIES = {
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-29"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-01","Calf",0,"2026-11-29"],
     "Dean Wade": ["PHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-29"],
-    "Dejounte Murray": ["NO","Out","OUT","2026-11-29","Ankle",0,"2026-11-13"],
+    "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-11-30","Foot",0,"2026-11-26"],
     "Dominick Barlow": ["PHI","Day-To-Day","GTD","2026-12-01","Back",0,"2026-11-29"],
@@ -42,7 +42,7 @@ const NBA_INJURIES = {
     "Ja Morant": ["POR","Out","GTD","2026-11-29","Hamstring",0,"2026-11-29"],
     "Ja'Kobe Walter": ["TOR","Day-To-Day","GTD","2026-11-29","Quadriceps",0,"2026-11-29"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-29"],
-    "Jalen Duren": ["DET","Out","OUT","2026-11-30","Hamstring",0,"2026-11-26"],
+    "Jalen Duren": ["DET","Out","OUT","2026-11-30","Hamstring",0,"2026-11-29"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
