@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T01:31:41.377Z",
+  "updated": "2026-11-29T01:57:30.833Z",
   "players": {
     "Aday Mara": ["OKC","Out","OUT","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -83,7 +83,7 @@ const NBA_INJURIES = {
     "Moses Moody": ["GS","Out","OUT","2026-12-01","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
     "Moussa Diabate": ["CHA","Day-To-Day","GTD","2026-11-28","Illness",0,"2026-11-28"],
-    "Nae'Qwan Tomlin": ["CLE","Out","GTD","2026-11-29","Back",0,"2026-11-17"],
+    "Nae'Qwan Tomlin": ["CLE","Out","OUT","2026-12-15","Back",0,"2026-11-17"],
     "Nikola Topic": ["OKC","Out","OUT","2026-12-13","Hip",0,"2026-11-27"],
     "Noah Penda": ["ORL","Out","OUT","2026-11-29","Hamstring",0,"2026-11-14"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
@@ -94,6 +94,7 @@ const NBA_INJURIES = {
     "Reece Beekman": ["WSH","Out","OUT","2026-12-03","Shoulder",0,"2026-11-02"],
     "Richie Saunders": ["MEM","Out","OUT","2026-12-01","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
+    "Rudy Gobert": ["MIN","Day-To-Day","GTD","2026-11-29","Foot",0,"2026-11-29"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
@@ -112,6 +113,6 @@ const NBA_INJURIES = {
     "Yang Hansen": ["POR","Out","OUT","2026-12-01","Ankle",0,"2026-11-29"],
     "Yanic Konan Niederhauser": ["LAC","Day-To-Day","GTD","2026-11-29","Toe",0,"2026-11-29"],
     "Zach Edey": ["MEM","Day-To-Day","GTD","2026-11-29","Ankle",0,"2026-11-28"],
-    "Zach LaVine": ["SAC","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-26"]
+    "Zach LaVine": ["SAC","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-29"]
   }
 };
