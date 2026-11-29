@@ -44,7 +44,8 @@
   function parse(t, thousands) {
     if (EMPTY.test(t)) return { empty: true };
     const s = t.replace(/−/g, '-').replace(/^±/, '');
-    const r = s.replace(/\s/g, '').match(REC);
+    // Bilanz ganz oder am Zellanfang („7-4 (2-1)“, „8-3 −1“): erstes Token zählt
+    const r = s.replace(/\s/g, '').match(REC) || s.trim().split(/[\s(]/)[0].match(REC);
     if (r && !/^\d{4}-\d{2}/.test(s)) {
       const w = n(r[1]), l = n(r[2]), ti = r[3] ? n(r[3]) : 0, g = w + l + ti;
       return { num: g ? (w + ti / 2) / g + w * 1e-6 : 0 };
