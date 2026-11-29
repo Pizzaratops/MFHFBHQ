@@ -2,26 +2,26 @@
   "league": "ncaab",
   "date": "2026-11-29",
   "games": [
-    "IU Indianapolis Jaguars @ Tulsa Golden Hurricane (0:47 - 2nd)",
-    "Utah State Aggies @ New Mexico Lobos (3:15 - 2nd)",
-    "Rice Owls @ Arkansas State Red Wolves (0:57 - 2nd)",
-    "Milwaukee Panthers @ Oregon State Beavers (11:17 - 2nd)",
-    "Western Carolina Catamounts @ Charlotte 49ers (19:11 - 2nd)",
-    "West Florida Argonauts @ Florida State Seminoles (Halftime)",
+    "Queens University Royals @ Houston Cougars (13:36 - 1st)",
+    "Utah State Aggies @ New Mexico Lobos (0:19 - 2nd)",
+    "Rice Owls @ Arkansas State Red Wolves (2:13 - OT)",
+    "Milwaukee Panthers @ Oregon State Beavers (4:55 - 2nd)",
+    "Western Carolina Catamounts @ Charlotte 49ers (14:23 - 2nd)",
+    "West Florida Argonauts @ Florida State Seminoles (15:42 - 2nd)",
     "Eastern Washington Eagles @ Wyoming Cowboys (Halftime)",
-    "Tennessee State Tigers @ Oklahoma State Cowboys (Halftime)",
+    "Tennessee State Tigers @ Oklahoma State Cowboys (13:39 - 2nd)",
+    "UTSA Roadrunners @ SIU Edwardsville Cougars (13:18 - 1st)",
+    "North Dakota State Bison @ Boise State Broncos (16:32 - 1st)",
+    "Portland Pilots @ Stanford Cardinal (13:45 - 1st)",
+    "South Florida Bulls @ Saint Louis Billikens (12:08 - 1st)",
     "Memphis Tigers 70 @ Dayton Flyers 78 (Final)",
     "Loyola Chicago Ramblers 62 @ Massachusetts Minutemen 66 (Final)",
     "Dartmouth Big Green 84 @ App State Mountaineers 85 (Final/OT)",
     "Canisius Golden Griffins 66 @ UIC Flames 83 (Final)",
+    "IU Indianapolis Jaguars 62 @ Tulsa Golden Hurricane 93 (Final)",
     "Quinnipiac Bobcats 56 @ Yale Bulldogs 63 (Final)",
     "Davidson Wildcats 78 @ Florida Atlantic Owls 72 (Final)",
     "UL Monroe Warhawks 68 @ Tulane Green Wave 88 (Final)",
-    "Queens University Royals @ Houston Cougars (11/29 - 4:00 PM EST)",
-    "UTSA Roadrunners @ SIU Edwardsville Cougars (11/29 - 4:00 PM EST)",
-    "North Dakota State Bison @ Boise State Broncos (11/29 - 4:00 PM EST)",
-    "Portland Pilots @ Stanford Cardinal (19:53 - 1st)",
-    "South Florida Bulls @ Saint Louis Billikens (11/29 - 4:00 PM EST)",
     "Nicholls Colonels @ Texas State Bobcats (11/29 - 5:00 PM EST)",
     "Lipscomb Bisons @ Ohio State Buckeyes (11/29 - 5:30 PM EST)",
     "South Dakota State Jackrabbits @ Fresno State Bulldogs (11/29 - 6:00 PM EST)",
@@ -30,7 +30,7 @@
     "Incarnate Word Cardinals @ Grand Canyon Lopes (11/29 - 8:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 45,
-    "ft": 74.4
+    "fg": 45.4,
+    "ft": 73.1
   }
 }
