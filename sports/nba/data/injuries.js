@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T16:10:47.452Z",
+  "updated": "2026-11-29T16:28:50.336Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -79,7 +79,7 @@ const NBA_INJURIES = {
     "Miles McBride": ["NY","Out","GTD","2026-11-29","Groin",0,"2026-11-28"],
     "Mitchell Robinson": ["BOS","Out","GTD","2026-11-29","Illness",0,"2026-11-28"],
     "Mo Bamba": ["UTAH","Day-To-Day","GTD","2026-11-29","Illness",0,"2026-11-29"],
-    "Moritz Wagner": ["BKN","Out","GTD","2026-11-30","Knee",0,"2026-11-28"],
+    "Moritz Wagner": ["BKN","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-29"],
     "Moses Moody": ["GS","Out","OUT","2026-12-01","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
     "Moussa Diabate": ["CHA","Day-To-Day","GTD","2026-11-30","Illness",0,"2026-11-29"],
@@ -89,7 +89,7 @@ const NBA_INJURIES = {
     "Noah Penda": ["ORL","Out","OUT","2026-11-29","Hamstring",0,"2026-11-14"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norman Powell": ["CHI","Out","GTD","2026-12-01","Hamstring",0,"2026-11-28"],
-    "OG Anunoby": ["NY","Out","GTD","2026-11-29","Calf",0,"2026-11-27"],
+    "OG Anunoby": ["NY","Out","GTD","2026-11-29","Calf",0,"2026-11-29"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-11-29","Ankle",0,"2026-10-24"],
     "Quenton Jackson": ["IND","Day-To-Day","GTD","2026-12-01","Personal",0,"2026-11-29"],
     "Reece Beekman": ["WSH","Out","OUT","2026-12-03","Shoulder",0,"2026-11-02"],
