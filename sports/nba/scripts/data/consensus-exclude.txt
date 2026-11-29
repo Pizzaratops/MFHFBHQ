@@ -3,7 +3,6 @@
 # Zeile löschen, beim nächsten Quellen-Update kommt er automatisch zurück.
 Ben Simmons        # Achillessehne, Saison vorbei (19.10.2026)
 Bruce Brown        # gewaivt NYK 17.10.2026
-Kevin Porter Jr.   # gewaivt MIL 19.10.2026
 AK Okereke         # gewaivt LAL 28.10.2026
 Enrique Freeman    # gewaivt MIN 03.11.2026
 Dalen Terry        # gewaivt OKC 08.11.2026
@@ -11,3 +10,4 @@ Kristaps Porzingis # Karriereende (09.11.2026)
 Trey Alexander     # gewaivt UTA 16.11.2026
 Keshon Gilbert     # gewaivt ATL 16.11.2026
 Riley Minix        # gewaivt CLE 18.11.2026
+Orlando Robinson   # gewaivt CHI 24.11.2026
