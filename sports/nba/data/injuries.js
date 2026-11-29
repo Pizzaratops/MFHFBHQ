@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T21:26:41.984Z",
+  "updated": "2026-11-29T21:39:40.066Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -22,7 +22,6 @@ const NBA_INJURIES = {
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "Chris Youngblood": ["POR","Out","OUT","2026-12-05","Heel",0,"2026-11-29"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
-    "Collin Murray-Boyles": ["TOR","Day-To-Day","","","",0,"2026-11-29"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-01","Calf",0,"2026-11-29"],
     "Dean Wade": ["PHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-29"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
@@ -36,10 +35,7 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Gui Santos": ["GS","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-29"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
-    "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-11-29","Foot",0,"2026-11-29"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
-    "Ja Morant": ["POR","Out","GTD","2026-11-29","Hamstring",0,"2026-11-29"],
-    "Ja'Kobe Walter": ["TOR","Day-To-Day","GTD","2026-11-29","Quadriceps",0,"2026-11-29"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-29"],
     "Jalen Duren": ["DET","Out","OUT","2026-11-30","Hamstring",0,"2026-11-29"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
