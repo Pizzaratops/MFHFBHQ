@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T20:49:33.025Z",
+  "updated": "2026-11-29T21:01:38.001Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -34,7 +34,6 @@ const NBA_INJURIES = {
     "Ebuka Okorie": ["DET","Out","OUT","2026-12-13","Oblique",0,"2026-11-24"],
     "Evan Mobley": ["CLE","Out","OUT","2026-12-01","Toe",0,"2026-11-16"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
-    "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-11-29","Achilles",0,"2026-11-29"],
     "Gui Santos": ["GS","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-29"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-11-29","Foot",0,"2026-11-29"],
@@ -76,7 +75,6 @@ const NBA_INJURIES = {
     "Maxime Raynaud": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-25"],
     "Miles McBride": ["NY","Out","GTD","2026-11-29","Groin",0,"2026-11-29"],
     "Mitchell Robinson": ["BOS","Out","OUT","2026-11-30","Illness",0,"2026-11-29"],
-    "Mo Bamba": ["UTAH","Day-To-Day","GTD","2026-11-29","Illness",0,"2026-11-29"],
     "Moritz Wagner": ["BKN","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-29"],
     "Moses Moody": ["GS","Out","OUT","2026-12-01","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
@@ -100,7 +98,7 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Stephen Curry": ["GS","Out","OUT","2026-12-12","Abdomen",0,"2026-11-28"],
     "Steven Adams": ["HOU","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-29"],
-    "Svi Mykhailiuk": ["UTAH","Day-To-Day","GTD","2026-11-29","Calf",0,"2026-11-28"],
+    "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-01","Calf",0,"2026-11-29"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-04","Heel",0,"2026-11-26"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],

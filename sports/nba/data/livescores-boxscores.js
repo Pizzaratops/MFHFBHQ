@@ -3788,9 +3788,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910054",
-      line: "Miami Heat @ Cleveland Cavaliers (8:47 - 1st)",
+      line: "Miami Heat @ Cleveland Cavaliers (3:25 - 1st)",
       completed: false,
-      statusText: "8:47 - 1st",
+      statusText: "3:25 - 1st",
       away: {
         abbr: "MIA", name: "Miami Heat", score: null,
         players: [
