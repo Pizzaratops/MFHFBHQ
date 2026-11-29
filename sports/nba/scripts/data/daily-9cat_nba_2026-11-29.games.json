@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401910054",
-      "line": "Miami Heat @ Cleveland Cavaliers (7:54 - 4th)",
+      "line": "Miami Heat @ Cleveland Cavaliers (4:25 - 4th)",
       "completed": false,
-      "statusText": "7:54 - 4th",
+      "statusText": "4:25 - 4th",
       "away": {
         "abbr": "MIA",
         "name": "Miami Heat",
@@ -22,9 +22,9 @@
     },
     {
       "id": "401910051",
-      "line": "Los Angeles Lakers @ Memphis Grizzlies (5:06 - 3rd)",
+      "line": "Los Angeles Lakers @ Memphis Grizzlies (1:56 - 3rd)",
       "completed": false,
-      "statusText": "5:06 - 3rd",
+      "statusText": "1:56 - 3rd",
       "away": {
         "abbr": "LAL",
         "name": "Los Angeles Lakers",
@@ -40,9 +40,9 @@
     },
     {
       "id": "401910052",
-      "line": "Boston Celtics @ San Antonio Spurs (6:41 - 3rd)",
+      "line": "Boston Celtics @ San Antonio Spurs (2:36 - 3rd)",
       "completed": false,
-      "statusText": "6:41 - 3rd",
+      "statusText": "2:36 - 3rd",
       "away": {
         "abbr": "BOS",
         "name": "Boston Celtics",
@@ -58,9 +58,9 @@
     },
     {
       "id": "401910053",
-      "line": "Phoenix Suns @ Utah Jazz (End of 1st)",
+      "line": "Phoenix Suns @ Utah Jazz (7:31 - 2nd)",
       "completed": false,
-      "statusText": "End of 1st",
+      "statusText": "7:31 - 2nd",
       "away": {
         "abbr": "PHX",
         "name": "Phoenix Suns",
