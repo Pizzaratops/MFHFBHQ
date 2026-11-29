@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-11-28T23:30:40.321Z",
+  "generatedAt": "2026-11-29T00:03:22.939Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -889,7 +889,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.4,
           "last3AvgPoints": 15.4,
-          "projPoints": 11
+          "projPoints": 10.9
         },
         {
           "name": "John Metchie III",
@@ -1154,7 +1154,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.1,
           "last3AvgPoints": 14.6,
-          "projPoints": 13.8
+          "projPoints": 13.9
         },
         {
           "name": "Josh Jacobs",
@@ -1525,7 +1525,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "CAR",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 2.3,
           "last3AvgPoints": 6.5,
@@ -1673,7 +1673,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 8,
-          "projPoints": 8.7
+          "projPoints": 8.6
         },
         {
           "name": "Tory Horton",
@@ -1982,7 +1982,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.8,
           "last3AvgPoints": 18.2,
-          "projPoints": 17.6
+          "projPoints": 17.5
         },
         {
           "name": "Garrett Wilson",
@@ -2049,7 +2049,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.3,
           "last3AvgPoints": 8.8,
-          "projPoints": 7
+          "projPoints": 6.9
         },
         {
           "name": "Blake Corum",
@@ -2071,7 +2071,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 3,
-          "projPoints": 5
+          "projPoints": 4.9
         },
         {
           "name": "Jalen Coker",
@@ -2133,7 +2133,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "CAR",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 5.7,
           "last3AvgPoints": 9.4,
@@ -2347,7 +2347,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.4,
           "last3AvgPoints": 15.4,
-          "projPoints": 11
+          "projPoints": 10.9
         },
         {
           "name": "CeeDee Lamb",
