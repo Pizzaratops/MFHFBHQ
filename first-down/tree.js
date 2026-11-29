@@ -105,7 +105,7 @@ const FD_GLOSSARY = {
   'Post': 'Tiefe Route: gerade, dann schräg Richtung Mitte, zu den Torstangen (Goalposts).',
   'Seam': 'Tiefe Route gerade durch die Lücke zwischen den Verteidigungszonen, oft vom TE oder Slot.',
   'Screen': 'Kurzer Pass hinter oder an der Line, vor dem sich Blocker aufbauen. Die Verteidiger werden absichtlich durchgelassen.',
-  'Play-Action': 'Der QB täuscht einen Handoff an und wirft dann. Die Verteidiger sollen kurz auf den Lauf reinfallen.',
+  'Play-Action': 'Der QB macht einen Handoff-Fake und wirft dann. Die Verteidiger sollen kurz auf den Lauf reinfallen.',
   'Checkdown': 'Der sichere kurze Notfall-Pass zum Back, wenn tief nichts frei ist.',
   'Incomplete': 'Der Pass wird nicht gefangen. Die Uhr stoppt, der Ball geht zurück an die alte Stelle, ein Down ist verbraucht.',
   'Interception': 'Ein Verteidiger fängt den Pass. Ballverlust.',
@@ -123,11 +123,11 @@ const FD_GLOSSARY = {
   'Box': 'Der Bereich direkt vor der Offensive Line. Je mehr Verteidiger in der Box stehen, desto schwerer wird ein Lauf.',
   '2-High': 'Zwei Safeties stehen tief. Schützt gut gegen lange Pässe, lässt aber weniger Leute für den Lauf.',
   '1-High': 'Nur ein Safety steht tief, der zweite rückt nach vorne. Stärker gegen den Lauf, riskanter gegen tiefe Pässe.',
-  'Man Coverage': 'Manndeckung: Jeder Verteidiger hat einen festen Gegenspieler und folgt ihm überallhin.',
-  'Zone Coverage': 'Raumdeckung: Jeder Verteidiger bewacht einen Bereich und deckt, wer hineinläuft.',
+  'Man Coverage': 'Jeder Verteidiger hat einen festen Gegenspieler und folgt ihm überallhin.',
+  'Zone Coverage': 'Jeder Verteidiger bewacht einen Bereich und deckt, wer hineinläuft.',
   'Cover 2': 'Zonendeckung mit zwei tiefen Safeties, die sich die Tiefe teilen. Die Cornerbacks bleiben kurz außen.',
   'Blitz': 'Mehr als vier Verteidiger (z. B. Linebacker oder Safety) greifen den QB an. Mehr Druck, aber weniger Leute in der Deckung.',
-  'Vier-Mann-Rush': 'Nur die vier Spieler der Defensive Line greifen den QB an, sieben bleiben in der Deckung.',
+  'Four-Man Rush': 'Nur die vier Spieler der Defensive Line greifen den QB an, sieben bleiben in der Deckung.',
   'Pressure': 'Der QB wird bedrängt (gehetzt, getroffen oder gesackt), auch wenn es nicht zum Sack kommt.',
   'Hot Route': 'Schnelle Notfall-Route bei einem Blitz: Der QB wirft sofort dorthin, wo der blitzende Verteidiger fehlt.',
   'Third Down': 'Der dritte Versuch. Schafft man hier die Yards nicht, wird im vierten Versuch meist gepuntet (Ball weit zum Gegner gekickt).',
@@ -198,7 +198,7 @@ const FD_NODES = {
     example: 'Genau hier wird es interessant, wenn Detroit läuft: Die Bears haben mit Jeffery Simmons seit der Trade Deadline einen {DT}, der innen allein Spielzüge zerstört. Ihre Run-Defense gilt trotzdem als ihr wackligster Teil.',
     result: 'Typisch: 3–5 Yards → 2nd & 5 bis 7.',
     diagram: D_INSIDE_ZONE,
-    choices: [{ to: 'o-run', label: 'Andere Laufart', sub: 'Zurück zu „Run"' }, { to: 'o-pass-pa', label: 'Nächster Schritt: Play-Action', sub: 'Läuft der Lauf, wirkt die Täuschung' }],
+    choices: [{ to: 'o-run', label: 'Andere Laufart', sub: 'Zurück zu „Run"' }, { to: 'o-pass-pa', label: 'Nächster Schritt: Play-Action', sub: 'Läuft der Lauf, wirkt der Fake' }],
     see: 'd-box',
   },
 
@@ -312,13 +312,13 @@ const FD_NODES = {
       { to: 'o-pass-mid', label: 'Mittel', sub: '10–20 Yards, braucht gute Line' },
       { to: 'o-pass-deep', label: 'Tief', sub: '20+ Yards, Big Play oder nichts' },
       { to: 'o-pass-screen', label: 'Screen', sub: 'Kurz zum HB, Blocker davor' },
-      { to: 'o-pass-pa', label: 'Play-Action', sub: 'Lauf antäuschen, dann werfen' },
+      { to: 'o-pass-pa', label: 'Play-Action', sub: 'Run-Fake, dann werfen' },
     ],
     see: 'd-coverage',
   },
 
   'o-pass-quick': {
-    side: 'off', title: 'Kurzer Pass (Quick Game)', kicker: 'Pass · 0–7 Yards',
+    side: 'off', title: 'Quick Game', kicker: 'Pass · 0–7 Yards',
     text: 'Der {QB} macht nur drei schnelle Schritte und wirft sofort. Die Receiver laufen kurze Routen: {Slant}, {Hitch} oder {Out}.',
     who: 'Ziel: meistens die {WR}, oft im {Slot}. Der {HB} bleibt zum Blocken drin.',
     why: 'Der Ball ist weg, bevor die Defense am QB ist. Fast so sicher wie ein Lauf, und die beste Antwort auf einen {Blitz}.',
@@ -344,7 +344,7 @@ const FD_NODES = {
   },
 
   'o-pass-mid': {
-    side: 'off', title: 'Mittlerer Pass', kicker: 'Pass · 10–20 Yards',
+    side: 'off', title: 'Intermediate Pass', kicker: 'Pass · 10–20 Yards',
     text: 'Der {QB} geht fünf Schritte zurück. Die Receiver laufen {Dig}- und {Curl}-Routen in die Lücken der Verteidigung, genau zwischen Linebackern und Safeties.',
     who: 'Ziel: {WR} und {TE}. Der TE ist hier wertvoll, weil Linebacker ihn decken müssen und meist langsamer sind.',
     why: 'Mit einem Pass ist der First Down geschafft. Das ist das Brot-und-Butter-Passspiel.',
@@ -370,7 +370,7 @@ const FD_NODES = {
   },
 
   'o-pass-deep': {
-    side: 'off', title: 'Tiefer Pass', kicker: 'Pass · 20+ Yards',
+    side: 'off', title: 'Deep Pass', kicker: 'Pass · 20+ Yards',
     text: 'Der {QB} geht weit zurück, die Receiver laufen {Go} oder {Post}. Oft bleiben {TE} und {HB} zum Blocken drin, damit der QB genug Zeit hat.',
     who: 'Ziel: der schnellste {WR}. TE und HB blocken.',
     why: 'Ein Treffer bringt 30, 40 Yards oder direkt den Touchdown. Schon die Drohung zwingt die Defense, Safeties tief zu lassen. Das öffnet wiederum Platz für den Lauf.',
@@ -425,11 +425,11 @@ const FD_NODES = {
   },
 
   'o-pass-pa': {
-    side: 'off', title: 'Play-Action', kicker: 'Pass · Lauf antäuschen',
+    side: 'off', title: 'Play-Action', kicker: 'Pass · Run-Fake',
     text: 'Der {QB} hält dem {HB} den Ball hin, als wäre es ein Lauf, zieht ihn aber zurück und wirft. Die Linemen blocken erst wie bei einem Lauf.',
-    who: 'Ziel: {WR} oder {TE} hinter den Linebackern. Der {HB} läuft nach der Täuschung weiter, damit die Defense ihm folgt.',
+    who: 'Ziel: {WR} oder {TE} hinter den Linebackern. Der {HB} läuft nach dem Fake weiter, damit die Defense ihm folgt.',
     why: 'Die {LB|Linebacker} machen beim Lauf einen Schritt nach vorne. Genau dieser Schritt öffnet den Raum hinter ihnen.',
-    risk: 'Funktioniert nur, wenn die Defense den Lauf fürchtet. Wenn nicht, verliert der QB durch die Täuschung wertvolle Zeit.',
+    risk: 'Funktioniert nur, wenn die Defense den Lauf fürchtet. Wenn nicht, verliert der QB durch den Fake wertvolle Zeit.',
     example: 'Das ist Detroits Plan: Gelingen Gibbs auf First Down regelmäßig 4 bis 6 Yards, kann Jared Goff aus Play-Action werfen statt in {Third-and-long} gegen die beste Third-Down-Defense der Liga.',
     result: 'Typisch: 15+ Yards, wenn die Linebacker anbeißen.',
     diagram: {
@@ -446,7 +446,7 @@ const FD_NODES = {
         NB: { path: [[0.5, 6]] }, CB1: { path: [[0, 12]] }, CB2: { path: [[0, 6]] }, FS: { path: [[0, 4]] }, SS: { delay: 0.3, path: [[-2, -3, 0.3], [-4, 1]] },
       },
       ball: [['fake', 'HB', 0.65], ['pass', 'Z', 2.75, 0.7]],
-      caption: 'Täuschung zum HB, die Linebacker steigen nach vorne ein. Hinter ihnen kreuzt der rechte WR quer übers Feld.',
+      caption: 'Fake zum HB, die Linebacker steigen nach vorne ein. Hinter ihnen kreuzt der rechte WR quer übers Feld.',
     },
     choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass"' }],
     see: 'd-box',
@@ -460,8 +460,8 @@ const FD_NODES = {
     example: 'Die Bears-Defense unter Dennis Allen lässt Gegner nur 22,8 % ihrer Third Downs verwandeln, Ligabestwert und unter dem NFL-Rekord (Patriots 2019, 24,1 %). Für die Lions heißt das: Auf First Down muss etwas gehen, bevor es {Third Down} wird.',
     diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Gegen 3 WR stellt die Defense meist Nickel auf: 4 an der Line, 2 Linebacker, 5 Defensive Backs.' },
     choices: [
-      { to: 'd-box', label: 'Lauf stoppen', sub: 'Mehr Leute nach vorne in die Box' },
-      { to: 'd-coverage', label: 'Pass verteidigen', sub: 'Mann- oder Raumdeckung?' },
+      { to: 'd-box', label: 'Run stoppen', sub: 'Mehr Leute nach vorne in die Box' },
+      { to: 'd-coverage', label: 'Pass Defense', sub: 'Man oder Zone?' },
       { to: 'd-pressure', label: 'QB unter Druck setzen', sub: 'Mit vier oder mit Blitz?' },
       { to: 'd-positions', label: 'Wer steht da?', sub: 'Die Positionen kurz erklärt', ghost: true },
     ],
@@ -484,7 +484,7 @@ const FD_NODES = {
   },
 
   'd-box': {
-    side: 'def', title: 'Lauf stoppen: 8 in der Box', kicker: 'Defense gegen den Lauf',
+    side: 'def', title: 'Run stoppen: 8 in der Box', kicker: 'Defense gegen den Lauf',
     text: 'Ein {S|Safety} rückt vor dem Snap nach vorne. Jetzt stehen acht Verteidiger in der {Box}, gegen nur sechs Blocker. Hinten bleibt nur ein Safety tief ({1-High}).',
     why: 'Mehr Verteidiger als Blocker heißt: Einer ist immer frei und stoppt den Läufer.',
     risk: 'Hinten fehlt ein Mann. Die {CB|Cornerbacks} stehen allein gegen die Receiver, ein tiefer Pass oder {Play-Action} kann sofort ein Touchdown sein.',
@@ -506,21 +506,21 @@ const FD_NODES = {
   },
 
   'd-coverage': {
-    side: 'def', title: 'Pass verteidigen', kicker: 'Coverage',
+    side: 'def', title: 'Pass Defense', kicker: 'Coverage',
     text: 'Zwei Grundideen: Entweder bekommt jeder Verteidiger einen festen Gegenspieler ({Man Coverage}), oder jeder bewacht einen Bereich ({Zone Coverage}).',
     why: 'Die Wahl hängt vom Gegner ab: Welche Receiver sind schneller als meine Verteidiger? Was kann der QB besonders gut?',
-    example: 'Detroit hat seine Defense seit Week 5 umgebaut: Bei Blitzes spielen die Lions jetzt in 63,1 % der Fälle Manndeckung statt 38,5 %. Seitdem kassieren sie viel weniger Punkte.',
+    example: 'Detroit hat seine Defense seit Week 5 umgebaut: Bei Blitzes spielen die Lions jetzt in 63,1 % der Fälle Man Coverage statt 38,5 %. Seitdem kassieren sie viel weniger Punkte.',
     diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Gleiche Aufstellung, zwei Möglichkeiten. Wähle unten.' },
     choices: [
-      { to: 'd-man', label: 'Man Coverage', sub: 'Jeder hat seinen Mann' },
-      { to: 'd-zone', label: 'Zone (Cover 2)', sub: 'Jeder hat seinen Raum' },
+      { to: 'd-man', label: 'Man Coverage', sub: 'Jeder hat seinen Receiver' },
+      { to: 'd-zone', label: 'Zone (Cover 2)', sub: 'Jeder hat seine Zone' },
     ],
     see: 'o-pass',
   },
 
   'd-man': {
-    side: 'def', title: 'Man Coverage', kicker: 'Coverage · Manndeckung',
-    text: 'Jeder Verteidiger folgt seinem Receiver überallhin, wie im Basketball die Manndeckung. Oft bleibt ein {S|Safety} tief als Absicherung.',
+    side: 'def', title: 'Man Coverage', kicker: 'Coverage · Man',
+    text: 'Jeder Verteidiger folgt seinem Receiver überallhin, wie im Basketball bei Man-to-Man. Oft bleibt ein {S|Safety} tief als Absicherung.',
     why: 'Die ersten, schnellen Optionen des QB sind zu. Er muss den Ball länger halten, und in der Zeit soll der {Pass Rusher|Pass Rush} ihn erwischen.',
     risk: 'Ist ein Receiver schneller als sein Verteidiger, ist er frei. Und hält der QB lange genug durch, findet er irgendwann eine Lücke.',
     example: 'Detroits Prinzip: erst decken, dann Druck. Damit das aufgeht, muss am Ende jemand den QB erreichen. Genau dieser Spieler fehlt: Hutchinson ist für die Saison raus, DJ Wonnum (7 Sacks) ist fraglich. Und Caleb Williams ist ein QB, der Spielzüge so lange verlängert wie kaum ein anderer.',
@@ -539,16 +539,16 @@ const FD_NODES = {
       ball: [['pass', 'Z', 2.4, 0.5]],
       caption: 'Jeder Verteidiger klebt an seinem Receiver. Ein Safety bleibt tief in der Mitte als Absicherung.',
     },
-    choices: [{ to: 'd-coverage', label: 'Andere Deckung', sub: 'Zurück zu „Pass verteidigen"' }],
+    choices: [{ to: 'd-coverage', label: 'Andere Deckung', sub: 'Zurück zu „Pass Defense"' }],
     see: 'o-pass-quick',
   },
 
   'd-zone': {
-    side: 'def', title: 'Zone: Cover 2', kicker: 'Coverage · Raumdeckung',
+    side: 'def', title: 'Zone: Cover 2', kicker: 'Coverage · Zone',
     text: 'Jeder Verteidiger läuft in seinen Bereich und deckt, wer hineinkommt. Bei {Cover 2} teilen sich zwei {S|Safeties} die Tiefe, die {CB|Cornerbacks} bleiben kurz außen, die {LB|Linebacker} decken die Mitte.',
     why: 'Alle schauen auf den QB statt auf ihren Mann. Lange Pässe sind schwer, und wer den Ball fängt, wird sofort getackelt.',
     risk: 'Zwischen den Zonen gibt es Lücken. Ein guter QB wirft genau dorthin, zum Beispiel einen {Dig} hinter die Linebacker.',
-    example: 'Gegen Zone Coverage lag Caleb Williams Anfang November bei der {EPA}-Effizienz auf Platz 2 der Liga. Raumdeckung allein ist gegen ihn also auch kein Selbstläufer.',
+    example: 'Gegen Zone Coverage lag Caleb Williams Anfang November bei der {EPA}-Effizienz auf Platz 2 der Liga. Zone Coverage allein ist gegen ihn also auch kein Selbstläufer.',
     result: 'Gelingt es: kurzer Gewinn, keine Big Plays. Sonst: Pass in die Lücke.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -565,25 +565,25 @@ const FD_NODES = {
       ball: [['pass', 'X', 2.45, 0.55]],
       caption: 'Jeder läuft in seine Zone (schattiert). Der Dig des linken WR landet genau in der Lücke zwischen Hook und Safety.',
     },
-    choices: [{ to: 'd-coverage', label: 'Andere Deckung', sub: 'Zurück zu „Pass verteidigen"' }],
+    choices: [{ to: 'd-coverage', label: 'Andere Deckung', sub: 'Zurück zu „Pass Defense"' }],
     see: 'o-pass-mid',
   },
 
   'd-pressure': {
-    side: 'def', title: 'QB unter Druck setzen', kicker: 'Pass Rush',
+    side: 'def', title: 'Pass Rush', kicker: 'Pass Rush',
     text: 'Wie viele Verteidiger greifen den QB an? Normalerweise vier (die Defensive Line). Kommen mehr dazu, ist es ein {Blitz}.',
     why: 'Jeder zusätzliche Angreifer erhöht den Druck, fehlt aber hinten in der Deckung. Das ist der ewige Tausch.',
     example: 'Die Bears haben dieses Spiel neu gelöst: Seit Jeffery Simmons da ist, blitzen sie nur noch bei 19 % der Dropbacks statt 38 % und kommen trotzdem zu mehr Druck.',
     diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Vier an der Line greifen immer an. Die Frage ist, ob Linebacker oder Nickelback mitkommen.' },
     choices: [
-      { to: 'd-four', label: 'Vier-Mann-Rush', sub: 'Vier jagen, sieben decken' },
+      { to: 'd-four', label: 'Four-Man Rush', sub: 'Vier jagen, sieben decken' },
       { to: 'd-blitz', label: 'Blitz', sub: 'Sechs jagen, nur fünf decken' },
     ],
     see: 'o-pass',
   },
 
   'd-four': {
-    side: 'def', title: 'Vier-Mann-Rush', kicker: 'Pass Rush · nur die Line',
+    side: 'def', title: 'Four-Man Rush', kicker: 'Pass Rush · nur die Line',
     text: 'Nur die vier Spieler der Defensive Line greifen an. Sieben Verteidiger bleiben in der Deckung.',
     why: 'Das Beste aus beiden Welten, wenn die vier gut genug sind: Druck auf den QB und trotzdem volle Deckung hinten.',
     risk: 'Gewinnt keiner der vier sein Duell, hat der QB ewig Zeit. Dann findet er irgendwann einen freien Mann.',

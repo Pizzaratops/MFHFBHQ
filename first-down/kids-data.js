@@ -22,7 +22,7 @@ const KIDS_TEAMS = {
 const KIDS_CALLS = {
   run: { label: '🏃 Laufen', sub: { iz: 'Durch die Mitte', oz: 'Außen herum' } },
   pass: { label: '🎯 Werfen', sub: { quick: 'Ganz kurz', mid: 'Mittel weit', deep: 'Super weit' } },
-  trick: { label: '🎭 Trick', sub: { pa: 'Täuschen, dann werfen', screen: 'Hinter die Mauer' } },
+  trick: { label: '🎭 Trick', sub: { pa: 'Play-Action: so tun als ob, dann werfen', screen: 'Screen: hinter die Mauer' } },
 };
 const KIDS_LOOKS = {
   box: { t: 'Vorne stehen GANZ viele Verteidiger 😬', tip: 'Vorne ist alles voll. Hinten ist Platz: Werfen!' },
@@ -46,7 +46,7 @@ const KIDS_LEARN = [
   { t: 'Werfen 🎯', x: 'Beim Werfen laufen die Fänger los. Der QB sucht den, der am meisten Platz hat, und wirft ihm den Ball zu. Fängt er ihn, geht es weiter nach vorne!', demo: { o: 'quick', d: 'c2', target: 'best', dec: { type: 'comp', yac: 4 } } },
   { t: 'Die Verteidigung 🛡️', x: 'Die anderen wollen das verhindern. Sie halten den Läufer fest (das heißt Tackle) oder fangen den Ball selbst. Das ist eine Interception, dann haben sie den Ball!', demo: { o: 'mid', d: 'man', target: 'best', dec: { type: 'int' } } },
   { t: 'Alle stürmen los! 🐝', x: 'Manchmal rennen ganz viele Verteidiger auf den QB zu. Das heißt Blitz. Dann muss der Ball schnell weg, sonst wird der QB umgeworfen (ein Sack).', demo: { o: 'deep', d: 'blitz', dec: { type: 'sack' } } },
-  { t: 'Der Trick 🎭', x: 'Beim Täuschen tut der QB so, als würde er den Ball dem Läufer geben. Die Verteidiger rennen zum Läufer, und hinten wird es frei. Dann wirft er!', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 8 } } },
+  { t: 'Der Trick 🎭', x: 'Bei Play-Action tut der QB so, als würde er den Ball dem Läufer geben. Die Verteidiger rennen zum Läufer, und hinten wird es frei. Dann wirft er!', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 8 } } },
 ];
 
 // Brunos Trainingslager: 5 Level
@@ -64,7 +64,7 @@ const KIDS_LEVELS = [
     bruno: ['Die Blitz-Bienen stürmen ständig los! 🐝', 'Dann muss der Ball ganz schnell weg. Oder du machst den Trick hinter die Mauer: Die Stürmer rennen am Ball vorbei!'],
     drills: [{ o: 'quick', d: 'blitz' }, { o: 'quick', d: 'blitz' }, { o: 'mid', d: 'blitz' }] },
   { n: 5, title: 'Der große Trick', badge: '🏆', badgeName: 'Trick-Meister', opp: 'drachen', unlock: ['pa'],
-    bruno: ['Jetzt lernst du meinen Lieblings-Trick: Täuschen!', 'Tu so, als ob du läufst. Wenn vorne alle zum Läufer rennen, wirfst du nach hinten. Das klappt am besten, wenn vorne ganz viele stehen!'],
+    bruno: ['Jetzt lernst du meinen Lieblings-Trick: Play-Action!', 'Tu so, als ob du läufst. Wenn vorne alle zum Läufer rennen, wirfst du nach hinten. Das klappt am besten, wenn vorne ganz viele stehen!'],
     drills: [{ o: 'pa', d: 'box' }, { o: 'pa', d: 'box' }, { o: 'deep', d: 'box' }] },
 ];
 
@@ -78,5 +78,5 @@ const KIDS_QUIZ = [
   { q: 'Alle Verteidiger stürmen los (Blitz). Was hilft?', o: ['Ganz weit werfen und lange warten', 'Ganz schnell und kurz werfen', 'Den Ball verstecken'], a: 1, why: 'Bei einem Blitz muss der Ball schnell weg. Kurz werfen!' },
   { q: 'Wo musst du den Ball hinbringen?', o: ['In die Endzone', 'Zum Trainer', 'In die Mitte'], a: 0, why: 'Die Endzone ist die bunte Zone am Ende. Dort gibt es den Touchdown.' },
   { q: 'Wozu sind die starken Blocker vorne da?', o: ['Sie fangen den Ball', 'Sie machen den Weg frei', 'Sie zählen die Punkte'], a: 1, why: 'Die Blocker schieben die Verteidiger weg, damit Läufer und QB Platz haben.' },
-  { q: 'Was ist Täuschen (Play-Action)?', o: ['So tun, als ob man läuft, und dann werfen', 'Den Ball fallen lassen', 'Weglaufen'], a: 0, why: 'Die Verteidiger rennen zum Läufer, und hinten wird es frei!' },
+  { q: 'Was ist Play-Action?', o: ['So tun, als ob man läuft, und dann werfen', 'Den Ball fallen lassen', 'Weglaufen'], a: 0, why: 'Die Verteidiger rennen zum Läufer, und hinten wird es frei!' },
 ];

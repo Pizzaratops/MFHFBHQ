@@ -58,13 +58,13 @@
     mid: { node: 'o-pass-mid', kind: 'pass', name: 'Mittlerer Pass', short: 'Dig hinter die Linebacker', icon: '🎯' },
     deep: { node: 'o-pass-deep', kind: 'pass', name: 'Tiefer Pass', short: 'Post über den Safety, Big Play oder nichts', icon: '🚀' },
     screen: { node: 'o-pass-screen', kind: 'pass', name: 'Screen', short: 'Kurz zum HB, Blocker davor', icon: '🧱' },
-    pa: { node: 'o-pass-pa', kind: 'pass', name: 'Play-Action', short: 'Lauf antäuschen, dann werfen', icon: '🎭' },
+    pa: { node: 'o-pass-pa', kind: 'pass', name: 'Play-Action', short: 'Run-Fake, dann werfen', icon: '🎭' },
   };
   const DCALLS = {
-    box: { name: '8 in der Box', short: 'Lauf stoppen, nur 1 Safety tief', icon: '🧱', node: 'd-box' },
-    c2: { name: 'Cover 2', short: 'Raumdeckung, 2 Safeties tief, 4 Rusher', icon: '🕸️', node: 'd-zone' },
-    man: { name: 'Man Cover 1', short: 'Manndeckung, 1 Safety tief, 4 Rusher', icon: '🔒', node: 'd-man' },
-    blitz: { name: 'Blitz', short: '6 Rusher, Manndeckung dahinter', icon: '⚡', node: 'd-blitz' },
+    box: { name: '8 in der Box', short: 'Run stoppen, nur 1 Safety tief', icon: '🧱', node: 'd-box' },
+    c2: { name: 'Cover 2', short: 'Zone Coverage, 2 Safeties tief, 4 Rusher', icon: '🕸️', node: 'd-zone' },
+    man: { name: 'Man Cover 1', short: 'Man Coverage, 1 Safety tief, 4 Rusher', icon: '🔒', node: 'd-man' },
+    blitz: { name: 'Blitz', short: '6 Rusher, Man Coverage dahinter', icon: '⚡', node: 'd-blitz' },
   };
   // Erweitertes Playbook (playbook.js) übernehmen
   const PB = typeof FD_PLAYBOOK !== 'undefined' ? FD_PLAYBOOK : null;
@@ -138,7 +138,7 @@
       const deep = dKey === 'c0' ? [] : ['FS'];
       deep.forEach(id => { specs[id] = zone(C0, 16); specs[id].zone[2] = 18; });
       if (dKey === 'box') { specs.SS = { path: [[0, -1.2]] }; }
-      // Box: Lauf stoppen – nur die DBs decken, Linebacker attackieren die Lücken (TE/HB bleiben eher frei)
+      // Box: Run stoppen – nur die DBs decken, Linebacker attackieren die Lücken (TE/HB bleiben eher frei)
       const covers = (dKey === 'box' ? ['NB'] : ['NB', 'SS', 'LB3', 'LB2', 'LB1', 'FS']).filter(id => F[id] && !specs[id]);
       const todo = recv.filter(r => r !== outerL && r !== outerR).concat(backs.filter(b => dKey !== 'box'));
       todo.forEach(r => {
@@ -150,7 +150,7 @@
       covers.forEach(id => { specs[id] = id === 'FS' ? zone(C0, 15) : dKey === 'box' ? { path: [[0, -1.2]] } : zone(F[id][0], 6); });
       ['LB1', 'LB2', 'LB3', 'SS'].forEach(id => { if (F[id] && !specs[id]) specs[id] = { path: [[0, -1.2]] }; });
     } else {
-      // Raumdeckung: Zonen sind feste Punkte auf dem Feld
+      // Zone Coverage: Zonen sind feste Punkte auf dem Feld
       const Z = {
         c2: { CB1: [9, 4], CB2: [44.3, 4], FS: [14, 17], SS: [39.3, 17], NB: [C0 + sx * 12, 6], LB1: [21, 7], LB2: [32, 7], LB3: [C0, 8] },
         c3: { CB1: [7, 17], CB2: [46.3, 17], FS: [C0, 19], SS: [C0 + sx * 13, 6], NB: [C0 - sx * 13, 6], LB1: [22, 7], LB2: [31, 7], LB3: [C0 - sx * 12, 6] },
@@ -242,7 +242,7 @@
     const defPre = (a, t) => {
       if (a.tr) return tpos(a.tr, t);
       if (a.spec.zone) {
-        // Raumdeckung mit Übergabe: zum Zonenpunkt fallen, Receiver in der Zone aufnehmen
+        // Zone Coverage mit Übergabe: zum Zonenpunkt fallen, Receiver in der Zone aufnehmen
         const [zx, zd, rx, deep, minD] = a.spec.zone, Z = [zx, zd];
         const base = lerp(a.start, Z, clamp(t / Math.max(0.6, dist(a.start, Z) / 6.5), 0, 1));
         const tr = Math.max(0, t - 0.35); let best = null, bd = 1e9;
@@ -299,7 +299,7 @@
       let f = 0.5, C = sPos(a, tp + f);
       for (let k = 0; k < 2; k++) { f = Math.max(0.35, dist(Pq, C) / 20); C = sPos(a, tp + f); }
       let sep = 99;
-      // Während der Ball fliegt, laufen Verteidiger zum Fangpunkt: Raumdecker sehen den QB und brechen schneller auf den Ball
+      // Während der Ball fliegt, laufen Verteidiger zum Fangpunkt: Zone-Verteidiger sehen den QB und brechen schneller auf den Ball
       defs.forEach(dd => { if (rusher(dd)) return; const brk = dd.spec && dd.spec.zone ? (dd.spec.zone[3] ? 2.4 : 1.5) * f : dd.spec && dd.spec.follow ? 0.2 * f : 0.8 * f; sep = Math.min(sep, Math.max(0, dist(defPre(dd, tp + f), C) - brk)); });
       return { id, lab: a.lab, C, flight: f, sep, depth: C[1] };
     });

@@ -35,7 +35,7 @@
       def: { run: -0.6, man: -0.04, lateSack: -0.03 },
       notes: {
         off: ['Jahmyr Gibbs führt die NFL bei Rushing Yards an.', 'Plan: früh laufen, dann Play-Action, keine Third-and-longs.', 'Gibbs ist auch Passziel (Screens, Checkdowns).'],
-        def: ['Seit Week 5 top gegen den Lauf: nur 75 Rushing Yards pro Spiel.', 'Viel Manndeckung, bei Blitzes 63,1 % (vorher 38,5 %).', 'Ohne Aidan Hutchinson fehlt der späte Druck.'],
+        def: ['Seit Week 5 top gegen den Lauf: nur 75 Rushing Yards pro Spiel.', 'Viel Man Coverage, bei Blitzes 63,1 % (vorher 38,5 %).', 'Ohne Aidan Hutchinson fehlt der späte Druck.'],
       },
     },
   };
@@ -81,10 +81,10 @@
   };
   // Warum hat der Call funktioniert (oder nicht)?
   const WHY = {
-    box: { run: 'Gegen 8 in der Box hat der Lauf kaum Platz: ein Verteidiger mehr, als Blocker da sind.', deep: 'Nur ein Safety tief: Genau dafür ist der tiefe Ball da (wie die Packers gegen Bagent, nur umgekehrt).', pa: 'Die Box beißt auf die Lauf-Täuschung an, dahinter ist Platz.', quick: 'Die Cornerbacks stehen allein: Ein schneller Pass ist sicher.', mid: 'Linebacker und Safety rücken vor, die Mitte dahinter wird frei.', screen: 'Viele Verteidiger vorne, aber ein Screen bringt den Ball schnell an ihnen vorbei.' },
-    c2: { run: 'Cover 2 lässt nur sechs Mann in der Box: gute Zeit zum Laufen.', deep: 'Zwei Safeties tief: Der lange Ball ist zugestellt.', mid: 'Der Dig landet zwischen Linebackern und Safeties, die klassische Lücke der Cover 2.', quick: 'Die Cornerbacks lauern kurz außen: Kurze Pässe bringen wenig.', screen: 'Die Defense schaut auf den Ball und tackelt sofort: wenig Raum.', pa: 'Die Safeties bleiben tief, die Täuschung bringt wenig.' },
-    man: { run: 'Die Verteidiger schauen auf ihre Männer: ordentlich Raum für den Lauf.', quick: 'Gegen Manndeckung muss der Receiver sein Duell gewinnen: Slants sind dafür gemacht.', deep: 'Eins gegen eins in der Tiefe: Wer schneller ist, gewinnt.', mid: 'Enge Deckung auf jeder Route: Der QB braucht Zeit, bis einer frei ist.', screen: 'Die Verteidiger laufen ihren Receivern hinterher, der HB hat ein wenig Platz.', pa: 'Die Manndecker achten auf ihre Receiver, nicht auf die Lauf-Täuschung.' },
-    blitz: { run: 'Blitzer stehen in den Lücken: Entweder bleibt der Lauf stecken oder er bricht durch.', quick: 'Hot Route: Der Ball ist weg, bevor der Blitz ankommt.', screen: 'Screen gegen Blitz: Die Verteidiger rennen am Ball vorbei, der perfekte Konter.', deep: 'Lange Route gegen Blitz: Der QB hat keine Zeit, aber wenn der Pass ankommt, ist niemand mehr hinten.', mid: 'Fünf Schritte zurück gegen sechs Rusher: kaum Zeit.', pa: 'Die Täuschung kostet Zeit, die der QB gegen einen Blitz nicht hat.' },
+    box: { run: 'Gegen 8 in der Box hat der Lauf kaum Platz: ein Verteidiger mehr, als Blocker da sind.', deep: 'Nur ein Safety tief: Genau dafür ist der tiefe Ball da (wie die Packers gegen Bagent, nur umgekehrt).', pa: 'Die Box beißt auf den Run-Fake an, dahinter ist Platz.', quick: 'Die Cornerbacks stehen allein: Ein schneller Pass ist sicher.', mid: 'Linebacker und Safety rücken vor, die Mitte dahinter wird frei.', screen: 'Viele Verteidiger vorne, aber ein Screen bringt den Ball schnell an ihnen vorbei.' },
+    c2: { run: 'Cover 2 lässt nur sechs Mann in der Box: gute Zeit zum Laufen.', deep: 'Zwei Safeties tief: Der lange Ball ist zugestellt.', mid: 'Der Dig landet zwischen Linebackern und Safeties, die klassische Lücke der Cover 2.', quick: 'Die Cornerbacks lauern kurz außen: Kurze Pässe bringen wenig.', screen: 'Die Defense schaut auf den Ball und tackelt sofort: wenig Raum.', pa: 'Die Safeties bleiben tief, der Fake bringt wenig.' },
+    man: { run: 'Die Verteidiger schauen auf ihre Männer: ordentlich Raum für den Lauf.', quick: 'Gegen Man Coverage muss der Receiver sein Duell gewinnen: Slants sind dafür gemacht.', deep: 'Eins gegen eins in der Tiefe: Wer schneller ist, gewinnt.', mid: 'Enge Deckung auf jeder Route: Der QB braucht Zeit, bis einer frei ist.', screen: 'Die Verteidiger laufen ihren Receivern hinterher, der HB hat ein wenig Platz.', pa: 'In Man Coverage achten die Verteidiger auf ihre Receiver, nicht auf den Run-Fake.' },
+    blitz: { run: 'Blitzer stehen in den Lücken: Entweder bleibt der Lauf stecken oder er bricht durch.', quick: 'Hot Route: Der Ball ist weg, bevor der Blitz ankommt.', screen: 'Screen gegen Blitz: Die Verteidiger rennen am Ball vorbei, der perfekte Konter.', deep: 'Lange Route gegen Blitz: Der QB hat keine Zeit, aber wenn der Pass ankommt, ist niemand mehr hinten.', mid: 'Fünf Schritte zurück gegen sechs Rusher: kaum Zeit.', pa: 'Der Fake kostet Zeit, die der QB gegen einen Blitz nicht hat.' },
   };
   const whyKey = o => OPLAYS[o].kind === 'run' ? 'run' : o;
   extendModel(MODEL, null);
@@ -196,7 +196,7 @@
     const st = G.st, before = Object.assign({}, st);
     st.plays++; G.stats[st.offTeam].plays++;
     let text = `${TEAMS[st.offTeam].name}: <b>${OPLAYS[o].name}</b> gegen <b>${DCALLS[d].name}</b> → `;
-    const why = (G.disguised ? 'Achtung, die Defense hat getäuscht: Sie zeigte etwas anderes, als sie gespielt hat. ' : '') + whyText(o, d);
+    const why = (G.disguised ? 'Achtung, Disguise: Die Defense zeigte etwas anderes, als sie gespielt hat. ' : '') + whyText(o, d);
     let end = null;
     if (sim.type === 'int') { text += '<b>Interception!</b>'; end = 'turnover'; }
     else if (sim.type === 'fumble') { text += `<b>Fumble!</b> Ballverlust nach ${sim.yards} Yards`; end = 'turnover'; }
@@ -284,7 +284,7 @@
   const LOOKS = {
     box: { title: '8 in der Box', desc: 'Ein Safety ist nach vorne gerückt, nur einer steht noch tief.', tip: 'Vorne viele Leute, hinten nur einer. Ein Lauf hat es schwer, hinter der Box ist Platz.' },
     c2: { title: '2 Safeties tief', desc: 'Beide Safeties stehen weit hinten, vorne nur sechs Mann.', tip: 'Tief ist es dicht, vorne dünn. Laufen oder in die Mitte zwischen die Reihen werfen.' },
-    man: { title: 'Cornerbacks eng am Mann', desc: 'Die Verteidiger stehen direkt vor ihren Receivern, ein Safety tief.', tip: 'Manndeckung: Jeder Receiver muss sein Duell gewinnen. Schnelle Routen oder ein Lauf helfen.' },
+    man: { title: 'Cornerbacks eng am Mann', desc: 'Die Verteidiger stehen direkt vor ihren Receivern, ein Safety tief.', tip: 'Man Coverage: Jeder Receiver muss sein Duell gewinnen. Schnelle Routen oder ein Lauf helfen.' },
     blitz: { title: 'Linebacker an der Line', desc: 'Linebacker und Nickelback stehen ganz vorne: Ein Blitz droht.', tip: 'Gleich kommen viele auf den QB. Der Ball muss schnell weg, ein Screen lässt sie ins Leere laufen.' },
   };
   function formationLook(o, st) {
@@ -374,7 +374,7 @@
       if (!G.sub) body = `<p class="g-q">Was tust du?</p><div class="g-cats">
           <button class="g-cat" data-cat="run"><b>🏃 Lauf</b><span>Ball an den HB</span></button>
           <button class="g-cat" data-cat="pass"><b>🎯 Pass</b><span>Kurz, mittel, tief, Screen</span></button>
-          <button class="g-cat" data-cat="pa"><b>🎭 Play-Action</b><span>Lauf antäuschen, werfen</span></button></div>`;
+          <button class="g-cat" data-cat="pa"><b>🎭 Play-Action</b><span>Run-Fake, dann werfen</span></button></div>`;
       else body = `<p class="g-q">${G.sub === 'run' ? 'Welcher Lauf?' : G.sub === 'pa' ? 'Welche Play-Action?' : 'Welcher Pass?'} <button class="g-back" data-act="back">← zurück</button></p>
           <div class="g-calls">${({ run: ['iz', 'oz', 'power', 'iso', 'iz13', 'toss20', 'draw'], pass: ['quick', 'stick', 'mesh', 'mid', 'smash', 'flood', 'deep', 'verts', 'screen'], pa: ['pa', 'pa13'] }[G.sub]).filter(k => OPLAYS[k]).map(k => card(k, OPLAYS[k], 'o')).join('')}</div>`;
       p.innerHTML = `${lastLine}${head}${body}${replayBtn}`;
@@ -383,8 +383,8 @@
       const head = `<div class="g-look"><small>Du siehst</small><b>${F.title}</b><span>${F.desc}</span>${G.showTip ? `<em>💡 ${F.tip}</em>` : tipBtn}</div>`;
       let body;
       if (!G.sub) body = `<p class="g-q">Was tust du?</p><div class="g-cats">
-          <button class="g-cat" data-d="box"><b>🧱 Lauf stoppen</b><span>8 Mann in die Box</span></button>
-          <button class="g-cat" data-cat="cover"><b>🕸️ Pass verteidigen</b><span>Mann- oder Raumdeckung</span></button>
+          <button class="g-cat" data-d="box"><b>🧱 Run stoppen</b><span>8 Mann in die Box</span></button>
+          <button class="g-cat" data-cat="cover"><b>🕸️ Pass Defense</b><span>Man oder Zone Coverage</span></button>
           <button class="g-cat" data-cat="blitzes"><b>⚡ Blitz</b><span>Mehr Leute auf den QB</span></button></div>`;
       else body = `<p class="g-q">${G.sub === 'blitzes' ? 'Welcher Blitz?' : 'Welche Deckung?'} <button class="g-back" data-act="back">← zurück</button></p>
           <div class="g-calls">${(G.sub === 'blitzes' ? ['blitz', 'c0', 'fire'] : ['c2', 'c3', 'c4', 'man', 'press']).filter(k => DCALLS[k]).map(k => card(k, DCALLS[k], 'd')).join('')}</div>`;
@@ -479,8 +479,8 @@
       opts: ['Cover 2', '8 in der Box', 'Prevent: alle tief'], a: 1, play: ['c2', 'box'],
       why: 'Fullback, kurze Distanz: Fast sicher kommt ein Lauf. Mehr Verteidiger als Blocker in der Box ist die Antwort.' },
     { q: 'Du bist die Defense. 3rd & 12. Was ist das Wichtigste?', look: ['mid', 'c2'], side: 'def',
-      opts: ['Alles nach vorne, Lauf stoppen', 'Den Ball vor sich halten und vor der First-Down-Linie tackeln', 'Jeden Spieler blitzen'], a: 1,
-      why: 'Bei Third-and-long reicht der Defense ein Tackle vor der gelben Linie. Raumdeckung mit Safeties tief verhindert den großen Gewinn. Danach muss die Offense punten.' },
+      opts: ['Alles nach vorne, Run stoppen', 'Den Ball vor sich halten und vor der First-Down-Linie tackeln', 'Jeden Spieler blitzen'], a: 1,
+      why: 'Bei Third-and-long reicht der Defense ein Tackle vor der gelben Linie. Zone Coverage mit Safeties tief verhindert den großen Gewinn. Danach muss die Offense punten.' },
     { q: 'Wer darf keinen Vorwärtspass fangen?', opts: ['Der Tight End', 'Der Center', 'Der Halfback'], a: 1,
       why: 'Die fünf Offensive Linemen sind keine erlaubten Passempfänger. TE, HB, FB und WR dürfen fangen.' },
     { q: 'Was heißt „11 Personnel"?', opts: ['1 Running Back, 1 Tight End, also 3 Wide Receiver', '11 Spieler auf dem Feld', '1 Wide Receiver und 1 Tight End'], a: 0,

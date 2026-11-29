@@ -95,7 +95,7 @@ const FD_PLAYBOOK = {
       },
     },
     pa13: {
-      kind: 'pass', name: 'Play-Action Shot (13)', short: 'Lauf antäuschen, tiefer Post · 3 TE', icon: '🎭', node: 'o-pass-pa', base: 'pa', air: 18,
+      kind: 'pass', name: 'Play-Action Shot (13)', short: 'Run-Fake, tiefer Post · 3 TE', icon: '🎭', node: 'o-pass-pa', base: 'pa', air: 18,
       vs: { box: 0.08, c0: 0.08, press: 0.05, man: 0.03, c2: -0.05, c4: -0.06 },
       diagram: {
         off: 'h13', paths: Object.assign({}, OL_PA, {
@@ -129,7 +129,7 @@ const FD_PLAYBOOK = {
       },
     },
     draw: {
-      kind: 'run', name: 'Draw', short: 'Pass antäuschen, dann Lauf · gegen den Blitz', icon: '🪤', node: 'o-run-iz', base: 'iz',
+      kind: 'run', name: 'Draw', short: 'Pass-Fake, dann Run · gegen den Blitz', icon: '🪤', node: 'o-run-iz', base: 'iz',
       vs: { blitz: 1.6, c0: 2.2, fire: 1.2, c2: 0.4, c4: 0.3, box: -0.6 },
       diagram: {
         off: 'gun11', paths: {
@@ -148,7 +148,7 @@ const FD_PLAYBOOK = {
     c4: { name: 'Cover 4 (Quarters)', short: '4 Mann tief, kaum etwas geht lang', icon: '🧊', node: 'd-zone', mix: { c2: 0.8, box: 0.2 } },
     press: { name: 'Press Man', short: 'CBs direkt am Receiver, 1 Safety tief', icon: '🤜', node: 'd-man', mix: { man: 1 } },
     c0: { name: 'Cover 0 Blitz', short: '6 Rusher, keiner bleibt tief!', icon: '💣', node: 'd-blitz', mix: { blitz: 0.8, man: 0.2 } },
-    fire: { name: 'Fire Zone', short: 'Zone-Blitz: 5 Rusher, dahinter Raumdeckung', icon: '🔥', node: 'd-blitz', mix: { blitz: 0.5, c2: 0.5 } },
+    fire: { name: 'Fire Zone', short: 'Zone-Blitz: 5 Rusher, dahinter Zone Coverage', icon: '🔥', node: 'd-blitz', mix: { blitz: 0.5, c2: 0.5 } },
   },
   // Wie die neuen Defense-Calls die Grund-Plays zusätzlich verändern (nach dem Mischen)
   defMods: {
@@ -163,15 +163,15 @@ const FD_PLAYBOOK = {
     c3: { title: '1 Safety tief, CBs weit weg', desc: 'Ein Safety steht mittig tief, die Cornerbacks mit viel Abstand.', tip: 'Cover 3: Die Seiten-Etagen (Flood) und schnelle Pässe vor den CBs sind offen.' },
     c4: { title: '2 Safeties tief, CBs mit Abstand', desc: 'Vier Verteidiger stehen weit hinten, vorne nur sieben.', tip: 'Tief ist dicht: laufen oder kurz und mittel werfen.' },
     press: { title: 'Cornerbacks drücken direkt an der Line', desc: 'Die CBs stehen Nase an Nase mit den Receivern, ein Safety tief.', tip: 'Press: Wer am CB vorbeikommt, ist tief frei. Bunch-Formationen helfen gegen das Drücken.' },
-    c0: { title: 'Kein Safety tief!', desc: 'Alle stehen vorne, die Mitte hinten ist leer.', tip: 'Cover 0: Ein schneller Wurf oder eine tiefe Route gegen Manndeckung ohne Hilfe – oder ein Draw.' },
-    fire: { title: 'Blitz-Look, aber CBs weit weg', desc: 'Linebacker an der Line, die Cornerbacks halten aber Abstand.', tip: 'Fire Zone: Hinter den Blitzern steht Raumdeckung. Schnelle kurze Pässe sind gefährlich, Draw und Flood funktionieren.' },
+    c0: { title: 'Kein Safety tief!', desc: 'Alle stehen vorne, die Mitte hinten ist leer.', tip: 'Cover 0: Ein schneller Wurf oder eine tiefe Route gegen Man Coverage ohne Hilfe – oder ein Draw.' },
+    fire: { title: 'Blitz-Look, aber CBs weit weg', desc: 'Linebacker an der Line, die Cornerbacks halten aber Abstand.', tip: 'Fire Zone: Hinter den Blitzern steht Zone Coverage. Schnelle kurze Pässe sind gefährlich, Draw und Flood funktionieren.' },
   },
   why: {
-    c3: { run: 'Cover 3 bringt 7 Mann nach vorne: Laufen geht, ist aber kein Selbstläufer.', pass: 'Cover 3: Drei Mann tief, vier darunter. Die Seiten und die Lücken zwischen den Zonen sind offen.', deep: 'Drei tiefe Zonen gegen vier tiefe Routen: Einer ist meistens frei.', pa: 'Der eine Safety muss aufpassen, die Täuschung bringt etwas.', screen: 'Die Zonen-Verteidiger sehen den Screen kommen.' },
-    c4: { run: 'Quarters lässt nur 7 Mann vorne: gute Zeit für einen Lauf.', pass: 'Vier Mann tief: Kurze und mittlere Pässe sind der Weg.', deep: 'Gegen vier tiefe Verteidiger hat ein langer Ball kaum eine Chance.', pa: 'Die Safeties bleiben tief, die Täuschung bringt wenig.', screen: 'Viel Platz vorne, aber die Raumdeckung reagiert.' },
-    press: { run: 'Die CBs sind mit den Receivern beschäftigt: Platz für den Lauf.', pass: 'Press Man: Kurze Routen werden gestört, wer vorbeikommt, ist frei.', deep: 'Wer den Press schlägt, läuft dem CB davon: tiefe Routen sind die Antwort.', pa: 'Die Manndecker kleben an ihren Receivern, nicht am Lauf.', screen: 'Die Verteidiger laufen ihren Receivern hinterher.' },
-    c0: { run: 'Alle stürmen in die Lücken: entweder gar nichts oder ein langer Lauf.', pass: 'Cover 0: Der Ball muss schnell raus, dafür hat niemand Hilfe von hinten.', deep: 'Kein Safety tief: Gewinnt dein Receiver sein Duell, ist es ein Touchdown.', pa: 'Die Täuschung kostet Zeit, aber hinten ist alles offen.', screen: 'Screen gegen Cover 0: Alle rennen am Ball vorbei.' },
-    fire: { run: 'Die Blitzer stehen in den Lücken, aber der Draw nutzt ihren Schwung.', pass: 'Fire Zone: Hinter dem Blitz lauern Zonen-Verteidiger auf den schnellen Wurf.', deep: 'Drei Mann tief: Lange Bälle sind schwer, und der Druck kommt schnell.', pa: 'Die Täuschung kostet Zeit gegen den Blitz.', screen: 'Die fallenden Verteidiger stehen genau im Screen.' },
+    c3: { run: 'Cover 3 bringt 7 Mann nach vorne: Laufen geht, ist aber kein Selbstläufer.', pass: 'Cover 3: Drei Mann tief, vier darunter. Die Seiten und die Lücken zwischen den Zonen sind offen.', deep: 'Drei tiefe Zonen gegen vier tiefe Routen: Einer ist meistens frei.', pa: 'Der eine Safety muss aufpassen, der Fake bringt etwas.', screen: 'Die Zonen-Verteidiger sehen den Screen kommen.' },
+    c4: { run: 'Quarters lässt nur 7 Mann vorne: gute Zeit für einen Lauf.', pass: 'Vier Mann tief: Kurze und mittlere Pässe sind der Weg.', deep: 'Gegen vier tiefe Verteidiger hat ein langer Ball kaum eine Chance.', pa: 'Die Safeties bleiben tief, der Fake bringt wenig.', screen: 'Viel Platz vorne, aber die Zone Coverage reagiert.' },
+    press: { run: 'Die CBs sind mit den Receivern beschäftigt: Platz für den Lauf.', pass: 'Press Man: Kurze Routen werden gestört, wer vorbeikommt, ist frei.', deep: 'Wer den Press schlägt, läuft dem CB davon: tiefe Routen sind die Antwort.', pa: 'In Man Coverage kleben die Verteidiger an ihren Receivern, nicht am Run.', screen: 'Die Verteidiger laufen ihren Receivern hinterher.' },
+    c0: { run: 'Alle stürmen in die Lücken: entweder gar nichts oder ein langer Lauf.', pass: 'Cover 0: Der Ball muss schnell raus, dafür hat niemand Hilfe von hinten.', deep: 'Kein Safety tief: Gewinnt dein Receiver sein Duell, ist es ein Touchdown.', pa: 'Der Fake kostet Zeit, aber hinten ist alles offen.', screen: 'Screen gegen Cover 0: Alle rennen am Ball vorbei.' },
+    fire: { run: 'Die Blitzer stehen in den Lücken, aber der Draw nutzt ihren Schwung.', pass: 'Fire Zone: Hinter dem Blitz lauern Zonen-Verteidiger auf den schnellen Wurf.', deep: 'Drei Mann tief: Lange Bälle sind schwer, und der Druck kommt schnell.', pa: 'Der Fake kostet Zeit gegen den Blitz.', screen: 'Die fallenden Verteidiger stehen genau im Screen.' },
   },
 };
 if (typeof module !== 'undefined') module.exports = { FD_PLAYBOOK };

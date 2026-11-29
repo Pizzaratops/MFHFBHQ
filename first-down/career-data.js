@@ -18,11 +18,11 @@ const CAREER_TEAMS = {
   mammuts: { city: 'Steinbruch', name: 'Mammuts', emoji: '🦣', abbr: 'STB', jersey: '#6b4f3a', trim: '#e3c79a', helmet: '#3b2b20', stripe: '#e3c79a', pants: '#e3c79a', end: '#6b4f3a',
     style: 'Stellt fast immer viele Leute in die Box.', off: { iz: 2, power: 2, iso: 1, quick: 1 }, def: { box: 3, c2: 0.6, man: 0.8, blitz: 0.4 }, rating: 67 },
   kraken: { city: 'Küstenstadt', name: 'Kraken', emoji: '🐙', abbr: 'KÜS', jersey: '#0d7c86', trim: '#f2c14e', helmet: '#0d7c86', stripe: '#f2c14e', pants: '#f4f4f4', end: '#0d7c86',
-    style: 'Wechselt zwischen Cover 2 und Manndeckung.', off: { quick: 2, mid: 2, iz: 1.5, deep: 0.8 }, def: { box: 0.6, c2: 2, man: 1.6, blitz: 0.4 }, rating: 70 },
+    style: 'Wechselt zwischen Cover 2 und Man Coverage.', off: { quick: 2, mid: 2, iz: 1.5, deep: 0.8 }, def: { box: 0.6, c2: 2, man: 1.6, blitz: 0.4 }, rating: 70 },
   hornissen: { city: 'Nordwald', name: 'Hornissen', emoji: '🐝', abbr: 'NOR', jersey: '#f5c400', trim: '#141414', helmet: '#141414', stripe: '#f5c400', pants: '#141414', end: '#141414',
     style: 'Blitzt ständig.', off: { quick: 2, iz: 1.5, screen: 1, mid: 1 }, def: { box: 0.6, c2: 0.6, man: 1, blitz: 2.6 }, rating: 72 },
   yetis: { city: 'Eisental', name: 'Yetis', emoji: '❄️', abbr: 'EIS', jersey: '#e9f1f7', trim: '#3a6ea5', helmet: '#3a6ea5', stripe: '#e9f1f7', pants: '#3a6ea5', end: '#3a6ea5',
-    style: 'Harte Box und enge Manndeckung.', off: { power: 2, iso: 2, iz: 1, pa: 1 }, def: { box: 2.2, c2: 0.5, man: 2, blitz: 0.8 }, rating: 74 },
+    style: 'Harte Box und enge Man Coverage.', off: { power: 2, iso: 2, iz: 1, pa: 1 }, def: { box: 2.2, c2: 0.5, man: 2, blitz: 0.8 }, rating: 74 },
   skorpione: { city: 'Wüstental', name: 'Skorpione', emoji: '🦂', abbr: 'WÜS', jersey: '#c8752a', trim: '#2b2b2b', helmet: '#2b2b2b', stripe: '#c8752a', pants: '#e8d9b5', end: '#c8752a',
     style: 'Laufen, laufen, laufen.', off: { iz: 3, oz: 2, power: 2, iso: 1.5, pa: 1, quick: 0.8 }, def: { box: 1, c2: 1, man: 1, blitz: 1 }, rating: 76 },
   moewen: { city: 'Sturmhafen', name: 'Möwen', emoji: '🕊️', abbr: 'STU', jersey: '#1d3557', trim: '#f1faee', helmet: '#f1faee', stripe: '#1d3557', pants: '#f1faee', end: '#1d3557',
@@ -48,7 +48,7 @@ const CAREER_LAST = ['Brandt', 'Okafor', 'Keller', 'Yilmaz', 'Hartmann', 'Mensah
 // drills: read = Wer ist frei? / call = Was callst du gegen diesen Look? / dcall = Defense-Call
 const CAREER_WEEKS = [
   {
-    n: 1, title: 'Lauf oder Pass', opp: 'docker', unlock: ['iz', 'quick'], help: true, defense: false,
+    n: 1, title: 'Run oder Pass', opp: 'docker', unlock: ['iz', 'quick'], help: true, defense: false,
     goal: 'Verstehe die Downs und mache deine ersten Reads: Lücke beim Lauf, freier Mann beim Pass.',
     lesson: [
       { t: 'Vier Versuche für zehn Yards', x: 'Deine Offense hat vier {Down|Versuche}, um 10 {Yard|Yards} zu schaffen. Klappt es, gibt es wieder einen {1st & 10}. Klappt es nicht, wird im vierten Versuch meist gepuntet. Die blaue Linie ist die {Line of Scrimmage}, die gelbe die {First-Down-Linie}.', demo: { o: 'iz', d: 'c2', dec: { type: 'run', yards: 5 } }, more: 'o-start' },
@@ -59,7 +59,7 @@ const CAREER_WEEKS = [
     drills: [{ type: 'read', o: 'iz', d: 'box' }, { type: 'read', o: 'quick', d: 'c2' }, { type: 'read', o: 'quick', d: 'blitz' }],
   },
   {
-    n: 2, title: 'Zähl die Box', opp: 'mammuts', unlock: ['oz', 'mid', 'deep'], help: true, defense: false,
+    n: 2, title: 'Box Count', opp: 'mammuts', unlock: ['oz', 'mid', 'deep'], help: true, defense: false,
     goal: 'Schau vor dem Snap auf die Safeties: Wie viele stehen tief? Daraus folgt Lauf oder Pass.',
     lesson: [
       { t: '8 in der Box', x: 'Rückt ein {S|Safety} nach vorne, stehen acht Verteidiger in der {Box}, gegen nur sechs Blocker. Ein Lauf hat es dann sehr schwer.', demo: { o: 'iz', d: 'box', lane: 'best', dec: { type: 'run', yards: 1 } }, more: 'd-box' },
@@ -70,13 +70,13 @@ const CAREER_WEEKS = [
     drills: [{ type: 'call', look: 'box' }, { type: 'call', look: 'c2' }, { type: 'read', o: 'deep', d: 'box' }],
   },
   {
-    n: 3, title: 'Mann oder Raum?', opp: 'kraken', unlock: ['mesh', 'smash'], help: true, defense: false,
-    goal: 'Erkenne Manndeckung und Raumdeckung und finde den freien Mann.',
+    n: 3, title: 'Man oder Zone?', opp: 'kraken', unlock: ['mesh', 'smash'], help: true, defense: false,
+    goal: 'Erkenne Man und Zone Coverage und finde den offenen Receiver.',
     lesson: [
-      { t: 'Manndeckung', x: 'Bei {Man Coverage} folgt jeder Verteidiger seinem Receiver. Du erkennst sie vor dem Snap oft daran, dass die {CB|Cornerbacks} ganz eng vor den Receivern stehen. Wer sein Duell gewinnt, ist frei, und das ist jedes Mal ein anderer.', demo: { o: 'quick', d: 'man', target: 'best', dec: { type: 'comp', yac: 4 } }, more: 'd-man' },
-      { t: 'Raumdeckung', x: 'Bei {Zone Coverage} bewacht jeder einen Bereich. Zwischen den Bereichen gibt es Lücken. Ein {Dig} hinter den Linebackern landet oft genau dort.', demo: { o: 'mid', d: 'c2', target: 'best', dec: { type: 'comp', yac: 3 } }, more: 'd-zone' },
+      { t: 'Man Coverage', x: 'Bei {Man Coverage} folgt jeder Verteidiger seinem Receiver. Du erkennst sie vor dem Snap oft daran, dass die {CB|Cornerbacks} ganz eng vor den Receivern stehen. Wer sein Duell gewinnt, ist frei, und das ist jedes Mal ein anderer.', demo: { o: 'quick', d: 'man', target: 'best', dec: { type: 'comp', yac: 4 } }, more: 'd-man' },
+      { t: 'Zone Coverage', x: 'Bei {Zone Coverage} bewacht jeder einen Bereich. Zwischen den Bereichen gibt es Lücken. Ein {Dig} hinter den Linebackern landet oft genau dort.', demo: { o: 'mid', d: 'c2', target: 'best', dec: { type: 'comp', yac: 3 } }, more: 'd-zone' },
     ],
-    tip: 'Merksatz: Gegen Mann such den Gewinner. Gegen Raum such die Lücke.',
+    tip: 'Merksatz: Gegen Man such den Gewinner. Gegen Zone such die Lücke.',
     drills: [{ type: 'read', o: 'quick', d: 'man' }, { type: 'read', o: 'mid', d: 'c2' }, { type: 'read', o: 'mid', d: 'man' }],
   },
   {
@@ -91,11 +91,11 @@ const CAREER_WEEKS = [
     drills: [{ type: 'call', look: 'blitz' }, { type: 'read', o: 'quick', d: 'blitz' }, { type: 'call', look: 'man' }],
   },
   {
-    n: 5, title: 'Täuschen und Wucht', opp: 'yetis', unlock: ['pa', 'power', 'iso', 'iz13', 'pa13', 'toss20'], help: false, defense: false,
+    n: 5, title: 'Play-Action und Power', opp: 'yetis', unlock: ['pa', 'power', 'iso', 'iz13', 'pa13', 'toss20'], help: false, defense: false,
     goal: 'Play-Action gegen eine Box, die auf den Lauf wartet, und Power-Läufe bei kurzer Distanz.',
     lesson: [
-      { t: 'Play-Action', x: 'Der QB täuscht einen Handoff an. Die Linebacker machen einen Schritt nach vorne, und hinter ihnen wird es frei. Das klappt am besten, wenn die Defense den Lauf fürchtet, also gegen 8 in der Box.', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 5 } }, more: 'o-pass-pa' },
-      { t: 'Power und Iso', x: 'Bei 3rd & 1 brauchst du Wucht: Beim {Pull} zieht ein Guard auf die andere Seite und blockt vorneweg, beim Iso räumt der {FB} den Linebacker weg.', demo: { o: 'power', d: 'man', lane: 'best', dec: { type: 'run', yards: 4 } }, more: 'o-run-power' },
+      { t: 'Play-Action', x: 'Der QB macht einen Handoff-Fake. Die Linebacker machen einen Schritt nach vorne, und hinter ihnen wird es frei. Das klappt am besten, wenn die Defense den Lauf fürchtet, also gegen 8 in der Box.', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 5 } }, more: 'o-pass-pa' },
+      { t: 'Power und Iso', x: 'Bei 3rd & 1 brauchst du Power: Beim {Pull} zieht ein Guard auf die andere Seite und blockt vorneweg, beim Iso räumt der {FB} den Linebacker weg.', demo: { o: 'power', d: 'man', lane: 'best', dec: { type: 'run', yards: 4 } }, more: 'o-run-power' },
     ],
     tip: 'Merksatz: Die Box beißt an, dahinter ist Platz. Kurze Distanz = Power.',
     drills: [{ type: 'call', look: 'box' }, { type: 'read', o: 'pa', d: 'box' }, { type: 'call', look: 'c2', st: { down: 3, toGo: 1 } }],
@@ -105,10 +105,10 @@ const CAREER_WEEKS = [
     goal: 'Ab jetzt callst du auch die Defense. Lies Formation und Situation.',
     lesson: [
       { t: 'Was die Formation verrät', x: 'Kommt die Offense mit {FB|Fullback} in der I-Formation, wird meist gelaufen: Stell 8 in die Box. Aus der {Shotgun} mit drei Receivern kommt öfter ein Pass.', demo: { o: 'power', d: 'box', dec: { type: 'run', yards: 0 } }, more: 'd-start' },
-      { t: 'Pass verteidigen', x: 'Erwartest du einen Pass, wähle eine Deckung: {Cover 2} hält den Ball vor dir und verhindert lange Pässe, {Man Coverage} macht die schnellen Optionen zu.', demo: { o: 'deep', d: 'c2', dec: { type: 'inc' } }, more: 'd-coverage' },
+      { t: 'Pass Defense', x: 'Erwartest du einen Pass, wähle eine Deckung: {Cover 2} hält den Ball vor dir und verhindert lange Pässe, {Man Coverage} macht die schnellen Optionen zu.', demo: { o: 'deep', d: 'c2', dec: { type: 'inc' } }, more: 'd-coverage' },
       { t: 'Blitz als Waffe', x: 'Ein {Blitz} bringt schnellen Druck, aber gegen einen Screen oder Quick Pass bist du hinten dünn. Am besten bei langen Distanzen, wenn die Offense werfen muss.', demo: { o: 'mid', d: 'blitz', dec: { type: 'sack' } }, more: 'd-blitz' },
     ],
-    tip: 'Merksatz: Fullback und kurze Distanz = Lauf stoppen. Viele Yards nötig = Pass verteidigen.',
+    tip: 'Merksatz: Fullback und kurze Distanz = Run stoppen. Viele Yards nötig = Pass Defense.',
     drills: [{ type: 'dcall', o: 'iso', st: { down: 3, toGo: 1 } }, { type: 'dcall', o: 'mid', st: { down: 3, toGo: 9 } }, { type: 'dcall', o: 'iz', st: { down: 1, toGo: 10 } }],
   },
   {
@@ -125,7 +125,7 @@ const CAREER_WEEKS = [
     n: 8, title: 'Finale', opp: 'greifen', unlock: [], help: false, defense: true,
     goal: 'Alles, was du gelernt hast, gegen den Champion.',
     lesson: [
-      { t: 'Deine Checkliste', x: '1. Safeties zählen: einer tief = werfen, zwei tief = laufen. 2. Linebacker an der Line = Blitz: Ball schnell weg. 3. Cornerbacks eng = Manndeckung: such den Gewinner. 4. Beim Lauf die leere Lücke, beim Pass den Mann mit Platz. 5. Defense: Formation und Distanz lesen.', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 20 } } },
+      { t: 'Deine Checkliste', x: '1. Safeties zählen: einer tief = werfen, zwei tief = laufen. 2. Linebacker an der Line = Blitz: Ball schnell weg. 3. Cornerbacks eng = Man Coverage: such den Gewinner. 4. Beim Lauf die leere Lücke, beim Pass den Mann mit Platz. 5. Defense: Formation und Distanz lesen.', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 20 } } },
     ],
     tip: 'Merksatz: Erst schauen, dann callen, dann lesen.',
     drills: [{ type: 'call', look: 'blitz' }, { type: 'read', o: 'deep', d: 'c2' }, { type: 'dcall', o: 'power', st: { down: 2, toGo: 2 } }],

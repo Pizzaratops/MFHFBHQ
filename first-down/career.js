@@ -35,17 +35,17 @@
   extendModel(M, AIR);
   const EY = (o, d) => { const m = M[o][d]; if (OPLAYS[o].kind === 'run') return m.m + m.bp * 15; return (1 - m.sack) * (m.c * (AIR[o] + m.yac + m.bp * 15)) - m.sack * 7 - m.int * 15; };
   const WHY = {
-    box: { run: 'Gegen 8 in der Box hat der Lauf kaum Platz.', pass: 'Nur ein Safety tief: Hinter der Box ist Platz für Pässe.', pa: 'Die Box beißt auf die Lauf-Täuschung an.', screen: 'Der Screen bringt den Ball schnell an der vollen Box vorbei.' },
-    c2: { run: 'Cover 2 lässt nur sechs Mann in der Box: gute Zeit zum Laufen.', pass: 'Zwei Safeties tief: Lange Pässe sind schwer, die Lücke liegt in der Mitte.', pa: 'Die Safeties bleiben tief, die Täuschung bringt wenig.', screen: 'Die Raumdeckung sieht den Screen und tackelt sofort.' },
-    man: { run: 'Die Verteidiger schauen auf ihre Männer: Platz für den Lauf.', pass: 'Manndeckung: Wer sein Duell gewinnt, ist frei.', pa: 'Die Manndecker kleben an ihren Receivern, nicht am Lauf.', screen: 'Die Verteidiger laufen ihren Receivern hinterher.' },
-    blitz: { run: 'Blitzer stehen in den Lücken: hopp oder top.', pass: 'Gegen den Blitz muss der Ball schnell weg, lange Routen haben keine Zeit.', pa: 'Die Täuschung kostet Zeit, die du gegen einen Blitz nicht hast.', screen: 'Screen gegen Blitz: Die Verteidiger rennen am Ball vorbei.' },
+    box: { run: 'Gegen 8 in der Box hat der Lauf kaum Platz.', pass: 'Nur ein Safety tief: Hinter der Box ist Platz für Pässe.', pa: 'Die Box beißt auf den Run-Fake an.', screen: 'Der Screen bringt den Ball schnell an der vollen Box vorbei.' },
+    c2: { run: 'Cover 2 lässt nur sechs Mann in der Box: gute Zeit zum Laufen.', pass: 'Zwei Safeties tief: Lange Pässe sind schwer, die Lücke liegt in der Mitte.', pa: 'Die Safeties bleiben tief, der Fake bringt wenig.', screen: 'Die Zone Coverage sieht den Screen und tackelt sofort.' },
+    man: { run: 'Die Verteidiger schauen auf ihre Männer: Platz für den Lauf.', pass: 'Man Coverage: Wer sein Duell gewinnt, ist frei.', pa: 'In Man Coverage kleben die Verteidiger an ihren Receivern, nicht am Run.', screen: 'Die Verteidiger laufen ihren Receivern hinterher.' },
+    blitz: { run: 'Blitzer stehen in den Lücken: hopp oder top.', pass: 'Gegen den Blitz muss der Ball schnell weg, lange Routen haben keine Zeit.', pa: 'Der Fake kostet Zeit, die du gegen einen Blitz nicht hast.', screen: 'Screen gegen Blitz: Die Verteidiger rennen am Ball vorbei.' },
   };
   if (PB) Object.keys(PB.why).forEach(d => { WHY[d] = WHY[d] || PB.why[d]; });
   const whyOf = (o, d) => { const b = baseOf(o), k = OPLAYS[o].kind === 'run' ? 'run' : b === 'pa' ? 'pa' : b === 'screen' ? 'screen' : (b === 'deep' && WHY[d].deep) ? 'deep' : 'pass'; return WHY[d][k]; };
   const LOOKS = {
     box: { title: '8 in der Box', desc: 'Ein Safety ist nach vorne gerückt, nur einer steht tief.', tip: 'Vorne viele, hinten einer: werfen, Play-Action oder tief.' },
     c2: { title: '2 Safeties tief', desc: 'Beide Safeties stehen weit hinten, vorne nur sechs Mann.', tip: 'Tief ist zu, vorne ist dünn: laufen oder in die Mitte werfen.' },
-    man: { title: 'Cornerbacks eng am Mann', desc: 'Die Verteidiger stehen direkt vor ihren Receivern.', tip: 'Manndeckung: kurze Pässe mit schnellem Richtungswechsel oder laufen.' },
+    man: { title: 'Cornerbacks eng am Mann', desc: 'Die Verteidiger stehen direkt vor ihren Receivern.', tip: 'Man Coverage: kurze Pässe mit schnellem Richtungswechsel oder laufen.' },
     blitz: { title: 'Linebacker an der Line', desc: 'Linebacker und Nickelback stehen ganz vorne: Ein Blitz droht.', tip: 'Ball schnell weg: kurzer Pass oder Screen.' },
   };
   if (PB) Object.assign(LOOKS, PB.looks);
@@ -571,7 +571,7 @@
       if (!G.sub) body = `<p class="g-q">Was tust du?</p><div class="g-cats">
         <button class="g-cat" ${runs.length === 1 ? `data-o="${runs[0]}"` : 'data-cat="run"'}><b>🏃 Lauf</b><span>${runs.length === 1 ? OPLAYS[runs[0]].name : 'Ball an den HB'}</span></button>
         <button class="g-cat" ${passes.length === 1 ? `data-o="${passes[0]}"` : 'data-cat="pass"'}><b>🎯 Pass</b><span>${passes.length === 1 ? OPLAYS[passes[0]].name : 'Kurz bis tief'}</span></button>
-        ${pas.length ? `<button class="g-cat" ${pas.length === 1 ? `data-o="${pas[0]}"` : 'data-cat="pa"'}><b>🎭 Play-Action</b><span>Täuschen, werfen</span></button>` : ''}</div>`;
+        ${pas.length ? `<button class="g-cat" ${pas.length === 1 ? `data-o="${pas[0]}"` : 'data-cat="pa"'}><b>🎭 Play-Action</b><span>Fake, dann werfen</span></button>` : ''}</div>`;
       else body = `<p class="g-q">${G.sub === 'run' ? 'Welcher Lauf?' : G.sub === 'pa' ? 'Welche Play-Action?' : 'Welcher Pass?'} <button class="g-back" data-act="back">← zurück</button></p><div class="g-calls">${(G.sub === 'run' ? runs : G.sub === 'pa' ? pas : passes).map(k => `<button class="g-call" data-o="${k}"><b>${OPLAYS[k].icon} ${OPLAYS[k].name}</b><span>${OPLAYS[k].short}</span></button>`).join('')}</div>`;
       p.innerHTML = `${last}${head}${body}`;
     } else {
@@ -579,8 +579,8 @@
       const tip = i21 && s === 'short' ? 'Fullback plus kurze Distanz: fast sicher ein Lauf.' : s === 'long' ? 'Viele Yards nötig: wahrscheinlich ein Pass.' : i21 ? 'Mit Fullback wird meist gelaufen.' : 'Aus der Shotgun kommt öfter ein Pass.';
       const head = `<div class="g-look"><small>Du siehst</small><b>${formTxt(pd.o)}</b><span>${ordinal(st.down)} &amp; ${st.toGo} für ${esc(oppTeam(R.week).name)}.</span>${G.showTip ? `<em>💡 ${tip}</em>` : tipBtn}</div>`;
       const body = !G.sub ? `<p class="g-q">Was tust du?</p><div class="g-cats">
-        <button class="g-cat" data-d="box"><b>🧱 Lauf stoppen</b><span>8 in die Box</span></button>
-        <button class="g-cat" data-cat="cover"><b>🕸️ Pass verteidigen</b><span>Mann oder Raum</span></button>
+        <button class="g-cat" data-d="box"><b>🧱 Run stoppen</b><span>8 in die Box</span></button>
+        <button class="g-cat" data-cat="cover"><b>🕸️ Pass Defense</b><span>Man oder Zone</span></button>
         <button class="g-cat" data-cat="blitzes"><b>⚡ Blitz</b><span>Mehr Leute auf den QB</span></button></div>`
         : `<p class="g-q">${G.sub === 'blitzes' ? 'Welcher Blitz?' : 'Welche Deckung?'} <button class="g-back" data-act="back">← zurück</button></p><div class="g-calls">${(G.sub === 'blitzes' ? ['blitz', 'c0', 'fire'] : ['c2', 'c3', 'c4', 'man', 'press']).filter(k => DCALLS[k]).map(k => `<button class="g-call" data-d="${k}"><b>${DCALLS[k].icon} ${DCALLS[k].name}</b><span>${DCALLS[k].short}</span></button>`).join('')}</div>`;
       p.innerHTML = `${last}${head}${body}`;
@@ -600,7 +600,7 @@
   function offPlay(o) {
     const G = R.G, st = G.st, pd = G.pending, d = pd.d, seed = pd.seed, ctx = ctxOf();
     const my = offRatings(), oR = oppRatings(R.week);
-    G.phase = 'anim'; G.animMsg = `${OPLAYS[o].icon} ${OPLAYS[o].name} gegen ${DCALLS[d].icon} ${DCALLS[d].name}${pd.look !== d ? ' (getäuscht!)' : ''}`; G.fb = null; G.replay = null; G.goForIt = false; panel();
+    G.phase = 'anim'; G.animMsg = `${OPLAYS[o].icon} ${OPLAYS[o].name} gegen ${DCALLS[d].icon} ${DCALLS[d].name}${pd.look !== d ? ' (Disguise!)' : ''}`; G.fb = null; G.replay = null; G.goForIt = false; panel();
     AU('snap');
     if (sackRoll(o, d, my, oR)) { setPlaying(true); const sim = buildSim(o, d, { type: 'sack' }, st.yl, { seed }); R.V.play(sim, ctx, 0, null, () => applyPlay(o, d, sim, null, null)); return; }
     const ro = scoreRead(readOptions(o, d, seed), st);
@@ -649,7 +649,7 @@
     if (!asDef) {
       const plays = offPlays(R.week), best = Math.max(...plays.map(p => EY(p, d)));
       const good = EY(o, d) >= best - 1.0; G.total++; if (good) G.good++;
-      fb.push(`${good ? '✅' : '❌'} <b>Call:</b> ${whyOf(o, d)}${G.pending && G.pending.look !== d ? ' (Die Defense hatte getäuscht.)' : ''}`);
+      fb.push(`${good ? '✅' : '❌'} <b>Call:</b> ${whyOf(o, d)}${G.pending && G.pending.look !== d ? ' (Die Defense hat ihre Coverage verschleiert: Disguise.)' : ''}`);
       if (ro) {
         const okR = goodRead(ro, pick); G.total++; if (okR) G.good++;
         fb.push(`${okR ? '✅' : '❌'} <b>Read:</b> ${readFeedback(ro, pick, before)}`);
