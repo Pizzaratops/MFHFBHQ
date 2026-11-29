@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-11-29T22:03:21.529Z",
+  "generatedAt": "2026-11-29T23:52:58.686Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1849,7 +1849,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.4,
           "last3AvgPoints": 3.3,
-          "projPoints": 7.9
+          "projPoints": 7.8
         }
       ],
       "flaggedCount": 0
@@ -2731,7 +2731,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "NYG",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 5.8,
           "last3AvgPoints": 11,
@@ -4084,7 +4084,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.1,
-          "projPoints": 4.5
+          "projPoints": 4.4
         }
       ],
       "flaggedCount": 3
@@ -4250,7 +4250,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 7.6,
-          "projPoints": 7
+          "projPoints": 6.9
         },
         {
           "name": "Colby Parkinson",
