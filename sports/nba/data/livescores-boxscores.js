@@ -3863,9 +3863,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910048",
-      line: "Indiana Pacers @ Chicago Bulls (Halftime)",
+      line: "Indiana Pacers @ Chicago Bulls (7:07 - 4th)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "7:07 - 4th",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -3881,9 +3881,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910049",
-      line: "Oklahoma City Thunder @ Milwaukee Bucks (52.5 - 2nd)",
+      line: "Oklahoma City Thunder @ Milwaukee Bucks (5:58 - 4th)",
       completed: false,
-      statusText: "52.5 - 2nd",
+      statusText: "5:58 - 4th",
       away: {
         abbr: "OKC", name: "Oklahoma City Thunder", score: null,
         players: [
@@ -3899,9 +3899,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910050",
-      line: "Philadelphia 76ers @ Houston Rockets (0.0 - 1st)",
+      line: "Philadelphia 76ers @ Houston Rockets (5:15 - 3rd)",
       completed: false,
-      statusText: "0.0 - 1st",
+      statusText: "5:15 - 3rd",
       away: {
         abbr: "PHI", name: "Philadelphia 76ers", score: null,
         players: [

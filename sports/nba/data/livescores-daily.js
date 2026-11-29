@@ -6499,7 +6499,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-11-28": {
-      games: ["Orlando Magic 116 @ Washington Wizards 91 (Final)","Brooklyn Nets 118 @ Charlotte Hornets 116 (Final)","Indiana Pacers @ Chicago Bulls (Halftime)","Oklahoma City Thunder @ Milwaukee Bucks (52.5 - 2nd)","Philadelphia 76ers @ Houston Rockets (0.0 - 1st)"],
+      games: ["Orlando Magic 116 @ Washington Wizards 91 (Final)","Brooklyn Nets 118 @ Charlotte Hornets 116 (Final)","Indiana Pacers @ Chicago Bulls (7:07 - 4th)","Oklahoma City Thunder @ Milwaukee Bucks (5:58 - 4th)","Philadelphia 76ers @ Houston Rockets (5:15 - 3rd)"],
       leagueAvg: { fg: 47.1, ft: 78.1 },
       players: [
         { rank: 1, name: "Coby White", team: "CHA", min: 31, pts: 37, reb: 3, ast: 4, stl: 3, blk: 1, to: 1, tpm: 5, fgPct: 66.7, ftPct: 88.9, composite: 13.22, zScores: { pts: 2.973, reb: -0.293, ast: 0.583, stl: 3.45, blk: 0.788, tpm: 2.198, fgImpact: 2.152, ftImpact: 1.273, to: 0.092 } },
