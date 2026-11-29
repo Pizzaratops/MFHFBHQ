@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T20:01:02.779Z",
+  "updated": "2026-11-29T20:24:32.480Z",
   "players": {
     "Aday Mara": ["OKC","Out","GTD","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
@@ -37,7 +37,6 @@ const NBA_INJURIES = {
     "Gui Santos": ["GS","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-29"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-11-29","Foot",0,"2026-11-29"],
-    "Isaiah Stewart": ["MEM","Day-To-Day","GTD","2026-11-29","Hip",0,"2026-11-28"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Ja Morant": ["POR","Out","GTD","2026-11-29","Hamstring",0,"2026-11-29"],
     "Ja'Kobe Walter": ["TOR","Day-To-Day","GTD","2026-11-29","Quadriceps",0,"2026-11-29"],
@@ -64,7 +63,6 @@ const NBA_INJURIES = {
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Kasparas Jakucionis": ["MIL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-29"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-03","Knee",0,"2026-11-24"],
-    "Keldon Johnson": ["SA","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-28"],
     "Kevin Porter Jr.": ["ORL","Out","OUT","2026-12-02","Not Injury Related",0,"2026-11-29"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
