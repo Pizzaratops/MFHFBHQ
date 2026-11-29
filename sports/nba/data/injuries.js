@@ -1,12 +1,12 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-29T00:49:15.719Z",
+  "updated": "2026-11-29T01:01:01.345Z",
   "players": {
     "Aday Mara": ["OKC","Out","OUT","2026-11-30","Lower Leg",0,"2026-11-27"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-01","Concussion",0,"2026-11-28"],
-    "Anthony Black": ["ORL","Out","OUT","2026-11-29","Back",0,"2026-11-28"],
-    "Anthony Davis": ["WSH","Out","OUT","2026-11-30","Illness",0,"2026-11-28"],
+    "Anthony Black": ["ORL","Day-To-Day","GTD","2026-11-29","Back",0,"2026-11-29"],
+    "Anthony Davis": ["WSH","Out","GTD","2026-11-30","Illness",0,"2026-11-28"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -65,7 +65,7 @@ const NBA_INJURIES = {
     "Kasparas Jakucionis": ["MIL","Out","OUT","2026-11-30","Ankle",0,"2026-11-28"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-03","Knee",0,"2026-11-24"],
     "Keldon Johnson": ["SA","Day-To-Day","GTD","2026-11-29","Knee",0,"2026-11-28"],
-    "Kevin Porter Jr.": ["ORL","Out","OUT","2026-11-29","Not Injury Related",0,"2026-11-27"],
+    "Kevin Porter Jr.": ["ORL","Day-To-Day","GTD","2026-11-29","Not Injury Related",0,"2026-11-29"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","OUT","2026-11-30","Foot",0,"2026-11-28"],

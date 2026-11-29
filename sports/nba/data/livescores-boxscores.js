@@ -3828,9 +3828,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910047",
-      line: "Brooklyn Nets @ Charlotte Hornets (44.0 - 3rd)",
+      line: "Brooklyn Nets @ Charlotte Hornets (9:21 - 4th)",
       completed: false,
-      statusText: "44.0 - 3rd",
+      statusText: "9:21 - 4th",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [

@@ -6499,7 +6499,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-11-28": {
-      games: ["Orlando Magic 116 @ Washington Wizards 91 (Final)","Brooklyn Nets @ Charlotte Hornets (44.0 - 3rd)","Indiana Pacers @ Chicago Bulls (11/28 - 8:00 PM EST)","Oklahoma City Thunder @ Milwaukee Bucks (11/28 - 8:00 PM EST)","Philadelphia 76ers @ Houston Rockets (11/28 - 8:30 PM EST)"],
+      games: ["Orlando Magic 116 @ Washington Wizards 91 (Final)","Brooklyn Nets @ Charlotte Hornets (9:21 - 4th)","Indiana Pacers @ Chicago Bulls (11/28 - 8:00 PM EST)","Oklahoma City Thunder @ Milwaukee Bucks (11/28 - 8:00 PM EST)","Philadelphia 76ers @ Houston Rockets (11/28 - 8:30 PM EST)"],
       leagueAvg: { fg: 43.6, ft: 79.5 },
       players: [
         { rank: 1, name: "Tristan da Silva", team: "ORL", min: 27, pts: 22, reb: 4, ast: 2, stl: 0, blk: 1, to: 1, tpm: 6, fgPct: 58.3, ftPct: 100, composite: 6.15, zScores: { pts: 1.706, reb: 0.044, ast: -0.16, stl: -0.661, blk: 0.611, tpm: 2.675, fgImpact: 1.317, ftImpact: 0.75, to: -0.132 } },
