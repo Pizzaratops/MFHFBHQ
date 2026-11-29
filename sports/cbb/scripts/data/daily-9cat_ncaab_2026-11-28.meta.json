@@ -2,8 +2,7 @@
   "league": "ncaab",
   "date": "2026-11-28",
   "games": [
-    "Louisville Cardinals @ Creighton Bluejays (12:54 - 2nd)",
-    "Loyola Marymount Lions @ UC San Diego Tritons (0:25 - 2nd)",
+    "Louisville Cardinals 96 @ Creighton Bluejays 69 (Final)",
     "Siena Saints 89 @ Seton Hall Pirates 92 (Final)",
     "St. Thomas Tommies 76 @ Princeton Tigers 77 (Final)",
     "Elon Phoenix 72 @ NC State Wolfpack 96 (Final)",
@@ -35,10 +34,11 @@
     "Utah Tech Trailblazers 52 @ Santa Clara Broncos 79 (Final)",
     "South Carolina State Bulldogs 53 @ Duquesne Dukes 79 (Final)",
     "Stonehill Skyhawks 51 @ Notre Dame Fighting Irish 70 (Final)",
-    "California Golden Bears 66 @ Minnesota Golden Gophers 54 (Final)"
+    "California Golden Bears 66 @ Minnesota Golden Gophers 54 (Final)",
+    "Loyola Marymount Lions 77 @ UC San Diego Tritons 84 (Final)"
   ],
   "leagueAvg": {
-    "fg": 47.1,
-    "ft": 69.4
+    "fg": 46.8,
+    "ft": 70
   }
 }
