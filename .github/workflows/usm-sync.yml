@@ -58,6 +58,9 @@ jobs:
             node leagues/usm/scripts/build-hindsight.js || echo "Perfekter Verlauf fehlgeschlagen (nicht kritisch)"
           fi
 
+      - name: Rollen-Abhängigkeiten (Spieler, deren Rolle an verletzten Mitspielern hängt)
+        run: node leagues/usm/scripts/build-roles.js || echo "Rollen fehlgeschlagen (nicht kritisch)"
+
       - name: Commit & Push falls geändert
         run: |
           git config user.name "mfhfb-hq-bot"

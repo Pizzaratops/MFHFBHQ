@@ -75,6 +75,8 @@
 .usm-tag.r { background: color-mix(in srgb, var(--league-accent2) 18%, transparent); color: var(--league-accent2); }
 .usm-tag.inj { background: #d9534f1f; color: #d9534f; }
 .usm-tag.q { background: #c8a0201f; color: #c8a020; }
+.usm-tag.role { background: #e0782a22; color: #e0782a; cursor: help; }
+.usm-tag.role.up { background: #3a9a5a22; color: #3a9a5a; }
 .usm-tag.est { background: var(--surface2); color: var(--muted); }
 
 .usm-trade { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }

@@ -221,8 +221,24 @@
     return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
   }
 
+  // Rollen-Abhängigkeiten (leagues/usm/scripts/build-roles.js): Spieler, deren aktuelle Rolle an einem
+  // verletzten oder gerade zurückgekehrten Mitspieler hängt.
+  let ROLES = new Map();
+  const roleKey = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.'’]/g, '').replace(/\s+(jr|sr|ii|iii|iv)$/i, '').toLowerCase().trim();
+  function roleTag(p) {
+    const l = ROLES.get(roleKey(p.short));
+    if (!l || !l.length) return '';
+    const txt = l.map(r => r.kind === 'out'
+      ? `${r.mate} fehlt${r.ret ? ' (zurück ~' + fmtDate(r.ret).slice(0, 6) + ')' : ''}: mit ihm ${f1(r.with.fpg)} FP/G (${f1(r.with.min)} min), ohne ihn ${f1(r.without.fpg)} FP/G (${f1(r.without.min)} min)`
+      : `${r.mate} ist zurück: ohne ihn ${f1(r.without.fpg)} FP/G (${f1(r.without.min)} min), mit ihm ${f1(r.with.fpg)} FP/G (${f1(r.with.min)} min)`).join(' · ');
+    // Risiko = aktuelle Rolle besser als die Rolle, die zu erwarten ist
+    const risk = l.some(r => r.kind === 'out' ? r.without.fpg > r.with.fpg : r.with.fpg < r.without.fpg);
+    return `<span class="usm-tag ${risk ? 'role' : 'role up'}" title="${e(txt)}">${risk ? 'Rolle ⚠' : 'Rolle ↑'}</span>`;
+  }
+
   function buildPool(data, st) {
     MFHFB.nba.init(data);
+    ROLES = new Map(Object.entries((data.USM_ROLES && data.USM_ROLES.players) || {}).map(([k, v]) => [roleKey(k), v]));
     const horizon = horizonOf(st);
     const snaps = allSnapshots(data, st);
     const cur = snaps[snaps.length - 1], prev = snaps.length > 1 ? snaps[snaps.length - 2] : null;
@@ -445,6 +461,7 @@
     if (p.rookie) t += '<span class="usm-tag r">R</span>';
     if (p.status) t += `<span class="usm-tag ${p.av <= 0.5 ? 'inj' : 'q'}">${e(p.status)}</span>`;
     if (p.src === 'none') t += '<span class="usm-tag est" title="Keine MFHFB-Projection (BBM/Hashtag) – zählt mit 0">ohne Proj.</span>';
+    t += roleTag(p);
     return t;
   }
   const head = (title, sub) => `<div class="page-head"><h1 class="page-title display">${title}</h1><div class="page-sub">${sub}</div></div>`;
@@ -456,7 +473,7 @@
     .filter(([k]) => k !== 'lock' || new Date() < LOCK_END)
     .map(([k, h]) => `<button type="button" class="seg-btn${horizonOf(st) === k ? ' active' : ''}" data-horizon="${k}">${h.label}</button>`).join('')}</div></div>`;
   const mountHorizon = (root, ctx) => root.querySelectorAll('[data-horizon]').forEach(b => b.addEventListener('click', () => { ctx.store.set('horizon', b.dataset.horizon); ctx.refresh(); }));
-  const DATA = ['usm-base', '?usm-snapshots', '?usm-schedule', '?sport:aliases', '?sport:live-projections', '?sport:projections-consensus', '?sport:injuries', '?sport:livescores-boxscores'];
+  const DATA = ['usm-base', '?usm-snapshots', '?usm-schedule', '?usm-roles', '?sport:aliases', '?sport:live-projections', '?sport:projections-consensus', '?sport:injuries', '?sport:livescores-boxscores'];
 
   // ======================= DRAFT & VALUE =======================
   MFHFB.pages.register({
@@ -773,7 +790,7 @@
         const gz = p => p.tgt == null ? -99 : p.gap, gza = p => p.tgt == null ? 99 : p.gap;
         l.sort((a, b) => s === 'd1' ? d1(b) - d1(a) : s === 'd1a' ? d1(a) - d1(b) : s === 'd0' ? d0(b) - d0(a) : s === 'gap' ? gz(b) - gz(a) : s === 'gapa' ? gza(a) - gza(b) : b.sal - a.sal);
         $('usmSalTbl').innerHTML = `<thead><tr><th>Spieler</th><th>Team</th><th>Pos</th><th class="num">Gehalt</th><th class="num">Vorwoche</th><th class="num">Δ Woche</th><th class="num">Start</th><th class="num">Δ Start</th><th class="num">GP</th><th class="num">FP/G real</th><th class="num">Ziel</th><th class="num">Δ Ziel</th><th class="num">FP/G proj</th></tr></thead><tbody>`
-          + l.slice(0, 200).map(p => `<tr><td class="strong usm-name">${e(p.short)}${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''}</td><td>${p.abbr}</td><td>${p.pos}</td>
+          + l.slice(0, 200).map(p => `<tr><td class="strong usm-name">${e(p.short)}${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''}${roleTag(p)}</td><td>${p.abbr}</td><td>${p.pos}</td>
             <td class="num">${f1(p.sal, 2)}</td><td class="num">${f1(p.prevSal, 2)}</td><td class="num">${dc(d1(p))}</td><td class="num">${f1(p.firstSal, 2)}</td><td class="num">${dc(d0(p))}</td>
             <td class="num">${p.gp || '–'}</td><td class="num">${p.fpgAct ? f1(p.fpgAct) : '–'}</td><td class="num"${p.dem ? ` title="Formel ${f1(p.tgtF, 2)} ${p.dem > 0 ? '+' : ''}${f1(p.dem, 2)} Nachfrage (${p.dem > 0 ? 'Massenkauf erwartet' : 'Massenverkauf erwartet'})"` : ''}>${p.tgt == null ? '–' : f1(p.tgt, 2) + (p.dem ? (p.dem > 0 ? '↑' : '↓') : '')}</td><td class="num">${p.tgt == null ? '–' : p.frozen ? `<span class="muted" title="Am nächsten Update noch unter ${MIN_GAMES} Spielen: Gehalt bleibt vorerst">${p.gap > 0 ? '+' : ''}${f1(p.gap, 2)}*</span>` : dc(p.gap)}</td><td class="num">${f1(p.fpg)}</td></tr>`).join('') + '</tbody>';
       }
