@@ -2004,7 +2004,7 @@ const FROZEN_WEEKS_2026 = {
   "1": {
    "bear-witch-project": {
     "act": 129.68,
-    "max": 133.3,
+    "max": 147.3,
     "est": true
    },
    "burrowhead-dancers": {
@@ -2019,7 +2019,7 @@ const FROZEN_WEEKS_2026 = {
    },
    "lion-cereals": {
     "act": 57.8,
-    "max": 57.8,
+    "max": 67.5,
     "est": true
    },
    "vice-city-crackheads": {
@@ -2081,7 +2081,7 @@ const FROZEN_WEEKS_2026 = {
    },
    "lion-cereals": {
     "act": 117.98,
-    "max": 120,
+    "max": 129.2,
     "est": true
    },
    "vice-city-crackheads": {
@@ -2126,5 +2126,5 @@ const FROZEN_WEEKS_2026 = {
    }
   }
  },
- "maxPfNote": "Max PF W1/W2 rekonstruiert (28.11.2026): Kader aus DRAFT_RESULTS_2026 plus Starter aus MATCHUP_SNAPSHOTS, Punkte aus playerWeeklyPoints. Waiver-Adds ohne Snapshot fehlen, Max PF eher zu niedrig; mindestens die echten Punkte."
+ "maxPfNote": "Max PF W1/W2 rekonstruiert (29.11.2026): Kader aus DRAFT_RESULTS_2026, ungedraftete Spieler mit Punkten dem Team aus den Snapshot-Startern bzw. ihrem heutigen Besitzer zugeordnet (Freiermuth, Mitchell, Vele -> Lion; Jaguars D/ST, A. Williams -> BWP; Strange -> Beastmode; Tucker -> Fred; Douglas -> Beermode; Bucs D/ST -> Lamartrix; K. Black -> Charged UP). Ohne Zuordnung: Bryce Young (W2 24,1), Mayer, Nailor, Brooks, Holani, Singletary, Darnold. Mindestens die echten Punkte."
 };
