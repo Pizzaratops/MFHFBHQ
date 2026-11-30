@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T16:01:07.056Z",
+  "updated": "2026-11-30T16:48:15.096Z",
   "players": {
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-01","Concussion",0,"2026-11-30"],
@@ -80,7 +80,7 @@ const NBA_INJURIES = {
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
     "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-01","Illness",0,"2026-11-30"],
-    "Rocco Zikarsky": ["MIN","Day-To-Day","GTD","2026-12-04","Ankle",0,"2026-11-29"],
+    "Rocco Zikarsky": ["MIN","Day-To-Day","GTD","2026-12-04","Ankle",0,"2026-11-30"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
