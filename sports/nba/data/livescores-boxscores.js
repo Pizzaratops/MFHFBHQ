@@ -4083,9 +4083,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910059",
-      line: "LA Clippers @ Golden State Warriors (52.2 - 1st)",
+      line: "LA Clippers @ Golden State Warriors (9:45 - 2nd)",
       completed: false,
-      statusText: "52.2 - 1st",
+      statusText: "9:45 - 2nd",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
