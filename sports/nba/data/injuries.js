@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T15:01:12.965Z",
+  "updated": "2026-11-30T16:01:07.056Z",
   "players": {
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-01","Concussion",0,"2026-11-30"],
@@ -36,7 +36,7 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
-    "Jalen Duren": ["DET","Out","GTD","2026-11-30","Hamstring",0,"2026-11-29"],
+    "Jalen Duren": ["DET","Out","GTD","2026-11-30","Hamstring",0,"2026-11-30"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
