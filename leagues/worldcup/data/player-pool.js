@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-11-30T11:02:50.952Z
+//  Stand: 2026-11-30T12:02:56.582Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -295,7 +295,7 @@ const WC_PLAYER_POOL = [
 ["07241","Dawson Garcia","(N/A)","SF","SF,PF,C,F,Flx","FA"],
 ["05uj3","DayRon Sharpe","BKN","C","C,Flx","T"],
 ["049kb","DeAaron Fox","SAS","PG","PG,SG,G,Flx","T"],
-["0529c","Dean Wade","PHI","PF","PF,F,Flx","T"],
+["0529c","Dean Wade","PHI","PF","PF,F,Flx","FA"],
 ["049kd","Deandre Ayton","WAS","C","C,Flx","FA"],
 ["051ok","DeAndre Hunter","SAC","SF","SF,PF,F,Flx","T"],
 ["005l3","DeAndre Jordan","NOR","C","C,Flx","FA"],
