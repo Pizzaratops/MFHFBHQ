@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T19:39:40.968Z",
+  "updated": "2026-11-30T20:01:06.405Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-11-30","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -41,6 +41,7 @@ const NBA_INJURIES = {
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Crawford": ["HOU","Out","OUT","2026-12-01","Knee",0,"2026-11-30"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
+    "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-30"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamal Murray": ["DEN","Day-To-Day","GTD","2026-11-30","Rest",0,"2026-11-30"],
@@ -61,6 +62,7 @@ const NBA_INJURIES = {
     "Josh Hart": ["NY","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
+    "Kasparas Jakucionis": ["MIL","Out","OUT","2026-12-02","Ankle",0,"2026-11-30"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-11-24"],
     "Keldon Johnson": ["SA","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-30"],
     "Kevin Huerter": ["DET","Day-To-Day","GTD","2026-11-30","Calf",0,"2026-11-30"],
