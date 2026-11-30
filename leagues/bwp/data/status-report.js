@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-11-30T00:03:24.098Z",
+  "generatedAt": "2026-11-30T02:03:24.986Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1028,9 +1028,9 @@ const STATUS_REPORT_DATA = {
           "name": "Brock Bowers",
           "pos": "TE",
           "nfl": "LV",
-          "isStarter": true,
+          "isStarter": false,
           "status": "O",
-          "flag": true,
+          "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 13.1,
           "projPoints": null
@@ -1234,7 +1234,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 8.4
         }
       ],
-      "flaggedCount": 1
+      "flaggedCount": 0
     },
     {
       "id": "beyaz-sleeper-1318211269970399232",
