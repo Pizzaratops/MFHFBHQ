@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T20:01:06.405Z",
+  "updated": "2026-11-30T20:29:26.227Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-11-30","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -39,6 +39,7 @@ const NBA_INJURIES = {
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
+    "Herbert Jones": ["NO","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Isaiah Crawford": ["HOU","Out","OUT","2026-12-01","Knee",0,"2026-11-30"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-30"],
@@ -102,13 +103,14 @@ const NBA_INJURIES = {
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobi Lawal": ["DAL","Out","OUT","2026-12-02","Groin",0,"2026-11-29"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-04","Calf",0,"2026-11-29"],
+    "Trey Murphy III": ["NO","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-03","Hip",0,"2026-11-23"],
     "Victor Wembanyama": ["SA","Out","OUT","2026-12-02","Back",0,"2026-11-30"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
     "Yanic Konan Niederhauser": ["LAC","Day-To-Day","GTD","2026-12-01","Toe",0,"2026-11-30"],
+    "Yves Missi": ["NO","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Zach Edey": ["MEM","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
-    "Zach LaVine": ["SAC","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-30"],
-    "Zion Williamson": ["NO","Day-To-Day","GTD","2026-11-30","Thigh",0,"2026-11-30"]
+    "Zach LaVine": ["SAC","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-30"]
   }
 };
