@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T18:55:44.354Z",
+  "updated": "2026-11-30T19:01:08.246Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-11-30","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -23,7 +23,7 @@ const NBA_INJURIES = {
     "Christian Braun": ["DEN","Day-To-Day","GTD","2026-11-30","Illness",0,"2026-11-30"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
-    "Daniel Gafford": ["DAL","Day-To-Day","GTD","2026-11-30","Shoulder",0,"2026-11-29"],
+    "Daniel Gafford": ["DAL","Day-To-Day","GTD","2026-11-30","Shoulder",0,"2026-11-30"],
     "Dean Wade": ["PHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
     "DeMar DeRozan": ["DEN","Day-To-Day","GTD","2026-11-30","Back",0,"2026-11-30"],
@@ -55,7 +55,7 @@ const NBA_INJURIES = {
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-11-28"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-06","Knee",0,"2026-11-29"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
-    "Josh Giddey": ["CHI","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-29"],
+    "Josh Giddey": ["CHI","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
     "Josh Hart": ["NY","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
@@ -78,7 +78,7 @@ const NBA_INJURIES = {
     "Nikola Topic": ["OKC","Out","OUT","2026-12-13","Hip",0,"2026-11-27"],
     "Noah Penda": ["ORL","Out","OUT","2026-12-06","Hamstring",0,"2026-11-29"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
-    "Norman Powell": ["CHI","Out","GTD","2026-12-01","Hamstring",0,"2026-11-28"],
+    "Norman Powell": ["CHI","Out","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Paul Reed": ["DET","Day-To-Day","GTD","2026-11-30","Wrist",0,"2026-11-30"],
     "Quenton Jackson": ["IND","Day-To-Day","GTD","2026-12-01","Personal",0,"2026-11-29"],
