@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T23:01:05.778Z",
+  "updated": "2026-11-30T23:16:08.090Z",
   "players": {
     "Aaron Gordon": ["DEN","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -25,7 +25,7 @@ const NBA_INJURIES = {
     "Christian Braun": ["DEN","Out","OUT","2026-12-02","Illness",0,"2026-11-30"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
-    "Daniel Gafford": ["DAL","Day-To-Day","GTD","2026-11-30","Shoulder",0,"2026-11-30"],
+    "Daniel Gafford": ["DAL","Day-To-Day","","","",0,"2026-11-30"],
     "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
