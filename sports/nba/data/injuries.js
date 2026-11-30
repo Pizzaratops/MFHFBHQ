@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T16:48:15.096Z",
+  "updated": "2026-11-30T17:01:11.701Z",
   "players": {
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-01","Concussion",0,"2026-11-30"],
@@ -76,7 +76,6 @@ const NBA_INJURIES = {
     "Norman Powell": ["CHI","Out","GTD","2026-12-01","Hamstring",0,"2026-11-28"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Quenton Jackson": ["IND","Day-To-Day","GTD","2026-12-01","Personal",0,"2026-11-29"],
-    "Reece Beekman": ["WSH","Out","OUT","2026-12-03","Shoulder",0,"2026-11-02"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
     "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-01","Illness",0,"2026-11-30"],
