@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T14:01:14.421Z",
+  "updated": "2026-11-30T15:01:12.965Z",
   "players": {
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-01","Concussion",0,"2026-11-30"],
@@ -66,7 +66,7 @@ const NBA_INJURIES = {
     "Maxime Raynaud": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-25"],
     "Mitchell Robinson": ["BOS","Out","GTD","2026-11-30","Illness",0,"2026-11-29"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-02","Knee",0,"2026-11-29"],
-    "Moses Moody": ["GS","Out","OUT","2026-12-14","Knee",0,"2026-10-16"],
+    "Moses Moody": ["GS","Out","OUT","2026-12-07","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
     "Myles Turner": ["MIL","Out","OUT","2026-12-02","Knee",0,"2026-11-29"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2026-12-15","Back",0,"2026-11-29"],
