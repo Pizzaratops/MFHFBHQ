@@ -9,7 +9,7 @@
 // ============================================================
 const NBA_POWER_RANKINGS = {
   "season": 2027,
-  "generatedAt": "2026-11-29T17:07:32.297Z",
+  "generatedAt": "2026-11-30T01:53:35.385Z",
   "weeks": [
     {
       "matchupPeriodId": 1,
