@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-11-30T12:01:26.249Z",
+  "generatedAt": "2026-11-30T13:01:50.777Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 21 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -133,7 +133,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 78.4,
         "stl": 25.48,
         "blk": 12.26,
-        "tpm": 45,
+        "tpm": 44.9,
         "to": 38.7,
         "fgPct": 45.4,
         "ftPct": 78.7
@@ -164,7 +164,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 86.9,
         "stl": 24.1,
         "blk": 13.4,
-        "tpm": 46.9,
+        "tpm": 47,
         "to": 45.1,
         "fgPct": 46,
         "ftPct": 81.7
@@ -228,7 +228,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 14.85,
         "tpm": 35.9,
         "to": 35.4,
-        "fgPct": 46.8,
+        "fgPct": 46.7,
         "ftPct": 76.2
       },
       "rank": {
@@ -271,7 +271,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 6,
         "blk": 1,
         "tpm": 9,
-        "fgPct": 3,
+        "fgPct": 4,
         "ftPct": 12,
         "to": 10
       },
@@ -294,7 +294,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 16.74,
         "tpm": 33.3,
         "to": 41,
-        "fgPct": 47.7,
+        "fgPct": 47.8,
         "ftPct": 76.7
       },
       "rank": {
@@ -323,9 +323,9 @@ const FANTASY_POWER_SCORE = {
         "ast": 65.5,
         "stl": 22.57,
         "blk": 11.87,
-        "tpm": 30.4,
+        "tpm": 30.3,
         "to": 34.8,
-        "fgPct": 47.5,
+        "fgPct": 47.6,
         "ftPct": 78.4
       },
       "rank": {
@@ -335,7 +335,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 8,
         "blk": 10,
         "tpm": 11,
-        "fgPct": 4,
+        "fgPct": 3,
         "ftPct": 8,
         "to": 1
       },
@@ -385,7 +385,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 89.4,
         "stl": 24.61,
         "blk": 14.16,
-        "tpm": 37.9,
+        "tpm": 38,
         "to": 45.1,
         "fgPct": 46.7,
         "ftPct": 79.2
