@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-11-30T20:29:46.753Z",
+  "generatedAt": "2026-11-30T21:01:26.749Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 21 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -159,15 +159,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Leaveland Cavaliers",
       "owner": "Sven",
       "values": {
-        "pts": 377.1,
-        "reb": 131.1,
-        "ast": 86.9,
-        "stl": 24.1,
-        "blk": 13.4,
-        "tpm": 47,
-        "to": 45.1,
-        "fgPct": 46,
-        "ftPct": 81.7
+        "pts": 382.5,
+        "reb": 133.8,
+        "ast": 85.3,
+        "stl": 24.54,
+        "blk": 13.64,
+        "tpm": 47.9,
+        "to": 45,
+        "fgPct": 46.1,
+        "ftPct": 81.6
       },
       "rank": {
         "pts": 2,
