@@ -1,0 +1,96 @@
+{
+  "league": "ncaab",
+  "date": "2026-11-30",
+  "games": [
+    {
+      "id": "401920687",
+      "line": "Rider Broncs @ UConn Huskies (11/30 - 6:30 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 6:30 PM EST",
+      "away": {
+        "abbr": "RID",
+        "name": "Rider Broncs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UConn",
+        "name": "UConn Huskies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919034",
+      "line": "Southeast Missouri State Redhawks @ Wichita State Shockers (11/30 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 7:30 PM EST",
+      "away": {
+        "abbr": "SEMO",
+        "name": "Southeast Missouri State Redhawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "WichSt",
+        "name": "Wichita State Shockers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927383",
+      "line": "Washington State Cougars @ Murray State Racers (11/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "WaSt",
+        "name": "Washington State Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mur",
+        "name": "Murray State Racers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919737",
+      "line": "Chicago State Cougars @ Evansville Purple Aces (11/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "CHST",
+        "name": "Chicago State Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Evans",
+        "name": "Evansville Purple Aces",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921735",
+      "line": "Montana Grizzlies @ Arizona State Sun Devils (11/30 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 9:00 PM EST",
+      "away": {
+        "abbr": "MONT",
+        "name": "Montana Grizzlies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "AzSt",
+        "name": "Arizona State Sun Devils",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}

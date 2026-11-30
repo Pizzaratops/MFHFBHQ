@@ -2,8 +2,6 @@
   "league": "ncaab",
   "date": "2026-11-29",
   "games": [
-    "Norfolk State Spartans 59 @ Washington Huskies 68 (Final)",
-    "Incarnate Word Cardinals @ Grand Canyon Lopes (7:44 - 2nd)",
     "Queens University Royals 60 @ Houston Cougars 95 (Final)",
     "Memphis Tigers 70 @ Dayton Flyers 78 (Final)",
     "Loyola Chicago Ramblers 62 @ Massachusetts Minutemen 66 (Final)",
@@ -27,10 +25,12 @@
     "Nicholls Colonels 61 @ Texas State Bobcats 82 (Final)",
     "Lipscomb Bisons 71 @ Ohio State Buckeyes 93 (Final)",
     "South Dakota State Jackrabbits 79 @ Fresno State Bulldogs 81 (Final)",
-    "North Texas Mean Green 62 @ Drake Bulldogs 47 (Final)"
+    "North Texas Mean Green 62 @ Drake Bulldogs 47 (Final)",
+    "Norfolk State Spartans 59 @ Washington Huskies 68 (Final)",
+    "Incarnate Word Cardinals 71 @ Grand Canyon Lopes 91 (Final)"
   ],
   "leagueAvg": {
-    "fg": 47.1,
-    "ft": 71.5
+    "fg": 47.2,
+    "ft": 72.7
   }
 }
