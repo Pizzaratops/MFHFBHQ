@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T20:29:26.227Z",
+  "updated": "2026-11-30T21:01:06.101Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-11-30","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -11,7 +11,7 @@ const NBA_INJURIES = {
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bennedict Mathurin": ["NO","Out","GTD","2026-11-30","Foot",0,"2026-11-29"],
+    "Bennedict Mathurin": ["NO","Out","GTD","2026-11-30","Foot",0,"2026-11-30"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-06","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-29"],
@@ -73,6 +73,7 @@ const NBA_INJURIES = {
     "LaMelo Ball": ["MIN","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
     "LeBron James": ["PHI","Day-To-Day","GTD","2026-12-01","Back",0,"2026-11-30"],
+    "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Mitchell Robinson": ["BOS","Out","GTD","2026-11-30","Illness",0,"2026-11-30"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-02","Knee",0,"2026-11-29"],
@@ -83,7 +84,7 @@ const NBA_INJURIES = {
     "Nikola Topic": ["OKC","Out","OUT","2026-12-13","Hip",0,"2026-11-27"],
     "Noah Penda": ["ORL","Out","OUT","2026-12-06","Hamstring",0,"2026-11-29"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
-    "Norman Powell": ["CHI","Out","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
+    "Norman Powell": ["CHI","Out","OUT","2026-12-03","Hamstring",0,"2026-11-30"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Paul George": ["BOS","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
     "Paul Reed": ["DET","Day-To-Day","GTD","2026-11-30","Wrist",0,"2026-11-30"],
