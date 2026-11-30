@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-11-30T01:02:49.019Z
+//  Stand: 2026-11-30T02:02:47.706Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -180,7 +180,7 @@ const WC_PLAYER_POOL = [
 ["06yb4","Cameron Matthews","(N/A)","SF","SF,F,Flx","FA"],
 ["05xnj","Cameron McGriff","(N/A)","SF","SF,F,Flx","FA"],
 ["03r7e","Cameron Payne","(N/A)","PG","PG,G,Flx","FA"],
-["05uj1","Cameron Thomas","(N/A)","SG","SG,G,SF,F,Flx","FA"],
+["05uj1","Cameron Thomas","UTA","SG","SG,G,SF,F,Flx","FA"],
 ["042nf","Caris LeVert","MIL","SG","SG,G,SF,F,Flx","FA"],
 ["05ux5","Carlik Jones","(N/A)","PG","PG,G,Flx","FA"],
 ["051pd","Carsen Edwards","(N/A)","SG","SG,G,Flx","FA"],
@@ -939,7 +939,7 @@ const WC_PLAYER_POOL = [
 ["05wqi","Moses Wright","(N/A)","PF","PF,F,Flx","FA"],
 ["063u8","Mouhamadou Gueye","(N/A)","PF","PF,F,Flx","FA"],
 ["06ccz","Mouhamed Gueye","ATL","PF","PF,F,Flx","FA"],
-["07215","Moussa Cisse","(N/A)","C","C,Flx","FA"],
+["07215","Moussa Cisse","DAL","C","C,Flx","FA"],
 ["06226","Moussa Diabate","CHA","C","C,Flx","T"],
 ["05qsv","Myles Powell","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["03ad2","Myles Turner","MIL","C","C,Flx","T"],
