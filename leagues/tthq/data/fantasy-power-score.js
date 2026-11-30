@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-11-30T04:01:26.801Z",
+  "generatedAt": "2026-11-30T05:01:25.751Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 21 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -68,9 +68,9 @@ const FANTASY_POWER_SCORE = {
       "values": {
         "pts": 441.8,
         "reb": 162.8,
-        "ast": 106,
-        "stl": 28.39,
-        "blk": 19.02,
+        "ast": 106.1,
+        "stl": 28.41,
+        "blk": 19.04,
         "tpm": 41,
         "to": 55.3,
         "fgPct": 48,
@@ -82,7 +82,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 1,
         "stl": 1,
         "blk": 2,
-        "tpm": 3,
+        "tpm": 4,
         "fgPct": 1,
         "ftPct": 6,
         "to": 12
@@ -97,24 +97,24 @@ const FANTASY_POWER_SCORE = {
       "name": "Seagulls",
       "owner": "Möwe",
       "values": {
-        "pts": 328.9,
-        "reb": 120.7,
+        "pts": 329.2,
+        "reb": 120.9,
         "ast": 73.9,
-        "stl": 23.6,
-        "blk": 15,
-        "tpm": 41,
-        "to": 40.8,
-        "fgPct": 47,
+        "stl": 23.71,
+        "blk": 15.04,
+        "tpm": 41.1,
+        "to": 41,
+        "fgPct": 46.9,
         "ftPct": 78.5
       },
       "rank": {
         "pts": 6,
         "reb": 6,
         "ast": 7,
-        "stl": 6,
+        "stl": 5,
         "blk": 5,
-        "tpm": 4,
-        "fgPct": 5,
+        "tpm": 3,
+        "fgPct": 6,
         "ftPct": 7,
         "to": 7
       },
@@ -128,15 +128,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Neukoelln Hustlers",
       "owner": "Timo Xtremo",
       "values": {
-        "pts": 341.5,
-        "reb": 110.1,
+        "pts": 341.8,
+        "reb": 110,
         "ast": 78.4,
-        "stl": 25.44,
-        "blk": 12.29,
+        "stl": 25.48,
+        "blk": 12.26,
         "tpm": 45,
-        "to": 38.8,
+        "to": 38.7,
         "fgPct": 45.4,
-        "ftPct": 78.8
+        "ftPct": 78.7
       },
       "rank": {
         "pts": 4,
@@ -159,12 +159,12 @@ const FANTASY_POWER_SCORE = {
       "name": "Leaveland Cavaliers",
       "owner": "Sven",
       "values": {
-        "pts": 379,
-        "reb": 131.6,
-        "ast": 87.2,
-        "stl": 24.23,
-        "blk": 13.47,
-        "tpm": 47.2,
+        "pts": 377.1,
+        "reb": 131.1,
+        "ast": 86.9,
+        "stl": 24.1,
+        "blk": 13.4,
+        "tpm": 46.9,
         "to": 45.1,
         "fgPct": 46,
         "ftPct": 81.7
@@ -207,7 +207,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 11,
         "blk": 11,
         "tpm": 7,
-        "fgPct": 9,
+        "fgPct": 10,
         "ftPct": 2,
         "to": 3
       },
@@ -254,11 +254,11 @@ const FANTASY_POWER_SCORE = {
       "name": "Always Money In The BananaStand",
       "owner": "KraftPaket Knödel",
       "values": {
-        "pts": 338,
-        "reb": 147.3,
-        "ast": 83.2,
-        "stl": 23.65,
-        "blk": 19.05,
+        "pts": 338.4,
+        "reb": 147.4,
+        "ast": 83,
+        "stl": 23.57,
+        "blk": 19.06,
         "tpm": 33.6,
         "to": 45.1,
         "fgPct": 47.5,
@@ -268,10 +268,10 @@ const FANTASY_POWER_SCORE = {
         "pts": 5,
         "reb": 3,
         "ast": 4,
-        "stl": 5,
+        "stl": 6,
         "blk": 1,
         "tpm": 9,
-        "fgPct": 4,
+        "fgPct": 3,
         "ftPct": 12,
         "to": 10
       },
@@ -287,15 +287,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Kawhi So Serious",
       "owner": "Harald Peterson",
       "values": {
-        "pts": 316.6,
-        "reb": 147.4,
-        "ast": 77,
+        "pts": 316.5,
+        "reb": 147.6,
+        "ast": 76.9,
         "stl": 23.08,
         "blk": 16.74,
         "tpm": 33.3,
         "to": 41,
-        "fgPct": 47.8,
-        "ftPct": 76.6
+        "fgPct": 47.7,
+        "ftPct": 76.7
       },
       "rank": {
         "pts": 7,
@@ -318,14 +318,14 @@ const FANTASY_POWER_SCORE = {
       "name": "Cooking Show",
       "owner": "Stefan Estepham",
       "values": {
-        "pts": 293.5,
-        "reb": 107.5,
-        "ast": 65.3,
-        "stl": 22.55,
-        "blk": 11.85,
-        "tpm": 30.3,
-        "to": 34.7,
-        "fgPct": 47.6,
+        "pts": 294.1,
+        "reb": 107.7,
+        "ast": 65.5,
+        "stl": 22.57,
+        "blk": 11.87,
+        "tpm": 30.4,
+        "to": 34.8,
+        "fgPct": 47.5,
         "ftPct": 78.4
       },
       "rank": {
@@ -335,7 +335,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 8,
         "blk": 10,
         "tpm": 11,
-        "fgPct": 3,
+        "fgPct": 4,
         "ftPct": 8,
         "to": 1
       },
@@ -366,7 +366,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 9,
         "blk": 4,
         "tpm": 8,
-        "fgPct": 6,
+        "fgPct": 5,
         "ftPct": 9,
         "to": 5
       },
@@ -411,14 +411,14 @@ const FANTASY_POWER_SCORE = {
       "name": "Vancouver Curry-Wurst",
       "owner": "German Bratwurst",
       "values": {
-        "pts": 265.6,
-        "reb": 85.5,
-        "ast": 59.4,
-        "stl": 18.65,
+        "pts": 266.6,
+        "reb": 85.7,
+        "ast": 59.6,
+        "stl": 18.75,
         "blk": 9.56,
-        "tpm": 30.1,
+        "tpm": 30.3,
         "to": 34.9,
-        "fgPct": 46.3,
+        "fgPct": 46.4,
         "ftPct": 79.1
       },
       "rank": {
@@ -428,7 +428,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 12,
         "blk": 12,
         "tpm": 12,
-        "fgPct": 10,
+        "fgPct": 9,
         "ftPct": 4,
         "to": 2
       },
