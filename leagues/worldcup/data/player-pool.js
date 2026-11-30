@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-11-30T21:02:51.686Z
+//  Stand: 2026-11-30T22:02:54.322Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -1145,7 +1145,7 @@ const WC_PLAYER_POOL = [
 ["042n8","Taurean Prince","DET","SF","SG,G,SF,F,Flx","FA"],
 ["07atg","Taye Fields","(N/A)","G","PG,SG,G,Flx","FA"],
 ["06qf9","Taylor Funk","(N/A)","F","SF,PF,F,Flx","FA"],
-["06cc0","Taylor Hendricks","MEM","PF","SF,PF,C,F,Flx","T"],
+["06cc0","Taylor Hendricks","MEM","PF","SF,PF,C,F,Flx","FA"],
 ["06ho4","Taze Moore","(N/A)","SG","SG,G,Flx","FA"],
 ["051ps","Terance Mann","BKN","SG","PG,SG,G,SF,F,Flx","FA"],
 ["056aq","Terence Davis","(N/A)","SG","SG,G,Flx","FA"],
