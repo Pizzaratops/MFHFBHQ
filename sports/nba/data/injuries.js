@@ -1,10 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T21:11:25.781Z",
+  "updated": "2026-11-30T21:38:27.711Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-11-30","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
+    "Allen Graves": ["TOR","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-01","Concussion",0,"2026-11-30"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -75,6 +76,7 @@ const NBA_INJURIES = {
     "LeBron James": ["PHI","Day-To-Day","GTD","2026-12-01","Back",0,"2026-11-30"],
     "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
+    "Maxime Raynaud": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Mitchell Robinson": ["BOS","Out","GTD","2026-11-30","Illness",0,"2026-11-30"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-02","Knee",0,"2026-11-29"],
     "Moses Moody": ["GS","Out","OUT","2026-12-07","Knee",0,"2026-10-16"],
@@ -112,6 +114,6 @@ const NBA_INJURIES = {
     "Yanic Konan Niederhauser": ["LAC","Day-To-Day","GTD","2026-12-01","Toe",0,"2026-11-30"],
     "Yves Missi": ["NO","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Zach Edey": ["MEM","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
-    "Zach LaVine": ["SAC","Day-To-Day","OUT","2026-12-02","Knee",0,"2026-11-30"]
+    "Zach LaVine": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-30"]
   }
 };
