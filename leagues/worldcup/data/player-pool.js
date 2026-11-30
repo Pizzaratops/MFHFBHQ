@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-11-30T13:02:53.464Z
+//  Stand: 2026-11-30T14:02:57.387Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -791,7 +791,7 @@ const WC_PLAYER_POOL = [
 ["076wf","Kylan Boswell","CHA","PG","PG,G,Flx","FA"],
 ["052h3","Kyle Alexander","(N/A)","PF","PF,F,Flx","FA"],
 ["03aq3","Kyle Anderson","TOR","SF","SF,PF,F,Flx","FA"],
-["06mle","Kyle Filipowski","UTA","C","PF,C,F,Flx","T"],
+["06mle","Kyle Filipowski","UTA","C","PF,C,F,Flx","FA"],
 ["051pz","Kyle Guy","(N/A)","SG","SG,G,Flx","FA"],
 ["04ewr","Kyle Kuzma","MIL","PF","SF,PF,F,Flx","T"],
 ["06hpm","Kyle Mangas","(N/A)","PG","PG,G,Flx","FA"],
@@ -925,7 +925,7 @@ const WC_PLAYER_POOL = [
 ["0725c","Mitch Mascari","(N/A)","PG","PG,SG,G,Flx","FA"],
 ["04qsd","Mitchell Robinson","BOS","C","C,Flx","T"],
 ["051q2","Miye Oni","(N/A)","SG","SG,G,Flx","FA"],
-["049kf","Mo Bamba","UTA","C","C,Flx","T"],
+["049kf","Mo Bamba","UTA","C","C,Flx","WW"],
 ["06mo7","Mohamed Diarra","(N/A)","PF","PF,F,Flx","FA"],
 ["06v8h","Mohamed Diawara","NYK","SF","SF,F,Flx","FA"],
 ["07ark","Mohamed Wague","(N/A)","F","SF,PF,F,Flx","FA"],
@@ -1075,7 +1075,7 @@ const WC_PLAYER_POOL = [
 ["02xg9","Rudy Gobert","MIN","C","C,Flx","T"],
 ["051op","Rui Hachimura","LAC","PF","PF,F,Flx","T"],
 ["043un","Ryan Arcidiacono","(N/A)","PG","PG,G,Flx","FA"],
-["076tq","Ryan Conwell","MIA","SG","SG,G,Flx","T"],
+["076tq","Ryan Conwell","MIA","SG","SG,G,Flx","FA"],
 ["06mkk","Ryan Dunn","PHO","SF","SF,PF,F,Flx","FA"],
 ["06v80","Ryan Kalkbrenner","CHA","C","C,Flx","T"],
 ["06y3q","Ryan Nembhard","DEN","PG","PG,G,Flx","FA"],
