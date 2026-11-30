@@ -1,0 +1,132 @@
+{
+  "league": "nba",
+  "date": "2026-11-30",
+  "games": [
+    {
+      "id": "401910061",
+      "line": "Washington Wizards @ Charlotte Hornets (11/30 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 7:00 PM EST",
+      "away": {
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910062",
+      "line": "Denver Nuggets @ Detroit Pistons (11/30 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 7:00 PM EST",
+      "away": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910063",
+      "line": "Oklahoma City Thunder @ Brooklyn Nets (11/30 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 7:30 PM EST",
+      "away": {
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910064",
+      "line": "Los Angeles Lakers @ Houston Rockets (11/30 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 7:30 PM EST",
+      "away": {
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "HOU",
+        "name": "Houston Rockets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910065",
+      "line": "Boston Celtics @ Dallas Mavericks (11/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910066",
+      "line": "San Antonio Spurs @ Milwaukee Bucks (11/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910067",
+      "line": "New Orleans Pelicans @ Sacramento Kings (11/30 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "11/30 - 10:00 PM EST",
+      "away": {
+        "abbr": "NO",
+        "name": "New Orleans Pelicans",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
