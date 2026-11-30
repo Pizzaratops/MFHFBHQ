@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T17:23:05.261Z",
+  "updated": "2026-11-30T18:01:08.908Z",
   "players": {
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-01","Concussion",0,"2026-11-30"],
@@ -22,7 +22,7 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
     "Daniel Gafford": ["DAL","Day-To-Day","GTD","2026-11-30","Shoulder",0,"2026-11-29"],
-    "Dean Wade": ["PHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-29"],
+    "Dean Wade": ["PHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
     "Deni Avdija": ["POR","Day-To-Day","GTD","2026-12-01","Leg",0,"2026-11-30"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
@@ -32,7 +32,7 @@ const NBA_INJURIES = {
     "Duncan Robinson": ["DET","Out","GTD","2026-11-30","Quadriceps",0,"2026-11-30"],
     "Ebuka Okorie": ["DET","Out","OUT","2026-12-13","Oblique",0,"2026-11-24"],
     "Evan Mobley": ["CLE","Out","GTD","2026-12-01","Toe",0,"2026-11-16"],
-    "Felix Okpara": ["WSH","Suspension","OUT","2026-12-15","Suspension",0,"2026-11-29"],
+    "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
@@ -41,7 +41,7 @@ const NBA_INJURIES = {
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-04","Knee",0,"2026-10-05"],
-    "Jaylen Brown": ["PHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-29"],
+    "Jaylen Brown": ["PHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Jaylen Clark": ["MIN","Out","OUT","2026-12-10","Hamstring",0,"2026-11-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-02","Back",0,"2026-11-29"],
     "Jerami Grant": ["MEM","Out","OUT","2026-12-12","Calf",0,"2026-11-23"],
