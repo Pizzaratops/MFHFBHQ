@@ -3937,9 +3937,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910055",
-      line: "Orlando Magic @ Detroit Pistons (8:05 - 4th)",
+      line: "Orlando Magic @ Detroit Pistons (4:45 - 4th)",
       completed: false,
-      statusText: "8:05 - 4th",
+      statusText: "4:45 - 4th",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -3955,9 +3955,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910056",
-      line: "Atlanta Hawks @ New York Knicks (8:37 - 4th)",
+      line: "Atlanta Hawks @ New York Knicks (4:26 - 4th)",
       completed: false,
-      statusText: "8:37 - 4th",
+      statusText: "4:26 - 4th",
       away: {
         abbr: "ATL", name: "Atlanta Hawks", score: null,
         players: [
@@ -3973,9 +3973,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910057",
-      line: "Denver Nuggets @ Toronto Raptors (9:38 - 4th)",
+      line: "Denver Nuggets @ Toronto Raptors (7:55 - 4th)",
       completed: false,
-      statusText: "9:38 - 4th",
+      statusText: "7:55 - 4th",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
@@ -3991,9 +3991,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910058",
-      line: "New Orleans Pelicans @ Portland Trail Blazers (3:14 - 3rd)",
+      line: "New Orleans Pelicans @ Portland Trail Blazers (10:04 - 4th)",
       completed: false,
-      statusText: "3:14 - 3rd",
+      statusText: "10:04 - 4th",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
