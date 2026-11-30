@@ -128,7 +128,7 @@
             <th class="num">#</th><th>Team</th><th class="num">W-L-T</th>
             ${splitCols.map(([l, t]) => `<th class="num" title="${e(t)}">${l}</th>`).join('')}
             <th class="num">PF</th><th class="num">PA</th><th class="num">Diff</th>
-            ${mm ? '<th class="num" title="Perfekte Aufstellung: Bilanz, wenn jedes Team jede Woche optimal aufgestellt hätte (MaxPF gegen MaxPF des Gegners). Kleine Zahl: Siege echt minus Siege perfekt.">Perfekt</th><th class="num" title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs. Für die Draft-Reihenfolge aufsteigend sortieren (zweimal klicken).">MaxPF</th><th class="num" title="MaxPF pro Woche">Ø MaxPF</th><th class="num" title="Erzielte Punkte geteilt durch MaxPF">Eff.</th>' : ''}
+            ${mm ? '<th class="num" title="Perfekte Aufstellung: Bilanz, wenn jedes Team jede Woche optimal aufgestellt hätte (MaxPF gegen MaxPF des Gegners). Kleine Zahl: Siege echt minus Siege perfekt.">Perfekt</th><th class="num" title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Für die Draft-Reihenfolge laut Regelwerk, nicht für Tabelle und Playoffs. Für die Draft-Reihenfolge aufsteigend sortieren (zweimal klicken).">MaxPF</th><th class="num" title="MaxPF pro Woche">Ø MaxPF</th><th class="num" title="Erzielte Punkte geteilt durch MaxPF">Eff.</th>' : ''}
           </tr></thead>
           <tbody>
             ${rows.map((r, i) => {
@@ -150,7 +150,7 @@
           </tbody>
         </table>
       </div>
-      ${mm ? `<div class="explain">Spaltenköpfe anklicken zum Sortieren (zweiter Klick dreht die Richtung). <b>Perfekt</b> = Bilanz bei optimalen Aufstellungen auf beiden Seiten, grün: mehr Siege echt als perfekt. <b>MaxPF</b> = Punkte der bestmöglichen Aufstellung aus Startern und Bank, zählt nur für die Draft-Reihenfolge. Eff. = erzielte Punkte geteilt durch MaxPF.${e(missNote)}</div>` : ''}`;
+      ${mm ? `<div class="explain">Spaltenköpfe anklicken zum Sortieren (zweiter Klick dreht die Richtung). <b>Perfekt</b> = Bilanz bei optimalen Aufstellungen auf beiden Seiten, grün: mehr Siege echt als perfekt. <b>MaxPF</b> = Punkte der bestmöglichen Aufstellung aus Startern und Bank, zählt für die Draft-Reihenfolge laut Regelwerk. Eff. = erzielte Punkte geteilt durch MaxPF.${e(missNote)}</div>` : ''}`;
     },
     mount(root, ctx) {
       root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {

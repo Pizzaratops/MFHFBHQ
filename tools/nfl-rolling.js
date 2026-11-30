@@ -160,10 +160,10 @@
       : (model.byTeam[a.id][lastW] || {}).rank - (model.byTeam[b.id][lastW] || {}).rank);
     const jx = jumps(ctx, model, set.mode);
     const hot = jx.hot;
-    const sub = { roll3: 'Rang nach dem Punkteschnitt der letzten 3 Wochen (Formkurve) – nach jeder Woche', standings: 'Tabellenplatz nach jeder Woche (Siege, Tiebreak: Punkte)', points: 'Rang nach kumulierten Punkten nach jeder Woche', week: 'Rang nach den Punkten der jeweiligen Woche · Tabelle nach Ø-Wochenrang sortiert', maxpf: 'Rang nach kumuliertem MaxPF (bestmögliche Aufstellung) nach jeder Woche · zählt nur für die Draft-Reihenfolge' };
+    const sub = { roll3: 'Rang nach dem Punkteschnitt der letzten 3 Wochen (Formkurve) – nach jeder Woche', standings: 'Tabellenplatz nach jeder Woche (Siege, Tiebreak: Punkte)', points: 'Rang nach kumulierten Punkten nach jeder Woche', week: 'Rang nach den Punkten der jeweiligen Woche · Tabelle nach Ø-Wochenrang sortiert', maxpf: 'Rang nach kumuliertem MaxPF (bestmögliche Aufstellung) nach jeder Woche · zählt für die Draft-Reihenfolge laut Regelwerk' };
 
     const seg = [['roll3', 'Rolling Ø 3 Wochen'], ['week', 'Punkte der Woche'], ['points', 'Punkte kumuliert'], ['standings', 'Tabelle (W-L)']].concat(ctx.data.MAX_PF ? [['maxpf', 'MaxPF']] : []).map(([v, l]) =>
-      `<button type="button" class="seg-btn${set.mode === v ? ' active' : ''}" data-mode="${v}" aria-pressed="${set.mode === v}"${v === 'maxpf' ? ' title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Zählt nur für die Draft-Reihenfolge, nicht für Tabelle und Playoffs. Rang 1 = höchstes MaxPF."' : ''}>${l}</button>`).join('');
+      `<button type="button" class="seg-btn${set.mode === v ? ' active' : ''}" data-mode="${v}" aria-pressed="${set.mode === v}"${v === 'maxpf' ? ' title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Für die Draft-Reihenfolge laut Regelwerk, nicht für Tabelle und Playoffs. Rang 1 = höchstes MaxPF."' : ''}>${l}</button>`).join('');
 
     return `
       <div class="page-head">
