@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-11-30T21:03:31.051Z",
+  "generatedAt": "2026-11-30T22:03:22.978Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -476,7 +476,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "KC",
           "isStarter": false,
-          "status": "O",
+          "status": null,
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 12.1,
@@ -686,7 +686,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "KC",
           "isStarter": false,
-          "status": "O",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -1287,7 +1287,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.7,
           "last3AvgPoints": 5.7,
-          "projPoints": 2.7
+          "projPoints": 2.3
         },
         {
           "name": "Bhayshul Tuten",
@@ -2082,7 +2082,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.7,
           "last3AvgPoints": 3.9,
-          "projPoints": 9
+          "projPoints": 9.1
         },
         {
           "name": "Omarion Hampton",
