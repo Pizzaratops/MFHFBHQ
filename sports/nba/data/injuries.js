@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T23:16:08.090Z",
+  "updated": "2026-11-30T23:37:34.554Z",
   "players": {
     "Aaron Gordon": ["DEN","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -16,7 +16,7 @@ const NBA_INJURIES = {
     "Bradley Beal": ["LAC","Out","OUT","2026-12-06","Knee",0,"2026-10-15"],
     "Brandin Podziemski": ["GS","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-30"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
-    "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-11-30","Ankle",0,"2026-11-29"],
+    "Caleb Martin": ["DAL","Out","OUT","2026-12-02","Ankle",0,"2026-11-30"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-13","Hand",0,"2026-11-12"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
@@ -25,7 +25,6 @@ const NBA_INJURIES = {
     "Christian Braun": ["DEN","Out","OUT","2026-12-02","Illness",0,"2026-11-30"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
-    "Daniel Gafford": ["DAL","Day-To-Day","","","",0,"2026-11-30"],
     "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
@@ -81,7 +80,7 @@ const NBA_INJURIES = {
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Maxime Raynaud": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Mitchell Robinson": ["BOS","Out","GTD","2026-11-30","Illness",0,"2026-11-30"],
-    "Moritz Wagner": ["BKN","Out","OUT","2026-12-02","Knee",0,"2026-11-29"],
+    "Moritz Wagner": ["BKN","Out","OUT","2026-12-07","Knee",0,"2026-11-30"],
     "Moses Moody": ["GS","Out","OUT","2026-12-07","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
