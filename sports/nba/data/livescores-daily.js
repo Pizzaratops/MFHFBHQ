@@ -6611,7 +6611,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-11-29": {
-      games: ["Miami Heat 124 @ Cleveland Cavaliers 119 (Final)","Los Angeles Lakers 103 @ Memphis Grizzlies 95 (Final)","Boston Celtics 105 @ San Antonio Spurs 126 (Final)","Phoenix Suns 105 @ Utah Jazz 112 (Final)","Orlando Magic @ Detroit Pistons (3:39 - 3rd)","Atlanta Hawks @ New York Knicks (3:23 - 3rd)","Denver Nuggets @ Toronto Raptors (4:24 - 3rd)","New Orleans Pelicans @ Portland Trail Blazers (9:35 - 3rd)","LA Clippers @ Golden State Warriors (11/29 - 8:30 PM EST)","Minnesota Timberwolves @ Sacramento Kings (11/29 - 9:00 PM EST)"],
+      games: ["Miami Heat 124 @ Cleveland Cavaliers 119 (Final)","Los Angeles Lakers 103 @ Memphis Grizzlies 95 (Final)","Boston Celtics 105 @ San Antonio Spurs 126 (Final)","Phoenix Suns 105 @ Utah Jazz 112 (Final)","Orlando Magic @ Detroit Pistons (8:05 - 4th)","Atlanta Hawks @ New York Knicks (8:37 - 4th)","Denver Nuggets @ Toronto Raptors (9:38 - 4th)","New Orleans Pelicans @ Portland Trail Blazers (3:14 - 3rd)","LA Clippers @ Golden State Warriors (11/29 - 8:30 PM EST)","Minnesota Timberwolves @ Sacramento Kings (11/29 - 9:00 PM EST)"],
       leagueAvg: { fg: 46.2, ft: 78.3 },
       players: [
         { rank: 1, name: "Victor Wembanyama", team: "SA", min: 31, pts: 40, reb: 10, ast: 3, stl: 2, blk: 7, to: 1, tpm: 1, fgPct: 56.5, ftPct: 86.7, composite: 17.81, zScores: { pts: 3.317, reb: 1.836, ast: 0.173, stl: 1.279, blk: 7.252, tpm: -0.264, fgImpact: 1.869, ftImpact: 2.086, to: 0.261 } },
