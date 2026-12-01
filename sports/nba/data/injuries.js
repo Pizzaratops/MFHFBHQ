@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T18:01:16.356Z",
+  "updated": "2026-12-01T19:01:05.888Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-12-02","Rest",0,"2026-12-01"],
     "Aday Mara": ["OKC","Out","GTD","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -39,7 +39,7 @@ const NBA_INJURIES = {
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "Fred VanVleet": ["HOU","Day-To-Day","GTD","2026-12-01","Rest",0,"2026-12-01"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
-    "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-12-01","Lower Leg",0,"2026-11-30"],
+    "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-12-01","Lower Leg",0,"2026-12-01"],
     "Gui Santos": ["GS","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-30"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Herbert Jones": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-01"],
@@ -61,9 +61,9 @@ const NBA_INJURIES = {
     "Jock Landale": ["ATL","Out","OUT","2026-12-04","Toe",0,"2026-11-30"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-11-28"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-06","Knee",0,"2026-11-29"],
-    "Jordan Clarkson": ["NY","Day-To-Day","GTD","2026-12-01","Foot",0,"2026-12-01"],
+    "Jordan Clarkson": ["NY","Out","OUT","2026-12-02","Foot",0,"2026-12-01"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
-    "Josh Hart": ["NY","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
+    "Josh Hart": ["NY","Out","OUT","2026-12-02","Calf",0,"2026-12-01"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Kasparas Jakucionis": ["MIL","Out","GTD","2026-12-02","Ankle",0,"2026-11-30"],
@@ -82,6 +82,7 @@ const NBA_INJURIES = {
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2026-12-15","Back",0,"2026-11-30"],
+    "Nickeil Alexander-Walker": ["ATL","Day-To-Day","GTD","2026-12-01","Illness",0,"2026-12-01"],
     "Nikola Topic": ["OKC","Out","OUT","2026-12-13","Hip",0,"2026-11-27"],
     "Noah Penda": ["ORL","Out","OUT","2026-12-06","Hamstring",0,"2026-11-29"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
