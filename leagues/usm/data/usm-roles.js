@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-11-30T23:39:09.146Z",
+ "updated": "2026-12-01T00:20:01.924Z",
  "players": {
   "LaMelo Ball": [
    {
