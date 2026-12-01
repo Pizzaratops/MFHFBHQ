@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T06:01:05.346Z",
+  "updated": "2026-12-01T06:44:54.911Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-12-02","Rest",0,"2026-12-01"],
     "Aday Mara": ["OKC","Out","GTD","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -42,7 +42,7 @@ const NBA_INJURIES = {
     "Gui Santos": ["GS","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-30"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Herbert Jones": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-01"],
-    "Isaiah Crawford": ["HOU","Out","OUT","2026-12-01","Knee",0,"2026-11-30"],
+    "Isaiah Crawford": ["HOU","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-12-01"],
     "Isaiah Stewart": ["MEM","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-12-02","Ankle",0,"2026-12-01"],
