@@ -6824,7 +6824,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-11-30": {
-      games: ["Washington Wizards 103 @ Charlotte Hornets 115 (Final)","Denver Nuggets 99 @ Detroit Pistons 112 (Final)","Oklahoma City Thunder 109 @ Brooklyn Nets 101 (Final)","Los Angeles Lakers 105 @ Houston Rockets 110 (Final)","Boston Celtics 125 @ Dallas Mavericks 101 (Final)","San Antonio Spurs 125 @ Milwaukee Bucks 132 (Final)","New Orleans Pelicans @ Sacramento Kings (Halftime)"],
+      games: ["Washington Wizards 103 @ Charlotte Hornets 115 (Final)","Denver Nuggets 99 @ Detroit Pistons 112 (Final)","Oklahoma City Thunder 109 @ Brooklyn Nets 101 (Final)","Los Angeles Lakers 105 @ Houston Rockets 110 (Final)","Boston Celtics 125 @ Dallas Mavericks 101 (Final)","San Antonio Spurs 125 @ Milwaukee Bucks 132 (Final)","New Orleans Pelicans @ Sacramento Kings (6:08 - 3rd)"],
       leagueAvg: { fg: 47.9, ft: 75.6 },
       players: [
         { rank: 1, name: "Devin Vassell", team: "SA", min: 36, pts: 17, reb: 4, ast: 9, stl: 6, blk: 2, to: 1, tpm: 5, fgPct: 45.5, ftPct: 100, composite: 13.07, zScores: { pts: 0.769, reb: 0.01, ast: 2.314, stl: 4.9, blk: 2.177, tpm: 2.09, fgImpact: -0.198, ftImpact: 0.743, to: 0.266 } },
