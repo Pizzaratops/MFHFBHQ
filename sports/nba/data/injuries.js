@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T02:01:03.217Z",
+  "updated": "2026-12-01T02:59:57.182Z",
   "players": {
     "Aaron Gordon": ["DEN","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -12,7 +12,6 @@ const NBA_INJURIES = {
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bennedict Mathurin": ["NO","Out","GTD","2026-11-30","Foot",0,"2026-11-30"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-06","Knee",0,"2026-10-15"],
     "Brandin Podziemski": ["GS","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-30"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
