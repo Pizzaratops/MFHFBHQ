@@ -1,0 +1,15 @@
+{
+  "league": "ncaab",
+  "date": "2026-11-30",
+  "games": [
+    "Montana Grizzlies @ Arizona State Sun Devils (2:17 - 2nd)",
+    "Rider Broncs 49 @ UConn Huskies 103 (Final)",
+    "Southeast Missouri State Redhawks 70 @ Wichita State Shockers 97 (Final)",
+    "Washington State Cougars 72 @ Murray State Racers 76 (Final)",
+    "Chicago State Cougars 81 @ Evansville Purple Aces 85 (Final)"
+  ],
+  "leagueAvg": {
+    "fg": 50.8,
+    "ft": 71.7
+  }
+}
