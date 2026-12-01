@@ -6934,6 +6934,24 @@ const LIVESCORES_BOXSCORES = {
       }
     },
       {
+      id: "401925734",
+      line: "Mississippi Valley State Delta Devils @ Michigan Wolverines (12/1 - 7:00 PM EST)",
+      completed: false,
+      statusText: "12/1 - 7:00 PM EST",
+      away: {
+        abbr: "MVSU", name: "Mississippi Valley State Delta Devils", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Mich", name: "Michigan Wolverines", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
       id: "401921874",
       line: "Iowa Hawkeyes @ Purdue Boilermakers (12/1 - 7:00 PM EST)",
       completed: false,
@@ -7252,24 +7270,6 @@ const LIVESCORES_BOXSCORES = {
       },
       home: {
         abbr: "Brad", name: "Bradley Braves", score: null,
-        players: [
-
-        ]
-      }
-    },
-      {
-      id: "401925734",
-      line: "Mississippi Valley State Delta Devils @ Michigan Wolverines (12/1 - 8:00 PM EST)",
-      completed: false,
-      statusText: "12/1 - 8:00 PM EST",
-      away: {
-        abbr: "MVSU", name: "Mississippi Valley State Delta Devils", score: null,
-        players: [
-
-        ]
-      },
-      home: {
-        abbr: "Mich", name: "Michigan Wolverines", score: null,
         players: [
 
         ]
