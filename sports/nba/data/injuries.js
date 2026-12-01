@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T04:59:01.531Z",
+  "updated": "2026-12-01T05:43:47.682Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-12-02","Rest",0,"2026-12-01"],
     "Aday Mara": ["OKC","Out","GTD","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -114,6 +114,6 @@ const NBA_INJURIES = {
     "Yanic Konan Niederhauser": ["LAC","Day-To-Day","GTD","2026-12-01","Toe",0,"2026-12-01"],
     "Yves Missi": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-01"],
     "Zach Edey": ["MEM","Out","OUT","2026-12-02","Ankle",0,"2026-11-30"],
-    "Zach LaVine": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-30"]
+    "Zach LaVine": ["SAC","Out","GTD","2026-12-02","Knee",0,"2026-11-30"]
   }
 };
