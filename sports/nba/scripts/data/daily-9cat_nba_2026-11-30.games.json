@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401910061",
-      "line": "Washington Wizards @ Charlotte Hornets (11/30 - 7:00 PM EST)",
+      "line": "Washington Wizards @ Charlotte Hornets (6:59 - 1st)",
       "completed": false,
-      "statusText": "11/30 - 7:00 PM EST",
+      "statusText": "6:59 - 1st",
       "away": {
         "abbr": "WSH",
         "name": "Washington Wizards",
@@ -22,9 +22,9 @@
     },
     {
       "id": "401910062",
-      "line": "Denver Nuggets @ Detroit Pistons (11/30 - 7:00 PM EST)",
+      "line": "Denver Nuggets @ Detroit Pistons (6:50 - 1st)",
       "completed": false,
-      "statusText": "11/30 - 7:00 PM EST",
+      "statusText": "6:50 - 1st",
       "away": {
         "abbr": "DEN",
         "name": "Denver Nuggets",
