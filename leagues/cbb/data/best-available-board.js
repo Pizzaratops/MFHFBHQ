@@ -1,6 +1,6 @@
 // ============================================================
 //  BEST_AVAILABLE_BOARD — Dizzle CBB, AUTO-GENERIERT von
-//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-01T16:02:37.117Z
+//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-01T17:02:34.872Z
 // ============================================================
 
 const BEST_AVAILABLE_BOARD = [
@@ -2418,6 +2418,7 @@ const BEST_AVAILABLE_BOARD = [
   {"name":"Will Thengvall","nbaTeam":"Kan","pos":"G","cls":"Jr","experience":"veteran","minutesAvg":2.9,"projZ":-6.92,"projMin":2.9,"role":"Tiefe","compositeScore":-2.2,"signalsUsed":1,"rosZ":-7.48,"rosG":22,"rosSit":true,"zAct":-8.98,"gLive":3,"rank":2412},
   {"name":"Viktor Mikic","nbaTeam":"Fla","pos":"C","cls":"Jr","experience":"veteran","minutesAvg":6.3,"projZ":-6.07,"projMin":6.3,"role":"Tiefe","compositeScore":-2,"signalsUsed":1,"rosZ":-7.7,"rosG":21,"rosSit":true,"zAct":-14.21,"gLive":2,"rank":2413},
   {"name":"Jeremiah Cherry","nbaTeam":"SDSU","pos":"F","cls":"–","experience":"veteran","nilValue":1,"compositeScore":0.4,"signalsUsed":1,"rosG":20,"rank":2414},
-  {"name":"Jason Drake","nbaTeam":"Tem","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":21,"rank":2415},
-  {"name":"Jordi Rodriguez","nbaTeam":"UNCC","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":22,"rank":2416}
+  {"name":"Brandon Maclin","nbaTeam":"DeP","pos":"G","experience":"veteran","minutesAvg":27.6,"z30":0.89,"bestCat30":"STL","worstCat30":"TO","lastSeasonRank":1157,"statsWindow":"last-season","compositeScore":0.3,"signalsUsed":1,"rosG":22,"rank":2415},
+  {"name":"Jason Drake","nbaTeam":"Tem","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":21,"rank":2416},
+  {"name":"Jordi Rodriguez","nbaTeam":"UNCC","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":22,"rank":2417}
 ];
