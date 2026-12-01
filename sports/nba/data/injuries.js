@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-11-30T23:37:34.554Z",
+  "updated": "2026-12-01T00:00:19.574Z",
   "players": {
     "Aaron Gordon": ["DEN","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -34,7 +34,6 @@ const NBA_INJURIES = {
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-02","Foot",0,"2026-11-29"],
     "Dominick Barlow": ["PHI","Day-To-Day","GTD","2026-12-01","Back",0,"2026-11-30"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-11-24"],
-    "Duncan Robinson": ["DET","Out","GTD","2026-11-30","Quadriceps",0,"2026-11-30"],
     "Dylan Harper": ["SA","Out","OUT","2026-12-02","Hip",0,"2026-11-30"],
     "Ebuka Okorie": ["DET","Out","OUT","2026-12-13","Oblique",0,"2026-11-24"],
     "Evan Mobley": ["CLE","Out","OUT","2026-12-10","Toe",0,"2026-11-30"],
@@ -70,7 +69,7 @@ const NBA_INJURIES = {
     "Kasparas Jakucionis": ["MIL","Out","OUT","2026-12-02","Ankle",0,"2026-11-30"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-11-24"],
     "Keldon Johnson": ["SA","Day-To-Day","GTD","2026-11-30","Knee",0,"2026-11-30"],
-    "Kevin Huerter": ["DET","Day-To-Day","GTD","2026-11-30","Calf",0,"2026-11-30"],
+    "Kevin Huerter": ["DET","Out","OUT","2026-12-02","Calf",0,"2026-11-30"],
     "Kevin Porter Jr.": ["ORL","Day-To-Day","GTD","2026-12-02","Not Injury Related",0,"2026-11-30"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
@@ -91,7 +90,7 @@ const NBA_INJURIES = {
     "Norman Powell": ["CHI","Out","OUT","2026-12-03","Hamstring",0,"2026-11-30"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Paul George": ["BOS","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
-    "Paul Reed": ["DET","Day-To-Day","GTD","2026-11-30","Wrist",0,"2026-11-30"],
+    "Paul Reed": ["DET","Out","OUT","2026-12-02","Wrist",0,"2026-11-30"],
     "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
