@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-01T16:03:02.188Z
+//  Stand: 2026-12-01T17:03:03.344Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -1172,7 +1172,7 @@ const WC_PLAYER_POOL = [
 ["074gu","Toby Okani","(N/A)","SF","SF,F,Flx","FA"],
 ["06pwq","Tolu Smith","DET","PF","PF,F,Flx","FA"],
 ["06452","Tommy Kuhse","(N/A)","PG","PG,SG,G,Flx","FA"],
-["04ews","Tony Bradley","UTA","C","C,Flx","FA"],
+["04ews","Tony Bradley","(N/A)","C","C,Flx","FA"],
 ["04qsr","Tony Carr","(N/A)","PG","PG,G,Flx","FA"],
 ["04jw5","Torrey Craig","(N/A)","SF","SF,F,Flx","FA"],
 ["06hfc","Tosan Evbuomwan","(N/A)","SF","SF,F,Flx","FA"],
