@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T06:44:54.911Z",
+  "updated": "2026-12-01T15:01:09.440Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-12-02","Rest",0,"2026-12-01"],
     "Aday Mara": ["OKC","Out","GTD","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -37,6 +37,7 @@ const NBA_INJURIES = {
     "Ebuka Okorie": ["DET","Out","OUT","2026-12-13","Oblique",0,"2026-11-24"],
     "Evan Mobley": ["CLE","Out","OUT","2026-12-10","Toe",0,"2026-11-30"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
+    "Fred VanVleet": ["HOU","Day-To-Day","GTD","2026-12-01","Rest",0,"2026-12-01"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-12-01","Lower Leg",0,"2026-11-30"],
     "Gui Santos": ["GS","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-30"],
@@ -46,7 +47,7 @@ const NBA_INJURIES = {
     "Isaiah Stewart": ["MEM","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-12-02","Ankle",0,"2026-12-01"],
-    "Jalen Duren": ["DET","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
+    "Jalen Duren": ["DET","Out","GTD","2026-12-02","Hamstring",0,"2026-11-30"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamal Murray": ["DEN","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-01"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
@@ -96,7 +97,7 @@ const NBA_INJURIES = {
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
-    "Spencer Jones": ["DEN","Out","OUT","2026-12-02","Thumb",0,"2026-11-30"],
+    "Spencer Jones": ["DEN","Day-To-Day","GTD","2026-12-02","Thumb",0,"2026-12-01"],
     "Stephen Curry": ["GS","Out","OUT","2026-12-07","Abdomen",0,"2026-11-30"],
     "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-03","Calf",0,"2026-12-01"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
@@ -106,7 +107,7 @@ const NBA_INJURIES = {
     "Tobi Lawal": ["DAL","Out","GTD","2026-12-02","Groin",0,"2026-11-29"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-04","Calf",0,"2026-11-29"],
     "Trey Murphy III": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-01"],
-    "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-03","Hip",0,"2026-11-23"],
+    "Tristan Vukcevic": ["WSH","Out","GTD","2026-12-03","Hip",0,"2026-11-23"],
     "Tyrese Haliburton": ["IND","Out","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-02","Back",0,"2026-12-01"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
