@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T20:01:03.759Z",
+  "updated": "2026-12-01T22:01:09.793Z",
   "players": {
     "Aaron Gordon": ["DEN","Day-To-Day","GTD","2026-12-02","Rest",0,"2026-12-01"],
     "Aday Mara": ["OKC","Out","GTD","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -69,7 +69,6 @@ const NBA_INJURIES = {
     "Kasparas Jakucionis": ["MIL","Out","GTD","2026-12-02","Ankle",0,"2026-11-30"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-11-24"],
     "Kevin Huerter": ["DET","Day-To-Day","GTD","2026-12-02","Calf",0,"2026-12-01"],
-    "Kevin Porter Jr.": ["ORL","Day-To-Day","GTD","2026-12-02","Not Injury Related",0,"2026-11-30"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-02","Ankle",0,"2026-11-30"],
@@ -94,7 +93,7 @@ const NBA_INJURIES = {
     "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
-    "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-01","Illness",0,"2026-12-01"],
+    "Robert Williams III": ["POR","Out","OUT","2026-12-03","Illness",0,"2026-12-01"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
