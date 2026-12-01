@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T01:01:14.283Z",
+  "updated": "2026-12-01T01:48:32.095Z",
   "players": {
     "Aaron Gordon": ["DEN","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -49,7 +49,7 @@ const NBA_INJURIES = {
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-02","Ankle",0,"2026-12-01"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
-    "Jamal Murray": ["DEN","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
+    "Jamal Murray": ["DEN","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-04","Knee",0,"2026-10-05"],
@@ -98,7 +98,7 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-02","Thumb",0,"2026-11-30"],
     "Stephen Curry": ["GS","Out","OUT","2026-12-07","Abdomen",0,"2026-11-30"],
-    "Svi Mykhailiuk": ["UTAH","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
+    "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-03","Calf",0,"2026-12-01"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-04","Heel",0,"2026-11-26"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
