@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T00:19:05.533Z",
+  "updated": "2026-12-01T01:01:14.283Z",
   "players": {
     "Aaron Gordon": ["DEN","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -21,7 +21,7 @@ const NBA_INJURIES = {
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
-    "Chris Youngblood": ["POR","Out","OUT","2026-12-05","Heel",0,"2026-11-29"],
+    "Chris Youngblood": ["POR","Out","GTD","2026-12-01","Heel",0,"2026-12-01"],
     "Christian Braun": ["DEN","Out","OUT","2026-12-02","Illness",0,"2026-11-30"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-03","Calf",0,"2026-12-01"],
@@ -29,7 +29,7 @@ const NBA_INJURIES = {
     "Dean Wade": ["PHI","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
     "DeMar DeRozan": ["DEN","Out","OUT","2026-12-02","Back",0,"2026-11-30"],
-    "Deni Avdija": ["POR","Day-To-Day","GTD","2026-12-01","Leg",0,"2026-11-30"],
+    "Deni Avdija": ["POR","Day-To-Day","GTD","2026-12-01","Quadriceps",0,"2026-12-01"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-02","Foot",0,"2026-11-29"],
     "Dominick Barlow": ["PHI","Day-To-Day","GTD","2026-12-01","Back",0,"2026-11-30"],
@@ -77,7 +77,6 @@ const NBA_INJURIES = {
     "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Maxime Raynaud": ["SAC","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
-    "Mitchell Robinson": ["BOS","Out","GTD","2026-11-30","Illness",0,"2026-11-30"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-07","Knee",0,"2026-11-30"],
     "Moses Moody": ["GS","Out","OUT","2026-12-07","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
@@ -93,7 +92,7 @@ const NBA_INJURIES = {
     "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
-    "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-01","Illness",0,"2026-11-30"],
+    "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-01","Illness",0,"2026-12-01"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
@@ -111,7 +110,7 @@ const NBA_INJURIES = {
     "Tyrese Haliburton": ["IND","Out","GTD","2026-12-01","Hamstring",0,"2026-11-30"],
     "Victor Wembanyama": ["SA","Out","OUT","2026-12-02","Back",0,"2026-11-30"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
-    "Yang Hansen": ["POR","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
+    "Yang Hansen": ["POR","Out","OUT","2026-12-03","Ankle",0,"2026-12-01"],
     "Yanic Konan Niederhauser": ["LAC","Day-To-Day","GTD","2026-12-01","Toe",0,"2026-12-01"],
     "Yves Missi": ["NO","Out","OUT","2026-12-02","Knee",0,"2026-11-30"],
     "Zach Edey": ["MEM","Out","OUT","2026-12-02","Ankle",0,"2026-11-30"],

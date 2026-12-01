@@ -3812,9 +3812,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910061",
-      line: "Washington Wizards @ Charlotte Hornets (6:59 - 1st)",
+      line: "Washington Wizards @ Charlotte Hornets (2:04 - 2nd)",
       completed: false,
-      statusText: "6:59 - 1st",
+      statusText: "2:04 - 2nd",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -3830,9 +3830,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910062",
-      line: "Denver Nuggets @ Detroit Pistons (6:50 - 1st)",
+      line: "Denver Nuggets @ Detroit Pistons (5:14 - 2nd)",
       completed: false,
-      statusText: "6:50 - 1st",
+      statusText: "5:14 - 2nd",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
@@ -3848,9 +3848,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910063",
-      line: "Oklahoma City Thunder @ Brooklyn Nets (11/30 - 7:30 PM EST)",
+      line: "Oklahoma City Thunder @ Brooklyn Nets (2:45 - 1st)",
       completed: false,
-      statusText: "11/30 - 7:30 PM EST",
+      statusText: "2:45 - 1st",
       away: {
         abbr: "OKC", name: "Oklahoma City Thunder", score: null,
         players: [
@@ -3866,9 +3866,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910064",
-      line: "Los Angeles Lakers @ Houston Rockets (11/30 - 7:30 PM EST)",
+      line: "Los Angeles Lakers @ Houston Rockets (2:57 - 1st)",
       completed: false,
-      statusText: "11/30 - 7:30 PM EST",
+      statusText: "2:57 - 1st",
       away: {
         abbr: "LAL", name: "Los Angeles Lakers", score: null,
         players: [
