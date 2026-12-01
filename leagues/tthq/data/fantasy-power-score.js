@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-01T15:01:40.162Z",
+  "generatedAt": "2026-12-01T16:01:32.669Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 22 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -160,7 +160,7 @@ const FANTASY_POWER_SCORE = {
       "owner": "Sven",
       "values": {
         "pts": 380.7,
-        "reb": 133.6,
+        "reb": 133.5,
         "ast": 85.1,
         "stl": 24.56,
         "blk": 13.64,
@@ -319,7 +319,7 @@ const FANTASY_POWER_SCORE = {
       "owner": "Stefan Estepham",
       "values": {
         "pts": 296.8,
-        "reb": 108.3,
+        "reb": 108.2,
         "ast": 66.5,
         "stl": 22.79,
         "blk": 11.87,
