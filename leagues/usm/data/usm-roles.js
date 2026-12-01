@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-01T00:20:01.924Z",
+ "updated": "2026-12-01T03:46:29.419Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -317,25 +317,27 @@ const USM_ROLES = {
      "fpg": 10.5
     },
     "without": {
-     "g": 15,
-     "min": 29.5,
-     "fpg": 15.8
+     "g": 16,
+     "min": 29.2,
+     "fpg": 16.2
     }
-   },
+   }
+  ],
+  "Isaiah Hartenstein": [
    {
-    "mate": "Alex Caruso",
-    "kind": "back",
-    "status": null,
-    "ret": null,
+    "mate": "Chet Holmgren",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-02",
     "with": {
-     "g": 17,
-     "min": 27.5,
-     "fpg": 14
+     "g": 5,
+     "min": 23.8,
+     "fpg": 19
     },
     "without": {
-     "g": 3,
-     "min": 31.7,
-     "fpg": 17.2
+     "g": 16,
+     "min": 27.1,
+     "fpg": 23.3
     }
    }
   ],
@@ -351,25 +353,9 @@ const USM_ROLES = {
      "fpg": 6.3
     },
     "without": {
-     "g": 15,
-     "min": 24.8,
-     "fpg": 17
-    }
-   },
-   {
-    "mate": "Jalen Williams",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-03-02",
-    "with": {
-     "g": 17,
-     "min": 21.2,
-     "fpg": 12.8
-    },
-    "without": {
-     "g": 3,
-     "min": 24.3,
-     "fpg": 22.8
+     "g": 16,
+     "min": 24.6,
+     "fpg": 16.6
     }
    },
    {
@@ -378,9 +364,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 17,
+     "g": 18,
      "min": 20.8,
-     "fpg": 13
+     "fpg": 12.9
     },
     "without": {
      "g": 3,
@@ -407,24 +393,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Brooks Barnhizer": [
-   {
-    "mate": "Chet Holmgren",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-02",
-    "with": {
-     "g": 4,
-     "min": 5,
-     "fpg": 1.1
-    },
-    "without": {
-     "g": 7,
-     "min": 8,
-     "fpg": 6.6
-    }
-   }
-  ],
   "Bennett Stirtz": [
    {
     "mate": "Chet Holmgren",
@@ -437,9 +405,9 @@ const USM_ROLES = {
      "fpg": 3.5
     },
     "without": {
-     "g": 15,
-     "min": 21.3,
-     "fpg": 14.2
+     "g": 16,
+     "min": 21.6,
+     "fpg": 14.4
     }
    },
    {
@@ -448,9 +416,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 17,
-     "min": 18.2,
-     "fpg": 9.3
+     "g": 18,
+     "min": 18.7,
+     "fpg": 9.8
     },
     "without": {
      "g": 3,
@@ -585,21 +553,21 @@ const USM_ROLES = {
     }
    }
   ],
-  "Isaiah Hartenstein": [
+  "Alex Caruso": [
    {
     "mate": "Jalen Williams",
     "kind": "out",
     "status": "Out",
     "ret": "2027-03-02",
     "with": {
-     "g": 17,
-     "min": 25.1,
-     "fpg": 21.8
+     "g": 12,
+     "min": 19.3,
+     "fpg": 14.8
     },
     "without": {
      "g": 3,
-     "min": 31,
-     "fpg": 25.5
+     "min": 25,
+     "fpg": 23.7
     }
    }
   ],
@@ -615,43 +583,9 @@ const USM_ROLES = {
      "fpg": 8.1
     },
     "without": {
-     "g": 3,
-     "min": 11.3,
-     "fpg": 2.8
-    }
-   }
-  ],
-  "Micah Peavy": [
-   {
-    "mate": "Jalen Williams",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-03-02",
-    "with": {
-     "g": 11,
-     "min": 17.1,
-     "fpg": 7.5
-    },
-    "without": {
-     "g": 3,
-     "min": 24.3,
-     "fpg": 10.5
-    }
-   },
-   {
-    "mate": "Alex Caruso",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 11,
-     "min": 17.9,
-     "fpg": 7.5
-    },
-    "without": {
-     "g": 3,
-     "min": 21.3,
-     "fpg": 10.7
+     "g": 4,
+     "min": 12.8,
+     "fpg": 4.9
     }
    }
   ],
@@ -741,6 +675,24 @@ const USM_ROLES = {
     }
    }
   ],
+  "Trae Young": [
+   {
+    "mate": "Justin Champagnie",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-02-25",
+    "with": {
+     "g": 4,
+     "min": 36.8,
+     "fpg": 33.3
+    },
+    "without": {
+     "g": 17,
+     "min": 33.7,
+     "fpg": 24.8
+    }
+   }
+  ],
   "Kyshawn George": [
    {
     "mate": "Justin Champagnie",
@@ -753,9 +705,9 @@ const USM_ROLES = {
      "fpg": 18.6
     },
     "without": {
-     "g": 16,
-     "min": 34.9,
-     "fpg": 24.8
+     "g": 17,
+     "min": 34.8,
+     "fpg": 24.5
     }
    }
   ],
@@ -771,27 +723,9 @@ const USM_ROLES = {
      "fpg": 12.5
     },
     "without": {
-     "g": 14,
-     "min": 18.8,
+     "g": 15,
+     "min": 18.5,
      "fpg": 7.1
-    }
-   }
-  ],
-  "Khris Middleton": [
-   {
-    "mate": "Justin Champagnie",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-02-25",
-    "with": {
-     "g": 3,
-     "min": 13.7,
-     "fpg": 3
-    },
-    "without": {
-     "g": 9,
-     "min": 16.7,
-     "fpg": 6.2
     }
    }
   ],
@@ -807,9 +741,9 @@ const USM_ROLES = {
      "fpg": -0.2
     },
     "without": {
-     "g": 14,
-     "min": 8.5,
-     "fpg": 4
+     "g": 15,
+     "min": 9,
+     "fpg": 3.8
     }
    }
   ],
@@ -881,7 +815,7 @@ const USM_ROLES = {
     }
    }
   ],
-  "Noah Clowney": [
+  "Day'Ron Sharpe": [
    {
     "mate": "Nolan Traore",
     "kind": "out",
@@ -889,13 +823,13 @@ const USM_ROLES = {
     "ret": "2027-01-27",
     "with": {
      "g": 15,
-     "min": 21.1,
-     "fpg": 11
+     "min": 23.8,
+     "fpg": 20.8
     },
     "without": {
-     "g": 4,
-     "min": 24.5,
-     "fpg": 14.6
+     "g": 5,
+     "min": 26.8,
+     "fpg": 27.2
     }
    }
   ],
@@ -1277,6 +1211,60 @@ const USM_ROLES = {
     }
    }
   ],
+  "Javonte Green": [
+   {
+    "mate": "Duncan Robinson",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 13,
+     "min": 17.2,
+     "fpg": 10
+    },
+    "without": {
+     "g": 7,
+     "min": 24.6,
+     "fpg": 15.1
+    }
+   }
+  ],
+  "Ausar Thompson": [
+   {
+    "mate": "Duncan Robinson",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 12,
+     "min": 27.8,
+     "fpg": 23.3
+    },
+    "without": {
+     "g": 7,
+     "min": 32.4,
+     "fpg": 29.3
+    }
+   }
+  ],
+  "Elijah Harkless": [
+   {
+    "mate": "Duncan Robinson",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 3,
+     "min": 7,
+     "fpg": 4.5
+    },
+    "without": {
+     "g": 5,
+     "min": 14.2,
+     "fpg": 12.5
+    }
+   }
+  ],
   "Darryn Peterson": [
    {
     "mate": "Jusuf Nurkic",
@@ -1356,9 +1344,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 11,
-     "min": 28.8,
-     "fpg": 21
+     "g": 12,
+     "min": 28.9,
+     "fpg": 21.3
     },
     "without": {
      "g": 4,
@@ -1374,9 +1362,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 14,
-     "min": 30.3,
-     "fpg": 20.8
+     "g": 15,
+     "min": 30.2,
+     "fpg": 21.1
     },
     "without": {
      "g": 4,
@@ -1392,9 +1380,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 14,
-     "min": 19.1,
-     "fpg": 13.1
+     "g": 15,
+     "min": 19,
+     "fpg": 13.5
     },
     "without": {
      "g": 3,
@@ -1410,9 +1398,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 13,
-     "min": 13.6,
-     "fpg": 6.4
+     "g": 14,
+     "min": 14.3,
+     "fpg": 7.1
     },
     "without": {
      "g": 4,
@@ -1428,9 +1416,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 12,
-     "min": 14.4,
-     "fpg": 8.8
+     "g": 13,
+     "min": 14.2,
+     "fpg": 8.9
     },
     "without": {
      "g": 4,
@@ -1446,9 +1434,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 7,
-     "min": 20.1,
-     "fpg": 14.9
+     "g": 8,
+     "min": 21.5,
+     "fpg": 16.3
     },
     "without": {
      "g": 4,
@@ -1508,6 +1496,24 @@ const USM_ROLES = {
      "g": 3,
      "min": 8,
      "fpg": 6.2
+    }
+   }
+  ],
+  "Micah Peavy": [
+   {
+    "mate": "Alex Caruso",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 12,
+     "min": 17.7,
+     "fpg": 7.1
+    },
+    "without": {
+     "g": 3,
+     "min": 21.3,
+     "fpg": 10.7
     }
    }
   ]
