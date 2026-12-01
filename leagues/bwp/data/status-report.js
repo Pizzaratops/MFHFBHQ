@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-11-30T22:03:22.978Z",
+  "generatedAt": "2026-12-01T00:03:46.305Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -872,7 +872,7 @@ const STATUS_REPORT_DATA = {
         {
           "name": "Daniel Jones",
           "pos": "QB",
-          "nfl": "FA",
+          "nfl": "ATL",
           "isStarter": false,
           "status": null,
           "flag": false,
@@ -1283,7 +1283,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "TB",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 2.7,
           "last3AvgPoints": 5.7,
@@ -4224,7 +4224,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "SF",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 7.7,
           "last3AvgPoints": 16.8,
@@ -4283,7 +4283,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5,
           "last3AvgPoints": 5,
-          "projPoints": 4.7
+          "projPoints": null
         },
         {
           "name": "Travis Etienne Jr.",
