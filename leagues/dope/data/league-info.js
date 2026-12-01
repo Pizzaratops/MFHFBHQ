@@ -102,8 +102,8 @@ const LEAGUE_INFO = {
   "vetoVotesNeeded": 7,
   "tradeReviewDays": 0
  },
- "nflWeek": 12,
- "lastScoredWeek": 11,
+ "nflWeek": 13,
+ "lastScoredWeek": 12,
  "previousLeagueId": null,
- "syncedAt": "2026-12-01T00:04:06.102Z"
+ "syncedAt": "2026-12-01T06:03:51.715Z"
 };
