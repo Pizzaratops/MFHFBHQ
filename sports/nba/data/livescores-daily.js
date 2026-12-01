@@ -6824,7 +6824,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-11-30": {
-      games: ["Washington Wizards 103 @ Charlotte Hornets 115 (Final)","Denver Nuggets 99 @ Detroit Pistons 112 (Final)","Oklahoma City Thunder 109 @ Brooklyn Nets 101 (Final)","Los Angeles Lakers @ Houston Rockets (35.5 - 4th)","Boston Celtics @ Dallas Mavericks (End of 3rd)","San Antonio Spurs @ Milwaukee Bucks (5:08 - 4th)","New Orleans Pelicans @ Sacramento Kings (11/30 - 10:00 PM EST)"],
+      games: ["Washington Wizards 103 @ Charlotte Hornets 115 (Final)","Denver Nuggets 99 @ Detroit Pistons 112 (Final)","Oklahoma City Thunder 109 @ Brooklyn Nets 101 (Final)","Los Angeles Lakers @ Houston Rockets (29.8 - 4th)","Boston Celtics @ Dallas Mavericks (12:00 - 4th)","San Antonio Spurs @ Milwaukee Bucks (4:08 - 4th)","New Orleans Pelicans @ Sacramento Kings (11/30 - 10:00 PM EST)"],
       leagueAvg: { fg: 46.8, ft: 76.4 },
       players: [
         { rank: 1, name: "Isaiah Joe", team: "DET", min: 31, pts: 18, reb: 8, ast: 10, stl: 3, blk: 2, to: 1, tpm: 4, fgPct: 46.2, ftPct: 100, composite: 11.99, zScores: { pts: 0.873, reb: 1.155, ast: 2.847, stl: 2.161, blk: 2.24, tpm: 1.524, fgImpact: -0.073, ftImpact: 0.985, to: 0.274 } },

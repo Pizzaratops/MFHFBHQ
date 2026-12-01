@@ -3921,9 +3921,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910064",
-      line: "Los Angeles Lakers @ Houston Rockets (35.5 - 4th)",
+      line: "Los Angeles Lakers @ Houston Rockets (29.8 - 4th)",
       completed: false,
-      statusText: "35.5 - 4th",
+      statusText: "29.8 - 4th",
       away: {
         abbr: "LAL", name: "Los Angeles Lakers", score: null,
         players: [
@@ -3939,9 +3939,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910065",
-      line: "Boston Celtics @ Dallas Mavericks (End of 3rd)",
+      line: "Boston Celtics @ Dallas Mavericks (12:00 - 4th)",
       completed: false,
-      statusText: "End of 3rd",
+      statusText: "12:00 - 4th",
       away: {
         abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
@@ -3957,9 +3957,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910066",
-      line: "San Antonio Spurs @ Milwaukee Bucks (5:08 - 4th)",
+      line: "San Antonio Spurs @ Milwaukee Bucks (4:08 - 4th)",
       completed: false,
-      statusText: "5:08 - 4th",
+      statusText: "4:08 - 4th",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
