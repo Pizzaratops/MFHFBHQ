@@ -4034,9 +4034,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910067",
-      line: "New Orleans Pelicans @ Sacramento Kings (3:11 - 2nd)",
+      line: "New Orleans Pelicans @ Sacramento Kings (Halftime)",
       completed: false,
-      statusText: "3:11 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
