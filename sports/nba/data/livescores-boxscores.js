@@ -3812,9 +3812,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910061",
-      line: "Washington Wizards @ Charlotte Hornets (End of 3rd)",
+      line: "Washington Wizards @ Charlotte Hornets (6:45 - 4th)",
       completed: false,
-      statusText: "End of 3rd",
+      statusText: "6:45 - 4th",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -3830,9 +3830,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910062",
-      line: "Denver Nuggets @ Detroit Pistons (2:23 - 3rd)",
+      line: "Denver Nuggets @ Detroit Pistons (10:43 - 4th)",
       completed: false,
-      statusText: "2:23 - 3rd",
+      statusText: "10:43 - 4th",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
@@ -3848,9 +3848,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910063",
-      line: "Oklahoma City Thunder @ Brooklyn Nets (Halftime)",
+      line: "Oklahoma City Thunder @ Brooklyn Nets (6:55 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "6:55 - 3rd",
       away: {
         abbr: "OKC", name: "Oklahoma City Thunder", score: null,
         players: [
@@ -3866,9 +3866,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910064",
-      line: "Los Angeles Lakers @ Houston Rockets (Halftime)",
+      line: "Los Angeles Lakers @ Houston Rockets (10:34 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "10:34 - 3rd",
       away: {
         abbr: "LAL", name: "Los Angeles Lakers", score: null,
         players: [
@@ -3884,9 +3884,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910065",
-      line: "Boston Celtics @ Dallas Mavericks (6:27 - 2nd)",
+      line: "Boston Celtics @ Dallas Mavericks (3:12 - 2nd)",
       completed: false,
-      statusText: "6:27 - 2nd",
+      statusText: "3:12 - 2nd",
       away: {
         abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
@@ -3902,9 +3902,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910066",
-      line: "San Antonio Spurs @ Milwaukee Bucks (6:24 - 2nd)",
+      line: "San Antonio Spurs @ Milwaukee Bucks (1:11 - 2nd)",
       completed: false,
-      statusText: "6:24 - 2nd",
+      statusText: "1:11 - 2nd",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [

@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T01:48:32.095Z",
+  "updated": "2026-12-01T02:01:03.217Z",
   "players": {
     "Aaron Gordon": ["DEN","Out","OUT","2026-12-02","Rest",0,"2026-11-30"],
     "Aday Mara": ["OKC","Out","OUT","2026-12-02","Lower Leg",0,"2026-11-29"],
@@ -61,6 +61,7 @@ const NBA_INJURIES = {
     "Jock Landale": ["ATL","Out","OUT","2026-12-04","Toe",0,"2026-11-30"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-11-28"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-06","Knee",0,"2026-11-29"],
+    "Jordan Clarkson": ["NY","Day-To-Day","GTD","2026-12-01","Foot",0,"2026-12-01"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Giddey": ["CHI","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
     "Josh Hart": ["NY","Day-To-Day","GTD","2026-12-01","Calf",0,"2026-11-30"],
