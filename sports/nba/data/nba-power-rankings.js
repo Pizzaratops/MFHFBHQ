@@ -9,11 +9,558 @@
 // ============================================================
 const NBA_POWER_RANKINGS = {
   "season": 2027,
-  "generatedAt": "2026-12-02T06:04:55.870Z",
+  "generatedAt": "2026-12-02T16:04:25.430Z",
   "weeks": [
     {
       "matchupPeriodId": 1,
       "label": "Woche 1",
+      "throughDate": "2026-10-20",
+      "teams": [
+        {
+          "abbr": "ATL",
+          "conference": "East",
+          "division": "Southeast",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "BOS",
+          "conference": "East",
+          "division": "Atlantic",
+          "wins": 0,
+          "losses": 1,
+          "winPct": 0,
+          "off": 113.9,
+          "def": 117.4,
+          "net": -3.5,
+          "rank": {
+            "league": 3,
+            "conference": 3,
+            "division": 2,
+            "off": 2,
+            "def": 6
+          }
+        },
+        {
+          "abbr": "BKN",
+          "conference": "East",
+          "division": "Atlantic",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "CHA",
+          "conference": "East",
+          "division": "Southeast",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "CHI",
+          "conference": "East",
+          "division": "Central",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "CLE",
+          "conference": "East",
+          "division": "Central",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "DAL",
+          "conference": "West",
+          "division": "Southwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "DEN",
+          "conference": "West",
+          "division": "Northwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "DET",
+          "conference": "East",
+          "division": "Central",
+          "wins": 1,
+          "losses": 0,
+          "winPct": 1,
+          "off": 117.4,
+          "def": 113.9,
+          "net": 3.5,
+          "rank": {
+            "league": 1,
+            "conference": 1,
+            "division": 1,
+            "off": 1,
+            "def": 5
+          }
+        },
+        {
+          "abbr": "GSW",
+          "conference": "West",
+          "division": "Pacific",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "HOU",
+          "conference": "West",
+          "division": "Southwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "IND",
+          "conference": "East",
+          "division": "Central",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "LAC",
+          "conference": "West",
+          "division": "Pacific",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "LAL",
+          "conference": "West",
+          "division": "Pacific",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "MEM",
+          "conference": "West",
+          "division": "Southwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "MIA",
+          "conference": "East",
+          "division": "Southeast",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "MIL",
+          "conference": "East",
+          "division": "Central",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "MIN",
+          "conference": "West",
+          "division": "Northwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "NOP",
+          "conference": "West",
+          "division": "Southwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "NYK",
+          "conference": "East",
+          "division": "Atlantic",
+          "wins": 0,
+          "losses": 1,
+          "winPct": 0,
+          "off": 94.4,
+          "def": 101.1,
+          "net": -6.6,
+          "rank": {
+            "league": 4,
+            "conference": 4,
+            "division": 3,
+            "off": 6,
+            "def": 3
+          }
+        },
+        {
+          "abbr": "OKC",
+          "conference": "West",
+          "division": "Northwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": 111.8,
+          "def": 97.2,
+          "net": 14.6,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": 3,
+            "def": 2
+          }
+        },
+        {
+          "abbr": "ORL",
+          "conference": "East",
+          "division": "Southeast",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "PHI",
+          "conference": "East",
+          "division": "Atlantic",
+          "wins": 1,
+          "losses": 0,
+          "winPct": 1,
+          "off": 101.1,
+          "def": 94.4,
+          "net": 6.6,
+          "rank": {
+            "league": 2,
+            "conference": 2,
+            "division": 1,
+            "off": 4,
+            "def": 1
+          }
+        },
+        {
+          "abbr": "PHO",
+          "conference": "West",
+          "division": "Pacific",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "POR",
+          "conference": "West",
+          "division": "Northwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "SAC",
+          "conference": "West",
+          "division": "Pacific",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "SAS",
+          "conference": "West",
+          "division": "Southwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": 97.2,
+          "def": 111.8,
+          "net": -14.6,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": 5,
+            "def": 4
+          }
+        },
+        {
+          "abbr": "TOR",
+          "conference": "East",
+          "division": "Atlantic",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "UTA",
+          "conference": "West",
+          "division": "Northwest",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        },
+        {
+          "abbr": "WAS",
+          "conference": "East",
+          "division": "Southeast",
+          "wins": 0,
+          "losses": 0,
+          "winPct": 0,
+          "off": null,
+          "def": null,
+          "net": null,
+          "rank": {
+            "league": null,
+            "conference": null,
+            "division": null,
+            "off": null,
+            "def": null
+          }
+        }
+      ]
+    },
+    {
+      "matchupPeriodId": 2,
+      "label": "Woche 2",
       "throughDate": "2026-10-21",
       "teams": [
         {
@@ -559,8 +1106,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 2,
-      "label": "Woche 2",
+      "matchupPeriodId": 3,
+      "label": "Woche 3",
       "throughDate": "2026-10-22",
       "teams": [
         {
@@ -1106,8 +1653,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 3,
-      "label": "Woche 3",
+      "matchupPeriodId": 4,
+      "label": "Woche 4",
       "throughDate": "2026-10-23",
       "teams": [
         {
@@ -1653,8 +2200,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 4,
-      "label": "Woche 4",
+      "matchupPeriodId": 5,
+      "label": "Woche 5",
       "throughDate": "2026-10-24",
       "teams": [
         {
@@ -2200,8 +2747,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 5,
-      "label": "Woche 5",
+      "matchupPeriodId": 6,
+      "label": "Woche 6",
       "throughDate": "2026-10-25",
       "teams": [
         {
@@ -2747,8 +3294,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 6,
-      "label": "Woche 6",
+      "matchupPeriodId": 7,
+      "label": "Woche 7",
       "throughDate": "2026-10-26",
       "teams": [
         {
@@ -3294,8 +3841,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 7,
-      "label": "Woche 7",
+      "matchupPeriodId": 8,
+      "label": "Woche 8",
       "throughDate": "2026-10-27",
       "teams": [
         {
@@ -3841,8 +4388,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 8,
-      "label": "Woche 8",
+      "matchupPeriodId": 9,
+      "label": "Woche 9",
       "throughDate": "2026-10-28",
       "teams": [
         {
@@ -4388,8 +4935,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 9,
-      "label": "Woche 9",
+      "matchupPeriodId": 10,
+      "label": "Woche 10",
       "throughDate": "2026-10-29",
       "teams": [
         {
@@ -4935,8 +5482,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 10,
-      "label": "Woche 10",
+      "matchupPeriodId": 11,
+      "label": "Woche 11",
       "throughDate": "2026-10-30",
       "teams": [
         {
@@ -5482,8 +6029,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 11,
-      "label": "Woche 11",
+      "matchupPeriodId": 12,
+      "label": "Woche 12",
       "throughDate": "2026-10-31",
       "teams": [
         {
@@ -6029,8 +6576,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 12,
-      "label": "Woche 12",
+      "matchupPeriodId": 13,
+      "label": "Woche 13",
       "throughDate": "2026-11-01",
       "teams": [
         {
@@ -6576,8 +7123,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 13,
-      "label": "Woche 13",
+      "matchupPeriodId": 14,
+      "label": "Woche 14",
       "throughDate": "2026-11-02",
       "teams": [
         {
@@ -7123,8 +7670,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 14,
-      "label": "Woche 14",
+      "matchupPeriodId": 15,
+      "label": "Woche 15",
       "throughDate": "2026-11-03",
       "teams": [
         {
@@ -7670,8 +8217,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 15,
-      "label": "Woche 15",
+      "matchupPeriodId": 16,
+      "label": "Woche 16",
       "throughDate": "2026-11-04",
       "teams": [
         {
@@ -8217,8 +8764,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 16,
-      "label": "Woche 16",
+      "matchupPeriodId": 17,
+      "label": "Woche 17",
       "throughDate": "2026-11-05",
       "teams": [
         {
@@ -8764,8 +9311,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 17,
-      "label": "Woche 17",
+      "matchupPeriodId": 18,
+      "label": "Woche 18",
       "throughDate": "2026-11-06",
       "teams": [
         {
@@ -9311,8 +9858,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 18,
-      "label": "Woche 18",
+      "matchupPeriodId": 19,
+      "label": "Woche 19",
       "throughDate": "2026-11-07",
       "teams": [
         {
@@ -9858,8 +10405,8 @@ const NBA_POWER_RANKINGS = {
       ]
     },
     {
-      "matchupPeriodId": 19,
-      "label": "Woche 19",
+      "matchupPeriodId": 20,
+      "label": "Woche 20",
       "throughDate": "2026-11-08",
       "teams": [
         {
@@ -10400,553 +10947,6 @@ const NBA_POWER_RANKINGS = {
             "division": 2,
             "off": 23,
             "def": 13
-          }
-        }
-      ]
-    },
-    {
-      "matchupPeriodId": 20,
-      "label": "Woche 20",
-      "throughDate": "2026-11-09",
-      "teams": [
-        {
-          "abbr": "ATL",
-          "conference": "East",
-          "division": "Southeast",
-          "wins": 7,
-          "losses": 4,
-          "winPct": 0.636,
-          "off": 111.4,
-          "def": 111.9,
-          "net": -0.5,
-          "rank": {
-            "league": 12,
-            "conference": 4,
-            "division": 1,
-            "off": 14,
-            "def": 17
-          }
-        },
-        {
-          "abbr": "BOS",
-          "conference": "East",
-          "division": "Atlantic",
-          "wins": 8,
-          "losses": 2,
-          "winPct": 0.8,
-          "off": 115.9,
-          "def": 106.2,
-          "net": 9.8,
-          "rank": {
-            "league": 3,
-            "conference": 2,
-            "division": 2,
-            "off": 4,
-            "def": 6
-          }
-        },
-        {
-          "abbr": "BKN",
-          "conference": "East",
-          "division": "Atlantic",
-          "wins": 2,
-          "losses": 8,
-          "winPct": 0.2,
-          "off": 104.7,
-          "def": 112.3,
-          "net": -7.6,
-          "rank": {
-            "league": 26,
-            "conference": 13,
-            "division": 5,
-            "off": 28,
-            "def": 18
-          }
-        },
-        {
-          "abbr": "CHA",
-          "conference": "East",
-          "division": "Southeast",
-          "wins": 3,
-          "losses": 7,
-          "winPct": 0.3,
-          "off": 100.9,
-          "def": 113.5,
-          "net": -12.6,
-          "rank": {
-            "league": 22,
-            "conference": 10,
-            "division": 4,
-            "off": 30,
-            "def": 22
-          }
-        },
-        {
-          "abbr": "CHI",
-          "conference": "East",
-          "division": "Central",
-          "wins": 1,
-          "losses": 8,
-          "winPct": 0.111,
-          "off": 105.2,
-          "def": 121.3,
-          "net": -16.2,
-          "rank": {
-            "league": 27,
-            "conference": 14,
-            "division": 4,
-            "off": 27,
-            "def": 30
-          }
-        },
-        {
-          "abbr": "CLE",
-          "conference": "East",
-          "division": "Central",
-          "wins": 5,
-          "losses": 5,
-          "winPct": 0.5,
-          "off": 113.6,
-          "def": 111.7,
-          "net": 1.9,
-          "rank": {
-            "league": 17,
-            "conference": 7,
-            "division": 2,
-            "off": 10,
-            "def": 16
-          }
-        },
-        {
-          "abbr": "DAL",
-          "conference": "West",
-          "division": "Southwest",
-          "wins": 6,
-          "losses": 4,
-          "winPct": 0.6,
-          "off": 113.6,
-          "def": 108.5,
-          "net": 5,
-          "rank": {
-            "league": 14,
-            "conference": 10,
-            "division": 4,
-            "off": 11,
-            "def": 10
-          }
-        },
-        {
-          "abbr": "DEN",
-          "conference": "West",
-          "division": "Northwest",
-          "wins": 5,
-          "losses": 3,
-          "winPct": 0.625,
-          "off": 114.7,
-          "def": 112.7,
-          "net": 2,
-          "rank": {
-            "league": 13,
-            "conference": 9,
-            "division": 4,
-            "off": 7,
-            "def": 20
-          }
-        },
-        {
-          "abbr": "DET",
-          "conference": "East",
-          "division": "Central",
-          "wins": 6,
-          "losses": 3,
-          "winPct": 0.667,
-          "off": 113.1,
-          "def": 103.5,
-          "net": 9.5,
-          "rank": {
-            "league": 9,
-            "conference": 3,
-            "division": 1,
-            "off": 12,
-            "def": 2
-          }
-        },
-        {
-          "abbr": "GSW",
-          "conference": "West",
-          "division": "Pacific",
-          "wins": 7,
-          "losses": 3,
-          "winPct": 0.7,
-          "off": 118.8,
-          "def": 108.8,
-          "net": 10.1,
-          "rank": {
-            "league": 7,
-            "conference": 5,
-            "division": 2,
-            "off": 2,
-            "def": 11
-          }
-        },
-        {
-          "abbr": "HOU",
-          "conference": "West",
-          "division": "Southwest",
-          "wins": 7,
-          "losses": 3,
-          "winPct": 0.7,
-          "off": 117.2,
-          "def": 106.8,
-          "net": 10.4,
-          "rank": {
-            "league": 8,
-            "conference": 6,
-            "division": 2,
-            "off": 3,
-            "def": 8
-          }
-        },
-        {
-          "abbr": "IND",
-          "conference": "East",
-          "division": "Central",
-          "wins": 3,
-          "losses": 7,
-          "winPct": 0.3,
-          "off": 108.8,
-          "def": 112.6,
-          "net": -3.8,
-          "rank": {
-            "league": 23,
-            "conference": 11,
-            "division": 3,
-            "off": 21,
-            "def": 19
-          }
-        },
-        {
-          "abbr": "LAC",
-          "conference": "West",
-          "division": "Pacific",
-          "wins": 2,
-          "losses": 7,
-          "winPct": 0.222,
-          "off": 108.9,
-          "def": 114.3,
-          "net": -5.4,
-          "rank": {
-            "league": 24,
-            "conference": 13,
-            "division": 4,
-            "off": 20,
-            "def": 23
-          }
-        },
-        {
-          "abbr": "LAL",
-          "conference": "West",
-          "division": "Pacific",
-          "wins": 9,
-          "losses": 2,
-          "winPct": 0.818,
-          "off": 120.5,
-          "def": 111.3,
-          "net": 9.1,
-          "rank": {
-            "league": 1,
-            "conference": 1,
-            "division": 1,
-            "off": 1,
-            "def": 14
-          }
-        },
-        {
-          "abbr": "MEM",
-          "conference": "West",
-          "division": "Southwest",
-          "wins": 6,
-          "losses": 3,
-          "winPct": 0.667,
-          "off": 114.7,
-          "def": 108.2,
-          "net": 6.5,
-          "rank": {
-            "league": 10,
-            "conference": 7,
-            "division": 3,
-            "off": 8,
-            "def": 9
-          }
-        },
-        {
-          "abbr": "MIA",
-          "conference": "East",
-          "division": "Southeast",
-          "wins": 4,
-          "losses": 6,
-          "winPct": 0.4,
-          "off": 109.6,
-          "def": 115.4,
-          "net": -5.8,
-          "rank": {
-            "league": 18,
-            "conference": 8,
-            "division": 2,
-            "off": 19,
-            "def": 25
-          }
-        },
-        {
-          "abbr": "MIL",
-          "conference": "East",
-          "division": "Central",
-          "wins": 1,
-          "losses": 9,
-          "winPct": 0.1,
-          "off": 106.5,
-          "def": 118.2,
-          "net": -11.7,
-          "rank": {
-            "league": 28,
-            "conference": 15,
-            "division": 5,
-            "off": 24,
-            "def": 28
-          }
-        },
-        {
-          "abbr": "MIN",
-          "conference": "West",
-          "division": "Northwest",
-          "wins": 8,
-          "losses": 3,
-          "winPct": 0.727,
-          "off": 114.6,
-          "def": 104.2,
-          "net": 10.4,
-          "rank": {
-            "league": 6,
-            "conference": 4,
-            "division": 2,
-            "off": 9,
-            "def": 3
-          }
-        },
-        {
-          "abbr": "NOP",
-          "conference": "West",
-          "division": "Southwest",
-          "wins": 4,
-          "losses": 6,
-          "winPct": 0.4,
-          "off": 111,
-          "def": 116,
-          "net": -5,
-          "rank": {
-            "league": 19,
-            "conference": 11,
-            "division": 5,
-            "off": 18,
-            "def": 26
-          }
-        },
-        {
-          "abbr": "NYK",
-          "conference": "East",
-          "division": "Atlantic",
-          "wins": 5,
-          "losses": 4,
-          "winPct": 0.556,
-          "off": 111.2,
-          "def": 106.4,
-          "net": 4.8,
-          "rank": {
-            "league": 15,
-            "conference": 5,
-            "division": 3,
-            "off": 16,
-            "def": 7
-          }
-        },
-        {
-          "abbr": "OKC",
-          "conference": "West",
-          "division": "Northwest",
-          "wins": 8,
-          "losses": 2,
-          "winPct": 0.8,
-          "off": 111,
-          "def": 103.3,
-          "net": 7.8,
-          "rank": {
-            "league": 4,
-            "conference": 2,
-            "division": 1,
-            "off": 17,
-            "def": 1
-          }
-        },
-        {
-          "abbr": "ORL",
-          "conference": "East",
-          "division": "Southeast",
-          "wins": 2,
-          "losses": 7,
-          "winPct": 0.222,
-          "off": 105.7,
-          "def": 114.5,
-          "net": -8.8,
-          "rank": {
-            "league": 25,
-            "conference": 12,
-            "division": 5,
-            "off": 26,
-            "def": 24
-          }
-        },
-        {
-          "abbr": "PHI",
-          "conference": "East",
-          "division": "Atlantic",
-          "wins": 9,
-          "losses": 2,
-          "winPct": 0.818,
-          "off": 108.6,
-          "def": 106,
-          "net": 2.6,
-          "rank": {
-            "league": 2,
-            "conference": 1,
-            "division": 1,
-            "off": 22,
-            "def": 5
-          }
-        },
-        {
-          "abbr": "PHO",
-          "conference": "West",
-          "division": "Pacific",
-          "wins": 3,
-          "losses": 5,
-          "winPct": 0.375,
-          "off": 111.2,
-          "def": 117.5,
-          "net": -6.3,
-          "rank": {
-            "league": 21,
-            "conference": 12,
-            "division": 3,
-            "off": 15,
-            "def": 27
-          }
-        },
-        {
-          "abbr": "POR",
-          "conference": "West",
-          "division": "Northwest",
-          "wins": 6,
-          "losses": 3,
-          "winPct": 0.667,
-          "off": 115.7,
-          "def": 111.6,
-          "net": 4.1,
-          "rank": {
-            "league": 11,
-            "conference": 8,
-            "division": 3,
-            "off": 6,
-            "def": 15
-          }
-        },
-        {
-          "abbr": "SAC",
-          "conference": "West",
-          "division": "Pacific",
-          "wins": 1,
-          "losses": 9,
-          "winPct": 0.1,
-          "off": 106.3,
-          "def": 119.6,
-          "net": -13.2,
-          "rank": {
-            "league": 29,
-            "conference": 14,
-            "division": 5,
-            "off": 25,
-            "def": 29
-          }
-        },
-        {
-          "abbr": "SAS",
-          "conference": "West",
-          "division": "Southwest",
-          "wins": 8,
-          "losses": 2,
-          "winPct": 0.8,
-          "off": 115.8,
-          "def": 105.9,
-          "net": 10,
-          "rank": {
-            "league": 5,
-            "conference": 3,
-            "division": 1,
-            "off": 5,
-            "def": 4
-          }
-        },
-        {
-          "abbr": "TOR",
-          "conference": "East",
-          "division": "Atlantic",
-          "wins": 5,
-          "losses": 4,
-          "winPct": 0.556,
-          "off": 112.3,
-          "def": 111.1,
-          "net": 1.2,
-          "rank": {
-            "league": 16,
-            "conference": 6,
-            "division": 4,
-            "off": 13,
-            "def": 13
-          }
-        },
-        {
-          "abbr": "UTA",
-          "conference": "West",
-          "division": "Northwest",
-          "wins": 1,
-          "losses": 9,
-          "winPct": 0.1,
-          "off": 102.9,
-          "def": 113,
-          "net": -10.1,
-          "rank": {
-            "league": 30,
-            "conference": 15,
-            "division": 5,
-            "off": 29,
-            "def": 21
-          }
-        },
-        {
-          "abbr": "WAS",
-          "conference": "East",
-          "division": "Southeast",
-          "wins": 4,
-          "losses": 6,
-          "winPct": 0.4,
-          "off": 107.6,
-          "def": 111,
-          "net": -3.3,
-          "rank": {
-            "league": 20,
-            "conference": 9,
-            "division": 3,
-            "off": 23,
-            "def": 12
           }
         }
       ]

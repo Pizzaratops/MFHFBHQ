@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T16:01:13.273Z",
+  "updated": "2026-12-02T16:04:24.440Z",
   "players": {
     "Andre Drummond": ["NY","Out","GTD","2026-12-02","Concussion",0,"2026-11-30"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -61,7 +61,7 @@ const NBA_INJURIES = {
     "Kevin Huerter": ["DET","Day-To-Day","GTD","2026-12-02","Calf",0,"2026-12-01"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
-    "LaMelo Ball": ["MIN","Out","OUT","2026-12-06","Ankle",0,"2026-11-30"],
+    "LaMelo Ball": ["MIN","Out","OUT","2026-12-06","Ankle",0,"2026-12-02"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
     "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-03","Hamstring",0,"2026-12-02"],
     "Malik Dia": ["NO","Day-To-Day","GTD","2026-12-02","Hip",0,"2026-12-02"],
