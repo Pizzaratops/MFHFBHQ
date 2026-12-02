@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-02T08:03:23.742Z",
+  "generatedAt": "2026-12-02T10:03:41.043Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -193,6 +193,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 26.7,
           "last3AvgPoints": 11.7,
           "projPoints": 11.9
+        },
+        {
+          "name": "Joe Milton III",
+          "pos": "QB",
+          "nfl": "PHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
         }
       ],
       "flaggedCount": 0
@@ -309,7 +320,7 @@ const STATUS_REPORT_DATA = {
           "name": "Nakobe Dean",
           "pos": "?",
           "nfl": "LV",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 12.8,
@@ -405,15 +416,15 @@ const STATUS_REPORT_DATA = {
           "projPoints": 7.3
         },
         {
-          "name": "Antonio Williams",
-          "pos": "WR",
-          "nfl": "WSH",
-          "isStarter": false,
-          "status": "D",
+          "name": "Fred Warner",
+          "pos": "?",
+          "nfl": "SF",
+          "isStarter": true,
+          "status": null,
           "flag": false,
-          "lastGamePoints": 7.2,
-          "last3AvgPoints": 7.2,
-          "projPoints": 0
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 13.6
         }
       ],
       "flaggedCount": 0
@@ -608,7 +619,7 @@ const STATUS_REPORT_DATA = {
           "name": "Saquon Barkley",
           "pos": "RB",
           "nfl": "PHI",
-          "isStarter": true,
+          "isStarter": false,
           "status": "Q",
           "flag": false,
           "lastGamePoints": null,
@@ -619,7 +630,7 @@ const STATUS_REPORT_DATA = {
           "name": "Zay Flowers",
           "pos": "WR",
           "nfl": "BAL",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
@@ -630,17 +641,6 @@ const STATUS_REPORT_DATA = {
           "name": "Jaxon Smith-Njigba",
           "pos": "WR",
           "nfl": "SEA",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Breece Hall",
-          "pos": "RB",
-          "nfl": "NYJ",
           "isStarter": true,
           "status": null,
           "flag": false,
@@ -665,6 +665,39 @@ const STATUS_REPORT_DATA = {
           "nfl": "ARI",
           "isStarter": true,
           "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Christian McCaffrey",
+          "pos": "RB",
+          "nfl": "SF",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "James Cook III",
+          "pos": "RB",
+          "nfl": "BUF",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Christian Watson",
+          "pos": "WR",
+          "nfl": "GB",
+          "isStarter": true,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -1100,6 +1133,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 16.1,
           "last3AvgPoints": 8.7,
           "projPoints": 7.9
+        },
+        {
+          "name": "Sam Roush",
+          "pos": "TE",
+          "nfl": "CHI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 8.1,
+          "last3AvgPoints": 5.5,
+          "projPoints": 7.2
         },
         {
           "name": "Derrick Henry",
@@ -2741,7 +2785,7 @@ const STATUS_REPORT_DATA = {
           "name": "Denzel Boston",
           "pos": "WR",
           "nfl": "CLE",
-          "isStarter": false,
+          "isStarter": true,
           "status": "Q",
           "flag": false,
           "lastGamePoints": 0,
@@ -2807,7 +2851,7 @@ const STATUS_REPORT_DATA = {
           "name": "Emmett Johnson",
           "pos": "RB",
           "nfl": "KC",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 19.6,
@@ -2824,28 +2868,6 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 10,
           "last3AvgPoints": 9.3,
           "projPoints": 9.8
-        },
-        {
-          "name": "Bo Nix",
-          "pos": "QB",
-          "nfl": "DEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1.5,
-          "last3AvgPoints": 6.5,
-          "projPoints": 15.1
-        },
-        {
-          "name": "Courtland Sutton",
-          "pos": "WR",
-          "nfl": "DEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1.4,
-          "last3AvgPoints": 0.7,
-          "projPoints": 7.8
         },
         {
           "name": "De'Von Achane",
@@ -2868,6 +2890,28 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 0,
           "last3AvgPoints": 1.3,
           "projPoints": 0
+        },
+        {
+          "name": "Sam Darnold",
+          "pos": "QB",
+          "nfl": "SEA",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 17.9
+        },
+        {
+          "name": "Chimere Dike",
+          "pos": "WR",
+          "nfl": "TEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 9.7
         }
       ],
       "flaggedCount": 0
@@ -3128,7 +3172,7 @@ const STATUS_REPORT_DATA = {
           "name": "Derrick Henry",
           "pos": "RB",
           "nfl": "BAL",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 9.6,
@@ -3205,7 +3249,7 @@ const STATUS_REPORT_DATA = {
           "name": "Bijan Robinson",
           "pos": "RB",
           "nfl": "ATL",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 26.3,
@@ -3272,7 +3316,7 @@ const STATUS_REPORT_DATA = {
           "name": "Tee Higgins",
           "pos": "WR",
           "nfl": "CIN",
-          "isStarter": false,
+          "isStarter": true,
           "status": "Q",
           "flag": false,
           "lastGamePoints": null,
@@ -3305,7 +3349,7 @@ const STATUS_REPORT_DATA = {
           "name": "Jonathan Taylor",
           "pos": "RB",
           "nfl": "IND",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
@@ -3338,6 +3382,17 @@ const STATUS_REPORT_DATA = {
           "name": "Dalton Schultz",
           "pos": "TE",
           "nfl": "HOU",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Zach Charbonnet",
+          "pos": "RB",
+          "nfl": "SEA",
           "isStarter": true,
           "status": null,
           "flag": false,
@@ -4201,7 +4256,7 @@ const STATUS_REPORT_DATA = {
           "name": "Jerry Jeudy",
           "pos": "WR",
           "nfl": "CLE",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 18,
@@ -4278,9 +4333,9 @@ const STATUS_REPORT_DATA = {
           "name": "Kayshon Boutte",
           "pos": "WR",
           "nfl": "HOU",
-          "isStarter": true,
+          "isStarter": false,
           "status": "O",
-          "flag": true,
+          "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 12,
           "projPoints": null
@@ -4308,7 +4363,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 8
         }
       ],
-      "flaggedCount": 2
+      "flaggedCount": 1
     }
   ]
 };
