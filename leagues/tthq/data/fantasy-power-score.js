@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-02T13:04:34.119Z",
+  "generatedAt": "2026-12-02T13:15:02.431Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 22 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -71,9 +71,9 @@ const FANTASY_POWER_SCORE = {
         "ast": 104.4,
         "stl": 27.75,
         "blk": 19.06,
-        "tpm": 38.8,
+        "tpm": 38.7,
         "to": 54.7,
-        "fgPct": 48.2,
+        "fgPct": 48.1,
         "ftPct": 78.6
       },
       "rank": {
@@ -133,7 +133,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 78.6,
         "stl": 25.75,
         "blk": 12.09,
-        "tpm": 45.2,
+        "tpm": 45.1,
         "to": 38.9,
         "fgPct": 45.4,
         "ftPct": 78.7
@@ -164,7 +164,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 85.4,
         "stl": 24.8,
         "blk": 13.84,
-        "tpm": 48.3,
+        "tpm": 48.1,
         "to": 45.5,
         "fgPct": 46.1,
         "ftPct": 81.2
@@ -292,7 +292,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 77.5,
         "stl": 23.08,
         "blk": 16.83,
-        "tpm": 33.1,
+        "tpm": 33.2,
         "to": 40.9,
         "fgPct": 47.7,
         "ftPct": 76.7
@@ -323,9 +323,9 @@ const FANTASY_POWER_SCORE = {
         "ast": 66.5,
         "stl": 22.79,
         "blk": 11.84,
-        "tpm": 30.6,
+        "tpm": 30.7,
         "to": 35.1,
-        "fgPct": 47.4,
+        "fgPct": 47.5,
         "ftPct": 78.3
       },
       "rank": {
@@ -354,7 +354,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 67.8,
         "stl": 21.79,
         "blk": 15.18,
-        "tpm": 32.6,
+        "tpm": 32.7,
         "to": 37.7,
         "fgPct": 47,
         "ftPct": 77.8
