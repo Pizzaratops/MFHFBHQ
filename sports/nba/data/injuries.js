@@ -1,15 +1,15 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T19:01:16.886Z",
+  "updated": "2026-12-02T20:01:12.001Z",
   "players": {
-    "Andre Drummond": ["NY","Out","OUT","2026-12-06","Concussion",0,"2026-11-30"],
+    "Andre Drummond": ["NY","Out","OUT","2026-12-06","Concussion",0,"2026-12-02"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bennedict Mathurin": ["NO","Day-To-Day","OUT","2026-12-07","Foot",0,"2026-12-01"],
+    "Bennedict Mathurin": ["NO","Out","OUT","2026-12-07","Foot",0,"2026-12-02"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-06","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-05","Knee",0,"2026-12-02"],
     "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-12-02","Ankle",0,"2026-12-01"],
@@ -35,7 +35,7 @@ const NBA_INJURIES = {
     "Fred VanVleet": ["HOU","Day-To-Day","GTD","2026-12-06","Rest",0,"2026-12-02"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
-    "Herbert Jones": ["NO","Day-To-Day","OUT","2026-12-07","Knee",0,"2026-12-01"],
+    "Herbert Jones": ["NO","Out","OUT","2026-12-07","Knee",0,"2026-12-02"],
     "Immanuel Quickley": ["TOR","Out","OUT","2026-12-07","Foot",0,"2026-12-02"],
     "Isaiah Crawford": ["HOU","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-12-02"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
@@ -55,13 +55,14 @@ const NBA_INJURIES = {
     "Joel Embiid": ["PHI","Out","OUT","2026-12-04","Foot",0,"2026-12-02"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-12-02"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-06","Knee",0,"2026-11-29"],
-    "Jordan Clarkson": ["NY","Day-To-Day","GTD","2026-12-02","Foot",0,"2026-12-02"],
+    "Jordan Clarkson": ["NY","Out","OUT","2026-12-06","Foot",0,"2026-12-02"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Day-To-Day","GTD","2026-12-03","Ankle",0,"2026-12-02"],
     "Josh Hart": ["NY","Day-To-Day","GTD","2026-12-02","Calf",0,"2026-12-02"],
     "Julian Champagnie": ["SA","Day-To-Day","GTD","2026-12-02","Hamstring",0,"2026-12-01"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
+    "Kasparas Jakucionis": ["MIL","Out","OUT","2026-12-06","Coach's Decision",0,"2026-12-02"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-12-02"],
     "Kevin Huerter": ["DET","Day-To-Day","GTD","2026-12-02","Calf",0,"2026-12-01"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
@@ -73,7 +74,6 @@ const NBA_INJURIES = {
     "Malik Dia": ["NO","Day-To-Day","GTD","2026-12-02","Hip",0,"2026-12-02"],
     "Marcus Sasser": ["DAL","Out","OUT","2026-12-04","Leg",0,"2026-12-01"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
-    "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-02","Back",0,"2026-12-01"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-07","Knee",0,"2026-11-30"],
     "Moses Moody": ["GS","Out","OUT","2026-12-07","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
@@ -108,7 +108,7 @@ const NBA_INJURIES = {
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Day-To-Day","GTD","2026-12-03","Ankle",0,"2026-12-02"],
     "Yanic Konan Niederhauser": ["LAC","Day-To-Day","GTD","2026-12-02","Toe",0,"2026-12-02"],
-    "Yves Missi": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-01"],
+    "Yves Missi": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-02"],
     "Zach LaVine": ["SAC","Out","OUT","2026-12-06","Knee",0,"2026-12-02"]
   }
 };
