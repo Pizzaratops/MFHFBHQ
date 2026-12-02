@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-02T15:02:58.608Z
+//  Stand: 2026-12-02T16:02:57.036Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -697,7 +697,7 @@ const WC_PLAYER_POOL = [
 ["03ajv","Julius Randle","BKN","PF","PF,F,Flx","T"],
 ["065uu","Justin Bean","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["05uud","Justin Champagnie","WAS","SF","SF,PF,F,Flx","T"],
-["06mmc","Justin Edwards","(N/A)","SF","SG,G,SF,PF,F,Flx","FA"],
+["06mmc","Justin Edwards","PHI","SF","SG,G,SF,PF,F,Flx","FA"],
 ["07an7","Justin Harmon","(N/A)","G","PG,SG,G,Flx","FA"],
 ["04qsk","Justin Jackson","(N/A)","PF","PF,F,Flx","FA"],
 ["051pk","Justin James","(N/A)","SF","SG,G,SF,F,Flx","FA"],
