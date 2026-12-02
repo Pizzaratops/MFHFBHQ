@@ -325,6 +325,12 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 .bump-full-btn:hover { color: var(--text); border-color: var(--muted); }
 .bump-card:not(.is-full) > .share-btn { display: none; }
 .bump-rotate { display: none; }
+.bump-full-modes { display: none; }
+.bump-card.is-full .bump-full-modes { display: inline-flex; flex-wrap: wrap; margin: 0 120px 6px 0; }
+.bump-card.is-full .bump-full-modes .seg-btn { font-size: 12px; padding: 4px 10px; }
+.bump-card.is-full .hot-run { font-size: 13px; padding: 5px 10px; margin-bottom: 6px; }
+.bump-card.is-full .fx-legend { font-size: 11px; }
+.bump-card.is-full .bump-hint { display: none; }
 .bump-wrap.no-anim * { animation: none !important; }
 .bump-wrap.no-anim .fx-trail-glow, .bump-wrap.no-anim .fx-hot-draw { stroke-dashoffset: 0; }
 .bump-card.is-full {
@@ -333,9 +339,8 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 }
 .bump-card.is-full .bump-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
 .bump-card.is-full > .bump-full-btn { top: 10px; bottom: auto; right: 10px; position: fixed; }
-.bump-card.is-full > .share-btn { position: fixed; bottom: 12px; right: 12px; opacity: 1; padding: 6px 14px; font-size: 13px; }
+.bump-card.is-full > .share-btn { position: fixed; bottom: 10px; right: 10px; opacity: 1; padding: 5px 12px; font-size: 12px; }
 .bump-card.is-full > .share-btn span { display: inline; }
-.bump-card.is-full .hot-run { width: calc(100% - 130px); }
 body.bump-full-open { overflow: hidden; }
 @media (orientation: portrait) and (max-width: 760px) { .bump-card.is-full .bump-rotate { display: block; color: var(--muted); font-size: 12px; margin: 6px 4px 0; } }
 .bump { display: block; }
