@@ -129,7 +129,7 @@
         <select class="tr-select nfl-week" data-week aria-label="Woche">${weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Woche ${w}</option>`).join('')}</select>
       </div>
       ${body}
-      <div class="page-sub explain" style="margin-top:10px;font-size:12px">Win-Loss: Sieg-Quote, Tiebreak Punktedifferenz. Offense/Defense: EPA/Play (Expected Points Added pro Spielzug), bei der Defense zugelassen (niedrig = gut). ▲/▼ = Plätze gegenüber der Vorwoche. Power Ø = Ø-Rang im Bootleg Power Score (kumulativ).</div>`;
+      <div class="page-sub explain" style="margin-top:10px;font-size:12px">Win-Loss: Sieg-Quote, Tiebreak Punktedifferenz. Offense/Defense: EPA/Play (Expected Points Added pro Spielzug), bei der Defense zugelassen (niedrig = gut). ▲/▼ = Plätze gegenüber der Vorwoche. Power Ø = Ø-Rang im Bootleg Power Score (Saison-Schnitt).</div>`;
   }
 
   MFHFB.pages.register({
@@ -194,7 +194,8 @@
     if (!ps || !Object.keys(ps.weeks || {}).length) return `<div class="note">🎯 <b>Bootleg Power Score</b> noch nicht verfügbar — braucht mindestens eine gespielte Woche der Saison ${e(season)}.</div>`;
     const weeks = Object.keys(ps.weeks).map(Number).sort((a, b) => a - b);
     const week = weeks.includes(Number(st.week)) ? Number(st.week) : weeks[weeks.length - 1];
-    const list = st.mode === 'weekly' ? ps.weeks[week].weekly : ps.weeks[week].cumulative;
+    const wk = ps.weeks[week];
+    const list = st.mode === 'weekly' ? wk.weekly : st.mode === 'last3' && wk.last3 ? wk.last3 : wk.cumulative;
     const ids = [abbr].concat((st.cmp || []).filter(x => x && x !== abbr)).slice(0, 3);
     const entries = ids.map(id => list.find(r => r.abbr === id)).filter(Boolean);
     const cats = ps.categories;
@@ -215,10 +216,10 @@
     const tableRows = cats.map(c => `<tr><td><b>${e(c.label)}</b><small class="muted"> ${e(c.unit)}</small></td>${entries.map((en, i) => `<td class="num"><span class="nfl-rk ${en.ranks[c.key] != null && en.ranks[c.key] <= 8 ? 'top' : en.ranks[c.key] >= n - 7 ? 'low' : ''}">${en.ranks[c.key] != null ? '#' + en.ranks[c.key] : '—'}</span><small class="muted">${en.values[c.key] != null ? e(en.values[c.key]) : ''}</small></td>`).join('')}</tr>`).join('');
     const others = T().all().filter(a => a !== abbr);
     const picker = i => `<select class="tr-select" data-cmp="${i}" aria-label="Vergleichsteam ${i + 1}"><option value="">＋ Vergleich${i ? ' 2' : ''}</option>${others.map(a => `<option value="${a}"${(st.cmp || [])[i] === a ? ' selected' : ''}>${a} – ${e(T().nick(a))}</option>`).join('')}</select>`;
-    return `<div class="card nfl-ps">
-      <div class="card-head"><h2>🎯 Bootleg Power Score</h2><span class="muted" style="font-size:12px">${st.mode === 'weekly' ? `Nur Woche ${week}` : `Kumulativ bis Woche ${week}`}</span></div>
-      <div class="controls" style="padding:10px 14px 0">
-        <div class="seg" role="group"><button type="button" class="seg-btn${st.mode === 'cumulative' ? ' active' : ''}" data-mode="cumulative">Kumulativ</button><button type="button" class="seg-btn${st.mode === 'weekly' ? ' active' : ''}" data-mode="weekly">Nur diese Woche</button></div>
+    return `<div class="card nfl-ps" data-share="Bootleg Power Score · ${e(entries.map(en => en.abbr).join(' vs '))}">
+      <div class="card-head"><h2>🎯 Bootleg Power Score</h2><span class="muted" style="font-size:12px">${st.mode === 'weekly' ? `Nur Woche ${week}` : st.mode === 'last3' ? `Letzte 3 Spiele bis Woche ${week}` : `Saison-Schnitt bis Woche ${week}`}</span></div>
+      <div class="controls no-share" style="padding:10px 14px 0">
+        <div class="seg" role="group"><button type="button" class="seg-btn${st.mode === 'cumulative' ? ' active' : ''}" data-mode="cumulative" title="Schnitt pro Spiel über die ganze Saison bis zur gewählten Woche">Saison Ø</button>${wk.last3 ? `<button type="button" class="seg-btn${st.mode === 'last3' ? ' active' : ''}" data-mode="last3" title="Schnitt pro Spiel über die letzten 3 gespielten Spiele (Bye-Weeks zählen nicht) – aktuelle Form">Letzte 3</button>` : ''}<button type="button" class="seg-btn${st.mode === 'weekly' ? ' active' : ''}" data-mode="weekly">Nur Woche</button></div>
         <select class="tr-select" data-psweek aria-label="Woche">${weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Woche ${w}</option>`).join('')}</select>
         ${picker(0)}${picker(1)}
       </div>
@@ -229,7 +230,7 @@
           <tbody>${tableRows}<tr class="nfl-avg"><td><b>Ø Rang</b></td>${entries.map(en => { const a = avgRank(en); return `<td class="num strong">${a != null ? a.toFixed(1).replace('.', ',') : '—'}</td>`; }).join('')}</tr></tbody>
         </table></div>
       </div>
-      <div class="cs-foot explain">Rang 1 = außen im Netz, unabhängig davon, ob ein hoher oder niedriger Rohwert besser ist. 6 Kategorien, datengestützt ausgewählt (Siege 2021–2025 + Abgleich mit externen Defense-Rankings). Defense pro Play (EPA/Dropback, EPA/Carry). Quelle nflverse.</div>
+      <div class="cs-foot explain">Rang 1 = außen im Netz, unabhängig davon, ob ein hoher oder niedriger Rohwert besser ist. 6 Kategorien, datengestützt ausgewählt (Siege 2021–2025 + Abgleich mit externen Defense-Rankings). Defense pro Play (EPA/Dropback, EPA/Carry). Alle Werte pro Spiel bzw. pro Play: „Saison Ø“ = ganze Saison, „Letzte 3“ = aktuelle Form, „Nur Woche“ = ein Spiel. Quelle nflverse.</div>
     </div>`;
   }
 

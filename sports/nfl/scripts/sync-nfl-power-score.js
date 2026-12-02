@@ -190,7 +190,17 @@ async function main() {
     });
     assignRanks(cumulativeList);
 
-    weeksOut[uptoWeek] = { cumulative: cumulativeList, weekly: weeklyList };
+    // LAST3: die letzten 3 gespielten Spiele bis einschliesslich dieser Woche
+    //  (Bye-Weeks zählen nicht), Raten wieder als Summe/Summe.
+    const last3List = allAbbrs.map(abbr => {
+      const games = perfList.filter(x => x.abbr === abbr && x.week <= uptoWeek).sort((a, b) => a.week - b.week).slice(-3);
+      const values = {};
+      CATEGORIES.forEach(cat => { values[cat.key] = catValue(cat, games); });
+      return { abbr, values, ranks: {}, gamesPlayed: games.length };
+    });
+    assignRanks(last3List);
+
+    weeksOut[uptoWeek] = { cumulative: cumulativeList, last3: last3List, weekly: weeklyList };
   });
 
   const now = new Date().toISOString();
@@ -212,7 +222,7 @@ async function main() {
 //  NFL_POWER_SCORE[season].categories = [{key,label,unit,better}, ...]
 //  in fester Reihenfolge (Radar-Achsen-Reihenfolge).
 //
-//  NFL_POWER_SCORE[season].weeks[week] = { cumulative, weekly }, jeweils
+//  NFL_POWER_SCORE[season].weeks[week] = { cumulative, last3, weekly }, jeweils
 //  ein Array aller 32 Teams: { abbr, values:{<key>: Zahl|null},
 //  ranks:{<key>: 1-32|null} }. "cumulative" = Mittelwert/Rang über alle
 //  Spiele bis einschließlich dieser Woche, "weekly" = nur diese eine
