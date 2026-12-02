@@ -596,6 +596,26 @@ tr.row-sel-3 td:first-child { box-shadow: inset 3px 0 0 var(--sel-3); }
 [data-share]:hover > .share-btn, .share-btn:focus-visible { opacity: 1; }
 .share-btn:disabled { cursor: wait; }
 @media (max-width: 760px) { .share-btn { opacity: .85; } .share-btn span { display: none; } }
+/* Vollbild für alle teilbaren Bereiche/Tabellen (core/share.js, 2.12.2026) */
+.fs-btn {
+  position: absolute; bottom: 8px; right: 8px; z-index: 4; display: inline-flex; align-items: center; gap: 3px;
+  padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  font: 700 11.5px 'DM Sans', sans-serif; cursor: pointer; opacity: .7;
+}
+.fs-btn:hover, [data-share]:hover > .fs-btn { opacity: 1; color: var(--text); }
+.has-fs:not(.fs-full) > .share-btn { display: none; }
+.fs-host { position: relative; padding-bottom: 34px; }
+.fs-host > .fs-btn { bottom: 2px; }
+.fs-full {
+  position: fixed !important; inset: 0; z-index: 1000; margin: 0 !important; border-radius: 0 !important; border: 0 !important;
+  width: auto !important; max-width: none !important; max-height: none !important; overflow: auto;
+  padding: 52px 14px 60px !important; background: var(--bg, var(--surface)) !important;
+}
+.fs-full > .fs-btn { position: fixed; top: 10px; right: 10px; bottom: auto; opacity: 1; }
+.fs-full > .share-btn { position: fixed; bottom: 10px; right: 10px; opacity: 1; padding: 5px 12px; font-size: 12px; }
+.fs-full > .share-btn span, .fs-full > .fs-btn span { display: inline; }
+.fs-full .table-wrap { max-height: none; }
+body.fs-open { overflow: hidden; }
 
 /* ---------- Info-Tooltip (ⓘ): Erklärtexte erst beim Hovern / Antippen ---------- */
 /* Kasten selbst: .tip-float (ein Element, position: fixed, core/pages.js) */

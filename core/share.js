@@ -11,6 +11,10 @@
 //  Bild weg, SHARE_STRIP); lange drücken bzw. Rechtsklick auf 📸 = mit
 //  Erklärungen. Breite Tabellen werden in voller Breite gerendert statt
 //  (v. a. auf dem Handy) am Bildschirmrand abgeschnitten.
+//  2.12.2026: Vollbild für alle teilbaren Bereiche und alle Tabellen. Normal
+//  gibt es nur ⛶ Vollbild; 📸 erscheint erst im Vollbild (Bild wird dann
+//  sauber statt gestaucht). Lose Tabellen (.table-wrap) bekommen dafür einen
+//  Rahmen (.fs-host). Vollbild bleibt beim Neu-Rendern derselben Seite offen.
 //  html2canvas kennt color-mix()/color(srgb …) nicht → die berechneten
 //  Farben werden im Klon vorher per Canvas in rgb() umgerechnet.
 // ============================================================
@@ -86,7 +90,8 @@ MFHFB.share = (function () {
       onclone: (doc, clone) => {
         flattenColors(el, clone);
         if (typeof el._shareClone === 'function') el._shareClone(clone, doc);
-        clone.querySelectorAll('.share-btn, .no-share, .bump-tip').forEach(b => b.remove());
+        clone.classList.remove('fs-full', 'is-full');
+        clone.querySelectorAll('.share-btn, .no-share, .bump-tip, .fs-btn').forEach(b => b.remove());
         if (!opts.explain) clone.querySelectorAll(SHARE_STRIP).forEach(b => b.remove());
         clone.querySelectorAll('.table-wrap').forEach(w => { w.style.overflow = 'visible'; w.style.maxWidth = 'none'; });
         if (wide) { clone.style.overflow = 'visible'; clone.style.boxSizing = 'border-box'; clone.style.width = 'max-content'; clone.style.minWidth = el.clientWidth + 'px'; clone.style.maxWidth = 'none'; }
@@ -121,32 +126,96 @@ MFHFB.share = (function () {
   // Ohne eigenes data-share automatisch teilbar (Titel = Seitentitel)
   const AUTO = '.bump-card, .mp-scoreboard, .card.tr-nba-result:not(.is-empty), .nba-an-compare, .cw-card, .dr-card';
 
+  // ---------- Vollbild ----------
+  let FS = null; // { hash, idx } – offenes Vollbild, übersteht Neu-Rendern
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const exitFs = () => { if (!fsEl()) return; try { Promise.resolve((document.exitFullscreen || document.webkitExitFullscreen).call(document)).catch(() => {}); } catch (e) { /* egal */ } };
+  const hostsOf = root => [...root.querySelectorAll('.has-fs')];
+  function setFull(el, on) {
+    el.classList.toggle('fs-full', on);
+    document.body.classList.toggle('fs-open', on);
+    const b = el.querySelector(':scope > .fs-btn');
+    if (b) { b.innerHTML = on ? '✕<span> Schließen</span>' : '⛶<span> Vollbild</span>'; b.title = on ? 'Vollbild schließen' : 'Vollbild – danach 📸 für ein sauberes Bild'; }
+    const root = el.closest('#nativeMain') || document;
+    FS = on ? { hash: location.hash, idx: hostsOf(root).indexOf(el) } : null;
+    if (on) el.scrollTop = 0;
+  }
+  async function openFull(el) {
+    setFull(el, true);
+    const de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen;
+    if (req && !fsEl()) {
+      try {
+        await req.call(de);
+        // Breite Inhalte (Tabellen, Charts) lieber quer – wo der Browser das erlaubt (Android)
+        const wide = el.scrollWidth > window.innerWidth + 8 || [...el.querySelectorAll('.table-wrap')].some(w => w.scrollWidth > w.clientWidth + 8);
+        if (wide && screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape').catch(() => {});
+      } catch (e) { /* kein Fullscreen erlaubt → Overlay reicht */ }
+    }
+  }
+  function closeFull(el) { if (el) setFull(el, false); else { FS = null; document.body.classList.remove('fs-open'); } exitFs(); }
+  document.addEventListener('keydown', ev => { if (ev.key !== 'Escape') return; const el = document.querySelector('.fs-full'); if (el) closeFull(el); });
+  const onFsChange = () => { if (fsEl()) return; const el = document.querySelector('.fs-full'); if (el) setFull(el, false); };
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  // Titel für lose Tabellen: nächste Überschrift davor, sonst Seitentitel
+  function titleFor(w) {
+    let n = w;
+    for (let k = 0; k < 4 && n; k++) {
+      let p = n.previousElementSibling;
+      while (p) { if (/^H[1-4]$/.test(p.tagName)) return p.textContent.trim(); if (p.querySelector && p.querySelector('h1,h2,h3')) return p.querySelector('h1,h2,h3').textContent.trim(); p = p.previousElementSibling; }
+      n = n.parentElement;
+    }
+    return (document.title || '').split(' · ')[0] || 'MFHFB HQ';
+  }
+
   // Knöpfe an alle [data-share]-Bereiche hängen (vom Hub nach jedem Rendern aufgerufen)
   function decorate(root, league) {
     root.querySelectorAll(AUTO).forEach(el => {
       if (el.dataset.share || el.closest('[data-share]')) return;
       el.dataset.share = (document.title || '').split(' · ')[0] || 'MFHFB HQ';
     });
-    root.querySelectorAll('[data-share]').forEach(el => {
-      if (el.querySelector(':scope > .share-btn')) return;
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'share-btn'; b.title = 'Als Bild teilen / speichern (nur Werte) · lange drücken: mit Erklärungen';
-      b.innerHTML = '📸<span> Teilen</span>';
-      const run = async explain => {
-        b.disabled = true; const old = b.innerHTML; b.innerHTML = explain ? '📝⏳' : '⏳';
-        try { const r = await share(el, el.dataset.share, league, { explain }); b.innerHTML = r === 'downloaded' ? '✅' : old; }
-        catch (e) { console.error(e); b.innerHTML = '⚠️'; b.title = 'Fehler: ' + e.message; }
-        setTimeout(() => { b.innerHTML = old; b.disabled = false; }, 1500);
-      };
-      // Tippen = nur Werte; lange drücken (550 ms) oder Rechtsklick = mit Erklärungen
-      let timer = null, longDone = false;
-      b.addEventListener('pointerdown', () => { longDone = false; timer = setTimeout(() => { longDone = true; run(true); }, 550); });
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => b.addEventListener(t, () => clearTimeout(timer)));
-      b.addEventListener('contextmenu', ev => { ev.preventDefault(); clearTimeout(timer); if (!longDone) { longDone = true; run(true); } });
-      b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (longDone) { longDone = false; return; } run(false); });
-      if (getComputedStyle(el).position === 'static') el.classList.add('share-host');
-      el.appendChild(b);
+    // Lose Tabellen in einen teilbaren Rahmen packen
+    root.querySelectorAll('.table-wrap').forEach(w => {
+      if (w.closest('[data-share], .no-fs, .fs-host')) return;
+      const h = document.createElement('div');
+      h.className = 'fs-host'; h.dataset.share = titleFor(w);
+      w.parentNode.insertBefore(h, w); h.appendChild(w);
     });
+    root.querySelectorAll('[data-share]').forEach(el => {
+      if (!el.querySelector(':scope > .share-btn')) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'share-btn'; b.title = 'Als Bild teilen / speichern (nur Werte) · lange drücken: mit Erklärungen';
+        b.innerHTML = '📸<span> Teilen</span>';
+        const run = async explain => {
+          b.disabled = true; const old = b.innerHTML; b.innerHTML = explain ? '📝⏳' : '⏳';
+          try { const r = await share(el, el.dataset.share, league, { explain }); b.innerHTML = r === 'downloaded' ? '✅' : old; }
+          catch (e) { console.error(e); b.innerHTML = '⚠️'; b.title = 'Fehler: ' + e.message; }
+          setTimeout(() => { b.innerHTML = old; b.disabled = false; }, 1500);
+        };
+        // Tippen = nur Werte; lange drücken (550 ms) oder Rechtsklick = mit Erklärungen
+        let timer = null, longDone = false;
+        b.addEventListener('pointerdown', () => { longDone = false; timer = setTimeout(() => { longDone = true; run(true); }, 550); });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => b.addEventListener(t, () => clearTimeout(timer)));
+        b.addEventListener('contextmenu', ev => { ev.preventDefault(); clearTimeout(timer); if (!longDone) { longDone = true; run(true); } });
+        b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (longDone) { longDone = false; return; } run(false); });
+        if (getComputedStyle(el).position === 'static') el.classList.add('share-host');
+        el.appendChild(b);
+      }
+      // Vollbild-Knopf: nur am äußersten Bereich; die Bump-Karte hat ihren eigenen
+      if (el.parentElement.closest('[data-share]') || el.querySelector(':scope > [data-full]') || el.querySelector(':scope > .fs-btn')) return;
+      const f = document.createElement('button');
+      f.type = 'button'; f.className = 'fs-btn no-share'; f.title = 'Vollbild – danach 📸 für ein sauberes Bild';
+      f.innerHTML = '⛶<span> Vollbild</span>';
+      f.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (el.classList.contains('fs-full')) closeFull(el); else openFull(el); });
+      el.classList.add('has-fs');
+      el.appendChild(f);
+    });
+    // Nach Neu-Rendern derselben Seite: Vollbild wieder öffnen, sonst aufräumen
+    if (FS && !document.querySelector('.fs-full')) {
+      const el = FS.hash === location.hash ? hostsOf(root)[FS.idx] : null;
+      if (el) setFull(el, true); else closeFull(null);
+    }
   }
 
   return { decorate, capture, share };
