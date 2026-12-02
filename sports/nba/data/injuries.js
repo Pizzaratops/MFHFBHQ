@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T16:04:24.440Z",
+  "updated": "2026-12-02T16:21:32.163Z",
   "players": {
     "Andre Drummond": ["NY","Out","GTD","2026-12-02","Concussion",0,"2026-11-30"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -20,6 +20,7 @@ const NBA_INJURIES = {
     "Chris Youngblood": ["POR","Out","GTD","2026-12-03","Heel",0,"2026-12-02"],
     "Christian Braun": ["DEN","Day-To-Day","GTD","2026-12-02","Illness",0,"2026-12-01"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
+    "Cormac Ryan": ["MIL","Day-To-Day","GTD","2026-12-02","Ankle",0,"2026-12-02"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-03","Calf",0,"2026-12-01"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-02","Hamstring",0,"2026-11-30"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
