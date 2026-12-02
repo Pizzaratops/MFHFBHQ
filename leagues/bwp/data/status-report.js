@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-02T02:03:29.851Z",
+  "generatedAt": "2026-12-02T04:03:22.485Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -867,7 +867,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 10.9,
-          "projPoints": 12.2
+          "projPoints": 12.3
         },
         {
           "name": "Brian Robinson Jr.",
@@ -978,7 +978,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 28.5,
           "last3AvgPoints": 24.7,
-          "projPoints": 14
+          "projPoints": 14.1
         },
         {
           "name": "Brock Bowers",
@@ -1011,7 +1011,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 11.8,
-          "projPoints": 5.6
+          "projPoints": 5.7
         },
         {
           "name": "Tyrone Tracy Jr.",
@@ -2104,7 +2104,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.2,
           "last3AvgPoints": 22.5,
-          "projPoints": 17.8
+          "projPoints": 18
         },
         {
           "name": "DJ Moore",
@@ -2193,7 +2193,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 11.8,
-          "projPoints": 5.6
+          "projPoints": 5.7
         },
         {
           "name": "Colston Loveland",
@@ -3842,7 +3842,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 28.5,
           "last3AvgPoints": 24.7,
-          "projPoints": 14
+          "projPoints": 14.1
         },
         {
           "name": "Ladd McConkey",
@@ -4029,7 +4029,7 @@ const STATUS_REPORT_DATA = {
           "flag": true,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 17.3
+          "projPoints": 17.4
         },
         {
           "name": "Jalen Nailor",
