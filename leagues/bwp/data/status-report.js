@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-02T10:33:14.266Z",
+  "generatedAt": "2026-12-02T12:03:35.740Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2807,7 +2807,7 @@ const STATUS_REPORT_DATA = {
           "name": "Jordan Love",
           "pos": "QB",
           "nfl": "GB",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 8.6,
@@ -2895,7 +2895,7 @@ const STATUS_REPORT_DATA = {
           "name": "Sam Darnold",
           "pos": "QB",
           "nfl": "SEA",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
