@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-01T23:44:03.006Z",
+  "updated": "2026-12-02T00:01:05.678Z",
   "players": {
     "Allen Graves": ["TOR","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-02","Concussion",0,"2026-11-30"],
@@ -41,7 +41,7 @@ const NBA_INJURIES = {
     "Isaiah Crawford": ["HOU","Out","OUT","2026-12-06","Knee",0,"2026-12-01"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-12-02","Ankle",0,"2026-12-01"],
-    "Jalen Duren": ["DET","Out","OUT","2026-12-05","Hamstring",0,"2026-11-30"],
+    "Jalen Duren": ["DET","Out","OUT","2026-12-13","Hamstring",0,"2026-11-30"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "James Harden": ["CLE","Out","OUT","2026-12-03","Illness",0,"2026-12-01"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
@@ -49,7 +49,7 @@ const NBA_INJURIES = {
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-04","Knee",0,"2026-10-05"],
     "Jaylen Brown": ["PHI","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
     "Jaylen Clark": ["MIN","Out","OUT","2026-12-10","Hamstring",0,"2026-11-29"],
-    "Jaylin Williams": ["OKC","Out","OUT","2026-12-09","Back",0,"2026-11-29"],
+    "Jaylin Williams": ["OKC","Out","OUT","2026-12-09","Back",0,"2026-12-01"],
     "Jerami Grant": ["MEM","Out","OUT","2026-12-12","Calf",0,"2026-11-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-10-16"],
     "Jock Landale": ["ATL","Out","OUT","2026-12-04","Toe",0,"2026-11-30"],
@@ -77,7 +77,6 @@ const NBA_INJURIES = {
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2026-12-15","Back",0,"2026-11-30"],
-    "Nikola Topic": ["OKC","Out","OUT","2026-12-13","Hip",0,"2026-11-27"],
     "Noah Penda": ["ORL","Out","OUT","2026-12-06","Hamstring",0,"2026-11-29"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norchad Omier": ["CLE","Out","OUT","2027-01-13","Foot",0,"2026-12-01"],
