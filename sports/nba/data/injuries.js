@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T15:16:42.035Z",
+  "updated": "2026-12-02T15:32:56.472Z",
   "players": {
     "Andre Drummond": ["NY","Out","GTD","2026-12-02","Concussion",0,"2026-11-30"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -57,7 +57,6 @@ const NBA_INJURIES = {
     "Julian Champagnie": ["SA","Day-To-Day","GTD","2026-12-02","Hamstring",0,"2026-12-01"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
-    "Kasparas Jakucionis": ["MIL","Out","OUT","2026-12-06","Ankle",0,"2026-12-02"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-12-02"],
     "Kevin Huerter": ["DET","Day-To-Day","GTD","2026-12-02","Calf",0,"2026-12-01"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
