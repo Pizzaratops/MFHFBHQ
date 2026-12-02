@@ -207,6 +207,7 @@ MFHFB.charts = (function () {
     let t;
     const onResize = () => { if (!wrap.isConnected) { window.removeEventListener('resize', onResize); return; } clearTimeout(t); t = setTimeout(run, 120); };
     window.addEventListener('resize', onResize);
+    return run;
   }
 
   return { radar, chips, bump, bumpInteract, responsive, SEL };

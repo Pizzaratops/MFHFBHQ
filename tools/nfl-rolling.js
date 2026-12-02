@@ -175,7 +175,8 @@
         ${teams.map(t => { const k = sel.indexOf(t.id); return `<button type="button" class="pick${k > -1 ? ' on ' + SEL_CLASSES[k] : ''}" data-pick="${e(t.id)}" aria-pressed="${k > -1}" title="${e(t.name)}">${e(t.emoji || '🏈')}<span>${e(t.name)}</span></button>`; }).join('')}
         ${sel.length ? '<button type="button" class="pick clear" data-clear>✕ Auswahl leeren</button>' : ''}
       </div>
-      <div class="card bump-card">
+      <div class="card bump-card" data-share-width="1400">
+        <button type="button" class="bump-full-btn no-share" data-full title="Vollbild – danach 📸 für ein sauberes Bild">⛶<span> Vollbild</span></button>
         ${hot ? `<button type="button" class="hot-run" data-pick="${e(hot.id)}" title="Team hervorheben">
           <span class="hr-fire" aria-hidden="true">🔥</span>
           <span><b>Heißester Lauf:</b> ${e(team(hot.id).emoji || '')} <b>${e(team(hot.id).name)}</b> klettert ${hot.weeks === 1 ? 'in einer Woche' : `seit W${hot.since} ${hot.weeks} Wochen in Folge`} von Platz ${hot.from} auf ${hot.to}
@@ -183,6 +184,7 @@
         <div class="bump-wrap" data-bump>${chartSvg(ctx, model, sel, 900, jx.fx)}</div>
         <div class="bump-tip" hidden></div>
         ${jx.fx.length ? '<div class="fx-legend"><span>🚀 großer Sprung nach oben</span><span>🪂 Absturz</span><span>🔥 Glutspur + XL-🚀 = heißester Lauf</span></div>' : ''}
+        <div class="bump-rotate no-share">📱 Handy quer drehen für die ganze Ansicht – oder seitlich wischen.</div>
         <div class="bump-hint explain">${sel.length ? '' : 'Tipp: bis zu drei Teams oben antippen, um ihren Verlauf hervorzuheben. '}Hovern zeigt Details.</div>
       </div>
       <h2 class="group-title">Als Tabelle</h2>
@@ -237,7 +239,41 @@
       const model = ranksByWeek(ctx, set.mode);
       const sel = set.sel.filter(id => model.byTeam[id]).slice(0, MAX_SEL);
       const fx = jumps(ctx, model, set.mode).fx;
-      MFHFB.charts.responsive(wrap, w => chartSvg(ctx, model, sel, w, fx));
+      const card = wrap.closest('.bump-card');
+      // Im Vollbild mindestens 1000 px breit zeichnen (Handy hochkant: seitlich wischen)
+      const redraw = MFHFB.charts.responsive(wrap, w => chartSvg(ctx, model, sel, card.classList.contains('is-full') ? Math.max(1000, w) : w, fx));
+      // Bild-Export: immer in 1400 px Breite neu zeichnen, egal wie schmal der Bildschirm ist
+      card._sharePrep = () => { wrap.classList.add('no-anim'); wrap.innerHTML = chartSvg(ctx, model, sel, 1360, fx); return () => { wrap.classList.remove('no-anim'); redraw(); }; };
+      card._shareClone = clone => clone.classList.remove('is-full');
+      // Vollbild: echtes Fullscreen (+ Querformat, wo erlaubt), sonst CSS-Overlay (iPhone)
+      const fullBtn = card.querySelector('[data-full]');
+      const setFull = on => {
+        card.classList.toggle('is-full', on);
+        document.body.classList.toggle('bump-full-open', on);
+        fullBtn.innerHTML = on ? '✕<span> Schließen</span>' : '⛶<span> Vollbild</span>';
+        fullBtn.title = on ? 'Vollbild schließen' : 'Vollbild – danach 📸 für ein sauberes Bild';
+        requestAnimationFrame(redraw);
+      };
+      const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+      fullBtn.addEventListener('click', async ev => {
+        ev.preventDefault(); ev.stopPropagation();
+        if (card.classList.contains('is-full')) {
+          if (fsEl()) { try { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* egal */ } }
+          setFull(false); return;
+        }
+        setFull(true);
+        const req = card.requestFullscreen || card.webkitRequestFullscreen;
+        if (req) {
+          try { await req.call(card); if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape').catch(() => {}); }
+          catch (e) { /* kein Fullscreen erlaubt → Overlay bleibt */ }
+        }
+        requestAnimationFrame(redraw);
+      });
+      const onFs = () => { if (!fsEl() && card.classList.contains('is-full') && card.isConnected) setFull(false); };
+      document.addEventListener('fullscreenchange', onFs);
+      document.addEventListener('webkitfullscreenchange', onFs);
+      const onKey = ev => { if (!card.isConnected) { document.removeEventListener('keydown', onKey); return; } if (ev.key === 'Escape' && card.classList.contains('is-full')) setFull(false); };
+      document.addEventListener('keydown', onKey);
       // Hover: Team hervorheben + Tooltip; Klick: Team (ab)wählen
       MFHFB.charts.bumpInteract(wrap, root.querySelector('.bump-tip'), id => {
         const btn = root.querySelector(`[data-pick="${CSS.escape(id)}"]`);

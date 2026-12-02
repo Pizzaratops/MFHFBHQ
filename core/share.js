@@ -66,6 +66,13 @@ MFHFB.share = (function () {
 
   async function capture(el, title, league, opts = {}) {
     const h2c = await loadLib();
+    // Seiten können den Bereich fürs Bild kurz umbauen (z. B. Bump-Chart in voller Bildbreite
+    //  neu zeichnen) – _sharePrep() liefert eine Funktion zum Zurücksetzen.
+    const restore = typeof el._sharePrep === 'function' ? el._sharePrep() : null;
+    try { return await captureInner(h2c, el, title, league, opts); }
+    finally { if (restore) restore(); }
+  }
+  async function captureInner(h2c, el, title, league, opts) {
     const bg = getComputedStyle(document.body).backgroundColor;
     // data-share-width: feste Bildbreite (z. B. Night Card zweispaltig auch vom Handy aus).
     //  windowWidth ≥ Breite, damit die Handy-Media-Queries im Klon nicht greifen.
@@ -78,6 +85,7 @@ MFHFB.share = (function () {
       windowWidth: Math.max(document.documentElement.clientWidth, el.scrollWidth + 40, fixedW + 80, wide ? Math.round(needW * 1.6) + 80 : 0),
       onclone: (doc, clone) => {
         flattenColors(el, clone);
+        if (typeof el._shareClone === 'function') el._shareClone(clone, doc);
         clone.querySelectorAll('.share-btn, .no-share, .bump-tip').forEach(b => b.remove());
         if (!opts.explain) clone.querySelectorAll(SHARE_STRIP).forEach(b => b.remove());
         clone.querySelectorAll('.table-wrap').forEach(w => { w.style.overflow = 'visible'; w.style.maxWidth = 'none'; });
