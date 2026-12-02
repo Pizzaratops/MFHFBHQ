@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T03:01:06.981Z",
+  "updated": "2026-12-02T04:01:04.337Z",
   "players": {
     "Andre Drummond": ["NY","Out","OUT","2026-12-02","Concussion",0,"2026-11-30"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -52,6 +52,7 @@ const NBA_INJURIES = {
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-06","Knee",0,"2026-11-29"],
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-02","Foot",0,"2026-12-01"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
+    "Josh Green": ["UTAH","Out","OUT","2026-12-03","Ankle",0,"2026-12-02"],
     "Josh Hart": ["NY","Out","OUT","2026-12-02","Calf",0,"2026-12-01"],
     "Julian Champagnie": ["SA","Day-To-Day","GTD","2026-12-02","Hamstring",0,"2026-12-01"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-25"],
@@ -81,6 +82,7 @@ const NBA_INJURIES = {
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-12-02"],
     "Robert Williams III": ["POR","Out","OUT","2026-12-03","Illness",0,"2026-12-01"],
+    "Scottie Barnes": ["TOR","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-12-02"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
@@ -95,6 +97,7 @@ const NBA_INJURIES = {
     "Tobias Harris": ["SA","Out","OUT","2026-12-04","Calf",0,"2026-11-29"],
     "Trey Murphy III": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-01"],
     "Tristan Vukcevic": ["WSH","Out","GTD","2026-12-03","Hip",0,"2026-11-23"],
+    "Tyrese Haliburton": ["IND","Out","GTD","2026-12-02","Rest",0,"2026-12-02"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Out","OUT","2026-12-03","Ankle",0,"2026-12-01"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-02","Toe",0,"2026-12-01"],
