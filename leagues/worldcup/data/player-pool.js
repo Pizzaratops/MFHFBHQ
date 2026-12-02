@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-02T13:02:51.987Z
+//  Stand: 2026-12-02T14:02:53.953Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -925,7 +925,7 @@ const WC_PLAYER_POOL = [
 ["0725c","Mitch Mascari","(N/A)","PG","PG,SG,G,Flx","FA"],
 ["04qsd","Mitchell Robinson","BOS","C","C,Flx","T"],
 ["051q2","Miye Oni","(N/A)","SG","SG,G,Flx","FA"],
-["049kf","Mo Bamba","UTA","C","C,Flx","WW"],
+["049kf","Mo Bamba","UTA","C","C,Flx","FA"],
 ["06mo7","Mohamed Diarra","(N/A)","PF","PF,F,Flx","FA"],
 ["06v8h","Mohamed Diawara","NYK","SF","SF,F,Flx","FA"],
 ["07ark","Mohamed Wague","(N/A)","F","SF,PF,F,Flx","FA"],
