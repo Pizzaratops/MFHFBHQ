@@ -3825,9 +3825,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910074",
-      line: "Minnesota Timberwolves @ Portland Trail Blazers (12:00 - 4th)",
+      line: "Minnesota Timberwolves @ Portland Trail Blazers (10:29 - 4th)",
       completed: false,
-      statusText: "12:00 - 4th",
+      statusText: "10:29 - 4th",
       away: {
         abbr: "MIN", name: "Minnesota Timberwolves", score: null,
         players: [
