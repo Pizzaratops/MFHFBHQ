@@ -1,6 +1,6 @@
 // ============================================================
 //  BEST_AVAILABLE_BOARD — Dizzle CBB, AUTO-GENERIERT von
-//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-02T15:02:38.782Z
+//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-02T16:02:36.763Z
 // ============================================================
 
 const BEST_AVAILABLE_BOARD = [
@@ -2417,8 +2417,9 @@ const BEST_AVAILABLE_BOARD = [
   {"name":"Niccolo Kalischer-Stork","nbaTeam":"SMU","pos":"G","cls":"Jr","experience":"veteran","minutesAvg":3.8,"projZ":-6.92,"projMin":3.8,"role":"Tiefe","compositeScore":-2.2,"signalsUsed":1,"rosZ":-7.34,"rosG":21,"rosSit":true,"zAct":-9.01,"gLive":2,"rank":2411},
   {"name":"Mike Wolf","nbaTeam":"Xav","pos":"G","cls":"Sr","experience":"veteran","minutesAvg":3.1,"projZ":-6.83,"projMin":3.1,"role":"Tiefe","compositeScore":-2.18,"signalsUsed":1,"rosZ":-7.36,"rosG":21,"rosSit":true,"zAct":-9.46,"gLive":2,"rank":2412},
   {"name":"Viktor Mikic","nbaTeam":"Fla","pos":"C","cls":"Jr","experience":"veteran","minutesAvg":6.3,"projZ":-6.07,"projMin":6.3,"role":"Tiefe","compositeScore":-2,"signalsUsed":1,"rosZ":-7.7,"rosG":21,"rosSit":true,"zAct":-14.21,"gLive":2,"rank":2413},
-  {"name":"Jeremiah Cherry","nbaTeam":"SDSU","pos":"F","cls":"–","experience":"veteran","nilValue":1,"compositeScore":0.4,"signalsUsed":1,"rosG":20,"rank":2414},
-  {"name":"Brandon Maclin","nbaTeam":"DeP","pos":"G","experience":"veteran","minutesAvg":27.6,"z30":0.89,"bestCat30":"STL","worstCat30":"TO","lastSeasonRank":1157,"statsWindow":"last-season","compositeScore":0.3,"signalsUsed":1,"rosG":22,"rank":2415},
-  {"name":"Jason Drake","nbaTeam":"Tem","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":21,"rank":2416},
-  {"name":"Jordi Rodriguez","nbaTeam":"UNCC","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":21,"rank":2417}
+  {"name":"Honor Huff","nbaTeam":"Clem","pos":"G","experience":"veteran","minutesAvg":35.5,"z30":2.83,"bestCat30":"3PM","worstCat30":"FG%","lastSeasonRank":670,"statsWindow":"last-season","compositeScore":0.94,"signalsUsed":1,"rosG":21,"rank":2414},
+  {"name":"Jeremiah Cherry","nbaTeam":"SDSU","pos":"F","cls":"–","experience":"veteran","nilValue":1,"compositeScore":0.4,"signalsUsed":1,"rosG":20,"rank":2415},
+  {"name":"Brandon Maclin","nbaTeam":"DeP","pos":"G","experience":"veteran","minutesAvg":27.6,"z30":0.89,"bestCat30":"STL","worstCat30":"TO","lastSeasonRank":1157,"statsWindow":"last-season","compositeScore":0.3,"signalsUsed":1,"rosG":22,"rank":2416},
+  {"name":"Jason Drake","nbaTeam":"Tem","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":21,"rank":2417},
+  {"name":"Jordi Rodriguez","nbaTeam":"UNCC","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":21,"rank":2418}
 ];
