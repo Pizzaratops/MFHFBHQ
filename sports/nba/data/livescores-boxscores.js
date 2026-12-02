@@ -3759,9 +3759,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910068",
-      line: "Indiana Pacers @ Cleveland Cavaliers (11:30 - 4th)",
+      line: "Indiana Pacers @ Cleveland Cavaliers (8:41 - 4th)",
       completed: false,
-      statusText: "11:30 - 4th",
+      statusText: "8:41 - 4th",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -3777,9 +3777,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910069",
-      line: "Memphis Grizzlies @ Philadelphia 76ers (10:34 - 4th)",
+      line: "Memphis Grizzlies @ Philadelphia 76ers (7:24 - 4th)",
       completed: false,
-      statusText: "10:34 - 4th",
+      statusText: "7:24 - 4th",
       away: {
         abbr: "MEM", name: "Memphis Grizzlies", score: null,
         players: [
@@ -3795,9 +3795,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910070",
-      line: "Atlanta Hawks @ Miami Heat (Halftime)",
+      line: "Atlanta Hawks @ Miami Heat (11:09 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "11:09 - 3rd",
       away: {
         abbr: "ATL", name: "Atlanta Hawks", score: null,
         players: [
@@ -3813,9 +3813,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910071",
-      line: "New York Knicks @ Chicago Bulls (7:05 - 2nd)",
+      line: "New York Knicks @ Chicago Bulls (5:43 - 2nd)",
       completed: false,
-      statusText: "7:05 - 2nd",
+      statusText: "5:43 - 2nd",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -3831,9 +3831,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910072",
-      line: "Toronto Raptors @ Houston Rockets (4:24 - 1st)",
+      line: "Toronto Raptors @ Houston Rockets (2:55 - 1st)",
       completed: false,
-      statusText: "4:24 - 1st",
+      statusText: "2:55 - 1st",
       away: {
         abbr: "TOR", name: "Toronto Raptors", score: null,
         players: [
