@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T02:01:08.380Z",
+  "updated": "2026-12-02T03:01:06.981Z",
   "players": {
     "Andre Drummond": ["NY","Out","OUT","2026-12-02","Concussion",0,"2026-11-30"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -17,13 +17,12 @@ const NBA_INJURIES = {
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
-    "Chris Youngblood": ["POR","Out","GTD","2026-12-01","Heel",0,"2026-12-01"],
+    "Chris Youngblood": ["POR","Out","OUT","2026-12-03","Heel",0,"2026-12-02"],
     "Christian Braun": ["DEN","Day-To-Day","GTD","2026-12-02","Illness",0,"2026-12-01"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-03","Calf",0,"2026-12-01"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
-    "Deni Avdija": ["POR","Day-To-Day","GTD","2026-12-01","Quadriceps",0,"2026-12-01"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-14","Foot",0,"2026-11-29"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-11-24"],

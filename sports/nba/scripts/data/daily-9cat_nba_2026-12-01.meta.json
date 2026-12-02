@@ -1,0 +1,18 @@
+{
+  "league": "nba",
+  "date": "2026-12-01",
+  "games": [
+    "Indiana Pacers 124 @ Cleveland Cavaliers 107 (Final)",
+    "Memphis Grizzlies 97 @ Philadelphia 76ers 103 (Final)",
+    "Atlanta Hawks @ Miami Heat (31.8 - 4th)",
+    "New York Knicks @ Chicago Bulls (11:09 - 4th)",
+    "Toronto Raptors @ Houston Rockets (8:55 - 3rd)",
+    "LA Clippers @ Phoenix Suns (2:36 - 2nd)",
+    "Utah Jazz @ Golden State Warriors (12/1 - 10:00 PM EST)",
+    "Minnesota Timberwolves @ Portland Trail Blazers (12/1 - 11:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 47.9,
+    "ft": 70.7
+  }
+}
