@@ -6976,7 +6976,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-01": {
-      games: ["Indiana Pacers 124 @ Cleveland Cavaliers 107 (Final)","Memphis Grizzlies 97 @ Philadelphia 76ers 103 (Final)","Atlanta Hawks 100 @ Miami Heat 105 (Final)","New York Knicks 117 @ Chicago Bulls 123 (Final)","Toronto Raptors 114 @ Houston Rockets 119 (Final)","LA Clippers 104 @ Phoenix Suns 94 (Final)","Utah Jazz @ Golden State Warriors (9:11 - 4th)","Minnesota Timberwolves @ Portland Trail Blazers (4:00 - 2nd)"],
+      games: ["Indiana Pacers 124 @ Cleveland Cavaliers 107 (Final)","Memphis Grizzlies 97 @ Philadelphia 76ers 103 (Final)","Atlanta Hawks 100 @ Miami Heat 105 (Final)","New York Knicks 117 @ Chicago Bulls 123 (Final)","Toronto Raptors 114 @ Houston Rockets 119 (Final)","LA Clippers 104 @ Phoenix Suns 94 (Final)","Utah Jazz @ Golden State Warriors (8:43 - 4th)","Minnesota Timberwolves @ Portland Trail Blazers (3:29 - 2nd)"],
       leagueAvg: { fg: 47.6, ft: 74 },
       players: [
         { rank: 1, name: "Matas Buzelis", team: "CHI", min: 32, pts: 26, reb: 5, ast: 3, stl: 0, blk: 2, to: 0, tpm: 3, fgPct: 60, ftPct: 100, composite: 8.91, zScores: { pts: 1.735, reb: 0.298, ast: 0.115, stl: -0.808, blk: 2.321, tpm: 1.253, fgImpact: 1.212, ftImpact: 1.765, to: 1.021 } },
