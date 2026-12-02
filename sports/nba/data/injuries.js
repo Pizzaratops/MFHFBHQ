@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T00:01:05.678Z",
+  "updated": "2026-12-02T00:17:11.130Z",
   "players": {
     "Allen Graves": ["TOR","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-02","Concussion",0,"2026-11-30"],
@@ -41,7 +41,7 @@ const NBA_INJURIES = {
     "Isaiah Crawford": ["HOU","Out","OUT","2026-12-06","Knee",0,"2026-12-01"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-12-02","Ankle",0,"2026-12-01"],
-    "Jalen Duren": ["DET","Out","OUT","2026-12-13","Hamstring",0,"2026-11-30"],
+    "Jalen Duren": ["DET","Out","OUT","2026-12-13","Hamstring",0,"2026-12-01"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "James Harden": ["CLE","Out","OUT","2026-12-03","Illness",0,"2026-12-01"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
@@ -61,6 +61,7 @@ const NBA_INJURIES = {
     "Julian Champagnie": ["SA","Day-To-Day","GTD","2026-12-02","Hamstring",0,"2026-12-01"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
+    "Kasparas Jakucionis": ["MIL","Out","OUT","2026-12-06","Ankle",0,"2026-12-02"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-11-24"],
     "Kevin Huerter": ["DET","Day-To-Day","GTD","2026-12-02","Calf",0,"2026-12-01"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],

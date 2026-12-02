@@ -3759,9 +3759,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910068",
-      line: "Indiana Pacers @ Cleveland Cavaliers (12/1 - 7:00 PM EST)",
+      line: "Indiana Pacers @ Cleveland Cavaliers (8:57 - 1st)",
       completed: false,
-      statusText: "12/1 - 7:00 PM EST",
+      statusText: "8:57 - 1st",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -3777,9 +3777,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910069",
-      line: "Memphis Grizzlies @ Philadelphia 76ers (12/1 - 7:00 PM EST)",
+      line: "Memphis Grizzlies @ Philadelphia 76ers (7:27 - 1st)",
       completed: false,
-      statusText: "12/1 - 7:00 PM EST",
+      statusText: "7:27 - 1st",
       away: {
         abbr: "MEM", name: "Memphis Grizzlies", score: null,
         players: [
