@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T01:01:07.715Z",
+  "updated": "2026-12-02T01:55:51.615Z",
   "players": {
     "Andre Drummond": ["NY","Out","OUT","2026-12-02","Concussion",0,"2026-11-30"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -11,7 +11,7 @@ const NBA_INJURIES = {
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Day-To-Day","GTD","2026-12-02","Foot",0,"2026-12-01"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-06","Knee",0,"2026-10-15"],
-    "Brandin Podziemski": ["GS","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-30"],
+    "Brandin Podziemski": ["GS","Day-To-Day","","","",0,"2026-11-30"],
     "Cade Cunningham": ["DET","Out","GTD","2026-12-02","Knee",0,"2026-12-01"],
     "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-12-02","Ankle",0,"2026-12-01"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-13","Hand",0,"2026-11-12"],
@@ -22,7 +22,7 @@ const NBA_INJURIES = {
     "Christian Braun": ["DEN","Day-To-Day","GTD","2026-12-02","Illness",0,"2026-12-01"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-03","Calf",0,"2026-12-01"],
-    "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-01","Ankle",0,"2026-11-30"],
+    "De'Anthony Melton": ["GS","Day-To-Day","","","",0,"2026-11-30"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-02","Hamstring",0,"2026-11-30"],
     "Dejounte Murray": ["NO","Out","OUT","2026-12-07","Ankle",0,"2026-11-13"],
     "Deni Avdija": ["POR","Day-To-Day","GTD","2026-12-01","Quadriceps",0,"2026-12-01"],

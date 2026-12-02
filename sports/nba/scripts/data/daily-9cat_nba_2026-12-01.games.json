@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401910068",
-      "line": "Indiana Pacers @ Cleveland Cavaliers (4:25 - 2nd)",
+      "line": "Indiana Pacers @ Cleveland Cavaliers (11:30 - 4th)",
       "completed": false,
-      "statusText": "4:25 - 2nd",
+      "statusText": "11:30 - 4th",
       "away": {
         "abbr": "IND",
         "name": "Indiana Pacers",
@@ -22,9 +22,9 @@
     },
     {
       "id": "401910069",
-      "line": "Memphis Grizzlies @ Philadelphia 76ers (1:31 - 2nd)",
+      "line": "Memphis Grizzlies @ Philadelphia 76ers (10:34 - 4th)",
       "completed": false,
-      "statusText": "1:31 - 2nd",
+      "statusText": "10:34 - 4th",
       "away": {
         "abbr": "MEM",
         "name": "Memphis Grizzlies",
@@ -40,9 +40,9 @@
     },
     {
       "id": "401910070",
-      "line": "Atlanta Hawks @ Miami Heat (3:59 - 1st)",
+      "line": "Atlanta Hawks @ Miami Heat (Halftime)",
       "completed": false,
-      "statusText": "3:59 - 1st",
+      "statusText": "Halftime",
       "away": {
         "abbr": "ATL",
         "name": "Atlanta Hawks",
@@ -58,9 +58,9 @@
     },
     {
       "id": "401910071",
-      "line": "New York Knicks @ Chicago Bulls (12/1 - 8:00 PM EST)",
+      "line": "New York Knicks @ Chicago Bulls (7:05 - 2nd)",
       "completed": false,
-      "statusText": "12/1 - 8:00 PM EST",
+      "statusText": "7:05 - 2nd",
       "away": {
         "abbr": "NY",
         "name": "New York Knicks",
@@ -76,9 +76,9 @@
     },
     {
       "id": "401910072",
-      "line": "Toronto Raptors @ Houston Rockets (12/1 - 8:30 PM EST)",
+      "line": "Toronto Raptors @ Houston Rockets (4:24 - 1st)",
       "completed": false,
-      "statusText": "12/1 - 8:30 PM EST",
+      "statusText": "4:24 - 1st",
       "away": {
         "abbr": "TOR",
         "name": "Toronto Raptors",
