@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T22:01:09.216Z",
+  "updated": "2026-12-02T23:01:07.331Z",
   "players": {
     "Andre Drummond": ["NY","Out","OUT","2026-12-06","Concussion",0,"2026-12-02"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -71,7 +71,7 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-06","Ankle",0,"2026-12-02"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
-    "LeBron James": ["PHI","Day-To-Day","GTD","2026-12-02","Back",0,"2026-12-02"],
+    "LeBron James": ["PHI","Out","OUT","2026-12-04","Back",0,"2026-12-02"],
     "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-03","Hamstring",0,"2026-12-02"],
     "Malik Dia": ["NO","Day-To-Day","GTD","2026-12-02","Hip",0,"2026-12-02"],
     "Marcus Sasser": ["DAL","Out","OUT","2026-12-04","Leg",0,"2026-12-01"],
@@ -96,7 +96,7 @@ const NBA_INJURIES = {
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
-    "Spencer Jones": ["DEN","Out","OUT","2026-12-06","Thumb",0,"2026-12-01"],
+    "Spencer Jones": ["DEN","Out","OUT","2026-12-17","Thumb",0,"2026-12-02"],
     "Stephen Curry": ["GS","Out","GTD","2026-12-07","Abdomen",0,"2026-11-30"],
     "Stephon Castle": ["SA","Out","OUT","2026-12-04","Hip",0,"2026-12-01"],
     "Svi Mykhailiuk": ["UTAH","Day-To-Day","GTD","2026-12-03","Calf",0,"2026-12-02"],
@@ -113,6 +113,6 @@ const NBA_INJURIES = {
     "Yang Hansen": ["POR","Day-To-Day","GTD","2026-12-03","Ankle",0,"2026-12-02"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-06","Toe",0,"2026-12-02"],
     "Yves Missi": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-02"],
-    "Zach LaVine": ["SAC","Out","OUT","2026-12-06","Knee",0,"2026-12-02"]
+    "Zach LaVine": ["SAC","Out","OUT","2026-12-16","Knee",0,"2026-12-02"]
   }
 };
