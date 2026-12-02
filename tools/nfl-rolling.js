@@ -69,7 +69,7 @@
     return { season, weeks, byTeam };
   }
 
-  const settings = ctx => ({ mode: 'roll3', sel: [], ...ctx.store.getJSON('rolling', {}) });
+  const settings = ctx => ({ mode: 'roll3', sel: [], anim: true, ...ctx.store.getJSON('rolling', {}) });
 
   // ---------- Sprünge & heißer Lauf ----------
   //  Pro Woche höchstens eine 🚀 (größter Sprung nach oben, ab Schwelle T)
@@ -179,19 +179,19 @@
         <h1 class="page-title display">📊 Rolling Rankings</h1>
         <div class="page-sub"><span class="explain">${sub[set.mode] || sub.standings}</span> · Saison ${e(model.season)}</div>
       </div>
-      <div class="controls"><div class="seg" role="group">${seg}</div></div>
+      <div class="controls"><div class="seg" role="group">${seg}</div><div class="seg" role="group"><button type="button" class="seg-btn anim-btn${set.anim ? ' active' : ''}" data-anim aria-pressed="${set.anim}" title="Animationen der Raketen, Fallschirme und Glutspur an/aus">${set.anim ? '✨ Animation an' : '⏸ Animation aus'}</button></div></div>
       <div class="pick-row" aria-label="Teams hervorheben (bis zu ${MAX_SEL})">
         ${teams.map(t => { const k = sel.indexOf(t.id); return `<button type="button" class="pick${k > -1 ? ' on ' + SEL_CLASSES[k] : ''}" data-pick="${e(t.id)}" aria-pressed="${k > -1}" title="${e(t.name)}">${e(t.emoji || '🏈')}<span>${e(t.name)}</span></button>`; }).join('')}
         ${sel.length ? '<button type="button" class="pick clear" data-clear>✕ Auswahl leeren</button>' : ''}
       </div>
       <div class="card bump-card" data-share-width="1400">
         <button type="button" class="bump-full-btn no-share" data-full title="Vollbild – danach 📸 für ein sauberes Bild">⛶<span> Vollbild</span></button>
-        <div class="seg bump-full-modes no-share" role="group">${seg}</div>
+        <div class="bump-full-modes no-share"><div class="seg" role="group">${seg}</div><div class="seg" role="group"><button type="button" class="seg-btn anim-btn${set.anim ? ' active' : ''}" data-anim aria-pressed="${set.anim}" title="Animationen der Raketen, Fallschirme und Glutspur an/aus">${set.anim ? '✨ Animation an' : '⏸ Animation aus'}</button></div></div>
         ${hot ? `<button type="button" class="hot-run" data-pick="${e(hot.id)}" title="Team hervorheben">
           <span class="hr-fire" aria-hidden="true">🔥</span>
           <span><b>Heißester Lauf:</b> ${e(team(hot.id).emoji || '')} <b>${e(team(hot.id).name)}</b> klettert ${hot.weeks === 1 ? 'in einer Woche' : `seit W${hot.since} ${hot.weeks} Wochen in Folge`} von Platz ${hot.from} auf ${hot.to}
           <span class="hr-sub">(+${hot.gain})</span></span></button>` : ''}
-        <div class="bump-wrap" data-bump>${chartSvg(ctx, model, sel, 900, jx.fx)}</div>
+        <div class="bump-wrap${set.anim ? '' : ' no-anim'}" data-bump>${chartSvg(ctx, model, sel, 900, jx.fx)}</div>
         <div class="bump-tip" hidden></div>
         ${jx.fx.length ? '<div class="fx-legend"><span>🚀 großer Sprung nach oben</span><span>🪂 Absturz</span><span>🔥 Glutspur + XL-🚀 = heißester Lauf</span></div>' : ''}
         <div class="bump-rotate no-share">📱 Handy quer drehen für die ganze Ansicht – oder seitlich wischen.</div>
@@ -234,6 +234,7 @@
       const set = settings(ctx);
       const save = patch => { ctx.store.setJSON('rolling', { ...settings(ctx), ...patch }); ctx.refresh(); };
       root.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => save({ mode: b.dataset.mode })));
+      root.querySelectorAll('[data-anim]').forEach(b => b.addEventListener('click', () => save({ anim: !set.anim })));
       root.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.pick;
         let sel = set.sel.filter(x => x !== id);
@@ -271,7 +272,7 @@
       const onResize = () => { if (!wrap.isConnected) { window.removeEventListener('resize', onResize); return; } clearTimeout(rt); rt = setTimeout(paint, 120); };
       window.addEventListener('resize', onResize);
       // Bild-Export: immer in 1400 px Breite neu zeichnen, egal wie schmal der Bildschirm ist
-      card._sharePrep = () => { wrap.classList.add('no-anim'); wrap.innerHTML = chartSvg(ctx, model, sel, 1360, fx); return () => { wrap.classList.remove('no-anim'); paint(); }; };
+      card._sharePrep = () => { wrap.classList.add('no-anim'); wrap.innerHTML = chartSvg(ctx, model, sel, 1360, fx); return () => { if (set.anim) wrap.classList.remove('no-anim'); paint(); }; };
       card._shareClone = clone => clone.classList.remove('is-full');
       // Vollbild: ganze Seite im Fullscreen (bleibt beim Umschalten der Ansicht erhalten,
       //  + Querformat, wo erlaubt), die Karte als Overlay darüber (auch iPhone ohne Fullscreen-API)

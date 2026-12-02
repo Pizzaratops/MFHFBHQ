@@ -326,7 +326,7 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 .bump-card:not(.is-full) > .share-btn { display: none; }
 .bump-rotate { display: none; }
 .bump-full-modes { display: none; }
-.bump-card.is-full .bump-full-modes { display: inline-flex; flex-wrap: wrap; margin: 0 120px 6px 0; }
+.bump-card.is-full .bump-full-modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 120px 6px 0; }
 .bump-card.is-full .bump-full-modes .seg-btn { font-size: 12px; padding: 4px 10px; }
 .bump-card.is-full .hot-run { font-size: 13px; padding: 5px 10px; margin-bottom: 6px; }
 .bump-card.is-full .fx-legend { font-size: 11px; }
