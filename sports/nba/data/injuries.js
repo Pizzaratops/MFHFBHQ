@@ -1,9 +1,8 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-02T00:17:11.130Z",
+  "updated": "2026-12-02T01:01:07.715Z",
   "players": {
-    "Allen Graves": ["TOR","Day-To-Day","GTD","2026-12-01","Hip",0,"2026-11-30"],
     "Andre Drummond": ["NY","Out","OUT","2026-12-02","Concussion",0,"2026-11-30"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -62,7 +61,7 @@ const NBA_INJURIES = {
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-01","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Kasparas Jakucionis": ["MIL","Out","OUT","2026-12-06","Ankle",0,"2026-12-02"],
-    "Kawhi Leonard": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-11-24"],
+    "Kawhi Leonard": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-12-02"],
     "Kevin Huerter": ["DET","Day-To-Day","GTD","2026-12-02","Calf",0,"2026-12-01"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
@@ -72,7 +71,6 @@ const NBA_INJURIES = {
     "Marcus Sasser": ["DAL","Out","OUT","2026-12-04","Leg",0,"2026-12-01"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-02","Back",0,"2026-12-01"],
-    "Maxime Raynaud": ["SAC","Out","GTD","2026-12-02","Knee",0,"2026-11-30"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-07","Knee",0,"2026-11-30"],
     "Moses Moody": ["GS","Out","OUT","2026-12-07","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
@@ -85,7 +83,7 @@ const NBA_INJURIES = {
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
     "Paul Reed": ["DET","Day-To-Day","GTD","2026-12-02","Wrist",0,"2026-12-01"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
-    "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-11-19"],
+    "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-12-02"],
     "Robert Williams III": ["POR","Out","OUT","2026-12-03","Illness",0,"2026-12-01"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
@@ -106,6 +104,6 @@ const NBA_INJURIES = {
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-02","Toe",0,"2026-12-01"],
     "Yves Missi": ["NO","Day-To-Day","GTD","2026-12-02","Knee",0,"2026-12-01"],
     "Zach Edey": ["MEM","Out","OUT","2026-12-02","Ankle",0,"2026-11-30"],
-    "Zach LaVine": ["SAC","Out","GTD","2026-12-02","Knee",0,"2026-11-30"]
+    "Zach LaVine": ["SAC","Out","OUT","2026-12-06","Knee",0,"2026-12-02"]
   }
 };

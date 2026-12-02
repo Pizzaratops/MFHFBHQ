@@ -3759,9 +3759,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910068",
-      line: "Indiana Pacers @ Cleveland Cavaliers (8:57 - 1st)",
+      line: "Indiana Pacers @ Cleveland Cavaliers (4:25 - 2nd)",
       completed: false,
-      statusText: "8:57 - 1st",
+      statusText: "4:25 - 2nd",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -3777,9 +3777,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910069",
-      line: "Memphis Grizzlies @ Philadelphia 76ers (7:27 - 1st)",
+      line: "Memphis Grizzlies @ Philadelphia 76ers (1:31 - 2nd)",
       completed: false,
-      statusText: "7:27 - 1st",
+      statusText: "1:31 - 2nd",
       away: {
         abbr: "MEM", name: "Memphis Grizzlies", score: null,
         players: [
@@ -3795,9 +3795,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910070",
-      line: "Atlanta Hawks @ Miami Heat (12/1 - 7:30 PM EST)",
+      line: "Atlanta Hawks @ Miami Heat (3:59 - 1st)",
       completed: false,
-      statusText: "12/1 - 7:30 PM EST",
+      statusText: "3:59 - 1st",
       away: {
         abbr: "ATL", name: "Atlanta Hawks", score: null,
         players: [
