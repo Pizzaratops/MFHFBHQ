@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-02T10:03:41.043Z",
+  "generatedAt": "2026-12-02T10:33:14.266Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1430,7 +1430,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.3,
           "last3AvgPoints": 4.8,
-          "projPoints": 6.2
+          "projPoints": 6.3
         },
         {
           "name": "Demarcus Robinson",
@@ -2270,7 +2270,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.9,
           "last3AvgPoints": 8.9,
-          "projPoints": 7
+          "projPoints": 7.1
         },
         {
           "name": "Jeremiyah Love",
@@ -2536,7 +2536,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.2,
           "last3AvgPoints": 7.2,
-          "projPoints": 8.4
+          "projPoints": 8.3
         },
         {
           "name": "Quinshon Judkins",
@@ -4184,7 +4184,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.6,
           "last3AvgPoints": 14.1,
-          "projPoints": 14.1
+          "projPoints": 14
         },
         {
           "name": "Ka'imi Fairbairn",
@@ -4250,7 +4250,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.2,
           "last3AvgPoints": 5.8,
-          "projPoints": 5.6
+          "projPoints": 5.7
         },
         {
           "name": "Jerry Jeudy",
