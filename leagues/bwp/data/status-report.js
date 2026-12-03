@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-03T06:03:36.403Z",
+  "generatedAt": "2026-12-03T08:03:25.705Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -121,7 +121,7 @@ const STATUS_REPORT_DATA = {
           "name": "Matthew Golden",
           "pos": "WR",
           "nfl": "GB",
-          "isStarter": false,
+          "isStarter": true,
           "status": "Q",
           "flag": false,
           "lastGamePoints": 4.9,
@@ -165,23 +165,12 @@ const STATUS_REPORT_DATA = {
           "name": "Brian Thomas Jr.",
           "pos": "WR",
           "nfl": "JAX",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 1.7,
           "last3AvgPoints": 5.5,
           "projPoints": 7.8
-        },
-        {
-          "name": "Fernando Mendoza",
-          "pos": "QB",
-          "nfl": "LV",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 12,
-          "last3AvgPoints": 13,
-          "projPoints": 0
         },
         {
           "name": "Rome Odunze",
@@ -204,6 +193,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": null,
           "last3AvgPoints": null,
           "projPoints": null
+        },
+        {
+          "name": "Will Shipley",
+          "pos": "RB",
+          "nfl": "PHI",
+          "isStarter": true,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 2.5
         }
       ],
       "flaggedCount": 0
@@ -2774,7 +2774,7 @@ const STATUS_REPORT_DATA = {
           "name": "Denzel Boston",
           "pos": "WR",
           "nfl": "CLE",
-          "isStarter": true,
+          "isStarter": false,
           "status": "Q",
           "flag": false,
           "lastGamePoints": 0,
@@ -2818,7 +2818,7 @@ const STATUS_REPORT_DATA = {
           "name": "Caleb Douglas",
           "pos": "WR",
           "nfl": "MIA",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 7.9,
@@ -2929,7 +2929,7 @@ const STATUS_REPORT_DATA = {
           "name": "Jonathan Taylor",
           "pos": "RB",
           "nfl": "IND",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 32.9,
@@ -3080,17 +3080,6 @@ const STATUS_REPORT_DATA = {
           "projPoints": 15.7
         },
         {
-          "name": "Bo Nix",
-          "pos": "QB",
-          "nfl": "DEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1.5,
-          "last3AvgPoints": 6.5,
-          "projPoints": 15.1
-        },
-        {
           "name": "Jessie Bates III",
           "pos": "?",
           "nfl": "JAX",
@@ -3100,6 +3089,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 10.5,
           "last3AvgPoints": 7.2,
           "projPoints": 10
+        },
+        {
+          "name": "D'Andre Swift",
+          "pos": "RB",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 6,
+          "projPoints": 14.4
         }
       ],
       "flaggedCount": 0
