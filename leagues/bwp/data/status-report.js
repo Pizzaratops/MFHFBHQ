@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-03T10:03:26.578Z",
+  "generatedAt": "2026-12-03T12:03:40.730Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1651,7 +1651,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 28.2,
           "last3AvgPoints": 12.4,
-          "projPoints": 11.5
+          "projPoints": 11.6
         },
         {
           "name": "Woody Marks",
@@ -1971,7 +1971,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 18.5,
-          "projPoints": 15
+          "projPoints": 14.9
         },
         {
           "name": "Garrett Wilson",
@@ -1993,7 +1993,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20.2,
           "last3AvgPoints": 15.1,
-          "projPoints": 14.4
+          "projPoints": 14.5
         },
         {
           "name": "Tucker Kraft",
@@ -2060,7 +2060,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.3,
           "last3AvgPoints": 14.3,
-          "projPoints": 5.4
+          "projPoints": 5.3
         },
         {
           "name": "Jalen Coker",
@@ -2514,7 +2514,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 28.2,
           "last3AvgPoints": 12.4,
-          "projPoints": 11.5
+          "projPoints": 11.6
         },
         {
           "name": "Pat Bryant",
@@ -4338,7 +4338,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 8.4
+          "projPoints": 8.5
         },
         {
           "name": "San Francisco 49ers",
