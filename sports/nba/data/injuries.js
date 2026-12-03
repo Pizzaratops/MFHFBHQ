@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-03T18:45:21.974Z",
+  "updated": "2026-12-03T22:01:04.309Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-02"],
@@ -19,7 +19,6 @@ const NBA_INJURIES = {
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
-    "Chris Youngblood": ["POR","Out","GTD","2026-12-03","Heel",0,"2026-12-03"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-07","Lower Leg",0,"2026-12-03"],
     "Cormac Ryan": ["MIL","Day-To-Day","GTD","2026-12-05","Ankle",0,"2026-12-02"],
@@ -85,7 +84,7 @@ const NBA_INJURIES = {
     "Quenton Jackson": ["IND","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-12-02"],
-    "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-03","Illness",0,"2026-12-03"],
+    "Robert Williams III": ["POR","Out","OUT","2026-12-05","Illness",0,"2026-12-03"],
     "Rudy Gobert": ["MIN","Day-To-Day","GTD","2026-12-06","Foot",0,"2026-12-03"],
     "Rui Hachimura": ["LAC","Day-To-Day","GTD","2026-12-06","Hamstring",0,"2026-12-03"],
     "Scottie Barnes": ["TOR","Day-To-Day","GTD","2026-12-07","Knee",0,"2026-12-03"],
