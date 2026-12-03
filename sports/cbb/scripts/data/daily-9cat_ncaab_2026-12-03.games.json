@@ -1,0 +1,150 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-03",
+  "games": [
+    {
+      "id": "401916292",
+      "line": "Western Illinois Leathernecks @ Indiana Hoosiers (12/3 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/3 - 6:00 PM EST",
+      "away": {
+        "abbr": "WIU",
+        "name": "Western Illinois Leathernecks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ind",
+        "name": "Indiana Hoosiers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920696",
+      "line": "Princeton Tigers @ Vermont Catamounts (12/3 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/3 - 6:00 PM EST",
+      "away": {
+        "abbr": "Princ",
+        "name": "Princeton Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UVM",
+        "name": "Vermont Catamounts",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920203",
+      "line": "Coppin State Eagles @ VCU Rams (12/3 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/3 - 7:00 PM EST",
+      "away": {
+        "abbr": "COPP",
+        "name": "Coppin State Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "VCU",
+        "name": "VCU Rams",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911204",
+      "line": "St. Francis (IL) Fighting Saints @ Fordham Rams (12/3 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/3 - 7:00 PM EST",
+      "away": {
+        "abbr": "SFIL",
+        "name": "St. Francis (IL) Fighting Saints",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ford",
+        "name": "Fordham Rams",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920955",
+      "line": "Washington State Cougars @ Southern Illinois Salukis (12/3 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/3 - 8:00 PM EST",
+      "away": {
+        "abbr": "WaSt",
+        "name": "Washington State Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SIU",
+        "name": "Southern Illinois Salukis",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911526",
+      "line": "UC Davis Aggies @ North Dakota State Bison (12/3 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/3 - 8:00 PM EST",
+      "away": {
+        "abbr": "UCDav",
+        "name": "UC Davis Aggies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NDSU",
+        "name": "North Dakota State Bison",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917378",
+      "line": "UC Santa Barbara Gauchos @ Cal State Bakersfield Roadrunners (12/3 - 9:30 PM EST)",
+      "completed": false,
+      "statusText": "12/3 - 9:30 PM EST",
+      "away": {
+        "abbr": "UCSB",
+        "name": "UC Santa Barbara Gauchos",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CSUB",
+        "name": "Cal State Bakersfield Roadrunners",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917377",
+      "line": "California Baptist Lancers @ UC San Diego Tritons (12/3 - 10:30 PM EST)",
+      "completed": false,
+      "statusText": "12/3 - 10:30 PM EST",
+      "away": {
+        "abbr": "CBU",
+        "name": "California Baptist Lancers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCSD",
+        "name": "UC San Diego Tritons",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
