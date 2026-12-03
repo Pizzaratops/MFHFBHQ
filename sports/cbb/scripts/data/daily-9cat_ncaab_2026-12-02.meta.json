@@ -2,9 +2,7 @@
   "league": "ncaab",
   "date": "2026-12-02",
   "games": [
-    "Washington Huskies @ USC Trojans (14:10 - 2nd)",
-    "Eastern Oregon Mountaineers 70 @ Gonzaga Bulldogs 113 (Final)",
-    "UNLV Rebels @ San Francisco Dons (3:06 - 2nd)",
+    "Washington Huskies 72 @ USC Trojans 77 (Final)",
     "Central Arkansas Bears 38 @ Houston Cougars 77 (Final)",
     "Kentucky Wildcats 76 @ Virginia Cavaliers 73 (Final)",
     "Minnesota Golden Gophers 67 @ Michigan State Spartans 81 (Final)",
@@ -39,11 +37,13 @@
     "Austin Peay Governors 67 @ Wyoming Cowboys 93 (Final)",
     "Stanford Cardinal 72 @ Texas A&M Aggies 75 (Final)",
     "Georgia Tech Yellow Jackets 80 @ Mississippi State Bulldogs 90 (Final)",
+    "Eastern Oregon Mountaineers 70 @ Gonzaga Bulldogs 113 (Final)",
+    "UNLV Rebels 75 @ San Francisco Dons 58 (Final)",
     "Fresno State Bulldogs 76 @ Santa Clara Broncos 101 (Final)",
     "Pacific Tigers 64 @ Nevada Wolf Pack 79 (Final)"
   ],
   "leagueAvg": {
-    "fg": 48.4,
-    "ft": 70.9
+    "fg": 47.8,
+    "ft": 70.1
   }
 }
