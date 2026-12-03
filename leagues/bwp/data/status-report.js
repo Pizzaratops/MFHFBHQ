@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-03T02:03:27.813Z",
+  "generatedAt": "2026-12-03T04:03:30.068Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2347,7 +2347,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20.4,
           "last3AvgPoints": 23.6,
-          "projPoints": 17.9
+          "projPoints": 17.8
         },
         {
           "name": "Justin Herbert",
@@ -2602,7 +2602,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.8,
           "last3AvgPoints": 19.9,
-          "projPoints": 19.6
+          "projPoints": 19.5
         },
         {
           "name": "Chris Godwin Jr.",
@@ -3752,7 +3752,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 48.2,
           "last3AvgPoints": 40.1,
-          "projPoints": 27.6
+          "projPoints": 27.5
         },
         {
           "name": "DeMario Douglas",
