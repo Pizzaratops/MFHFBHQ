@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-03T15:16:06.128Z",
+  "updated": "2026-12-03T15:48:01.814Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-02"],
@@ -62,7 +62,7 @@ const NBA_INJURIES = {
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-04","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karl-Anthony Towns": ["NY","Day-To-Day","GTD","2026-12-06","Achilles",0,"2026-12-03"],
-    "Kasparas Jakucionis": ["MIL","Out","GTD","2026-12-06","Coach's Decision",0,"2026-12-02"],
+    "Kasparas Jakucionis": ["MIL","Out","GTD","2026-12-06","Coach's Decision",0,"2026-12-03"],
     "Kawhi Leonard": ["TOR","Out","GTD","2026-12-07","Knee",0,"2026-12-02"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
