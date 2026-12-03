@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-03T04:01:23.706Z",
+  "generatedAt": "2026-12-03T04:51:04.598Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 23 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -97,19 +97,19 @@ const FANTASY_POWER_SCORE = {
       "name": "Seagulls",
       "owner": "Möwe",
       "values": {
-        "pts": 329.7,
-        "reb": 121.4,
+        "pts": 329.6,
+        "reb": 121.3,
         "ast": 74.2,
-        "stl": 24.08,
-        "blk": 15.15,
-        "tpm": 41,
+        "stl": 24.06,
+        "blk": 15.1,
+        "tpm": 41.1,
         "to": 41.1,
         "fgPct": 46.9,
-        "ftPct": 78.6
+        "ftPct": 78.5
       },
       "rank": {
         "pts": 6,
-        "reb": 5,
+        "reb": 6,
         "ast": 7,
         "stl": 5,
         "blk": 5,
@@ -128,13 +128,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Neukoelln Hustlers",
       "owner": "Timo Xtremo",
       "values": {
-        "pts": 344.2,
-        "reb": 110.3,
-        "ast": 78.9,
-        "stl": 25.67,
-        "blk": 12.12,
+        "pts": 343.5,
+        "reb": 110.1,
+        "ast": 79,
+        "stl": 25.65,
+        "blk": 12.08,
         "tpm": 45.1,
-        "to": 38.9,
+        "to": 39,
         "fgPct": 45.3,
         "ftPct": 78.8
       },
@@ -159,12 +159,12 @@ const FANTASY_POWER_SCORE = {
       "name": "Leaveland Cavaliers",
       "owner": "Sven",
       "values": {
-        "pts": 383.5,
-        "reb": 133.4,
-        "ast": 85.7,
-        "stl": 24.76,
-        "blk": 13.88,
-        "tpm": 48.2,
+        "pts": 382.7,
+        "reb": 133.1,
+        "ast": 85.6,
+        "stl": 24.78,
+        "blk": 13.85,
+        "tpm": 48,
         "to": 45.6,
         "fgPct": 46.1,
         "ftPct": 81.3
@@ -254,13 +254,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Always Money In The BananaStand",
       "owner": "KraftPaket Knödel",
       "values": {
-        "pts": 337.4,
-        "reb": 146.7,
-        "ast": 82.8,
+        "pts": 337.1,
+        "reb": 146.6,
+        "ast": 82.7,
         "stl": 23.47,
         "blk": 19.08,
-        "tpm": 33.5,
-        "to": 44.8,
+        "tpm": 33.4,
+        "to": 44.7,
         "fgPct": 47.4,
         "ftPct": 75.6
       },
@@ -287,15 +287,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Kawhi So Serious",
       "owner": "Harald Peterson",
       "values": {
-        "pts": 315.1,
-        "reb": 147.8,
+        "pts": 315.2,
+        "reb": 147.7,
         "ast": 77.4,
-        "stl": 23.05,
-        "blk": 16.84,
+        "stl": 23.02,
+        "blk": 16.83,
         "tpm": 33.2,
-        "to": 41.1,
+        "to": 41.2,
         "fgPct": 47.7,
-        "ftPct": 76.7
+        "ftPct": 76.6
       },
       "rank": {
         "pts": 7,
@@ -318,11 +318,11 @@ const FANTASY_POWER_SCORE = {
       "name": "Cooking Show",
       "owner": "Stefan Estepham",
       "values": {
-        "pts": 296.1,
-        "reb": 108.3,
-        "ast": 66.5,
-        "stl": 22.87,
-        "blk": 11.83,
+        "pts": 296.6,
+        "reb": 108.7,
+        "ast": 66.4,
+        "stl": 22.88,
+        "blk": 11.88,
         "tpm": 30.9,
         "to": 35,
         "fgPct": 47.5,
@@ -349,15 +349,15 @@ const FANTASY_POWER_SCORE = {
       "name": "S-Town Grizzlies",
       "owner": "Jan Schattschneider",
       "values": {
-        "pts": 300.3,
-        "reb": 119.1,
+        "pts": 299.1,
+        "reb": 118.4,
         "ast": 68.2,
-        "stl": 21.91,
-        "blk": 15.38,
-        "tpm": 32.8,
-        "to": 38.1,
+        "stl": 21.83,
+        "blk": 15.32,
+        "tpm": 32.7,
+        "to": 38,
         "fgPct": 46.9,
-        "ftPct": 77.8
+        "ftPct": 77.9
       },
       "rank": {
         "pts": 9,
@@ -392,7 +392,7 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 3,
-        "reb": 6,
+        "reb": 5,
         "ast": 2,
         "stl": 4,
         "blk": 7,
