@@ -2,24 +2,24 @@
 //  x3PM / xFGM der laufenden Saison aus Play-by-Play
 //  Play-by-Play: Ramiro Bentes, github.com/ramirobentes/nba_data (nicht unser Projekt, frei veröffentlichte Daten)
 //  Methode: Josh Lloyd (joshlloydfantasy.com/research/xstats-method)
-//  Erzeugt von scripts/xstats-pbp.py am 2026-12-02 · Saison 2026-27 · Stand 2026-12-01
+//  Erzeugt von scripts/xstats-pbp.py am 2026-12-03 · Saison 2026-27 · Stand 2026-12-02
 //  Wird von scripts/build-live-projections.js gelesen (3PM, FG%).
-//  META {"season": "2026-27", "assetUpdated": "Wed, 02 Dec 2026 13:07:59 GMT"}
+//  META {"season": "2026-27", "assetUpdated": "Thu, 03 Dec 2026 12:07:36 GMT"}
 // ============================================================
 const XSTATS_PBP = {
  "meta": {
   "season": "2026-27",
-  "through": "2026-12-01",
-  "players": 485,
-  "games": 311,
-  "shots": 54571,
-  "assetUpdated": "Wed, 02 Dec 2026 13:07:59 GMT",
+  "through": "2026-12-02",
+  "players": 488,
+  "games": 322,
+  "shots": 56495,
+  "assetUpdated": "Thu, 03 Dec 2026 12:07:36 GMT",
   "zoneRates": {
-   "C3": 0.3705,
-   "AB3": 0.3519,
-   "RA": 0.6604,
-   "PAINT": 0.4388,
-   "MID": 0.405
+   "C3": 0.3688,
+   "AB3": 0.352,
+   "RA": 0.6593,
+   "PAINT": 0.4393,
+   "MID": 0.4051
   },
   "source": "Play-by-Play: Ramiro Bentes, github.com/ramirobentes/nba_data"
  },
@@ -27,18 +27,18 @@ const XSTATS_PBP = {
   "AJ Dybantsa": {
    "gp": 17,
    "tpm": 18,
-   "xtpm": 22.65,
+   "xtpm": 22.64,
    "fgm": 103,
-   "xfgm": 121.75,
+   "xfgm": 121.69,
    "fga": 249
   },
   "AJ Green": {
-   "gp": 21,
-   "tpm": 35,
-   "xtpm": 29.39,
-   "fgm": 40,
-   "xfgm": 33.83,
-   "fga": 93
+   "gp": 22,
+   "tpm": 39,
+   "xtpm": 31.84,
+   "fgm": 44,
+   "xfgm": 36.29,
+   "fga": 100
   },
   "AJ Johnson": {
    "gp": 7,
@@ -49,84 +49,84 @@ const XSTATS_PBP = {
    "fga": 10
   },
   "Aaron Gordon": {
-   "gp": 18,
-   "tpm": 17,
-   "xtpm": 23.8,
-   "fgm": 70,
-   "xfgm": 80.21,
-   "fga": 163
+   "gp": 19,
+   "tpm": 18,
+   "xtpm": 24.14,
+   "fgm": 71,
+   "xfgm": 81.99,
+   "fga": 167
   },
   "Aaron Nesmith": {
-   "gp": 18,
-   "tpm": 24,
-   "xtpm": 33.1,
-   "fgm": 62,
-   "xfgm": 77.36,
-   "fga": 174
+   "gp": 19,
+   "tpm": 26,
+   "xtpm": 34.85,
+   "fgm": 67,
+   "xfgm": 81.89,
+   "fga": 184
   },
   "Aaron Wiggins": {
-   "gp": 20,
-   "tpm": 55,
-   "xtpm": 47.75,
-   "fgm": 105,
-   "xfgm": 94.68,
-   "fga": 228
+   "gp": 21,
+   "tpm": 58,
+   "xtpm": 50.2,
+   "fgm": 111,
+   "xfgm": 99.95,
+   "fga": 241
   },
   "Ace Bailey": {
    "gp": 22,
    "tpm": 37,
-   "xtpm": 45.47,
+   "xtpm": 45.44,
    "fgm": 122,
-   "xfgm": 117.59,
+   "xfgm": 117.53,
    "fga": 266
   },
   "Aday Mara": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 1,
    "xtpm": 0.35,
-   "fgm": 72,
-   "xfgm": 65.62,
-   "fga": 111
+   "fgm": 76,
+   "xfgm": 69.72,
+   "fga": 118
   },
   "Adem Bona": {
-   "gp": 14,
+   "gp": 15,
    "tpm": 0,
-   "xtpm": 1.43,
-   "fgm": 14,
-   "xfgm": 20.1,
-   "fga": 34
+   "xtpm": 1.42,
+   "fgm": 21,
+   "xfgm": 27.1,
+   "fga": 45
   },
   "Adou Thiero": {
-   "gp": 6,
+   "gp": 7,
    "tpm": 0,
    "xtpm": 0.74,
    "fgm": 4,
-   "xfgm": 8.44,
+   "xfgm": 8.43,
    "fga": 14
   },
   "Ajay Mitchell": {
-   "gp": 19,
-   "tpm": 20,
-   "xtpm": 22.0,
-   "fgm": 132,
-   "xfgm": 131.9,
-   "fga": 270
+   "gp": 20,
+   "tpm": 21,
+   "xtpm": 23.4,
+   "fgm": 137,
+   "xfgm": 137.38,
+   "fga": 281
   },
   "Al Horford": {
    "gp": 18,
    "tpm": 15,
    "xtpm": 20.5,
    "fgm": 28,
-   "xfgm": 35.46,
+   "xfgm": 35.45,
    "fga": 88
   },
   "Alex Caruso": {
-   "gp": 15,
-   "tpm": 26,
-   "xtpm": 19.43,
-   "fgm": 41,
-   "xfgm": 37.17,
-   "fga": 87
+   "gp": 16,
+   "tpm": 28,
+   "xtpm": 20.87,
+   "fgm": 48,
+   "xfgm": 41.45,
+   "fga": 96
   },
   "Alex Karaban": {
    "gp": 9,
@@ -141,55 +141,55 @@ const XSTATS_PBP = {
    "tpm": 2,
    "xtpm": 3.22,
    "fgm": 7,
-   "xfgm": 8.69,
+   "xfgm": 8.68,
    "fga": 18
   },
   "Alex Sarr": {
    "gp": 20,
    "tpm": 24,
-   "xtpm": 24.78,
+   "xtpm": 24.77,
    "fgm": 83,
-   "xfgm": 75.63,
+   "xfgm": 75.58,
    "fga": 159
   },
   "Alijah Martin": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 14,
-   "xtpm": 9.98,
-   "fgm": 29,
-   "xfgm": 23.63,
-   "fga": 50
+   "xtpm": 10.68,
+   "fgm": 34,
+   "xfgm": 29.58,
+   "fga": 61
   },
   "Allen Graves": {
-   "gp": 20,
-   "tpm": 19,
-   "xtpm": 19.52,
-   "fgm": 44,
-   "xfgm": 43.21,
-   "fga": 96
+   "gp": 21,
+   "tpm": 22,
+   "xtpm": 21.3,
+   "fgm": 53,
+   "xfgm": 51.52,
+   "fga": 113
   },
   "Alperen Sengun": {
    "gp": 20,
    "tpm": 20,
-   "xtpm": 15.6,
+   "xtpm": 15.59,
    "fgm": 165,
-   "xfgm": 159.29,
+   "xfgm": 159.17,
    "fga": 297
   },
   "Alpha Diallo": {
-   "gp": 6,
+   "gp": 7,
    "tpm": 0,
-   "xtpm": 1.78,
-   "fgm": 4,
-   "xfgm": 5.52,
-   "fga": 11
+   "xtpm": 2.13,
+   "fgm": 5,
+   "xfgm": 6.93,
+   "fga": 14
   },
   "Amen Thompson": {
    "gp": 21,
    "tpm": 9,
-   "xtpm": 7.52,
+   "xtpm": 7.51,
    "fgm": 140,
-   "xfgm": 135.19,
+   "xfgm": 135.05,
    "fga": 241
   },
   "Andre Drummond": {
@@ -197,47 +197,47 @@ const XSTATS_PBP = {
    "tpm": 2,
    "xtpm": 1.41,
    "fgm": 29,
-   "xfgm": 41.9,
+   "xfgm": 41.84,
    "fga": 69
   },
   "Andrew Nembhard": {
-   "gp": 17,
-   "tpm": 35,
-   "xtpm": 31.06,
-   "fgm": 86,
-   "xfgm": 88.97,
-   "fga": 206
+   "gp": 18,
+   "tpm": 37,
+   "xtpm": 34.95,
+   "fgm": 89,
+   "xfgm": 93.69,
+   "fga": 219
   },
   "Andrew Wiggins": {
    "gp": 20,
    "tpm": 24,
-   "xtpm": 26.67,
+   "xtpm": 26.65,
    "fgm": 63,
-   "xfgm": 63.35,
+   "xfgm": 63.32,
    "fga": 146
   },
   "Anfernee Simons": {
-   "gp": 22,
-   "tpm": 51,
-   "xtpm": 44.84,
-   "fgm": 80,
-   "xfgm": 73.6,
-   "fga": 182
+   "gp": 23,
+   "tpm": 54,
+   "xtpm": 46.95,
+   "fgm": 83,
+   "xfgm": 77.6,
+   "fga": 192
   },
   "Anthony Black": {
-   "gp": 15,
+   "gp": 16,
    "tpm": 27,
-   "xtpm": 24.49,
-   "fgm": 75,
-   "xfgm": 76.68,
-   "fga": 171
+   "xtpm": 25.54,
+   "fgm": 78,
+   "xfgm": 83.0,
+   "fga": 183
   },
   "Anthony Davis": {
    "gp": 18,
    "tpm": 14,
    "xtpm": 14.82,
    "fgm": 173,
-   "xfgm": 164.0,
+   "xfgm": 163.93,
    "fga": 326
   },
   "Anthony Edwards": {
@@ -245,7 +245,7 @@ const XSTATS_PBP = {
    "tpm": 18,
    "xtpm": 15.91,
    "fgm": 50,
-   "xfgm": 46.47,
+   "xfgm": 46.45,
    "fga": 104
   },
   "Anthony Gill": {
@@ -261,56 +261,56 @@ const XSTATS_PBP = {
    "tpm": 2,
    "xtpm": 2.85,
    "fgm": 7,
-   "xfgm": 7.25,
+   "xfgm": 7.24,
    "fga": 15
   },
   "Ausar Thompson": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 0,
    "xtpm": 2.13,
-   "fgm": 88,
-   "xfgm": 92.7,
-   "fga": 162
+   "fgm": 91,
+   "xfgm": 95.9,
+   "fga": 167
   },
   "Austin Reaves": {
-   "gp": 15,
-   "tpm": 38,
-   "xtpm": 32.15,
-   "fgm": 116,
-   "xfgm": 102.92,
-   "fga": 236
+   "gp": 16,
+   "tpm": 40,
+   "xtpm": 35.33,
+   "fgm": 123,
+   "xfgm": 111.83,
+   "fga": 255
   },
   "Ayo Dosunmu": {
-   "gp": 22,
+   "gp": 23,
    "tpm": 51,
-   "xtpm": 39.8,
-   "fgm": 160,
-   "xfgm": 152.64,
-   "fga": 308
+   "xtpm": 41.53,
+   "fgm": 164,
+   "xfgm": 158.89,
+   "fga": 321
   },
   "Baba Miller": {
-   "gp": 16,
-   "tpm": 3,
-   "xtpm": 2.83,
-   "fgm": 16,
-   "xfgm": 15.81,
-   "fga": 31
+   "gp": 17,
+   "tpm": 4,
+   "xtpm": 3.18,
+   "fgm": 17,
+   "xfgm": 16.59,
+   "fga": 33
   },
   "Bam Adebayo": {
    "gp": 20,
    "tpm": 16,
-   "xtpm": 22.06,
+   "xtpm": 22.04,
    "fgm": 129,
-   "xfgm": 119.42,
+   "xfgm": 119.36,
    "fga": 248
   },
   "Baylor Scheierman": {
-   "gp": 21,
+   "gp": 22,
    "tpm": 28,
-   "xtpm": 25.23,
-   "fgm": 45,
-   "xfgm": 44.13,
-   "fga": 110
+   "xtpm": 25.91,
+   "fgm": 46,
+   "xfgm": 45.48,
+   "fga": 113
   },
   "Ben Saraf": {
    "gp": 2,
@@ -333,23 +333,23 @@ const XSTATS_PBP = {
    "tpm": 5,
    "xtpm": 9.54,
    "fgm": 23,
-   "xfgm": 30.85,
+   "xfgm": 30.83,
    "fga": 65
   },
   "Bennett Stirtz": {
-   "gp": 21,
+   "gp": 22,
    "tpm": 39,
-   "xtpm": 30.06,
-   "fgm": 59,
-   "xfgm": 51.91,
-   "fga": 125
+   "xtpm": 32.16,
+   "fgm": 61,
+   "xfgm": 55.98,
+   "fga": 135
   },
   "Bilal Coulibaly": {
    "gp": 20,
    "tpm": 16,
-   "xtpm": 20.74,
+   "xtpm": 20.72,
    "fgm": 52,
-   "xfgm": 55.81,
+   "xfgm": 55.74,
    "fga": 116
   },
   "Blake Wesley": {
@@ -363,17 +363,17 @@ const XSTATS_PBP = {
   "Bobby Portis Jr.": {
    "gp": 20,
    "tpm": 24,
-   "xtpm": 28.15,
+   "xtpm": 28.12,
    "fgm": 55,
-   "xfgm": 61.82,
+   "xfgm": 61.78,
    "fga": 145
   },
   "Bogdan Bogdanović": {
    "gp": 21,
    "tpm": 22,
-   "xtpm": 19.95,
+   "xtpm": 19.93,
    "fgm": 36,
-   "xfgm": 30.18,
+   "xfgm": 30.16,
    "fga": 79
   },
   "Bogoljub Marković": {
@@ -385,52 +385,52 @@ const XSTATS_PBP = {
    "fga": 1
   },
   "Bones Hyland": {
-   "gp": 22,
-   "tpm": 44,
-   "xtpm": 38.49,
-   "fgm": 79,
-   "xfgm": 75.39,
-   "fga": 176
+   "gp": 23,
+   "tpm": 52,
+   "xtpm": 42.37,
+   "fgm": 90,
+   "xfgm": 82.76,
+   "fga": 193
   },
   "Braden Smith": {
-   "gp": 13,
-   "tpm": 6,
-   "xtpm": 6.02,
-   "fgm": 23,
-   "xfgm": 24.61,
-   "fga": 55
+   "gp": 14,
+   "tpm": 8,
+   "xtpm": 7.46,
+   "fgm": 26,
+   "xfgm": 28.02,
+   "fga": 63
   },
   "Branden Carlson": {
    "gp": 15,
    "tpm": 2,
-   "xtpm": 5.37,
+   "xtpm": 5.36,
    "fgm": 13,
-   "xfgm": 14.36,
+   "xfgm": 14.34,
    "fga": 30
   },
   "Brandin Podziemski": {
    "gp": 19,
    "tpm": 52,
-   "xtpm": 48.17,
+   "xtpm": 48.15,
    "fgm": 108,
-   "xfgm": 97.14,
+   "xfgm": 97.12,
    "fga": 235
   },
   "Brandon Ingram": {
    "gp": 5,
    "tpm": 6,
-   "xtpm": 9.56,
+   "xtpm": 9.55,
    "fgm": 28,
    "xfgm": 33.99,
    "fga": 81
   },
   "Brandon Miller": {
-   "gp": 17,
-   "tpm": 48,
-   "xtpm": 59.71,
-   "fgm": 119,
-   "xfgm": 138.95,
-   "fga": 330
+   "gp": 18,
+   "tpm": 50,
+   "xtpm": 63.22,
+   "fgm": 124,
+   "xfgm": 146.17,
+   "fga": 348
   },
   "Brandon Williams": {
    "gp": 14,
@@ -441,19 +441,19 @@ const XSTATS_PBP = {
    "fga": 120
   },
   "Brayden Burries": {
-   "gp": 22,
-   "tpm": 24,
-   "xtpm": 28.32,
-   "fgm": 90,
-   "xfgm": 90.19,
-   "fga": 199
+   "gp": 23,
+   "tpm": 25,
+   "xtpm": 28.66,
+   "fgm": 94,
+   "xfgm": 92.93,
+   "fga": 204
   },
   "Brice Sensabaugh": {
    "gp": 22,
    "tpm": 42,
-   "xtpm": 35.36,
+   "xtpm": 35.35,
    "fgm": 91,
-   "xfgm": 79.2,
+   "xfgm": 79.21,
    "fga": 194
   },
   "Bronny James": {
@@ -465,20 +465,20 @@ const XSTATS_PBP = {
    "fga": 4
   },
   "Brook Lopez": {
-   "gp": 20,
-   "tpm": 34,
-   "xtpm": 28.62,
-   "fgm": 106,
-   "xfgm": 91.47,
-   "fga": 200
+   "gp": 21,
+   "tpm": 38,
+   "xtpm": 31.07,
+   "fgm": 114,
+   "xfgm": 98.93,
+   "fga": 216
   },
   "Brooks Barnhizer": {
-   "gp": 13,
+   "gp": 14,
    "tpm": 0,
    "xtpm": 0.72,
-   "fgm": 7,
-   "xfgm": 7.32,
-   "fga": 13
+   "fgm": 8,
+   "xfgm": 8.63,
+   "fga": 15
   },
   "Bruce Thornton": {
    "gp": 12,
@@ -493,23 +493,23 @@ const XSTATS_PBP = {
    "tpm": 2,
    "xtpm": 2.13,
    "fgm": 15,
-   "xfgm": 15.7,
+   "xfgm": 15.68,
    "fga": 29
   },
   "Bryce McGowens": {
-   "gp": 10,
-   "tpm": 6,
-   "xtpm": 5.33,
-   "fgm": 14,
-   "xfgm": 13.47,
-   "fga": 30
+   "gp": 11,
+   "tpm": 9,
+   "xtpm": 7.46,
+   "fgm": 23,
+   "xfgm": 20.42,
+   "fga": 44
   },
   "Bub Carrington": {
    "gp": 19,
    "tpm": 21,
-   "xtpm": 17.73,
+   "xtpm": 17.72,
    "fgm": 25,
-   "xfgm": 26.9,
+   "xfgm": 26.89,
    "fga": 69
   },
   "Buddy Hield": {
@@ -517,13 +517,13 @@ const XSTATS_PBP = {
    "tpm": 44,
    "xtpm": 35.21,
    "fgm": 71,
-   "xfgm": 60.81,
+   "xfgm": 60.79,
    "fga": 143
   },
   "CJ McCollum": {
    "gp": 14,
    "tpm": 25,
-   "xtpm": 25.0,
+   "xtpm": 25.01,
    "fgm": 74,
    "xfgm": 75.21,
    "fga": 171
@@ -531,50 +531,50 @@ const XSTATS_PBP = {
   "Cade Cunningham": {
    "gp": 15,
    "tpm": 29,
-   "xtpm": 32.49,
+   "xtpm": 32.48,
    "fgm": 128,
-   "xfgm": 125.11,
+   "xfgm": 125.08,
    "fga": 274
   },
   "Caleb Love": {
-   "gp": 4,
+   "gp": 5,
    "tpm": 1,
-   "xtpm": 2.46,
+   "xtpm": 3.17,
    "fgm": 1,
-   "xfgm": 2.9,
-   "fga": 8
+   "xfgm": 3.61,
+   "fga": 10
   },
   "Caleb Martin": {
    "gp": 15,
    "tpm": 20,
-   "xtpm": 14.58,
+   "xtpm": 14.56,
    "fgm": 37,
-   "xfgm": 31.54,
+   "xfgm": 31.51,
    "fga": 73
   },
   "Caleb Wilson": {
    "gp": 10,
    "tpm": 23,
-   "xtpm": 25.17,
+   "xtpm": 25.16,
    "fgm": 68,
-   "xfgm": 75.2,
+   "xfgm": 75.15,
    "fga": 162
   },
   "Cam Christie": {
    "gp": 9,
    "tpm": 3,
-   "xtpm": 3.19,
+   "xtpm": 3.18,
    "fgm": 4,
    "xfgm": 7.8,
    "fga": 17
   },
   "Cam Spencer": {
-   "gp": 22,
-   "tpm": 42,
-   "xtpm": 30.69,
-   "fgm": 95,
-   "xfgm": 71.9,
-   "fga": 175
+   "gp": 23,
+   "tpm": 44,
+   "xtpm": 32.45,
+   "fgm": 98,
+   "xfgm": 75.58,
+   "fga": 184
   },
   "Cam Thomas": {
    "gp": 1,
@@ -589,7 +589,7 @@ const XSTATS_PBP = {
    "tpm": 1,
    "xtpm": 1.41,
    "fgm": 6,
-   "xfgm": 5.15,
+   "xfgm": 5.14,
    "fga": 10
   },
   "Cameron Boozer": {
@@ -597,24 +597,24 @@ const XSTATS_PBP = {
    "tpm": 29,
    "xtpm": 31.76,
    "fgm": 88,
-   "xfgm": 97.7,
+   "xfgm": 97.66,
    "fga": 211
   },
   "Cameron Carr": {
    "gp": 8,
    "tpm": 3,
-   "xtpm": 4.57,
+   "xtpm": 4.58,
    "fgm": 8,
    "xfgm": 8.06,
    "fga": 19
   },
   "Cameron Johnson": {
-   "gp": 16,
-   "tpm": 32,
-   "xtpm": 33.02,
-   "fgm": 75,
-   "xfgm": 74.64,
-   "fga": 169
+   "gp": 17,
+   "tpm": 35,
+   "xtpm": 36.17,
+   "fgm": 79,
+   "xfgm": 79.08,
+   "fga": 180
   },
   "Caris LeVert": {
    "gp": 7,
@@ -633,35 +633,35 @@ const XSTATS_PBP = {
    "fga": 2
   },
   "Carter Bryant": {
-   "gp": 21,
-   "tpm": 22,
-   "xtpm": 22.86,
-   "fgm": 30,
-   "xfgm": 33.16,
-   "fga": 81
+   "gp": 22,
+   "tpm": 23,
+   "xtpm": 24.25,
+   "fgm": 31,
+   "xfgm": 34.55,
+   "fga": 85
   },
   "Cason Wallace": {
    "gp": 3,
    "tpm": 3,
-   "xtpm": 3.56,
+   "xtpm": 3.55,
    "fgm": 8,
    "xfgm": 9.27,
    "fga": 20
   },
   "Cedric Coward": {
-   "gp": 21,
-   "tpm": 49,
-   "xtpm": 41.99,
-   "fgm": 121,
-   "xfgm": 114.59,
-   "fga": 257
+   "gp": 22,
+   "tpm": 51,
+   "xtpm": 44.83,
+   "fgm": 125,
+   "xfgm": 119.36,
+   "fga": 269
   },
   "Chaney Johnson": {
    "gp": 15,
    "tpm": 8,
-   "xtpm": 9.28,
+   "xtpm": 9.27,
    "fgm": 21,
-   "xfgm": 27.21,
+   "xfgm": 27.18,
    "fga": 58
   },
   "Charles Bassey": {
@@ -669,15 +669,15 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 1.07,
    "fgm": 74,
-   "xfgm": 62.55,
+   "xfgm": 62.5,
    "fga": 111
   },
   "Chaz Lanier": {
    "gp": 10,
    "tpm": 11,
-   "xtpm": 8.52,
+   "xtpm": 8.51,
    "fgm": 15,
-   "xfgm": 11.75,
+   "xfgm": 11.74,
    "fga": 30
   },
   "Chet Holmgren": {
@@ -685,15 +685,15 @@ const XSTATS_PBP = {
    "tpm": 2,
    "xtpm": 2.13,
    "fgm": 11,
-   "xfgm": 14.64,
+   "xfgm": 14.62,
    "fga": 27
   },
   "Chris Cenac Jr.": {
    "gp": 10,
    "tpm": 2,
-   "xtpm": 3.93,
+   "xtpm": 3.92,
    "fgm": 11,
-   "xfgm": 12.95,
+   "xfgm": 12.93,
    "fga": 26
   },
   "Chris Mañon": {
@@ -709,48 +709,48 @@ const XSTATS_PBP = {
    "tpm": 8,
    "xtpm": 8.15,
    "fgm": 10,
-   "xfgm": 10.35,
+   "xfgm": 10.34,
    "fga": 27
   },
   "Christian Anderson": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 24,
-   "xtpm": 24.04,
-   "fgm": 45,
-   "xfgm": 41.96,
-   "fga": 103
+   "xtpm": 25.09,
+   "fgm": 47,
+   "xfgm": 44.32,
+   "fga": 109
   },
   "Christian Braun": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 32,
-   "xtpm": 30.64,
-   "fgm": 96,
-   "xfgm": 91.2,
-   "fga": 188
+   "xtpm": 30.96,
+   "fgm": 99,
+   "xfgm": 94.31,
+   "fga": 194
   },
   "Clint Capela": {
    "gp": 8,
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 11,
-   "xfgm": 10.12,
+   "xfgm": 10.11,
    "fga": 16
   },
   "Coby White": {
-   "gp": 12,
-   "tpm": 25,
-   "xtpm": 28.56,
-   "fgm": 68,
-   "xfgm": 74.51,
-   "fga": 165
+   "gp": 13,
+   "tpm": 29,
+   "xtpm": 32.08,
+   "fgm": 76,
+   "xfgm": 82.1,
+   "fga": 183
   },
   "Cody Williams": {
-   "gp": 11,
+   "gp": 12,
    "tpm": 0,
    "xtpm": 1.06,
    "fgm": 0,
-   "xfgm": 2.82,
-   "fga": 6
+   "xfgm": 3.47,
+   "fga": 7
   },
   "Colin Castleton": {
    "gp": 4,
@@ -761,51 +761,51 @@ const XSTATS_PBP = {
    "fga": 6
   },
   "Collin Gillespie": {
-   "gp": 20,
-   "tpm": 42,
-   "xtpm": 43.45,
-   "fgm": 70,
-   "xfgm": 68.31,
-   "fga": 173
+   "gp": 21,
+   "tpm": 45,
+   "xtpm": 45.91,
+   "fgm": 77,
+   "xfgm": 73.14,
+   "fga": 185
   },
   "Collin Murray-Boyles": {
    "gp": 18,
    "tpm": 8,
    "xtpm": 10.98,
    "fgm": 64,
-   "xfgm": 73.56,
+   "xfgm": 73.5,
    "fga": 139
   },
   "Collin Sexton": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 18,
-   "xtpm": 24.15,
-   "fgm": 72,
-   "xfgm": 78.72,
-   "fga": 168
+   "xtpm": 24.14,
+   "fgm": 76,
+   "xfgm": 81.53,
+   "fga": 173
   },
   "Cooper Flagg": {
-   "gp": 19,
-   "tpm": 30,
-   "xtpm": 33.19,
-   "fgm": 157,
-   "xfgm": 154.69,
-   "fga": 331
+   "gp": 20,
+   "tpm": 31,
+   "xtpm": 34.59,
+   "fgm": 167,
+   "xfgm": 166.53,
+   "fga": 355
   },
   "Corey Kispert": {
-   "gp": 13,
-   "tpm": 23,
-   "xtpm": 19.76,
-   "fgm": 41,
-   "xfgm": 34.72,
-   "fga": 81
+   "gp": 14,
+   "tpm": 27,
+   "xtpm": 21.17,
+   "fgm": 45,
+   "xfgm": 36.11,
+   "fga": 85
   },
   "Craig Porter Jr.": {
    "gp": 14,
    "tpm": 1,
    "xtpm": 2.15,
    "fgm": 10,
-   "xfgm": 11.54,
+   "xfgm": 11.53,
    "fga": 23
   },
   "DaRon Holmes II": {
@@ -817,12 +817,12 @@ const XSTATS_PBP = {
    "fga": 5
   },
   "Daeqwon Plowden": {
-   "gp": 13,
+   "gp": 14,
    "tpm": 8,
-   "xtpm": 8.13,
+   "xtpm": 9.55,
    "fgm": 14,
-   "xfgm": 13.63,
-   "fga": 33
+   "xfgm": 15.05,
+   "fga": 37
   },
   "Dailyn Swain": {
    "gp": 5,
@@ -853,55 +853,55 @@ const XSTATS_PBP = {
    "tpm": 56,
    "xtpm": 57.82,
    "fgm": 106,
-   "xfgm": 114.1,
+   "xfgm": 114.08,
    "fga": 271
   },
   "Daniel Gafford": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 2,
    "xtpm": 0.72,
-   "fgm": 70,
-   "xfgm": 59.13,
-   "fga": 102
+   "fgm": 72,
+   "xfgm": 63.02,
+   "fga": 108
   },
   "Daniss Jenkins": {
-   "gp": 20,
-   "tpm": 39,
-   "xtpm": 36.21,
-   "fgm": 96,
-   "xfgm": 96.7,
-   "fga": 225
+   "gp": 21,
+   "tpm": 41,
+   "xtpm": 39.07,
+   "fgm": 102,
+   "xfgm": 104.91,
+   "fga": 243
   },
   "Danny Wolf": {
-   "gp": 15,
-   "tpm": 28,
-   "xtpm": 20.26,
-   "fgm": 41,
-   "xfgm": 43.36,
-   "fga": 96
+   "gp": 16,
+   "tpm": 30,
+   "xtpm": 22.39,
+   "fgm": 45,
+   "xfgm": 46.78,
+   "fga": 104
   },
   "Darius Acuff Jr.": {
-   "gp": 20,
-   "tpm": 57,
-   "xtpm": 63.75,
-   "fgm": 186,
-   "xfgm": 192.81,
-   "fga": 451
+   "gp": 21,
+   "tpm": 61,
+   "xtpm": 67.63,
+   "fgm": 194,
+   "xfgm": 201.69,
+   "fga": 473
   },
   "Darius Garland": {
-   "gp": 20,
-   "tpm": 52,
-   "xtpm": 48.62,
-   "fgm": 144,
-   "xfgm": 130.98,
-   "fga": 308
+   "gp": 21,
+   "tpm": 53,
+   "xtpm": 49.68,
+   "fgm": 146,
+   "xfgm": 134.87,
+   "fga": 317
   },
   "Darryn Peterson": {
    "gp": 22,
    "tpm": 40,
    "xtpm": 44.47,
    "fgm": 125,
-   "xfgm": 129.72,
+   "xfgm": 129.74,
    "fga": 304
   },
   "David Jones Garcia": {
@@ -915,41 +915,41 @@ const XSTATS_PBP = {
   "Davion Mitchell": {
    "gp": 20,
    "tpm": 47,
-   "xtpm": 37.51,
+   "xtpm": 37.49,
    "fgm": 122,
-   "xfgm": 112.22,
+   "xfgm": 112.15,
    "fga": 238
   },
   "Day'Ron Sharpe": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 7,
-   "xtpm": 7.17,
-   "fgm": 76,
-   "xfgm": 77.15,
-   "fga": 132
+   "xtpm": 7.51,
+   "fgm": 79,
+   "xfgm": 80.47,
+   "fga": 138
   },
   "De'Aaron Fox": {
-   "gp": 19,
-   "tpm": 14,
-   "xtpm": 22.02,
-   "fgm": 77,
-   "xfgm": 79.24,
-   "fga": 171
+   "gp": 20,
+   "tpm": 16,
+   "xtpm": 23.41,
+   "fgm": 84,
+   "xfgm": 84.32,
+   "fga": 182
   },
   "De'Andre Hunter": {
-   "gp": 18,
-   "tpm": 35,
-   "xtpm": 32.93,
-   "fgm": 87,
-   "xfgm": 85.73,
-   "fga": 201
+   "gp": 19,
+   "tpm": 36,
+   "xtpm": 34.33,
+   "fgm": 90,
+   "xfgm": 89.95,
+   "fga": 211
   },
   "De'Anthony Melton": {
    "gp": 21,
    "tpm": 47,
-   "xtpm": 42.17,
+   "xtpm": 42.15,
    "fgm": 65,
-   "xfgm": 69.8,
+   "xfgm": 69.78,
    "fga": 174
   },
   "DeAndre Jordan": {
@@ -957,23 +957,23 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 9,
-   "xfgm": 7.26,
+   "xfgm": 7.25,
    "fga": 11
   },
   "DeMar DeRozan": {
-   "gp": 17,
+   "gp": 18,
    "tpm": 3,
-   "xtpm": 6.83,
-   "fgm": 54,
-   "xfgm": 60.21,
-   "fga": 137
+   "xtpm": 7.54,
+   "fgm": 56,
+   "xfgm": 62.0,
+   "fga": 141
   },
   "Dean Wade": {
    "gp": 15,
    "tpm": 14,
-   "xtpm": 14.17,
+   "xtpm": 14.16,
    "fgm": 24,
-   "xfgm": 25.8,
+   "xfgm": 25.78,
    "fga": 59
   },
   "Deandre Ayton": {
@@ -981,15 +981,15 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 35,
-   "xfgm": 31.87,
+   "xfgm": 31.83,
    "fga": 53
   },
   "Dejounte Murray": {
    "gp": 9,
    "tpm": 8,
-   "xtpm": 9.63,
+   "xtpm": 9.62,
    "fgm": 44,
-   "xfgm": 50.52,
+   "xfgm": 50.48,
    "fga": 102
   },
   "Deni Avdija": {
@@ -997,7 +997,7 @@ const XSTATS_PBP = {
    "tpm": 39,
    "xtpm": 36.69,
    "fgm": 150,
-   "xfgm": 148.8,
+   "xfgm": 148.7,
    "fga": 300
   },
   "Dennis Schröder": {
@@ -1005,48 +1005,48 @@ const XSTATS_PBP = {
    "tpm": 7,
    "xtpm": 12.39,
    "fgm": 32,
-   "xfgm": 41.77,
+   "xfgm": 41.74,
    "fga": 88
   },
   "Derik Queen": {
-   "gp": 22,
+   "gp": 23,
    "tpm": 13,
-   "xtpm": 11.34,
-   "fgm": 94,
-   "xfgm": 99.83,
-   "fga": 189
+   "xtpm": 11.33,
+   "fgm": 98,
+   "xfgm": 104.15,
+   "fga": 196
   },
   "Derrick Jones Jr.": {
-   "gp": 19,
-   "tpm": 28,
-   "xtpm": 24.13,
-   "fgm": 71,
-   "xfgm": 66.71,
-   "fga": 139
+   "gp": 20,
+   "tpm": 32,
+   "xtpm": 26.23,
+   "fgm": 80,
+   "xfgm": 72.71,
+   "fga": 151
   },
   "Derrick White": {
-   "gp": 20,
-   "tpm": 36,
-   "xtpm": 40.64,
-   "fgm": 93,
-   "xfgm": 95.83,
-   "fga": 227
+   "gp": 21,
+   "tpm": 40,
+   "xtpm": 43.46,
+   "fgm": 99,
+   "xfgm": 101.71,
+   "fga": 241
   },
   "Desmond Bane": {
-   "gp": 18,
-   "tpm": 72,
-   "xtpm": 60.53,
-   "fgm": 112,
-   "xfgm": 103.11,
-   "fga": 257
+   "gp": 19,
+   "tpm": 79,
+   "xtpm": 65.83,
+   "fgm": 119,
+   "xfgm": 110.13,
+   "fga": 275
   },
   "Devin Booker": {
-   "gp": 20,
-   "tpm": 41,
-   "xtpm": 42.26,
-   "fgm": 165,
-   "xfgm": 152.89,
-   "fga": 359
+   "gp": 21,
+   "tpm": 44,
+   "xtpm": 45.1,
+   "fgm": 175,
+   "xfgm": 160.85,
+   "fga": 379
   },
   "Devin Carter": {
    "gp": 2,
@@ -1057,20 +1057,20 @@ const XSTATS_PBP = {
    "fga": 3
   },
   "Devin Vassell": {
-   "gp": 20,
-   "tpm": 36,
-   "xtpm": 35.76,
-   "fgm": 78,
-   "xfgm": 84.98,
-   "fga": 199
+   "gp": 21,
+   "tpm": 38,
+   "xtpm": 37.53,
+   "fgm": 85,
+   "xfgm": 89.77,
+   "fga": 209
   },
   "Dillon Brooks": {
-   "gp": 20,
-   "tpm": 39,
-   "xtpm": 32.84,
-   "fgm": 117,
-   "xfgm": 110.83,
-   "fga": 253
+   "gp": 21,
+   "tpm": 41,
+   "xtpm": 34.24,
+   "fgm": 126,
+   "xfgm": 116.49,
+   "fga": 267
   },
   "Dillon Mitchell": {
    "gp": 1,
@@ -1081,19 +1081,19 @@ const XSTATS_PBP = {
    "fga": 0
   },
   "Domantas Sabonis": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 5,
-   "xtpm": 4.95,
-   "fgm": 106,
-   "xfgm": 92.91,
-   "fga": 171
+   "xtpm": 5.3,
+   "fgm": 115,
+   "xfgm": 99.79,
+   "fga": 184
   },
   "Dominick Barlow": {
    "gp": 5,
    "tpm": 1,
    "xtpm": 0.72,
    "fgm": 26,
-   "xfgm": 23.79,
+   "xfgm": 23.76,
    "fga": 39
   },
   "Donovan Clingan": {
@@ -1101,7 +1101,7 @@ const XSTATS_PBP = {
    "tpm": 20,
    "xtpm": 18.32,
    "fgm": 97,
-   "xfgm": 92.66,
+   "xfgm": 92.56,
    "fga": 172
   },
   "Donovan Mitchell": {
@@ -1109,7 +1109,7 @@ const XSTATS_PBP = {
    "tpm": 48,
    "xtpm": 50.06,
    "fgm": 181,
-   "xfgm": 172.1,
+   "xfgm": 172.04,
    "fga": 371
   },
   "Dorian Finney-Smith": {
@@ -1117,7 +1117,7 @@ const XSTATS_PBP = {
    "tpm": 1,
    "xtpm": 2.15,
    "fgm": 2,
-   "xfgm": 2.81,
+   "xfgm": 2.8,
    "fga": 7
   },
   "Drake Powell": {
@@ -1133,7 +1133,7 @@ const XSTATS_PBP = {
    "tpm": 12,
    "xtpm": 13.11,
    "fgm": 26,
-   "xfgm": 31.48,
+   "xfgm": 31.46,
    "fga": 70
   },
   "Dru Smith": {
@@ -1145,44 +1145,44 @@ const XSTATS_PBP = {
    "fga": 12
   },
   "Duncan Robinson": {
-   "gp": 13,
-   "tpm": 49,
-   "xtpm": 41.01,
-   "fgm": 65,
-   "xfgm": 57.79,
-   "fga": 148
+   "gp": 14,
+   "tpm": 50,
+   "xtpm": 43.48,
+   "fgm": 68,
+   "xfgm": 61.36,
+   "fga": 157
   },
   "Duop Reath": {
-   "gp": 6,
+   "gp": 7,
    "tpm": 3,
-   "xtpm": 2.83,
+   "xtpm": 3.18,
    "fgm": 7,
-   "xfgm": 5.48,
-   "fga": 12
+   "xfgm": 6.26,
+   "fga": 14
   },
   "Dylan Cardwell": {
-   "gp": 13,
+   "gp": 14,
    "tpm": 0,
    "xtpm": 0.35,
    "fgm": 22,
-   "xfgm": 21.47,
+   "xfgm": 21.45,
    "fga": 37
   },
   "Dylan Harper": {
-   "gp": 17,
+   "gp": 18,
    "tpm": 20,
-   "xtpm": 20.82,
-   "fgm": 122,
-   "xfgm": 118.53,
-   "fga": 238
+   "xtpm": 22.22,
+   "fgm": 135,
+   "xfgm": 128.88,
+   "fga": 257
   },
   "Dyson Daniels": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 8,
-   "xtpm": 11.35,
-   "fgm": 79,
-   "xfgm": 85.41,
-   "fga": 165
+   "xtpm": 12.4,
+   "fgm": 86,
+   "xfgm": 90.15,
+   "fga": 176
   },
   "Ebuka Okorie": {
    "gp": 5,
@@ -1193,35 +1193,35 @@ const XSTATS_PBP = {
    "fga": 12
   },
   "Egor Dëmin": {
-   "gp": 14,
-   "tpm": 26,
-   "xtpm": 30.73,
-   "fgm": 48,
-   "xfgm": 58.53,
-   "fga": 134
+   "gp": 15,
+   "tpm": 27,
+   "xtpm": 32.48,
+   "fgm": 49,
+   "xfgm": 60.66,
+   "fga": 140
   },
   "Elijah Harkless": {
-   "gp": 8,
-   "tpm": 5,
-   "xtpm": 3.56,
-   "fgm": 8,
-   "xfgm": 12.91,
-   "fga": 27
+   "gp": 9,
+   "tpm": 6,
+   "xtpm": 3.91,
+   "fgm": 10,
+   "xfgm": 14.57,
+   "fga": 30
   },
   "Emanuel Sharp": {
-   "gp": 20,
-   "tpm": 24,
-   "xtpm": 24.71,
-   "fgm": 35,
-   "xfgm": 37.05,
-   "fga": 97
+   "gp": 21,
+   "tpm": 27,
+   "xtpm": 26.46,
+   "fgm": 42,
+   "xfgm": 41.23,
+   "fga": 106
   },
   "Evan Mobley": {
    "gp": 12,
    "tpm": 23,
-   "xtpm": 16.95,
+   "xtpm": 16.94,
    "fgm": 76,
-   "xfgm": 68.97,
+   "xfgm": 68.92,
    "fga": 137
   },
   "Felix Okpara": {
@@ -1233,43 +1233,43 @@ const XSTATS_PBP = {
    "fga": 2
   },
   "Franz Wagner": {
-   "gp": 19,
-   "tpm": 22,
-   "xtpm": 31.88,
-   "fgm": 175,
-   "xfgm": 177.1,
-   "fga": 372
+   "gp": 20,
+   "tpm": 23,
+   "xtpm": 32.95,
+   "fgm": 183,
+   "xfgm": 188.0,
+   "fga": 393
   },
   "Fred VanVleet": {
    "gp": 18,
    "tpm": 50,
    "xtpm": 45.14,
    "fgm": 86,
-   "xfgm": 77.39,
+   "xfgm": 77.4,
    "fga": 198
   },
   "GG Jackson": {
    "gp": 12,
    "tpm": 13,
-   "xtpm": 11.02,
+   "xtpm": 11.01,
    "fgm": 27,
-   "xfgm": 33.41,
+   "xfgm": 33.39,
    "fga": 71
   },
   "Gabe Vincent": {
-   "gp": 3,
-   "tpm": 4,
-   "xtpm": 3.54,
-   "fgm": 5,
-   "xfgm": 5.73,
-   "fga": 15
+   "gp": 4,
+   "tpm": 6,
+   "xtpm": 5.3,
+   "fgm": 7,
+   "xfgm": 7.93,
+   "fga": 21
   },
   "Gary Payton II": {
    "gp": 19,
    "tpm": 8,
-   "xtpm": 11.74,
+   "xtpm": 11.73,
    "fgm": 41,
-   "xfgm": 41.0,
+   "xfgm": 40.96,
    "fga": 83
   },
   "Gary Trent Jr.": {
@@ -1283,9 +1283,9 @@ const XSTATS_PBP = {
   "Georges Niang": {
    "gp": 21,
    "tpm": 27,
-   "xtpm": 31.28,
+   "xtpm": 31.26,
    "fgm": 54,
-   "xfgm": 56.48,
+   "xfgm": 56.45,
    "fga": 138
   },
   "Giannis Antetokounmpo": {
@@ -1293,63 +1293,63 @@ const XSTATS_PBP = {
    "tpm": 10,
    "xtpm": 14.08,
    "fgm": 207,
-   "xfgm": 188.23,
+   "xfgm": 188.06,
    "fga": 344
   },
   "Goga Bitadze": {
-   "gp": 17,
+   "gp": 18,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 31,
-   "xfgm": 29.49,
-   "fga": 47
+   "fgm": 33,
+   "xfgm": 30.55,
+   "fga": 49
   },
   "Gradey Dick": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 12,
-   "xtpm": 8.89,
-   "fgm": 42,
-   "xfgm": 42.41,
-   "fga": 82
+   "xtpm": 8.88,
+   "fgm": 43,
+   "xfgm": 43.68,
+   "fga": 85
   },
   "Graham Ike": {
    "gp": 13,
    "tpm": 5,
    "xtpm": 3.89,
    "fgm": 20,
-   "xfgm": 22.77,
+   "xfgm": 22.75,
    "fga": 44
   },
   "Grant Nelson": {
-   "gp": 5,
+   "gp": 6,
    "tpm": 0,
    "xtpm": 0.7,
    "fgm": 4,
-   "xfgm": 4.85,
+   "xfgm": 4.84,
    "fga": 9
   },
   "Grant Williams": {
-   "gp": 6,
-   "tpm": 10,
-   "xtpm": 10.71,
-   "fgm": 18,
-   "xfgm": 17.17,
-   "fga": 42
+   "gp": 7,
+   "tpm": 13,
+   "xtpm": 14.23,
+   "fgm": 23,
+   "xfgm": 21.75,
+   "fga": 54
   },
   "Grayson Allen": {
-   "gp": 15,
-   "tpm": 49,
-   "xtpm": 37.38,
-   "fgm": 64,
-   "xfgm": 55.17,
-   "fga": 141
+   "gp": 16,
+   "tpm": 51,
+   "xtpm": 40.59,
+   "fgm": 68,
+   "xfgm": 59.49,
+   "fga": 152
   },
   "Gui Santos": {
    "gp": 18,
    "tpm": 13,
-   "xtpm": 13.84,
+   "xtpm": 13.83,
    "fgm": 46,
-   "xfgm": 47.92,
+   "xfgm": 47.88,
    "fga": 100
   },
   "Hannes Steinbach": {
@@ -1357,16 +1357,16 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 13,
-   "xfgm": 15.4,
+   "xfgm": 15.38,
    "fga": 25
   },
   "Harrison Barnes": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 20,
-   "xtpm": 18.11,
+   "xtpm": 18.47,
    "fgm": 33,
-   "xfgm": 34.83,
-   "fga": 80
+   "xfgm": 36.49,
+   "fga": 83
   },
   "Harrison Ingram": {
    "gp": 1,
@@ -1379,25 +1379,25 @@ const XSTATS_PBP = {
   "Herbert Jones": {
    "gp": 21,
    "tpm": 21,
-   "xtpm": 24.12,
+   "xtpm": 24.1,
    "fgm": 51,
-   "xfgm": 69.06,
+   "xfgm": 69.01,
    "fga": 148
   },
   "Hugo González": {
-   "gp": 21,
-   "tpm": 12,
-   "xtpm": 16.5,
-   "fgm": 31,
-   "xfgm": 33.67,
-   "fga": 74
+   "gp": 22,
+   "tpm": 13,
+   "xtpm": 16.84,
+   "fgm": 32,
+   "xfgm": 33.99,
+   "fga": 75
   },
   "Immanuel Quickley": {
    "gp": 18,
    "tpm": 49,
-   "xtpm": 48.47,
+   "xtpm": 48.45,
    "fgm": 110,
-   "xfgm": 105.47,
+   "xfgm": 105.48,
    "fga": 259
   },
   "Isaac Jones": {
@@ -1411,9 +1411,9 @@ const XSTATS_PBP = {
   "Isaac Okoro": {
    "gp": 20,
    "tpm": 19,
-   "xtpm": 23.25,
+   "xtpm": 23.21,
    "fgm": 46,
-   "xfgm": 54.06,
+   "xfgm": 53.98,
    "fga": 113
   },
   "Isaiah Collier": {
@@ -1427,9 +1427,9 @@ const XSTATS_PBP = {
   "Isaiah Crawford": {
    "gp": 13,
    "tpm": 5,
-   "xtpm": 3.93,
+   "xtpm": 3.92,
    "fgm": 11,
-   "xfgm": 8.77,
+   "xfgm": 8.76,
    "fga": 19
   },
   "Isaiah Evans": {
@@ -1437,88 +1437,88 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 2.87,
    "fgm": 2,
-   "xfgm": 4.85,
+   "xfgm": 4.84,
    "fga": 11
   },
   "Isaiah Hartenstein": {
-   "gp": 21,
+   "gp": 22,
    "tpm": 0,
    "xtpm": 0.72,
-   "fgm": 72,
-   "xfgm": 75.78,
-   "fga": 138
+   "fgm": 73,
+   "xfgm": 77.49,
+   "fga": 141
   },
   "Isaiah Jackson": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 3,
    "xtpm": 2.46,
-   "fgm": 63,
-   "xfgm": 59.9,
-   "fga": 103
+   "fgm": 68,
+   "xfgm": 64.01,
+   "fga": 110
   },
   "Isaiah Joe": {
-   "gp": 10,
-   "tpm": 28,
-   "xtpm": 25.8,
-   "fgm": 47,
-   "xfgm": 39.7,
-   "fga": 102
+   "gp": 11,
+   "tpm": 32,
+   "xtpm": 29.35,
+   "fgm": 51,
+   "xfgm": 43.91,
+   "fga": 113
   },
   "Isaiah Stewart": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 15,
-   "xtpm": 14.89,
-   "fgm": 69,
-   "xfgm": 61.2,
-   "fga": 122
+   "xtpm": 15.24,
+   "fgm": 70,
+   "xfgm": 63.66,
+   "fga": 127
   },
   "Ivica Zubac": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 68,
-   "xfgm": 77.66,
-   "fga": 129
+   "fgm": 72,
+   "xfgm": 79.99,
+   "fga": 133
   },
   "Ja Morant": {
    "gp": 6,
    "tpm": 9,
    "xtpm": 8.5,
    "fgm": 39,
-   "xfgm": 38.14,
+   "xfgm": 38.12,
    "fga": 79
   },
   "Ja'Kobe Walter": {
-   "gp": 20,
-   "tpm": 46,
-   "xtpm": 48.06,
-   "fgm": 78,
-   "xfgm": 81.78,
-   "fga": 197
+   "gp": 21,
+   "tpm": 47,
+   "xtpm": 49.44,
+   "fgm": 81,
+   "xfgm": 85.27,
+   "fga": 205
   },
   "Ja'Kobi Gillespie": {
    "gp": 5,
    "tpm": 2,
    "xtpm": 2.82,
    "fgm": 3,
-   "xfgm": 4.14,
+   "xfgm": 4.13,
    "fga": 10
   },
   "Jabari Smith Jr.": {
    "gp": 22,
    "tpm": 52,
-   "xtpm": 44.56,
+   "xtpm": 44.55,
    "fgm": 120,
-   "xfgm": 108.85,
+   "xfgm": 108.8,
    "fga": 246
   },
   "Jabari Walker": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 10,
-   "xtpm": 11.72,
-   "fgm": 46,
-   "xfgm": 46.5,
-   "fga": 87
+   "xtpm": 13.12,
+   "fgm": 49,
+   "xfgm": 52.46,
+   "fga": 98
   },
   "Jaden Akins": {
    "gp": 2,
@@ -1529,76 +1529,76 @@ const XSTATS_PBP = {
    "fga": 0
   },
   "Jaden Bradley": {
-   "gp": 9,
+   "gp": 10,
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 3,
-   "xfgm": 3.51,
-   "fga": 7
+   "xfgm": 4.61,
+   "fga": 9
   },
   "Jaden Hardy": {
    "gp": 8,
    "tpm": 2,
    "xtpm": 3.87,
    "fgm": 2,
-   "xfgm": 4.71,
+   "xfgm": 4.72,
    "fga": 13
   },
   "Jaden McDaniels": {
-   "gp": 22,
-   "tpm": 37,
-   "xtpm": 34.41,
-   "fgm": 161,
-   "xfgm": 142.3,
-   "fga": 298
+   "gp": 23,
+   "tpm": 38,
+   "xtpm": 35.77,
+   "fgm": 166,
+   "xfgm": 147.56,
+   "fga": 310
   },
   "Jae'Sean Tate": {
    "gp": 11,
    "tpm": 0,
    "xtpm": 0.72,
    "fgm": 4,
-   "xfgm": 6.19,
+   "xfgm": 6.18,
    "fga": 11
   },
   "Jahmai Mashack": {
-   "gp": 11,
-   "tpm": 1,
-   "xtpm": 1.78,
-   "fgm": 2,
-   "xfgm": 5.7,
-   "fga": 12
+   "gp": 12,
+   "tpm": 2,
+   "xtpm": 2.13,
+   "fgm": 4,
+   "xfgm": 7.81,
+   "fga": 16
   },
   "Jaime Jaquez Jr.": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 34,
-   "xtpm": 31.02,
-   "fgm": 106,
-   "xfgm": 108.59,
-   "fga": 227
+   "xtpm": 33.12,
+   "fgm": 108,
+   "xfgm": 112.39,
+   "fga": 236
   },
   "Jake LaRavia": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 20,
-   "xtpm": 16.73,
-   "fgm": 47,
-   "xfgm": 50.54,
-   "fga": 103
+   "xtpm": 17.06,
+   "fgm": 48,
+   "xfgm": 52.37,
+   "fga": 107
   },
   "Jakob Poeltl": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 69,
-   "xfgm": 67.22,
-   "fga": 119
+   "fgm": 76,
+   "xfgm": 72.66,
+   "fga": 130
   },
   "Jalen Brunson": {
-   "gp": 21,
-   "tpm": 57,
-   "xtpm": 53.97,
-   "fgm": 190,
-   "xfgm": 194.64,
-   "fga": 443
+   "gp": 22,
+   "tpm": 58,
+   "xtpm": 55.02,
+   "fgm": 196,
+   "xfgm": 202.84,
+   "fga": 461
   },
   "Jalen Duren": {
    "gp": 2,
@@ -1611,18 +1611,18 @@ const XSTATS_PBP = {
   "Jalen Green": {
    "gp": 20,
    "tpm": 24,
-   "xtpm": 28.32,
+   "xtpm": 28.31,
    "fgm": 97,
-   "xfgm": 109.77,
+   "xfgm": 109.71,
    "fga": 232
   },
   "Jalen Johnson": {
-   "gp": 17,
-   "tpm": 17,
-   "xtpm": 24.69,
-   "fgm": 127,
-   "xfgm": 136.82,
-   "fga": 273
+   "gp": 18,
+   "tpm": 18,
+   "xtpm": 26.1,
+   "fgm": 139,
+   "xfgm": 146.02,
+   "fga": 292
   },
   "Jalen Pickett": {
    "gp": 6,
@@ -1633,28 +1633,28 @@ const XSTATS_PBP = {
    "fga": 8
   },
   "Jalen Slawson": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 7,
    "xtpm": 7.78,
-   "fgm": 28,
-   "xfgm": 28.33,
-   "fga": 56
+   "fgm": 30,
+   "xfgm": 29.83,
+   "fga": 59
   },
   "Jalen Smith": {
    "gp": 17,
    "tpm": 39,
-   "xtpm": 33.38,
+   "xtpm": 33.35,
    "fgm": 93,
-   "xfgm": 81.43,
+   "xfgm": 81.34,
    "fga": 172
   },
   "Jalen Suggs": {
-   "gp": 11,
-   "tpm": 16,
-   "xtpm": 18.1,
-   "fgm": 36,
-   "xfgm": 44.44,
-   "fga": 103
+   "gp": 12,
+   "tpm": 17,
+   "xtpm": 20.2,
+   "fgm": 37,
+   "xfgm": 46.54,
+   "fga": 109
   },
   "Jalen Williams": {
    "gp": 3,
@@ -1667,33 +1667,33 @@ const XSTATS_PBP = {
   "Jamal Cain": {
    "gp": 16,
    "tpm": 11,
-   "xtpm": 14.24,
+   "xtpm": 14.23,
    "fgm": 25,
-   "xfgm": 25.41,
+   "xfgm": 25.4,
    "fga": 64
   },
   "Jamal Murray": {
-   "gp": 18,
-   "tpm": 55,
-   "xtpm": 44.17,
-   "fgm": 154,
-   "xfgm": 136.62,
-   "fga": 309
+   "gp": 19,
+   "tpm": 62,
+   "xtpm": 47.33,
+   "fgm": 168,
+   "xfgm": 146.9,
+   "fga": 332
   },
   "Jamal Shead": {
-   "gp": 20,
-   "tpm": 20,
-   "xtpm": 22.98,
-   "fgm": 54,
-   "xfgm": 62.55,
-   "fga": 140
+   "gp": 21,
+   "tpm": 22,
+   "xtpm": 24.74,
+   "fgm": 61,
+   "xfgm": 70.14,
+   "fga": 158
   },
   "Jamaree Bouyea": {
-   "gp": 7,
+   "gp": 8,
    "tpm": 1,
    "xtpm": 0.72,
    "fgm": 7,
-   "xfgm": 3.99,
+   "xfgm": 3.98,
    "fga": 8
   },
   "James Harden": {
@@ -1701,40 +1701,40 @@ const XSTATS_PBP = {
    "tpm": 52,
    "xtpm": 48.34,
    "fgm": 102,
-   "xfgm": 110.77,
+   "xfgm": 110.73,
    "fga": 253
   },
   "James Wiseman": {
-   "gp": 11,
+   "gp": 12,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 16,
-   "xfgm": 15.59,
-   "fga": 26
+   "fgm": 19,
+   "xfgm": 17.33,
+   "fga": 29
   },
   "Jamison Battle": {
-   "gp": 20,
-   "tpm": 38,
-   "xtpm": 33.02,
-   "fgm": 62,
-   "xfgm": 53.37,
-   "fga": 129
+   "gp": 21,
+   "tpm": 40,
+   "xtpm": 34.41,
+   "fgm": 66,
+   "xfgm": 58.04,
+   "fga": 139
   },
   "Jarace Walker": {
    "gp": 19,
    "tpm": 15,
-   "xtpm": 20.17,
+   "xtpm": 20.16,
    "fgm": 36,
-   "xfgm": 47.74,
+   "xfgm": 47.71,
    "fga": 106
   },
   "Jared McCain": {
-   "gp": 21,
-   "tpm": 45,
-   "xtpm": 52.51,
-   "fgm": 109,
-   "xfgm": 116.51,
-   "fga": 267
+   "gp": 22,
+   "tpm": 47,
+   "xtpm": 54.25,
+   "fgm": 113,
+   "xfgm": 119.72,
+   "fga": 275
   },
   "Jaren Jackson Jr.": {
    "gp": 4,
@@ -1747,17 +1747,17 @@ const XSTATS_PBP = {
   "Jaron Pierre Jr.": {
    "gp": 7,
    "tpm": 9,
-   "xtpm": 9.19,
+   "xtpm": 9.18,
    "fgm": 16,
-   "xfgm": 20.77,
+   "xfgm": 20.76,
    "fga": 47
   },
   "Jarred Vanderbilt": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 13,
-   "xfgm": 11.23,
+   "xfgm": 11.21,
    "fga": 17
   },
   "Jarrett Allen": {
@@ -1765,141 +1765,141 @@ const XSTATS_PBP = {
    "tpm": 3,
    "xtpm": 1.76,
    "fgm": 91,
-   "xfgm": 85.45,
+   "xfgm": 85.35,
    "fga": 143
   },
   "Jase Richardson": {
    "gp": 14,
    "tpm": 8,
-   "xtpm": 12.84,
+   "xtpm": 12.82,
    "fgm": 26,
-   "xfgm": 35.62,
+   "xfgm": 35.6,
    "fga": 81
   },
   "Javon Small": {
-   "gp": 14,
-   "tpm": 17,
-   "xtpm": 16.6,
-   "fgm": 42,
-   "xfgm": 47.92,
-   "fga": 107
+   "gp": 15,
+   "tpm": 18,
+   "xtpm": 17.65,
+   "fgm": 43,
+   "xfgm": 49.62,
+   "fga": 111
   },
   "Javonte Green": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 26,
-   "xtpm": 28.71,
+   "xtpm": 29.06,
    "fgm": 50,
-   "xfgm": 50.64,
-   "fga": 117
+   "xfgm": 50.97,
+   "fga": 118
   },
   "Jaxson Hayes": {
    "gp": 18,
    "tpm": 0,
    "xtpm": 0.35,
    "fgm": 60,
-   "xfgm": 53.97,
+   "xfgm": 53.93,
    "fga": 96
   },
   "Jay Huff": {
-   "gp": 16,
-   "tpm": 15,
-   "xtpm": 16.71,
-   "fgm": 44,
-   "xfgm": 38.71,
-   "fga": 83
+   "gp": 17,
+   "tpm": 16,
+   "xtpm": 17.78,
+   "fgm": 49,
+   "xfgm": 43.05,
+   "fga": 91
   },
   "Jaylen Brown": {
    "gp": 16,
    "tpm": 28,
-   "xtpm": 26.25,
+   "xtpm": 26.23,
    "fgm": 127,
-   "xfgm": 122.98,
+   "xfgm": 122.92,
    "fga": 259
   },
   "Jaylen Clark": {
    "gp": 12,
    "tpm": 9,
-   "xtpm": 9.02,
+   "xtpm": 9.0,
    "fgm": 18,
-   "xfgm": 18.44,
+   "xfgm": 18.41,
    "fga": 43
   },
   "Jaylen Wells": {
-   "gp": 22,
-   "tpm": 44,
-   "xtpm": 36.75,
-   "fgm": 86,
-   "xfgm": 72.86,
-   "fga": 171
+   "gp": 23,
+   "tpm": 46,
+   "xtpm": 38.5,
+   "fgm": 90,
+   "xfgm": 76.13,
+   "fga": 179
   },
   "Jaylin Sellers": {
    "gp": 7,
    "tpm": 8,
    "xtpm": 6.74,
    "fgm": 12,
-   "xfgm": 11.73,
+   "xfgm": 11.72,
    "fga": 28
   },
   "Jaylin Williams": {
    "gp": 9,
    "tpm": 7,
-   "xtpm": 10.72,
+   "xtpm": 10.71,
    "fgm": 8,
-   "xfgm": 14.87,
+   "xfgm": 14.85,
    "fga": 37
   },
   "Jaylon Tyson": {
    "gp": 12,
    "tpm": 17,
-   "xtpm": 20.28,
+   "xtpm": 20.26,
    "fgm": 36,
-   "xfgm": 40.6,
+   "xfgm": 40.56,
    "fga": 92
   },
   "Jayson Kent": {
    "gp": 10,
    "tpm": 9,
-   "xtpm": 9.28,
+   "xtpm": 9.27,
    "fgm": 14,
-   "xfgm": 16.91,
+   "xfgm": 16.89,
    "fga": 39
   },
   "Jayson Tatum": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 51,
-   "xtpm": 55.75,
-   "fgm": 162,
-   "xfgm": 172.24,
-   "fga": 380
+   "xtpm": 57.87,
+   "fgm": 167,
+   "xfgm": 180.31,
+   "fga": 398
   },
   "Jerami Grant": {
    "gp": 15,
    "tpm": 26,
-   "xtpm": 20.45,
+   "xtpm": 20.41,
    "fgm": 55,
-   "xfgm": 53.44,
+   "xfgm": 53.39,
    "fga": 117
   },
   "Jeremiah Fears": {
-   "gp": 22,
+   "gp": 23,
    "tpm": 24,
-   "xtpm": 32.82,
-   "fgm": 130,
-   "xfgm": 154.08,
-   "fga": 314
+   "xtpm": 33.87,
+   "fgm": 138,
+   "xfgm": 165.05,
+   "fga": 335
   },
   "Jericho Sims": {
    "gp": 12,
    "tpm": 0,
    "xtpm": 0.37,
    "fgm": 5,
-   "xfgm": 6.75,
+   "xfgm": 6.74,
    "fga": 12
   },
   "Jett Howard": {
    "gp": 8,
    "tpm": 3,
-   "xtpm": 3.19,
+   "xtpm": 3.18,
    "fgm": 5,
    "xfgm": 4.69,
    "fga": 12
@@ -1907,25 +1907,25 @@ const XSTATS_PBP = {
   "Jevon Carter": {
    "gp": 15,
    "tpm": 24,
-   "xtpm": 20.93,
+   "xtpm": 20.92,
    "fgm": 29,
-   "xfgm": 26.5,
+   "xfgm": 26.49,
    "fga": 71
   },
   "Joan Beringer": {
-   "gp": 22,
+   "gp": 23,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 38,
-   "xfgm": 38.95,
-   "fga": 62
+   "fgm": 45,
+   "xfgm": 44.61,
+   "fga": 72
   },
   "Jock Landale": {
    "gp": 9,
    "tpm": 5,
    "xtpm": 7.83,
    "fgm": 22,
-   "xfgm": 23.42,
+   "xfgm": 23.4,
    "fga": 48
   },
   "Joel Embiid": {
@@ -1933,16 +1933,16 @@ const XSTATS_PBP = {
    "tpm": 7,
    "xtpm": 16.56,
    "fgm": 97,
-   "xfgm": 118.16,
+   "xfgm": 118.12,
    "fga": 247
   },
   "John Collins": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 32,
-   "xtpm": 24.97,
-   "fgm": 88,
-   "xfgm": 85.43,
-   "fga": 175
+   "xtpm": 26.0,
+   "fgm": 91,
+   "xfgm": 89.04,
+   "fga": 182
   },
   "John Tonje": {
    "gp": 5,
@@ -1969,19 +1969,19 @@ const XSTATS_PBP = {
    "fga": 0
   },
   "Jonathan Kuminga": {
-   "gp": 21,
-   "tpm": 32,
-   "xtpm": 30.67,
-   "fgm": 103,
-   "xfgm": 113.2,
-   "fga": 228
+   "gp": 22,
+   "tpm": 34,
+   "xtpm": 32.01,
+   "fgm": 109,
+   "xfgm": 121.24,
+   "fga": 244
   },
   "Jonathan Mogbo": {
    "gp": 5,
    "tpm": 1,
-   "xtpm": 2.17,
+   "xtpm": 2.16,
    "fgm": 6,
-   "xfgm": 8.55,
+   "xfgm": 8.53,
    "fga": 17
   },
   "Jordan Clarkson": {
@@ -1989,63 +1989,63 @@ const XSTATS_PBP = {
    "tpm": 6,
    "xtpm": 4.98,
    "fgm": 27,
-   "xfgm": 27.37,
+   "xfgm": 27.36,
    "fga": 55
   },
   "Jordan Goodwin": {
-   "gp": 16,
-   "tpm": 29,
-   "xtpm": 27.65,
-   "fgm": 47,
-   "xfgm": 47.52,
-   "fga": 115
+   "gp": 17,
+   "tpm": 30,
+   "xtpm": 28.71,
+   "fgm": 49,
+   "xfgm": 50.73,
+   "fga": 122
   },
   "Jordan Hawkins": {
    "gp": 12,
    "tpm": 17,
-   "xtpm": 18.08,
+   "xtpm": 18.07,
    "fgm": 31,
-   "xfgm": 28.23,
+   "xfgm": 28.22,
    "fga": 72
   },
   "Jordan McLaughlin": {
-   "gp": 15,
+   "gp": 16,
    "tpm": 3,
-   "xtpm": 6.08,
-   "fgm": 15,
-   "xfgm": 19.49,
-   "fga": 41
+   "xtpm": 6.07,
+   "fgm": 16,
+   "xfgm": 19.91,
+   "fga": 42
   },
   "Jordan Poole": {
-   "gp": 16,
-   "tpm": 31,
-   "xtpm": 26.82,
-   "fgm": 54,
-   "xfgm": 56.71,
-   "fga": 129
+   "gp": 17,
+   "tpm": 32,
+   "xtpm": 27.87,
+   "fgm": 56,
+   "xfgm": 59.49,
+   "fga": 135
   },
   "Jordan Walsh": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 14,
-   "xtpm": 16.82,
-   "fgm": 35,
-   "xfgm": 36.78,
-   "fga": 79
+   "xtpm": 17.15,
+   "fgm": 36,
+   "xfgm": 38.17,
+   "fga": 82
   },
   "Jose Alvarado": {
-   "gp": 14,
+   "gp": 15,
    "tpm": 15,
-   "xtpm": 12.08,
+   "xtpm": 12.42,
    "fgm": 26,
-   "xfgm": 23.06,
-   "fga": 55
+   "xfgm": 23.4,
+   "fga": 56
   },
   "Josh Dix": {
    "gp": 11,
    "tpm": 6,
-   "xtpm": 9.21,
+   "xtpm": 9.2,
    "fgm": 13,
-   "xfgm": 17.71,
+   "xfgm": 17.7,
    "fga": 41
   },
   "Josh Giddey": {
@@ -2053,39 +2053,39 @@ const XSTATS_PBP = {
    "tpm": 19,
    "xtpm": 24.69,
    "fgm": 76,
-   "xfgm": 88.73,
+   "xfgm": 88.68,
    "fga": 184
   },
   "Josh Green": {
    "gp": 20,
    "tpm": 16,
-   "xtpm": 16.08,
+   "xtpm": 16.06,
    "fgm": 32,
-   "xfgm": 32.17,
+   "xfgm": 32.14,
    "fga": 76
   },
   "Josh Hart": {
-   "gp": 16,
-   "tpm": 19,
-   "xtpm": 25.52,
-   "fgm": 44,
-   "xfgm": 57.0,
-   "fga": 128
+   "gp": 17,
+   "tpm": 24,
+   "xtpm": 27.99,
+   "fgm": 49,
+   "xfgm": 60.1,
+   "fga": 136
   },
   "Josh Minott": {
    "gp": 12,
    "tpm": 6,
    "xtpm": 8.85,
    "fgm": 12,
-   "xfgm": 13.25,
+   "xfgm": 13.24,
    "fga": 32
   },
   "Josh Okogie": {
    "gp": 21,
    "tpm": 13,
-   "xtpm": 15.76,
+   "xtpm": 15.74,
    "fgm": 25,
-   "xfgm": 33.09,
+   "xfgm": 33.06,
    "fga": 78
   },
   "Joshua Jefferson": {
@@ -2099,18 +2099,18 @@ const XSTATS_PBP = {
   "Jrue Holiday": {
    "gp": 21,
    "tpm": 50,
-   "xtpm": 43.97,
+   "xtpm": 43.95,
    "fgm": 100,
-   "xfgm": 99.21,
+   "xfgm": 99.15,
    "fga": 223
   },
   "Julian Champagnie": {
-   "gp": 22,
+   "gp": 23,
    "tpm": 64,
-   "xtpm": 54.58,
+   "xtpm": 56.32,
    "fgm": 87,
-   "xfgm": 74.56,
-   "fga": 189
+   "xfgm": 76.28,
+   "fga": 194
   },
   "Julian Reese": {
    "gp": 6,
@@ -2121,36 +2121,36 @@ const XSTATS_PBP = {
    "fga": 5
   },
   "Julian Strawther": {
-   "gp": 3,
+   "gp": 4,
    "tpm": 6,
-   "xtpm": 5.33,
-   "fgm": 9,
-   "xfgm": 9.25,
-   "fga": 23
+   "xtpm": 7.09,
+   "fgm": 10,
+   "xfgm": 12.95,
+   "fga": 32
   },
   "Julius Randle": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 35,
-   "xtpm": 35.01,
-   "fgm": 150,
-   "xfgm": 148.05,
-   "fga": 307
+   "xtpm": 36.76,
+   "fgm": 156,
+   "xfgm": 154.31,
+   "fga": 321
   },
   "Justin Champagnie": {
    "gp": 4,
    "tpm": 2,
    "xtpm": 2.48,
    "fgm": 12,
-   "xfgm": 10.85,
+   "xfgm": 10.83,
    "fga": 20
   },
   "Justin Edwards": {
-   "gp": 10,
-   "tpm": 3,
-   "xtpm": 3.57,
-   "fgm": 7,
-   "xfgm": 6.4,
-   "fga": 15
+   "gp": 11,
+   "tpm": 6,
+   "xtpm": 6.74,
+   "fgm": 12,
+   "xfgm": 12.38,
+   "fga": 29
   },
   "Jusuf Nurkić": {
    "gp": 3,
@@ -2171,25 +2171,25 @@ const XSTATS_PBP = {
   "Karl-Anthony Towns": {
    "gp": 20,
    "tpm": 40,
-   "xtpm": 36.28,
+   "xtpm": 36.29,
    "fgm": 157,
-   "xfgm": 147.61,
+   "xfgm": 147.49,
    "fga": 291
   },
   "Karlo Matković": {
    "gp": 20,
    "tpm": 19,
-   "xtpm": 19.37,
+   "xtpm": 19.34,
    "fgm": 42,
-   "xfgm": 40.06,
+   "xfgm": 40.0,
    "fga": 87
   },
   "Kasparas Jakučionis": {
    "gp": 18,
    "tpm": 17,
-   "xtpm": 21.23,
+   "xtpm": 21.22,
    "fgm": 48,
-   "xfgm": 49.79,
+   "xfgm": 49.75,
    "fga": 107
   },
   "Kawhi Leonard": {
@@ -2197,72 +2197,72 @@ const XSTATS_PBP = {
    "tpm": 4,
    "xtpm": 4.93,
    "fgm": 12,
-   "xfgm": 17.19,
+   "xfgm": 17.18,
    "fga": 37
   },
   "Keaton Wagler": {
-   "gp": 20,
-   "tpm": 25,
-   "xtpm": 28.93,
-   "fgm": 51,
-   "xfgm": 66.14,
-   "fga": 156
+   "gp": 21,
+   "tpm": 29,
+   "xtpm": 31.39,
+   "fgm": 59,
+   "xfgm": 74.06,
+   "fga": 173
   },
   "Keegan Murray": {
-   "gp": 13,
+   "gp": 14,
    "tpm": 13,
-   "xtpm": 18.84,
-   "fgm": 58,
-   "xfgm": 60.53,
-   "fga": 139
+   "xtpm": 19.88,
+   "fgm": 61,
+   "xfgm": 64.59,
+   "fga": 149
   },
   "Kel'el Ware": {
-   "gp": 22,
+   "gp": 23,
    "tpm": 19,
-   "xtpm": 20.84,
-   "fgm": 88,
-   "xfgm": 97.53,
-   "fga": 183
+   "xtpm": 21.19,
+   "fgm": 95,
+   "xfgm": 102.61,
+   "fga": 192
   },
   "Keldon Johnson": {
-   "gp": 22,
+   "gp": 23,
    "tpm": 11,
-   "xtpm": 16.04,
+   "xtpm": 16.02,
    "fgm": 69,
-   "xfgm": 79.6,
-   "fga": 155
+   "xfgm": 79.97,
+   "fga": 156
   },
   "Kelly Oubre Jr.": {
-   "gp": 19,
-   "tpm": 25,
-   "xtpm": 28.52,
-   "fgm": 87,
-   "xfgm": 83.43,
-   "fga": 176
+   "gp": 20,
+   "tpm": 26,
+   "xtpm": 29.2,
+   "fgm": 91,
+   "xfgm": 86.04,
+   "fga": 181
   },
   "Kenrich Williams": {
-   "gp": 21,
-   "tpm": 32,
-   "xtpm": 26.86,
-   "fgm": 67,
-   "xfgm": 65.04,
-   "fga": 142
+   "gp": 22,
+   "tpm": 35,
+   "xtpm": 28.61,
+   "fgm": 70,
+   "xfgm": 67.82,
+   "fga": 149
   },
   "Kentavious Caldwell-Pope": {
-   "gp": 22,
-   "tpm": 31,
-   "xtpm": 24.47,
-   "fgm": 49,
-   "xfgm": 40.45,
-   "fga": 102
+   "gp": 23,
+   "tpm": 33,
+   "xtpm": 26.23,
+   "fgm": 51,
+   "xfgm": 43.09,
+   "fga": 109
   },
   "Keon Ellis": {
-   "gp": 19,
-   "tpm": 18,
-   "xtpm": 18.72,
-   "fgm": 29,
-   "xfgm": 31.19,
-   "fga": 76
+   "gp": 20,
+   "tpm": 20,
+   "xtpm": 21.19,
+   "fgm": 32,
+   "xfgm": 35.18,
+   "fga": 86
   },
   "Keshad Johnson": {
    "gp": 2,
@@ -2275,25 +2275,33 @@ const XSTATS_PBP = {
   "Kevin Durant": {
    "gp": 22,
    "tpm": 37,
-   "xtpm": 30.82,
+   "xtpm": 30.81,
    "fgm": 149,
    "xfgm": 123.96,
    "fga": 285
   },
   "Kevin Huerter": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 27,
-   "xtpm": 30.78,
-   "fgm": 72,
-   "xfgm": 72.08,
-   "fga": 166
+   "xtpm": 32.18,
+   "fgm": 75,
+   "xfgm": 75.19,
+   "fga": 174
+  },
+  "Kevin Porter Jr.": {
+   "gp": 1,
+   "tpm": 0,
+   "xtpm": 0.7,
+   "fgm": 0,
+   "xfgm": 1.95,
+   "fga": 5
   },
   "Kevon Looney": {
    "gp": 7,
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 5,
-   "xfgm": 5.25,
+   "xfgm": 5.24,
    "fga": 9
   },
   "Keyonte George": {
@@ -2301,47 +2309,47 @@ const XSTATS_PBP = {
    "tpm": 52,
    "xtpm": 50.8,
    "fgm": 144,
-   "xfgm": 134.99,
+   "xfgm": 135.0,
    "fga": 322
   },
   "Khaman Maluach": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 2,
-   "xtpm": 2.5,
-   "fgm": 60,
-   "xfgm": 55.93,
-   "fga": 95
+   "xtpm": 2.85,
+   "fgm": 64,
+   "xfgm": 60.61,
+   "fga": 103
   },
   "Khris Middleton": {
    "gp": 13,
    "tpm": 10,
-   "xtpm": 7.85,
+   "xtpm": 7.84,
    "fgm": 18,
    "xfgm": 16.04,
    "fga": 40
   },
   "Kingston Flemings": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 10,
    "xtpm": 10.26,
-   "fgm": 44,
-   "xfgm": 49.14,
-   "fga": 101
+   "fgm": 48,
+   "xfgm": 53.5,
+   "fga": 109
   },
   "Klay Thompson": {
    "gp": 19,
    "tpm": 73,
-   "xtpm": 62.42,
+   "xtpm": 62.38,
    "fgm": 94,
-   "xfgm": 84.02,
+   "xfgm": 83.98,
    "fga": 223
   },
   "Koa Peat": {
-   "gp": 10,
+   "gp": 11,
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 12,
-   "xfgm": 10.78,
+   "xfgm": 10.77,
    "fga": 18
   },
   "Kobe Brown": {
@@ -2349,7 +2357,7 @@ const XSTATS_PBP = {
    "tpm": 3,
    "xtpm": 4.26,
    "fgm": 12,
-   "xfgm": 11.52,
+   "xfgm": 11.51,
    "fga": 25
   },
   "Kobe Bufkin": {
@@ -2361,12 +2369,12 @@ const XSTATS_PBP = {
    "fga": 0
   },
   "Kobe Sanders": {
-   "gp": 19,
-   "tpm": 23,
-   "xtpm": 23.34,
-   "fgm": 42,
-   "xfgm": 46.37,
-   "fga": 109
+   "gp": 20,
+   "tpm": 24,
+   "xtpm": 25.09,
+   "fgm": 44,
+   "xfgm": 49.64,
+   "fga": 117
   },
   "Kon Knueppel": {
    "gp": 1,
@@ -2377,59 +2385,59 @@ const XSTATS_PBP = {
    "fga": 1
   },
   "Kris Dunn": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 13,
-   "xtpm": 15.24,
-   "fgm": 53,
-   "xfgm": 55.72,
-   "fga": 112
+   "xtpm": 15.59,
+   "fgm": 55,
+   "xfgm": 57.78,
+   "fga": 116
   },
   "Kris Murray": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 7,
-   "xtpm": 13.5,
-   "fgm": 29,
-   "xfgm": 30.89,
-   "fga": 64
+   "xtpm": 14.55,
+   "fgm": 30,
+   "xfgm": 33.23,
+   "fga": 69
   },
   "Kyle Anderson": {
-   "gp": 10,
+   "gp": 11,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 7,
-   "xfgm": 8.28,
-   "fga": 17
+   "fgm": 8,
+   "xfgm": 9.82,
+   "fga": 20
   },
   "Kyle Filipowski": {
    "gp": 15,
    "tpm": 4,
    "xtpm": 7.09,
    "fgm": 27,
-   "xfgm": 28.64,
+   "xfgm": 28.62,
    "fga": 59
   },
   "Kyle Kuzma": {
-   "gp": 20,
-   "tpm": 37,
-   "xtpm": 38.69,
-   "fgm": 96,
-   "xfgm": 101.36,
-   "fga": 216
+   "gp": 21,
+   "tpm": 40,
+   "xtpm": 41.48,
+   "fgm": 105,
+   "xfgm": 108.48,
+   "fga": 231
   },
   "Kyrie Irving": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 49,
-   "xtpm": 48.51,
-   "fgm": 119,
-   "xfgm": 114.83,
-   "fga": 272
+   "xtpm": 49.9,
+   "fgm": 124,
+   "xfgm": 121.23,
+   "fga": 285
   },
   "Kyshawn George": {
    "gp": 21,
    "tpm": 51,
-   "xtpm": 45.97,
+   "xtpm": 45.96,
    "fgm": 136,
-   "xfgm": 131.63,
+   "xfgm": 131.57,
    "fga": 290
   },
   "LJ Cryer": {
@@ -2443,73 +2451,73 @@ const XSTATS_PBP = {
   "LaMelo Ball": {
    "gp": 19,
    "tpm": 63,
-   "xtpm": 61.82,
+   "xtpm": 61.81,
    "fgm": 118,
-   "xfgm": 120.97,
+   "xfgm": 120.94,
    "fga": 290
   },
   "Labaron Philon Jr.": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 6,
    "xtpm": 7.06,
-   "fgm": 18,
-   "xfgm": 18.62,
-   "fga": 45
+   "fgm": 21,
+   "xfgm": 21.45,
+   "fga": 51
   },
   "Landry Shamet": {
-   "gp": 21,
-   "tpm": 50,
-   "xtpm": 38.23,
-   "fgm": 79,
-   "xfgm": 67.43,
-   "fga": 158
+   "gp": 22,
+   "tpm": 52,
+   "xtpm": 39.97,
+   "fgm": 83,
+   "xfgm": 71.09,
+   "fga": 167
   },
   "Larry Nance Jr.": {
-   "gp": 20,
-   "tpm": 16,
-   "xtpm": 15.76,
-   "fgm": 32,
-   "xfgm": 29.34,
-   "fga": 66
+   "gp": 21,
+   "tpm": 17,
+   "xtpm": 16.11,
+   "fgm": 34,
+   "xfgm": 30.98,
+   "fga": 69
   },
   "Lauri Markkanen": {
    "gp": 8,
    "tpm": 29,
    "xtpm": 25.78,
    "fgm": 44,
-   "xfgm": 46.39,
+   "xfgm": 46.38,
    "fga": 113
   },
   "Lawson Lovering": {
-   "gp": 5,
+   "gp": 6,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 2,
-   "xfgm": 2.64,
-   "fga": 5
+   "fgm": 3,
+   "xfgm": 3.96,
+   "fga": 7
   },
   "LeBron James": {
    "gp": 17,
    "tpm": 23,
    "xtpm": 23.3,
    "fgm": 113,
-   "xfgm": 110.57,
+   "xfgm": 110.5,
    "fga": 223
   },
   "Leaky Black": {
-   "gp": 16,
-   "tpm": 17,
-   "xtpm": 15.67,
-   "fgm": 21,
-   "xfgm": 22.23,
-   "fga": 56
+   "gp": 17,
+   "tpm": 18,
+   "xtpm": 17.08,
+   "fgm": 25,
+   "xfgm": 26.24,
+   "fga": 65
   },
   "Leonard Miller": {
    "gp": 12,
    "tpm": 5,
-   "xtpm": 10.3,
+   "xtpm": 10.29,
    "fgm": 26,
-   "xfgm": 29.38,
+   "xfgm": 29.34,
    "fga": 59
   },
   "Liam McNeeley": {
@@ -2517,61 +2525,61 @@ const XSTATS_PBP = {
    "tpm": 4,
    "xtpm": 6.37,
    "fgm": 9,
-   "xfgm": 14.0,
+   "xfgm": 13.99,
    "fga": 32
   },
   "Luguentz Dort": {
-   "gp": 20,
-   "tpm": 34,
-   "xtpm": 33.56,
-   "fgm": 68,
-   "xfgm": 79.85,
-   "fga": 172
+   "gp": 21,
+   "tpm": 35,
+   "xtpm": 36.02,
+   "fgm": 71,
+   "xfgm": 83.35,
+   "fga": 181
   },
   "Luka Dončić": {
-   "gp": 19,
-   "tpm": 86,
-   "xtpm": 87.09,
-   "fgm": 220,
-   "xfgm": 199.77,
-   "fga": 484
+   "gp": 20,
+   "tpm": 93,
+   "xtpm": 92.75,
+   "fgm": 233,
+   "xfgm": 209.78,
+   "fga": 509
   },
   "Luka Garza": {
-   "gp": 21,
+   "gp": 22,
    "tpm": 18,
-   "xtpm": 16.71,
+   "xtpm": 16.69,
    "fgm": 40,
-   "xfgm": 41.34,
+   "xfgm": 41.3,
    "fga": 90
   },
   "Luke Kennard": {
-   "gp": 19,
-   "tpm": 32,
-   "xtpm": 27.62,
-   "fgm": 54,
-   "xfgm": 41.36,
-   "fga": 108
+   "gp": 20,
+   "tpm": 33,
+   "xtpm": 29.01,
+   "fgm": 56,
+   "xfgm": 43.64,
+   "fga": 114
   },
   "Luke Kornet": {
-   "gp": 22,
+   "gp": 23,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 32,
-   "xfgm": 35.17,
-   "fga": 57
+   "fgm": 33,
+   "xfgm": 36.45,
+   "fga": 59
   },
   "Malachi Smith": {
-   "gp": 4,
+   "gp": 5,
    "tpm": 0,
-   "xtpm": 0.7,
-   "fgm": 1,
-   "xfgm": 1.8,
-   "fga": 4
+   "xtpm": 1.07,
+   "fgm": 5,
+   "xfgm": 4.77,
+   "fga": 10
   },
   "Malevy Leons": {
    "gp": 12,
    "tpm": 1,
-   "xtpm": 1.43,
+   "xtpm": 1.42,
    "fgm": 3,
    "xfgm": 6.92,
    "fga": 14
@@ -2603,34 +2611,34 @@ const XSTATS_PBP = {
   "Marcus Sasser": {
    "gp": 13,
    "tpm": 10,
-   "xtpm": 12.11,
+   "xtpm": 12.1,
    "fgm": 23,
-   "xfgm": 21.91,
+   "xfgm": 21.9,
    "fga": 55
   },
   "Marcus Smart": {
    "gp": 16,
    "tpm": 20,
-   "xtpm": 23.13,
+   "xtpm": 23.11,
    "fgm": 37,
-   "xfgm": 39.66,
+   "xfgm": 39.64,
    "fga": 98
   },
   "Mario Hezonja": {
    "gp": 21,
    "tpm": 23,
-   "xtpm": 24.91,
+   "xtpm": 24.89,
    "fgm": 70,
-   "xfgm": 69.43,
+   "xfgm": 69.36,
    "fga": 146
   },
   "Marvin Bagley III": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 4,
    "xtpm": 4.26,
-   "fgm": 43,
-   "xfgm": 45.47,
-   "fga": 84
+   "fgm": 44,
+   "xfgm": 45.87,
+   "fga": 85
   },
   "Mason Plumlee": {
    "gp": 2,
@@ -2643,49 +2651,57 @@ const XSTATS_PBP = {
   "Matas Buzelis": {
    "gp": 20,
    "tpm": 43,
-   "xtpm": 41.53,
+   "xtpm": 41.5,
    "fgm": 108,
-   "xfgm": 108.38,
+   "xfgm": 108.28,
    "fga": 230
   },
   "Matisse Thybulle": {
-   "gp": 21,
+   "gp": 22,
    "tpm": 35,
-   "xtpm": 31.64,
-   "fgm": 56,
-   "xfgm": 50.32,
-   "fga": 123
+   "xtpm": 32.33,
+   "fgm": 57,
+   "xfgm": 51.67,
+   "fga": 126
   },
   "Max Christie": {
-   "gp": 17,
-   "tpm": 24,
-   "xtpm": 23.5,
-   "fgm": 39,
-   "xfgm": 37.95,
-   "fga": 92
+   "gp": 18,
+   "tpm": 25,
+   "xtpm": 24.54,
+   "fgm": 42,
+   "xfgm": 40.29,
+   "fga": 97
   },
   "Max Strus": {
-   "gp": 14,
-   "tpm": 29,
-   "xtpm": 27.95,
-   "fgm": 37,
-   "xfgm": 43.09,
-   "fga": 105
+   "gp": 15,
+   "tpm": 30,
+   "xtpm": 29.0,
+   "fgm": 38,
+   "xfgm": 47.2,
+   "fga": 113
+  },
+  "Maxime Raynaud": {
+   "gp": 1,
+   "tpm": 0,
+   "xtpm": 0.0,
+   "fgm": 2,
+   "xfgm": 1.54,
+   "fga": 3
   },
   "Meleek Thomas": {
    "gp": 18,
    "tpm": 43,
-   "xtpm": 34.76,
+   "xtpm": 34.74,
    "fgm": 89,
-   "xfgm": 82.13,
+   "xfgm": 82.08,
    "fga": 185
   },
   "Micah Peavy": {
-   "gp": 15,
+   "gp": 16,
    "tpm": 9,
-   "xtpm": 10.71,
+   "xtpm": 10.69,
    "fgm": 21,
-   "xfgm": 30.17,
+   "xfgm": 30.15,
    "fga": 65
   },
   "Micah Potter": {
@@ -2697,91 +2713,91 @@ const XSTATS_PBP = {
    "fga": 27
   },
   "Michael Porter Jr.": {
-   "gp": 19,
-   "tpm": 60,
-   "xtpm": 55.14,
-   "fgm": 121,
-   "xfgm": 114.85,
-   "fga": 266
+   "gp": 20,
+   "tpm": 66,
+   "xtpm": 59.37,
+   "fgm": 133,
+   "xfgm": 125.15,
+   "fga": 288
   },
   "Mikal Bridges": {
-   "gp": 21,
-   "tpm": 24,
-   "xtpm": 26.8,
-   "fgm": 83,
-   "xfgm": 81.18,
-   "fga": 181
+   "gp": 22,
+   "tpm": 28,
+   "xtpm": 32.42,
+   "fgm": 89,
+   "xfgm": 90.07,
+   "fga": 203
   },
   "Mike Conley": {
-   "gp": 8,
-   "tpm": 13,
-   "xtpm": 5.69,
-   "fgm": 16,
-   "xfgm": 9.61,
-   "fga": 24
+   "gp": 9,
+   "tpm": 14,
+   "xtpm": 6.03,
+   "fgm": 17,
+   "xfgm": 9.95,
+   "fga": 25
   },
   "Mikel Brown Jr.": {
-   "gp": 16,
-   "tpm": 32,
-   "xtpm": 33.5,
-   "fgm": 64,
-   "xfgm": 73.37,
-   "fga": 172
+   "gp": 17,
+   "tpm": 37,
+   "xtpm": 35.97,
+   "fgm": 72,
+   "xfgm": 79.0,
+   "fga": 186
   },
   "Miles Bridges": {
-   "gp": 20,
-   "tpm": 32,
-   "xtpm": 36.51,
-   "fgm": 109,
-   "xfgm": 106.95,
-   "fga": 230
+   "gp": 21,
+   "tpm": 33,
+   "xtpm": 37.19,
+   "fgm": 114,
+   "xfgm": 110.44,
+   "fga": 238
   },
   "Miles McBride": {
-   "gp": 18,
-   "tpm": 33,
-   "xtpm": 28.06,
-   "fgm": 42,
-   "xfgm": 38.63,
-   "fga": 99
+   "gp": 19,
+   "tpm": 35,
+   "xtpm": 30.5,
+   "fgm": 45,
+   "xfgm": 41.72,
+   "fga": 107
   },
   "Mitchell Robinson": {
-   "gp": 15,
+   "gp": 16,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 34,
-   "xfgm": 33.02,
-   "fga": 51
+   "fgm": 35,
+   "xfgm": 34.28,
+   "fga": 53
   },
   "Mo Bamba": {
    "gp": 16,
    "tpm": 7,
    "xtpm": 4.61,
    "fgm": 55,
-   "xfgm": 46.2,
+   "xfgm": 46.14,
    "fga": 80
   },
   "Mohamed Diawara": {
-   "gp": 11,
-   "tpm": 4,
-   "xtpm": 6.39,
-   "fgm": 10,
-   "xfgm": 12.11,
-   "fga": 27
+   "gp": 12,
+   "tpm": 8,
+   "xtpm": 8.85,
+   "fgm": 14,
+   "xfgm": 14.56,
+   "fga": 34
   },
   "Morez Johnson Jr.": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 5,
-   "xtpm": 8.09,
-   "fgm": 48,
-   "xfgm": 56.78,
-   "fga": 109
+   "xtpm": 8.1,
+   "fgm": 51,
+   "xfgm": 58.94,
+   "fga": 113
   },
   "Moritz Wagner": {
    "gp": 17,
    "tpm": 20,
-   "xtpm": 11.34,
+   "xtpm": 11.33,
    "fgm": 56,
-   "xfgm": 49.18,
+   "xfgm": 49.13,
    "fga": 93
   },
   "Moussa Cissé": {
@@ -2793,19 +2809,19 @@ const XSTATS_PBP = {
    "fga": 6
   },
   "Moussa Diabaté": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 63,
-   "xfgm": 61.58,
-   "fga": 99
+   "fgm": 67,
+   "xfgm": 64.35,
+   "fga": 104
   },
   "Myles Turner": {
    "gp": 19,
    "tpm": 27,
-   "xtpm": 29.75,
+   "xtpm": 29.73,
    "fgm": 54,
-   "xfgm": 58.03,
+   "xfgm": 58.0,
    "fga": 137
   },
   "Myron Gardner": {
@@ -2813,47 +2829,55 @@ const XSTATS_PBP = {
    "tpm": 7,
    "xtpm": 7.48,
    "fgm": 13,
-   "xfgm": 12.11,
+   "xfgm": 12.09,
    "fga": 28
   },
   "Naji Marshall": {
-   "gp": 17,
+   "gp": 18,
    "tpm": 17,
-   "xtpm": 21.34,
-   "fgm": 71,
-   "xfgm": 72.93,
-   "fga": 159
+   "xtpm": 21.32,
+   "fgm": 72,
+   "xfgm": 76.82,
+   "fga": 166
   },
   "Nate Ament": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 17,
-   "xtpm": 19.23,
+   "xtpm": 20.62,
    "fgm": 46,
-   "xfgm": 53.15,
-   "fga": 112
+   "xfgm": 54.5,
+   "fga": 116
+  },
+  "Nate Bittle": {
+   "gp": 1,
+   "tpm": 0,
+   "xtpm": 0.0,
+   "fgm": 0,
+   "xfgm": 0.0,
+   "fga": 0
   },
   "Naz Reid": {
-   "gp": 19,
-   "tpm": 45,
-   "xtpm": 47.43,
-   "fgm": 126,
-   "xfgm": 146.52,
-   "fga": 326
+   "gp": 20,
+   "tpm": 46,
+   "xtpm": 48.82,
+   "fgm": 128,
+   "xfgm": 151.4,
+   "fga": 337
   },
   "Neemias Queta": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 5,
-   "xtpm": 2.91,
-   "fgm": 83,
-   "xfgm": 79.17,
-   "fga": 136
+   "xtpm": 2.9,
+   "fgm": 88,
+   "xfgm": 83.04,
+   "fga": 143
   },
   "Nic Claxton": {
    "gp": 10,
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 32,
-   "xfgm": 30.79,
+   "xfgm": 30.76,
    "fga": 53
   },
   "Nick Martinelli": {
@@ -2873,27 +2897,27 @@ const XSTATS_PBP = {
    "fga": 3
   },
   "Nickeil Alexander-Walker": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 68,
-   "xtpm": 70.18,
-   "fgm": 138,
-   "xfgm": 149.13,
-   "fga": 340
+   "xtpm": 72.3,
+   "fgm": 141,
+   "xfgm": 155.74,
+   "fga": 354
   },
   "Nikola Jokić": {
-   "gp": 19,
-   "tpm": 25,
-   "xtpm": 27.49,
-   "fgm": 179,
-   "xfgm": 155.9,
-   "fga": 338
+   "gp": 20,
+   "tpm": 26,
+   "xtpm": 27.84,
+   "fgm": 185,
+   "xfgm": 160.99,
+   "fga": 349
   },
   "Nikola Jović": {
    "gp": 11,
    "tpm": 5,
-   "xtpm": 7.13,
+   "xtpm": 7.12,
    "fgm": 11,
-   "xfgm": 15.9,
+   "xfgm": 15.88,
    "fga": 35
   },
   "Nikola Topić": {
@@ -2905,51 +2929,51 @@ const XSTATS_PBP = {
    "fga": 10
   },
   "Nikola Vučević": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 10,
-   "xtpm": 11.71,
-   "fgm": 26,
-   "xfgm": 25.22,
-   "fga": 61
+   "xtpm": 12.79,
+   "fgm": 29,
+   "xfgm": 28.87,
+   "fga": 69
   },
   "Nique Clifford": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 5,
-   "xtpm": 8.15,
-   "fgm": 27,
-   "xfgm": 30.59,
-   "fga": 65
+   "xtpm": 8.5,
+   "fgm": 28,
+   "xfgm": 32.46,
+   "fga": 69
   },
   "Noa Essengue": {
    "gp": 19,
    "tpm": 12,
-   "xtpm": 13.19,
+   "xtpm": 13.17,
    "fgm": 36,
-   "xfgm": 40.41,
+   "xfgm": 40.36,
    "fga": 81
   },
   "Noah Clowney": {
-   "gp": 20,
-   "tpm": 26,
-   "xtpm": 26.04,
-   "fgm": 54,
-   "xfgm": 51.99,
-   "fga": 119
+   "gp": 21,
+   "tpm": 28,
+   "xtpm": 28.85,
+   "fgm": 59,
+   "xfgm": 57.63,
+   "fga": 132
   },
   "Nolan Traore": {
    "gp": 14,
    "tpm": 21,
-   "xtpm": 18.43,
+   "xtpm": 18.42,
    "fgm": 69,
-   "xfgm": 61.36,
+   "xfgm": 61.34,
    "fga": 135
   },
   "Norchad Omier": {
    "gp": 7,
    "tpm": 1,
-   "xtpm": 1.43,
+   "xtpm": 1.42,
    "fgm": 10,
-   "xfgm": 8.91,
+   "xfgm": 8.9,
    "fga": 16
   },
   "Norman Powell": {
@@ -2957,72 +2981,72 @@ const XSTATS_PBP = {
    "tpm": 30,
    "xtpm": 31.02,
    "fgm": 86,
-   "xfgm": 86.87,
+   "xfgm": 86.84,
    "fga": 193
   },
   "OG Anunoby": {
-   "gp": 17,
-   "tpm": 31,
-   "xtpm": 35.28,
-   "fgm": 80,
-   "xfgm": 94.09,
-   "fga": 198
+   "gp": 18,
+   "tpm": 34,
+   "xtpm": 38.06,
+   "fgm": 85,
+   "xfgm": 99.81,
+   "fga": 212
   },
   "Obi Toppin": {
-   "gp": 18,
-   "tpm": 24,
-   "xtpm": 28.51,
-   "fgm": 76,
-   "xfgm": 75.15,
-   "fga": 156
+   "gp": 19,
+   "tpm": 26,
+   "xtpm": 29.55,
+   "fgm": 79,
+   "xfgm": 76.58,
+   "fga": 160
   },
   "Olivier-Maxence Prosper": {
    "gp": 16,
    "tpm": 6,
-   "xtpm": 9.37,
+   "xtpm": 9.35,
    "fgm": 31,
-   "xfgm": 35.01,
+   "xfgm": 34.96,
    "fga": 68
   },
   "Onyeka Okongwu": {
-   "gp": 20,
-   "tpm": 34,
-   "xtpm": 38.88,
-   "fgm": 105,
-   "xfgm": 101.33,
-   "fga": 219
+   "gp": 21,
+   "tpm": 35,
+   "xtpm": 40.28,
+   "fgm": 110,
+   "xfgm": 104.66,
+   "fga": 227
   },
   "Oscar Tshiebwe": {
    "gp": 12,
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 14,
-   "xfgm": 12.77,
+   "xfgm": 12.75,
    "fga": 20
   },
   "Oso Ighodaro": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 49,
-   "xfgm": 46.37,
-   "fga": 80
+   "fgm": 51,
+   "xfgm": 48.53,
+   "fga": 85
   },
   "Ousmane Dieng": {
-   "gp": 12,
-   "tpm": 13,
-   "xtpm": 10.96,
-   "fgm": 25,
-   "xfgm": 21.7,
-   "fga": 51
+   "gp": 13,
+   "tpm": 14,
+   "xtpm": 12.02,
+   "fgm": 28,
+   "xfgm": 24.51,
+   "fga": 57
   },
   "P.J. Washington": {
-   "gp": 18,
-   "tpm": 37,
-   "xtpm": 38.82,
-   "fgm": 83,
-   "xfgm": 85.0,
-   "fga": 195
+   "gp": 19,
+   "tpm": 41,
+   "xtpm": 42.35,
+   "fgm": 89,
+   "xfgm": 91.37,
+   "fga": 210
   },
   "PJ Hall": {
    "gp": 2,
@@ -3035,9 +3059,9 @@ const XSTATS_PBP = {
   "Pacôme Dadiet": {
    "gp": 10,
    "tpm": 6,
-   "xtpm": 6.06,
+   "xtpm": 6.05,
    "fgm": 17,
-   "xfgm": 18.27,
+   "xfgm": 18.25,
    "fga": 38
   },
   "Paolo Banchero": {
@@ -3049,15 +3073,15 @@ const XSTATS_PBP = {
    "fga": 23
   },
   "Pascal Siakam": {
-   "gp": 20,
-   "tpm": 34,
-   "xtpm": 33.97,
-   "fgm": 171,
-   "xfgm": 160.75,
-   "fga": 337
+   "gp": 21,
+   "tpm": 37,
+   "xtpm": 36.09,
+   "fgm": 181,
+   "xfgm": 170.06,
+   "fga": 355
   },
   "Pat Spencer": {
-   "gp": 4,
+   "gp": 5,
    "tpm": 1,
    "xtpm": 0.7,
    "fgm": 2,
@@ -3067,89 +3091,89 @@ const XSTATS_PBP = {
   "Patrick Williams": {
    "gp": 13,
    "tpm": 14,
-   "xtpm": 13.85,
+   "xtpm": 13.84,
    "fgm": 32,
-   "xfgm": 35.97,
+   "xfgm": 35.94,
    "fga": 76
   },
   "Paul George": {
-   "gp": 17,
-   "tpm": 55,
-   "xtpm": 47.03,
-   "fgm": 117,
-   "xfgm": 111.33,
-   "fga": 262
+   "gp": 18,
+   "tpm": 58,
+   "xtpm": 49.86,
+   "fgm": 125,
+   "xfgm": 119.1,
+   "fga": 280
   },
   "Paul Reed": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 8,
-   "xtpm": 4.96,
-   "fgm": 92,
-   "xfgm": 86.42,
-   "fga": 160
+   "xtpm": 5.31,
+   "fgm": 96,
+   "xfgm": 91.1,
+   "fga": 169
   },
   "Payton Pritchard": {
-   "gp": 21,
-   "tpm": 50,
-   "xtpm": 49.75,
-   "fgm": 92,
-   "xfgm": 94.75,
-   "fga": 235
+   "gp": 22,
+   "tpm": 52,
+   "xtpm": 50.8,
+   "fgm": 98,
+   "xfgm": 98.41,
+   "fga": 244
   },
   "Pelle Larsson": {
    "gp": 17,
    "tpm": 24,
    "xtpm": 19.76,
    "fgm": 62,
-   "xfgm": 59.53,
+   "xfgm": 59.5,
    "fga": 126
   },
   "Pete Nance": {
-   "gp": 5,
-   "tpm": 3,
-   "xtpm": 4.59,
-   "fgm": 9,
-   "xfgm": 9.4,
-   "fga": 22
+   "gp": 6,
+   "tpm": 5,
+   "xtpm": 5.3,
+   "fgm": 12,
+   "xfgm": 10.76,
+   "fga": 25
   },
   "Peyton Watson": {
    "gp": 17,
    "tpm": 21,
-   "xtpm": 24.97,
+   "xtpm": 24.94,
    "fgm": 70,
-   "xfgm": 80.55,
+   "xfgm": 80.48,
    "fga": 169
   },
   "Precious Achiuwa": {
-   "gp": 17,
+   "gp": 18,
    "tpm": 6,
    "xtpm": 6.39,
    "fgm": 70,
-   "xfgm": 66.5,
-   "fga": 133
+   "xfgm": 66.92,
+   "fga": 134
   },
   "Quentin Grimes": {
-   "gp": 19,
-   "tpm": 33,
-   "xtpm": 29.39,
-   "fgm": 69,
-   "xfgm": 70.51,
-   "fga": 154
+   "gp": 20,
+   "tpm": 35,
+   "xtpm": 31.51,
+   "fgm": 74,
+   "xfgm": 75.22,
+   "fga": 164
   },
   "Quenton Jackson": {
-   "gp": 20,
-   "tpm": 20,
-   "xtpm": 23.34,
-   "fgm": 66,
-   "xfgm": 66.02,
-   "fga": 141
+   "gp": 21,
+   "tpm": 21,
+   "xtpm": 24.07,
+   "fgm": 70,
+   "xfgm": 68.69,
+   "fga": 146
   },
   "Quinten Post": {
    "gp": 14,
    "tpm": 7,
-   "xtpm": 11.37,
+   "xtpm": 11.36,
    "fgm": 22,
-   "xfgm": 24.06,
+   "xfgm": 24.04,
    "fga": 55
   },
   "RJ Barrett": {
@@ -3157,16 +3181,16 @@ const XSTATS_PBP = {
    "tpm": 21,
    "xtpm": 26.15,
    "fgm": 113,
-   "xfgm": 117.94,
+   "xfgm": 117.87,
    "fga": 239
   },
   "Rasheer Fleming": {
-   "gp": 5,
+   "gp": 6,
    "tpm": 1,
-   "xtpm": 2.13,
+   "xtpm": 2.85,
    "fgm": 2,
-   "xfgm": 4.33,
-   "fga": 10
+   "xfgm": 5.05,
+   "fga": 12
   },
   "RayJ Dennis": {
    "gp": 5,
@@ -3177,12 +3201,12 @@ const XSTATS_PBP = {
    "fga": 20
   },
   "Rayan Rupert": {
-   "gp": 4,
+   "gp": 5,
    "tpm": 1,
-   "xtpm": 2.5,
+   "xtpm": 2.85,
    "fgm": 5,
-   "xfgm": 5.36,
-   "fga": 12
+   "xfgm": 5.71,
+   "fga": 13
   },
   "Reece Beekman": {
    "gp": 1,
@@ -3195,9 +3219,9 @@ const XSTATS_PBP = {
   "Reed Sheppard": {
    "gp": 19,
    "tpm": 40,
-   "xtpm": 38.88,
+   "xtpm": 38.87,
    "fgm": 61,
-   "xfgm": 60.63,
+   "xfgm": 60.61,
    "fga": 153
   },
   "Riley Minix": {
@@ -3213,7 +3237,7 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 44,
-   "xfgm": 39.57,
+   "xfgm": 39.52,
    "fga": 64
   },
   "Rocco Zikarsky": {
@@ -3227,25 +3251,25 @@ const XSTATS_PBP = {
   "Ron Harper Jr.": {
    "gp": 13,
    "tpm": 6,
-   "xtpm": 8.22,
+   "xtpm": 8.21,
    "fgm": 14,
-   "xfgm": 14.38,
+   "xfgm": 14.37,
    "fga": 34
   },
   "Ronald Holland II": {
-   "gp": 17,
+   "gp": 18,
    "tpm": 13,
-   "xtpm": 15.0,
-   "fgm": 35,
-   "xfgm": 49.06,
-   "fga": 100
+   "xtpm": 15.34,
+   "fgm": 38,
+   "xfgm": 51.12,
+   "fga": 104
   },
   "Royce O'Neale": {
    "gp": 18,
    "tpm": 24,
-   "xtpm": 26.17,
+   "xtpm": 26.16,
    "fgm": 29,
-   "xfgm": 30.79,
+   "xfgm": 30.78,
    "fga": 81
   },
   "Rudy Gobert": {
@@ -3253,117 +3277,117 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 1.41,
    "fgm": 66,
-   "xfgm": 79.97,
+   "xfgm": 79.86,
    "fga": 130
   },
   "Rui Hachimura": {
    "gp": 18,
    "tpm": 42,
-   "xtpm": 35.39,
+   "xtpm": 35.38,
    "fgm": 97,
-   "xfgm": 96.24,
+   "xfgm": 96.19,
    "fga": 217
   },
   "Ryan Conwell": {
    "gp": 18,
    "tpm": 26,
-   "xtpm": 28.39,
+   "xtpm": 28.38,
    "fgm": 40,
-   "xfgm": 44.81,
+   "xfgm": 44.79,
    "fga": 110
   },
   "Ryan Dunn": {
-   "gp": 20,
-   "tpm": 14,
-   "xtpm": 11.48,
-   "fgm": 30,
-   "xfgm": 31.06,
-   "fga": 66
+   "gp": 21,
+   "tpm": 16,
+   "xtpm": 12.54,
+   "fgm": 34,
+   "xfgm": 34.51,
+   "fga": 73
   },
   "Ryan Kalkbrenner": {
-   "gp": 18,
+   "gp": 19,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 33,
-   "xfgm": 31.03,
-   "fga": 49
+   "fgm": 35,
+   "xfgm": 32.3,
+   "fga": 51
   },
   "Ryan Nembhard": {
-   "gp": 6,
+   "gp": 7,
    "tpm": 1,
-   "xtpm": 1.76,
-   "fgm": 9,
-   "xfgm": 10.41,
-   "fga": 22
+   "xtpm": 2.82,
+   "fgm": 11,
+   "xfgm": 14.07,
+   "fga": 30
   },
   "Ryan Rollins": {
-   "gp": 20,
-   "tpm": 36,
-   "xtpm": 35.43,
-   "fgm": 85,
-   "xfgm": 97.14,
-   "fga": 214
+   "gp": 21,
+   "tpm": 39,
+   "xtpm": 38.97,
+   "fgm": 90,
+   "xfgm": 103.71,
+   "fga": 229
   },
   "Saddiq Bey": {
-   "gp": 22,
-   "tpm": 45,
-   "xtpm": 48.6,
-   "fgm": 112,
-   "xfgm": 121.76,
-   "fga": 279
+   "gp": 23,
+   "tpm": 48,
+   "xtpm": 51.42,
+   "fgm": 119,
+   "xfgm": 128.95,
+   "fga": 294
   },
   "Sam Hauser": {
-   "gp": 21,
-   "tpm": 48,
-   "xtpm": 40.08,
-   "fgm": 59,
-   "xfgm": 50.97,
-   "fga": 134
+   "gp": 22,
+   "tpm": 51,
+   "xtpm": 42.89,
+   "fgm": 62,
+   "xfgm": 53.77,
+   "fga": 142
   },
   "Sam Merrill": {
    "gp": 15,
    "tpm": 27,
-   "xtpm": 26.97,
+   "xtpm": 26.95,
    "fgm": 39,
-   "xfgm": 39.69,
+   "xfgm": 39.66,
    "fga": 98
   },
   "Sandro Mamukelashvili": {
-   "gp": 21,
-   "tpm": 27,
-   "xtpm": 27.69,
-   "fgm": 67,
-   "xfgm": 70.93,
-   "fga": 156
+   "gp": 22,
+   "tpm": 28,
+   "xtpm": 29.08,
+   "fgm": 70,
+   "xfgm": 73.4,
+   "fga": 162
   },
   "Santi Aldama": {
-   "gp": 11,
+   "gp": 12,
    "tpm": 9,
-   "xtpm": 11.02,
+   "xtpm": 11.01,
    "fgm": 26,
-   "xfgm": 24.87,
+   "xfgm": 24.85,
    "fga": 56
   },
   "Scoot Henderson": {
    "gp": 21,
    "tpm": 25,
-   "xtpm": 35.8,
+   "xtpm": 35.78,
    "fgm": 75,
-   "xfgm": 91.48,
+   "xfgm": 91.43,
    "fga": 206
   },
   "Scottie Barnes": {
    "gp": 15,
    "tpm": 17,
-   "xtpm": 19.54,
+   "xtpm": 19.53,
    "fgm": 165,
-   "xfgm": 153.95,
+   "xfgm": 153.91,
    "fga": 326
   },
   "Scotty Pippen Jr.": {
    "gp": 5,
    "tpm": 2,
-   "xtpm": 3.19,
+   "xtpm": 3.18,
    "fgm": 11,
    "xfgm": 11.09,
    "fga": 26
@@ -3377,43 +3401,43 @@ const XSTATS_PBP = {
    "fga": 18
   },
   "Shai Gilgeous-Alexander": {
-   "gp": 20,
-   "tpm": 49,
-   "xtpm": 46.51,
-   "fgm": 232,
-   "xfgm": 217.11,
-   "fga": 483
+   "gp": 21,
+   "tpm": 51,
+   "xtpm": 48.62,
+   "fgm": 241,
+   "xfgm": 229.58,
+   "fga": 508
   },
   "Sidy Cissoko": {
    "gp": 21,
    "tpm": 30,
-   "xtpm": 31.04,
+   "xtpm": 31.01,
    "fgm": 57,
-   "xfgm": 56.57,
+   "xfgm": 56.5,
    "fga": 128
   },
   "Simone Fontecchio": {
    "gp": 11,
    "tpm": 7,
-   "xtpm": 8.89,
+   "xtpm": 8.88,
    "fgm": 14,
-   "xfgm": 15.46,
+   "xfgm": 15.44,
    "fga": 36
   },
   "Sion James": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 18,
-   "xtpm": 26.06,
-   "fgm": 36,
-   "xfgm": 46.52,
-   "fga": 108
+   "xtpm": 26.73,
+   "fgm": 39,
+   "xfgm": 48.93,
+   "fga": 113
   },
   "Spencer Jones": {
    "gp": 11,
    "tpm": 7,
-   "xtpm": 7.19,
+   "xtpm": 7.17,
    "fgm": 14,
-   "xfgm": 14.01,
+   "xfgm": 13.99,
    "fga": 31
   },
   "Stephen Curry": {
@@ -3421,15 +3445,15 @@ const XSTATS_PBP = {
    "tpm": 43,
    "xtpm": 33.19,
    "fgm": 80,
-   "xfgm": 65.53,
+   "xfgm": 65.52,
    "fga": 160
   },
   "Stephon Castle": {
    "gp": 22,
    "tpm": 55,
-   "xtpm": 49.47,
+   "xtpm": 49.46,
    "fgm": 141,
-   "xfgm": 142.96,
+   "xfgm": 142.91,
    "fga": 318
   },
   "Steven Adams": {
@@ -3437,15 +3461,15 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 11,
-   "xfgm": 13.2,
+   "xfgm": 13.18,
    "fga": 22
   },
   "Svi Mykhailiuk": {
    "gp": 20,
    "tpm": 33,
-   "xtpm": 31.19,
+   "xtpm": 31.17,
    "fgm": 50,
-   "xfgm": 50.69,
+   "xfgm": 50.67,
    "fga": 127
   },
   "T.J. McConnell": {
@@ -3457,19 +3481,19 @@ const XSTATS_PBP = {
    "fga": 65
   },
   "Tacko Fall": {
-   "gp": 7,
+   "gp": 8,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 4,
-   "xfgm": 3.08,
-   "fga": 5
+   "fgm": 8,
+   "xfgm": 6.15,
+   "fga": 10
   },
   "Tari Eason": {
    "gp": 22,
    "tpm": 23,
-   "xtpm": 25.82,
+   "xtpm": 25.78,
    "fgm": 87,
-   "xfgm": 93.14,
+   "xfgm": 93.03,
    "fga": 188
   },
   "Tarris Reed Jr.": {
@@ -3477,63 +3501,63 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.35,
    "fgm": 9,
-   "xfgm": 9.59,
+   "xfgm": 9.58,
    "fga": 17
   },
   "Taurean Prince": {
    "gp": 3,
    "tpm": 1,
-   "xtpm": 1.43,
+   "xtpm": 1.42,
    "fgm": 2,
-   "xfgm": 2.53,
+   "xfgm": 2.52,
    "fga": 6
   },
   "Taylor Hendricks": {
-   "gp": 17,
-   "tpm": 17,
-   "xtpm": 14.58,
-   "fgm": 51,
-   "xfgm": 46.47,
-   "fga": 95
+   "gp": 18,
+   "tpm": 19,
+   "xtpm": 16.34,
+   "fgm": 55,
+   "xfgm": 50.18,
+   "fga": 103
   },
   "Terance Mann": {
    "gp": 11,
    "tpm": 2,
-   "xtpm": 4.3,
+   "xtpm": 4.29,
    "fgm": 5,
-   "xfgm": 7.97,
+   "xfgm": 7.96,
    "fga": 19
   },
   "Terrence Shannon Jr": {
-   "gp": 19,
-   "tpm": 26,
-   "xtpm": 23.86,
-   "fgm": 82,
-   "xfgm": 83.09,
-   "fga": 173
+   "gp": 20,
+   "tpm": 29,
+   "xtpm": 24.89,
+   "fgm": 88,
+   "xfgm": 86.28,
+   "fga": 180
   },
   "Thomas Bryant": {
    "gp": 15,
    "tpm": 14,
-   "xtpm": 14.89,
+   "xtpm": 14.88,
    "fgm": 36,
-   "xfgm": 35.51,
+   "xfgm": 35.47,
    "fga": 76
   },
   "Tidjane Salaün": {
-   "gp": 17,
-   "tpm": 15,
-   "xtpm": 15.98,
-   "fgm": 28,
-   "xfgm": 28.75,
-   "fga": 66
+   "gp": 18,
+   "tpm": 16,
+   "xtpm": 17.06,
+   "fgm": 30,
+   "xfgm": 30.47,
+   "fga": 70
   },
   "Tim Hardaway Jr.": {
    "gp": 13,
    "tpm": 10,
    "xtpm": 15.91,
    "fgm": 16,
-   "xfgm": 25.75,
+   "xfgm": 25.74,
    "fga": 64
   },
   "Tobe Awaka": {
@@ -3549,7 +3573,7 @@ const XSTATS_PBP = {
    "tpm": 1,
    "xtpm": 2.15,
    "fgm": 5,
-   "xfgm": 6.11,
+   "xfgm": 6.1,
    "fga": 12
   },
   "Tolu Smith": {
@@ -3557,7 +3581,7 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 8,
-   "xfgm": 9.91,
+   "xfgm": 9.89,
    "fga": 15
   },
   "Tony Bradley": {
@@ -3565,15 +3589,15 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 7,
-   "xfgm": 7.63,
+   "xfgm": 7.62,
    "fga": 14
   },
   "Toumani Camara": {
    "gp": 21,
    "tpm": 53,
-   "xtpm": 50.86,
+   "xtpm": 50.82,
    "fgm": 91,
-   "xfgm": 87.78,
+   "xfgm": 87.7,
    "fga": 206
   },
   "Trae Young": {
@@ -3585,12 +3609,12 @@ const XSTATS_PBP = {
    "fga": 261
   },
   "Trayce Jackson-Davis": {
-   "gp": 14,
+   "gp": 15,
    "tpm": 0,
    "xtpm": 0.0,
    "fgm": 21,
-   "xfgm": 17.6,
-   "fga": 30
+   "xfgm": 18.68,
+   "fga": 32
   },
   "Tre Donaldson": {
    "gp": 3,
@@ -3603,17 +3627,17 @@ const XSTATS_PBP = {
   "Tre Johnson": {
    "gp": 19,
    "tpm": 23,
-   "xtpm": 30.43,
+   "xtpm": 30.42,
    "fgm": 55,
-   "xfgm": 60.58,
+   "xfgm": 60.57,
    "fga": 151
   },
   "Tre Jones": {
    "gp": 20,
    "tpm": 6,
-   "xtpm": 9.56,
+   "xtpm": 9.55,
    "fgm": 81,
-   "xfgm": 92.53,
+   "xfgm": 92.44,
    "fga": 168
   },
   "Tre Mann": {
@@ -3625,75 +3649,75 @@ const XSTATS_PBP = {
    "fga": 13
   },
   "Trendon Watford": {
-   "gp": 9,
+   "gp": 10,
    "tpm": 3,
    "xtpm": 3.52,
-   "fgm": 16,
-   "xfgm": 17.82,
-   "fga": 33
+   "fgm": 17,
+   "xfgm": 18.21,
+   "fga": 34
   },
   "Trevon Brazile": {
-   "gp": 19,
-   "tpm": 12,
-   "xtpm": 11.74,
-   "fgm": 43,
-   "xfgm": 39.69,
-   "fga": 78
+   "gp": 20,
+   "tpm": 13,
+   "xtpm": 12.08,
+   "fgm": 45,
+   "xfgm": 40.65,
+   "fga": 80
   },
   "Trey Lyles": {
-   "gp": 22,
-   "tpm": 26,
-   "xtpm": 25.34,
-   "fgm": 50,
-   "xfgm": 43.71,
-   "fga": 103
+   "gp": 23,
+   "tpm": 27,
+   "xtpm": 26.73,
+   "fgm": 51,
+   "xfgm": 47.29,
+   "fga": 111
   },
   "Trey Murphy III": {
-   "gp": 13,
-   "tpm": 31,
-   "xtpm": 29.62,
-   "fgm": 74,
-   "xfgm": 70.53,
-   "fga": 157
+   "gp": 14,
+   "tpm": 34,
+   "xtpm": 33.14,
+   "fgm": 80,
+   "xfgm": 78.19,
+   "fga": 174
   },
   "Tristan Enaruna": {
    "gp": 3,
    "tpm": 0,
    "xtpm": 1.78,
    "fgm": 3,
-   "xfgm": 5.08,
+   "xfgm": 5.07,
    "fga": 10
   },
   "Tristan da Silva": {
-   "gp": 17,
-   "tpm": 58,
-   "xtpm": 49.34,
-   "fgm": 88,
-   "xfgm": 74.52,
-   "fga": 186
+   "gp": 18,
+   "tpm": 65,
+   "xtpm": 51.79,
+   "fgm": 96,
+   "xfgm": 78.05,
+   "fga": 195
   },
   "Ty Jerome": {
-   "gp": 17,
-   "tpm": 42,
-   "xtpm": 43.71,
-   "fgm": 138,
-   "xfgm": 125.47,
-   "fga": 303
+   "gp": 18,
+   "tpm": 43,
+   "xtpm": 45.12,
+   "fgm": 145,
+   "xfgm": 131.39,
+   "fga": 317
   },
   "Tyler Herro": {
-   "gp": 20,
-   "tpm": 57,
-   "xtpm": 50.84,
-   "fgm": 151,
-   "xfgm": 145.73,
-   "fga": 324
+   "gp": 21,
+   "tpm": 60,
+   "xtpm": 53.65,
+   "fgm": 158,
+   "xfgm": 153.12,
+   "fga": 342
   },
   "Tyler Kolek": {
    "gp": 19,
    "tpm": 8,
    "xtpm": 11.67,
    "fgm": 25,
-   "xfgm": 28.82,
+   "xfgm": 28.8,
    "fga": 64
   },
   "Tyler Nickel": {
@@ -3707,50 +3731,50 @@ const XSTATS_PBP = {
   "Tyrese Haliburton": {
    "gp": 5,
    "tpm": 12,
-   "xtpm": 11.0,
+   "xtpm": 10.99,
    "fgm": 35,
-   "xfgm": 29.76,
+   "xfgm": 29.75,
    "fga": 69
   },
   "Tyrese Maxey": {
-   "gp": 21,
-   "tpm": 50,
-   "xtpm": 50.12,
-   "fgm": 175,
-   "xfgm": 169.89,
-   "fga": 364
+   "gp": 22,
+   "tpm": 51,
+   "xtpm": 52.24,
+   "fgm": 182,
+   "xfgm": 177.95,
+   "fga": 382
   },
   "Tyrese Proctor": {
    "gp": 20,
    "tpm": 29,
-   "xtpm": 24.41,
+   "xtpm": 24.4,
    "fgm": 63,
-   "xfgm": 58.26,
+   "xfgm": 58.23,
    "fga": 133
   },
   "Tyus Jones": {
    "gp": 17,
    "tpm": 4,
-   "xtpm": 6.33,
+   "xtpm": 6.34,
    "fgm": 13,
-   "xfgm": 16.99,
+   "xfgm": 17.0,
    "fga": 40
   },
   "VJ Edgecombe": {
-   "gp": 21,
-   "tpm": 32,
-   "xtpm": 34.41,
-   "fgm": 110,
-   "xfgm": 114.66,
-   "fga": 240
+   "gp": 22,
+   "tpm": 37,
+   "xtpm": 37.21,
+   "fgm": 120,
+   "xfgm": 123.15,
+   "fga": 259
   },
   "Victor Wembanyama": {
-   "gp": 20,
-   "tpm": 41,
-   "xtpm": 45.8,
-   "fgm": 231,
-   "xfgm": 215.27,
-   "fga": 431
+   "gp": 21,
+   "tpm": 44,
+   "xtpm": 47.57,
+   "fgm": 242,
+   "xfgm": 224.71,
+   "fga": 450
   },
   "Vít Krejčí": {
    "gp": 7,
@@ -3761,43 +3785,43 @@ const XSTATS_PBP = {
    "fga": 20
   },
   "Walker Kessler": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 1,
    "xtpm": 0.72,
-   "fgm": 112,
-   "xfgm": 106.36,
-   "fga": 170
+   "fgm": 117,
+   "xfgm": 112.14,
+   "fga": 179
   },
   "Walter Clayton Jr.": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 24,
-   "xtpm": 22.24,
-   "fgm": 49,
-   "xfgm": 48.31,
-   "fga": 113
+   "xtpm": 22.96,
+   "fgm": 50,
+   "xfgm": 49.68,
+   "fga": 116
   },
   "Wendell Carter Jr.": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 19,
-   "xtpm": 17.48,
-   "fgm": 86,
-   "xfgm": 75.3,
-   "fga": 152
+   "xtpm": 18.19,
+   "fgm": 89,
+   "xfgm": 78.34,
+   "fga": 158
   },
   "Will Richard": {
    "gp": 20,
    "tpm": 19,
-   "xtpm": 19.23,
+   "xtpm": 19.21,
    "fgm": 46,
-   "xfgm": 46.27,
+   "xfgm": 46.22,
    "fga": 100
   },
   "Will Riley": {
    "gp": 18,
    "tpm": 5,
-   "xtpm": 6.78,
+   "xtpm": 6.77,
    "fgm": 19,
-   "xfgm": 20.75,
+   "xfgm": 20.73,
    "fga": 43
   },
   "Yang Hansen": {
@@ -3813,7 +3837,7 @@ const XSTATS_PBP = {
    "tpm": 0,
    "xtpm": 0.7,
    "fgm": 7,
-   "xfgm": 9.03,
+   "xfgm": 9.02,
    "fga": 16
   },
   "Yaxel Lendeborg": {
@@ -3821,88 +3845,88 @@ const XSTATS_PBP = {
    "tpm": 41,
    "xtpm": 39.89,
    "fgm": 140,
-   "xfgm": 142.91,
+   "xfgm": 142.86,
    "fga": 306
   },
   "Yves Missi": {
-   "gp": 10,
+   "gp": 11,
    "tpm": 0,
    "xtpm": 0.0,
-   "fgm": 22,
-   "xfgm": 31.02,
-   "fga": 52
+   "fgm": 23,
+   "xfgm": 34.94,
+   "fga": 58
   },
   "Zaccharie Risacher": {
-   "gp": 20,
+   "gp": 21,
    "tpm": 20,
-   "xtpm": 24.04,
-   "fgm": 72,
-   "xfgm": 77.32,
-   "fga": 159
+   "xtpm": 25.46,
+   "fgm": 75,
+   "xfgm": 80.66,
+   "fga": 166
   },
   "Zach Collins": {
    "gp": 12,
    "tpm": 4,
    "xtpm": 6.39,
    "fgm": 17,
-   "xfgm": 23.26,
+   "xfgm": 23.24,
    "fga": 47
   },
   "Zach Edey": {
-   "gp": 16,
+   "gp": 17,
    "tpm": 1,
    "xtpm": 0.35,
-   "fgm": 54,
-   "xfgm": 50.05,
-   "fga": 88
+   "fgm": 57,
+   "xfgm": 53.75,
+   "fga": 94
   },
   "Zach LaVine": {
    "gp": 16,
    "tpm": 42,
-   "xtpm": 37.8,
+   "xtpm": 37.79,
    "fgm": 112,
-   "xfgm": 97.82,
+   "xfgm": 97.79,
    "fga": 226
   },
   "Zeke Nnaji": {
-   "gp": 4,
+   "gp": 5,
    "tpm": 1,
    "xtpm": 0.35,
-   "fgm": 1,
-   "xfgm": 1.86,
-   "fga": 4
+   "fgm": 2,
+   "xfgm": 2.51,
+   "fga": 5
   },
   "Ziaire Williams": {
-   "gp": 18,
-   "tpm": 26,
-   "xtpm": 22.71,
-   "fgm": 53,
-   "xfgm": 45.52,
-   "fga": 102
+   "gp": 19,
+   "tpm": 31,
+   "xtpm": 25.56,
+   "fgm": 59,
+   "xfgm": 50.32,
+   "fga": 114
   },
   "Zion Williamson": {
-   "gp": 19,
+   "gp": 20,
    "tpm": 8,
-   "xtpm": 6.0,
-   "fgm": 159,
-   "xfgm": 154.11,
-   "fga": 264
+   "xtpm": 6.35,
+   "fgm": 167,
+   "xfgm": 161.32,
+   "fga": 276
   },
   "Zuby Ejiofor": {
-   "gp": 14,
+   "gp": 15,
    "tpm": 8,
-   "xtpm": 7.82,
-   "fgm": 26,
-   "xfgm": 27.85,
-   "fga": 53
+   "xtpm": 7.81,
+   "fgm": 28,
+   "xfgm": 29.79,
+   "fga": 56
   },
   "Zyon Pullin": {
-   "gp": 7,
+   "gp": 8,
    "tpm": 1,
-   "xtpm": 1.06,
-   "fgm": 8,
-   "xfgm": 6.04,
-   "fga": 13
+   "xtpm": 1.41,
+   "fgm": 10,
+   "xfgm": 8.15,
+   "fga": 18
   }
  }
 };
