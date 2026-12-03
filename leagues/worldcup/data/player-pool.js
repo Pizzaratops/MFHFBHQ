@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-03T05:23:14.511Z
+//  Stand: 2026-12-03T06:02:59.245Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -304,7 +304,7 @@ const WC_PLAYER_POOL = [
 ["051ph","Deividas Sirvydis","(N/A)","SG","SG,G,Flx","FA"],
 ["07a23","Deivon Smith","(N/A)","PG","PG,G,Flx","FA"],
 ["05uxx","DeJon Jarreau","(N/A)","SG","SG,G,Flx","FA"],
-["042nq","Dejounte Murray","NOR","PG","PG,SG,G,Flx","T"],
+["042nq","Dejounte Murray","PHO","PG","PG,SG,G,Flx","T"],
 ["03r7h","Delon Wright","(N/A)","PG","PG,SG,G,Flx","FA"],
 ["01eon","DeMar DeRozan","DEN","SF","SF,PF,F,Flx","FA"],
 ["04vxy","Deng Adel","(N/A)","C","C,Flx","FA"],
@@ -533,7 +533,7 @@ const WC_PLAYER_POOL = [
 ["07atj","Jalen Celestine","(N/A)","G","PG,SG,G,Flx","FA"],
 ["05xni","Jalen Crutcher","(N/A)","PG","PG,G,Flx","FA"],
 ["0621c","Jalen Duren","DET","C","C,Flx","T"],
-["05uic","Jalen Green","PHO","SG","PG,SG,G,Flx","T"],
+["05uic","Jalen Green","NOR","SG","PG,SG,G,Flx","T"],
 ["05qso","Jalen Harris","(N/A)","SG","SG,G,Flx","FA"],
 ["06cce","Jalen Hood-Schifino","(N/A)","SG","SG,G,Flx","FA"],
 ["067x0","Jalen Johnson","(N/A)","SG","SG,G,Flx","FA"],
