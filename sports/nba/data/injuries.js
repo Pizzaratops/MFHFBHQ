@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-03T15:48:01.814Z",
+  "updated": "2026-12-03T17:13:30.086Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-02"],
@@ -70,7 +70,6 @@ const NBA_INJURIES = {
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
     "LeBron James": ["PHI","Day-To-Day","GTD","2026-12-04","Back",0,"2026-12-03"],
     "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-03","Hamstring",0,"2026-12-02"],
-    "Malik Dia": ["NO","Day-To-Day","GTD","2026-12-02","Hip",0,"2026-12-02"],
     "Marcus Sasser": ["DAL","Day-To-Day","GTD","2026-12-04","Leg",0,"2026-12-03"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-06","Ribs",0,"2026-12-03"],
