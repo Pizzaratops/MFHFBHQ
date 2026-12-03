@@ -1,0 +1,21 @@
+{
+  "league": "nba",
+  "date": "2026-12-02",
+  "games": [
+    "Memphis Grizzlies 89 @ Detroit Pistons 97 (Final)",
+    "Denver Nuggets 103 @ Philadelphia 76ers 119 (Final)",
+    "Charlotte Hornets 99 @ Boston Celtics 105 (Final)",
+    "Orlando Magic @ Dallas Mavericks (End of 3rd)",
+    "New York Knicks @ Milwaukee Bucks (5:48 - 4th)",
+    "Los Angeles Lakers @ New Orleans Pelicans (9:19 - 4th)",
+    "Brooklyn Nets @ Oklahoma City Thunder (9:24 - 4th)",
+    "Indiana Pacers @ Atlanta Hawks (9:14 - 4th)",
+    "Toronto Raptors @ San Antonio Spurs (10:37 - 4th)",
+    "Sacramento Kings @ Phoenix Suns (2:23 - 2nd)",
+    "Minnesota Timberwolves @ LA Clippers (12/2 - 10:30 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 42.5,
+    "ft": 84.9
+  }
+}

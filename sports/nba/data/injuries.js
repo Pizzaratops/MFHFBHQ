@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-03T02:01:06.576Z",
+  "updated": "2026-12-03T03:01:13.436Z",
   "players": {
     "Andre Drummond": ["NY","Out","OUT","2026-12-06","Concussion",0,"2026-12-02"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -84,7 +84,7 @@ const NBA_INJURIES = {
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-12-02"],
     "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-03","Illness",0,"2026-12-03"],
-    "Rudy Gobert": ["MIN","Day-To-Day","GTD","2026-12-02","Foot",0,"2026-12-02"],
+    "Rudy Gobert": ["MIN","Out","OUT","2026-12-06","Foot",0,"2026-12-03"],
     "Rui Hachimura": ["LAC","Out","OUT","2026-12-06","Hamstring",0,"2026-12-03"],
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-07","Knee",0,"2026-12-03"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
@@ -104,6 +104,7 @@ const NBA_INJURIES = {
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
     "Tyrese Haliburton": ["IND","Out","OUT","2026-12-07","Hamstring",0,"2026-12-02"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
+    "Wendell Carter Jr.": ["ORL","Day-To-Day","GTD","2026-12-02","Hip",0,"2026-12-03"],
     "Yang Hansen": ["POR","Out","OUT","2026-12-05","Ankle",0,"2026-12-03"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-06","Toe",0,"2026-12-02"],
     "Zach LaVine": ["SAC","Out","OUT","2026-12-16","Knee",0,"2026-12-02"]
