@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-03T13:02:53.625Z
+//  Stand: 2026-12-03T14:02:54.495Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -604,7 +604,7 @@ const WC_PLAYER_POOL = [
 ["076ur","Jaylin Sellers","CHI","PG","PG,G,Flx","FA"],
 ["06ps6","Jaylin Williams","(N/A)","F","SF,PF,F,Flx","FA"],
 ["0621x","Jaylin Williams","OKC","PF","PF,C,F,Flx","FA"],
-["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","FA"],
+["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","T"],
 ["073rx","Jayson Kent","POR","SF","SF,F,Flx","FA"],
 ["03xmv","Jayson Tatum","BOS","PF","SF,PF,F,Flx","T"],
 ["06hi9","Jazian Gortman","(N/A)","PG","PG,G,Flx","FA"],
@@ -1088,7 +1088,7 @@ const WC_PLAYER_POOL = [
 ["07245","Saint Thomas","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["06va2","Saliou Niang","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["05uug","Sam Hauser","BOS","PF","SF,PF,F,Flx","FA"],
-["05qtb","Sam Merrill","CLE","SG","SG,G,SF,F,Flx","FA"],
+["05qtb","Sam Merrill","CLE","SG","SG,G,SF,F,Flx","T"],
 ["06mop","Samson Froling","(N/A)","C","C,Flx","FA"],
 ["05ujs","Sandro Mamukelashvili","LAL","PF","PF,C,F,Flx","T"],
 ["05uj4","Santi Aldama","DAL","PF","PF,C,F,Flx","T"],
@@ -1253,7 +1253,7 @@ const WC_PLAYER_POOL = [
 ["076uc","Vsevolod Ishchenko","(N/A)","SG","SG,G,Flx","FA"],
 ["079yr","Wade Taylor","(N/A)","G","PG,SG,G,Flx","FA"],
 ["0621l","Walker Kessler","LAL","C","C,Flx","T"],
-["06v56","Walter Clayton","DAL","PG","PG,G,Flx","T"],
+["06v56","Walter Clayton","DAL","PG","PG,G,Flx","FA"],
 ["06qf5","Warren Washington","(N/A)","PF","SF,PF,F,Flx","FA"],
 ["04qrl","Wendell Carter","ORL","C","C,Flx","T"],
 ["0621p","Wendell Moore","(N/A)","SG","SG,G,SF,F,Flx","FA"],
