@@ -7141,7 +7141,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-02": {
-      games: ["Memphis Grizzlies 89 @ Detroit Pistons 97 (Final)","Denver Nuggets 103 @ Philadelphia 76ers 119 (Final)","Charlotte Hornets 99 @ Boston Celtics 105 (Final)","Orlando Magic 104 @ Dallas Mavericks 96 (Final)","New York Knicks 103 @ Milwaukee Bucks 114 (Final)","Los Angeles Lakers 129 @ New Orleans Pelicans 123 (Final)","Brooklyn Nets 119 @ Oklahoma City Thunder 111 (Final)","Indiana Pacers 127 @ Atlanta Hawks 119 (Final)","Toronto Raptors 109 @ San Antonio Spurs 120 (Final)","Sacramento Kings 101 @ Phoenix Suns 116 (Final)","Minnesota Timberwolves @ LA Clippers (7:34 - 3rd)"],
+      games: ["Memphis Grizzlies 89 @ Detroit Pistons 97 (Final)","Denver Nuggets 103 @ Philadelphia 76ers 119 (Final)","Charlotte Hornets 99 @ Boston Celtics 105 (Final)","Orlando Magic 104 @ Dallas Mavericks 96 (Final)","New York Knicks 103 @ Milwaukee Bucks 114 (Final)","Los Angeles Lakers 129 @ New Orleans Pelicans 123 (Final)","Brooklyn Nets 119 @ Oklahoma City Thunder 111 (Final)","Indiana Pacers 127 @ Atlanta Hawks 119 (Final)","Toronto Raptors 109 @ San Antonio Spurs 120 (Final)","Sacramento Kings 101 @ Phoenix Suns 116 (Final)","Minnesota Timberwolves @ LA Clippers (7:45 - 4th)"],
       leagueAvg: { fg: 45.3, ft: 78.4 },
       players: [
         { rank: 1, name: "Luka Doncic", team: "LAL", min: 38, pts: 45, reb: 12, ast: 11, stl: 5, blk: 1, to: 7, tpm: 7, fgPct: 52, ftPct: 80, composite: 15.59, zScores: { pts: 4.08, reb: 2.497, ast: 3.42, stl: 3.999, blk: 0.623, tpm: 3.675, fgImpact: 1.143, ftImpact: 0.303, to: -4.155 } },

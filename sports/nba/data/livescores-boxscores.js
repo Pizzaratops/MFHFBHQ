@@ -3760,9 +3760,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910084",
-      line: "Minnesota Timberwolves @ LA Clippers (7:34 - 3rd)",
+      line: "Minnesota Timberwolves @ LA Clippers (7:45 - 4th)",
       completed: false,
-      statusText: "7:34 - 3rd",
+      statusText: "7:45 - 4th",
       away: {
         abbr: "MIN", name: "Minnesota Timberwolves", score: null,
         players: [
