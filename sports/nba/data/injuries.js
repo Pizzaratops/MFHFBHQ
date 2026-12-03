@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-03T15:01:13.811Z",
+  "updated": "2026-12-03T15:16:06.128Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-02"],
@@ -11,7 +11,7 @@ const NBA_INJURIES = {
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
-    "Bradley Beal": ["LAC","Out","OUT","2026-12-06","Knee",0,"2026-10-15"],
+    "Bradley Beal": ["LAC","Out","GTD","2026-12-06","Knee",0,"2026-10-15"],
     "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-06","Achilles",0,"2026-12-03"],
     "Cade Cunningham": ["DET","Out","GTD","2026-12-05","Knee",0,"2026-12-02"],
     "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-12-04","Ankle",0,"2026-12-03"],
@@ -24,7 +24,7 @@ const NBA_INJURIES = {
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-07","Lower Leg",0,"2026-12-03"],
     "Cormac Ryan": ["MIL","Day-To-Day","GTD","2026-12-05","Ankle",0,"2026-12-02"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-05","Calf",0,"2026-12-03"],
-    "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-02","Groin",0,"2026-12-03"],
+    "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-06","Groin",0,"2026-12-03"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-04","Hamstring",0,"2026-12-02"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-06","Ankle",0,"2026-12-03"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
@@ -40,14 +40,14 @@ const NBA_INJURIES = {
     "Herbert Jones": ["NO","Day-To-Day","GTD","2026-12-07","Knee",0,"2026-12-03"],
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
     "Isaiah Crawford": ["HOU","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-12-02"],
-    "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-06","Ankle",0,"2026-11-29"],
+    "Izaiyah Nelson": ["ORL","Out","GTD","2026-12-06","Ankle",0,"2026-11-29"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-13","Ankle",0,"2026-12-02"],
     "Jalen Green": ["NO","Day-To-Day","GTD","2026-12-07","Illness",0,"2026-12-03"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "James Harden": ["CLE","Day-To-Day","GTD","2026-12-03","Illness",0,"2026-12-02"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
-    "Jayden Quaintance": ["SA","Out","OUT","2026-12-04","Knee",0,"2026-10-05"],
+    "Jayden Quaintance": ["SA","Out","GTD","2026-12-04","Knee",0,"2026-10-05"],
     "Jaylen Brown": ["PHI","Out","GTD","2026-12-04","Hamstring",0,"2026-12-02"],
     "Jaylen Clark": ["MIN","Out","OUT","2026-12-10","Hamstring",0,"2026-11-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-10","Back",0,"2026-12-01"],
