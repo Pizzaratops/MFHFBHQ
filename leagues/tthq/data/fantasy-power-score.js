@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-03T09:23:50.517Z",
+  "generatedAt": "2026-12-03T10:01:28.821Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 23 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -84,7 +84,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 1,
         "tpm": 4,
         "fgPct": 1,
-        "ftPct": 6,
+        "ftPct": 7,
         "to": 12
       },
       "includedCount": 28,
@@ -97,26 +97,26 @@ const FANTASY_POWER_SCORE = {
       "name": "Seagulls",
       "owner": "Möwe",
       "values": {
-        "pts": 329.9,
-        "reb": 121.7,
-        "ast": 74.4,
-        "stl": 24.09,
-        "blk": 15.13,
-        "tpm": 41.1,
-        "to": 41.2,
-        "fgPct": 46.9,
-        "ftPct": 78.5
+        "pts": 336.5,
+        "reb": 119.4,
+        "ast": 76.6,
+        "stl": 23.99,
+        "blk": 13.98,
+        "tpm": 42.6,
+        "to": 41.5,
+        "fgPct": 46.7,
+        "ftPct": 79.4
       },
       "rank": {
         "pts": 6,
-        "reb": 5,
+        "reb": 6,
         "ast": 7,
         "stl": 5,
-        "blk": 5,
+        "blk": 7,
         "tpm": 3,
-        "fgPct": 5,
-        "ftPct": 7,
-        "to": 7
+        "fgPct": 7,
+        "ftPct": 3,
+        "to": 8
       },
       "includedCount": 28,
       "projCount": 28,
@@ -146,7 +146,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 9,
         "tpm": 2,
         "fgPct": 12,
-        "ftPct": 5,
+        "ftPct": 6,
         "to": 6
       },
       "includedCount": 28,
@@ -236,9 +236,9 @@ const FANTASY_POWER_SCORE = {
         "reb": 8,
         "ast": 11,
         "stl": 10,
-        "blk": 6,
+        "blk": 5,
         "tpm": 6,
-        "fgPct": 7,
+        "fgPct": 6,
         "ftPct": 11,
         "to": 4
       },
@@ -306,7 +306,7 @@ const FANTASY_POWER_SCORE = {
         "tpm": 9,
         "fgPct": 2,
         "ftPct": 10,
-        "to": 8
+        "to": 7
       },
       "includedCount": 27,
       "projCount": 27,
@@ -366,7 +366,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 9,
         "blk": 4,
         "tpm": 10,
-        "fgPct": 6,
+        "fgPct": 5,
         "ftPct": 9,
         "to": 5
       },
@@ -392,13 +392,13 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 3,
-        "reb": 6,
+        "reb": 5,
         "ast": 2,
         "stl": 4,
-        "blk": 7,
+        "blk": 6,
         "tpm": 5,
         "fgPct": 8,
-        "ftPct": 3,
+        "ftPct": 4,
         "to": 10
       },
       "includedCount": 28,
@@ -429,7 +429,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 12,
         "tpm": 12,
         "fgPct": 9,
-        "ftPct": 4,
+        "ftPct": 5,
         "to": 1
       },
       "includedCount": 27,
