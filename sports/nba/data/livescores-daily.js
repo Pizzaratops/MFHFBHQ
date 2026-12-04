@@ -7376,7 +7376,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-03": {
-      games: ["Washington Wizards 121 @ Miami Heat 125 (Final)","Cleveland Cavaliers 116 @ Chicago Bulls 104 (Final)","Utah Jazz @ Portland Trail Blazers (2:44 - 2nd)"],
+      games: ["Washington Wizards 121 @ Miami Heat 125 (Final)","Cleveland Cavaliers 116 @ Chicago Bulls 104 (Final)","Utah Jazz @ Portland Trail Blazers (9:05 - 4th)"],
       leagueAvg: { fg: 45.9, ft: 68.9 },
       players: [
         { rank: 1, name: "Davion Mitchell", team: "MIA", min: 37, pts: 16, reb: 2, ast: 12, stl: 2, blk: 1, to: 2, tpm: 2, fgPct: 77.8, ftPct: 0, composite: 6.76, zScores: { pts: 0.695, reb: -0.528, ast: 3.414, stl: 1.605, blk: 0.571, tpm: 0.461, fgImpact: 2.031, ftImpact: -0.903, to: -0.587 } },

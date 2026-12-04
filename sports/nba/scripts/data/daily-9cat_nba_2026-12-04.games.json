@@ -1,0 +1,42 @@
+{
+  "league": "nba",
+  "date": "2026-12-04",
+  "games": [
+    {
+      "id": "401909450",
+      "line": "Philadelphia 76ers @ Atlanta Hawks (12/4 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 7:00 PM EST",
+      "away": {
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909451",
+      "line": "San Antonio Spurs @ Dallas Mavericks (12/4 - 9:30 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 9:30 PM EST",
+      "away": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
