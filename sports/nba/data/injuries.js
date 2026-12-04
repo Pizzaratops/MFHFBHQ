@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-04T21:07:36.539Z",
+  "updated": "2026-12-04T22:27:05.556Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
@@ -13,7 +13,7 @@ const NBA_INJURIES = {
     "Bennedict Mathurin": ["NO","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
     "Bradley Beal": ["LAC","Out","GTD","2026-12-06","Knee",0,"2026-10-15"],
     "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-06","Achilles",0,"2026-12-03"],
-    "Cade Cunningham": ["DET","Out","GTD","2026-12-05","Knee",0,"2026-12-02"],
+    "Cade Cunningham": ["DET","Out","OUT","2026-12-13","Knee",0,"2026-12-02"],
     "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-12-04","Ankle",0,"2026-12-03"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-13","Hand",0,"2026-11-12"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
