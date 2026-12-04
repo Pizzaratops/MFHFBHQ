@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-04T06:18:23.907Z",
+  "updated": "2026-12-04T15:15:15.545Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-02"],
@@ -96,7 +96,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobi Lawal": ["DAL","Out","GTD","2026-12-04","Groin",0,"2026-12-03"],
-    "Tobias Harris": ["SA","Out","OUT","2026-12-13","Calf",0,"2026-12-03"],
+    "Tobias Harris": ["SA","Out","OUT","2026-12-13","Calf",0,"2026-12-04"],
     "Trayce Jackson-Davis": ["TOR","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-03"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
     "Tyrese Haliburton": ["IND","Out","GTD","2026-12-07","Hamstring",0,"2026-12-02"],
