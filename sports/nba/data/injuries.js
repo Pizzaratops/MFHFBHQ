@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-04T15:51:36.024Z",
+  "updated": "2026-12-04T16:51:31.124Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
@@ -68,7 +68,7 @@ const NBA_INJURIES = {
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-06","Ribs",0,"2026-12-03"],
     "Moritz Wagner": ["BKN","Out","GTD","2026-12-07","Knee",0,"2026-11-30"],
-    "Moses Moody": ["GS","Out","OUT","2026-12-07","Knee",0,"2026-10-16"],
+    "Moses Moody": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-12","Foot",0,"2026-11-13"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2026-12-15","Back",0,"2026-11-30"],
