@@ -2,17 +2,17 @@
   "league": "ncaab",
   "date": "2026-12-03",
   "games": [
-    "California Baptist Lancers @ UC San Diego Tritons (11:35 - 2nd)",
     "Western Illinois Leathernecks 57 @ Indiana Hoosiers 88 (Final)",
     "Princeton Tigers 78 @ Vermont Catamounts 73 (Final)",
     "Coppin State Eagles 55 @ VCU Rams 93 (Final)",
     "St. Francis (IL) Fighting Saints 43 @ Fordham Rams 92 (Final)",
     "Washington State Cougars 69 @ Southern Illinois Salukis 84 (Final)",
     "UC Davis Aggies 98 @ North Dakota State Bison 95 (Final)",
-    "UC Santa Barbara Gauchos 67 @ Cal State Bakersfield Roadrunners 72 (Final)"
+    "UC Santa Barbara Gauchos 67 @ Cal State Bakersfield Roadrunners 72 (Final)",
+    "California Baptist Lancers 83 @ UC San Diego Tritons 77 (Final)"
   ],
   "leagueAvg": {
-    "fg": 51.1,
-    "ft": 79.3
+    "fg": 51,
+    "ft": 75
   }
 }
