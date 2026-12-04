@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-04T13:02:54.710Z
+//  Stand: 2026-12-04T14:02:54.858Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -721,7 +721,7 @@ const WC_PLAYER_POOL = [
 ["05qy9","Karim Mane","(N/A)","PG","PG,G,Flx","FA"],
 ["03ad3","Karl-Anthony Towns","NYK","C","PF,C,F,Flx","T"],
 ["0622f","Karlo Matkovic","NOR","PF","PF,C,F,Flx","FA"],
-["06v55","Kasparas Jakucionis","MIL","SG","SG,G,Flx","WW"],
+["06v55","Kasparas Jakucionis","MIL","SG","SG,G,Flx","FA"],
 ["059vm","Kavion Pippen","(N/A)","C","C,Flx","FA"],
 ["027oz","Kawhi Leonard","TOR","SF","SF,PF,F,Flx","T"],
 ["05qzl","Keandre Cook","(N/A)","SG","SG,G,Flx","FA"],
@@ -850,7 +850,7 @@ const WC_PLAYER_POOL = [
 ["078v3","Malik Dia","NOR","PF","PF,F,Flx","FA"],
 ["05qzg","Malik Fitts","(N/A)","PF","PF,F,Flx","FA"],
 ["06mnr","Malik Hall","(N/A)","F","SF,PF,F,Flx","FA"],
-["049kc","Malik Monk","SAC","SG","PG,SG,G,Flx","T"],
+["049kc","Malik Monk","SAC","SG","PG,SG,G,Flx","FA"],
 ["03llw","Malik Newman","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["06l10","Malik Williams","(N/A)","C","C,Flx","FA"],
 ["076ul","Maliq Brown","SAS","PF","PF,F,Flx","FA"],
@@ -980,7 +980,7 @@ const WC_PLAYER_POOL = [
 ["07ao8","Nimari Burnett","(N/A)","SG","SG,G,Flx","FA"],
 ["06v5w","Nique Clifford","OKC","SG","SG,G,SF,F,Flx","FA"],
 ["06v5u","Noa Essengue","CHI","PF","PF,F,Flx","FA"],
-["06ccd","Noah Clowney","BKN","PF","PF,C,F,Flx","T"],
+["06ccd","Noah Clowney","BKN","PF","PF,C,F,Flx","FA"],
 ["0663u","Noah Kirkwood","(N/A)","G","PG,SG,G,Flx","FA"],
 ["06v7y","Noah Penda","ORL","SF","SF,F,Flx","FA"],
 ["07are","Noam Yaacov","(N/A)","PG","PG,G,Flx","FA"],
