@@ -1,0 +1,186 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-04",
+  "games": [
+    {
+      "id": "401924706",
+      "line": "Columbia Lions @ New Haven Chargers (12/4 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 6:00 PM EST",
+      "away": {
+        "abbr": "Colum",
+        "name": "Columbia Lions",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NHVN",
+        "name": "New Haven Chargers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911314",
+      "line": "Brown Bears @ Bryant Bulldogs (12/4 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 6:00 PM EST",
+      "away": {
+        "abbr": "Brown",
+        "name": "Brown Bears",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "BRY",
+        "name": "Bryant Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401913532",
+      "line": "UConn Huskies @ Illinois Fighting Illini (12/4 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 7:00 PM EST",
+      "away": {
+        "abbr": "UConn",
+        "name": "UConn Huskies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ill",
+        "name": "Illinois Fighting Illini",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909569",
+      "line": "Harvard Crimson @ Duke Blue Devils (12/4 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 7:00 PM EST",
+      "away": {
+        "abbr": "Harv",
+        "name": "Harvard Crimson",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Duke",
+        "name": "Duke Blue Devils",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909801",
+      "line": "Kansas State Wildcats @ Seton Hall Pirates (12/4 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 7:00 PM EST",
+      "away": {
+        "abbr": "KSU",
+        "name": "Kansas State Wildcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Seton",
+        "name": "Seton Hall Pirates",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927393",
+      "line": "Augustana (IL) Vikings @ Loyola Chicago Ramblers (12/4 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 8:00 PM EST",
+      "away": {
+        "abbr": "AUGC",
+        "name": "Augustana (IL) Vikings",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LoyIL",
+        "name": "Loyola Chicago Ramblers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927390",
+      "line": "Wartburg Knights @ Northern Iowa Panthers (12/4 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 8:00 PM EST",
+      "away": {
+        "abbr": "WTBG",
+        "name": "Wartburg Knights",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NrthIA",
+        "name": "Northern Iowa Panthers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925832",
+      "line": "Bradley Braves @ North Texas Mean Green (12/4 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 8:00 PM EST",
+      "away": {
+        "abbr": "Brad",
+        "name": "Bradley Braves",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "N TX",
+        "name": "North Texas Mean Green",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921099",
+      "line": "Sam Houston Bearkats @ Rice Owls (12/4 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 8:00 PM EST",
+      "away": {
+        "abbr": "SHSU",
+        "name": "Sam Houston Bearkats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Rice",
+        "name": "Rice Owls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917557",
+      "line": "Hawai'i Rainbow Warriors @ Loyola Marymount Lions (12/4 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/4 - 10:00 PM EST",
+      "away": {
+        "abbr": "HI",
+        "name": "Hawai'i Rainbow Warriors",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LoyMa",
+        "name": "Loyola Marymount Lions",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
