@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-04T16:51:31.124Z",
+  "updated": "2026-12-04T17:20:36.585Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
@@ -76,7 +76,7 @@ const NBA_INJURIES = {
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norchad Omier": ["CLE","Out","OUT","2027-01-13","Foot",0,"2026-12-01"],
     "Norman Powell": ["CHI","Out","OUT","2026-12-10","Hamstring",0,"2026-12-02"],
-    "Paolo Banchero": ["ORL","Out","GTD","2026-12-06","Ankle",0,"2026-11-29"],
+    "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
     "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-04"],
     "Quenton Jackson": ["IND","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
