@@ -3799,9 +3799,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910086",
-      line: "Washington Wizards @ Miami Heat (7:39 - 3rd)",
+      line: "Washington Wizards @ Miami Heat (36.6 - 4th)",
       completed: false,
-      statusText: "7:39 - 3rd",
+      statusText: "36.6 - 4th",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -3817,9 +3817,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910087",
-      line: "Cleveland Cavaliers @ Chicago Bulls (3:08 - 2nd)",
+      line: "Cleveland Cavaliers @ Chicago Bulls (9:48 - 4th)",
       completed: false,
-      statusText: "3:08 - 2nd",
+      statusText: "9:48 - 4th",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
