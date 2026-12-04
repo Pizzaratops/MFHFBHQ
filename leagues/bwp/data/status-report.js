@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-04T12:03:32.321Z",
+  "generatedAt": "2026-12-04T14:03:41.128Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2137,7 +2137,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.9,
           "last3AvgPoints": 5.2,
-          "projPoints": 8.1
+          "projPoints": 8.2
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -3653,7 +3653,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10,
           "last3AvgPoints": 9.3,
-          "projPoints": 8
+          "projPoints": 8.1
         },
         {
           "name": "D'Andre Swift",
@@ -4162,7 +4162,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17,
           "last3AvgPoints": 10,
-          "projPoints": 8.6
+          "projPoints": 8.5
         },
         {
           "name": "Alvin Kamara",
