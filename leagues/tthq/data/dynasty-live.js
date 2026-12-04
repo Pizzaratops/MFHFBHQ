@@ -2,7 +2,7 @@
 //  DYNASTY LIVE — Saison-Form gegen Erwartung
 // ============================================================
 //  AUTO-GENERIERT von scripts/build-dynasty-live.js (tthq-sync).
-//  Nicht von Hand editieren. Zuletzt aktualisiert: 2026-12-03
+//  Nicht von Hand editieren. Zuletzt aktualisiert: 2026-12-04
 //  Stand der Saisondaten: 2026-12-02
 //
 //  Nur signifikante Bewegungen (≥ 8 Spiele, |shift| ≥ 0.08).
