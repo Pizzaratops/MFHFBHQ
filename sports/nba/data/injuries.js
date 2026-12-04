@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-04T00:01:10.495Z",
+  "updated": "2026-12-04T01:01:45.128Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-02"],
@@ -42,7 +42,6 @@ const NBA_INJURIES = {
     "Jalen Duren": ["DET","Out","OUT","2026-12-13","Ankle",0,"2026-12-02"],
     "Jalen Green": ["NO","Day-To-Day","GTD","2026-12-07","Illness",0,"2026-12-03"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
-    "James Harden": ["CLE","Day-To-Day","GTD","2026-12-03","Illness",0,"2026-12-02"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
