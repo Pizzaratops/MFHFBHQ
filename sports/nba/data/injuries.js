@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-04T21:01:04.050Z",
+  "updated": "2026-12-04T21:07:36.539Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
@@ -32,12 +32,10 @@ const NBA_INJURIES = {
     "Ebuka Okorie": ["DET","Out","OUT","2026-12-13","Oblique",0,"2026-11-24"],
     "Evan Mobley": ["CLE","Out","OUT","2026-12-10","Toe",0,"2026-11-30"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
-    "Fred VanVleet": ["HOU","Day-To-Day","","","",0,"2026-12-02"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Herbert Jones": ["NO","Day-To-Day","GTD","2026-12-07","Knee",0,"2026-12-03"],
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
-    "Isaiah Crawford": ["HOU","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-12-02"],
     "Izaiyah Nelson": ["ORL","Out","GTD","2026-12-06","Ankle",0,"2026-11-29"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-13","Ankle",0,"2026-12-02"],
     "Jalen Green": ["NO","Day-To-Day","GTD","2026-12-07","Illness",0,"2026-12-03"],
