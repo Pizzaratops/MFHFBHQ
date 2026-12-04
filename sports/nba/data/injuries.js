@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-03T23:01:08.341Z",
+  "updated": "2026-12-04T00:01:10.495Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-02"],
@@ -45,7 +45,7 @@ const NBA_INJURIES = {
     "James Harden": ["CLE","Day-To-Day","GTD","2026-12-03","Illness",0,"2026-12-02"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
-    "Jayden Quaintance": ["SA","Out","GTD","2026-12-04","Knee",0,"2026-10-05"],
+    "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","OUT","2026-12-08","Hamstring",0,"2026-12-03"],
     "Jaylen Clark": ["MIN","Out","OUT","2026-12-10","Hamstring",0,"2026-11-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-10","Back",0,"2026-12-01"],
@@ -90,14 +90,13 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-17","Thumb",0,"2026-12-02"],
     "Stephen Curry": ["GS","Out","GTD","2026-12-07","Abdomen",0,"2026-11-30"],
-    "Stephon Castle": ["SA","Day-To-Day","GTD","2026-12-04","Hip",0,"2026-12-03"],
     "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-06","Calf",0,"2026-12-03"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-07","Hamstring",0,"2026-12-03"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobi Lawal": ["DAL","Out","GTD","2026-12-04","Groin",0,"2026-12-03"],
-    "Tobias Harris": ["SA","Out","GTD","2026-12-04","Calf",0,"2026-11-29"],
+    "Tobias Harris": ["SA","Out","OUT","2026-12-13","Calf",0,"2026-12-03"],
     "Trayce Jackson-Davis": ["TOR","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-03"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
     "Tyrese Haliburton": ["IND","Out","GTD","2026-12-07","Hamstring",0,"2026-12-02"],
