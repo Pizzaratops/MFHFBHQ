@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-04T06:01:07.819Z",
+  "updated": "2026-12-04T06:18:23.907Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-02"],
@@ -101,7 +101,7 @@ const NBA_INJURIES = {
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
     "Tyrese Haliburton": ["IND","Out","GTD","2026-12-07","Hamstring",0,"2026-12-02"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
-    "Yang Hansen": ["POR","Out","OUT","2026-12-05","Ankle",0,"2026-12-03"],
+    "Yang Hansen": ["POR","Out","GTD","2026-12-05","Ankle",0,"2026-12-03"],
     "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-06","Toe",0,"2026-12-02"],
     "Zach LaVine": ["SAC","Out","OUT","2026-12-16","Knee",0,"2026-12-02"]
   }
