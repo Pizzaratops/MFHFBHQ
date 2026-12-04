@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-04T06:03:22.233Z",
+  "generatedAt": "2026-12-04T08:03:23.265Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2697,7 +2697,7 @@ const STATUS_REPORT_DATA = {
           "name": "Cam Skattebo",
           "pos": "RB",
           "nfl": "NYG",
-          "isStarter": true,
+          "isStarter": false,
           "status": "Q",
           "flag": false,
           "lastGamePoints": 7.3,
@@ -2870,15 +2870,15 @@ const STATUS_REPORT_DATA = {
           "projPoints": 17.9
         },
         {
-          "name": "Chimere Dike",
-          "pos": "WR",
-          "nfl": "TEN",
-          "isStarter": false,
-          "status": "Q",
+          "name": "Devin Singletary",
+          "pos": "RB",
+          "nfl": "NYG",
+          "isStarter": true,
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 9.7
+          "projPoints": 9.2
         }
       ],
       "flaggedCount": 0
