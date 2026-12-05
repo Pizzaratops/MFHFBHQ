@@ -1,10 +1,10 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-05T18:21:42.497Z",
+  "updated": "2026-12-05T18:43:08.739Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
-    "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
+    "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-05"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -53,7 +53,7 @@ const NBA_INJURIES = {
     "Jrue Holiday": ["POR","Day-To-Day","GTD","2026-12-05","Shoulder",0,"2026-12-05"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
-    "Karl-Anthony Towns": ["NY","Day-To-Day","GTD","2026-12-06","Achilles",0,"2026-12-03"],
+    "Karl-Anthony Towns": ["NY","Day-To-Day","GTD","2026-12-06","Achilles",0,"2026-12-05"],
     "Kasparas Jakucionis": ["MIL","Out","GTD","2026-12-06","Coach's Decision",0,"2026-12-03"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-13","Knee",0,"2026-12-04"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
@@ -72,7 +72,7 @@ const NBA_INJURIES = {
     "Noah Penda": ["ORL","Out","OUT","2026-12-14","Hamstring",0,"2026-12-05"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norchad Omier": ["CLE","Out","OUT","2027-01-13","Foot",0,"2026-12-01"],
-    "Norman Powell": ["CHI","Out","OUT","2026-12-10","Hamstring",0,"2026-12-02"],
+    "Norman Powell": ["CHI","Out","OUT","2026-12-10","Hamstring",0,"2026-12-05"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
     "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-05"],
     "Quenton Jackson": ["IND","Out","OUT","2027-02-26","Foot",0,"2026-12-04"],
