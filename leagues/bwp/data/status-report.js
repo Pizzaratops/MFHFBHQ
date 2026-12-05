@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-05T06:03:18.816Z",
+  "generatedAt": "2026-12-05T08:03:27.438Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1298,7 +1298,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 13
+          "projPoints": 12.7
         },
         {
           "name": "Gavin Bartholomew",
@@ -2259,7 +2259,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.3,
           "last3AvgPoints": 11.5,
-          "projPoints": 10.2
+          "projPoints": 10.1
         },
         {
           "name": "Keenan Allen",
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.1,
           "last3AvgPoints": 5.6,
-          "projPoints": 7.6
+          "projPoints": 7.5
         },
         {
           "name": "David Montgomery",
@@ -2514,7 +2514,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.6,
           "last3AvgPoints": 12.4,
-          "projPoints": 11.2
+          "projPoints": 11.1
         },
         {
           "name": "Colston Loveland",
@@ -2547,7 +2547,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2.6,
-          "projPoints": 9.3
+          "projPoints": 9.1
         },
         {
           "name": "Eli Stowers",
@@ -3631,7 +3631,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2.6,
-          "projPoints": 9.3
+          "projPoints": 9.1
         },
         {
           "name": "Kaelon Black",
@@ -4184,7 +4184,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.1,
           "last3AvgPoints": 5.6,
-          "projPoints": 7.6
+          "projPoints": 7.5
         },
         {
           "name": "Dallas Goedert",
@@ -4228,7 +4228,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18,
           "last3AvgPoints": 13.7,
-          "projPoints": 6.6
+          "projPoints": 6.5
         },
         {
           "name": "Colby Parkinson",
