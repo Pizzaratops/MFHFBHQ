@@ -1,0 +1,42 @@
+{
+  "league": "nba",
+  "date": "2026-12-05",
+  "games": [
+    {
+      "id": "401909452",
+      "line": "Boston Celtics @ Detroit Pistons (12/5 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/5 - 7:30 PM EST",
+      "away": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909453",
+      "line": "Memphis Grizzlies @ Portland Trail Blazers (12/5 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/5 - 10:00 PM EST",
+      "away": {
+        "abbr": "MEM",
+        "name": "Memphis Grizzlies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "POR",
+        "name": "Portland Trail Blazers",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}

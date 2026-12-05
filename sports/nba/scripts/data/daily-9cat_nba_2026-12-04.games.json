@@ -594,9 +594,9 @@
     },
     {
       "id": "401909451",
-      "line": "San Antonio Spurs @ Dallas Mavericks (Halftime)",
+      "line": "San Antonio Spurs @ Dallas Mavericks (4:12 - 4th)",
       "completed": false,
-      "statusText": "Halftime",
+      "statusText": "4:12 - 4th",
       "away": {
         "abbr": "SA",
         "name": "San Antonio Spurs",
