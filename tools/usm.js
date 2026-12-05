@@ -350,6 +350,44 @@
       injDate: data.NBA_INJURIES && data.NBA_INJURIES.updated };
   }
 
+  // ---------------- Sprung-Radar ----------------
+  // Spieler unter 6 Spielen behalten ihr Startgehalt; mit dem 6. Spiel vor dem Stichtag (So ~11:00 UTC) werden sie
+  // am Sonntag 22:00 auf den Formelwert gesetzt → Sprung nach oben oder unten (Barlow, Kawhi, Ingram …).
+  // Kaufen VOR dem 6. Spiel (Trade wirkt täglich 22:00) nimmt den Sprung mit. Netto mit gekauftem Trade = Sprung − 1,5.
+  function nextGame(data, abbr, from) {
+    const tg = teamGames(data), l = tg && tg[abbr] ? tg[abbr].slice().sort((a, b) => a - b) : [];
+    const i = l.findIndex(d => d >= from);
+    if (i < 0) return null;
+    return { d: l[i], b2b: i > 0 && l[i] - l[i - 1] < 30 * 36e5 };
+  }
+  const berlin = d => d.toLocaleString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  function radarCard(pool, data, mine) {
+    const now = new Date(), cut = pool.upd;
+    const rows = pool.players.filter(p => p.team !== 'Free Agents' && p.gpSnap < MIN_GAMES && p.gp >= 3 && p.fpgAct > 0)
+      .map(p => {
+        const will = p.gp + p.eg >= MIN_GAMES - 0.01;
+        const est = will ? p.tgt : targetSal(pool.fit, p.fpgAct);
+        return { p, will, est, jump: est - p.sal, need: Math.max(0, MIN_GAMES - p.gp), ng: nextGame(data, p.abbr, now) };
+      })
+      .filter(r => r.jump >= 0.3 || (r.jump <= -0.3 && (r.p.sal >= 4 || mine.has(r.p.key))))
+      .sort((a, b) => (b.will - a.will) || Math.abs(b.jump) - Math.abs(a.jump)).slice(0, 25);
+    const dc = d => `<span class="${d > 0.004 ? 'up' : d < -0.004 ? 'down' : 'muted'}">${d > 0 ? '+' : ''}${f1(d, 2)}</span>`;
+    const body = rows.map(({ p, will, est, jump, need, ng }) => {
+      const when = will ? `<span class="usm-tag ${jump > 0 ? 'role up' : 'role'}" title="${f1(p.eg, 1)} erwartete Spiele bis zum Stichtag">So ${fmtDate(cut.toISOString().slice(0, 10)).slice(0, 6)}</span>`
+        : `<span class="muted" title="Noch ${need} Spiel${need === 1 ? '' : 'e'} bis zur Neubewertung">noch ${need}</span>`;
+      const game = ng ? `${berlin(ng.d)}${ng.b2b ? ' <span class="usm-tag est" title="Zweites Spiel eines Back-to-backs – Schonung möglich">B2B</span>' : ''}` : '–';
+      return `<tr><td><span class="usm-n">${e(p.short)}</span>${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''} <span class="muted usm-small">${e(p.abbr)} ${e(p.pos)}</span>${p.status ? ` <span class="usm-tag inj">${e(p.status)}</span>` : ''}${roleTag(p)}</td>
+        <td class="num">${p.gp}</td><td class="num">${f1(p.fpgAct)}</td><td>${when}</td><td class="usm-small">${game}</td>
+        <td class="num">${f1(p.sal, 2)}</td><td class="num">${f1(est, 2)}</td><td class="num strong">${dc(jump)}</td><td class="num">${jump > 0 ? dc(jump - 1.5) : '–'}</td></tr>`;
+    }).join('');
+    return `<section class="card"><div class="card-head"><h2>Sprung-Radar</h2></div><div class="usm-pad usm-small muted">
+      Spieler unter ${MIN_GAMES} Spielen haben noch ihr Startgehalt. Mit dem ${MIN_GAMES}. Spiel vor dem Stichtag (${berlin(cut)}) springt das Gehalt am Sonntag 22:00 auf den Formelwert.
+      Wer vorher kauft (Trade wirkt täglich 22:00, also vor dem Spiel eintragen), nimmt den Sprung mit. <b>Mit Gratis-Trade</b> gehört der ganze Sprung dir, <b>mit gekauftem Trade</b> bleibt Sprung − 1,5.
+      Prüfliste trotzdem: Rolle (Tag), Status, nächstes Spiel (B2B = Schonung möglich, z. B. Barlow). Negative Sprünge nur ab 4 Mio Gehalt oder im eigenen Team – das sind Verkaufskandidaten.</div>
+      ${rows.length ? `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Spieler</th><th class="num">Sp.</th><th class="num">FP/G</th><th>Neu bewertet</th><th>Nächstes Spiel</th><th class="num">Gehalt</th><th class="num">erwartet</th><th class="num">Sprung</th><th class="num" title="Sprung minus 1,5 Mio für einen gekauften Trade">netto Kauf-Trade</th></tr></thead><tbody>${body}</tbody></table></div>`
+      : '<p class="usm-pad muted">Gerade keine Kandidaten (Sprung ≥ 0,3).</p>'}</section>`;
+  }
+
   // ---------------- Optimierer (exakter Knapsack je Position) ----------------
   function prune(list, K) {
     const sorted = list.slice().sort((a, b) => a.c - b.c || b.ev - a.ev), keep = [];
@@ -785,8 +823,10 @@
     when: l => l.key === 'usm', data: DATA,
     render({ data, store }) {
       const pool = buildPool(data, store);
+      const team = S.team(store), mine = new Set(team ? team.keys : []);
       return head('Gehälter', `Aktuell: ${fmtDate(pool.date)} · Gehalts-Updates jeden Sonntag 22:00, erstes am 15.11.2026`)
-        + `<section class="card"><div class="card-head"><h2>Snapshots</h2></div><div class="usm-pad">
+        + radarCard(pool, data, mine)
+        + `<section class="card usm-mt"><div class="card-head"><h2>Snapshots</h2></div><div class="usm-pad">
           ${pool.snapshots.map(s => `<div class="usm-r"><span class="usm-n">${fmtDate(s.date)}${s.base ? ' <span class="usm-tag est">Basis</span>' : ''}</span><span class="usm-m">${s.players.length} Spieler</span>${s.repo ? ' <span class="usm-tag est">Repo</span>' : ''}${s.base || s.repo ? '' : `<button class="usm-x" data-snapdel="${s.date}" aria-label="Löschen">×</button>`}</div>`).join('')}
           ${pool.snapshots.length < 2 ? '<p class="muted usm-small">Veränderungen gibt es ab dem zweiten Snapshot (Import nach dem Update am 15.11.).</p>' : ''}</div></section>
         <section class="card usm-mt"><div class="usm-pad"><div class="usm-filters">

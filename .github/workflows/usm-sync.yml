@@ -58,6 +58,9 @@ jobs:
             node leagues/usm/scripts/build-hindsight.js || echo "Perfekter Verlauf fehlgeschlagen (nicht kritisch)"
           fi
 
+      - name: Spielplan aktualisieren (ESPN, nächste 4 Wochen inkl. NBA-Cup)
+        run: node leagues/usm/scripts/build-schedule.js || echo "Spielplan fehlgeschlagen (nicht kritisch)"
+
       - name: Rollen-Abhängigkeiten (Spieler, deren Rolle an verletzten Mitspielern hängt)
         run: node leagues/usm/scripts/build-roles.js || echo "Rollen fehlgeschlagen (nicht kritisch)"
 
