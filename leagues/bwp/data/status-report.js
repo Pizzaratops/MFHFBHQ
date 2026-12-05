@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-05T02:21:54.626Z",
+  "generatedAt": "2026-12-05T04:03:25.052Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1419,7 +1419,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 1.9
+          "projPoints": 1.8
         },
         {
           "name": "Cooper Kupp",
@@ -1441,7 +1441,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.5,
           "last3AvgPoints": 13.3,
-          "projPoints": 11.5
+          "projPoints": 11.4
         },
         {
           "name": "Courtland Sutton",
@@ -1518,7 +1518,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 27,
-          "projPoints": 19.9
+          "projPoints": 19.8
         },
         {
           "name": "Rashid Shaheed",
@@ -1772,7 +1772,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 27,
-          "projPoints": 19.9
+          "projPoints": 19.8
         },
         {
           "name": "Jordan Mason",
@@ -2270,7 +2270,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.3,
           "last3AvgPoints": 7.1,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Mike Evans",
@@ -2403,7 +2403,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7,
           "last3AvgPoints": 6.7,
-          "projPoints": 7.7
+          "projPoints": 7.6
         },
         {
           "name": "Cameron Dicker",
