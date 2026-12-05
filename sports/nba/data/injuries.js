@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-05T17:54:29.661Z",
+  "updated": "2026-12-05T18:21:42.497Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
@@ -20,7 +20,6 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
-    "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-07","Lower Leg",0,"2026-12-03"],
     "Cormac Ryan": ["MIL","Day-To-Day","GTD","2026-12-05","Ankle",0,"2026-12-02"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-05"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-06","Groin",0,"2026-12-03"],
@@ -34,7 +33,6 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Herbert Jones": ["NO","Day-To-Day","GTD","2026-12-07","Knee",0,"2026-12-03"],
-    "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-05"],
     "Jaden Akins": ["NY","Day-To-Day","GTD","2026-12-06","Ankle",0,"2026-12-05"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-13","Ankle",0,"2026-12-02"],
@@ -79,11 +77,10 @@ const NBA_INJURIES = {
     "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-05"],
     "Quenton Jackson": ["IND","Out","OUT","2027-02-26","Foot",0,"2026-12-04"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
-    "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-12-02"],
+    "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-12-05"],
     "Robert Williams III": ["POR","Out","GTD","2026-12-05","Illness",0,"2026-12-05"],
     "Rudy Gobert": ["MIN","Day-To-Day","GTD","2026-12-06","Foot",0,"2026-12-03"],
     "Rui Hachimura": ["LAC","Day-To-Day","GTD","2026-12-06","Hamstring",0,"2026-12-03"],
-    "Scottie Barnes": ["TOR","Day-To-Day","GTD","2026-12-07","Knee",0,"2026-12-03"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
