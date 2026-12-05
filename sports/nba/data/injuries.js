@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-05T01:40:12.690Z",
+  "updated": "2026-12-05T02:01:06.045Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
@@ -14,7 +14,7 @@ const NBA_INJURIES = {
     "Bradley Beal": ["LAC","Out","GTD","2026-12-06","Knee",0,"2026-10-15"],
     "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-06","Achilles",0,"2026-12-03"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-13","Knee",0,"2026-12-04"],
-    "Caleb Martin": ["DAL","Day-To-Day","GTD","2026-12-04","Ankle",0,"2026-12-03"],
+    "Caleb Martin": ["DAL","Out","OUT","2026-12-14","Ankle",0,"2026-12-05"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-13","Hand",0,"2026-11-12"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
@@ -63,8 +63,8 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "LaMelo Ball": ["MIN","Out","GTD","2026-12-06","Ankle",0,"2026-12-02"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
-    "Luguentz Dort": ["ATL","Day-To-Day","OUT","2026-12-12","Shoulder",0,"2026-12-05"],
-    "Marcus Sasser": ["DAL","Day-To-Day","GTD","2026-12-04","Leg",0,"2026-12-03"],
+    "Luguentz Dort": ["ATL","Out","OUT","2026-12-12","Shoulder",0,"2026-12-05"],
+    "Marcus Sasser": ["DAL","Out","OUT","2026-12-14","Leg",0,"2026-12-05"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-06","Ribs",0,"2026-12-03"],
     "Moritz Wagner": ["BKN","Out","GTD","2026-12-07","Knee",0,"2026-11-30"],
@@ -95,7 +95,6 @@ const NBA_INJURIES = {
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
-    "Tobi Lawal": ["DAL","Out","GTD","2026-12-04","Groin",0,"2026-12-03"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-13","Calf",0,"2026-12-04"],
     "Trayce Jackson-Davis": ["TOR","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-03"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
