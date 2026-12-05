@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-05T16:33:27.210Z",
+  "updated": "2026-12-05T17:27:10.230Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
@@ -36,7 +36,7 @@ const NBA_INJURIES = {
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Herbert Jones": ["NO","Day-To-Day","GTD","2026-12-07","Knee",0,"2026-12-03"],
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
-    "Izaiyah Nelson": ["ORL","Out","GTD","2026-12-06","Ankle",0,"2026-11-29"],
+    "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-05"],
     "Jaden Akins": ["NY","Day-To-Day","GTD","2026-12-06","Ankle",0,"2026-12-05"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-13","Ankle",0,"2026-12-02"],
     "Jalen Green": ["NO","Day-To-Day","GTD","2026-12-07","Illness",0,"2026-12-03"],
@@ -49,8 +49,7 @@ const NBA_INJURIES = {
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-10","Back",0,"2026-12-01"],
     "Jerami Grant": ["MEM","Out","OUT","2026-12-12","Calf",0,"2026-11-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-10-16"],
-    "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-12-02"],
-    "Jonathan Isaac": ["ORL","Out","GTD","2026-12-06","Knee",0,"2026-11-29"],
+    "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
     "Jordan Clarkson": ["NY","Day-To-Day","GTD","2026-12-06","Foot",0,"2026-12-03"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Day-To-Day","GTD","2026-12-06","Ankle",0,"2026-12-04"],
@@ -73,7 +72,7 @@ const NBA_INJURIES = {
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-19","Foot",0,"2026-11-13"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2026-12-15","Back",0,"2026-11-30"],
-    "Noah Penda": ["ORL","Out","GTD","2026-12-06","Hamstring",0,"2026-11-29"],
+    "Noah Penda": ["ORL","Out","OUT","2026-12-14","Hamstring",0,"2026-12-05"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norchad Omier": ["CLE","Out","OUT","2027-01-13","Foot",0,"2026-12-01"],
     "Norman Powell": ["CHI","Out","OUT","2026-12-10","Hamstring",0,"2026-12-02"],
