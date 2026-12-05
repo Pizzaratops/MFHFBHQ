@@ -7447,7 +7447,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-04": {
-      games: ["Philadelphia 76ers 98 @ Atlanta Hawks 107 (Final)","San Antonio Spurs @ Dallas Mavericks (4:42 - 1st)"],
+      games: ["Philadelphia 76ers 98 @ Atlanta Hawks 107 (Final)","San Antonio Spurs @ Dallas Mavericks (Halftime)"],
       leagueAvg: { fg: 45.2, ft: 84.1 },
       players: [
         { rank: 1, name: "LeBron James", team: "PHI", min: 36, pts: 28, reb: 4, ast: 4, stl: 1, blk: 0, to: 1, tpm: 5, fgPct: 62.5, ftPct: 100, composite: 7.57, zScores: { pts: 1.964, reb: -0.091, ast: 0.409, stl: 0.396, blk: -0.743, tpm: 3.078, fgImpact: 1.513, ftImpact: 0.927, to: 0.117 } },

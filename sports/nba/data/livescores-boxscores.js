@@ -3794,9 +3794,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909451",
-      line: "San Antonio Spurs @ Dallas Mavericks (4:42 - 1st)",
+      line: "San Antonio Spurs @ Dallas Mavericks (Halftime)",
       completed: false,
-      statusText: "4:42 - 1st",
+      statusText: "Halftime",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
