@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-05T21:15:08.181Z",
+  "updated": "2026-12-05T21:27:48.147Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-05"],
@@ -84,7 +84,7 @@ const NBA_INJURIES = {
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-17","Thumb",0,"2026-12-02"],
-    "Stephen Curry": ["GS","Out","GTD","2026-12-07","Abdomen",0,"2026-11-30"],
+    "Stephen Curry": ["GS","Out","GTD","2026-12-07","Abdomen",0,"2026-12-05"],
     "Svi Mykhailiuk": ["UTAH","Out","GTD","2026-12-06","Calf",0,"2026-12-03"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-07","Hamstring",0,"2026-12-03"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
