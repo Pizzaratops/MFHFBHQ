@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-05T21:27:48.147Z",
+  "updated": "2026-12-05T21:50:32.772Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-05"],
@@ -49,7 +49,7 @@ const NBA_INJURIES = {
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
     "Jordan Clarkson": ["NY","Day-To-Day","GTD","2026-12-06","Foot",0,"2026-12-05"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
-    "Josh Green": ["UTAH","Day-To-Day","GTD","2026-12-06","Ankle",0,"2026-12-04"],
+    "Josh Green": ["UTAH","Out","OUT","2026-12-16","Ankle",0,"2026-12-05"],
     "Jrue Holiday": ["POR","Out","OUT","2026-12-08","Shoulder",0,"2026-12-05"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
