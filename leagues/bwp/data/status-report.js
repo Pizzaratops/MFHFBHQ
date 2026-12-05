@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-05T08:03:27.438Z",
+  "generatedAt": "2026-12-05T10:03:25.163Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1298,7 +1298,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 12.7
+          "projPoints": 12.8
         },
         {
           "name": "Gavin Bartholomew",
@@ -1452,7 +1452,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.9,
           "last3AvgPoints": 0.9,
-          "projPoints": 5.2
+          "projPoints": 5.1
         },
         {
           "name": "Devin Singletary",
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.1,
           "last3AvgPoints": 5.6,
-          "projPoints": 7.5
+          "projPoints": 7.6
         },
         {
           "name": "David Montgomery",
@@ -2503,7 +2503,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.2,
           "last3AvgPoints": 7.2,
-          "projPoints": 8.3
+          "projPoints": 8.2
         },
         {
           "name": "Quinshon Judkins",
@@ -2547,7 +2547,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2.6,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Eli Stowers",
@@ -3609,7 +3609,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.9,
           "last3AvgPoints": 7.7,
-          "projPoints": 8.1
+          "projPoints": 8
         },
         {
           "name": "Emmett Johnson",
@@ -3631,7 +3631,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2.6,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Kaelon Black",
@@ -4184,7 +4184,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.1,
           "last3AvgPoints": 5.6,
-          "projPoints": 7.5
+          "projPoints": 7.6
         },
         {
           "name": "Dallas Goedert",
