@@ -3759,9 +3759,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401909450",
-      line: "Philadelphia 76ers @ Atlanta Hawks (0.0 - 3rd)",
+      line: "Philadelphia 76ers @ Atlanta Hawks (End of 3rd)",
       completed: false,
-      statusText: "0.0 - 3rd",
+      statusText: "End of 3rd",
       away: {
         abbr: "PHI", name: "Philadelphia 76ers", score: null,
         players: [
