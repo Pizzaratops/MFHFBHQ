@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-05T13:02:50.432Z
+//  Stand: 2026-12-05T14:02:49.660Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -426,7 +426,7 @@ const WC_PLAYER_POOL = [
 ["06cdh","GG Jackson","MEM","PF","SF,PF,F,Flx","FA"],
 ["031m2","Giannis Antetokounmpo","MIA","PF","PF,C,F,Flx","T"],
 ["05xo5","Giorgi Bezhanishvili","(N/A)","PF","PF,F,Flx","FA"],
-["051oy","Goga Bitadze","ORL","C","C,Flx","FA"],
+["051oy","Goga Bitadze","ORL","C","C,Flx","T"],
 ["048zq","Gracin Bakumanya","(N/A)","C","C,Flx","FA"],
 ["06cc2","Gradey Dick","LAC","SG","SG,G,SF,F,Flx","FA"],
 ["07ag3","Graham Ike","GSW","F","SF,PF,C,F,Flx","FA"],
@@ -658,7 +658,7 @@ const WC_PLAYER_POOL = [
 ["05xok","Jordan Burns","(N/A)","PG","PG,G,Flx","FA"],
 ["03byk","Jordan Clarkson","NYK","SG","SG,G,SF,F,Flx","FA"],
 ["05qzf","Jordan Ford","(N/A)","PG","PG,G,Flx","FA"],
-["05ux3","Jordan Goodwin","PHO","PG","PG,SG,G,Flx","T"],
+["05ux3","Jordan Goodwin","PHO","PG","PG,SG,G,Flx","FA"],
 ["06303","Jordan Hall","(N/A)","SG","PG,SG,G,SF,PF,F,Flx","FA"],
 ["06ca9","Jordan Hawkins","CHI","SG","SG,G,Flx","FA"],
 ["04xhz","Jordan McLaughlin","SAS","PG","PG,G,Flx","FA"],
