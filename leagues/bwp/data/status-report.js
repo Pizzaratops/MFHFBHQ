@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-05T18:03:30.989Z",
+  "generatedAt": "2026-12-05T20:03:31.361Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -121,7 +121,7 @@ const STATUS_REPORT_DATA = {
           "name": "Matthew Golden",
           "pos": "WR",
           "nfl": "GB",
-          "isStarter": true,
+          "isStarter": false,
           "status": "Q",
           "flag": false,
           "lastGamePoints": 4.9,
@@ -165,7 +165,7 @@ const STATUS_REPORT_DATA = {
           "name": "Brian Thomas Jr.",
           "pos": "WR",
           "nfl": "JAX",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 1.7,
@@ -184,17 +184,6 @@ const STATUS_REPORT_DATA = {
           "projPoints": 11.9
         },
         {
-          "name": "Will Shipley",
-          "pos": "RB",
-          "nfl": "PHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": 5.2
-        },
-        {
           "name": "Bryce Young",
           "pos": "QB",
           "nfl": "CAR",
@@ -204,6 +193,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": null,
           "last3AvgPoints": 12.1,
           "projPoints": 14.6
+        },
+        {
+          "name": "Corey Kiner",
+          "pos": "RB",
+          "nfl": "NE",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 2.5,
+          "projPoints": 4.3
         }
       ],
       "flaggedCount": 0
@@ -2369,7 +2369,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10,
           "last3AvgPoints": 9.7,
-          "projPoints": 14.9
+          "projPoints": 15
         }
       ],
       "flaggedCount": 0
@@ -2790,7 +2790,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4,
           "last3AvgPoints": 1.8,
-          "projPoints": 7.7
+          "projPoints": 6.7
         },
         {
           "name": "Caleb Douglas",
@@ -2952,7 +2952,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "CLE",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 16.9,
           "last3AvgPoints": 13.3,
@@ -3775,7 +3775,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9,
           "last3AvgPoints": 10,
-          "projPoints": 8.3
+          "projPoints": 8.2
         },
         {
           "name": "Cam Little",
