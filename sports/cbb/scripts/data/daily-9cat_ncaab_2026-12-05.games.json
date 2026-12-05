@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401909745",
-      "line": "Arizona Wildcats @ St. John's Red Storm (12/5 - 12:00 PM EST)",
+      "line": "Arizona Wildcats @ St. John's Red Storm (Halftime)",
       "completed": false,
-      "statusText": "12/5 - 12:00 PM EST",
+      "statusText": "Halftime",
       "away": {
         "abbr": "Ariz",
         "name": "Arizona Wildcats",
@@ -22,9 +22,9 @@
     },
     {
       "id": "401918951",
-      "line": "Louisville Cardinals @ Michigan Wolverines (12/5 - 12:00 PM EST)",
+      "line": "Louisville Cardinals @ Michigan Wolverines (Halftime)",
       "completed": false,
-      "statusText": "12/5 - 12:00 PM EST",
+      "statusText": "Halftime",
       "away": {
         "abbr": "Lou",
         "name": "Louisville Cardinals",
@@ -40,9 +40,9 @@
     },
     {
       "id": "401909754",
-      "line": "Memphis Tigers @ Baylor Bears (12/5 - 12:00 PM EST)",
+      "line": "Memphis Tigers @ Baylor Bears (Halftime)",
       "completed": false,
-      "statusText": "12/5 - 12:00 PM EST",
+      "statusText": "Halftime",
       "away": {
         "abbr": "Mem",
         "name": "Memphis Tigers",
@@ -58,9 +58,9 @@
     },
     {
       "id": "401909700",
-      "line": "Dayton Flyers @ Florida State Seminoles (12/5 - 12:00 PM EST)",
+      "line": "Dayton Flyers @ Florida State Seminoles (Halftime)",
       "completed": false,
-      "statusText": "12/5 - 12:00 PM EST",
+      "statusText": "Halftime",
       "away": {
         "abbr": "Dayt",
         "name": "Dayton Flyers",
@@ -76,9 +76,9 @@
     },
     {
       "id": "401909538",
-      "line": "Providence Friars @ Rhode Island Rams (12/5 - 12:00 PM EST)",
+      "line": "Providence Friars @ Rhode Island Rams (Halftime)",
       "completed": false,
-      "statusText": "12/5 - 12:00 PM EST",
+      "statusText": "Halftime",
       "away": {
         "abbr": "Prov",
         "name": "Providence Friars",
@@ -94,9 +94,9 @@
     },
     {
       "id": "401906809",
-      "line": "Arizona State Sun Devils @ Oklahoma Sooners (12/5 - 12:00 PM EST)",
+      "line": "Arizona State Sun Devils @ Oklahoma Sooners (Halftime)",
       "completed": false,
-      "statusText": "12/5 - 12:00 PM EST",
+      "statusText": "Halftime",
       "away": {
         "abbr": "AzSt",
         "name": "Arizona State Sun Devils",
@@ -112,9 +112,9 @@
     },
     {
       "id": "401911265",
-      "line": "Florida Atlantic Owls @ St. Bonaventure Bonnies (12/5 - 12:30 PM EST)",
+      "line": "Florida Atlantic Owls @ St. Bonaventure Bonnies (5:56 - 1st)",
       "completed": false,
-      "statusText": "12/5 - 12:30 PM EST",
+      "statusText": "5:56 - 1st",
       "away": {
         "abbr": "FAU",
         "name": "Florida Atlantic Owls",
@@ -130,9 +130,9 @@
     },
     {
       "id": "401909497",
-      "line": "Nebraska Cornhuskers @ Creighton Bluejays (12/5 - 1:00 PM EST)",
+      "line": "Nebraska Cornhuskers @ Creighton Bluejays (18:55 - 1st)",
       "completed": false,
-      "statusText": "12/5 - 1:00 PM EST",
+      "statusText": "18:55 - 1st",
       "away": {
         "abbr": "Nebras",
         "name": "Nebraska Cornhuskers",
@@ -148,9 +148,9 @@
     },
     {
       "id": "401921805",
-      "line": "App State Mountaineers @ Kentucky Wildcats (12/5 - 1:00 PM EST)",
+      "line": "App State Mountaineers @ Kentucky Wildcats (17:18 - 1st)",
       "completed": false,
-      "statusText": "12/5 - 1:00 PM EST",
+      "statusText": "17:18 - 1st",
       "away": {
         "abbr": "APP",
         "name": "App State Mountaineers",
