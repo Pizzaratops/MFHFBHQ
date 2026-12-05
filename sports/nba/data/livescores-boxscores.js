@@ -3759,27 +3759,44 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401909450",
-      line: "Philadelphia 76ers @ Atlanta Hawks (22.5 - 4th)",
-      completed: false,
-      statusText: "22.5 - 4th",
+      line: "Philadelphia 76ers 98 @ Atlanta Hawks 107 (Final)",
+      completed: true,
+      statusText: "Final",
       away: {
-        abbr: "PHI", name: "Philadelphia 76ers", score: null,
+        abbr: "PHI", name: "Philadelphia 76ers", score: 98,
         players: [
-
+          { name: "LeBron James", min: 36, pts: 28, reb: 4, ast: 4, stl: 1, blk: 0, to: 1, tpm: 5, fgm: 10, fga: 16, ftm: 3, fta: 3, composite: 7.57, zScores: { pts: 1.964, reb: -0.091, ast: 0.409, stl: 0.396, blk: -0.743, tpm: 3.078, fgImpact: 1.514, ftImpact: 0.924, to: 0.117 } },
+          { name: "Dominick Barlow", min: 25, pts: 8, reb: 5, ast: 0, stl: 0, blk: 2, to: 0, tpm: 0, fgm: 4, fga: 6, ftm: 0, fta: 0, composite: 0.53, zScores: { pts: -0.318, reb: 0.254, ast: -1.003, stl: -0.679, blk: 1.429, tpm: -0.719, fgImpact: 0.704, ftImpact: 0, to: 0.859 } },
+          { name: "Joel Embiid", min: 35, pts: 24, reb: 7, ast: 9, stl: 3, blk: 2, to: 4, tpm: 2, fgm: 7, fga: 14, ftm: 8, fta: 10, composite: 6.87, zScores: { pts: 1.507, reb: 0.944, ast: 2.173, stl: 2.548, blk: 1.429, tpm: 0.799, fgImpact: 0.369, ftImpact: -0.792, to: -2.108 } },
+          { name: "Tyrese Maxey", min: 40, pts: 15, reb: 4, ast: 4, stl: 3, blk: 0, to: 0, tpm: 0, fgm: 5, fga: 21, ftm: 5, fta: 5, composite: 1.83, zScores: { pts: 0.48, reb: -0.091, ast: 0.409, stl: 2.548, blk: -0.743, tpm: -0.719, fgImpact: -2.452, ftImpact: 1.54, to: 0.859 } },
+          { name: "VJ Edgecombe", min: 36, pts: 15, reb: 6, ast: 6, stl: 1, blk: 0, to: 0, tpm: 2, fgm: 6, fga: 16, ftm: 1, fta: 2, composite: 1.51, zScores: { pts: 0.48, reb: 0.599, ast: 1.115, stl: 0.396, blk: -0.743, tpm: 0.799, fgImpact: -0.671, ftImpact: -1.32, to: 0.859 } },
+          { name: "Jabari Walker", min: 12, pts: 4, reb: 4, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 1, ftm: 4, fta: 4, composite: -2.17, zScores: { pts: -0.775, reb: -0.091, ast: -1.003, stl: -0.679, blk: -0.743, tpm: -0.719, fgImpact: -0.247, ftImpact: 1.232, to: 0.859 } },
+          { name: "Adem Bona", min: 13, pts: 0, reb: 2, ast: 0, stl: 0, blk: 3, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -1.04, zScores: { pts: -1.231, reb: -0.781, ast: -1.003, stl: -0.679, blk: 2.515, tpm: -0.719, fgImpact: 0, ftImpact: 0, to: 0.859 } },
+          { name: "Kentavious Caldwell-Pope", min: 24, pts: 4, reb: 0, ast: 0, stl: 1, blk: 0, to: 3, tpm: 1, fgm: 1, fga: 7, ftm: 1, fta: 1, composite: -5.8, zScores: { pts: -0.775, reb: -1.471, ast: -1.003, stl: 0.396, blk: -0.743, tpm: 0.04, fgImpact: -1.181, ftImpact: 0.308, to: -1.367 } },
+          { name: "Anfernee Simons", min: 20, pts: 0, reb: 0, ast: 2, stl: 1, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 4, ftm: 0, fta: 0, composite: -4.19, zScores: { pts: -1.231, reb: -1.471, ast: -0.297, stl: 0.396, blk: -0.743, tpm: -0.719, fgImpact: -0.987, ftImpact: 0, to: 0.859 } }
         ]
       },
       home: {
-        abbr: "ATL", name: "Atlanta Hawks", score: null,
+        abbr: "ATL", name: "Atlanta Hawks", score: 107,
         players: [
-
+          { name: "Onyeka Okongwu", min: 28, pts: 10, reb: 4, ast: 2, stl: 0, blk: 2, to: 2, tpm: 0, fgm: 4, fga: 10, ftm: 2, fta: 2, composite: -0.74, zScores: { pts: -0.09, reb: -0.091, ast: -0.297, stl: -0.679, blk: 1.429, tpm: -0.719, fgImpact: -0.283, ftImpact: 0.616, to: -0.625 } },
+          { name: "Jalen Johnson", min: 34, pts: 23, reb: 9, ast: 6, stl: 0, blk: 0, to: 3, tpm: 0, fgm: 8, fga: 13, ftm: 7, fta: 8, composite: 2.32, zScores: { pts: 1.393, reb: 1.634, ast: 1.115, stl: -0.679, blk: -0.743, tpm: -0.719, fgImpact: 1.162, ftImpact: 0.528, to: -1.367 } },
+          { name: "Nickeil Alexander-Walker", min: 31, pts: 21, reb: 3, ast: 2, stl: 0, blk: 1, to: 2, tpm: 3, fgm: 7, fga: 11, ftm: 4, fta: 4, composite: 3.37, zScores: { pts: 1.165, reb: -0.436, ast: -0.297, stl: -0.679, blk: 0.343, tpm: 1.559, fgImpact: 1.109, ftImpact: 1.232, to: -0.625 } },
+          { name: "Dyson Daniels", min: 38, pts: 17, reb: 10, ast: 3, stl: 0, blk: 0, to: 3, tpm: 1, fgm: 8, fga: 10, ftm: 0, fta: 0, composite: 1.9, zScores: { pts: 0.709, reb: 1.979, ast: 0.056, stl: -0.679, blk: -0.743, tpm: 0.04, fgImpact: 1.902, ftImpact: 0, to: -1.367 } },
+          { name: "Kingston Flemings", min: 31, pts: 4, reb: 6, ast: 9, stl: 1, blk: 1, to: 2, tpm: 0, fgm: 2, fga: 7, ftm: 0, fta: 0, composite: 0.76, zScores: { pts: -0.775, reb: 0.599, ast: 2.173, stl: 0.396, blk: 0.343, tpm: -0.719, fgImpact: -0.635, ftImpact: 0, to: -0.625 } },
+          { name: "Corey Kispert", min: 19, pts: 7, reb: 6, ast: 1, stl: 0, blk: 1, to: 0, tpm: 1, fgm: 3, fga: 8, ftm: 0, fta: 0, composite: -0.26, zScores: { pts: -0.432, reb: 0.599, ast: -0.65, stl: -0.679, blk: 0.343, tpm: 0.04, fgImpact: -0.336, ftImpact: 0, to: 0.859 } },
+          { name: "Zuby Ejiofor", min: 20, pts: 2, reb: 4, ast: 3, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 4, ftm: 0, fta: 1, composite: -4.39, zScores: { pts: -1.003, reb: -0.091, ast: 0.056, stl: -0.679, blk: -0.743, tpm: -0.719, fgImpact: -0.441, ftImpact: -1.628, to: 0.859 } },
+          { name: "Jock Landale", min: 4, pts: 2, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 1, ftm: 0, fta: 0, composite: -4.46, zScores: { pts: -1.003, reb: -1.471, ast: -1.003, stl: -0.679, blk: -0.743, tpm: -0.719, fgImpact: 0.299, ftImpact: 0, to: 0.859 } },
+          { name: "Luguentz Dort", min: 4, pts: 3, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 1, fgm: 1, fga: 1, ftm: 0, fta: 0, composite: -3.59, zScores: { pts: -0.889, reb: -1.471, ast: -1.003, stl: -0.679, blk: -0.743, tpm: 0.04, fgImpact: 0.299, ftImpact: 0, to: 0.859 } },
+          { name: "Aaron Wiggins", min: 31, pts: 18, reb: 7, ast: 3, stl: 1, blk: 1, to: 2, tpm: 2, fgm: 7, fga: 16, ftm: 2, fta: 4, composite: -0.03, zScores: { pts: 0.823, reb: 0.944, ast: 0.056, stl: 0.396, blk: 0.343, tpm: 0.799, fgImpact: -0.125, ftImpact: -2.64, to: -0.625 } }
         ]
       }
     },
       {
       id: "401909451",
-      line: "San Antonio Spurs @ Dallas Mavericks (12/4 - 9:30 PM EST)",
+      line: "San Antonio Spurs @ Dallas Mavericks (4:42 - 1st)",
       completed: false,
-      statusText: "12/4 - 9:30 PM EST",
+      statusText: "4:42 - 1st",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
