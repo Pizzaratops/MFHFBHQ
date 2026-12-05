@@ -1,0 +1,20 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-04",
+  "games": [
+    "Augustana (IL) Vikings 46 @ Loyola Chicago Ramblers 86 (Final)",
+    "Wartburg Knights 62 @ Northern Iowa Panthers 82 (Final)",
+    "Bradley Braves @ North Texas Mean Green (0:12 - 2nd)",
+    "Sam Houston Bearkats @ Rice Owls (0:06 - 2nd)",
+    "UConn Huskies 68 @ Illinois Fighting Illini 90 (Final)",
+    "Harvard Crimson 46 @ Duke Blue Devils 78 (Final)",
+    "Columbia Lions 79 @ New Haven Chargers 64 (Final)",
+    "Brown Bears 67 @ Bryant Bulldogs 64 (Final)",
+    "Kansas State Wildcats 57 @ Seton Hall Pirates 72 (Final)",
+    "Hawai'i Rainbow Warriors @ Loyola Marymount Lions (12/4 - 10:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 43.8,
+    "ft": 70.1
+  }
+}
