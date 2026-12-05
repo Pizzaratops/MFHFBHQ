@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-05T07:01:25.591Z",
+  "generatedAt": "2026-12-05T08:01:22.105Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 24 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -97,22 +97,22 @@ const FANTASY_POWER_SCORE = {
       "name": "Seagulls",
       "owner": "Möwe",
       "values": {
-        "pts": 335.9,
-        "reb": 119.2,
-        "ast": 78.7,
-        "stl": 24.62,
-        "blk": 13.93,
-        "tpm": 42.9,
-        "to": 41.9,
+        "pts": 333.6,
+        "reb": 118.3,
+        "ast": 76.4,
+        "stl": 24.13,
+        "blk": 13.8,
+        "tpm": 42.4,
+        "to": 41.4,
         "fgPct": 46.6,
-        "ftPct": 79.3
+        "ftPct": 79.4
       },
       "rank": {
         "pts": 6,
-        "reb": 6,
-        "ast": 6,
-        "stl": 4,
-        "blk": 7,
+        "reb": 7,
+        "ast": 7,
+        "stl": 5,
+        "blk": 8,
         "tpm": 3,
         "fgPct": 8,
         "ftPct": 3,
@@ -174,7 +174,7 @@ const FANTASY_POWER_SCORE = {
         "reb": 4,
         "ast": 3,
         "stl": 3,
-        "blk": 8,
+        "blk": 7,
         "tpm": 1,
         "fgPct": 11,
         "ftPct": 2,
@@ -300,7 +300,7 @@ const FANTASY_POWER_SCORE = {
       "rank": {
         "pts": 7,
         "reb": 2,
-        "ast": 7,
+        "ast": 6,
         "stl": 8,
         "blk": 3,
         "tpm": 9,
@@ -361,7 +361,7 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 8,
-        "reb": 7,
+        "reb": 6,
         "ast": 8,
         "stl": 9,
         "blk": 4,
@@ -394,7 +394,7 @@ const FANTASY_POWER_SCORE = {
         "pts": 3,
         "reb": 5,
         "ast": 2,
-        "stl": 5,
+        "stl": 4,
         "blk": 6,
         "tpm": 5,
         "fgPct": 7,
