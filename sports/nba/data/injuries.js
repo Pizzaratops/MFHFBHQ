@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-04T22:42:16.586Z",
+  "updated": "2026-12-05T01:18:33.875Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-04"],
@@ -22,7 +22,7 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-07","Lower Leg",0,"2026-12-03"],
     "Cormac Ryan": ["MIL","Day-To-Day","GTD","2026-12-05","Ankle",0,"2026-12-02"],
-    "Damian Lillard": ["POR","Out","GTD","2026-12-05","Calf",0,"2026-12-03"],
+    "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-05"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-06","Groin",0,"2026-12-03"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-08","Hamstring",0,"2026-12-03"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-06","Ankle",0,"2026-12-03"],
@@ -53,6 +53,7 @@ const NBA_INJURIES = {
     "Jordan Clarkson": ["NY","Day-To-Day","GTD","2026-12-06","Foot",0,"2026-12-03"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Day-To-Day","GTD","2026-12-06","Ankle",0,"2026-12-04"],
+    "Jrue Holiday": ["POR","Day-To-Day","GTD","2026-12-05","Shoulder",0,"2026-12-05"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-04","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karl-Anthony Towns": ["NY","Day-To-Day","GTD","2026-12-06","Achilles",0,"2026-12-03"],
@@ -62,6 +63,7 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "LaMelo Ball": ["MIN","Out","GTD","2026-12-06","Ankle",0,"2026-12-02"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
+    "Luguentz Dort": ["ATL","Day-To-Day","GTD","2026-12-04","Shoulder",0,"2026-12-05"],
     "Marcus Sasser": ["DAL","Day-To-Day","GTD","2026-12-04","Leg",0,"2026-12-03"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-06","Ribs",0,"2026-12-03"],
