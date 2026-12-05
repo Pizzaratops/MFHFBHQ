@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-05T21:50:32.772Z",
+  "updated": "2026-12-05T21:59:40.982Z",
   "players": {
     "Ajay Mitchell": ["OKC","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-03"],
     "Andre Drummond": ["NY","Out","GTD","2026-12-06","Concussion",0,"2026-12-05"],
@@ -24,6 +24,7 @@ const NBA_INJURIES = {
     "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-05"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-06","Groin",0,"2026-12-03"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-03"],
+    "Deandre Ayton": ["WSH","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-05"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-06","Ankle",0,"2026-12-03"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-14","Foot",0,"2026-11-29"],
