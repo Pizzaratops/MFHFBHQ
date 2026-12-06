@@ -3504,9 +3504,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401909452",
-      line: "Boston Celtics @ Detroit Pistons (3:28 - 1st)",
+      line: "Boston Celtics @ Detroit Pistons (End of 1st)",
       completed: false,
-      statusText: "3:28 - 1st",
+      statusText: "End of 1st",
       away: {
         abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
