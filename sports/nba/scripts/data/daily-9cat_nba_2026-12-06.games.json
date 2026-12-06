@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401937096",
-      "line": "Phoenix Suns @ Houston Rockets (4:27 - 2nd)",
+      "line": "Phoenix Suns @ Houston Rockets (Halftime)",
       "completed": false,
-      "statusText": "4:27 - 2nd",
+      "statusText": "Halftime",
       "away": {
         "abbr": "PHX",
         "name": "Phoenix Suns",
