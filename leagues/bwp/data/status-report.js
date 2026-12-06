@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-06T06:03:23.790Z",
+  "generatedAt": "2026-12-06T08:03:20.117Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1187,7 +1187,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.8,
           "last3AvgPoints": 4.2,
-          "projPoints": 7.5
+          "projPoints": 7.4
         },
         {
           "name": "Chris Olave",
@@ -1386,7 +1386,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 4,
-          "projPoints": 5.5
+          "projPoints": 5.4
         },
         {
           "name": "Chris Brazzell II",
@@ -1971,7 +1971,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 18.5,
-          "projPoints": 14.5
+          "projPoints": 14.6
         },
         {
           "name": "Garrett Wilson",
@@ -2115,7 +2115,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.3,
           "last3AvgPoints": 9.5,
-          "projPoints": 7.2
+          "projPoints": 7.1
         },
         {
           "name": "Darren Waller",
@@ -2159,7 +2159,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.9,
           "last3AvgPoints": 5.2,
-          "projPoints": 8.1
+          "projPoints": 8
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -3675,7 +3675,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10,
           "last3AvgPoints": 9.3,
-          "projPoints": 8
+          "projPoints": 7.9
         },
         {
           "name": "D'Andre Swift",
@@ -4184,7 +4184,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17,
           "last3AvgPoints": 10,
-          "projPoints": 8.4
+          "projPoints": 8.5
         },
         {
           "name": "Alvin Kamara",
