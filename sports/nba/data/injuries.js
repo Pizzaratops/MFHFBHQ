@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T19:11:25.769Z",
+  "updated": "2026-12-06T19:29:11.749Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -20,7 +20,7 @@ const NBA_INJURIES = {
     "Damian Lillard": ["POR","Out","GTD","2026-12-10","Calf",0,"2026-12-05"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-03"],
     "Deandre Ayton": ["WSH","Out","OUT","2026-12-10","Illness",0,"2026-12-06"],
-    "Dejounte Murray": ["PHX","Out","GTD","2026-12-06","Not Injury Related",0,"2026-12-05"],
+    "Dejounte Murray": ["PHX","Out","OUT","2026-12-10","Not Injury Related",0,"2026-12-06"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-14","Foot",0,"2026-11-29"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-11-24"],
@@ -60,7 +60,7 @@ const NBA_INJURIES = {
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-10","Ankle",0,"2026-12-05"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
     "Luguentz Dort": ["ATL","Day-To-Day","GTD","2026-12-08","Shoulder",0,"2026-12-05"],
-    "Marcus Sasser": ["DAL","Out","GTD","2026-12-10","Leg",0,"2026-12-05"],
+    "Marcus Sasser": ["DAL","Day-To-Day","GTD","2026-12-10","Leg",0,"2026-12-06"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-06"],
     "Moritz Wagner": ["BKN","Out","GTD","2026-12-07","Knee",0,"2026-11-30"],
@@ -71,7 +71,7 @@ const NBA_INJURIES = {
     "Noah Penda": ["ORL","Out","OUT","2026-12-14","Hamstring",0,"2026-12-05"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norchad Omier": ["CLE","Out","OUT","2027-01-13","Foot",0,"2026-12-01"],
-    "Norman Powell": ["CHI","Out","OUT","2026-12-10","Hamstring",0,"2026-12-05"],
+    "Norman Powell": ["CHI","Out","GTD","2026-12-07","Hamstring",0,"2026-12-06"],
     "OG Anunoby": ["NY","Day-To-Day","GTD","2026-12-06","Hamstring",0,"2026-12-05"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
     "Paul Reed": ["DET","Day-To-Day","GTD","2026-12-10","Ankle",0,"2026-12-06"],
