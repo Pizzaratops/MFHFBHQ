@@ -2,9 +2,7 @@
   "league": "ncaab",
   "date": "2026-12-05",
   "games": [
-    "Gonzaga Bulldogs @ UCLA Bruins (11:44 - 1st)",
-    "UC San Diego Tritons @ UC Irvine Anteaters (0:39 - 2nd)",
-    "Colorado State Rams @ Colorado Buffaloes (1:34 - 2nd)",
+    "Gonzaga Bulldogs @ UCLA Bruins (16:51 - 2nd)",
     "Texas State Bobcats 51 @ Houston Cougars 73 (Final)",
     "Arizona Wildcats 62 @ St. John's Red Storm 64 (Final)",
     "Louisville Cardinals 74 @ Michigan Wolverines 91 (Final)",
@@ -59,10 +57,12 @@
     "Xavier Musketeers 81 @ Cincinnati Bearcats 95 (Final)",
     "Southern Miss Golden Eagles 85 @ Oregon State Beavers 99 (Final)",
     "Cal Poly Mustangs 56 @ UC Santa Barbara Gauchos 72 (Final)",
-    "Seattle U Redhawks 73 @ San José State Spartans 62 (Final)"
+    "Seattle U Redhawks 73 @ San José State Spartans 62 (Final)",
+    "UC San Diego Tritons 57 @ UC Irvine Anteaters 77 (Final)",
+    "Colorado State Rams 60 @ Colorado Buffaloes 75 (Final)"
   ],
   "leagueAvg": {
-    "fg": 44.7,
-    "ft": 70.9
+    "fg": 44.4,
+    "ft": 71.5
   }
 }
