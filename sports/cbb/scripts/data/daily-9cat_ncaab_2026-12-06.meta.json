@@ -1,0 +1,37 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-06",
+  "games": [
+    "North Alabama Lions @ Charlotte 49ers (3:41 - 2nd)",
+    "Davidson Wildcats 98 @ Charleston Cougars 79 (Final)",
+    "Louisiana Ragin' Cajuns @ Tulane Green Wave (1:06 - 2nd)",
+    "Navy Midshipmen @ Air Force Falcons (2:25 - 2nd)",
+    "Southeast Missouri State Redhawks @ Saint Louis Billikens (2:00 - 2nd)",
+    "Calumet St. Joseph Crimson Wave @ UIC Flames (18:10 - 2nd)",
+    "Butler Bulldogs @ North Carolina Tar Heels (Halftime)",
+    "Brown Bears @ Central Connecticut Blue Devils (7:23 - 1st)",
+    "Vermont Catamounts 47 @ Florida Gators 87 (Final)",
+    "Maryland Terrapins 66 @ Ohio State Buckeyes 65 (Final)",
+    "UT Martin Skyhawks 57 @ South Carolina Gamecocks 64 (Final)",
+    "Southern Indiana Screaming Eagles 65 @ Indiana State Sycamores 64 (Final)",
+    "Princeton Tigers 72 @ Northeastern Huskies 77 (Final)",
+    "Le Moyne Dolphins 40 @ Clemson Tigers 64 (Final)",
+    "American University Eagles 58 @ UCF Knights 86 (Final)",
+    "Wake Forest Demon Deacons 88 @ Massachusetts Minutemen 59 (Final)",
+    "Maine Maritime Mariners 61 @ Dartmouth Big Green 98 (Final)",
+    "North Dakota State Bison @ Washington State Cougars (12/6 - 4:00 PM EST)",
+    "Mississippi Valley State Delta Devils @ North Texas Mean Green (12/6 - 4:00 PM EST)",
+    "Arkansas-Pine Bluff Golden Lions @ Texas A&M Aggies (12/6 - 4:00 PM EST)",
+    "Eastern Kentucky Colonels @ Auburn Tigers (19:15 - 1st)",
+    "Murray State Racers @ Georgia Tech Yellow Jackets (19:33 - 1st)",
+    "Pacific Tigers @ Stanford Cardinal (19:57 - 1st)",
+    "Kansas Jayhawks @ Missouri Tigers (12/6 - 5:00 PM EST)",
+    "NC State Wolfpack @ Tennessee Volunteers (12/6 - 7:00 PM EST)",
+    "Tulsa Golden Hurricane @ Missouri State Bears (12/6 - 7:00 PM EST)",
+    "Vanderbilt Commodores @ California Golden Bears (12/6 - 8:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 46.7,
+    "ft": 65.3
+  }
+}
