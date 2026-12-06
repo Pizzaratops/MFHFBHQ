@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-06T20:03:23.096Z",
+  "generatedAt": "2026-12-06T21:42:58.456Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -587,7 +587,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "DET",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -1551,7 +1551,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 1.3,
-          "projPoints": 5.5
+          "projPoints": 5.6
         },
         {
           "name": "Parker Washington",
@@ -1805,7 +1805,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.5,
           "last3AvgPoints": 8,
-          "projPoints": 11.3
+          "projPoints": 11.4
         },
         {
           "name": "Anthony Richardson Sr.",
@@ -2159,7 +2159,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.5,
           "last3AvgPoints": 13,
-          "projPoints": 11
+          "projPoints": 11.1
         },
         {
           "name": "Rico Dowdle",
@@ -2314,7 +2314,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.5,
           "last3AvgPoints": 15.3,
-          "projPoints": 13
+          "projPoints": 13.1
         },
         {
           "name": "Mike Gesicki",
@@ -2731,7 +2731,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "DET",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 48.2,
           "last3AvgPoints": 40.1,
@@ -3520,7 +3520,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.3,
           "last3AvgPoints": 3.7,
-          "projPoints": 8
+          "projPoints": 8.1
         },
         {
           "name": "Denzel Boston",
@@ -3697,7 +3697,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.4,
           "last3AvgPoints": 15.2,
-          "projPoints": 17
+          "projPoints": 17.1
         },
         {
           "name": "Jordan Love",
@@ -4338,7 +4338,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 8.3
+          "projPoints": 8.4
         },
         {
           "name": "San Francisco 49ers",
