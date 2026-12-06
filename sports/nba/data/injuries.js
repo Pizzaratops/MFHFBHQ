@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T19:29:11.749Z",
+  "updated": "2026-12-06T20:21:28.074Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -29,7 +29,6 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Herbert Jones": ["NO","Day-To-Day","GTD","2026-12-07","Knee",0,"2026-12-03"],
-    "Isaiah Crawford": ["HOU","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-12-05"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-05"],
     "Jaden Akins": ["NY","Day-To-Day","GTD","2026-12-06","Ankle",0,"2026-12-05"],
     "Jaden McDaniels": ["MIN","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-06"],
@@ -86,7 +85,6 @@ const NBA_INJURIES = {
     "Stephen Curry": ["GS","Out","GTD","2026-12-07","Abdomen",0,"2026-12-05"],
     "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-10","Calf",0,"2026-12-06"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-07","Hamstring",0,"2026-12-03"],
-    "Tari Eason": ["HOU","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-05"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
