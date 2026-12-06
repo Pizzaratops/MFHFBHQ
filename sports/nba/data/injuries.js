@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T19:01:07.038Z",
+  "updated": "2026-12-06T19:11:25.769Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -11,7 +11,7 @@ const NBA_INJURIES = {
     "Bennedict Mathurin": ["NO","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-10","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","GTD","2026-12-10","Knee",0,"2026-12-04"],
-    "Caleb Martin": ["DAL","Out","OUT","2026-12-14","Ankle",0,"2026-12-05"],
+    "Caleb Martin": ["DAL","Out","GTD","2026-12-10","Ankle",0,"2026-12-05"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-13","Hand",0,"2026-11-12"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
@@ -41,7 +41,7 @@ const NBA_INJURIES = {
     "Jarrett Allen": ["CLE","Day-To-Day","GTD","2026-12-06","Oblique",0,"2026-12-05"],
     "Javonte Green": ["DET","Day-To-Day","GTD","2026-12-10","Groin",0,"2026-12-06"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
-    "Jaylen Brown": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-03"],
+    "Jaylen Brown": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-03"],
     "Jaylen Clark": ["MIN","Out","OUT","2026-12-10","Hamstring",0,"2026-11-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-10","Back",0,"2026-12-01"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-08","Calf",0,"2026-11-23"],
@@ -60,7 +60,7 @@ const NBA_INJURIES = {
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-10","Ankle",0,"2026-12-05"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
     "Luguentz Dort": ["ATL","Day-To-Day","GTD","2026-12-08","Shoulder",0,"2026-12-05"],
-    "Marcus Sasser": ["DAL","Out","OUT","2026-12-14","Leg",0,"2026-12-05"],
+    "Marcus Sasser": ["DAL","Out","GTD","2026-12-10","Leg",0,"2026-12-05"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-06"],
     "Moritz Wagner": ["BKN","Out","GTD","2026-12-07","Knee",0,"2026-11-30"],
