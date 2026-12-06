@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-06T04:03:17.137Z",
+  "generatedAt": "2026-12-06T06:03:23.790Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -724,7 +724,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.3,
           "last3AvgPoints": 20.3,
-          "projPoints": 17.5
+          "projPoints": 17.4
         },
         {
           "name": "Jayden Daniels",
@@ -757,7 +757,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.7,
           "last3AvgPoints": 17.6,
-          "projPoints": 12.3
+          "projPoints": 12.2
         },
         {
           "name": "Brian Thomas Jr.",
@@ -989,7 +989,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.3,
           "last3AvgPoints": 20.3,
-          "projPoints": 17.5
+          "projPoints": 17.4
         },
         {
           "name": "Jayden Daniels",
@@ -1033,7 +1033,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.7,
           "last3AvgPoints": 17.6,
-          "projPoints": 12.3
+          "projPoints": 12.2
         },
         {
           "name": "Xavier Worthy",
@@ -1596,7 +1596,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.3,
           "last3AvgPoints": 20.3,
-          "projPoints": 17.5
+          "projPoints": 17.4
         },
         {
           "name": "Rome Odunze",
@@ -1607,7 +1607,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.7,
           "last3AvgPoints": 17.6,
-          "projPoints": 12.3
+          "projPoints": 12.2
         },
         {
           "name": "Troy Franklin",
@@ -1861,7 +1861,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.3,
           "last3AvgPoints": 20.3,
-          "projPoints": 17.5
+          "projPoints": 17.4
         },
         {
           "name": "Adonai Mitchell",
@@ -1971,7 +1971,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 18.5,
-          "projPoints": 14.6
+          "projPoints": 14.5
         },
         {
           "name": "Garrett Wilson",
@@ -2281,7 +2281,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.3,
           "last3AvgPoints": 11.5,
-          "projPoints": 10
+          "projPoints": 10.1
         },
         {
           "name": "Keenan Allen",
@@ -2380,7 +2380,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4,
           "last3AvgPoints": 13.6,
-          "projPoints": 11.8
+          "projPoints": 11.7
         },
         {
           "name": "Zach Charbonnet",
@@ -2503,7 +2503,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.7,
           "last3AvgPoints": 17.6,
-          "projPoints": 12.3
+          "projPoints": 12.2
         },
         {
           "name": "Jalen Coker",
@@ -4250,7 +4250,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18,
           "last3AvgPoints": 13.7,
-          "projPoints": 6.4
+          "projPoints": 6.5
         },
         {
           "name": "Colby Parkinson",
