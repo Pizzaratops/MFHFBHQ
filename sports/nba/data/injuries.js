@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T17:48:54.251Z",
+  "updated": "2026-12-06T18:00:59.330Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -62,6 +62,7 @@ const NBA_INJURIES = {
     "Luguentz Dort": ["ATL","Day-To-Day","GTD","2026-12-08","Shoulder",0,"2026-12-05"],
     "Marcus Sasser": ["DAL","Out","OUT","2026-12-14","Leg",0,"2026-12-05"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
+    "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-06"],
     "Moritz Wagner": ["BKN","Out","GTD","2026-12-07","Knee",0,"2026-11-30"],
     "Moses Moody": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-19","Foot",0,"2026-11-13"],
