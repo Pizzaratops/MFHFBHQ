@@ -6101,9 +6101,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401906776",
-      line: "Vermont Catamounts @ Florida Gators (12/6 - 12:00 PM EST)",
+      line: "Vermont Catamounts @ Florida Gators (Halftime)",
       completed: false,
-      statusText: "12/6 - 12:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "UVM", name: "Vermont Catamounts", score: null,
         players: [
@@ -6119,9 +6119,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401921881",
-      line: "Maryland Terrapins @ Ohio State Buckeyes (12/6 - 12:00 PM EST)",
+      line: "Maryland Terrapins @ Ohio State Buckeyes (Halftime)",
       completed: false,
-      statusText: "12/6 - 12:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "MD", name: "Maryland Terrapins", score: null,
         players: [
@@ -6137,9 +6137,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401921822",
-      line: "UT Martin Skyhawks @ South Carolina Gamecocks (12/6 - 12:00 PM EST)",
+      line: "UT Martin Skyhawks @ South Carolina Gamecocks (Halftime)",
       completed: false,
-      statusText: "12/6 - 12:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "UTM", name: "UT Martin Skyhawks", score: null,
         players: [
