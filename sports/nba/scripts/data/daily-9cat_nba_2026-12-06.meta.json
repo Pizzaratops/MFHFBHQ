@@ -1,0 +1,17 @@
+{
+  "league": "nba",
+  "date": "2026-12-06",
+  "games": [
+    "Phoenix Suns 110 @ Houston Rockets 121 (Final)",
+    "Milwaukee Bucks @ Utah Jazz (6:32 - 2nd)",
+    "Orlando Magic @ Cleveland Cavaliers (12/6 - 6:00 PM EST)",
+    "Washington Wizards @ New York Knicks (12/6 - 6:00 PM EST)",
+    "LA Clippers @ Minnesota Timberwolves (12/6 - 7:00 PM EST)",
+    "Los Angeles Lakers @ Oklahoma City Thunder (12/6 - 7:00 PM EST)",
+    "Sacramento Kings @ Denver Nuggets (12/6 - 9:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 49.7,
+    "ft": 84.3
+  }
+}
