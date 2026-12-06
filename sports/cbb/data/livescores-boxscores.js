@@ -4250,9 +4250,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401926138",
-      line: "Gonzaga Bulldogs @ UCLA Bruins (16:51 - 2nd)",
+      line: "Gonzaga Bulldogs @ UCLA Bruins (2:00 - OT)",
       completed: false,
-      statusText: "16:51 - 2nd",
+      statusText: "2:00 - OT",
       away: {
         abbr: "Gonz", name: "Gonzaga Bulldogs", score: null,
         players: [
