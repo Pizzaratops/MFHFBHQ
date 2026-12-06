@@ -1,0 +1,492 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-06",
+  "games": [
+    {
+      "id": "401906776",
+      "line": "Vermont Catamounts @ Florida Gators (12/6 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 12:00 PM EST",
+      "away": {
+        "abbr": "UVM",
+        "name": "Vermont Catamounts",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Fla",
+        "name": "Florida Gators",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921881",
+      "line": "Maryland Terrapins @ Ohio State Buckeyes (12/6 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 12:00 PM EST",
+      "away": {
+        "abbr": "MD",
+        "name": "Maryland Terrapins",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OhSt",
+        "name": "Ohio State Buckeyes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921822",
+      "line": "UT Martin Skyhawks @ South Carolina Gamecocks (12/6 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 12:00 PM EST",
+      "away": {
+        "abbr": "UTM",
+        "name": "UT Martin Skyhawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SouthCar",
+        "name": "South Carolina Gamecocks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401923396",
+      "line": "Southern Indiana Screaming Eagles @ Indiana State Sycamores (12/6 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 1:00 PM EST",
+      "away": {
+        "abbr": "USI",
+        "name": "Southern Indiana Screaming Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IndSt",
+        "name": "Indiana State Sycamores",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920749",
+      "line": "Princeton Tigers @ Northeastern Huskies (12/6 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 1:00 PM EST",
+      "away": {
+        "abbr": "Princ",
+        "name": "Princeton Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NE",
+        "name": "Northeastern Huskies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918078",
+      "line": "Le Moyne Dolphins @ Clemson Tigers (12/6 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 1:00 PM EST",
+      "away": {
+        "abbr": "LEM",
+        "name": "Le Moyne Dolphins",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Clem",
+        "name": "Clemson Tigers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401912217",
+      "line": "American University Eagles @ UCF Knights (12/6 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 1:00 PM EST",
+      "away": {
+        "abbr": "AMER",
+        "name": "American University Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCF",
+        "name": "UCF Knights",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909732",
+      "line": "Wake Forest Demon Deacons @ Massachusetts Minutemen (12/6 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 1:00 PM EST",
+      "away": {
+        "abbr": "Wake",
+        "name": "Wake Forest Demon Deacons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MASS",
+        "name": "Massachusetts Minutemen",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925823",
+      "line": "North Alabama Lions @ Charlotte 49ers (12/6 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 2:00 PM EST",
+      "away": {
+        "abbr": "UNA",
+        "name": "North Alabama Lions",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UNCC",
+        "name": "Charlotte 49ers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925776",
+      "line": "Davidson Wildcats @ Charleston Cougars (12/6 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 2:00 PM EST",
+      "away": {
+        "abbr": "David",
+        "name": "Davidson Wildcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "COFC",
+        "name": "Charleston Cougars",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920240",
+      "line": "Maine Maritime Mariners @ Dartmouth Big Green (12/6 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 2:00 PM EST",
+      "away": {
+        "abbr": "UMMA",
+        "name": "Maine Maritime Mariners",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Dart",
+        "name": "Dartmouth Big Green",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919009",
+      "line": "Louisiana Ragin' Cajuns @ Tulane Green Wave (12/6 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 2:00 PM EST",
+      "away": {
+        "abbr": "UL",
+        "name": "Louisiana Ragin' Cajuns",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tul",
+        "name": "Tulane Green Wave",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911340",
+      "line": "Navy Midshipmen @ Air Force Falcons (12/6 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 2:00 PM EST",
+      "away": {
+        "abbr": "NAVY",
+        "name": "Navy Midshipmen",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "AF",
+        "name": "Air Force Falcons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911257",
+      "line": "Southeast Missouri State Redhawks @ Saint Louis Billikens (12/6 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 2:00 PM EST",
+      "away": {
+        "abbr": "SEMO",
+        "name": "Southeast Missouri State Redhawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StLou",
+        "name": "Saint Louis Billikens",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401928860",
+      "line": "Calumet St. Joseph Crimson Wave @ UIC Flames (12/6 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 3:00 PM EST",
+      "away": {
+        "abbr": "CSJ",
+        "name": "Calumet St. Joseph Crimson Wave",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UIC",
+        "name": "UIC Flames",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401902284",
+      "line": "Butler Bulldogs @ North Carolina Tar Heels (12/6 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 3:00 PM EST",
+      "away": {
+        "abbr": "Butl",
+        "name": "Butler Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UNC",
+        "name": "North Carolina Tar Heels",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911315",
+      "line": "Brown Bears @ Central Connecticut Blue Devils (12/6 - 3:30 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 3:30 PM EST",
+      "away": {
+        "abbr": "Brown",
+        "name": "Brown Bears",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CCSU",
+        "name": "Central Connecticut Blue Devils",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401929364",
+      "line": "North Dakota State Bison @ Washington State Cougars (12/6 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 4:00 PM EST",
+      "away": {
+        "abbr": "NDSU",
+        "name": "North Dakota State Bison",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "WaSt",
+        "name": "Washington State Cougars",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925833",
+      "line": "Mississippi Valley State Delta Devils @ North Texas Mean Green (12/6 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 4:00 PM EST",
+      "away": {
+        "abbr": "MVSU",
+        "name": "Mississippi Valley State Delta Devils",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "N TX",
+        "name": "North Texas Mean Green",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920812",
+      "line": "Arkansas-Pine Bluff Golden Lions @ Texas A&M Aggies (12/6 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 4:00 PM EST",
+      "away": {
+        "abbr": "UAPB",
+        "name": "Arkansas-Pine Bluff Golden Lions",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TAMU",
+        "name": "Texas A&M Aggies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920800",
+      "line": "Eastern Kentucky Colonels @ Auburn Tigers (12/6 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 4:00 PM EST",
+      "away": {
+        "abbr": "EKU",
+        "name": "Eastern Kentucky Colonels",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Aub",
+        "name": "Auburn Tigers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920311",
+      "line": "Murray State Racers @ Georgia Tech Yellow Jackets (12/6 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 4:00 PM EST",
+      "away": {
+        "abbr": "Mur",
+        "name": "Murray State Racers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GaTec",
+        "name": "Georgia Tech Yellow Jackets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917561",
+      "line": "Pacific Tigers @ Stanford Cardinal (12/6 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 4:00 PM EST",
+      "away": {
+        "abbr": "Pacif",
+        "name": "Pacific Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Stan",
+        "name": "Stanford Cardinal",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909791",
+      "line": "Kansas Jayhawks @ Missouri Tigers (12/6 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 5:00 PM EST",
+      "away": {
+        "abbr": "Kan",
+        "name": "Kansas Jayhawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mizzou",
+        "name": "Missouri Tigers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906855",
+      "line": "NC State Wolfpack @ Tennessee Volunteers (12/6 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 7:00 PM EST",
+      "away": {
+        "abbr": "NCSU",
+        "name": "NC State Wolfpack",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tenn",
+        "name": "Tennessee Volunteers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925868",
+      "line": "Tulsa Golden Hurricane @ Missouri State Bears (12/6 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 7:00 PM EST",
+      "away": {
+        "abbr": "Tuls",
+        "name": "Tulsa Golden Hurricane",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MOST",
+        "name": "Missouri State Bears",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918059",
+      "line": "Vanderbilt Commodores @ California Golden Bears (12/6 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 8:00 PM EST",
+      "away": {
+        "abbr": "Vand",
+        "name": "Vanderbilt Commodores",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Cal",
+        "name": "California Golden Bears",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}

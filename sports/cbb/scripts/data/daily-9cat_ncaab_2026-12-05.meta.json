@@ -2,17 +2,9 @@
   "league": "ncaab",
   "date": "2026-12-05",
   "games": [
-    "Valparaiso Beacons @ UNC Wilmington Seahawks (2:02 - OT)",
-    "South Dakota Coyotes @ San Francisco Dons (End of 2nd)",
-    "Villanova Wildcats @ Saint Joseph's Hawks (7:50 - 2nd)",
-    "Middle Tennessee Blue Raiders @ Belmont Bruins (11:49 - 2nd)",
-    "Florida Gulf Coast Eagles @ Pepperdine Waves (15:21 - 2nd)",
-    "Santa Clara Broncos @ Grand Canyon Lopes (19:32 - 2nd)",
-    "Purdue Boilermakers @ Iowa State Cyclones (14:17 - 2nd)",
-    "Xavier Musketeers @ Cincinnati Bearcats (16:52 - 2nd)",
-    "Southern Miss Golden Eagles @ Oregon State Beavers (7:15 - 1st)",
-    "Cal Poly Mustangs @ UC Santa Barbara Gauchos (9:50 - 1st)",
-    "Seattle U Redhawks @ San José State Spartans (11:17 - 1st)",
+    "Gonzaga Bulldogs @ UCLA Bruins (11:44 - 1st)",
+    "UC San Diego Tritons @ UC Irvine Anteaters (0:39 - 2nd)",
+    "Colorado State Rams @ Colorado Buffaloes (1:34 - 2nd)",
     "Texas State Bobcats 51 @ Houston Cougars 73 (Final)",
     "Arizona Wildcats 62 @ St. John's Red Storm 64 (Final)",
     "Louisville Cardinals 74 @ Michigan Wolverines 91 (Final)",
@@ -54,15 +46,23 @@
     "SMU Mustangs 61 @ DePaul Blue Demons 57 (Final)",
     "UAB Blazers 84 @ Troy Trojans 75 (Final)",
     "Montana Grizzlies 47 @ Utah State Aggies 97 (Final)",
+    "Valparaiso Beacons 77 @ UNC Wilmington Seahawks 87 (Final/OT)",
+    "South Dakota Coyotes 58 @ San Francisco Dons 79 (Final)",
     "Kansas City Roos 76 @ Duquesne Dukes 71 (Final)",
     "Boise State Broncos 75 @ Wichita State Shockers 93 (Final)",
     "UMass Lowell River Hawks 59 @ Boston College Eagles 75 (Final)",
-    "UC San Diego Tritons @ UC Irvine Anteaters (12/5 - 10:00 PM EST)",
-    "Colorado State Rams @ Colorado Buffaloes (12/5 - 10:00 PM EST)",
-    "Gonzaga Bulldogs @ UCLA Bruins (12/5 - 11:30 PM EST)"
+    "Villanova Wildcats 74 @ Saint Joseph's Hawks 68 (Final)",
+    "Middle Tennessee Blue Raiders 65 @ Belmont Bruins 71 (Final)",
+    "Florida Gulf Coast Eagles 67 @ Pepperdine Waves 75 (Final)",
+    "Santa Clara Broncos 78 @ Grand Canyon Lopes 83 (Final)",
+    "Purdue Boilermakers 43 @ Iowa State Cyclones 69 (Final)",
+    "Xavier Musketeers 81 @ Cincinnati Bearcats 95 (Final)",
+    "Southern Miss Golden Eagles 85 @ Oregon State Beavers 99 (Final)",
+    "Cal Poly Mustangs 56 @ UC Santa Barbara Gauchos 72 (Final)",
+    "Seattle U Redhawks 73 @ San José State Spartans 62 (Final)"
   ],
   "leagueAvg": {
-    "fg": 45,
-    "ft": 70.5
+    "fg": 44.7,
+    "ft": 70.9
   }
 }
