@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T00:30:55.545Z",
+  "updated": "2026-12-06T01:51:32.762Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -10,7 +10,6 @@ const NBA_INJURIES = {
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-03"],
     "Bradley Beal": ["LAC","Out","GTD","2026-12-06","Knee",0,"2026-10-15"],
-    "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-06","Achilles",0,"2026-12-03"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-13","Knee",0,"2026-12-04"],
     "Caleb Martin": ["DAL","Out","OUT","2026-12-14","Ankle",0,"2026-12-05"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-13","Hand",0,"2026-11-12"],
@@ -19,7 +18,6 @@ const NBA_INJURIES = {
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-05"],
-    "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-06","Groin",0,"2026-12-03"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-03"],
     "Deandre Ayton": ["WSH","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-05"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-06","Not Injury Related",0,"2026-12-05"],
@@ -77,7 +75,6 @@ const NBA_INJURIES = {
     "Quenton Jackson": ["IND","Out","OUT","2027-02-26","Foot",0,"2026-12-04"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","OUT","2026-12-13","Hamstring",0,"2026-12-05"],
-    "Rui Hachimura": ["LAC","Day-To-Day","GTD","2026-12-06","Hamstring",0,"2026-12-03"],
     "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
