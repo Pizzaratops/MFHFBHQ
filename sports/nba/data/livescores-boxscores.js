@@ -3363,9 +3363,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401937096",
-      line: "Phoenix Suns @ Houston Rockets (10:03 - 3rd)",
+      line: "Phoenix Suns @ Houston Rockets (7:53 - 3rd)",
       completed: false,
-      statusText: "10:03 - 3rd",
+      statusText: "7:53 - 3rd",
       away: {
         abbr: "PHX", name: "Phoenix Suns", score: null,
         players: [
