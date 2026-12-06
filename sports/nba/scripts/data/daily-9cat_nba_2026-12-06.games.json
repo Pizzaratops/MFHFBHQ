@@ -1,0 +1,132 @@
+{
+  "league": "nba",
+  "date": "2026-12-06",
+  "games": [
+    {
+      "id": "401937096",
+      "line": "Phoenix Suns @ Houston Rockets (12/6 - 3:30 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 3:30 PM EST",
+      "away": {
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "HOU",
+        "name": "Houston Rockets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937097",
+      "line": "Milwaukee Bucks @ Utah Jazz (12/6 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 5:00 PM EST",
+      "away": {
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UTAH",
+        "name": "Utah Jazz",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937098",
+      "line": "Orlando Magic @ Cleveland Cavaliers (12/6 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 6:00 PM EST",
+      "away": {
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937099",
+      "line": "Washington Wizards @ New York Knicks (12/6 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 6:00 PM EST",
+      "away": {
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937100",
+      "line": "LA Clippers @ Minnesota Timberwolves (12/6 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 7:00 PM EST",
+      "away": {
+        "abbr": "LAC",
+        "name": "LA Clippers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937101",
+      "line": "Los Angeles Lakers @ Oklahoma City Thunder (12/6 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 7:00 PM EST",
+      "away": {
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937102",
+      "line": "Sacramento Kings @ Denver Nuggets (12/6 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/6 - 9:00 PM EST",
+      "away": {
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}

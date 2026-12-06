@@ -7491,7 +7491,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-05": {
-      games: ["Boston Celtics 117 @ Detroit Pistons 103 (Final)","Memphis Grizzlies @ Portland Trail Blazers (3:47 - 2nd)"],
+      games: ["Boston Celtics 117 @ Detroit Pistons 103 (Final)","Memphis Grizzlies @ Portland Trail Blazers (9:08 - 4th)"],
       leagueAvg: { fg: 49.7, ft: 74.3 },
       players: [
         { rank: 1, name: "Derrick White", team: "BOS", min: 34, pts: 12, reb: 6, ast: 8, stl: 2, blk: 1, to: 0, tpm: 2, fgPct: 66.7, ftPct: 100, composite: 8.8, zScores: { pts: 0.333, reb: 0.858, ast: 2.178, stl: 1.424, blk: 0.664, tpm: 0.667, fgImpact: 0.876, ftImpact: 0.852, to: 0.94 } },
