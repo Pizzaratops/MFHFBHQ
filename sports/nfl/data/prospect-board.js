@@ -13,7 +13,7 @@
 const PROSPECT_BOARD = {
  "source": "Stick to the Model — Konsens-Big-Board",
  "url": "https://sticktothemodel.com/draft/prospect-overview/big-board",
- "asof": "2026-12-02",
+ "asof": "2026-12-06",
  "total": 714,
  "players": {
   "4685268": {
@@ -38,7 +38,7 @@ const PROSPECT_BOARD = {
    "model": 63.9,
    "tier": "Undrafted",
    "move": 51,
-   "start": 4,
+   "start": 3,
    "comp": "Savion Williams",
    "slug": "isaiah-horton"
   },
@@ -103,7 +103,7 @@ const PROSPECT_BOARD = {
    "model": 64.6,
    "tier": "Undrafted",
    "move": -10,
-   "start": 3,
+   "start": 4,
    "comp": null,
    "slug": "evan-stewart"
   },
@@ -116,7 +116,7 @@ const PROSPECT_BOARD = {
    "model": 67.6,
    "tier": "Undrafted",
    "move": 4,
-   "start": 5,
+   "start": 4,
    "comp": "Cade Klubnik",
    "slug": "conner-weigman"
   },
@@ -181,7 +181,7 @@ const PROSPECT_BOARD = {
    "model": 67.5,
    "tier": "Sixth round",
    "move": 17,
-   "start": 6,
+   "start": 5,
    "comp": "Cody White",
    "slug": "chris-marshall"
   },
@@ -220,7 +220,7 @@ const PROSPECT_BOARD = {
    "model": 67.7,
    "tier": "Undrafted",
    "move": 6,
-   "start": 7,
+   "start": 6,
    "comp": "Ty Simpson",
    "slug": "rocco-becht"
   },
@@ -246,7 +246,7 @@ const PROSPECT_BOARD = {
    "model": 85,
    "tier": "Sixth round",
    "move": 6,
-   "start": 9,
+   "start": 8,
    "comp": null,
    "slug": "noah-fifita"
   },
@@ -259,7 +259,7 @@ const PROSPECT_BOARD = {
    "model": 91.7,
    "tier": "Fourth round",
    "move": 8,
-   "start": 6,
+   "start": 5,
    "comp": "Jalen McMillan",
    "slug": "cooper-barkate"
   },
@@ -311,7 +311,7 @@ const PROSPECT_BOARD = {
    "model": 70.4,
    "tier": "Undrafted",
    "move": null,
-   "start": 5,
+   "start": 6,
    "comp": "Drew Sample",
    "slug": "michael-masunas"
   },
@@ -324,7 +324,7 @@ const PROSPECT_BOARD = {
    "model": 93,
    "tier": "Sixth round",
    "move": 10,
-   "start": 8,
+   "start": 7,
    "comp": null,
    "slug": "brody-foley"
   },
@@ -363,7 +363,7 @@ const PROSPECT_BOARD = {
    "model": 79.3,
    "tier": "Fourth round",
    "move": -7,
-   "start": 19,
+   "start": 20,
    "comp": null,
    "slug": "terrance-carter-jr"
   },
@@ -376,7 +376,7 @@ const PROSPECT_BOARD = {
    "model": 89.8,
    "tier": "Fourth round",
    "move": -2,
-   "start": 7,
+   "start": 8,
    "comp": "Quentin Johnston",
    "slug": "braden-pegan"
   },
@@ -403,7 +403,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": 13,
    "start": 4,
-   "comp": "Tommy Sweeney",
+   "comp": "Jack Stoll",
    "slug": "jeremiah-hasley"
   },
   "4870608": {
@@ -415,7 +415,7 @@ const PROSPECT_BOARD = {
    "model": 96,
    "tier": "Sixth round",
    "move": -13,
-   "start": 6,
+   "start": 5,
    "comp": "Josh Whyle",
    "slug": "benjamin-brahmer"
   },
@@ -428,7 +428,7 @@ const PROSPECT_BOARD = {
    "model": 68.3,
    "tier": "Undrafted",
    "move": -80,
-   "start": 3,
+   "start": 4,
    "comp": "Mike Washington Jr",
    "slug": "cj-baxter"
   },
@@ -441,8 +441,8 @@ const PROSPECT_BOARD = {
    "model": 69.9,
    "tier": "Undrafted",
    "move": 36,
-   "start": 3,
-   "comp": null,
+   "start": 4,
+   "comp": "Malik Davis",
    "slug": "jeremiah-cobb"
   },
   "4870736": {
@@ -454,7 +454,7 @@ const PROSPECT_BOARD = {
    "model": 79.3,
    "tier": "Fourth round",
    "move": -5,
-   "start": 16,
+   "start": 15,
    "comp": null,
    "slug": "mark-fletcher-jr"
   },
@@ -545,7 +545,7 @@ const PROSPECT_BOARD = {
    "model": 81.5,
    "tier": "Third round",
    "move": -18,
-   "start": 20,
+   "start": 19,
    "comp": null,
    "slug": "omarion-miller"
   },
@@ -558,7 +558,7 @@ const PROSPECT_BOARD = {
    "model": 75.3,
    "tier": "Undrafted",
    "move": 1,
-   "start": 5,
+   "start": 4,
    "comp": "John Metchie",
    "slug": "cayden-lee"
   },
@@ -597,7 +597,7 @@ const PROSPECT_BOARD = {
    "model": 71.8,
    "tier": "Undrafted",
    "move": 5,
-   "start": 15,
+   "start": 16,
    "comp": "Cameron Latu",
    "slug": "lawson-luckie"
   },
@@ -636,7 +636,7 @@ const PROSPECT_BOARD = {
    "model": 89,
    "tier": "Third round",
    "move": 52,
-   "start": 21,
+   "start": 20,
    "comp": "Johnny Wilson",
    "slug": "duce-robinson"
   },
@@ -649,7 +649,7 @@ const PROSPECT_BOARD = {
    "model": 89.8,
    "tier": "Fourth round",
    "move": 31,
-   "start": 24,
+   "start": 22,
    "comp": "Cole Turner",
    "slug": "jelani-thurman"
   },
@@ -675,7 +675,7 @@ const PROSPECT_BOARD = {
    "model": 85.8,
    "tier": "Second round",
    "move": 6,
-   "start": 37,
+   "start": 36,
    "comp": "Anthony Richardson",
    "slug": "lanorris-sellers"
   },
@@ -688,7 +688,7 @@ const PROSPECT_BOARD = {
    "model": 61,
    "tier": "Undrafted",
    "move": -18,
-   "start": 3,
+   "start": 4,
    "comp": null,
    "slug": "trent-walker"
   },
@@ -754,7 +754,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": 19,
    "start": 6,
-   "comp": "Ryan Izzo",
+   "comp": "Durham Smythe",
    "slug": "jaden-platt"
   },
   "4899368": {
@@ -805,8 +805,8 @@ const PROSPECT_BOARD = {
    "model": 89,
    "tier": "Fourth round",
    "move": 16,
-   "start": 20,
-   "comp": "Gunnar Helm",
+   "start": 18,
+   "comp": "Oronde Gadsden II",
    "slug": "rocky-beers"
   },
   "4911529": {
@@ -818,7 +818,7 @@ const PROSPECT_BOARD = {
    "model": 90.7,
    "tier": "Top 10",
    "move": -6,
-   "start": 52,
+   "start": 53,
    "comp": "Spencer Rattler",
    "slug": "trinidad-chambliss"
   },
@@ -922,7 +922,7 @@ const PROSPECT_BOARD = {
    "model": 77.7,
    "tier": "Undrafted",
    "move": -12,
-   "start": 6,
+   "start": 5,
    "comp": null,
    "slug": "cam-cook"
   },
@@ -948,8 +948,8 @@ const PROSPECT_BOARD = {
    "model": 85.4,
    "tier": "Third round",
    "move": 7,
-   "start": 11,
-   "comp": null,
+   "start": 12,
+   "comp": "Ryan Nall",
    "slug": "lj-martin"
   },
   "4920901": {
@@ -1000,7 +1000,7 @@ const PROSPECT_BOARD = {
    "model": 77.3,
    "tier": "Undrafted",
    "move": -8,
-   "start": 5,
+   "start": 4,
    "comp": null,
    "slug": "jamal-roberts"
   },
@@ -1026,8 +1026,8 @@ const PROSPECT_BOARD = {
    "model": 87.7,
    "tier": "Second round",
    "move": -4,
-   "start": 70,
-   "comp": "Troy Fumagalli",
+   "start": 71,
+   "comp": null,
    "slug": "jamari-johnson"
   },
   "4922996": {
@@ -1052,7 +1052,7 @@ const PROSPECT_BOARD = {
    "model": 71.7,
    "tier": "Undrafted",
    "move": 48,
-   "start": 6,
+   "start": 4,
    "comp": "Tony Jones",
    "slug": "keyjuan-brown"
   },
@@ -1065,7 +1065,7 @@ const PROSPECT_BOARD = {
    "model": 82.6,
    "tier": "Undrafted",
    "move": -3,
-   "start": 11,
+   "start": 10,
    "comp": "Mike Williams",
    "slug": "collin-dixon"
   },
@@ -1078,7 +1078,7 @@ const PROSPECT_BOARD = {
    "model": 61.7,
    "tier": "Undrafted",
    "move": 61,
-   "start": 3,
+   "start": 4,
    "comp": "Kalel Mullings",
    "slug": "dante-dowdell"
   },
@@ -1117,7 +1117,7 @@ const PROSPECT_BOARD = {
    "model": 83.1,
    "tier": "Second round",
    "move": 0,
-   "start": 46,
+   "start": 48,
    "comp": "Michael Pittman Jr.",
    "slug": "reed-harris"
   },
@@ -1170,7 +1170,7 @@ const PROSPECT_BOARD = {
    "tier": "Second round",
    "move": 15,
    "start": 31,
-   "comp": "Robert Woods",
+   "comp": "Luther Burden",
    "slug": "amare-thomas"
   },
   "5077502": {
@@ -1221,8 +1221,8 @@ const PROSPECT_BOARD = {
    "model": 74.5,
    "tier": "Fourth round",
    "move": 1,
-   "start": 27,
-   "comp": null,
+   "start": 26,
+   "comp": "Stanley Morgan",
    "slug": "junior-sherrill"
   },
   "5078278": {
@@ -1260,7 +1260,7 @@ const PROSPECT_BOARD = {
    "model": 88.3,
    "tier": "Fourth round",
    "move": -3,
-   "start": 6,
+   "start": 5,
    "comp": "Brady Cook",
    "slug": "sam-leavitt"
   },
@@ -1338,7 +1338,7 @@ const PROSPECT_BOARD = {
    "model": 70.4,
    "tier": "Fourth round",
    "move": -4,
-   "start": 22,
+   "start": 18,
    "comp": null,
    "slug": "mario-craver"
   },
@@ -1364,7 +1364,7 @@ const PROSPECT_BOARD = {
    "model": 84,
    "tier": "First round",
    "move": 0,
-   "start": 76,
+   "start": 77,
    "comp": "Michael Penix",
    "slug": "cj-carr"
   },
@@ -1377,8 +1377,8 @@ const PROSPECT_BOARD = {
    "model": 69.6,
    "tier": "First round",
    "move": 0,
-   "start": 58,
-   "comp": "George Pickens",
+   "start": 59,
+   "comp": null,
    "slug": "cam-coleman"
   },
   "5079420": {
@@ -1390,8 +1390,8 @@ const PROSPECT_BOARD = {
    "model": 99,
    "tier": "Generational",
    "move": 1,
-   "start": 69,
-   "comp": "Tanner Koziol",
+   "start": 71,
+   "comp": null,
    "slug": "treydez-green"
   },
   "5079475": {
@@ -1442,7 +1442,7 @@ const PROSPECT_BOARD = {
    "model": 66.4,
    "tier": "Undrafted",
    "move": -23,
-   "start": 5,
+   "start": 4,
    "comp": null,
    "slug": "jeremiah-mcclellan"
   },
@@ -1468,7 +1468,7 @@ const PROSPECT_BOARD = {
    "model": null,
    "tier": "Undrafted",
    "move": -47,
-   "start": 3,
+   "start": 4,
    "comp": null,
    "slug": "dwight-phillips-jr"
   },
@@ -1521,7 +1521,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": 130,
    "start": 5,
-   "comp": "Theo Wease Jr.",
+   "comp": null,
    "slug": "emmett-mosley-v"
   },
   "5079647": {
@@ -1560,7 +1560,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": 21,
    "start": 2,
-   "comp": null,
+   "comp": "Kaelon Black",
    "slug": "jeremy-payne"
   },
   "5079687": {
@@ -1572,7 +1572,7 @@ const PROSPECT_BOARD = {
    "model": 80.2,
    "tier": "Undrafted",
    "move": 35,
-   "start": 5,
+   "start": 6,
    "comp": "Jakobi Meyers",
    "slug": "jordan-shipp"
   },
@@ -1585,7 +1585,7 @@ const PROSPECT_BOARD = {
    "model": 58,
    "tier": "Undrafted",
    "move": 40,
-   "start": 4,
+   "start": 3,
    "comp": null,
    "slug": "malcolm-simmons"
   },
@@ -1611,7 +1611,7 @@ const PROSPECT_BOARD = {
    "model": 99,
    "tier": "Generational",
    "move": 0,
-   "start": 93,
+   "start": 92,
    "comp": "Tetairoa McMillan",
    "slug": "jeremiah-smith"
   },
@@ -1625,7 +1625,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": -47,
    "start": 2,
-   "comp": "Jake Funk",
+   "comp": "Tyrone Tracy Jr.",
    "slug": "aneyas-williams"
   },
   "5080547": {
@@ -1637,7 +1637,7 @@ const PROSPECT_BOARD = {
    "model": 91.7,
    "tier": "Fifth round",
    "move": -1,
-   "start": 24,
+   "start": 22,
    "comp": "Cole Kmet",
    "slug": "peter-clarke"
   },
@@ -1742,7 +1742,7 @@ const PROSPECT_BOARD = {
    "tier": "Fourth round",
    "move": -3,
    "start": 10,
-   "comp": "Malik Davis",
+   "comp": "Davon Booth",
    "slug": "nate-frazier"
   },
   "5084084": {
@@ -1807,7 +1807,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": 0,
    "start": 4,
-   "comp": "Bauer Sharp",
+   "comp": "Dalton Schultz",
    "slug": "chris-corbo"
   },
   "5086096": {
@@ -1924,7 +1924,7 @@ const PROSPECT_BOARD = {
    "tier": "Sixth round",
    "move": -43,
    "start": 9,
-   "comp": "Trace McSorley",
+   "comp": "Jordan Travis",
    "slug": "devon-dampier"
   },
   "5107875": {
@@ -1975,8 +1975,8 @@ const PROSPECT_BOARD = {
    "model": 76,
    "tier": "Undrafted",
    "move": -35,
-   "start": 5,
-   "comp": "Ricky Seals-Jones",
+   "start": 4,
+   "comp": null,
    "slug": "patrick-overmyer"
   },
   "5121169": {
@@ -1988,7 +1988,7 @@ const PROSPECT_BOARD = {
    "model": 94.2,
    "tier": "Top 10",
    "move": 0,
-   "start": 54,
+   "start": 55,
    "comp": "C.J. Stroud",
    "slug": "darian-mensah"
   },
@@ -2014,7 +2014,7 @@ const PROSPECT_BOARD = {
    "model": 94.2,
    "tier": "Fifth round",
    "move": 45,
-   "start": 24,
+   "start": 25,
    "comp": null,
    "slug": "eli-finley"
   },
@@ -2040,7 +2040,7 @@ const PROSPECT_BOARD = {
    "model": 77.1,
    "tier": "Third round",
    "move": 61,
-   "start": 24,
+   "start": 23,
    "comp": null,
    "slug": "keshaun-singleton"
   },
@@ -2105,8 +2105,8 @@ const PROSPECT_BOARD = {
    "model": 85,
    "tier": "Fifth round",
    "move": 1,
-   "start": 17,
-   "comp": "Hayden Hurst",
+   "start": 19,
+   "comp": null,
    "slug": "willie-rodriguez"
   },
   "5138451": {
@@ -2118,7 +2118,7 @@ const PROSPECT_BOARD = {
    "model": 82.2,
    "tier": "Second round",
    "move": 2,
-   "start": 54,
+   "start": 52,
    "comp": "Peyton Hendershot",
    "slug": "luke-reynolds"
   },
@@ -2131,7 +2131,7 @@ const PROSPECT_BOARD = {
    "model": 71.7,
    "tier": "Second round",
    "move": 8,
-   "start": 29,
+   "start": 33,
    "comp": null,
    "slug": "austin-simmons"
   },
@@ -2144,7 +2144,7 @@ const PROSPECT_BOARD = {
    "model": 65.2,
    "tier": "Third round",
    "move": -5,
-   "start": 34,
+   "start": 35,
    "comp": "Tyquan Thornton",
    "slug": "ryan-williams"
   },
@@ -2222,7 +2222,7 @@ const PROSPECT_BOARD = {
    "model": 86.2,
    "tier": "Second round",
    "move": -2,
-   "start": 34,
+   "start": 32,
    "comp": "Jerry Jeudy",
    "slug": "wyatt-young"
   },
@@ -2235,8 +2235,8 @@ const PROSPECT_BOARD = {
    "model": 64.6,
    "tier": "Fifth round",
    "move": 0,
-   "start": 12,
-   "comp": null,
+   "start": 14,
+   "comp": "Konata Mumpfield",
    "slug": "jordan-faison"
   },
   "5152158": {
@@ -2248,7 +2248,7 @@ const PROSPECT_BOARD = {
    "model": 74.6,
    "tier": "Third round",
    "move": 7,
-   "start": 25,
+   "start": 26,
    "comp": null,
    "slug": "deuce-alexander"
   },
@@ -2261,7 +2261,7 @@ const PROSPECT_BOARD = {
    "model": 79.6,
    "tier": "Undrafted",
    "move": 47,
-   "start": 4,
+   "start": 3,
    "comp": null,
    "slug": "beau-sparks"
   },
@@ -2288,7 +2288,7 @@ const PROSPECT_BOARD = {
    "tier": "Fourth round",
    "move": 4,
    "start": 10,
-   "comp": "Isaiah Ford",
+   "comp": "Chris Godwin",
    "slug": "griffin-wilde"
   },
   "5155366": {
@@ -2314,7 +2314,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": -4,
    "start": 5,
-   "comp": null,
+   "comp": "Alec Pierce",
    "slug": "yannick-smith"
   },
   "5173431": {
@@ -2326,8 +2326,8 @@ const PROSPECT_BOARD = {
    "model": 82.2,
    "tier": "Third round",
    "move": 9,
-   "start": 15,
-   "comp": "TreVeyon Henderson",
+   "start": 17,
+   "comp": "Wendell Smallwood",
    "slug": "wayshawn-parker"
   },
   "5189530": {
@@ -2340,7 +2340,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": -31,
    "start": 6,
-   "comp": "Jordyn Tyson",
+   "comp": "Romeo Doubs",
    "slug": "joseph-williams"
   },
   "5197065": {
@@ -2378,7 +2378,7 @@ const PROSPECT_BOARD = {
    "model": 68.6,
    "tier": "Undrafted",
    "move": 158,
-   "start": 24,
+   "start": 23,
    "comp": null,
    "slug": "jaden-reddell"
   },
@@ -2391,7 +2391,7 @@ const PROSPECT_BOARD = {
    "model": 84,
    "tier": "Second round",
    "move": -11,
-   "start": 24,
+   "start": 26,
    "comp": null,
    "slug": "ryan-wingo"
   },
@@ -2430,7 +2430,7 @@ const PROSPECT_BOARD = {
    "model": 76.6,
    "tier": "Fourth round",
    "move": 5,
-   "start": 31,
+   "start": 36,
    "comp": null,
    "slug": "dj-vonnahme"
   },
@@ -2443,8 +2443,8 @@ const PROSPECT_BOARD = {
    "model": 81.5,
    "tier": "Fifth round",
    "move": 4,
-   "start": 7,
-   "comp": null,
+   "start": 8,
+   "comp": "Chuba Hubbard",
    "slug": "aiden-flora"
   },
   "5219834": {
@@ -2456,7 +2456,7 @@ const PROSPECT_BOARD = {
    "model": 82.6,
    "tier": "First round",
    "move": 0,
-   "start": 73,
+   "start": 74,
    "comp": "Kyle McCord",
    "slug": "drew-mestemaker"
   },
@@ -2496,7 +2496,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": null,
    "start": 4,
-   "comp": "Nick Muse",
+   "comp": "Carsen Ryan",
    "slug": "walker-lyons"
   },
   "5233016": {
@@ -2535,7 +2535,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": 3,
    "start": 5,
-   "comp": "Phillip Dorsett",
+   "comp": null,
    "slug": "tre-richardson"
   },
   "5295318": {
@@ -2548,7 +2548,7 @@ const PROSPECT_BOARD = {
    "tier": "Undrafted",
    "move": 29,
    "start": 4,
-   "comp": "Kaelon Black",
+   "comp": "Eric Gray",
    "slug": "waymond-jordan"
   },
   "5300856": {
@@ -2560,7 +2560,7 @@ const PROSPECT_BOARD = {
    "model": 62.9,
    "tier": "Undrafted",
    "move": 5,
-   "start": 4,
+   "start": 5,
    "comp": null,
    "slug": "tony-diaz"
   },
