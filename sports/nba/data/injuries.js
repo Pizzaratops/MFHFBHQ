@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-05T23:58:46.987Z",
+  "updated": "2026-12-06T00:30:55.545Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -18,7 +18,6 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
-    "Cormac Ryan": ["MIL","Day-To-Day","GTD","2026-12-05","Ankle",0,"2026-12-02"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-05"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-06","Groin",0,"2026-12-03"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-03"],
@@ -54,7 +53,7 @@ const NBA_INJURIES = {
     "Jrue Holiday": ["POR","Out","OUT","2026-12-08","Shoulder",0,"2026-12-05"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
-    "Kasparas Jakucionis": ["MIL","Out","GTD","2026-12-06","Coach's Decision",0,"2026-12-03"],
+    "Kasparas Jakucionis": ["MIL","Out","GTD","2026-12-06","Coach's Decision",0,"2026-12-05"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-13","Knee",0,"2026-12-04"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
@@ -84,7 +83,7 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-17","Thumb",0,"2026-12-02"],
     "Stephen Curry": ["GS","Out","GTD","2026-12-07","Abdomen",0,"2026-12-05"],
-    "Svi Mykhailiuk": ["UTAH","Out","GTD","2026-12-06","Calf",0,"2026-12-03"],
+    "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-10","Calf",0,"2026-12-06"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-07","Hamstring",0,"2026-12-03"],
     "Tari Eason": ["HOU","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-05"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
