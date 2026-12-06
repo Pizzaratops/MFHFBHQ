@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T15:29:45.035Z",
+  "updated": "2026-12-06T17:48:54.251Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -19,7 +19,7 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-10","Calf",0,"2026-12-05"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-03"],
-    "Deandre Ayton": ["WSH","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-05"],
+    "Deandre Ayton": ["WSH","Out","OUT","2026-12-10","Illness",0,"2026-12-06"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-06","Not Injury Related",0,"2026-12-05"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-14","Foot",0,"2026-11-29"],
@@ -32,6 +32,7 @@ const NBA_INJURIES = {
     "Isaiah Crawford": ["HOU","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-12-05"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-05"],
     "Jaden Akins": ["NY","Day-To-Day","GTD","2026-12-06","Ankle",0,"2026-12-05"],
+    "Jaden McDaniels": ["MIN","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-06"],
     "Jalen Duren": ["DET","Out","GTD","2026-12-10","Ankle",0,"2026-12-02"],
     "Jalen Green": ["NO","Day-To-Day","GTD","2026-12-07","Illness",0,"2026-12-05"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
