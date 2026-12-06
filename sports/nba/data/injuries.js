@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T03:01:04.221Z",
+  "updated": "2026-12-06T04:00:59.388Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -72,7 +72,7 @@ const NBA_INJURIES = {
     "Norman Powell": ["CHI","Out","OUT","2026-12-10","Hamstring",0,"2026-12-05"],
     "OG Anunoby": ["NY","Day-To-Day","GTD","2026-12-06","Hamstring",0,"2026-12-05"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
-    "Paul Reed": ["DET","Day-To-Day","GTD","2026-12-05","Ankle",0,"2026-12-06"],
+    "Paul Reed": ["DET","Day-To-Day","GTD","2026-12-10","Ankle",0,"2026-12-06"],
     "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-05"],
     "Quenton Jackson": ["IND","Out","OUT","2027-02-26","Foot",0,"2026-12-04"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],

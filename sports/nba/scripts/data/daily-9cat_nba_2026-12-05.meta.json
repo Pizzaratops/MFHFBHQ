@@ -1,0 +1,12 @@
+{
+  "league": "nba",
+  "date": "2026-12-05",
+  "games": [
+    "Boston Celtics 117 @ Detroit Pistons 103 (Final)",
+    "Memphis Grizzlies @ Portland Trail Blazers (3:47 - 2nd)"
+  ],
+  "leagueAvg": {
+    "fg": 49.7,
+    "ft": 74.3
+  }
+}
