@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T18:00:59.330Z",
+  "updated": "2026-12-06T19:01:07.038Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -18,7 +18,7 @@ const NBA_INJURIES = {
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-10","Calf",0,"2026-12-05"],
-    "Dean Wade": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-03"],
+    "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-03"],
     "Deandre Ayton": ["WSH","Out","OUT","2026-12-10","Illness",0,"2026-12-06"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-06","Not Injury Related",0,"2026-12-05"],
     "Dennis Schroder": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-24"],
@@ -90,7 +90,7 @@ const NBA_INJURIES = {
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
-    "Tobias Harris": ["SA","Out","GTD","2026-12-08","Calf",0,"2026-12-04"],
+    "Tobias Harris": ["SA","Out","GTD","2026-12-08","Calf",0,"2026-12-06"],
     "Trayce Jackson-Davis": ["TOR","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-03"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
     "Tyrese Haliburton": ["IND","Out","GTD","2026-12-07","Hamstring",0,"2026-12-02"],
