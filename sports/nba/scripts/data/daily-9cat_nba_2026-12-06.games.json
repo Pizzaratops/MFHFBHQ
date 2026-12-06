@@ -711,7 +711,7 @@
           },
           {
             "name": "Reed Sheppard",
-            "min": 23,
+            "min": 24,
             "pts": 18,
             "reb": 2,
             "ast": 3,
@@ -774,9 +774,9 @@
     },
     {
       "id": "401937097",
-      "line": "Milwaukee Bucks @ Utah Jazz (6:32 - 2nd)",
+      "line": "Milwaukee Bucks @ Utah Jazz (4:04 - 2nd)",
       "completed": false,
-      "statusText": "6:32 - 2nd",
+      "statusText": "4:04 - 2nd",
       "away": {
         "abbr": "MIL",
         "name": "Milwaukee Bucks",

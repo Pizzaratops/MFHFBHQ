@@ -3397,16 +3397,16 @@ const LIVESCORES_BOXSCORES = {
           { name: "Isaiah Crawford", min: 2, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 1, ftm: 0, fta: 0, composite: -4.1, zScores: { pts: -0.881, reb: -0.997, ast: -0.849, stl: -0.785, blk: -0.369, tpm: -0.608, fgImpact: -0.392, ftImpact: 0, to: 0.776 } },
           { name: "Steven Adams", min: 9, pts: 3, reb: 2, ast: 0, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 0, fga: 1, ftm: 3, fta: 3, composite: -1.93, zScores: { pts: -0.595, reb: -0.366, ast: -0.849, stl: 0.305, blk: -0.369, tpm: -0.608, fgImpact: -0.392, ftImpact: 0.916, to: 0.03 } },
           { name: "Marcus Smart", min: 25, pts: 2, reb: 4, ast: 2, stl: 0, blk: 0, to: 1, tpm: 0, fgm: 1, fga: 4, ftm: 0, fta: 0, composite: -3.01, zScores: { pts: -0.69, reb: 0.265, ast: -0.077, stl: -0.785, blk: -0.369, tpm: -0.608, fgImpact: -0.779, ftImpact: 0, to: 0.03 } },
-          { name: "Reed Sheppard", min: 23, pts: 18, reb: 2, ast: 3, stl: 3, blk: 0, to: 1, tpm: 4, fgm: 7, fga: 9, ftm: 0, fta: 0, composite: 7.69, zScores: { pts: 0.835, reb: -0.366, ast: 0.309, stl: 2.485, blk: -0.369, tpm: 2.771, fgImpact: 1.991, ftImpact: 0, to: 0.03 } },
+          { name: "Reed Sheppard", min: 24, pts: 18, reb: 2, ast: 3, stl: 3, blk: 0, to: 1, tpm: 4, fgm: 7, fga: 9, ftm: 0, fta: 0, composite: 7.69, zScores: { pts: 0.835, reb: -0.366, ast: 0.309, stl: 2.485, blk: -0.369, tpm: 2.771, fgImpact: 1.991, ftImpact: 0, to: 0.03 } },
           { name: "Bruce Thornton", min: 2, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.71, zScores: { pts: -0.881, reb: -0.997, ast: -0.849, stl: -0.785, blk: -0.369, tpm: -0.608, fgImpact: 0, ftImpact: 0, to: 0.776 } }
         ]
       }
     },
       {
       id: "401937097",
-      line: "Milwaukee Bucks @ Utah Jazz (6:32 - 2nd)",
+      line: "Milwaukee Bucks @ Utah Jazz (4:04 - 2nd)",
       completed: false,
-      statusText: "6:32 - 2nd",
+      statusText: "4:04 - 2nd",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [

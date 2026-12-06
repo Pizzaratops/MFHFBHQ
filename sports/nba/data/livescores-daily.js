@@ -7546,11 +7546,11 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-06": {
-      games: ["Phoenix Suns 110 @ Houston Rockets 121 (Final)","Milwaukee Bucks @ Utah Jazz (6:32 - 2nd)","Orlando Magic @ Cleveland Cavaliers (12/6 - 6:00 PM EST)","Washington Wizards @ New York Knicks (12/6 - 6:00 PM EST)","LA Clippers @ Minnesota Timberwolves (12/6 - 7:00 PM EST)","Los Angeles Lakers @ Oklahoma City Thunder (12/6 - 7:00 PM EST)","Sacramento Kings @ Denver Nuggets (12/6 - 9:00 PM EST)"],
+      games: ["Phoenix Suns 110 @ Houston Rockets 121 (Final)","Milwaukee Bucks @ Utah Jazz (4:04 - 2nd)","Orlando Magic @ Cleveland Cavaliers (12/6 - 6:00 PM EST)","Washington Wizards @ New York Knicks (12/6 - 6:00 PM EST)","LA Clippers @ Minnesota Timberwolves (12/6 - 7:00 PM EST)","Los Angeles Lakers @ Oklahoma City Thunder (12/6 - 7:00 PM EST)","Sacramento Kings @ Denver Nuggets (12/6 - 9:00 PM EST)"],
       leagueAvg: { fg: 49.7, ft: 84.3 },
       players: [
         { rank: 1, name: "Alperen Sengun", team: "HOU", min: 37, pts: 35, reb: 13, ast: 8, stl: 1, blk: 0, to: 3, tpm: 1, fgPct: 60, ftPct: 100, composite: 9.76, zScores: { pts: 2.457, reb: 3.103, ast: 2.237, stl: 0.305, blk: -0.369, tpm: 0.237, fgImpact: 2.026, ftImpact: 1.226, to: -1.462 } },
-        { rank: 2, name: "Reed Sheppard", team: "HOU", min: 23, pts: 18, reb: 2, ast: 3, stl: 3, blk: 0, to: 1, tpm: 4, fgPct: 77.8, ftPct: 0, composite: 7.69, zScores: { pts: 0.835, reb: -0.366, ast: 0.309, stl: 2.485, blk: -0.369, tpm: 2.771, fgImpact: 1.994, ftImpact: 0.001, to: 0.03 } },
+        { rank: 2, name: "Reed Sheppard", team: "HOU", min: 24, pts: 18, reb: 2, ast: 3, stl: 3, blk: 0, to: 1, tpm: 4, fgPct: 77.8, ftPct: 0, composite: 7.69, zScores: { pts: 0.835, reb: -0.366, ast: 0.309, stl: 2.485, blk: -0.369, tpm: 2.771, fgImpact: 1.994, ftImpact: 0.001, to: 0.03 } },
         { rank: 3, name: "Collin Gillespie", team: "PHX", min: 32, pts: 12, reb: 6, ast: 8, stl: 2, blk: 0, to: 2, tpm: 3, fgPct: 50, ftPct: 100, composite: 5.96, zScores: { pts: 0.263, reb: 0.896, ast: 2.237, stl: 1.395, blk: -0.369, tpm: 1.926, fgImpact: 0.017, ftImpact: 0.312, to: -0.716 } },
         { rank: 4, name: "Fred VanVleet", team: "HOU", min: 24, pts: 9, reb: 2, ast: 8, stl: 2, blk: 1, to: 0, tpm: 1, fgPct: 25, ftPct: 80, composite: 4.99, zScores: { pts: -0.023, reb: -0.366, ast: 2.237, stl: 1.395, blk: 2.708, tpm: 0.237, fgImpact: -1.559, ftImpact: -0.427, to: 0.776 } },
         { rank: 5, name: "Miles Bridges", team: "PHX", min: 27, pts: 13, reb: 8, ast: 2, stl: 2, blk: 0, to: 2, tpm: 3, fgPct: 40, ftPct: 100, composite: 3.89, zScores: { pts: 0.359, reb: 1.526, ast: -0.077, stl: 1.395, blk: -0.369, tpm: 1.926, fgImpact: -0.763, ftImpact: 0.604, to: -0.716 } },
