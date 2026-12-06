@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-06T23:01:25.663Z",
+  "generatedAt": "2026-12-06T23:14:41.688Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 24 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -67,7 +67,7 @@ const FANTASY_POWER_SCORE = {
       "owner": "Kong Power",
       "values": {
         "pts": 442.4,
-        "reb": 163.5,
+        "reb": 163.4,
         "ast": 106,
         "stl": 28.08,
         "blk": 19.46,
@@ -291,7 +291,7 @@ const FANTASY_POWER_SCORE = {
         "reb": 148.3,
         "ast": 77.6,
         "stl": 22.79,
-        "blk": 16.84,
+        "blk": 16.82,
         "tpm": 33.3,
         "to": 41.3,
         "fgPct": 47.7,
