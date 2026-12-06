@@ -3363,9 +3363,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401937096",
-      line: "Phoenix Suns @ Houston Rockets (9:06 - 4th)",
+      line: "Phoenix Suns @ Houston Rockets (2:33 - 4th)",
       completed: false,
-      statusText: "9:06 - 4th",
+      statusText: "2:33 - 4th",
       away: {
         abbr: "PHX", name: "Phoenix Suns", score: null,
         players: [
@@ -3381,9 +3381,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937097",
-      line: "Milwaukee Bucks @ Utah Jazz (4:28 - 1st)",
+      line: "Milwaukee Bucks @ Utah Jazz (9:33 - 2nd)",
       completed: false,
-      statusText: "4:28 - 1st",
+      statusText: "9:33 - 2nd",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [
