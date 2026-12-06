@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-06T13:47:06.984Z
+//  Stand: 2026-12-06T14:02:51.027Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -67,7 +67,7 @@ const WC_PLAYER_POOL = [
 ["07ape","Andrew Holifield","(N/A)","SF","SF,F,Flx","FA"],
 ["0621u","Andrew Nembhard","IND","SG","PG,SG,G,Flx","T"],
 ["02ym0","Andrew Wiggins","MIA","SF","SG,G,SF,F,Flx","T"],
-["04qs1","Anfernee Simons","PHI","SG","PG,SG,G,Flx","T"],
+["04qs1","Anfernee Simons","PHI","SG","PG,SG,G,Flx","FA"],
 ["07atl","Aniwaniwa Tait-Jones","(N/A)","G","PG,SG,G,Flx","FA"],
 ["042ni","Ante Zizic","(N/A)","C","C,Flx","FA"],
 ["06cc5","Anthony Black","ORL","PG","PG,SG,G,Flx","T"],
@@ -980,7 +980,7 @@ const WC_PLAYER_POOL = [
 ["07ao8","Nimari Burnett","(N/A)","SG","SG,G,Flx","FA"],
 ["06v5w","Nique Clifford","OKC","SG","SG,G,SF,F,Flx","FA"],
 ["06v5u","Noa Essengue","CHI","PF","PF,F,Flx","FA"],
-["06ccd","Noah Clowney","BKN","PF","PF,C,F,Flx","FA"],
+["06ccd","Noah Clowney","BKN","PF","PF,C,F,Flx","T"],
 ["0663u","Noah Kirkwood","(N/A)","G","PG,SG,G,Flx","FA"],
 ["06v7y","Noah Penda","ORL","SF","SF,F,Flx","FA"],
 ["07are","Noam Yaacov","(N/A)","PG","PG,G,Flx","FA"],
