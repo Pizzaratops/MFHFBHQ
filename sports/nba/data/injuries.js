@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T22:45:14.558Z",
+  "updated": "2026-12-06T23:14:22.891Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -21,7 +21,7 @@ const NBA_INJURIES = {
     "Damian Lillard": ["POR","Out","GTD","2026-12-10","Calf",0,"2026-12-05"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-03"],
     "Deandre Ayton": ["WSH","Out","OUT","2026-12-10","Illness",0,"2026-12-06"],
-    "Dejounte Murray": ["PHX","Out","OUT","2026-12-10","Not Injury Related",0,"2026-12-06"],
+    "Dejounte Murray": ["PHX","Out","GTD","2026-12-10","Not Injury Related",0,"2026-12-06"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-14","Foot",0,"2026-11-29"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-11-24"],
     "Egor Demin": ["BKN","Day-To-Day","GTD","2026-12-07","Back",0,"2026-12-06"],
