@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-06T21:18:51.849Z",
+ "updated": "2026-12-06T22:45:21.527Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -820,114 +820,6 @@ const USM_ROLES = {
      "g": 4,
      "min": 7.8,
      "fpg": 4.6
-    }
-   }
-  ],
-  "Josh Hart": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 14,
-     "min": 30.4,
-     "fpg": 16.8
-    },
-    "without": {
-     "g": 3,
-     "min": 35.7,
-     "fpg": 28.8
-    }
-   }
-  ],
-  "Jose Alvarado": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 12,
-     "min": 10.4,
-     "fpg": 5
-    },
-    "without": {
-     "g": 3,
-     "min": 18.7,
-     "fpg": 17.2
-    }
-   }
-  ],
-  "Landry Shamet": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 19,
-     "min": 26.8,
-     "fpg": 12.7
-    },
-    "without": {
-     "g": 3,
-     "min": 33.3,
-     "fpg": 19.3
-    }
-   }
-  ],
-  "Tyler Kolek": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 16,
-     "min": 12.9,
-     "fpg": 10.3
-    },
-    "without": {
-     "g": 3,
-     "min": 8.7,
-     "fpg": 3.8
-    }
-   }
-  ],
-  "Pacome Dadiet": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 7,
-     "min": 7.4,
-     "fpg": 4.6
-    },
-    "without": {
-     "g": 3,
-     "min": 17.3,
-     "fpg": 7.8
-    }
-   }
-  ],
-  "Mohamed Diawara": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 9,
-     "min": 12.3,
-     "fpg": 7.6
-    },
-    "without": {
-     "g": 3,
-     "min": 5,
-     "fpg": 2.7
     }
    }
   ],
