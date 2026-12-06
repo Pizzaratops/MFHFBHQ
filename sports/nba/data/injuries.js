@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-06T21:46:02.100Z",
+  "updated": "2026-12-06T22:20:45.061Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -37,7 +37,6 @@ const NBA_INJURIES = {
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
-    "Jarrett Allen": ["CLE","Day-To-Day","GTD","2026-12-06","Oblique",0,"2026-12-05"],
     "Javonte Green": ["DET","Day-To-Day","GTD","2026-12-10","Groin",0,"2026-12-06"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-03"],
@@ -61,7 +60,7 @@ const NBA_INJURIES = {
     "Luguentz Dort": ["ATL","Day-To-Day","GTD","2026-12-08","Shoulder",0,"2026-12-05"],
     "Marcus Sasser": ["DAL","Day-To-Day","GTD","2026-12-10","Leg",0,"2026-12-06"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
-    "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-06","Illness",0,"2026-12-06"],
+    "Meleek Thomas": ["CLE","Out","OUT","2026-12-10","Illness",0,"2026-12-06"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-10","Knee",0,"2026-12-06"],
     "Moses Moody": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-19","Foot",0,"2026-11-13"],
@@ -84,14 +83,12 @@ const NBA_INJURIES = {
     "Spencer Jones": ["DEN","Out","OUT","2026-12-17","Thumb",0,"2026-12-02"],
     "Stephen Curry": ["GS","Out","GTD","2026-12-07","Abdomen",0,"2026-12-05"],
     "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-10","Calf",0,"2026-12-06"],
-    "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-07","Hamstring",0,"2026-12-03"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","GTD","2026-12-08","Calf",0,"2026-12-06"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-10","Ankle",0,"2026-12-06"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
-    "Tyrese Haliburton": ["IND","Out","GTD","2026-12-07","Hamstring",0,"2026-12-02"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Out","GTD","2026-12-10","Ankle",0,"2026-12-05"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-10","Toe",0,"2026-12-04"],
