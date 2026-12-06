@@ -2,11 +2,11 @@
   "league": "ncaab",
   "date": "2026-12-05",
   "games": [
-    "Gonzaga Bulldogs @ UCLA Bruins (2:00 - OT)",
     "Texas State Bobcats 51 @ Houston Cougars 73 (Final)",
     "Arizona Wildcats 62 @ St. John's Red Storm 64 (Final)",
     "Louisville Cardinals 74 @ Michigan Wolverines 91 (Final)",
     "Drake Bulldogs 67 @ Michigan State Spartans 77 (Final)",
+    "Gonzaga Bulldogs 81 @ UCLA Bruins 89 (Final/OT)",
     "Hofstra Pride 63 @ LSU Tigers 86 (Final)",
     "Nebraska Cornhuskers 78 @ Creighton Bluejays 73 (Final)",
     "Stetson Hatters 61 @ Miami Hurricanes 102 (Final)",
@@ -62,7 +62,7 @@
     "Colorado State Rams 60 @ Colorado Buffaloes 75 (Final)"
   ],
   "leagueAvg": {
-    "fg": 44.4,
-    "ft": 71.5
+    "fg": 44.5,
+    "ft": 71.4
   }
 }
