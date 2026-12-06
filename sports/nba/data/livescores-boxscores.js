@@ -3404,9 +3404,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937097",
-      line: "Milwaukee Bucks @ Utah Jazz (Halftime)",
+      line: "Milwaukee Bucks @ Utah Jazz (4:49 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "4:49 - 3rd",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [
@@ -3422,9 +3422,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937098",
-      line: "Orlando Magic @ Cleveland Cavaliers (9:26 - 1st)",
+      line: "Orlando Magic @ Cleveland Cavaliers (11:29 - 2nd)",
       completed: false,
-      statusText: "9:26 - 1st",
+      statusText: "11:29 - 2nd",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -3440,9 +3440,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937099",
-      line: "Washington Wizards @ New York Knicks (10:44 - 1st)",
+      line: "Washington Wizards @ New York Knicks (2:33 - 1st)",
       completed: false,
-      statusText: "10:44 - 1st",
+      statusText: "2:33 - 1st",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
