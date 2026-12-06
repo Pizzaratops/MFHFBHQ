@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-05T22:41:13.775Z",
+ "updated": "2026-12-06T18:51:52.151Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -231,9 +231,9 @@ const USM_ROLES = {
      "fpg": 27.7
     },
     "without": {
-     "g": 6,
-     "min": 27.2,
-     "fpg": 20.8
+     "g": 7,
+     "min": 27.1,
+     "fpg": 20.4
     }
    }
   ],
@@ -249,9 +249,9 @@ const USM_ROLES = {
      "fpg": 5.1
     },
     "without": {
-     "g": 6,
-     "min": 31,
-     "fpg": 18.2
+     "g": 7,
+     "min": 30.4,
+     "fpg": 18.6
     }
    }
   ],
@@ -267,9 +267,27 @@ const USM_ROLES = {
      "fpg": 16.8
     },
     "without": {
-     "g": 6,
-     "min": 16.5,
+     "g": 7,
+     "min": 15.3,
      "fpg": 10.6
+    }
+   }
+  ],
+  "Jahmai Mashack": [
+   {
+    "mate": "Cameron Boozer",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-21",
+    "with": {
+     "g": 7,
+     "min": 10.4,
+     "fpg": 3.7
+    },
+    "without": {
+     "g": 5,
+     "min": 14.8,
+     "fpg": 7.9
     }
    }
   ],
@@ -679,6 +697,330 @@ const USM_ROLES = {
     }
    }
   ],
+  "Javonte Green": [
+   {
+    "mate": "Duncan Robinson",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 18,
+     "min": 17.5,
+     "fpg": 10.2
+    },
+    "without": {
+     "g": 4,
+     "min": 22.8,
+     "fpg": 13.9
+    }
+   }
+  ],
+  "Ausar Thompson": [
+   {
+    "mate": "Duncan Robinson",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 17,
+     "min": 29.3,
+     "fpg": 25.6
+    },
+    "without": {
+     "g": 4,
+     "min": 32.8,
+     "fpg": 29.9
+    }
+   }
+  ],
+  "Isaiah Joe": [
+   {
+    "mate": "Duncan Robinson",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 8,
+     "min": 21.8,
+     "fpg": 15.8
+    },
+    "without": {
+     "g": 4,
+     "min": 29,
+     "fpg": 25.6
+    }
+   }
+  ],
+  "Elijah Harkless": [
+   {
+    "mate": "Duncan Robinson",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 7,
+     "min": 9.4,
+     "fpg": 4.8
+    },
+    "without": {
+     "g": 3,
+     "min": 17.7,
+     "fpg": 15.5
+    }
+   }
+  ],
+  "Brooks Barnhizer": [
+   {
+    "mate": "Aday Mara",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 10,
+     "min": 4.9,
+     "fpg": 3.1
+    },
+    "without": {
+     "g": 3,
+     "min": 11.3,
+     "fpg": 7.5
+    }
+   }
+  ],
+  "Micah Peavy": [
+   {
+    "mate": "Aday Mara",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 11,
+     "min": 15.8,
+     "fpg": 6.6
+    },
+    "without": {
+     "g": 5,
+     "min": 23.8,
+     "fpg": 10.3
+    }
+   }
+  ],
+  "Larry Nance Jr.": [
+   {
+    "mate": "T.J. McConnell",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 17,
+     "min": 13.3,
+     "fpg": 8.3
+    },
+    "without": {
+     "g": 4,
+     "min": 7.8,
+     "fpg": 4.6
+    }
+   }
+  ],
+  "Josh Hart": [
+   {
+    "mate": "OG Anunoby",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 14,
+     "min": 30.4,
+     "fpg": 16.8
+    },
+    "without": {
+     "g": 3,
+     "min": 35.7,
+     "fpg": 28.8
+    }
+   }
+  ],
+  "Jose Alvarado": [
+   {
+    "mate": "OG Anunoby",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 12,
+     "min": 10.4,
+     "fpg": 5
+    },
+    "without": {
+     "g": 3,
+     "min": 18.7,
+     "fpg": 17.2
+    }
+   }
+  ],
+  "Landry Shamet": [
+   {
+    "mate": "OG Anunoby",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 26.8,
+     "fpg": 12.7
+    },
+    "without": {
+     "g": 3,
+     "min": 33.3,
+     "fpg": 19.3
+    }
+   }
+  ],
+  "Tyler Kolek": [
+   {
+    "mate": "OG Anunoby",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 16,
+     "min": 12.9,
+     "fpg": 10.3
+    },
+    "without": {
+     "g": 3,
+     "min": 8.7,
+     "fpg": 3.8
+    }
+   }
+  ],
+  "Pacome Dadiet": [
+   {
+    "mate": "OG Anunoby",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 7,
+     "min": 7.4,
+     "fpg": 4.6
+    },
+    "without": {
+     "g": 3,
+     "min": 17.3,
+     "fpg": 7.8
+    }
+   }
+  ],
+  "Mohamed Diawara": [
+   {
+    "mate": "OG Anunoby",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 9,
+     "min": 12.3,
+     "fpg": 7.6
+    },
+    "without": {
+     "g": 3,
+     "min": 5,
+     "fpg": 2.7
+    }
+   }
+  ],
+  "Toumani Camara": [
+   {
+    "mate": "Robert Williams III",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 20,
+     "min": 30.4,
+     "fpg": 15.4
+    },
+    "without": {
+     "g": 3,
+     "min": 35,
+     "fpg": 22.3
+    }
+   }
+  ],
+  "Deni Avdija": [
+   {
+    "mate": "Robert Williams III",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 18,
+     "min": 33.4,
+     "fpg": 31.8
+    },
+    "without": {
+     "g": 3,
+     "min": 27.7,
+     "fpg": 27.7
+    }
+   }
+  ],
+  "Donovan Clingan": [
+   {
+    "mate": "Robert Williams III",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 20,
+     "min": 26.3,
+     "fpg": 25.9
+    },
+    "without": {
+     "g": 3,
+     "min": 34,
+     "fpg": 31.2
+    }
+   }
+  ],
+  "Scoot Henderson": [
+   {
+    "mate": "Robert Williams III",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 20,
+     "min": 24.1,
+     "fpg": 10
+    },
+    "without": {
+     "g": 3,
+     "min": 31.7,
+     "fpg": 24
+    }
+   }
+  ],
+  "Micah Potter": [
+   {
+    "mate": "Robert Williams III",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 11,
+     "min": 7.3,
+     "fpg": 4.8
+    },
+    "without": {
+     "g": 3,
+     "min": 15,
+     "fpg": 8.8
+    }
+   }
+  ],
   "Anfernee Simons": [
    {
     "mate": "Joel Embiid",
@@ -751,186 +1093,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Deni Avdija": [
-   {
-    "mate": "Ja Morant",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 16,
-     "min": 31.6,
-     "fpg": 30.1
-    },
-    "without": {
-     "g": 4,
-     "min": 34.8,
-     "fpg": 36
-    }
-   }
-  ],
-  "Jrue Holiday": [
-   {
-    "mate": "Ja Morant",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 18,
-     "min": 27.4,
-     "fpg": 19.2
-    },
-    "without": {
-     "g": 4,
-     "min": 31.3,
-     "fpg": 23.4
-    }
-   }
-  ],
-  "Branden Carlson": [
-   {
-    "mate": "Ja Morant",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 12,
-     "min": 9.3,
-     "fpg": 4.3
-    },
-    "without": {
-     "g": 3,
-     "min": 5.3,
-     "fpg": 0.8
-    }
-   }
-  ],
-  "Josh Hart": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 13,
-     "min": 30.1,
-     "fpg": 16.8
-    },
-    "without": {
-     "g": 4,
-     "min": 35.5,
-     "fpg": 25.5
-    }
-   }
-  ],
-  "Jose Alvarado": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 11,
-     "min": 10,
-     "fpg": 4.5
-    },
-    "without": {
-     "g": 4,
-     "min": 17.8,
-     "fpg": 15.6
-    }
-   }
-  ],
-  "Landry Shamet": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 18,
-     "min": 26.3,
-     "fpg": 12.2
-    },
-    "without": {
-     "g": 4,
-     "min": 34,
-     "fpg": 20
-    }
-   }
-  ],
-  "James Wiseman": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 9,
-     "min": 8.3,
-     "fpg": 6.5
-    },
-    "without": {
-     "g": 3,
-     "min": 15,
-     "fpg": 11.3
-    }
-   }
-  ],
-  "Tyler Kolek": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 15,
-     "min": 12.9,
-     "fpg": 10.5
-    },
-    "without": {
-     "g": 4,
-     "min": 9.8,
-     "fpg": 4.9
-    }
-   }
-  ],
-  "Pacome Dadiet": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 6,
-     "min": 6.8,
-     "fpg": 3.8
-    },
-    "without": {
-     "g": 4,
-     "min": 15.8,
-     "fpg": 8.3
-    }
-   }
-  ],
-  "Mohamed Diawara": [
-   {
-    "mate": "OG Anunoby",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 9,
-     "min": 12.3,
-     "fpg": 7.6
-    },
-    "without": {
-     "g": 3,
-     "min": 5,
-     "fpg": 2.7
-    }
-   }
-  ],
   "Julian Champagnie": [
    {
     "mate": "Dylan Harper",
@@ -938,14 +1100,14 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 20,
+     "g": 21,
      "min": 26.6,
-     "fpg": 15.8
+     "fpg": 15.7
     },
     "without": {
-     "g": 4,
-     "min": 31.8,
-     "fpg": 21.9
+     "g": 3,
+     "min": 34,
+     "fpg": 24.2
     }
    }
   ],
@@ -956,14 +1118,32 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 19,
-     "min": 30.2,
+     "g": 20,
+     "min": 30.1,
      "fpg": 24.9
     },
     "without": {
-     "g": 4,
-     "min": 34,
-     "fpg": 33.8
+     "g": 3,
+     "min": 35.7,
+     "fpg": 36.8
+    }
+   }
+  ],
+  "Keldon Johnson": [
+   {
+    "mate": "Dylan Harper",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 21,
+     "min": 23.1,
+     "fpg": 13.6
+    },
+    "without": {
+     "g": 3,
+     "min": 26.7,
+     "fpg": 16.8
     }
    }
   ],
@@ -974,14 +1154,14 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 20,
-     "min": 14.3,
-     "fpg": 8.5
+     "g": 21,
+     "min": 14.1,
+     "fpg": 8.2
     },
     "without": {
-     "g": 4,
-     "min": 18.8,
-     "fpg": 15.1
+     "g": 3,
+     "min": 21.7,
+     "fpg": 19.2
     }
    }
   ],
@@ -992,32 +1172,14 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 18,
-     "min": 30.4,
-     "fpg": 18.5
-    },
-    "without": {
-     "g": 4,
-     "min": 33.5,
-     "fpg": 26
-    }
-   }
-  ],
-  "Tarris Reed Jr.": [
-   {
-    "mate": "Dylan Harper",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 10,
-     "min": 6,
-     "fpg": 3.9
+     "g": 19,
+     "min": 30.2,
+     "fpg": 18.3
     },
     "without": {
      "g": 3,
-     "min": 10,
-     "fpg": 7.2
+     "min": 36,
+     "fpg": 29.7
     }
    }
   ],
@@ -1028,140 +1190,14 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 19,
-     "min": 12.4,
+     "g": 20,
+     "min": 12.8,
      "fpg": 5.7
     },
     "without": {
-     "g": 4,
-     "min": 17.3,
-     "fpg": 9
-    }
-   }
-  ],
-  "Javonte Green": [
-   {
-    "mate": "Duncan Robinson",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 17,
-     "min": 18.4,
-     "fpg": 10.7
-    },
-    "without": {
-     "g": 4,
-     "min": 22.8,
-     "fpg": 13.9
-    }
-   }
-  ],
-  "Ausar Thompson": [
-   {
-    "mate": "Duncan Robinson",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 16,
-     "min": 28.9,
-     "fpg": 24.5
-    },
-    "without": {
-     "g": 4,
-     "min": 32.8,
-     "fpg": 29.9
-    }
-   }
-  ],
-  "Isaiah Joe": [
-   {
-    "mate": "Duncan Robinson",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 7,
-     "min": 20.3,
-     "fpg": 14.9
-    },
-    "without": {
-     "g": 4,
-     "min": 29,
-     "fpg": 25.6
-    }
-   }
-  ],
-  "Elijah Harkless": [
-   {
-    "mate": "Duncan Robinson",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 6,
-     "min": 8.8,
-     "fpg": 5
-    },
-    "without": {
      "g": 3,
-     "min": 17.7,
-     "fpg": 15.5
-    }
-   }
-  ],
-  "Brooks Barnhizer": [
-   {
-    "mate": "Aday Mara",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 10,
-     "min": 4.9,
-     "fpg": 3.1
-    },
-    "without": {
-     "g": 3,
-     "min": 11.3,
-     "fpg": 7.5
-    }
-   }
-  ],
-  "Micah Peavy": [
-   {
-    "mate": "Aday Mara",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 11,
-     "min": 15.8,
-     "fpg": 6.6
-    },
-    "without": {
-     "g": 5,
-     "min": 23.8,
-     "fpg": 10.3
-    }
-   }
-  ],
-  "Larry Nance Jr.": [
-   {
-    "mate": "T.J. McConnell",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 17,
-     "min": 13.3,
-     "fpg": 8.3
-    },
-    "without": {
-     "g": 4,
-     "min": 7.8,
-     "fpg": 4.6
+     "min": 16.3,
+     "fpg": 10.5
     }
    }
   ]
