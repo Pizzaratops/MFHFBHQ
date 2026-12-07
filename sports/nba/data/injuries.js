@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-07T04:00:59.023Z",
+  "updated": "2026-12-07T15:01:09.972Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -27,6 +27,7 @@ const NBA_INJURIES = {
     "Egor Demin": ["BKN","Day-To-Day","GTD","2026-12-07","Back",0,"2026-12-06"],
     "Evan Mobley": ["CLE","Out","OUT","2026-12-10","Toe",0,"2026-11-30"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
+    "Gary Payton II": ["GS","Out","OUT","2026-12-10","Knee",0,"2026-12-07"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-12-07","Toe",0,"2026-12-06"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
@@ -50,7 +51,7 @@ const NBA_INJURIES = {
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-16","Ankle",0,"2026-12-05"],
     "Jrue Holiday": ["POR","Day-To-Day","GTD","2026-12-10","Shoulder",0,"2026-12-06"],
-    "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-06","Knee",0,"2026-11-25"],
+    "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karlo Matkovic": ["NO","Day-To-Day","GTD","2026-12-07","Achilles",0,"2026-12-06"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-13","Knee",0,"2026-12-04"],
