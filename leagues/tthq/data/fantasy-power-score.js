@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-07T15:01:28.824Z",
+  "generatedAt": "2026-12-07T16:01:30.541Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 24 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -72,7 +72,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 27.95,
         "blk": 19.42,
         "tpm": 40.2,
-        "to": 54.6,
+        "to": 54.7,
         "fgPct": 48,
         "ftPct": 78.9
       },
@@ -257,7 +257,7 @@ const FANTASY_POWER_SCORE = {
         "pts": 337,
         "reb": 146.8,
         "ast": 81.8,
-        "stl": 23.43,
+        "stl": 23.46,
         "blk": 19.05,
         "tpm": 33.4,
         "to": 44,
@@ -412,7 +412,7 @@ const FANTASY_POWER_SCORE = {
       "owner": "German Bratwurst",
       "values": {
         "pts": 267.8,
-        "reb": 86.5,
+        "reb": 86.4,
         "ast": 59.1,
         "stl": 18.77,
         "blk": 9.68,
