@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-07T19:01:32.703Z",
+  "generatedAt": "2026-12-07T20:01:26.685Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 24 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -140,10 +140,10 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 4,
-        "reb": 9,
+        "reb": 10,
         "ast": 5,
         "stl": 2,
-        "blk": 9,
+        "blk": 10,
         "tpm": 2,
         "fgPct": 12,
         "ftPct": 7,
@@ -176,7 +176,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 3,
         "blk": 8,
         "tpm": 1,
-        "fgPct": 11,
+        "fgPct": 10,
         "ftPct": 2,
         "to": 11
       },
@@ -190,29 +190,29 @@ const FANTASY_POWER_SCORE = {
       "name": "Anadolu Ballers",
       "owner": "Murat Oguz",
       "values": {
-        "pts": 300.8,
-        "reb": 109,
-        "ast": 68.5,
-        "stl": 19.22,
-        "blk": 11.2,
-        "tpm": 34.4,
-        "to": 35.4,
-        "fgPct": 46.3,
-        "ftPct": 81.6
+        "pts": 316.8,
+        "reb": 115.2,
+        "ast": 72.4,
+        "stl": 20.5,
+        "blk": 12.23,
+        "tpm": 37.6,
+        "to": 37.1,
+        "fgPct": 46.1,
+        "ftPct": 81.4
       },
       "rank": {
-        "pts": 9,
-        "reb": 11,
-        "ast": 9,
-        "stl": 11,
-        "blk": 11,
-        "tpm": 7,
-        "fgPct": 10,
+        "pts": 7,
+        "reb": 8,
+        "ast": 8,
+        "stl": 10,
+        "blk": 9,
+        "tpm": 6,
+        "fgPct": 11,
         "ftPct": 1,
-        "to": 3
+        "to": 4
       },
-      "includedCount": 26,
-      "projCount": 26,
+      "includedCount": 28,
+      "projCount": 28,
       "skippedCount": 0,
       "skippedPlayers": []
     },
@@ -233,14 +233,14 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 11,
-        "reb": 8,
+        "reb": 9,
         "ast": 11,
-        "stl": 10,
+        "stl": 11,
         "blk": 5,
-        "tpm": 6,
+        "tpm": 7,
         "fgPct": 7,
         "ftPct": 10,
-        "to": 4
+        "to": 3
       },
       "includedCount": 27,
       "projCount": 26,
@@ -298,7 +298,7 @@ const FANTASY_POWER_SCORE = {
         "ftPct": 76.4
       },
       "rank": {
-        "pts": 7,
+        "pts": 8,
         "reb": 2,
         "ast": 6,
         "stl": 8,
@@ -330,10 +330,10 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 10,
-        "reb": 10,
+        "reb": 11,
         "ast": 10,
         "stl": 7,
-        "blk": 10,
+        "blk": 11,
         "tpm": 11,
         "fgPct": 4,
         "ftPct": 8,
@@ -360,9 +360,9 @@ const FANTASY_POWER_SCORE = {
         "ftPct": 77.9
       },
       "rank": {
-        "pts": 8,
+        "pts": 9,
         "reb": 7,
-        "ast": 8,
+        "ast": 9,
         "stl": 9,
         "blk": 4,
         "tpm": 10,
