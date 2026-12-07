@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-07T15:01:09.972Z",
+  "updated": "2026-12-07T16:01:07.069Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -9,7 +9,7 @@ const NBA_INJURIES = {
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Day-To-Day","GTD","2026-12-07","Foot",0,"2026-12-06"],
-    "Bradley Beal": ["LAC","Out","OUT","2026-12-10","Knee",0,"2026-10-15"],
+    "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","GTD","2026-12-10","Knee",0,"2026-12-04"],
     "Caleb Martin": ["DAL","Out","GTD","2026-12-10","Ankle",0,"2026-12-05"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-13","Hand",0,"2026-11-12"],
@@ -22,10 +22,10 @@ const NBA_INJURIES = {
     "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-03"],
     "Deandre Ayton": ["WSH","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-07"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-10","Not Injury Related",0,"2026-12-06"],
-    "Dereck Lively II": ["DAL","Out","OUT","2026-12-14","Foot",0,"2026-11-29"],
+    "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-11-24"],
     "Egor Demin": ["BKN","Day-To-Day","GTD","2026-12-07","Back",0,"2026-12-06"],
-    "Evan Mobley": ["CLE","Out","OUT","2026-12-10","Toe",0,"2026-11-30"],
+    "Evan Mobley": ["CLE","Out","GTD","2026-12-10","Toe",0,"2026-11-30"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "Gary Payton II": ["GS","Out","OUT","2026-12-10","Knee",0,"2026-12-07"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
@@ -41,7 +41,7 @@ const NBA_INJURIES = {
     "Javonte Green": ["DET","Day-To-Day","GTD","2026-12-10","Groin",0,"2026-12-06"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-03"],
-    "Jaylen Clark": ["MIN","Out","OUT","2026-12-10","Hamstring",0,"2026-11-29"],
+    "Jaylen Clark": ["MIN","Out","GTD","2026-12-10","Hamstring",0,"2026-11-29"],
     "Jaylin Williams": ["OKC","Out","GTD","2026-12-10","Back",0,"2026-12-01"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-08","Calf",0,"2026-11-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-10-16"],
@@ -57,7 +57,7 @@ const NBA_INJURIES = {
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-13","Knee",0,"2026-12-04"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-12","Hamstring",0,"2026-11-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
-    "LaMelo Ball": ["MIN","Out","OUT","2026-12-10","Ankle",0,"2026-12-05"],
+    "LaMelo Ball": ["MIN","Out","GTD","2026-12-10","Ankle",0,"2026-12-05"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
     "Luguentz Dort": ["ATL","Day-To-Day","GTD","2026-12-08","Shoulder",0,"2026-12-05"],
     "Marcus Sasser": ["DAL","Day-To-Day","GTD","2026-12-10","Leg",0,"2026-12-06"],
@@ -89,11 +89,11 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","GTD","2026-12-08","Calf",0,"2026-12-06"],
-    "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-10","Ankle",0,"2026-12-06"],
+    "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Out","GTD","2026-12-10","Ankle",0,"2026-12-05"],
-    "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-10","Toe",0,"2026-12-04"],
+    "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-10","Toe",0,"2026-12-04"],
     "Zach LaVine": ["SAC","Out","OUT","2026-12-16","Knee",0,"2026-12-02"]
   }
 };
