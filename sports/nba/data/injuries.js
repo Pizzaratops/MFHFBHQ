@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-07T01:49:50.286Z",
+  "updated": "2026-12-07T02:01:01.051Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -59,6 +59,7 @@ const NBA_INJURIES = {
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-10","Ankle",0,"2026-12-05"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-11-11"],
     "Luguentz Dort": ["ATL","Day-To-Day","GTD","2026-12-08","Shoulder",0,"2026-12-05"],
+    "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-06","Undisclosed",0,"2026-12-07"],
     "Marcus Sasser": ["DAL","Day-To-Day","GTD","2026-12-10","Leg",0,"2026-12-06"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Meleek Thomas": ["CLE","Out","OUT","2026-12-10","Illness",0,"2026-12-06"],

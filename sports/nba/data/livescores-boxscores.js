@@ -3521,9 +3521,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937100",
-      line: "LA Clippers @ Minnesota Timberwolves (1:25 - 3rd)",
+      line: "LA Clippers @ Minnesota Timberwolves (9:09 - 4th)",
       completed: false,
-      statusText: "1:25 - 3rd",
+      statusText: "9:09 - 4th",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
@@ -3539,9 +3539,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937101",
-      line: "Los Angeles Lakers @ Oklahoma City Thunder (0.0 - 4th)",
+      line: "Los Angeles Lakers @ Oklahoma City Thunder (7:22 - 4th)",
       completed: false,
-      statusText: "0.0 - 4th",
+      statusText: "7:22 - 4th",
       away: {
         abbr: "LAL", name: "Los Angeles Lakers", score: null,
         players: [

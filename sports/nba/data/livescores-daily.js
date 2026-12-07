@@ -7546,7 +7546,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-06": {
-      games: ["Phoenix Suns 110 @ Houston Rockets 121 (Final)","Milwaukee Bucks 109 @ Utah Jazz 136 (Final)","Orlando Magic 118 @ Cleveland Cavaliers 105 (Final)","Washington Wizards 115 @ New York Knicks 112 (Final)","LA Clippers @ Minnesota Timberwolves (1:25 - 3rd)","Los Angeles Lakers @ Oklahoma City Thunder (0.0 - 4th)","Sacramento Kings @ Denver Nuggets (12/6 - 9:00 PM EST)"],
+      games: ["Phoenix Suns 110 @ Houston Rockets 121 (Final)","Milwaukee Bucks 109 @ Utah Jazz 136 (Final)","Orlando Magic 118 @ Cleveland Cavaliers 105 (Final)","Washington Wizards 115 @ New York Knicks 112 (Final)","LA Clippers @ Minnesota Timberwolves (9:09 - 4th)","Los Angeles Lakers @ Oklahoma City Thunder (7:22 - 4th)","Sacramento Kings @ Denver Nuggets (12/6 - 9:00 PM EST)"],
       leagueAvg: { fg: 48.3, ft: 80.2 },
       players: [
         { rank: 1, name: "Franz Wagner", team: "ORL", min: 37, pts: 37, reb: 7, ast: 7, stl: 1, blk: 1, to: 4, tpm: 2, fgPct: 66.7, ftPct: 87.5, composite: 9.38, zScores: { pts: 2.798, reb: 1.075, ast: 1.802, stl: 0.425, blk: 1.002, tpm: 0.76, fgImpact: 2.932, ftImpact: 1.057, to: -2.48 } },
