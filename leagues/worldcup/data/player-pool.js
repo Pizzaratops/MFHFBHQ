@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-07T13:03:03.190Z
+//  Stand: 2026-12-07T14:02:52.726Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -239,7 +239,7 @@ const WC_PLAYER_POOL = [
 ["06cp2","Colin Castleton","ORL","C","C,Flx","FA"],
 ["0623e","Collin Gillespie","PHO","PG","PG,G,Flx","T"],
 ["06v5a","Collin Murray-Boyles","TOR","PF","PF,C,F,Flx","T"],
-["04qrm","Collin Sexton","LAL","SG","PG,SG,G,Flx","T"],
+["04qrm","Collin Sexton","LAL","SG","PG,SG,G,Flx","FA"],
 ["06v5l","Cooper Flagg","DAL","SF","PG,SG,G,SF,F,Flx","T"],
 ["05uip","Corey Kispert","ATL","SF","SG,G,SF,PF,F,Flx","FA"],
 ["06pvt","Cormac Ryan","MIL","SG","SG,G,Flx","FA"],
@@ -309,7 +309,7 @@ const WC_PLAYER_POOL = [
 ["01eon","DeMar DeRozan","DEN","SF","SF,PF,F,Flx","FA"],
 ["04vxy","Deng Adel","(N/A)","C","C,Flx","FA"],
 ["05qtj","Deni Avdija","POR","SF","SG,G,SF,PF,F,Flx","T"],
-["031m4","Dennis Schroder","CHA","PG","PG,SG,G,Flx","FA"],
+["031m4","Dennis Schroder","CHA","PG","PG,SG,G,Flx","T"],
 ["049s5","Dennis Smith","(N/A)","PG","PG,G,Flx","FA"],
 ["06cc8","Dereck Lively","DAL","C","C,Flx","T"],
 ["05xp3","Derek Culver","(N/A)","C","C,Flx","FA"],
@@ -582,7 +582,7 @@ const WC_PLAYER_POOL = [
 ["06304","Javante McCoy","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["05qys","Javin DeLaurier","(N/A)","C","PF,C,F,Flx","FA"],
 ["062k1","Javon Freeman-Liberty","(N/A)","PG","PG,G,Flx","FA"],
-["06v8e","Javon Small","MEM","PG","PG,G,Flx","T"],
+["06v8e","Javon Small","MEM","PG","PG,G,Flx","FA"],
 ["06fzs","Javonte Cooke","(N/A)","SG","SG,G,Flx","FA"],
 ["0558v","Javonte Green","DET","SG","SG,G,SF,F,Flx","FA"],
 ["05wqq","Javonte Smart","(N/A)","PG","PG,G,Flx","FA"],
@@ -863,7 +863,7 @@ const WC_PLAYER_POOL = [
 ["06ptx","Marcus Domask","(N/A)","SF","SF,F,Flx","FA"],
 ["05wah","Marcus Garrett","(N/A)","SG","SG,G,Flx","FA"],
 ["06ccg","Marcus Sasser","DAL","PG","PG,G,Flx","FA"],
-["03al1","Marcus Smart","HOU","PG","PG,SG,G,Flx","T"],
+["03al1","Marcus Smart","HOU","PG","PG,SG,G,Flx","FA"],
 ["03r7d","Mario Hezonja","CLE","PF","SG,G,SF,PF,F,Flx","FA"],
 ["0621n","MarJon Beauchamp","(N/A)","SF","SG,G,SF,F,Flx","FA"],
 ["06vxt","Mark Sears","(N/A)","PG","PG,G,Flx","FA"],
@@ -1030,7 +1030,7 @@ const WC_PLAYER_POOL = [
 ["05qtm","Precious Achiuwa","SAC","C","PF,C,F,Flx","T"],
 ["076um","Quadir Copeland","HOU","PG","PG,G,Flx","FA"],
 ["05uiz","Quentin Grimes","LAL","SG","SG,G,SF,F,Flx","T"],
-["064tp","Quenton Jackson","IND","PG","PG,G,Flx","T"],
+["064tp","Quenton Jackson","IND","PG","PG,G,Flx","FA"],
 ["06mob","Quincy Olivari","(N/A)","PG","PG,G,Flx","FA"],
 ["06mly","Quinten Post","MEM","C","C,Flx","FA"],
 ["05qt5","R.J. Hampton","(N/A)","PG","PG,G,Flx","FA"],
@@ -1131,7 +1131,7 @@ const WC_PLAYER_POOL = [
 ["0723e","Steven Crowl","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["04qsn","Svi Mykhailiuk","UTA","SF","SF,F,Flx","FA"],
 ["04ewj","T.J. Leaf","(N/A)","PF","PF,F,Flx","FA"],
-["03wr4","T.J. McConnell","IND","PG","PG,G,Flx","FA"],
+["03wr4","T.J. McConnell","IND","PG","PG,G,Flx","T"],
 ["03bxn","T.J. Warren","(N/A)","SF","SF,F,Flx","FA"],
 ["0558u","Tacko Fall","PHI","C","C,Flx","FA"],
 ["06vxp","Taelon Peter","(N/A)","SG","SG,G,Flx","FA"],
