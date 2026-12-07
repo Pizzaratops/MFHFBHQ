@@ -78,6 +78,14 @@ const direct = (name, team) => byKT.get(key(name) + '|' + team) || byK.get(key(n
 const taken = new Set(); rows.forEach(r => { const p = direct(r.name, r.team); if (p) taken.add(p); });
 const bySchool = {}; PROJ.forEach(p => { (bySchool[p.team] = bySchool[p.team] || []).push(p); });
 const lastName = k => k.split(' ').pop();
+// 07.12.2026: Kein Ersatz-Abgleich, wenn der Box-Score-Name selbst ein Fantrax-Spieler ist (Pool der
+// CBB-Liga). Sonst landeten z. B. Tyler Johnsons Spiele (VaTec) bei „Efrem Johnson“, einem zweiten
+// Fantrax-Eintrag derselben Schule mit Projektion — und Beyaz' Tyler Johnson stand ohne Werte da.
+const POOLK = new Set();
+try {
+  const pf = path.join(__dirname, '..', '..', '..', 'leagues', 'cbb', 'data', 'player-pool.js');
+  if (fs.existsSync(pf)) (new Function(`${fs.readFileSync(pf, 'utf8')}\n;return CBB_PLAYER_POOL;`)() || []).forEach(r => POOLK.add(key(r[1]) + '|' + r[2]));
+} catch (e) { /* ohne Pool: wie bisher */ }
 const aliasCache = new Map(), aliasLog = [];
 function resolve(name, team) {
   const p = direct(name, team);
@@ -85,6 +93,7 @@ function resolve(name, team) {
   const id = key(name) + '|' + team;
   if (aliasCache.has(id)) return aliasCache.get(id);
   const k = key(name);
+  if (POOLK.has(k + '|' + team)) { aliasCache.set(id, null); return null; }
   let c = (bySchool[team] || []).filter(q => !taken.has(q) && lastName(key(q.name)) === lastName(k) && !(espnKeys[team] && espnKeys[team].has(key(q.name))));
   if (c.length > 1) c = c.filter(q => key(q.name)[0] === k[0]);
   const hit = c.length === 1 ? c[0] : null;
