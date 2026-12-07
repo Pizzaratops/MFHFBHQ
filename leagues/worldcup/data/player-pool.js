@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-07T18:02:50.890Z
+//  Stand: 2026-12-07T19:02:53.167Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -1291,6 +1291,6 @@ const WC_PLAYER_POOL = [
 ["04qrt","Zhaire Smith","(N/A)","SG","SG,G,Flx","FA"],
 ["05uik","Ziaire Williams","LAL","SF","SG,G,SF,F,Flx","FA"],
 ["051oh","Zion Williamson","NOR","PF","SF,PF,F,Flx","T"],
-["076td","Zuby Ejiofor","ATL","PF","PF,F,Flx","FA"],
+["076td","Zuby Ejiofor","ATL","PF","PF,C,F,Flx","FA"],
 ["06mmr","Zyon Pullin","MIN","SG","SG,G,Flx","FA"]
 ];
