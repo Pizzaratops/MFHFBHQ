@@ -3592,9 +3592,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937102",
-      line: "Sacramento Kings @ Denver Nuggets (32.6 - 2nd)",
+      line: "Sacramento Kings @ Denver Nuggets (6:01 - 4th)",
       completed: false,
-      statusText: "32.6 - 2nd",
+      statusText: "6:01 - 4th",
       away: {
         abbr: "SAC", name: "Sacramento Kings", score: null,
         players: [
