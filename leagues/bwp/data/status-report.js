@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-07T20:03:35.758Z",
+  "generatedAt": "2026-12-07T22:03:26.286Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2347,7 +2347,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20.4,
           "last3AvgPoints": 23.6,
-          "projPoints": 17.6
+          "projPoints": 17.5
         },
         {
           "name": "Justin Herbert",
