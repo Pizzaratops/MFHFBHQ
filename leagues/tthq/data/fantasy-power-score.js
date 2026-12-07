@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-07T10:01:32.992Z",
+  "generatedAt": "2026-12-07T11:01:28.985Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 24 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -128,15 +128,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Neukoelln Hustlers",
       "owner": "Timo Xtremo",
       "values": {
-        "pts": 342.8,
-        "reb": 110.4,
-        "ast": 79.7,
+        "pts": 347.2,
+        "reb": 111.3,
+        "ast": 79,
         "stl": 25.22,
-        "blk": 12.09,
-        "tpm": 44.8,
-        "to": 38.9,
+        "blk": 12.08,
+        "tpm": 46,
+        "to": 38.6,
         "fgPct": 45.4,
-        "ftPct": 78.7
+        "ftPct": 78.3
       },
       "rank": {
         "pts": 4,
