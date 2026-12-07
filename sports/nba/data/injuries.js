@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-07T20:01:07.348Z",
+  "updated": "2026-12-07T22:45:30.757Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -29,7 +29,7 @@ const NBA_INJURIES = {
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "Gary Payton II": ["GS","Out","OUT","2026-12-10","Knee",0,"2026-12-07"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
-    "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-12-07","Toe",0,"2026-12-06"],
+    "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-12-07","Toe",0,"2026-12-07"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-05"],
     "Jaden McDaniels": ["MIN","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-07"],
@@ -75,7 +75,6 @@ const NBA_INJURIES = {
     "OG Anunoby": ["NY","Day-To-Day","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
     "Paul Reed": ["DET","Day-To-Day","GTD","2026-12-10","Ankle",0,"2026-12-06"],
-    "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-07","Ankle",0,"2026-12-07"],
     "Quenton Jackson": ["IND","Out","OUT","2027-02-26","Foot",0,"2026-12-04"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","GTD","2026-12-07","Hamstring",0,"2026-12-06"],
