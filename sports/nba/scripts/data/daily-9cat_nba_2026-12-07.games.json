@@ -1,0 +1,78 @@
+{
+  "league": "nba",
+  "date": "2026-12-07",
+  "games": [
+    {
+      "id": "401937103",
+      "line": "Miami Heat @ Indiana Pacers (12/7 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:00 PM EST",
+      "away": {
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937104",
+      "line": "Charlotte Hornets @ Toronto Raptors (12/7 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:30 PM EST",
+      "away": {
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TOR",
+        "name": "Toronto Raptors",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937105",
+      "line": "Brooklyn Nets @ Chicago Bulls (12/7 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 8:00 PM EST",
+      "away": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CHI",
+        "name": "Chicago Bulls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937106",
+      "line": "Golden State Warriors @ New Orleans Pelicans (12/7 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 8:00 PM EST",
+      "away": {
+        "abbr": "GS",
+        "name": "Golden State Warriors",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NO",
+        "name": "New Orleans Pelicans",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
