@@ -2,10 +2,10 @@
   "league": "ncaab",
   "date": "2026-12-06",
   "games": [
-    "Vanderbilt Commodores @ California Golden Bears (9:44 - 2nd)",
     "Vermont Catamounts 47 @ Florida Gators 87 (Final)",
     "Kansas Jayhawks 97 @ Missouri Tigers 64 (Final)",
     "NC State Wolfpack 79 @ Tennessee Volunteers 78 (Final)",
+    "Vanderbilt Commodores 87 @ California Golden Bears 70 (Final)",
     "Maryland Terrapins 66 @ Ohio State Buckeyes 65 (Final)",
     "UT Martin Skyhawks 57 @ South Carolina Gamecocks 64 (Final)",
     "Southern Indiana Screaming Eagles 65 @ Indiana State Sycamores 64 (Final)",
@@ -32,6 +32,6 @@
   ],
   "leagueAvg": {
     "fg": 46.8,
-    "ft": 69.2
+    "ft": 68.8
   }
 }

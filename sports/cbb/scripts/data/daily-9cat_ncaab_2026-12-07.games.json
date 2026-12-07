@@ -1,0 +1,168 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-07",
+  "games": [
+    {
+      "id": "401921882",
+      "line": "Indiana Hoosiers @ Iowa Hawkeyes (12/7 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:00 PM EST",
+      "away": {
+        "abbr": "Ind",
+        "name": "Indiana Hoosiers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Iowa",
+        "name": "Iowa Hawkeyes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921188",
+      "line": "Pennsylvania Quakers @ Lafayette Leopards (12/7 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:00 PM EST",
+      "away": {
+        "abbr": "Penn",
+        "name": "Pennsylvania Quakers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LAF",
+        "name": "Lafayette Leopards",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920871",
+      "line": "NJIT Highlanders @ Seton Hall Pirates (12/7 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:00 PM EST",
+      "away": {
+        "abbr": "NJIT",
+        "name": "NJIT Highlanders",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Seton",
+        "name": "Seton Hall Pirates",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920204",
+      "line": "North Carolina Central Eagles @ VCU Rams (12/7 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:00 PM EST",
+      "away": {
+        "abbr": "NCCU",
+        "name": "North Carolina Central Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "VCU",
+        "name": "VCU Rams",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911205",
+      "line": "Fairleigh Dickinson Knights @ Fordham Rams (12/7 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:00 PM EST",
+      "away": {
+        "abbr": "FDU",
+        "name": "Fairleigh Dickinson Knights",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ford",
+        "name": "Fordham Rams",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906796",
+      "line": "Alabama A&M Bulldogs @ Mississippi State Bulldogs (12/7 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:00 PM EST",
+      "away": {
+        "abbr": "AAMU",
+        "name": "Alabama A&M Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MissSt",
+        "name": "Mississippi State Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917562",
+      "line": "Florida Gulf Coast Eagles @ Loyola Marymount Lions (12/7 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 7:30 PM EST",
+      "away": {
+        "abbr": "FGCU",
+        "name": "Florida Gulf Coast Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LoyMa",
+        "name": "Loyola Marymount Lions",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918458",
+      "line": "William & Mary Tribe @ Ole Miss Rebels (12/7 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 8:00 PM EST",
+      "away": {
+        "abbr": "W&M",
+        "name": "William & Mary Tribe",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Miss",
+        "name": "Ole Miss Rebels",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906810",
+      "line": "Alabama State Hornets @ Oklahoma Sooners (12/7 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/7 - 9:00 PM EST",
+      "away": {
+        "abbr": "ALST",
+        "name": "Alabama State Hornets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Okla",
+        "name": "Oklahoma Sooners",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
