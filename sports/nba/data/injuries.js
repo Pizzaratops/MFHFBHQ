@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-07T18:01:11.947Z",
+  "updated": "2026-12-07T18:58:20.273Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -20,12 +20,11 @@ const NBA_INJURIES = {
     "Coby White": ["CHA","Day-To-Day","GTD","2026-12-07","Back",0,"2026-12-06"],
     "Dalton Knecht": ["NY","Day-To-Day","GTD","2026-12-08","Knee",0,"2026-12-07"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-10","Calf",0,"2026-12-05"],
-    "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-03"],
+    "Dean Wade": ["PHI","Out","GTD","2026-12-10","Illness",0,"2026-12-07"],
     "Deandre Ayton": ["WSH","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-07"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-10","Not Injury Related",0,"2026-12-06"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
-    "Egor Demin": ["BKN","Day-To-Day","GTD","2026-12-07","Back",0,"2026-12-06"],
     "Evan Mobley": ["CLE","Out","GTD","2026-12-10","Toe",0,"2026-11-30"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "Gary Payton II": ["GS","Out","OUT","2026-12-10","Knee",0,"2026-12-07"],
@@ -43,7 +42,7 @@ const NBA_INJURIES = {
     "Jaylen Brown": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
     "Jaylin Williams": ["OKC","Out","GTD","2026-12-10","Back",0,"2026-12-01"],
-    "Jerami Grant": ["MEM","Out","GTD","2026-12-08","Calf",0,"2026-11-23"],
+    "Jerami Grant": ["MEM","Out","OUT","2026-12-12","Calf",0,"2026-11-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-10-16"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-10","Knee",0,"2026-12-06"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
@@ -79,7 +78,7 @@ const NBA_INJURIES = {
     "Quenton Jackson": ["IND","Out","OUT","2027-02-26","Foot",0,"2026-12-04"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "RJ Barrett": ["TOR","Out","GTD","2026-12-07","Hamstring",0,"2026-12-06"],
-    "Scotty Pippen Jr.": ["MEM","Out","GTD","2026-12-08","Back",0,"2026-11-24"],
+    "Scotty Pippen Jr.": ["MEM","Out","OUT","2026-12-12","Back",0,"2026-11-24"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-14","Knee",0,"2026-11-26"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-17","Thumb",0,"2026-12-02"],
