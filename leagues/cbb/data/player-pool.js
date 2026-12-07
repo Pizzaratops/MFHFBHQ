@@ -1,7 +1,7 @@
 // ============================================================
 //  CBB_PLAYER_POOL — Spielerpool der Liga (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, Schule, Position, eligiblePos, Status (T = vergeben, FA = frei)]
-//  Stand: 2026-12-07T18:02:24.974Z
+//  Stand: 2026-12-07T19:02:24.279Z
 // ============================================================
 
 const CBB_PLAYER_POOL = [
@@ -2150,7 +2150,6 @@ const CBB_PLAYER_POOL = [
 ["06n7s","Sir Mohammed","Penn","G","G,Flx","FA"],
 ["07a6j","SJ Madison","Nev","G","G,Flx","FA"],
 ["064dl","Skyy Clark","LSU","G","G,Flx","T"],
-["079ec","Smrekar Zak","BC","G","F/C,G,Flx","T"],
 ["06g1b","Solomon Ball","UConn","G","G,Flx","T"],
 ["06h5i","Solomon Callaghan","UtSt","G","G,Flx","FA"],
 ["071n8","Solomon Davis","VaTec","C","F/C,Flx","FA"],
@@ -2406,6 +2405,7 @@ const CBB_PLAYER_POOL = [
 ["07amy","Zach White","SDSU","G","G,Flx","FA"],
 ["06hkf","Zack Davidson","HI","F","F/C,Flx","FA"],
 ["06ggd","Zaide Lowery","Dayt","G","G,Flx","T"],
+["079ec","Zak Smrekar","BC","G","F/C,G,Flx","T"],
 ["079b8","Zalan Flasar","Rice","F","F/C,Flx","FA"],
 ["079t1","Zamir Paschal","LoyMa","G","G,Flx","FA"],
 ["079c1","Zati Loubaki","Utah","F","F/C,Flx","FA"],
