@@ -3444,9 +3444,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937098",
-      line: "Orlando Magic @ Cleveland Cavaliers (9:34 - 4th)",
+      line: "Orlando Magic @ Cleveland Cavaliers (8:15 - 4th)",
       completed: false,
-      statusText: "9:34 - 4th",
+      statusText: "8:15 - 4th",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -3462,9 +3462,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937099",
-      line: "Washington Wizards @ New York Knicks (10:29 - 4th)",
+      line: "Washington Wizards @ New York Knicks (8:37 - 4th)",
       completed: false,
-      statusText: "10:29 - 4th",
+      statusText: "8:37 - 4th",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -3480,9 +3480,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937100",
-      line: "LA Clippers @ Minnesota Timberwolves (4:36 - 2nd)",
+      line: "LA Clippers @ Minnesota Timberwolves (2:02 - 2nd)",
       completed: false,
-      statusText: "4:36 - 2nd",
+      statusText: "2:02 - 2nd",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
@@ -3498,9 +3498,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937101",
-      line: "Los Angeles Lakers @ Oklahoma City Thunder (13.7 - 2nd)",
+      line: "Los Angeles Lakers @ Oklahoma City Thunder (Halftime)",
       completed: false,
-      statusText: "13.7 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "LAL", name: "Los Angeles Lakers", score: null,
         players: [

@@ -7546,7 +7546,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-06": {
-      games: ["Phoenix Suns 110 @ Houston Rockets 121 (Final)","Milwaukee Bucks 109 @ Utah Jazz 136 (Final)","Orlando Magic @ Cleveland Cavaliers (9:34 - 4th)","Washington Wizards @ New York Knicks (10:29 - 4th)","LA Clippers @ Minnesota Timberwolves (4:36 - 2nd)","Los Angeles Lakers @ Oklahoma City Thunder (13.7 - 2nd)","Sacramento Kings @ Denver Nuggets (12/6 - 9:00 PM EST)"],
+      games: ["Phoenix Suns 110 @ Houston Rockets 121 (Final)","Milwaukee Bucks 109 @ Utah Jazz 136 (Final)","Orlando Magic @ Cleveland Cavaliers (8:15 - 4th)","Washington Wizards @ New York Knicks (8:37 - 4th)","LA Clippers @ Minnesota Timberwolves (2:02 - 2nd)","Los Angeles Lakers @ Oklahoma City Thunder (Halftime)","Sacramento Kings @ Denver Nuggets (12/6 - 9:00 PM EST)"],
       leagueAvg: { fg: 48.2, ft: 84 },
       players: [
         { rank: 1, name: "Alperen Sengun", team: "HOU", min: 37, pts: 35, reb: 12, ast: 8, stl: 1, blk: 0, to: 3, tpm: 1, fgPct: 60, ftPct: 100, composite: 9.57, zScores: { pts: 2.774, reb: 2.838, ast: 2.244, stl: 0.399, blk: -0.474, tpm: 0.067, fgImpact: 2.201, ftImpact: 1.268, to: -1.75 } },
