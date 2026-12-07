@@ -3,7 +3,7 @@
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-espn-rosters.js über die
 //  "Daily 9cat Live Scores" GitHub Action. Nicht von Hand editieren.
-//  Zuletzt synchronisiert: 2026-12-07T07:01:19.512Z
+//  Zuletzt synchronisiert: 2026-12-07T08:01:37.133Z
 //
 //  Wird von js/admin.js beim Seitenstart als Basis für ROSTERS geladen
 //  (ersetzt die statischen Rosters aus data/teams-rosters.js), bevor
@@ -37,5 +37,5 @@ const LEAGUE_DRAFT_INFO = {"drafted":true,"inProgress":false,"type":"AUCTION","b
 // (anfangs plausibel 0-0-0, bis der Spielbetrieb im Oktober beginnt).
 const TEAM_RECORDS_LIVE = {
   season: 2027,
-  records: {"1":"23-28-3","2":"19-34-1","3":"28-26-0","4":"33-19-2","5":"26-28-0","6":"24-30-0","7":"30-24-0","8":"29-25-0","9":"35-18-1","10":"19-34-1"}
+  records: {"1":"30-30-3","2":"22-40-1","3":"35-27-1","4":"35-26-2","5":"28-35-0","6":"27-36-0","7":"36-27-0","8":"36-27-0","9":"41-21-1","10":"20-41-2"}
 };
