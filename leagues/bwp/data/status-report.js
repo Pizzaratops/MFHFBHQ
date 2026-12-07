@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-07T00:03:22.080Z",
+  "generatedAt": "2026-12-07T02:03:21.782Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1706,7 +1706,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.8,
           "last3AvgPoints": 5.9,
-          "projPoints": 7.1
+          "projPoints": 7.2
         },
         {
           "name": "Carnell Tate",
@@ -1971,7 +1971,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 18.5,
-          "projPoints": 14.4
+          "projPoints": 14.5
         },
         {
           "name": "Garrett Wilson",
@@ -2038,7 +2038,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.6,
           "last3AvgPoints": 5.9,
-          "projPoints": 4
+          "projPoints": 4.1
         },
         {
           "name": "Emanuel Wilson",
@@ -2071,7 +2071,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.3,
           "last3AvgPoints": 14.3,
-          "projPoints": 5.1
+          "projPoints": 5.2
         },
         {
           "name": "Jalen Coker",
@@ -3675,7 +3675,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10,
           "last3AvgPoints": 9.3,
-          "projPoints": 7.9
+          "projPoints": 8
         },
         {
           "name": "D'Andre Swift",
@@ -4140,7 +4140,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.8,
           "last3AvgPoints": 5.9,
-          "projPoints": 7.1
+          "projPoints": 7.2
         },
         {
           "name": "Jalon Daniels",
