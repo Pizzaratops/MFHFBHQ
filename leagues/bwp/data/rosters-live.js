@@ -4,7 +4,7 @@
 //  AUTO-GENERIERT von scripts/sync-espn-rosters.js über die GitHub
 //  Action ".github/workflows/sync-espn-rosters.yml". Nicht von Hand
 //  editieren — Änderungen werden beim nächsten Sync überschrieben.
-//  Zuletzt synchronisiert: 2026-12-08T06:03:15.664Z
+//  Zuletzt synchronisiert: 2026-12-08T08:03:16.960Z
 // ============================================================
 
 const ROSTERS_LIVE = {
@@ -24,5 +24,5 @@ const ROSTERS_LIVE = {
 
 const TEAM_RECORDS_LIVE = {
   season: 2026,
-  records: {"bear-witch-project":"3-9-0","burrowhead-dancers":"4-8-0","fred-bulls":"6-6-0","lion-cereals":"3-9-0","vice-city-crackheads":"5-7-0","beastmode":"10-2-0","angry-ducks":"8-4-0","team-beermode":"7-5-0","running-bisons":"8-4-0","the-lamartrix":"7-5-0","charged-up":"8-4-0","london-nopunts":"3-9-0"}
+  records: {"bear-witch-project":"3-10-0","burrowhead-dancers":"4-9-0","fred-bulls":"6-7-0","lion-cereals":"4-9-0","vice-city-crackheads":"6-7-0","beastmode":"11-2-0","angry-ducks":"8-5-0","team-beermode":"8-5-0","running-bisons":"9-4-0","the-lamartrix":"8-5-0","charged-up":"8-5-0","london-nopunts":"3-10-0"}
 };
