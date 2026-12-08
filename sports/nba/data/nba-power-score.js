@@ -10,7 +10,7 @@
 // ============================================================
 const NBA_POWER_SCORE = {
   "season": 2027,
-  "generatedAt": "2026-12-07T22:05:01.610Z",
+  "generatedAt": "2026-12-08T06:43:43.277Z",
   "categories": [
     {
       "key": "ortg",
@@ -47,663 +47,6 @@ const NBA_POWER_SCORE = {
     {
       "matchupPeriodId": 1,
       "label": "Woche 1",
-      "throughDate": "2026-10-20",
-      "cumulative": [
-        {
-          "abbr": "ATL",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "BOS",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 113.9,
-            "drtg": 117.4,
-            "ptsPg": 113,
-            "oppPtsPg": 121,
-            "tovPg": 14,
-            "drebPg": 27
-          },
-          "rank": {
-            "ortg": 2,
-            "drtg": 6,
-            "ptsPg": 3,
-            "oppPtsPg": 6,
-            "tovPg": 4,
-            "drebPg": 6
-          }
-        },
-        {
-          "abbr": "BKN",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "CHA",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "CHI",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "CLE",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "DAL",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "DEN",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "DET",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 117.4,
-            "drtg": 113.9,
-            "ptsPg": 121,
-            "oppPtsPg": 113,
-            "tovPg": 17,
-            "drebPg": 35
-          },
-          "rank": {
-            "ortg": 1,
-            "drtg": 5,
-            "ptsPg": 1,
-            "oppPtsPg": 4,
-            "tovPg": 6,
-            "drebPg": 4
-          }
-        },
-        {
-          "abbr": "GSW",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "HOU",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "IND",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "LAC",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "LAL",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "MEM",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "MIA",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "MIL",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "MIN",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "NOP",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "NYK",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 94.4,
-            "drtg": 101.1,
-            "ptsPg": 100,
-            "oppPtsPg": 106,
-            "tovPg": 14,
-            "drebPg": 39
-          },
-          "rank": {
-            "ortg": 6,
-            "drtg": 3,
-            "ptsPg": 6,
-            "oppPtsPg": 3,
-            "tovPg": 5,
-            "drebPg": 1
-          }
-        },
-        {
-          "abbr": "OKC",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 111.8,
-            "drtg": 97.2,
-            "ptsPg": 116,
-            "oppPtsPg": 104,
-            "tovPg": 10,
-            "drebPg": 37
-          },
-          "rank": {
-            "ortg": 3,
-            "drtg": 2,
-            "ptsPg": 2,
-            "oppPtsPg": 2,
-            "tovPg": 1,
-            "drebPg": 3
-          }
-        },
-        {
-          "abbr": "ORL",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "PHI",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 101.1,
-            "drtg": 94.4,
-            "ptsPg": 106,
-            "oppPtsPg": 100,
-            "tovPg": 10,
-            "drebPg": 39
-          },
-          "rank": {
-            "ortg": 4,
-            "drtg": 1,
-            "ptsPg": 4,
-            "oppPtsPg": 1,
-            "tovPg": 2,
-            "drebPg": 2
-          }
-        },
-        {
-          "abbr": "PHO",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "POR",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "SAC",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "SAS",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 97.2,
-            "drtg": 111.8,
-            "ptsPg": 104,
-            "oppPtsPg": 116,
-            "tovPg": 13,
-            "drebPg": 35
-          },
-          "rank": {
-            "ortg": 5,
-            "drtg": 4,
-            "ptsPg": 5,
-            "oppPtsPg": 5,
-            "tovPg": 3,
-            "drebPg": 5
-          }
-        },
-        {
-          "abbr": "TOR",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "UTA",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "WAS",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        }
-      ],
-      "isolated": [
-        {
-          "abbr": "ATL",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "BOS",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 113.9,
-            "drtg": 117.4,
-            "ptsPg": 113,
-            "oppPtsPg": 121,
-            "tovPg": 14,
-            "drebPg": 27
-          },
-          "rank": {
-            "ortg": 2,
-            "drtg": 6,
-            "ptsPg": 3,
-            "oppPtsPg": 6,
-            "tovPg": 4,
-            "drebPg": 6
-          }
-        },
-        {
-          "abbr": "BKN",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "CHA",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "CHI",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "CLE",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "DAL",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "DEN",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "DET",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 117.4,
-            "drtg": 113.9,
-            "ptsPg": 121,
-            "oppPtsPg": 113,
-            "tovPg": 17,
-            "drebPg": 35
-          },
-          "rank": {
-            "ortg": 1,
-            "drtg": 5,
-            "ptsPg": 1,
-            "oppPtsPg": 4,
-            "tovPg": 6,
-            "drebPg": 4
-          }
-        },
-        {
-          "abbr": "GSW",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "HOU",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "IND",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "LAC",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "LAL",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "MEM",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "MIA",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "MIL",
-          "conference": "East",
-          "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "MIN",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "NOP",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "NYK",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 94.4,
-            "drtg": 101.1,
-            "ptsPg": 100,
-            "oppPtsPg": 106,
-            "tovPg": 14,
-            "drebPg": 39
-          },
-          "rank": {
-            "ortg": 6,
-            "drtg": 3,
-            "ptsPg": 6,
-            "oppPtsPg": 3,
-            "tovPg": 5,
-            "drebPg": 1
-          }
-        },
-        {
-          "abbr": "OKC",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 111.8,
-            "drtg": 97.2,
-            "ptsPg": 116,
-            "oppPtsPg": 104,
-            "tovPg": 10,
-            "drebPg": 37
-          },
-          "rank": {
-            "ortg": 3,
-            "drtg": 2,
-            "ptsPg": 2,
-            "oppPtsPg": 2,
-            "tovPg": 1,
-            "drebPg": 3
-          }
-        },
-        {
-          "abbr": "ORL",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "PHI",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 101.1,
-            "drtg": 94.4,
-            "ptsPg": 106,
-            "oppPtsPg": 100,
-            "tovPg": 10,
-            "drebPg": 39
-          },
-          "rank": {
-            "ortg": 4,
-            "drtg": 1,
-            "ptsPg": 4,
-            "oppPtsPg": 1,
-            "tovPg": 2,
-            "drebPg": 2
-          }
-        },
-        {
-          "abbr": "PHO",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "POR",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "SAC",
-          "conference": "West",
-          "division": "Pacific",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "SAS",
-          "conference": "West",
-          "division": "Southwest",
-          "gamesPlayed": 1,
-          "values": {
-            "ortg": 97.2,
-            "drtg": 111.8,
-            "ptsPg": 104,
-            "oppPtsPg": 116,
-            "tovPg": 13,
-            "drebPg": 35
-          },
-          "rank": {
-            "ortg": 5,
-            "drtg": 4,
-            "ptsPg": 5,
-            "oppPtsPg": 5,
-            "tovPg": 3,
-            "drebPg": 5
-          }
-        },
-        {
-          "abbr": "TOR",
-          "conference": "East",
-          "division": "Atlantic",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "UTA",
-          "conference": "West",
-          "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        },
-        {
-          "abbr": "WAS",
-          "conference": "East",
-          "division": "Southeast",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
-        }
-      ]
-    },
-    {
-      "matchupPeriodId": 2,
-      "label": "Woche 2",
       "throughDate": "2026-10-21",
       "cumulative": [
         {
@@ -1355,20 +698,34 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 9,
-            "drtg": 10,
+            "drtg": 13,
             "ptsPg": 2,
-            "oppPtsPg": 16,
-            "tovPg": 11,
-            "drebPg": 12
+            "oppPtsPg": 22,
+            "tovPg": 16,
+            "drebPg": 17
           }
         },
         {
           "abbr": "BOS",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 113.9,
+            "drtg": 117.4,
+            "ptsPg": 113,
+            "oppPtsPg": 121,
+            "tovPg": 14,
+            "drebPg": 27
+          },
+          "rank": {
+            "ortg": 13,
+            "drtg": 19,
+            "ptsPg": 16,
+            "oppPtsPg": 17,
+            "tovPg": 8,
+            "drebPg": 23
+          }
         },
         {
           "abbr": "BKN",
@@ -1384,12 +741,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 27
           },
           "rank": {
-            "ortg": 17,
-            "drtg": 8,
-            "ptsPg": 18,
-            "oppPtsPg": 8,
-            "tovPg": 21,
-            "drebPg": 18
+            "ortg": 21,
+            "drtg": 11,
+            "ptsPg": 23,
+            "oppPtsPg": 11,
+            "tovPg": 27,
+            "drebPg": 24
           }
         },
         {
@@ -1406,12 +763,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 29
           },
           "rank": {
-            "ortg": 15,
-            "drtg": 6,
-            "ptsPg": 14,
-            "oppPtsPg": 4,
-            "tovPg": 18,
-            "drebPg": 16
+            "ortg": 18,
+            "drtg": 8,
+            "ptsPg": 17,
+            "oppPtsPg": 5,
+            "tovPg": 24,
+            "drebPg": 21
           }
         },
         {
@@ -1428,12 +785,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 36
           },
           "rank": {
-            "ortg": 22,
-            "drtg": 17,
-            "ptsPg": 21,
-            "oppPtsPg": 22,
-            "tovPg": 22,
-            "drebPg": 4
+            "ortg": 28,
+            "drtg": 23,
+            "ptsPg": 27,
+            "oppPtsPg": 28,
+            "tovPg": 28,
+            "drebPg": 7
           }
         },
         {
@@ -1458,12 +815,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 25
           },
           "rank": {
-            "ortg": 14,
-            "drtg": 22,
-            "ptsPg": 15,
-            "oppPtsPg": 18,
-            "tovPg": 20,
-            "drebPg": 20
+            "ortg": 17,
+            "drtg": 28,
+            "ptsPg": 18,
+            "oppPtsPg": 24,
+            "tovPg": 26,
+            "drebPg": 26
           }
         },
         {
@@ -1478,9 +835,23 @@ const NBA_POWER_SCORE = {
           "abbr": "DET",
           "conference": "East",
           "division": "Central",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 117.4,
+            "drtg": 113.9,
+            "ptsPg": 121,
+            "oppPtsPg": 113,
+            "tovPg": 17,
+            "drebPg": 35
+          },
+          "rank": {
+            "ortg": 10,
+            "drtg": 16,
+            "ptsPg": 11,
+            "oppPtsPg": 13,
+            "tovPg": 17,
+            "drebPg": 8
+          }
         },
         {
           "abbr": "GSW",
@@ -1496,12 +867,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 21
           },
           "rank": {
-            "ortg": 16,
-            "drtg": 21,
-            "ptsPg": 17,
-            "oppPtsPg": 17,
-            "tovPg": 7,
-            "drebPg": 22
+            "ortg": 19,
+            "drtg": 27,
+            "ptsPg": 21,
+            "oppPtsPg": 23,
+            "tovPg": 12,
+            "drebPg": 28
           }
         },
         {
@@ -1519,11 +890,11 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 1,
-            "drtg": 9,
+            "drtg": 12,
             "ptsPg": 4,
-            "oppPtsPg": 9,
-            "tovPg": 8,
-            "drebPg": 21
+            "oppPtsPg": 12,
+            "tovPg": 13,
+            "drebPg": 27
           }
         },
         {
@@ -1540,12 +911,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 34
           },
           "rank": {
-            "ortg": 10,
-            "drtg": 12,
+            "ortg": 11,
+            "drtg": 17,
             "ptsPg": 9,
-            "oppPtsPg": 11,
-            "tovPg": 3,
-            "drebPg": 8
+            "oppPtsPg": 16,
+            "tovPg": 5,
+            "drebPg": 13
           }
         },
         {
@@ -1564,10 +935,10 @@ const NBA_POWER_SCORE = {
           "rank": {
             "ortg": 7,
             "drtg": 3,
-            "ptsPg": 11,
+            "ptsPg": 12,
             "oppPtsPg": 3,
-            "tovPg": 12,
-            "drebPg": 3
+            "tovPg": 18,
+            "drebPg": 5
           }
         },
         {
@@ -1585,11 +956,11 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 2,
-            "drtg": 7,
+            "drtg": 9,
             "ptsPg": 6,
-            "oppPtsPg": 6,
-            "tovPg": 15,
-            "drebPg": 9
+            "oppPtsPg": 8,
+            "tovPg": 21,
+            "drebPg": 14
           }
         },
         {
@@ -1607,10 +978,10 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 8,
-            "drtg": 5,
+            "drtg": 7,
             "ptsPg": 10,
-            "oppPtsPg": 5,
-            "tovPg": 4,
+            "oppPtsPg": 6,
+            "tovPg": 6,
             "drebPg": 1
           }
         },
@@ -1628,12 +999,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 30
           },
           "rank": {
-            "ortg": 19,
-            "drtg": 19,
-            "ptsPg": 16,
-            "oppPtsPg": 20,
-            "tovPg": 16,
-            "drebPg": 14
+            "ortg": 23,
+            "drtg": 25,
+            "ptsPg": 19,
+            "oppPtsPg": 26,
+            "tovPg": 22,
+            "drebPg": 19
           }
         },
         {
@@ -1650,12 +1021,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 28
           },
           "rank": {
-            "ortg": 12,
-            "drtg": 20,
-            "ptsPg": 13,
-            "oppPtsPg": 19,
-            "tovPg": 10,
-            "drebPg": 17
+            "ortg": 15,
+            "drtg": 26,
+            "ptsPg": 14,
+            "oppPtsPg": 25,
+            "tovPg": 15,
+            "drebPg": 22
           }
         },
         {
@@ -1673,11 +1044,11 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 4,
-            "drtg": 4,
+            "drtg": 6,
             "ptsPg": 3,
-            "oppPtsPg": 7,
-            "tovPg": 5,
-            "drebPg": 5
+            "oppPtsPg": 9,
+            "tovPg": 9,
+            "drebPg": 9
           }
         },
         {
@@ -1694,29 +1065,57 @@ const NBA_POWER_SCORE = {
             "drebPg": 35
           },
           "rank": {
-            "ortg": 11,
-            "drtg": 13,
-            "ptsPg": 12,
-            "oppPtsPg": 13,
-            "tovPg": 6,
-            "drebPg": 6
+            "ortg": 12,
+            "drtg": 18,
+            "ptsPg": 13,
+            "oppPtsPg": 19,
+            "tovPg": 10,
+            "drebPg": 10
           }
         },
         {
           "abbr": "NYK",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 94.4,
+            "drtg": 101.1,
+            "ptsPg": 100,
+            "oppPtsPg": 106,
+            "tovPg": 14,
+            "drebPg": 39
+          },
+          "rank": {
+            "ortg": 25,
+            "drtg": 10,
+            "ptsPg": 25,
+            "oppPtsPg": 10,
+            "tovPg": 11,
+            "drebPg": 3
+          }
         },
         {
           "abbr": "OKC",
           "conference": "West",
           "division": "Northwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 111.8,
+            "drtg": 97.2,
+            "ptsPg": 116,
+            "oppPtsPg": 104,
+            "tovPg": 10,
+            "drebPg": 37
+          },
+          "rank": {
+            "ortg": 14,
+            "drtg": 5,
+            "ptsPg": 15,
+            "oppPtsPg": 7,
+            "tovPg": 1,
+            "drebPg": 6
+          }
         },
         {
           "abbr": "ORL",
@@ -1732,21 +1131,35 @@ const NBA_POWER_SCORE = {
             "drebPg": 30
           },
           "rank": {
-            "ortg": 13,
-            "drtg": 14,
+            "ortg": 16,
+            "drtg": 20,
             "ptsPg": 7,
-            "oppPtsPg": 21,
-            "tovPg": 19,
-            "drebPg": 15
+            "oppPtsPg": 27,
+            "tovPg": 25,
+            "drebPg": 20
           }
         },
         {
           "abbr": "PHI",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 101.1,
+            "drtg": 94.4,
+            "ptsPg": 106,
+            "oppPtsPg": 100,
+            "tovPg": 10,
+            "drebPg": 39
+          },
+          "rank": {
+            "ortg": 20,
+            "drtg": 4,
+            "ptsPg": 20,
+            "oppPtsPg": 4,
+            "tovPg": 2,
+            "drebPg": 4
+          }
         },
         {
           "abbr": "PHO",
@@ -1762,12 +1175,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 26
           },
           "rank": {
-            "ortg": 21,
-            "drtg": 18,
-            "ptsPg": 22,
-            "oppPtsPg": 15,
-            "tovPg": 9,
-            "drebPg": 19
+            "ortg": 27,
+            "drtg": 24,
+            "ptsPg": 28,
+            "oppPtsPg": 21,
+            "tovPg": 14,
+            "drebPg": 25
           }
         },
         {
@@ -1788,7 +1201,7 @@ const NBA_POWER_SCORE = {
             "drtg": 2,
             "ptsPg": 8,
             "oppPtsPg": 1,
-            "tovPg": 13,
+            "tovPg": 19,
             "drebPg": 2
           }
         },
@@ -1806,21 +1219,35 @@ const NBA_POWER_SCORE = {
             "drebPg": 31
           },
           "rank": {
-            "ortg": 20,
-            "drtg": 15,
-            "ptsPg": 20,
-            "oppPtsPg": 12,
-            "tovPg": 14,
-            "drebPg": 13
+            "ortg": 26,
+            "drtg": 21,
+            "ptsPg": 26,
+            "oppPtsPg": 18,
+            "tovPg": 20,
+            "drebPg": 18
           }
         },
         {
           "abbr": "SAS",
           "conference": "West",
           "division": "Southwest",
-          "gamesPlayed": 0,
-          "values": null,
-          "rank": null
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 97.2,
+            "drtg": 111.8,
+            "ptsPg": 104,
+            "oppPtsPg": 116,
+            "tovPg": 13,
+            "drebPg": 35
+          },
+          "rank": {
+            "ortg": 24,
+            "drtg": 15,
+            "ptsPg": 22,
+            "oppPtsPg": 14,
+            "tovPg": 7,
+            "drebPg": 11
+          }
         },
         {
           "abbr": "TOR",
@@ -1840,8 +1267,8 @@ const NBA_POWER_SCORE = {
             "drtg": 1,
             "ptsPg": 1,
             "oppPtsPg": 2,
-            "tovPg": 1,
-            "drebPg": 7
+            "tovPg": 3,
+            "drebPg": 12
           }
         },
         {
@@ -1858,12 +1285,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 33
           },
           "rank": {
-            "ortg": 18,
-            "drtg": 16,
-            "ptsPg": 19,
-            "oppPtsPg": 14,
-            "tovPg": 17,
-            "drebPg": 10
+            "ortg": 22,
+            "drtg": 22,
+            "ptsPg": 24,
+            "oppPtsPg": 20,
+            "tovPg": 23,
+            "drebPg": 15
           }
         },
         {
@@ -1881,18 +1308,18 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 3,
-            "drtg": 11,
+            "drtg": 14,
             "ptsPg": 5,
-            "oppPtsPg": 10,
-            "tovPg": 2,
-            "drebPg": 11
+            "oppPtsPg": 15,
+            "tovPg": 4,
+            "drebPg": 16
           }
         }
       ]
     },
     {
-      "matchupPeriodId": 3,
-      "label": "Woche 3",
+      "matchupPeriodId": 2,
+      "label": "Woche 2",
       "throughDate": "2026-10-22",
       "cumulative": [
         {
@@ -2856,8 +2283,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 4,
-      "label": "Woche 4",
+      "matchupPeriodId": 3,
+      "label": "Woche 3",
       "throughDate": "2026-10-23",
       "cumulative": [
         {
@@ -4101,8 +3528,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 5,
-      "label": "Woche 5",
+      "matchupPeriodId": 4,
+      "label": "Woche 4",
       "throughDate": "2026-10-24",
       "cumulative": [
         {
@@ -5234,8 +4661,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 6,
-      "label": "Woche 6",
+      "matchupPeriodId": 5,
+      "label": "Woche 5",
       "throughDate": "2026-10-25",
       "cumulative": [
         {
@@ -6339,8 +5766,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 7,
-      "label": "Woche 7",
+      "matchupPeriodId": 6,
+      "label": "Woche 6",
       "throughDate": "2026-10-26",
       "cumulative": [
         {
@@ -7500,8 +6927,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 8,
-      "label": "Woche 8",
+      "matchupPeriodId": 7,
+      "label": "Woche 7",
       "throughDate": "2026-10-27",
       "cumulative": [
         {
@@ -8521,8 +7948,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 9,
-      "label": "Woche 9",
+      "matchupPeriodId": 8,
+      "label": "Woche 8",
       "throughDate": "2026-10-28",
       "cumulative": [
         {
@@ -9766,8 +9193,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 10,
-      "label": "Woche 10",
+      "matchupPeriodId": 9,
+      "label": "Woche 9",
       "throughDate": "2026-10-29",
       "cumulative": [
         {
@@ -10759,8 +10186,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 11,
-      "label": "Woche 11",
+      "matchupPeriodId": 10,
+      "label": "Woche 10",
       "throughDate": "2026-10-30",
       "cumulative": [
         {
@@ -11948,8 +11375,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 12,
-      "label": "Woche 12",
+      "matchupPeriodId": 11,
+      "label": "Woche 11",
       "throughDate": "2026-10-31",
       "cumulative": [
         {
@@ -13053,8 +12480,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 13,
-      "label": "Woche 13",
+      "matchupPeriodId": 12,
+      "label": "Woche 12",
       "throughDate": "2026-11-01",
       "cumulative": [
         {
@@ -14074,8 +13501,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 14,
-      "label": "Woche 14",
+      "matchupPeriodId": 13,
+      "label": "Woche 13",
       "throughDate": "2026-11-02",
       "cumulative": [
         {
@@ -15403,8 +14830,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 15,
-      "label": "Woche 15",
+      "matchupPeriodId": 14,
+      "label": "Woche 14",
       "throughDate": "2026-11-03",
       "cumulative": [
         {
@@ -16312,8 +15739,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 16,
-      "label": "Woche 16",
+      "matchupPeriodId": 15,
+      "label": "Woche 15",
       "throughDate": "2026-11-04",
       "cumulative": [
         {
@@ -17613,8 +17040,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 17,
-      "label": "Woche 17",
+      "matchupPeriodId": 16,
+      "label": "Woche 16",
       "throughDate": "2026-11-05",
       "cumulative": [
         {
@@ -18578,8 +18005,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 18,
-      "label": "Woche 18",
+      "matchupPeriodId": 17,
+      "label": "Woche 17",
       "throughDate": "2026-11-06",
       "cumulative": [
         {
@@ -19739,8 +19166,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 19,
-      "label": "Woche 19",
+      "matchupPeriodId": 18,
+      "label": "Woche 18",
       "throughDate": "2026-11-07",
       "cumulative": [
         {
@@ -20844,8 +20271,8 @@ const NBA_POWER_SCORE = {
       ]
     },
     {
-      "matchupPeriodId": 20,
-      "label": "Woche 20",
+      "matchupPeriodId": 19,
+      "label": "Woche 19",
       "throughDate": "2026-11-08",
       "cumulative": [
         {
@@ -21945,6 +21372,1139 @@ const NBA_POWER_SCORE = {
           "gamesPlayed": 0,
           "values": null,
           "rank": null
+        }
+      ]
+    },
+    {
+      "matchupPeriodId": 20,
+      "label": "Woche 20",
+      "throughDate": "2026-11-09",
+      "cumulative": [
+        {
+          "abbr": "ATL",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 12,
+          "values": {
+            "ortg": 111.4,
+            "drtg": 111.9,
+            "ptsPg": 118.3,
+            "oppPtsPg": 116.2,
+            "tovPg": 14.8,
+            "drebPg": 29.8
+          },
+          "rank": {
+            "ortg": 14,
+            "drtg": 17,
+            "ptsPg": 5,
+            "oppPtsPg": 21,
+            "tovPg": 14,
+            "drebPg": 27
+          }
+        },
+        {
+          "abbr": "BOS",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 115.9,
+            "drtg": 106.2,
+            "ptsPg": 115,
+            "oppPtsPg": 104.3,
+            "tovPg": 14.3,
+            "drebPg": 30.9
+          },
+          "rank": {
+            "ortg": 4,
+            "drtg": 6,
+            "ptsPg": 13,
+            "oppPtsPg": 3,
+            "tovPg": 12,
+            "drebPg": 22
+          }
+        },
+        {
+          "abbr": "BKN",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 104.7,
+            "drtg": 112.3,
+            "ptsPg": 106.7,
+            "oppPtsPg": 115.7,
+            "tovPg": 17,
+            "drebPg": 31.7
+          },
+          "rank": {
+            "ortg": 28,
+            "drtg": 18,
+            "ptsPg": 28,
+            "oppPtsPg": 20,
+            "tovPg": 27,
+            "drebPg": 18
+          }
+        },
+        {
+          "abbr": "CHA",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 100.9,
+            "drtg": 113.5,
+            "ptsPg": 98.8,
+            "oppPtsPg": 110.4,
+            "tovPg": 17.6,
+            "drebPg": 31.1
+          },
+          "rank": {
+            "ortg": 30,
+            "drtg": 22,
+            "ptsPg": 30,
+            "oppPtsPg": 10,
+            "tovPg": 29,
+            "drebPg": 21
+          }
+        },
+        {
+          "abbr": "CHI",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 9,
+          "values": {
+            "ortg": 105.2,
+            "drtg": 121.3,
+            "ptsPg": 112.7,
+            "oppPtsPg": 129.3,
+            "tovPg": 15.8,
+            "drebPg": 30.1
+          },
+          "rank": {
+            "ortg": 27,
+            "drtg": 30,
+            "ptsPg": 16,
+            "oppPtsPg": 30,
+            "tovPg": 18,
+            "drebPg": 25
+          }
+        },
+        {
+          "abbr": "CLE",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 113.6,
+            "drtg": 111.7,
+            "ptsPg": 116.5,
+            "oppPtsPg": 115,
+            "tovPg": 13.4,
+            "drebPg": 35.4
+          },
+          "rank": {
+            "ortg": 10,
+            "drtg": 16,
+            "ptsPg": 10,
+            "oppPtsPg": 18,
+            "tovPg": 6,
+            "drebPg": 4
+          }
+        },
+        {
+          "abbr": "DAL",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 113.6,
+            "drtg": 108.5,
+            "ptsPg": 114.9,
+            "oppPtsPg": 110.3,
+            "tovPg": 15.4,
+            "drebPg": 32.1
+          },
+          "rank": {
+            "ortg": 11,
+            "drtg": 10,
+            "ptsPg": 14,
+            "oppPtsPg": 9,
+            "tovPg": 17,
+            "drebPg": 12
+          }
+        },
+        {
+          "abbr": "DEN",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 9,
+          "values": {
+            "ortg": 114.7,
+            "drtg": 112.7,
+            "ptsPg": 113.6,
+            "oppPtsPg": 112.8,
+            "tovPg": 13.2,
+            "drebPg": 32.1
+          },
+          "rank": {
+            "ortg": 7,
+            "drtg": 20,
+            "ptsPg": 15,
+            "oppPtsPg": 13,
+            "tovPg": 4,
+            "drebPg": 13
+          }
+        },
+        {
+          "abbr": "DET",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 113.1,
+            "drtg": 103.5,
+            "ptsPg": 112.7,
+            "oppPtsPg": 104.6,
+            "tovPg": 13.8,
+            "drebPg": 32.9
+          },
+          "rank": {
+            "ortg": 12,
+            "drtg": 2,
+            "ptsPg": 17,
+            "oppPtsPg": 4,
+            "tovPg": 8,
+            "drebPg": 7
+          }
+        },
+        {
+          "abbr": "GSW",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 118.8,
+            "drtg": 108.8,
+            "ptsPg": 120.4,
+            "oppPtsPg": 111.2,
+            "tovPg": 15.8,
+            "drebPg": 31.8
+          },
+          "rank": {
+            "ortg": 2,
+            "drtg": 11,
+            "ptsPg": 2,
+            "oppPtsPg": 12,
+            "tovPg": 19,
+            "drebPg": 16
+          }
+        },
+        {
+          "abbr": "HOU",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 117.2,
+            "drtg": 106.8,
+            "ptsPg": 115.5,
+            "oppPtsPg": 106.4,
+            "tovPg": 14.2,
+            "drebPg": 31.5
+          },
+          "rank": {
+            "ortg": 3,
+            "drtg": 8,
+            "ptsPg": 12,
+            "oppPtsPg": 5,
+            "tovPg": 11,
+            "drebPg": 20
+          }
+        },
+        {
+          "abbr": "IND",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 108.8,
+            "drtg": 112.6,
+            "ptsPg": 111.4,
+            "oppPtsPg": 115.2,
+            "tovPg": 14.3,
+            "drebPg": 32
+          },
+          "rank": {
+            "ortg": 21,
+            "drtg": 19,
+            "ptsPg": 20,
+            "oppPtsPg": 19,
+            "tovPg": 13,
+            "drebPg": 14
+          }
+        },
+        {
+          "abbr": "LAC",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 9,
+          "values": {
+            "ortg": 108.9,
+            "drtg": 114.3,
+            "ptsPg": 112.4,
+            "oppPtsPg": 116.4,
+            "tovPg": 18.4,
+            "drebPg": 30.2
+          },
+          "rank": {
+            "ortg": 20,
+            "drtg": 23,
+            "ptsPg": 18,
+            "oppPtsPg": 23,
+            "tovPg": 30,
+            "drebPg": 24
+          }
+        },
+        {
+          "abbr": "LAL",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 12,
+          "values": {
+            "ortg": 120.5,
+            "drtg": 111.3,
+            "ptsPg": 122.1,
+            "oppPtsPg": 114.4,
+            "tovPg": 16,
+            "drebPg": 29.6
+          },
+          "rank": {
+            "ortg": 1,
+            "drtg": 14,
+            "ptsPg": 1,
+            "oppPtsPg": 17,
+            "tovPg": 22,
+            "drebPg": 28
+          }
+        },
+        {
+          "abbr": "MEM",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 114.7,
+            "drtg": 108.2,
+            "ptsPg": 117.9,
+            "oppPtsPg": 110.8,
+            "tovPg": 15.9,
+            "drebPg": 35.5
+          },
+          "rank": {
+            "ortg": 8,
+            "drtg": 9,
+            "ptsPg": 7,
+            "oppPtsPg": 11,
+            "tovPg": 21,
+            "drebPg": 3
+          }
+        },
+        {
+          "abbr": "MIA",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 109.6,
+            "drtg": 115.4,
+            "ptsPg": 115.8,
+            "oppPtsPg": 121.1,
+            "tovPg": 15,
+            "drebPg": 31.8
+          },
+          "rank": {
+            "ortg": 19,
+            "drtg": 25,
+            "ptsPg": 11,
+            "oppPtsPg": 26,
+            "tovPg": 15,
+            "drebPg": 17
+          }
+        },
+        {
+          "abbr": "MIL",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 106.5,
+            "drtg": 118.2,
+            "ptsPg": 108.4,
+            "oppPtsPg": 121.6,
+            "tovPg": 16.1,
+            "drebPg": 32.6
+          },
+          "rank": {
+            "ortg": 24,
+            "drtg": 28,
+            "ptsPg": 25,
+            "oppPtsPg": 27,
+            "tovPg": 24,
+            "drebPg": 11
+          }
+        },
+        {
+          "abbr": "MIN",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 114.6,
+            "drtg": 104.2,
+            "ptsPg": 118.1,
+            "oppPtsPg": 107,
+            "tovPg": 15.2,
+            "drebPg": 34.3
+          },
+          "rank": {
+            "ortg": 9,
+            "drtg": 3,
+            "ptsPg": 6,
+            "oppPtsPg": 6,
+            "tovPg": 16,
+            "drebPg": 5
+          }
+        },
+        {
+          "abbr": "NOP",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 111,
+            "drtg": 116,
+            "ptsPg": 117.5,
+            "oppPtsPg": 122.4,
+            "tovPg": 16,
+            "drebPg": 31.7
+          },
+          "rank": {
+            "ortg": 17,
+            "drtg": 26,
+            "ptsPg": 8,
+            "oppPtsPg": 28,
+            "tovPg": 23,
+            "drebPg": 19
+          }
+        },
+        {
+          "abbr": "NYK",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 9,
+          "values": {
+            "ortg": 111.2,
+            "drtg": 106.4,
+            "ptsPg": 109.9,
+            "oppPtsPg": 104.2,
+            "tovPg": 13.6,
+            "drebPg": 33.8
+          },
+          "rank": {
+            "ortg": 15,
+            "drtg": 7,
+            "ptsPg": 23,
+            "oppPtsPg": 1,
+            "tovPg": 7,
+            "drebPg": 6
+          }
+        },
+        {
+          "abbr": "OKC",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 111,
+            "drtg": 103.3,
+            "ptsPg": 112.2,
+            "oppPtsPg": 104.2,
+            "tovPg": 11.9,
+            "drebPg": 35.9
+          },
+          "rank": {
+            "ortg": 18,
+            "drtg": 1,
+            "ptsPg": 19,
+            "oppPtsPg": 2,
+            "tovPg": 1,
+            "drebPg": 1
+          }
+        },
+        {
+          "abbr": "ORL",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 9,
+          "values": {
+            "ortg": 105.7,
+            "drtg": 114.5,
+            "ptsPg": 107,
+            "oppPtsPg": 116.2,
+            "tovPg": 17.3,
+            "drebPg": 30.3
+          },
+          "rank": {
+            "ortg": 26,
+            "drtg": 24,
+            "ptsPg": 27,
+            "oppPtsPg": 22,
+            "tovPg": 28,
+            "drebPg": 23
+          }
+        },
+        {
+          "abbr": "PHI",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 108.6,
+            "drtg": 106,
+            "ptsPg": 111,
+            "oppPtsPg": 107.9,
+            "tovPg": 12.3,
+            "drebPg": 32.9
+          },
+          "rank": {
+            "ortg": 22,
+            "drtg": 5,
+            "ptsPg": 21,
+            "oppPtsPg": 8,
+            "tovPg": 2,
+            "drebPg": 8
+          }
+        },
+        {
+          "abbr": "PHO",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 9,
+          "values": {
+            "ortg": 111.2,
+            "drtg": 117.5,
+            "ptsPg": 110.6,
+            "oppPtsPg": 119,
+            "tovPg": 13.3,
+            "drebPg": 27.7
+          },
+          "rank": {
+            "ortg": 16,
+            "drtg": 27,
+            "ptsPg": 22,
+            "oppPtsPg": 25,
+            "tovPg": 5,
+            "drebPg": 29
+          }
+        },
+        {
+          "abbr": "POR",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 9,
+          "values": {
+            "ortg": 115.7,
+            "drtg": 111.6,
+            "ptsPg": 119.3,
+            "oppPtsPg": 113.8,
+            "tovPg": 16.3,
+            "drebPg": 32.9
+          },
+          "rank": {
+            "ortg": 6,
+            "drtg": 15,
+            "ptsPg": 3,
+            "oppPtsPg": 16,
+            "tovPg": 25,
+            "drebPg": 9
+          }
+        },
+        {
+          "abbr": "SAC",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 106.3,
+            "drtg": 119.6,
+            "ptsPg": 109.1,
+            "oppPtsPg": 122.4,
+            "tovPg": 15.8,
+            "drebPg": 30.1
+          },
+          "rank": {
+            "ortg": 25,
+            "drtg": 29,
+            "ptsPg": 24,
+            "oppPtsPg": 29,
+            "tovPg": 20,
+            "drebPg": 26
+          }
+        },
+        {
+          "abbr": "SAS",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 115.8,
+            "drtg": 105.9,
+            "ptsPg": 118.7,
+            "oppPtsPg": 107,
+            "tovPg": 12.5,
+            "drebPg": 35.7
+          },
+          "rank": {
+            "ortg": 5,
+            "drtg": 4,
+            "ptsPg": 4,
+            "oppPtsPg": 7,
+            "tovPg": 3,
+            "drebPg": 2
+          }
+        },
+        {
+          "abbr": "TOR",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 112.3,
+            "drtg": 111.1,
+            "ptsPg": 116.6,
+            "oppPtsPg": 113.3,
+            "tovPg": 13.9,
+            "drebPg": 26.6
+          },
+          "rank": {
+            "ortg": 13,
+            "drtg": 13,
+            "ptsPg": 9,
+            "oppPtsPg": 14,
+            "tovPg": 9,
+            "drebPg": 30
+          }
+        },
+        {
+          "abbr": "UTA",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 10,
+          "values": {
+            "ortg": 102.9,
+            "drtg": 113,
+            "ptsPg": 106.2,
+            "oppPtsPg": 117.9,
+            "tovPg": 16.9,
+            "drebPg": 32.8
+          },
+          "rank": {
+            "ortg": 29,
+            "drtg": 21,
+            "ptsPg": 29,
+            "oppPtsPg": 24,
+            "tovPg": 26,
+            "drebPg": 10
+          }
+        },
+        {
+          "abbr": "WAS",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 11,
+          "values": {
+            "ortg": 107.6,
+            "drtg": 111,
+            "ptsPg": 108.1,
+            "oppPtsPg": 113.4,
+            "tovPg": 13.9,
+            "drebPg": 32
+          },
+          "rank": {
+            "ortg": 23,
+            "drtg": 12,
+            "ptsPg": 26,
+            "oppPtsPg": 15,
+            "tovPg": 10,
+            "drebPg": 15
+          }
+        }
+      ],
+      "isolated": [
+        {
+          "abbr": "ATL",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 108.4,
+            "drtg": 121.4,
+            "ptsPg": 114,
+            "oppPtsPg": 124,
+            "tovPg": 19,
+            "drebPg": 28
+          },
+          "rank": {
+            "ortg": 11,
+            "drtg": 11,
+            "ptsPg": 9,
+            "oppPtsPg": 13,
+            "tovPg": 16,
+            "drebPg": 11
+          }
+        },
+        {
+          "abbr": "BOS",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "BKN",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "CHA",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 129.1,
+            "drtg": 113.2,
+            "ptsPg": 124,
+            "oppPtsPg": 112,
+            "tovPg": 13,
+            "drebPg": 32
+          },
+          "rank": {
+            "ortg": 2,
+            "drtg": 7,
+            "ptsPg": 3,
+            "oppPtsPg": 7,
+            "tovPg": 7,
+            "drebPg": 6
+          }
+        },
+        {
+          "abbr": "CHI",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "CLE",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 113.2,
+            "drtg": 129.1,
+            "ptsPg": 112,
+            "oppPtsPg": 124,
+            "tovPg": 13,
+            "drebPg": 28
+          },
+          "rank": {
+            "ortg": 10,
+            "drtg": 15,
+            "ptsPg": 10,
+            "oppPtsPg": 14,
+            "tovPg": 8,
+            "drebPg": 12
+          }
+        },
+        {
+          "abbr": "DAL",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 121.4,
+            "drtg": 114.7,
+            "ptsPg": 125,
+            "oppPtsPg": 122,
+            "tovPg": 15,
+            "drebPg": 33
+          },
+          "rank": {
+            "ortg": 5,
+            "drtg": 8,
+            "ptsPg": 2,
+            "oppPtsPg": 10,
+            "tovPg": 12,
+            "drebPg": 5
+          }
+        },
+        {
+          "abbr": "DEN",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 103.1,
+            "drtg": 117.7,
+            "ptsPg": 100,
+            "oppPtsPg": 110,
+            "tovPg": 10,
+            "drebPg": 32
+          },
+          "rank": {
+            "ortg": 14,
+            "drtg": 9,
+            "ptsPg": 14,
+            "oppPtsPg": 5,
+            "tovPg": 3,
+            "drebPg": 7
+          }
+        },
+        {
+          "abbr": "DET",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 117.7,
+            "drtg": 105.4,
+            "ptsPg": 122,
+            "oppPtsPg": 111,
+            "tovPg": 10,
+            "drebPg": 34
+          },
+          "rank": {
+            "ortg": 7,
+            "drtg": 4,
+            "ptsPg": 5,
+            "oppPtsPg": 6,
+            "tovPg": 4,
+            "drebPg": 4
+          }
+        },
+        {
+          "abbr": "GSW",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 138.9,
+            "drtg": 91,
+            "ptsPg": 138,
+            "oppPtsPg": 87,
+            "tovPg": 11,
+            "drebPg": 39
+          },
+          "rank": {
+            "ortg": 1,
+            "drtg": 1,
+            "ptsPg": 1,
+            "oppPtsPg": 1,
+            "tovPg": 6,
+            "drebPg": 2
+          }
+        },
+        {
+          "abbr": "HOU",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 117.7,
+            "drtg": 103.1,
+            "ptsPg": 110,
+            "oppPtsPg": 100,
+            "tovPg": 10,
+            "drebPg": 35
+          },
+          "rank": {
+            "ortg": 8,
+            "drtg": 3,
+            "ptsPg": 12,
+            "oppPtsPg": 3,
+            "tovPg": 5,
+            "drebPg": 3
+          }
+        },
+        {
+          "abbr": "IND",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 114.7,
+            "drtg": 121.4,
+            "ptsPg": 122,
+            "oppPtsPg": 125,
+            "tovPg": 13,
+            "drebPg": 26
+          },
+          "rank": {
+            "ortg": 9,
+            "drtg": 12,
+            "ptsPg": 6,
+            "oppPtsPg": 15,
+            "tovPg": 9,
+            "drebPg": 13
+          }
+        },
+        {
+          "abbr": "LAC",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "LAL",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 121.4,
+            "drtg": 108.4,
+            "ptsPg": 124,
+            "oppPtsPg": 114,
+            "tovPg": 15,
+            "drebPg": 32
+          },
+          "rank": {
+            "ortg": 6,
+            "drtg": 6,
+            "ptsPg": 4,
+            "oppPtsPg": 8,
+            "tovPg": 13,
+            "drebPg": 8
+          }
+        },
+        {
+          "abbr": "MEM",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 127.8,
+            "drtg": 106.8,
+            "ptsPg": 118,
+            "oppPtsPg": 102,
+            "tovPg": 17,
+            "drebPg": 32
+          },
+          "rank": {
+            "ortg": 4,
+            "drtg": 5,
+            "ptsPg": 8,
+            "oppPtsPg": 4,
+            "tovPg": 14,
+            "drebPg": 9
+          }
+        },
+        {
+          "abbr": "MIA",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "MIL",
+          "conference": "East",
+          "division": "Central",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "MIN",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "NOP",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 91,
+            "drtg": 138.9,
+            "ptsPg": 87,
+            "oppPtsPg": 138,
+            "tovPg": 13,
+            "drebPg": 23
+          },
+          "rank": {
+            "ortg": 16,
+            "drtg": 16,
+            "ptsPg": 16,
+            "oppPtsPg": 16,
+            "tovPg": 10,
+            "drebPg": 15
+          }
+        },
+        {
+          "abbr": "NYK",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "OKC",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "ORL",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "PHI",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "PHO",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 102.8,
+            "drtg": 128.4,
+            "ptsPg": 96,
+            "oppPtsPg": 122,
+            "tovPg": 7,
+            "drebPg": 24
+          },
+          "rank": {
+            "ortg": 15,
+            "drtg": 14,
+            "ptsPg": 15,
+            "oppPtsPg": 11,
+            "tovPg": 1,
+            "drebPg": 14
+          }
+        },
+        {
+          "abbr": "POR",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "SAC",
+          "conference": "West",
+          "division": "Pacific",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "SAS",
+          "conference": "West",
+          "division": "Southwest",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 128.4,
+            "drtg": 102.8,
+            "ptsPg": 122,
+            "oppPtsPg": 96,
+            "tovPg": 9,
+            "drebPg": 40
+          },
+          "rank": {
+            "ortg": 3,
+            "drtg": 2,
+            "ptsPg": 7,
+            "oppPtsPg": 2,
+            "tovPg": 2,
+            "drebPg": 1
+          }
+        },
+        {
+          "abbr": "TOR",
+          "conference": "East",
+          "division": "Atlantic",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 106.8,
+            "drtg": 127.8,
+            "ptsPg": 102,
+            "oppPtsPg": 118,
+            "tovPg": 13,
+            "drebPg": 19
+          },
+          "rank": {
+            "ortg": 12,
+            "drtg": 13,
+            "ptsPg": 13,
+            "oppPtsPg": 9,
+            "tovPg": 11,
+            "drebPg": 16
+          }
+        },
+        {
+          "abbr": "UTA",
+          "conference": "West",
+          "division": "Northwest",
+          "gamesPlayed": 0,
+          "values": null,
+          "rank": null
+        },
+        {
+          "abbr": "WAS",
+          "conference": "East",
+          "division": "Southeast",
+          "gamesPlayed": 1,
+          "values": {
+            "ortg": 105.4,
+            "drtg": 117.7,
+            "ptsPg": 111,
+            "oppPtsPg": 122,
+            "tovPg": 18,
+            "drebPg": 32
+          },
+          "rank": {
+            "ortg": 13,
+            "drtg": 10,
+            "ptsPg": 11,
+            "oppPtsPg": 12,
+            "tovPg": 15,
+            "drebPg": 10
+          }
         }
       ]
     }
