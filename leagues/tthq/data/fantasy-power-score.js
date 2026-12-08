@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-08T14:01:27.552Z",
+  "generatedAt": "2026-12-08T15:01:52.687Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 24 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -71,9 +71,9 @@ const FANTASY_POWER_SCORE = {
         "ast": 105.3,
         "stl": 27.83,
         "blk": 19.36,
-        "tpm": 40.2,
+        "tpm": 40.1,
         "to": 54.5,
-        "fgPct": 48.1,
+        "fgPct": 48,
         "ftPct": 78.9
       },
       "rank": {
@@ -135,7 +135,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 12.05,
         "tpm": 45.8,
         "to": 38.3,
-        "fgPct": 45.5,
+        "fgPct": 45.4,
         "ftPct": 78.2
       },
       "rank": {
@@ -164,9 +164,9 @@ const FANTASY_POWER_SCORE = {
         "ast": 85.5,
         "stl": 24.61,
         "blk": 13.75,
-        "tpm": 47.8,
+        "tpm": 47.9,
         "to": 45.4,
-        "fgPct": 46,
+        "fgPct": 46.1,
         "ftPct": 81.3
       },
       "rank": {
@@ -176,7 +176,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 3,
         "blk": 8,
         "tpm": 1,
-        "fgPct": 11,
+        "fgPct": 10,
         "ftPct": 1,
         "to": 11
       },
@@ -207,7 +207,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 10,
         "blk": 9,
         "tpm": 6,
-        "fgPct": 10,
+        "fgPct": 11,
         "ftPct": 2,
         "to": 4
       },
@@ -259,7 +259,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 82,
         "stl": 23.36,
         "blk": 18.97,
-        "tpm": 33.6,
+        "tpm": 33.5,
         "to": 44.2,
         "fgPct": 47.5,
         "ftPct": 75.5
@@ -323,7 +323,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 66.5,
         "stl": 22.95,
         "blk": 11.88,
-        "tpm": 31.5,
+        "tpm": 31.4,
         "to": 35.3,
         "fgPct": 47.5,
         "ftPct": 78.2
@@ -356,7 +356,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 15.27,
         "tpm": 32.9,
         "to": 37.8,
-        "fgPct": 46.9,
+        "fgPct": 47,
         "ftPct": 78
       },
       "rank": {
@@ -385,7 +385,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 88.7,
         "stl": 24.57,
         "blk": 14.01,
-        "tpm": 38.1,
+        "tpm": 38,
         "to": 44.7,
         "fgPct": 46.8,
         "ftPct": 79.1
