@@ -1,2 +1,2 @@
 // Letzter Lauf von sync-espn.js (Diagnose)
-const SYNC_STATUS = {"ok":true,"at":"2026-12-08T03:09:37.429Z","warnings":[]};
+const SYNC_STATUS = {"ok":true,"at":"2026-12-08T03:28:08.349Z","warnings":[]};
