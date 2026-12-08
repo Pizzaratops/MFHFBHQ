@@ -3368,9 +3368,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401937103",
-      line: "Miami Heat @ Indiana Pacers (11:13 - 4th)",
+      line: "Miami Heat @ Indiana Pacers (1:11 - 4th)",
       completed: false,
-      statusText: "11:13 - 4th",
+      statusText: "1:11 - 4th",
       away: {
         abbr: "MIA", name: "Miami Heat", score: null,
         players: [
@@ -3386,9 +3386,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937104",
-      line: "Charlotte Hornets @ Toronto Raptors (10:55 - 3rd)",
+      line: "Charlotte Hornets @ Toronto Raptors (2.6 - 3rd)",
       completed: false,
-      statusText: "10:55 - 3rd",
+      statusText: "2.6 - 3rd",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
@@ -3404,9 +3404,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937105",
-      line: "Brooklyn Nets @ Chicago Bulls (2:30 - 2nd)",
+      line: "Brooklyn Nets @ Chicago Bulls (9:36 - 3rd)",
       completed: false,
-      statusText: "2:30 - 2nd",
+      statusText: "9:36 - 3rd",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
@@ -3422,9 +3422,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937106",
-      line: "Golden State Warriors @ New Orleans Pelicans (5:55 - 2nd)",
+      line: "Golden State Warriors @ New Orleans Pelicans (Halftime)",
       completed: false,
-      statusText: "5:55 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
