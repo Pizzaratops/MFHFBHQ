@@ -6,6 +6,7 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 |---|---|
 | `index.html` | Das Spiel (Single-File): Traum-Tutorial, Prolog in Praetempus, Duell gegen Kade, Route 1 mit Tryouts/Rekrutieren, Entwicklungen, Burnout-Formen |
 | `soundtrack.html` | Jukebox: alle Tracks und Jingles live per Web Audio, gleiche Engine wie im Spiel |
+| `dex.html` | Ball-Dex-Neustart: alle Linien (Starter, Route 1, Legendäre) mit Rücken- und Burnout-Formen |
 | `starter.html` | Die drei Starter-Linien: Glimmzisch (Feuer, QB), Haftling (Wald, WR), Krokolino (Wasser, LB) |
 | `sprites.html` | Vergleich alte Sprites ↔ Tuxemon-Kitbash mit Football-Gear (Grundstufen) |
 

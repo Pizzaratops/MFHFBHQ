@@ -1,0 +1,55 @@
+import base64
+def u(p):return 'data:image/png;base64,'+base64.b64encode(open(p,'rb').read()).decode()
+def L(pre,keys,names,lv,typ,typ3,pos,col,region,hook,moves,base,group):
+    return dict(pre=pre,k=keys,names=names,lv=lv,typ=typ,typ3=typ3,pos=pos,col=col,region=region,hook=hook,moves=moves,base=base,group=group)
+D=[
+L('st',['glimm','qualm','pyro'],['Glimmzisch','Qualmback','Pyrothon'],['Start','Lv 16','Lv 36'],'Feuer','Feuer / Schatten','Quarterback','#f07a18','Ölfelder von Oleum · Meridian','Sein Feuer erstickt im Qualm, wenn Meridian zu schnell pumpt. Lebender Beweis für den Raubbau.',['Glutpass (Finte)','Rauchvorhang (Abwehr)'],'hissiorite-Reihe','Starter'),
+L('st',['haft','geck','velo'],['Haftling','Geckatch','Veloceiver'],['Start','Lv 16','Lv 36'],'Wald','Wald / Wind','Wide Receiver','#3e9a34','Weizenfelder von Messis · Verdant','Kommt aus der Region, deren Monster kraftlos sind, „seit wir das Spiel verloren haben“.',['Klebefang (Sprint)','Lianengriff (Abwehr)'],'anoleaf-Reihe','Starter'),
+L('st',['kroki','krokv','levia'],['Krokolino','Krokobacker','Blitzgator'],['Start','Lv 16','Lv 36'],'Wasser','Wasser / Erde','Linebacker','#2f8fd0','Vargas Heimatfluss · Aquila, von Meridian gehalten','„Er erinnert mich an zu Hause.“ Macht Vargas Verrat und Rückkehr persönlich.',['Schnappwalze (Power)','Kiefersperre (Abwehr)'],'kroki-Reihe','Starter'),
+L('w',['spaeh','kraeh','uhu'],['Spähling','Krähwacht','Uhuperb'],['Route 1','Lv 18','Lv 34'],'Wind','Wind / Licht','Safety','#7a62c0','Felder vor Messis','Krähen, die in den Weizenfeldern jeden Ball sehen. Die Endstufe kennst du schon: Uhuperb ist die Eule aus deinem Superb-Owl-Traum. Ovi wird sehr still, als er ihn sieht.',['Sturzflug (Sprint)','Ballhawk (Abwehr, Interception)'],'flacono-Reihe','Route 1'),
+L('w',['schotter','geroell','ameth'],['Schotterkatz','Geröllkater','Amethiger'],['Route 1','Lv 16','Lv 34'],'Erde','Erde / Schatten','Runningback','#8a8a9a','Geröllhänge bei Altus','Rollt sich als Kugel den Hang hinunter, praktisch ein lebender Ball. Ovi findet das gar nicht lustig. Mit Kopfband in Rot-Weiß.',['Geröllrolle (Sprint)','Kristallkralle (Abwehr)'],'rockitten-Reihe','Route 1'),
+L('w',['kiesel','glut','erz'],['Kieselkopf','Glutgranit','Erzfront'],['Route 1','Lv 20','Lv 38'],'Erde','Erde / Stahl','Offensive Lineman','#b8743a','Minen von Altus · Ferrum','Entsteht aus Gestein. Je tiefer Ferrum gräbt, desto mehr Kieselköpfe verlieren ihren Kern. Die Kristalle auf Erzfront sind genau das Erz, das Ferrum will. Tape an den Fäusten.',['Felsblock (Power)','Granitwand (Abwehr)'],'grintot-Reihe','Route 1'),
+L('w',['hopp','punt'],['Hoppkick','Hasenpunt'],['Route 1','Lv 20'],'Normal','Normal / Wind','Kicker','#9a8ab8','Wiesen von Praetempus','Wird belächelt, bis es drei Sekunden vor Schluss steht. Hasenpunt trägt den Kicking Tee auf dem Kopf. Field Goals +15 %.',['Hasenhaken (Finte)','Konterkick (Abwehr)'],'squabbit-Reihe','Route 1'),
+L('w',['igel','lasso'],['Igelball','Lassobacker'],['Route 1','Lv 22 + Bindung 70'],'Normal','Normal / Erde','Linebacker','#c42a2a','Hecken an Route 1','Ängstlich. Entwickelt sich nur, wenn es dir vertraut. Dann fängt es Ballträger mit dem Lasso-Schwanz.',['Stachelrolle (Power)','Lassotackle (Abwehr)'],'tumblequill-Reihe','Route 1'),
+L('w',['puste','zahn'],['Pusteball','Zahnlöwe'],['Route 1','Lv 18'],'Wald','Wald / Wind','Kick Returner','#d8b840','Felder von Messis','Die Pusteball-Schwärme über Messis werden dünner, seit Verdant das Land verloren hat. Der sichtbarste Beweis in Akt 1, dass Ergebnisse Monster krank machen.',['Samenflug (Sprint)','Blütenwirbel (Abwehr)'],'dandicub-Reihe','Route 1'),
+]
+LEG=[('new_solaris','Solaris','Licht','Superstar','#e8b828'),('new_eklipse','Eklipse','Schatten','Albtraum','#6a40c0')]
+cards='';groups={}
+n=1
+for d in D:
+    st=''
+    for i,(k,nm,l) in enumerate(zip(d['k'],d['names'],d['lv'])):
+        st+=f'<figure><img src="{u(f"{d["pre"]}_{k}_f.png")}"><figcaption><small>#{n:03d}</small><b>{nm}</b><span>{l}</span></figcaption></figure>'+('<div class="ar">›</div>' if i<len(d['k'])-1 else '');n+=1
+    backs=''.join(f'<img src="{u(f"{d["pre"]}_{k}_b.png")}">' for k in d['k'])
+    burn=''.join(f'<img src="{u(f"{d["pre"]}_{k}_x.png")}">' for k in d['k'])
+    groups.setdefault(d['group'],'')
+    groups[d['group']]+=f'''<section class="card" style="--c:{d['col']}"><header><h2>{d['names'][0]}-Linie</h2><p class="tag"><span class="pill">{d['typ']}</span>{d['pos']} · Endstufe {d['typ3']}</p><p class="reg">{d['region']}</p></header>
+<div class="evo">{st}</div><div class="grid"><div><p>{d['hook']}</p><p class="mv">{' · '.join(d['moves'])}</p></div><div class="side"><div class="mini">{backs}</div><div class="mini burn">{burn}</div></div></div><p class="base">Basis: {d['base']} (Tuxemon, CC BY-SA 4.0)</p></section>'''
+leg=''.join(f'<figure style="--c:{c}"><img src="{u(k+"_f.png")}"><figcaption><small>#{n+i:03d}</small><b>{nm}</b><span>{t} · {p}</span></figcaption></figure>' for i,(k,nm,t,p,c) in enumerate(LEG))
+html=f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ball-Mon · Ball-Dex</title><style>
+:root{{--bg:#0f1a30;--card:#16264a;--ink:#f2f4f8;--dim:#a2b2cc}}
+*{{box-sizing:border-box}}body{{margin:0;background:radial-gradient(circle at 50% -10%,#24407a,var(--bg) 55%);color:var(--ink);font:15px/1.55 system-ui,sans-serif;padding:22px 14px 50px}}
+main{{max-width:1040px;margin:0 auto}}h1{{font:700 30px/1.1 'Courier New',monospace;margin:0}}.lead{{color:var(--dim);max-width:780px;margin:8px 0 6px}}a{{color:#ffd166}}
+h2.sec{{font:700 15px 'Courier New',monospace;letter-spacing:2px;color:#ffd166;margin:26px 0 10px;text-transform:uppercase}}
+.card{{background:var(--card);border-radius:16px;padding:16px 18px;margin-bottom:16px;border-left:6px solid var(--c)}}
+.card header{{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline}}.card h2{{margin:0;font-size:21px}}.tag{{margin:0;color:var(--dim)}}.reg{{margin:0 0 0 auto;color:var(--dim);font-size:13px}}
+.pill{{background:var(--c);color:#fff;border-radius:99px;padding:1px 9px;font-weight:700;font-size:12.5px;margin-right:6px}}
+.evo{{display:flex;align-items:flex-end;justify-content:center;gap:4px;background:linear-gradient(#f8f4dc,#e4ecc4);border-radius:12px;padding:10px 6px 8px;margin:10px 0;flex-wrap:wrap}}
+.evo figure,.leg figure{{margin:0;text-align:center}}.evo img{{width:150px;image-rendering:pixelated;display:block}}
+figcaption{{color:#283048;font-size:12.5px;line-height:1.3}}figcaption b{{display:block;font-size:14.5px}}figcaption span{{color:#5a6478}}figcaption small{{color:#8a94a8;font-family:'Courier New',monospace}}
+.ar{{font-size:30px;color:#8a94a8;padding-bottom:55px}}
+.grid{{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}}.grid p{{margin:0 0 6px}}.mv{{color:#ffd166;font-size:13.5px}}
+.side{{display:grid;gap:4px}}.mini{{display:flex;gap:3px;background:#e8eed0;border-radius:8px;padding:3px}}.mini img{{flex:1;min-width:0;max-height:84px;object-fit:contain;image-rendering:pixelated}}.burn{{background:#3d3550}}
+.base{{color:var(--dim);font-size:11.5px;margin:8px 0 0}}
+.leg{{display:flex;gap:14px;flex-wrap:wrap}}.leg figure{{background:linear-gradient(#fff8dc,#f0e0a8);border-radius:14px;padding:10px 14px;border-bottom:5px solid var(--c)}}.leg figure:last-child{{background:linear-gradient(#3a3050,#1c1830)}}.leg figure:last-child figcaption,.leg figure:last-child b{{color:#e8e0ff}}.leg img{{width:210px;image-rendering:pixelated;display:block}}
+@media(max-width:720px){{.grid{{grid-template-columns:1fr}}.evo img{{width:100px}}.ar{{display:none}}.reg{{margin:0}}}}
+</style></head><body><main>
+<h1>BALL-DEX · NEUSTART</h1>
+<p class="lead">Alle Ballmons neu: jede Linie basiert auf einer echten Tuxemon-Entwicklungsreihe, damit die Stufen zusammenpassen, und jede Linie hängt an einer Region und ihrer Geschichte im Ledger. Starter tragen die Farben deines Teams, wilde Ballmons ihr eigenes Gear. Rechts bei jeder Linie: Rückansichten und Burnout-Formen. · <a href="./">← Spiel</a> · <a href="starter.html">Starter im Detail</a></p>
+<h2 class="sec">Starter</h2>{groups['Starter']}
+<h2 class="sec">Route 1 und Umgebung</h2>{groups['Route 1']}
+<h2 class="sec">Legendär</h2><div class="leg">{leg}</div>
+<p class="base" style="margin-top:20px">Spiegel-Duo auf derselben Basis (criniotherme). Alle Basis-Sprites: Tuxemon-Projekt, CC BY-SA 4.0. Bearbeitungen ebenfalls CC BY-SA 4.0.</p>
+</main></body></html>'''
+open('/home/claude/mfhfbhq/ballmon/dex.html','w').write(html);print(len(html),n)
