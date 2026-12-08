@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-07T22:03:26.286Z",
+  "generatedAt": "2026-12-08T00:03:30.741Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -896,7 +896,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "LAR",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 10.9,
@@ -944,7 +944,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.8,
           "last3AvgPoints": 29,
-          "projPoints": 26.6
+          "projPoints": 26.5
         },
         {
           "name": "Denver Broncos",
@@ -1220,7 +1220,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.8,
           "last3AvgPoints": 29,
-          "projPoints": 26.6
+          "projPoints": 26.5
         },
         {
           "name": "Denver Broncos",
@@ -1452,7 +1452,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.8,
           "last3AvgPoints": 10.9,
-          "projPoints": 6.8
+          "projPoints": 6.7
         },
         {
           "name": "George Kittle",
@@ -1735,7 +1735,7 @@ const STATUS_REPORT_DATA = {
           "pos": "QB",
           "nfl": "PIT",
           "isStarter": false,
-          "status": null,
+          "status": "O",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -2067,7 +2067,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "HOU",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 14.3,
           "last3AvgPoints": 14.3,
@@ -2166,8 +2166,8 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "PIT",
           "isStarter": true,
-          "status": null,
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 5.9,
           "last3AvgPoints": 5.2,
           "projPoints": 8.1
@@ -2195,7 +2195,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 1
     },
     {
       "id": "beyaz-sleeper-1312955101303824384",
@@ -2808,7 +2808,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "NE",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 4,
           "last3AvgPoints": 1.8,
@@ -3759,7 +3759,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "NE",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 4,
           "last3AvgPoints": 2.7,
@@ -4334,7 +4334,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "MIN",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
