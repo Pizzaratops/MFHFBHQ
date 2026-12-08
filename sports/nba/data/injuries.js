@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-08T06:52:07.801Z",
+  "updated": "2026-12-08T07:03:56.338Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -49,7 +49,7 @@ const NBA_INJURIES = {
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
     "Jordan Clarkson": ["NY","Out","GTD","2026-12-10","Foot",0,"2026-12-05"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
-    "Josh Giddey": ["CHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
+    "Josh Giddey": ["CHI","Day-To-Day","GTD","2026-12-10","Hamstring",0,"2026-12-08"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-16","Ankle",0,"2026-12-05"],
     "Jrue Holiday": ["POR","Day-To-Day","GTD","2026-12-10","Shoulder",0,"2026-12-06"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-11-25"],
