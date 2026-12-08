@@ -1,0 +1,14 @@
+{
+  "league": "nba",
+  "date": "2026-12-07",
+  "games": [
+    "Miami Heat 110 @ Indiana Pacers 138 (Final)",
+    "Charlotte Hornets @ Toronto Raptors (5:37 - 4th)",
+    "Brooklyn Nets @ Chicago Bulls (10:00 - 4th)",
+    "Golden State Warriors @ New Orleans Pelicans (3:32 - 3rd)"
+  ],
+  "leagueAvg": {
+    "fg": 50.9,
+    "ft": 81.8
+  }
+}
