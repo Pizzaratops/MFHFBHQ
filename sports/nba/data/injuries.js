@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-08T19:28:06.571Z",
+  "updated": "2026-12-08T19:44:16.675Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -37,7 +37,7 @@ const NBA_INJURIES = {
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamal Murray": ["DEN","Day-To-Day","GTD","2026-12-10","Ankle",0,"2026-12-07"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
-    "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-26","Knee",0,"2026-12-08"],
+    "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-23","Knee",0,"2026-12-08"],
     "Javonte Green": ["DET","Day-To-Day","GTD","2026-12-10","Groin",0,"2026-12-06"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-08"],
