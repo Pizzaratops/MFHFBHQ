@@ -416,4 +416,15 @@ const HUB_TOOLS = [
     accent: '#ffb703',
     accent2: '#fb8500',
   },
+  {
+    // Ball-Mon: Monster-Sammel-RPG im GBA-Stil mit Football-Kämpfen (seit 08.12.2026), Ordner ballmon/
+    key: 'ballmon',
+    name: 'Ball-Mon',
+    short: 'Monster-RPG mit Football-Kämpfen',
+    emoji: '🐯',
+    href: 'ballmon/',
+    chips: ['Prolog & Route 1', 'Soundtrack', 'Sprites'],
+    accent: '#f28a1a',
+    accent2: '#24326e',
+  },
 ];

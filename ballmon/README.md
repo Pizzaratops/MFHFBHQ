@@ -1,0 +1,16 @@
+# Ball-Mon
+
+Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eigen). Monster spielen Football statt zu kämpfen.
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Das Spiel (Single-File): Traum-Tutorial, Prolog in Praetempus, Duell gegen Kade, Route 1 mit Tryouts/Rekrutieren, Entwicklungen, Burnout-Formen |
+| `soundtrack.html` | Jukebox: alle Tracks und Jingles live per Web Audio, gleiche Engine wie im Spiel |
+| `sprites.html` | Vergleich alte Sprites ↔ Tuxemon-Kitbash mit Football-Gear (Grundstufen) |
+
+- Spielstand: `localStorage` unter `mfhfb:ballmon:save`, Musik an/aus unter `mfhfb:ballmon:muted`.
+- Design-Docs (Story, Städte, Entwicklungen, Soundtrack) liegen im claude.ai-Projekt „Ball-Monster-Game“.
+
+## Lizenzen
+- Figuren-Sprites und Basis der Monster-Kitbashes: [Tuxemon-Projekt](https://github.com/Tuxemon/Tuxemon), CC BY-SA 4.0. Bearbeitete Versionen stehen ebenfalls unter CC BY-SA 4.0.
+- Story, Städte, Musik, Code: eigene Werke.

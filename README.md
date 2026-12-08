@@ -38,6 +38,8 @@ ghost-screen/         Ghost Screen – Basketball-Taktikboard (eigene Seite, kei
                       teilen per Link (#/p/<Code>) oder .ghost.json-Export/Import;
                       vereins-plays.js (GS.VEREIN): Plays, die alle sehen („Unser Playbook“)
                       pixel.js: Pixel-Ansicht im Retro-Look (Umschalter „Taktik / 👾 Pixel“, gleiche Simulation)
+ballmon/              Ball-Mon – Monster-RPG im GBA-Stil mit Football-Kämpfen (eigene Seite, Kachel über HUB_TOOLS)
+                      index.html (Spiel), soundtrack.html (Jukebox), sprites.html (Sprite-Vergleich), README dort
 css/hub.css           Shell (MFHFB-Navy/Orange, Barlow Condensed, Hell/Dunkel)
 css/app.css           Basis der nativen Ansicht (Layout, Navigation, Tabellen, Karten, Charts, Teilen)
 css/nfl.css, nba.css, cbb.css, usm.css  sportspezifische Styles
