@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-08T13:02:53.262Z
+//  Stand: 2026-12-08T14:02:51.432Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -241,7 +241,7 @@ const WC_PLAYER_POOL = [
 ["06v5a","Collin Murray-Boyles","TOR","PF","PF,C,F,Flx","T"],
 ["04qrm","Collin Sexton","LAL","SG","PG,SG,G,Flx","FA"],
 ["06v5l","Cooper Flagg","DAL","SF","PG,SG,G,SF,F,Flx","T"],
-["05uip","Corey Kispert","ATL","SF","SG,G,SF,PF,F,Flx","FA"],
+["05uip","Corey Kispert","ATL","SF","SG,G,SF,PF,F,Flx","T"],
 ["06pvt","Cormac Ryan","MIL","SG","SG,G,Flx","FA"],
 ["027pf","Cory Joseph","(N/A)","PG","PG,G,Flx","FA"],
 ["06cp4","Craig Porter","CLE","PG","PG,G,Flx","FA"],
@@ -541,7 +541,7 @@ const WC_PLAYER_POOL = [
 ["0524h","Jalen Lecque","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["051pw","Jalen McDaniels","(N/A)","SF","SF,F,Flx","FA"],
 ["06ccy","Jalen Pickett","LAC","SG","PG,SG,G,Flx","FA"],
-["06cdk","Jalen Slawson","IND","SF","SF,F,Flx","T"],
+["06cdk","Jalen Slawson","IND","SF","SF,F,Flx","FA"],
 ["05qty","Jalen Smith","CHI","C","PF,C,F,Flx","T"],
 ["05uif","Jalen Suggs","ORL","PG","PG,G,Flx","T"],
 ["0621b","Jalen Williams","OKC","SG","SG,G,SF,PF,F,Flx","FA"],
@@ -1087,7 +1087,7 @@ const WC_PLAYER_POOL = [
 ["059cb","Sagaba Konate","(N/A)","SF","SF,F,Flx","FA"],
 ["07245","Saint Thomas","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["06va2","Saliou Niang","(N/A)","SF","SF,PF,F,Flx","FA"],
-["05uug","Sam Hauser","BOS","PF","SF,PF,F,Flx","FA"],
+["05uug","Sam Hauser","BOS","PF","SF,PF,F,Flx","T"],
 ["05qtb","Sam Merrill","CLE","SG","SG,G,SF,F,Flx","T"],
 ["06mop","Samson Froling","(N/A)","C","C,Flx","FA"],
 ["05ujs","Sandro Mamukelashvili","LAL","PF","PF,C,F,Flx","T"],
@@ -1112,7 +1112,7 @@ const WC_PLAYER_POOL = [
 ["05r0f","Shaq Buchanan","(N/A)","PG","PG,G,Flx","FA"],
 ["048zs","Shaquille Harrison","(N/A)","SG","SG,G,Flx","FA"],
 ["05ujm","Sharife Cooper","(N/A)","PG","PG,G,Flx","FA"],
-["06cel","Sidy Cissoko","POR","SF","SF,F,Flx","T"],
+["06cel","Sidy Cissoko","POR","SF","SF,F,Flx","FA"],
 ["059g5","Simi Shittu","(N/A)","PF","PF,C,F,Flx","FA"],
 ["062pk","Simone Fontecchio","MIA","SF","SF,PF,F,Flx","FA"],
 ["06v7z","Sion James","CHA","SG","SG,G,SF,F,Flx","FA"],
