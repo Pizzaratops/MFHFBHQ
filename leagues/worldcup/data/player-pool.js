@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-08T21:02:55.712Z
+//  Stand: 2026-12-08T22:02:55.952Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -637,7 +637,7 @@ const WC_PLAYER_POOL = [
 ["05293","John Konchar","(N/A)","SG","SG,G,Flx","FA"],
 ["0723c","John Poulakidas","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["06v8j","John Tonje","POR","SG","SG,G,Flx","FA"],
-["07apl","John Ukomadu","(N/A)","F","SF,PF,F,Flx","FA"],
+["07apl","John Ukomadu","WAS","F","SF,PF,F,Flx","FA"],
 ["0724o","Johnell Davis","(N/A)","PG","PG,SG,G,Flx","FA"],
 ["06v81","Johni Broome","MIN","PF","PF,C,F,Flx","FA"],
 ["06219","Johnny Davis","(N/A)","SG","SG,G,Flx","FA"],
