@@ -1,12 +1,12 @@
 // ============================================================
 //  TEAMS — Dizzle CBB Dynasty (Fantrax), AUTO-GENERIERT von
 //  leagues/cbb/scripts/sync-fantrax.js. IDs/Owner/Farben: TEAM_META im Script.
-//  Stand: 2026-12-08T01:02:24.635Z
+//  Stand: 2026-12-08T01:58:15.006Z
 // ============================================================
 
 const TEAMS = [
-  {"id":1,"name":"Fighting Illini","short":"ILL","owner":"MFHFB","fx":"rd1dbkucmpmwjwl2","record":"64-26-0","color":"#6c63ff","lightColor":"#4a3fd6"},
-  {"id":2,"name":"4quarters State Tech","short":"4QST","owner":"4quarters","fx":"xlebdh7lmpmwh0yn","record":"47-42-1","color":"#29b6f6","lightColor":"#2a7ab8"},
+  {"id":1,"name":"Fighting Illini","short":"ILL","owner":"MFHFB","fx":"rd1dbkucmpmwjwl2","record":"65-25-0","color":"#6c63ff","lightColor":"#4a3fd6"},
+  {"id":2,"name":"4quarters State Tech","short":"4QST","owner":"4quarters","fx":"xlebdh7lmpmwh0yn","record":"46-43-1","color":"#29b6f6","lightColor":"#2a7ab8"},
   {"id":3,"name":"Angle - Andrew","short":"AA","owner":"Andrew","fx":"o1iib0kdmpmwh0yn","record":"39-50-1","color":"#4caf81","lightColor":"#2d7a50"},
   {"id":4,"name":"Aotearoa University","short":"AOU","owner":"Blades","fx":"ssffphy2mpmwh0yn","record":"35-52-3","color":"#f5c842","lightColor":"#9a6e10"},
   {"id":5,"name":"Dan","short":"Dan","owner":"Dan","fx":"0mi1944ympmwh0yn","record":"35-54-1","color":"#ef5350","lightColor":"#a83030"},
