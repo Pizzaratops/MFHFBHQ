@@ -1,0 +1,18 @@
+from PIL import Image
+import base64,io,json
+KB='/tmp/kb/';TUX='/tmp/tux/mods/tuxemon/gfx/sprites/battle/'
+ROWS=[('glimm','st','hissiorite'),('haft','st','anoleaf'),('kroki','st','kroki'),('solaris','new','criniotherme'),('eklipse','new','criniotherme'),
+('spaeh','w','flacono'),('schotter','w','rockitten'),('kiesel','w','grintot'),('hopp','w','squabbit'),('igel','w','tumblequill'),('puste','w','dandicub'),
+('qualm','st','cobarett'),('pyro','st','pythonova'),('geck','st','gectile'),('velo','st','velocitile'),('krokv','st','krokivip'),('levia','st','leviadile'),
+('kraeh','w','corvix'),('uhu','w','gryfix'),('geroell','w','rockat'),('ameth','w','jemuar'),('glut','w','grinflare'),('erz','w','grintrock'),('punt','w','rabbitosaur'),('lasso','w','tumbledillo'),('zahn','w','dandylion')]
+A=Image.new('RGBA',(176,64*len(ROWS)),(0,0,0,0))
+for i,(k,pre,tux) in enumerate(ROWS):
+    f=Image.open(f'{KB}{pre}_{k}_f.png');b=Image.open(f'{KB}{pre}_{k}_b.png')
+    sh=Image.open(TUX+tux+'-sheet.png').convert('RGBA')
+    A.paste(f,(0,i*64));A.paste(b,(64,i*64));A.paste(sh.crop((0,64,48,88)),(128,i*64))
+A.save('atlas.png',optimize=True)
+bio=io.BytesIO();A.save(bio,'PNG',optimize=True);uri='data:image/png;base64,'+base64.b64encode(bio.getvalue()).decode()
+print('atlas bytes',len(bio.getvalue()))
+keys=[r[0] for r in ROWS]
+js=open('dex_tpl.js').read().replace('__ATLAS__',uri).replace('__KEYS__',json.dumps(keys))
+open('dexblock.js','w').write(js)
