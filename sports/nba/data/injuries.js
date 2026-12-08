@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-08T16:01:13.762Z",
+  "updated": "2026-12-08T18:00:25.841Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -20,7 +20,7 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Dalton Knecht": ["NY","Day-To-Day","GTD","2026-12-08","Knee",0,"2026-12-07"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-10","Calf",0,"2026-12-05"],
-    "Dean Wade": ["PHI","Out","GTD","2026-12-10","Illness",0,"2026-12-07"],
+    "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
     "Deandre Ayton": ["WSH","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-07"],
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-10","Not Injury Related",0,"2026-12-06"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
@@ -40,7 +40,7 @@ const NBA_INJURIES = {
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-14","Knee",0,"2026-10-27"],
     "Javonte Green": ["DET","Day-To-Day","GTD","2026-12-10","Groin",0,"2026-12-06"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
-    "Jaylen Brown": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
+    "Jaylen Brown": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-08"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
     "Jaylin Williams": ["OKC","Out","GTD","2026-12-10","Back",0,"2026-12-01"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-08","Calf",0,"2026-12-07"],
@@ -91,7 +91,7 @@ const NBA_INJURIES = {
     "Tobias Harris": ["SA","Out","OUT","2026-12-13","Calf",0,"2026-12-07"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
-    "Ty Jerome": ["MEM","Day-To-Day","GTD","2026-12-08","Hamstring",0,"2026-12-07"],
+    "Ty Jerome": ["MEM","Out","OUT","2026-12-11","Hamstring",0,"2026-12-08"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Out","GTD","2026-12-10","Ankle",0,"2026-12-05"],
     "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-10","Toe",0,"2026-12-04"],
