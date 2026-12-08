@@ -7706,7 +7706,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-07": {
-      games: ["Miami Heat 110 @ Indiana Pacers 138 (Final)","Charlotte Hornets @ Toronto Raptors (3:30 - 4th)","Brooklyn Nets @ Chicago Bulls (7:19 - 4th)","Golden State Warriors @ New Orleans Pelicans (1:29 - 3rd)"],
+      games: ["Miami Heat 110 @ Indiana Pacers 138 (Final)","Charlotte Hornets @ Toronto Raptors (19.2 - 4th)","Brooklyn Nets @ Chicago Bulls (3:35 - 4th)","Golden State Warriors @ New Orleans Pelicans (11:57 - 4th)"],
       leagueAvg: { fg: 50.9, ft: 81.8 },
       players: [
         { rank: 1, name: "Tyrese Haliburton", team: "IND", min: 21, pts: 33, reb: 3, ast: 4, stl: 1, blk: 1, to: 2, tpm: 6, fgPct: 73.3, ftPct: 100, composite: 11.72, zScores: { pts: 2.966, reb: -0.078, ast: 0.617, stl: 0.585, blk: 1.333, tpm: 3.283, fgImpact: 2.614, ftImpact: 1.285, to: -0.882 } },

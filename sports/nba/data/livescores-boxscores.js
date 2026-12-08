@@ -3409,9 +3409,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937104",
-      line: "Charlotte Hornets @ Toronto Raptors (3:30 - 4th)",
+      line: "Charlotte Hornets @ Toronto Raptors (19.2 - 4th)",
       completed: false,
-      statusText: "3:30 - 4th",
+      statusText: "19.2 - 4th",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
@@ -3427,9 +3427,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937105",
-      line: "Brooklyn Nets @ Chicago Bulls (7:19 - 4th)",
+      line: "Brooklyn Nets @ Chicago Bulls (3:35 - 4th)",
       completed: false,
-      statusText: "7:19 - 4th",
+      statusText: "3:35 - 4th",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
@@ -3445,9 +3445,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937106",
-      line: "Golden State Warriors @ New Orleans Pelicans (1:29 - 3rd)",
+      line: "Golden State Warriors @ New Orleans Pelicans (11:57 - 4th)",
       completed: false,
-      statusText: "1:29 - 3rd",
+      statusText: "11:57 - 4th",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
