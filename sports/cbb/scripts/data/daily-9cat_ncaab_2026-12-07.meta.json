@@ -2,18 +2,18 @@
   "league": "ncaab",
   "date": "2026-12-07",
   "games": [
-    "William & Mary Tribe @ Ole Miss Rebels (7:28 - 2nd)",
-    "Alabama State Hornets @ Oklahoma Sooners (Halftime)",
     "Indiana Hoosiers 91 @ Iowa Hawkeyes 71 (Final)",
+    "William & Mary Tribe 72 @ Ole Miss Rebels 93 (Final)",
     "Pennsylvania Quakers 82 @ Lafayette Leopards 75 (Final)",
     "NJIT Highlanders 33 @ Seton Hall Pirates 70 (Final)",
     "North Carolina Central Eagles 63 @ VCU Rams 93 (Final)",
     "Fairleigh Dickinson Knights 88 @ Fordham Rams 89 (Final)",
     "Alabama A&M Bulldogs 57 @ Mississippi State Bulldogs 89 (Final)",
-    "Florida Gulf Coast Eagles 69 @ Loyola Marymount Lions 73 (Final)"
+    "Florida Gulf Coast Eagles 69 @ Loyola Marymount Lions 73 (Final)",
+    "Alabama State Hornets 45 @ Oklahoma Sooners 86 (Final)"
   ],
   "leagueAvg": {
-    "fg": 48.8,
-    "ft": 69.6
+    "fg": 49.5,
+    "ft": 71.8
   }
 }
