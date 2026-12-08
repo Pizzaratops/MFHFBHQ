@@ -1,0 +1,42 @@
+{
+  "league": "nba",
+  "date": "2026-12-08",
+  "games": [
+    {
+      "id": "401937079",
+      "line": "Boston Celtics @ Atlanta Hawks (12/8 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/8 - 7:00 PM EST",
+      "away": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401937080",
+      "line": "San Antonio Spurs @ Memphis Grizzlies (12/8 - 9:30 PM EST)",
+      "completed": false,
+      "statusText": "12/8 - 9:30 PM EST",
+      "away": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MEM",
+        "name": "Memphis Grizzlies",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
