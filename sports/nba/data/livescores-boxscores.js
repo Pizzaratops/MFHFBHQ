@@ -3486,9 +3486,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937106",
-      line: "Golden State Warriors @ New Orleans Pelicans (4:23 - 4th)",
+      line: "Golden State Warriors @ New Orleans Pelicans (0.1 - 4th)",
       completed: false,
-      statusText: "4:23 - 4th",
+      statusText: "0.1 - 4th",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
