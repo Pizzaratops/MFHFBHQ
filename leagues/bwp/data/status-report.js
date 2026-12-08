@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-08T08:03:29.998Z",
+  "generatedAt": "2026-12-08T10:03:28.901Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -530,7 +530,7 @@ const STATUS_REPORT_DATA = {
           "name": "Josh Cameron",
           "pos": "WR",
           "nfl": "JAX",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 3.5,
@@ -563,7 +563,7 @@ const STATUS_REPORT_DATA = {
           "name": "Zay Flowers",
           "pos": "WR",
           "nfl": "BAL",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 0,
@@ -735,7 +735,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.9
+          "projPoints": 17.8
         },
         {
           "name": "Brock Bowers",
@@ -944,7 +944,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 16,
-          "projPoints": 23.5
+          "projPoints": 23.6
         },
         {
           "name": "Denver Broncos",
@@ -1000,7 +1000,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.9
+          "projPoints": 17.8
         },
         {
           "name": "Blake Corum",
@@ -1198,7 +1198,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.9,
           "last3AvgPoints": 13.7,
-          "projPoints": 13.6
+          "projPoints": 13.7
         },
         {
           "name": "Breece Hall",
@@ -1220,7 +1220,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 16,
-          "projPoints": 23.5
+          "projPoints": 23.6
         },
         {
           "name": "Denver Broncos",
@@ -1651,7 +1651,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2,
           "last3AvgPoints": 13,
-          "projPoints": 13.1
+          "projPoints": 13.2
         },
         {
           "name": "Woody Marks",
@@ -1684,7 +1684,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.9,
           "last3AvgPoints": 11.7,
-          "projPoints": 12.2
+          "projPoints": 12.3
         },
         {
           "name": "TreVeyon Henderson",
@@ -1971,7 +1971,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.5,
           "last3AvgPoints": 11.8,
-          "projPoints": 15.9
+          "projPoints": 15.8
         },
         {
           "name": "Garrett Wilson",
@@ -1993,7 +1993,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20.2,
           "last3AvgPoints": 19.1,
-          "projPoints": 18.7
+          "projPoints": 18.9
         },
         {
           "name": "Tucker Kraft",
@@ -2082,7 +2082,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.5,
           "last3AvgPoints": 11.1,
-          "projPoints": 10.9
+          "projPoints": 11
         },
         {
           "name": "Omarion Hampton",
@@ -2210,7 +2210,7 @@ const STATUS_REPORT_DATA = {
           "name": "Bo Nix",
           "pos": "QB",
           "nfl": "DEN",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 22.4,
@@ -2331,7 +2331,7 @@ const STATUS_REPORT_DATA = {
           "name": "David Montgomery",
           "pos": "RB",
           "nfl": "HOU",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 7.9,
@@ -2342,7 +2342,7 @@ const STATUS_REPORT_DATA = {
           "name": "CeeDee Lamb",
           "pos": "WR",
           "nfl": "DAL",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 20.9,
@@ -2353,7 +2353,7 @@ const STATUS_REPORT_DATA = {
           "name": "Justin Herbert",
           "pos": "QB",
           "nfl": "LAC",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 7,
@@ -2514,7 +2514,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2,
           "last3AvgPoints": 13,
-          "projPoints": 13.1
+          "projPoints": 13.2
         },
         {
           "name": "Pat Bryant",
@@ -3741,7 +3741,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.9,
           "last3AvgPoints": 13.7,
-          "projPoints": 13.6
+          "projPoints": 13.7
         },
         {
           "name": "Jahmyr Gibbs",
@@ -3875,7 +3875,7 @@ const STATUS_REPORT_DATA = {
           "flag": true,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.9
+          "projPoints": 17.8
         },
         {
           "name": "Blake Corum",
@@ -4051,7 +4051,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.9,
           "last3AvgPoints": 13.7,
-          "projPoints": 13.6
+          "projPoints": 13.7
         },
         {
           "name": "Jameson Williams",
@@ -4173,7 +4173,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 9.4,
-          "projPoints": 12.6
+          "projPoints": 12.5
         },
         {
           "name": "Ka'imi Fairbairn",
@@ -4294,7 +4294,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 11,
-          "projPoints": 9.6
+          "projPoints": 9.5
         },
         {
           "name": "Malik Willis",
