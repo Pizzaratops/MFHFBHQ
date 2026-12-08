@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-08T02:54:27.811Z",
+ "updated": "2026-12-08T04:57:19.371Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -93,24 +93,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Jalen Smith": [
-   {
-    "mate": "Caleb Wilson",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-13",
-    "with": {
-     "g": 10,
-     "min": 23.9,
-     "fpg": 22.3
-    },
-    "without": {
-     "g": 8,
-     "min": 28.4,
-     "fpg": 25.4
-    }
-   }
-  ],
   "Matas Buzelis": [
    {
     "mate": "Caleb Wilson",
@@ -123,9 +105,27 @@ const USM_ROLES = {
      "fpg": 14.1
     },
     "without": {
-     "g": 11,
-     "min": 31,
-     "fpg": 23.5
+     "g": 12,
+     "min": 30.2,
+     "fpg": 22.4
+    }
+   }
+  ],
+  "Tre Jones": [
+   {
+    "mate": "Caleb Wilson",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-13",
+    "with": {
+     "g": 10,
+     "min": 18.7,
+     "fpg": 15.3
+    },
+    "without": {
+     "g": 12,
+     "min": 21.8,
+     "fpg": 21.3
     }
    }
   ],
@@ -141,9 +141,9 @@ const USM_ROLES = {
      "fpg": 7.3
     },
     "without": {
-     "g": 11,
-     "min": 29.7,
-     "fpg": 15
+     "g": 12,
+     "min": 28.8,
+     "fpg": 14.3
     }
    }
   ],
@@ -159,9 +159,9 @@ const USM_ROLES = {
      "fpg": 4.1
     },
     "without": {
-     "g": 6,
-     "min": 15.5,
-     "fpg": 9.5
+     "g": 7,
+     "min": 15,
+     "fpg": 9.1
     }
    }
   ],
@@ -177,9 +177,9 @@ const USM_ROLES = {
      "fpg": 7.8
     },
     "without": {
-     "g": 11,
-     "min": 25.4,
-     "fpg": 19.6
+     "g": 12,
+     "min": 24.6,
+     "fpg": 18.8
     }
    }
   ],
@@ -195,9 +195,9 @@ const USM_ROLES = {
      "fpg": 5.4
     },
     "without": {
-     "g": 7,
-     "min": 17.9,
-     "fpg": 10.4
+     "g": 8,
+     "min": 17.1,
+     "fpg": 10.1
     }
    }
   ],
@@ -213,9 +213,9 @@ const USM_ROLES = {
      "fpg": 14.3
     },
     "without": {
-     "g": 11,
+     "g": 12,
      "min": 18.5,
-     "fpg": 8.8
+     "fpg": 8.4
     }
    }
   ],
@@ -813,9 +813,9 @@ const USM_ROLES = {
      "fpg": 20.8
     },
     "without": {
-     "g": 6,
-     "min": 27,
-     "fpg": 27.3
+     "g": 7,
+     "min": 27.1,
+     "fpg": 26.1
     }
    }
   ],
@@ -831,9 +831,9 @@ const USM_ROLES = {
      "fpg": 11
     },
     "without": {
-     "g": 6,
-     "min": 24.3,
-     "fpg": 14.9
+     "g": 7,
+     "min": 24.7,
+     "fpg": 14.4
     }
    }
   ],
@@ -849,9 +849,9 @@ const USM_ROLES = {
      "fpg": 12.5
     },
     "without": {
-     "g": 6,
-     "min": 27.2,
-     "fpg": 17.9
+     "g": 7,
+     "min": 27.4,
+     "fpg": 17.6
     }
    }
   ],
@@ -867,9 +867,9 @@ const USM_ROLES = {
      "fpg": 4.4
     },
     "without": {
-     "g": 3,
-     "min": 4,
-     "fpg": 1.2
+     "g": 4,
+     "min": 4.3,
+     "fpg": 1.4
     }
    }
   ],
@@ -1055,37 +1055,91 @@ const USM_ROLES = {
   ],
   "Larry Nance Jr.": [
    {
-    "mate": "T.J. McConnell",
+    "mate": "Tyrese Haliburton",
     "kind": "back",
     "status": null,
     "ret": null,
     "with": {
      "g": 18,
-     "min": 13.2,
+     "min": 13.7,
      "fpg": 8.3
     },
     "without": {
-     "g": 3,
-     "min": 6.7,
-     "fpg": 3.5
+     "g": 4,
+     "min": 7.5,
+     "fpg": 5.3
     }
    }
   ],
   "Jalen Slawson": [
    {
-    "mate": "T.J. McConnell",
+    "mate": "Tyrese Haliburton",
     "kind": "back",
     "status": null,
     "ret": null,
     "with": {
      "g": 16,
-     "min": 13.9,
-     "fpg": 9.7
+     "min": 13.4,
+     "fpg": 9.6
+    },
+    "without": {
+     "g": 4,
+     "min": 16.5,
+     "fpg": 15
+    }
+   }
+  ],
+  "Zion Williamson": [
+   {
+    "mate": "Jalen Green",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 17,
+     "min": 32.4,
+     "fpg": 29.3
+    },
+    "without": {
+     "g": 4,
+     "min": 36,
+     "fpg": 33.3
+    }
+   }
+  ],
+  "Karlo Matkovic": [
+   {
+    "mate": "Jalen Green",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 17,
+     "min": 17.2,
+     "fpg": 9.5
     },
     "without": {
      "g": 3,
-     "min": 17.7,
-     "fpg": 18.5
+     "min": 9,
+     "fpg": 4.8
+    }
+   }
+  ],
+  "Bryce McGowens": [
+   {
+    "mate": "Jalen Green",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 8,
+     "min": 11.1,
+     "fpg": 6.8
+    },
+    "without": {
+     "g": 4,
+     "min": 20.5,
+     "fpg": 16.1
     }
    }
   ],
@@ -1356,6 +1410,42 @@ const USM_ROLES = {
      "g": 3,
      "min": 34,
      "fpg": 17.3
+    }
+   }
+  ],
+  "Will Richard": [
+   {
+    "mate": "Stephen Curry",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 17,
+     "min": 19,
+     "fpg": 9.4
+    },
+    "without": {
+     "g": 4,
+     "min": 15,
+     "fpg": 6.3
+    }
+   }
+  ],
+  "De'Anthony Melton": [
+   {
+    "mate": "Stephen Curry",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 18,
+     "min": 22.3,
+     "fpg": 14.4
+    },
+    "without": {
+     "g": 4,
+     "min": 27,
+     "fpg": 23
     }
    }
   ]
