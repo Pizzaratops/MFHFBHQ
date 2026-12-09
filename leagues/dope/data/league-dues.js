@@ -37,8 +37,9 @@ const LEAGUE_DUES_PAID = [
   { team: "teambeermode", year: 2028 },
   // dseinn: bis einschl. 2028
   { team: "dseinn", year: 2028 },
-  // South Steglitz Sharknados (Luca): 2028 bezahlt (überwiesen 06.10.2026, gemeldet 09.12.2026)
+  // South Steglitz Sharknados (Luca): bis einschl. 2029 (2028 überwiesen 06.10.2026, 2029 gemeldet 09.12.2026)
   { team: "dickvanhurik", year: 2028 },
+  { team: "dickvanhurik", year: 2029 },
   // 2027: alle ausser SvenNYG, AmericanWildfireGrizzlies, AngryDucks
   { team: "dickvanhurik", year: 2027 },
   { team: "teambeermode", year: 2027 },
