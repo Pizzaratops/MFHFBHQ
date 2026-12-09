@@ -25,7 +25,7 @@ def hopp():
         h,s,v=hsv(p)
         if s<.12:return rgb(275,.08+.06*(1-v),v*0.98)   # warmes Lila-Grau
     f,b=tint(f,fx),tint(b,fx)
-    football(f,7,33)
+    football(f,7,33);football(b,3,40)
     eyeblack(f,[(20,24),(21,24)]);eyeblack(f,[(26,24),(27,24)])
     return edge_outline(f,.5),edge_outline(b,.5)
 
