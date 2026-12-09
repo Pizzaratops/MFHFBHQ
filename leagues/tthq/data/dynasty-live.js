@@ -88,7 +88,7 @@ const DYNASTY_LIVE = [
   { name: "Nikola Vučević", baseRank: 253, liveRank: 281, delta: -28, games: 18, expRank: 132, seasonRank: 276, shift: -0.1, source: "season" },
   { name: "Tristan Da Silva", baseRank: 259, liveRank: 228, delta: 31, games: 19, expRank: 204, seasonRank: 98, shift: 0.13, source: "season" },
   { name: "Luke Kornet", baseRank: 265, liveRank: 292, delta: -27, games: 24, expRank: 131, seasonRank: 237, shift: -0.1, source: "season" },
-  { name: "Ryan Conwell", baseRank: 269, liveRank: 244, delta: 25, games: 20, expRank: 335, seasonRank: 212, shift: 0.1, source: "season" },
+  { name: "Ryan Conwell", baseRank: 269, liveRank: 244, delta: 25, games: 20, expRank: 335, seasonRank: 213, shift: 0.1, source: "season" },
   { name: "Trevon Brazile", baseRank: 287, liveRank: 265, delta: 22, games: 21, expRank: 333, seasonRank: 218, shift: 0.08, source: "season" },
   { name: "Jaxson Hayes", baseRank: 311, liveRank: 279, delta: 32, games: 20, expRank: 188, seasonRank: 90, shift: 0.11, source: "season" },
   { name: "Ziaire Williams", baseRank: 342, liveRank: 311, delta: 31, games: 20, expRank: 223, seasonRank: 131, shift: 0.1, source: "season" },
