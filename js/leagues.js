@@ -259,8 +259,10 @@ const LEAGUES = [
     ],
     // Randnotizen an Teams (Team-Kachel + Team-Seite), Schlüssel = Team-ID aus data/teams.js
     teamNotes: {
-      lovethecheesehead: [{ icon: '🤝', short: 'Wette: 1st 2031', text: 'Wette mit den South Steglitz Sharknados (Luca): Pat ist 2027 besser als Luca (Endplatzierung inkl. Playoffs). Einsatz: 1st 2031, der Verlierer gibt seinen ab. Details unter Regeln & Erklärung.', page: 'erklaerung' }],
-      dickvanhurik: [{ icon: '🤝', short: 'Wette: 1st 2031', text: 'Wette mit den San José Salamancas (Pat): Pat ist 2027 besser als Luca (Endplatzierung inkl. Playoffs). Einsatz: 1st 2031, der Verlierer gibt seinen ab. Details unter Regeln & Erklärung.', page: 'erklaerung' }],
+      lovethecheesehead: [{ icon: '⏳', short: 'Trade nach den Playoffs: Sampson', text: 'Vereinbarter Trade mit den South Steglitz Sharknados (Luca), wird erst nach den Playoffs 2026 ausgeführt, damit Dylan Sampson mit den Sharknados noch um den Titel spielen kann (mit beiden Managements so besprochen). Salamancas bekommen Dylan Sampson (RB, CLE), Sharknados bekommen den 2029 3rd der Salamancas und den 2027 2nd via GiantMarv. Beitrag: Pick-Trade bis 2029 → beide zahlen bis einschl. 2029.', page: 'tradehistory' },
+        { icon: '🤝', short: 'Wette: 1st 2031', text: 'Wette mit den South Steglitz Sharknados (Luca): Pat ist 2027 besser als Luca (Endplatzierung inkl. Playoffs). Einsatz: 1st 2031, der Verlierer gibt seinen ab. Details unter Regeln & Erklärung.', page: 'erklaerung' }],
+      dickvanhurik: [{ icon: '⏳', short: 'Trade nach den Playoffs: Sampson', text: 'Vereinbarter Trade mit den San José Salamancas (Pat), wird erst nach den Playoffs 2026 ausgeführt, damit Dylan Sampson mit den Sharknados noch um den Titel spielen kann (mit beiden Managements so besprochen). Sharknados geben Dylan Sampson (RB, CLE) ab und bekommen den 2029 3rd der Salamancas und den 2027 2nd via GiantMarv. Beitrag: Pick-Trade bis 2029 → beide zahlen bis einschl. 2029.', page: 'tradehistory' },
+        { icon: '🤝', short: 'Wette: 1st 2031', text: 'Wette mit den San José Salamancas (Pat): Pat ist 2027 besser als Luca (Endplatzierung inkl. Playoffs). Einsatz: 1st 2031, der Verlierer gibt seinen ab. Details unter Regeln & Erklärung.', page: 'erklaerung' }],
     },
     legacyUrl: 'https://pizzaratops.github.io/Dynasty-Of-Pretend-Experts/?legacy=1',
     repo: 'Dynasty-Of-Pretend-Experts',
