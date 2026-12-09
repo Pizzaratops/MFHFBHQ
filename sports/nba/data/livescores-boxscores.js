@@ -3139,9 +3139,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401937079",
-      line: "Boston Celtics @ Atlanta Hawks (7:51 - 1st)",
+      line: "Boston Celtics @ Atlanta Hawks (47.2 - 1st)",
       completed: false,
-      statusText: "7:51 - 1st",
+      statusText: "47.2 - 1st",
       away: {
         abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
