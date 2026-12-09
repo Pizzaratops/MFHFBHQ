@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-09T13:02:55.433Z
+//  Stand: 2026-12-09T14:02:53.971Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -604,7 +604,7 @@ const WC_PLAYER_POOL = [
 ["076ur","Jaylin Sellers","CHI","PG","PG,G,Flx","FA"],
 ["06ps6","Jaylin Williams","(N/A)","F","SF,PF,F,Flx","FA"],
 ["0621x","Jaylin Williams","OKC","PF","PF,C,F,Flx","FA"],
-["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","T"],
+["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","WW"],
 ["073rx","Jayson Kent","POR","SF","SF,F,Flx","FA"],
 ["03xmv","Jayson Tatum","BOS","PF","SF,PF,F,Flx","T"],
 ["06hi9","Jazian Gortman","(N/A)","PG","PG,G,Flx","FA"],
@@ -741,7 +741,7 @@ const WC_PLAYER_POOL = [
 ["06221","Kennedy Chandler","(N/A)","PG","PG,G,Flx","FA"],
 ["06235","Kenneth Lofton","(N/A)","PF","PF,F,Flx","FA"],
 ["059cn","Kenny Wooten","(N/A)","PF","PF,F,Flx","FA"],
-["04t8w","Kenrich Williams","OKC","PF","PF,F,Flx","T"],
+["04t8w","Kenrich Williams","OKC","PF","PF,F,Flx","FA"],
 ["031lv","Kentavious Caldwell-Pope","PHI","SG","SG,G,SF,F,Flx","FA"],
 ["05qym","Kenyon Martin","(N/A)","SF","SF,F,Flx","FA"],
 ["0623m","Keon Ellis","BKN","SG","PG,SG,G,Flx","FA"],
