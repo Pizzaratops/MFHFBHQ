@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-09T02:29:35.516Z",
+  "updated": "2026-12-09T03:39:32.526Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -25,6 +25,7 @@ const NBA_INJURIES = {
     "Dejounte Murray": ["PHX","Out","GTD","2026-12-10","Not Injury Related",0,"2026-12-08"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
+    "Dylan Harper": ["SA","Day-To-Day","GTD","2026-12-08","Ankle",0,"2026-12-09"],
     "Evan Mobley": ["CLE","Out","GTD","2026-12-10","Toe",0,"2026-11-30"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-10","Knee",0,"2026-12-08"],
