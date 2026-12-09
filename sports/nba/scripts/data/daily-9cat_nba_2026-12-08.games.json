@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401937079",
-      "line": "Boston Celtics @ Atlanta Hawks (Halftime)",
+      "line": "Boston Celtics @ Atlanta Hawks (4:16 - 3rd)",
       "completed": false,
-      "statusText": "Halftime",
+      "statusText": "4:16 - 3rd",
       "away": {
         "abbr": "BOS",
         "name": "Boston Celtics",
