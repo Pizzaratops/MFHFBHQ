@@ -44,11 +44,14 @@ const EVOS=[
  ['Hasenpunt','Hoppkick',1,'Normal/Wind','Kicker','Hasenhaken','finte','Konterkick','punt','balanciert den Kicking Tee auf dem Kopf.'],
  ['Lassobacker','Igelball',1,'Normal/Erde','Linebacker','Stachelrolle','power','Lassotackle','lasso','wirft den Lasso-Schwanz nach einem Blatt. Treffer.'],
  ['Zahnlöwe','Pusteball',1,'Wald/Wind','Returner','Löwensprint','sprint','Blütenwirbel','zahn','dreht die Blüte zur Sonne.']];
-EVOS.forEach(([name,base,stage,type,pos,osp,okind,dsp,key,happy])=>{
+function addEvo([name,base,stage,type,pos,osp,okind,dsp,key,happy]){
   const b=STARTERS[sidOf(base)],m=stage===1?1.15:1.3225,st={k:Math.round(b.st.k*m),t:Math.round(b.st.t*m),a:Math.round(b.st.a*m),hp:Math.round(b.st.hp*m)};
   STARTERS.push({name,type,pos,st,offSp:osp,offKind:okind,defSp:dsp,happy,cr:.3,col:'#888',cv:sprFrom(key)});
-  STARTERS.push({name:name+' (Burnout)',type,pos,st:{k:Math.round(st.k*1.2),t:Math.round(st.t*1.2),a:st.a,hp:Math.round(st.hp*.85)},offSp:osp+' X',offKind:okind,defSp:dsp,burnout:true,happy:'starrt ins Leere. Die Augen glühen rot.',cr:.2,col:'#555',cv:sprFrom(key,true)});
-});
-const EVO={'Glimmzisch':['Qualmback',16],'Qualmback':['Pyrothon',36],'Haftling':['Geckatch',16],'Geckatch':['Veloceiver',36],'Krokolino':['Krokobacker',16],'Krokobacker':['Blitzgator',36],'Spähling':['Krähwacht',18],'Krähwacht':['Uhuperb',34],'Schotterkatz':['Geröllkater',16],'Geröllkater':['Amethiger',34],'Kieselkopf':['Glutgranit',20],'Glutgranit':['Erzfront',38],'Hoppkick':['Hasenpunt',20],'Igelball':['Lassobacker',22,70],'Pusteball':['Zahnlöwe',18]};
+  STARTERS.push({name:name+' (Burnout)',type,pos,st:{k:Math.round(st.k*1.2),t:Math.round(st.t*1.2),a:st.a,hp:Math.round(st.hp*.85)},offSp:osp+' X',offKind:okind,defSp:dsp,burnout:true,happy:'starrt ins Leere. Die Augen glühen rot.',cr:.2,col:'#555',cv:sprFrom(key,true)});}
+EVOS.forEach(addEvo);
+/* Neuzugänge ab v14 (hinten angehängt, damit gespeicherte IDs gleich bleiben) */
+[{k:'gams',name:'Flockzicke',type:'Wind',pos:'Fullback',st:{k:60,t:46,a:48,hp:92},offSp:'Bockstoß',offKind:'power',defSp:'Hornwall',cr:.45,happy:'stupst dich mit der Stirn an. Das Stirnband verrutscht.'}].forEach(w=>{D(w);w.col='#888';STARTERS.push(w)});
+[['Gipfelbock','Flockzicke',1,'Wind/Erde','Fullback','Gipfelstoß','power','Hornwall','gipfel','stellt sich breitbeinig in den Wind.']].forEach(addEvo);
+const EVO={'Glimmzisch':['Qualmback',16],'Qualmback':['Pyrothon',36],'Haftling':['Geckatch',16],'Geckatch':['Veloceiver',36],'Krokolino':['Krokobacker',16],'Krokobacker':['Blitzgator',36],'Spähling':['Krähwacht',18],'Krähwacht':['Uhuperb',34],'Schotterkatz':['Geröllkater',16],'Geröllkater':['Amethiger',34],'Kieselkopf':['Glutgranit',20],'Glutgranit':['Erzfront',38],'Hoppkick':['Hasenpunt',20],'Igelball':['Lassobacker',22,70],'Pusteball':['Zahnlöwe',18],'Flockzicke':['Gipfelbock',22]};
 const COUNTER=[2,0,1];
 const KADE=['Wasser löscht Feuer. Ist nicht persönlich, Rookie. Ist Physik.','Feuer frisst Wald. Tut mir fast leid für dich. Fast.','Der Wald trinkt dein Wasser. Einfach so.'];

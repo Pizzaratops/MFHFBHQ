@@ -4,7 +4,7 @@ KB='/tmp/kb/';TUX='/tmp/tux/mods/tuxemon/gfx/sprites/battle/'
 ROWS=[('glimm','st','hissiorite'),('haft','st','anoleaf'),('kroki','st','kroki'),('solaris','new','criniotherme'),('eklipse','new','criniotherme'),
 ('spaeh','w','flacono'),('schotter','w','rockitten'),('kiesel','w','grintot'),('hopp','w','squabbit'),('igel','w','tumblequill'),('puste','w','dandicub'),
 ('qualm','st','cobarett'),('pyro','st','pythonova'),('geck','st','gectile'),('velo','st','velocitile'),('krokv','st','krokivip'),('levia','st','leviadile'),
-('kraeh','w','corvix'),('uhu','w','gryfix'),('geroell','w','rockat'),('ameth','w','jemuar'),('glut','w','grinflare'),('erz','w','grintrock'),('punt','w','rabbitosaur'),('lasso','w','tumbledillo'),('zahn','w','dandylion')]
+('kraeh','w','corvix'),('uhu','w','gryfix'),('geroell','w','rockat'),('ameth','w','jemuar'),('glut','w','grinflare'),('erz','w','grintrock'),('punt','w','rabbitosaur'),('lasso','w','tumbledillo'),('zahn','w','dandylion'),('gams','w','caper'),('gipfel','w','crankus')]
 A=Image.new('RGBA',(176,64*len(ROWS)),(0,0,0,0))
 for i,(k,pre,tux) in enumerate(ROWS):
     f=Image.open(f'{KB}{pre}_{k}_f.png');b=Image.open(f'{KB}{pre}_{k}_b.png')
