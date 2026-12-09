@@ -1,7 +1,7 @@
 // ============================================================
 //  CBB_PLAYER_POOL — Spielerpool der Liga (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, Schule, Position, eligiblePos, Status (T = vergeben, FA = frei)]
-//  Stand: 2026-12-09T01:02:23.484Z
+//  Stand: 2026-12-09T02:02:22.871Z
 // ============================================================
 
 const CBB_PLAYER_POOL = [
@@ -1879,6 +1879,7 @@ const CBB_PLAYER_POOL = [
 ["079b1","Noah Mister","Tul","G","G,Flx","FA"],
 ["079cp","Noah Smith","DeP","G","G,Flx","FA"],
 ["07a26","Noah Williams","Brad","G","F/C,G,Flx","FA"],
+["065ed","Noah Williamson","Bama","C","F/C,Flx","FA"],
 ["06mth","Nojus Indrusaitis","Cal","G","G,Flx","T"],
 ["079r0","Nolan Adekunle","UVA","F","F/C,Flx","FA"],
 ["070oc","Nolan Groves","Minn","G","G,Flx","FA"],
