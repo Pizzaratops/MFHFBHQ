@@ -29,9 +29,10 @@ const LEAGUE_DUES_PAID = [
   // UnicornsRuegen (Georg): bis einschl. 2029 (2028 + 2029 bezahlt, gemeldet 30.09.2026)
   { team: "unicornsruegen", year: 2028 },
   { team: "unicornsruegen", year: 2029 },
-  // San José Salamancas: bis einschl. 2028
+  // San José Salamancas: bis einschl. 2029 (2029 überwiesen, gemeldet 09.12.2026)
   { team: "lovethecheesehead", year: 2027 },
   { team: "lovethecheesehead", year: 2028 },
+  { team: "lovethecheesehead", year: 2029 },
   // RioRainRats: bis einschl. 2028
   { team: "teambeermode", year: 2028 },
   // dseinn: bis einschl. 2028
