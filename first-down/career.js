@@ -67,12 +67,15 @@
   const KEY = 'mfhfb:fd-career';
   let S = null;
   try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  // Seit 09.12.2026: Auf dem Handy startet die Draufsicht, bis man selbst umschaltet
+  const NARROW = () => window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+  if (S && !S.viewSet && NARROW()) S.view = 'top';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function newCareer(name, colorKey) {
     const names = {}, used = new Set();
     CAREER_SLOTS.forEach(sl => { let n; do { n = CAREER_FIRST[Math.floor(rnd() * CAREER_FIRST.length)] + ' ' + CAREER_LAST[Math.floor(rnd() * CAREER_LAST.length)]; } while (used.has(n)); used.add(n); names[sl.key] = n; });
     const ratings = {}; CAREER_SLOTS.forEach(sl => { ratings[sl.key] = 66; });
-    S = { v: 1, name: name || 'Mein Team', color: colorKey || 'mfhfb', week: 1, weeks: {}, points: 0, ratings, names, help: null, view: 'pixel' };
+    S = { v: 1, name: name || 'Mein Team', color: colorKey || 'mfhfb', week: 1, weeks: {}, points: 0, ratings, names, help: null, view: NARROW() ? 'top' : 'pixel' };
     save();
   }
 
@@ -157,7 +160,7 @@
         <div class="g-label" hidden></div>
       </div>
       <div class="g-ctrl">
-        <div class="fd-seg" role="group" aria-label="Ansicht"><button type="button" data-cview="pixel">👾 8-bit</button><button type="button" data-cview="ego">🎮 Ego</button><button type="button" data-cview="top">Taktik</button></div>
+        <div class="fd-seg" role="group" aria-label="Ansicht"><button type="button" data-cview="pixel">👾 8-bit</button><button type="button" data-cview="ego">🎮 Ego</button><button type="button" data-cview="top">🗺️ Von oben</button></div>
         <div class="fd-seg" role="group" aria-label="Tempo"><button type="button" data-cspeed="0.5">½×</button><button type="button" data-cspeed="1" class="on">1×</button></div>
         <button class="fd-btn" type="button" data-act="fs" title="Vollbild">⛶ Vollbild</button>
       </div></div>`;
@@ -173,6 +176,8 @@
     V.redraw = () => { if (V.last) V.draw(V.last.sim, V.last.fi, V.last.ctx); };
     V.stop = () => { cancelAnimationFrame(V.raf); V.raf = 0; };
     V.play = (sim, ctx, from, stopT, done) => {
+      // Read-Stopp beim Run: Draufsicht zoomt dort auf die Line (siehe readZoom in sim.js)
+      if (stopT != null) { ctx.readT = stopT; ctx.readRun = sim.type === 'run'; }
       V.stop(); if (!from) { V.pv.reset(); V.tv.reset(); V.ev.reset(); V.label.hidden = true; }
       let fi = from || 0, last = 0, acc = (!from && sim.routes && ctx.routes !== false) ? -1.1 : 0, labeled = !!from && sim.frames[fi].t >= sim.labelAt;
       const step = ts => {
@@ -242,34 +247,49 @@
     const sim = buildSim(o, d, dec, yl, Object.assign({ seed }, ro.kind === 'run' ? { lane: best.x } : { target: best.id }));
     V.ovl.innerHTML = `<div class="c-ovl-hint">▶ Bester Read: ${esc(ro.kind === 'run' ? best.name : best.lab)}${ro.kind === 'pass' ? ` · Fangchance ~${Math.round(best.pc * 20) * 5} %` : ''}</div>`;
     V.ovl.hidden = false; setPlaying(true); AU('snap');
-    V.play(sim, ctx, 0, null, () => { V.ovl.hidden = true; V.ovl.innerHTML = ''; setPlaying(false); if (onEnd) onEnd(); });
+    if (ro.kind === 'run') { ctx.gaps = ro; ctx.gapHint = true; }
+    V.play(sim, ctx, 0, null, () => { ctx.gaps = null; ctx.gapHint = false; V.ovl.hidden = true; V.ovl.innerHTML = ''; setPlaying(false); if (onEnd) onEnd(); });
   }
+  const gapClass = o => o.open >= 0.9 ? 'open' : o.open >= 0.55 ? 'mid' : 'shut';
   const replayBtn = '<button class="fd-btn c-replay" data-act="replay">▶ Zeig mir den besten Read</button>';
+  // Lücken-Buttons, die sich überdecken (Retro-Seitenansicht: Lücken liegen übereinander), auseinanderziehen
+  function spreadPicks(btns) {
+    const pos = btns.map(b => [parseFloat(b.style.left), parseFloat(b.style.top)]);
+    const close = pos.some((p, i) => pos.some((q, j) => j > i && Math.abs(p[0] - q[0]) < 22 && Math.abs(p[1] - q[1]) < 20));
+    if (!close) return;
+    const ord = pos.map((p, i) => i).sort((i, j) => pos[i][1] - pos[j][1]);
+    const mid = pos.reduce((a, p) => a + p[1], 0) / pos.length, gap = 22;
+    ord.forEach((i, r) => { btns[i].style.top = clamp(mid + (r - (ord.length - 1) / 2) * gap, 26, 86) + '%'; btns[i].style.left = clamp(pos[i][0] + 12, 10, 90) + '%'; });
+  }
   function askRead(V, ro, ctx, frame, help, onPick) {
     V.ovl.innerHTML = ''; V.ovl.hidden = false;
+    // Gap-Anzeige: Lücken und die Verteidiger darin einblenden (Farben erst mit Tipp)
+    if (ro.kind === 'run' && V.last) { ctx.gaps = ro; ctx.gapHint = false; V.draw(V.last.sim, V.last.fi, ctx); }
     const btns = ro.opts.map(o => {
-      const p = ro.kind === 'run' ? [o.x, 1.5] : frame.P[o.id];
+      const p = ro.kind === 'run' ? [o.x, V.cur().laneD || 1.5] : frame.P[o.id];
       const [fx, fy] = V.project(p, ctx);
       const b = document.createElement('button');
       b.className = 'c-pick' + (ro.kind === 'run' ? ' lane' : '');
       b.dataset.oid = o.id;
       b.style.left = clamp(fx * 100, 4, 96) + '%'; b.style.top = clamp(fy * 100, 6, 94) + '%';
-      b.innerHTML = ro.kind === 'run' ? `<span>${o.name}</span>` : `<span>${o.lab.split(' ')[0]}</span>`;
+      b.innerHTML = ro.kind === 'run' ? `<span>${o.name}</span><small${o.nDef ? '' : ' class="free"'}>${o.nDef} DEF</small>` : `<span>${o.lab.split(' ')[0]}</span>`;
       b.addEventListener('click', ev => { ev.stopPropagation(); finish(o); });
       V.ovl.appendChild(b); return b;
     });
+    if (ro.kind === 'run') spreadPicks(btns);
     const hint = document.createElement('div'); hint.className = 'c-ovl-hint';
     hint.textContent = ro.kind === 'run' ? 'Welche Lücke?' : 'Wohin wirfst du?';
     V.ovl.appendChild(hint);
     if (help) {
       const tb = document.createElement('button'); tb.className = 'c-ovl-tip'; tb.textContent = '💡 Tipp';
-      tb.addEventListener('click', ev => { ev.stopPropagation(); tb.remove(); const best = ro.kind === 'run' ? ro.opts.reduce((m, o) => o.open > m.open ? o : m).id : ro.bestEv; btns.forEach(b => { if (b.dataset.oid === best) b.classList.add('best'); }); });
+      tb.addEventListener('click', ev => { ev.stopPropagation(); tb.remove(); const best = ro.kind === 'run' ? ro.opts.reduce((m, o) => o.open > m.open ? o : m).id : ro.bestEv; btns.forEach(b => { if (b.dataset.oid === best) b.classList.add('best'); });
+        if (ro.kind === 'run') { ctx.gapHint = true; V.redraw(); btns.forEach((b, i) => b.classList.add(gapClass(ro.opts[i]))); } });
       V.ovl.appendChild(tb);
     }
     const T = help ? 12 : 7; let left = T, done = false;
     V.timer.hidden = false; const bar = V.timer.querySelector('i');
     const iv = setInterval(() => { left -= 0.1; bar.style.width = clamp(left / T * 100, 0, 100) + '%'; if (left <= 0) finish(null); }, 100);
-    function finish(o) { if (done) return; done = true; clearInterval(iv); V.ovl.hidden = true; V.ovl.innerHTML = ''; V.timer.hidden = true; AU('click'); onPick(o); }
+    function finish(o) { if (done) return; done = true; clearInterval(iv); ctx.gaps = null; ctx.gapHint = false; V.ovl.hidden = true; V.ovl.innerHTML = ''; V.timer.hidden = true; AU('click'); onPick(o); }
     return btns;
   }
   // Während des Spielzugs: Feld groß, Panel ausblenden
@@ -359,6 +379,7 @@
     if (dm.lane && ro) opts.lane = ro.opts.find(x => x.id === (dm.lane === 'best' ? ro.best : dm.lane)).x;
     const sim = buildSim(dm.o, dm.d, dm.dec, 30, opts);
     const ctx = { yl: 30, toGo: 10, offTeam: myTeam(), defTeam: oppTeam(R.week) };
+    if (dm.lane && ro && ro.kind === 'run') Object.assign(ctx, { readT: ro.tDec, readRun: true, gaps: ro, gapHint: true });
     let fi = 0, last = 0, acc = 0;
     cancelAnimationFrame(R.demoRaf);
     const step = ts => { if (!last) last = ts; acc += (ts - last) / 1000; last = ts; while (acc >= sim.dt && fi < sim.frames.length - 1) { fi++; acc -= sim.dt; } tv.draw(sim, fi, ctx); if (fi < sim.frames.length - 1 && document.body.contains(cv)) R.demoRaf = requestAnimationFrame(step); };
@@ -760,7 +781,7 @@
     else if (t.dataset.up && S.points > 0) { S.ratings[t.dataset.up] = Math.min(99, S.ratings[t.dataset.up] + 3); S.points--; save(); AU('right'); renderHub(); }
     else if (t.id === 'cHelp') { S.help = t.checked ? true : null; save(); }
     else if (a === 'reset') { if (confirmReset()) { S = null; try { localStorage.removeItem(KEY); } catch (er) {} go('start'); } }
-    else if (t.dataset.cview) { S.view = t.dataset.cview; save(); if (R.V) { R.V.sync(); R.V.redraw(); } }
+    else if (t.dataset.cview) { S.view = t.dataset.cview; S.viewSet = true; save(); if (R.V) { R.V.sync(); R.V.redraw(); } }
     else if (t.dataset.cspeed) { speed = +t.dataset.cspeed; document.querySelectorAll('[data-cspeed]').forEach(b => b.classList.toggle('on', b === t)); }
     else if (a === 'fs') toggleFS();
   });

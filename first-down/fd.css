@@ -315,7 +315,9 @@ canvas.pix { image-rendering: pixelated; image-rendering: crisp-edges; aspect-ra
 @keyframes blink { 50% { border-color: #ffd84d; } }
 .c-pick { position: absolute; transform: translate(-50%, -50%); width: clamp(38px, 6vw, 56px); height: clamp(38px, 6vw, 56px); border-radius: 50%; border: 4px solid #fff; background: rgba(0, 0, 0, .35); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(0, 0, 0, .4); animation: pulse 1s ease-in-out infinite; }
 .c-pick span { font: 400 clamp(7px, 1.3vw, 10px) 'Press Start 2P', monospace; text-shadow: 1px 1px 0 #000; }
-.c-pick.lane { border-radius: 10px; width: clamp(54px, 9vw, 80px); height: clamp(24px, 3.4vw, 34px); }
+.c-pick.lane { border-radius: 10px; width: auto; min-width: clamp(52px, 9vw, 84px); max-width: 80px; height: auto; padding: 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.1; background: rgba(10, 14, 30, .72); }
+.c-pick.lane small { font: 700 clamp(10px, 1.4vw, 13px) 'Barlow Condensed', sans-serif; color: #ffd0d0; letter-spacing: .02em; }
+body.kids .c-pick.lane small { font: 600 clamp(10px, 1.4vw, 13px) 'Fredoka', sans-serif; color: #ff6b6b; letter-spacing: .08em; }
 .c-pick.open { border-color: #2ee66b; } .c-pick.mid { border-color: #ffd84d; } .c-pick.shut { border-color: #ff4d4d; }
 .c-pick:hover { background: rgba(255, 255, 255, .25); }
 @keyframes pulse { 50% { transform: translate(-50%, -50%) scale(1.08); } }
@@ -397,6 +399,7 @@ body.kids .fd-brand-text b { font-family: 'Fredoka', sans-serif; text-transform:
 .k-badge span { font-size: 16px; }
 .k-score .sb-team b { font-size: 26px; }
 body.kids .c-pick span { font-size: clamp(14px, 2.4vw, 22px); text-shadow: none; }
+.c-pick.lane small.free { color: #7dff9a; }
 body.kids .c-pick.lane span { font: 600 clamp(10px, 1.6vw, 14px) 'Fredoka', sans-serif; }
 .k-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 300; overflow: hidden; }
 .k-confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: fall linear forwards; }
@@ -412,6 +415,7 @@ body.pseudo-fs #kApp { position: fixed; inset: 0; z-index: 200; }
 /* Read: neutrale Ringe, Tipp markiert die beste Wahl */
 .c-ovl-tip { position: absolute; right: 8px; bottom: 14px; padding: 6px 10px; border-radius: 8px; border: 2px solid #ffd84d; background: rgba(0, 0, 0, .75); color: #ffd84d; font: 600 13px 'DM Sans', sans-serif; cursor: pointer; }
 body.kids .c-ovl-tip { font: 600 16px 'Fredoka', sans-serif; padding: 8px 12px; border-radius: 12px; }
+@media (max-width: 560px) { .c-ovl-tip, body.kids .c-ovl-tip { font-size: 13px; padding: 4px 8px; right: 5px; bottom: 5px; } }
 .c-pick.best { border-color: #ffd84d; box-shadow: 0 0 0 4px rgba(255, 216, 77, .5), 0 0 18px #ffd84d; }
 /* Während des Spielzugs: Feld groß, Panel weg */
 body.fd-playing .c-grid { grid-template-columns: minmax(0, 1fr) !important; }

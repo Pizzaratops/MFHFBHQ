@@ -281,13 +281,21 @@
       const th = hand ? hand[2] : 0.7;
       const P = sPos(byId[hand ? hand[1] : 'HB'], th);
       const cx = clamp(P[0] + 1, 8, 45);
+      // Seit 09.12.2026: Bewertet wird, was man im Standbild sieht. Zuerst zählt, wie viele
+      // Verteidiger in der Lücke stehen (das zeigt die Gap-Anzeige), danach wie nah die übrigen sind.
+      const ol = A.filter(a => a.side === 'off' && ['T', 'G', 'C'].indexOf(a.lab) >= 0).map(a => sPos(a, th));
+      const held = a => { const q = defPre(a, th); return ol.some(o => Math.abs(q[0] - o[0]) < 1.3 && q[1] < o[1] + 0.9 && q[1] > o[1] - 3); };
       const lanes = [['L', cx - 5], ['M', cx], ['R', cx + 5]].map(([id, x]) => {
         let crowd = 0;
-        defs.forEach(a => { const q = defPre(a, th + 0.5); crowd += Math.exp(-((q[0] - x) ** 2 + (q[1] - 1.5) ** 2) / 10); });
-        return { id, name: LANE_NAMES[id], x, crowd };
+        defs.forEach(a => { const q = defPre(a, th + 0.15); crowd += Math.exp(-((q[0] - x) ** 2 + (q[1] - 1.5) ** 2) / 10); });
+        const inLane = defs.filter(a => { const q = defPre(a, th); return Math.abs(q[0] - x) < 2.5 && q[1] > -1.5 && q[1] < 5.6; });
+        // Wer schon am Blocker hängt, ist „zu“ (wird nicht gezählt); gezählt werden die freien Verteidiger
+        const defIds = inLane.filter(a => !held(a)).map(a => a.id), heldIds = inLane.filter(held).map(a => a.id);
+        return { id, name: LANE_NAMES[id], x, crowd, defIds, heldIds, nDef: defIds.length };
       });
-      const mx = Math.max(...lanes.map(l => 1 / (0.3 + l.crowd)));
-      lanes.forEach(l => { l.open = (1 / (0.3 + l.crowd)) / mx; });
+      const sc = l => 1 / (0.3 + l.nDef + 0.06 * l.crowd);
+      const mx = Math.max(...lanes.map(sc));
+      lanes.forEach(l => { l.open = sc(l) / mx; });
       return { kind: 'run', tDec: th, opts: lanes, best: lanes.reduce((b, l) => l.open > b.open ? l : b).id };
     }
     const tp = pass[2];
@@ -393,6 +401,7 @@
 
     // ---------- Frames ----------
     const dt = 1 / 30, frames = [];
+    const blockers = A.filter(a => a.side === 'off' && ['T', 'G', 'C'].indexOf(a.lab) >= 0);
     let prev = null, tackler = null, tackS = null, pickS = null, pickE = null, sackS = null;
     const nT = Math.ceil((endT + 0.6) / dt);
     for (let i = 0; i <= nT; i++) {
@@ -429,7 +438,12 @@
           P[a.id] = chase(prev[a.id], C, SPEED[a.lab] * 0.7, 1.0, dt);
         } else {
           let p = defPre(a, t);
-          // Blitzer bleiben ohne Sack am Blocker hängen
+          // Verteidiger bleiben am Blocker hängen statt durch ihn hindurchzulaufen
+          // (sonst stünde die D-Line in der Draufsicht hinter der O-Line)
+          for (const b of blockers) {
+            const q = P[b.id];
+            if (Math.abs(p[0] - q[0]) < 1.3 && p[1] < q[1] + 0.9 && p[1] > q[1] - 3) { p = [p[0], q[1] + 0.9]; }
+          }
           P[a.id] = p;
         }
       });
@@ -505,6 +519,49 @@
   const hex2 = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
   const mix = (h, t, f) => { const a = hex2(h), b = hex2(t); return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(',') + ')'; };
   const lum = h => { const [r, g, b] = hex2(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+  const rgbOf = c => c.startsWith('rgb') ? c.match(/\d+/g).slice(0, 3).map(Number) : hex2(c);
+  const darkOf = c => { const [r, gg, b] = rgbOf(c); return `rgb(${Math.round(r * 0.34 + 6)},${Math.round(gg * 0.34 + 8)},${Math.round(b * 0.34 + 20)})`; };
+  // Sprite aus ASCII-Zeilen malen. Kitbash-Kontur: Umrisspixel ('o') bekommen die
+  // abgedunkelte Farbe des häufigsten Nachbarn statt Schwarz (dunkle farbige Außenkontur).
+  function paintRows(rows, pal, flip) {
+    const H = rows.length, W = Math.max(...rows.map(r => r.length));
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+    const at = (x, y) => (y >= 0 && y < H && x >= 0 && x < W && rows[y][x]) || '.';
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const c = at(x, y); if (c === '.') continue;
+      let col = pal[c];
+      if (c === 'o') {
+        const cnt = {};
+        [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([dx, dy]) => { const n = at(x + dx, y + dy); if (n !== '.' && n !== 'o' && pal[n]) cnt[n] = (cnt[n] || 0) + (dx && dy ? 1 : 2); });
+        const best = Object.keys(cnt).sort((m, n) => cnt[n] - cnt[m])[0];
+        col = best ? darkOf(pal[best]) : (pal.o || '#0d0f16');
+      }
+      g.fillStyle = col; g.fillRect(flip ? W - 1 - x : x, y, 1, 1);
+    }
+    return cv;
+  }
+  // Scharfe Ausgabe für Szenen mit fester Auflösung (Retro, Ego): erst ganzzahlig
+  // hochskalieren (nächster Nachbar), dann auf die echte Breite glätten
+  // („sharp bilinear“). Alle Pixel gleich groß, keine Ränder, kein Matsch.
+  function sharpOut(display, W, H) {
+    const lo = document.createElement('canvas'); lo.width = W; lo.height = H;
+    const mid = document.createElement('canvas'), out = display.getContext('2d');
+    return {
+      lo,
+      small: () => (display.clientWidth || 999) < 600,
+      present() {
+        const css = display.clientWidth || (display.parentNode && display.parentNode.clientWidth) || W;
+        const dw = Math.max(W, Math.round(css * (window.devicePixelRatio || 1))), dh = Math.round(dw * H / W);
+        if (display.width !== dw || display.height !== dh) { display.width = dw; display.height = dh; }
+        const k = Math.max(1, Math.ceil(dw / W));
+        if (k * W === dw) { out.imageSmoothingEnabled = false; out.drawImage(lo, 0, 0, dw, dh); return; }
+        if (mid.width !== W * k || mid.height !== H * k) { mid.width = W * k; mid.height = H * k; }
+        const m = mid.getContext('2d'); m.imageSmoothingEnabled = false; m.drawImage(lo, 0, 0, W * k, H * k);
+        out.imageSmoothingEnabled = true; out.imageSmoothingQuality = 'high'; out.drawImage(mid, 0, 0, dw, dh);
+      },
+    };
+  }
   const spriteCache = {};
   function spriteCanvas(team, side, frame, flip, ball) {
     const key = [team.jersey, team.trim, team.helmet, side, frame, flip, ball].join('|');
@@ -517,10 +574,9 @@
       N: off ? (lum(team.jersey) > 0.6 ? team.trim : '#ffffff') : team.jersey,
       P: team.pants, p: mix(team.pants, '#000000', 0.25), W: off ? mix(team.trim, '#ffffff', 0.35) : '#ffffff', B: '#1b1b1f',
     };
-    const rows = BODY.concat(LEGS[frame]);
-    const cv = document.createElement('canvas'); cv.width = 15; cv.height = rows.length;
+    const rows = BODY.concat(LEGS[frame]).map(r => (r + '...............').slice(0, 15));
+    const cv = paintRows(rows, pal, flip);
     const g = cv.getContext('2d');
-    rows.forEach((r, y) => { for (let x = 0; x < 15; x++) { const c = r[x]; if (!c || c === '.') continue; g.fillStyle = pal[c]; g.fillRect(flip ? 14 - x : x, y, 1, 1); } });
     if (ball) { const bx = flip ? 1 : 10; g.fillStyle = '#0d0f16'; g.fillRect(bx, 9, 4, 4); g.fillStyle = '#8a4a1c'; g.fillRect(bx + 1, 10, 2, 2); g.fillStyle = '#c47a3a'; g.fillRect(bx + 1, 10, 1, 1); }
     spriteCache[key] = cv;
     return cv;
@@ -587,8 +643,7 @@
     return t <= sim.tRoutes ? 0.9 : Math.max(0, 0.9 - (t - sim.tRoutes) * 1.8);
   }
   function PixelView(canvas) {
-    const g = canvas.getContext('2d');
-    canvas.width = PW; canvas.height = PH;
+    const SO = sharpOut(canvas, PW, PH), g = SO.lo.getContext('2d');
     g.imageSmoothingEnabled = false;
     let cam = 30, camX = 26.65, lsc = LS, fieldCv = null, fieldKey = '';
     // Scharfe Schrift-Ebene über dem Pixelbild (Routen-Namen, Play-Name, Laufrichtung)
@@ -596,7 +651,7 @@
     if (canvas.parentNode) canvas.parentNode.insertBefore(hud, canvas.nextSibling);
     const h = hud.getContext('2d');
     const tag = (txt, x, y, opt) => {
-      opt = opt || {}; const fs = (opt.size || 5) * HK;
+      opt = opt || {}; const fs = (opt.size || 5) * HK * (SO.small() ? 1.5 : 1);
       h.font = `${fs}px "Press Start 2P", monospace`; h.textBaseline = 'middle';
       const tw = h.measureText(txt).width, pad = fs * 0.45, bw = tw + pad * 2, bh = fs + pad * 1.6;
       let bx = opt.align === 'left' ? x * HK : x * HK - bw / 2; bx = clamp(bx, 4, hud.width - bw - 4);
@@ -621,12 +676,16 @@
       let mn = 99, mx = -99;
       sim.actors.forEach(a => { const q = fr.P[a.id]; if (Math.abs(q[1] - fr.ball.p[1]) > 30) return; mn = Math.min(mn, q[0]); mx = Math.max(mx, q[0]); });
       const span = Math.max(14, mx - mn + 7);
-      const lst = clamp((FB - FT - 26) / span, 2.4, LS);
-      lsc += (lst - lsc) * (fi === 0 ? 1 : 0.12);
+      let lst = clamp((FB - FT - 26) / span, 2.4, LS);
+      // Read-Moment beim Run: auf die Line zoomen (wie in der Draufsicht)
+      const zr = readZoom(ctx, fr.t);
+      if (zr > 0) lst += (LS - lst) * zr;
+      lsc += (lst - lsc) * (fi === 0 || zr > 0 ? 1 : 0.12);
       const half = (FB - FT) / 2 / lsc;
       let cxT = (mn + mx) / 2 + 1.2;
       cxT = clamp(cxT, fr.ball.p[0] - half + 3, fr.ball.p[0] + half - 3);
-      camX += (cxT - camX) * (fi === 0 ? 1 : 0.12);
+      if (zr > 0) { const fR = sim.frames[Math.min(sim.frames.length - 1, Math.round(ctx.readT / sim.dt))]; cxT += (clamp(fR.ball.p[0] + 1, 8, 45) - cxT) * zr; }
+      camX += (cxT - camX) * (fi === 0 || zr > 0 ? 1 : 0.12);
       // Tribüne (Parallaxe)
       const cx = ((cam * PX * 0.45) % 512 + 512) % 512;
       g.drawImage(crowd, cx, 0, PW, FT, 0, 0, PW, FT);
@@ -657,6 +716,17 @@
         });
         g.globalAlpha = 1;
       }
+      // Gap-Anzeige: drei Bänder vor der Line (von der Seite liegt „Links“ oben)
+      const ringIds = {};
+      if (ctx.gaps && ctx.gaps.kind === 'run') {
+        const x0 = sx(yl - 0.6), x1 = sx(yl + 5.6);
+        ctx.gaps.opts.forEach(o => {
+          const y0 = sy(o.x - 2.5), y1 = sy(o.x + 2.5), col = ctx.gapHint ? GAP_COL(o) : '#ffffff';
+          g.globalAlpha = 0.3; g.fillStyle = col; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+          g.globalAlpha = 0.9; for (let x = x0; x < x1; x += 4) { g.fillRect(x, y0, 2, 1); g.fillRect(x, y1 - 1, 2, 1); }
+          g.globalAlpha = 1; (o.defIds || []).forEach(id => { ringIds[id] = 1; });
+        });
+      }
       // Spieler
       const prev = sim.frames[Math.max(0, fi - 2)];
       const list = sim.actors.map(a => ({ a, p: fr.P[a.id] })).sort((m, n) => m.p[0] - n.p[0]);
@@ -667,6 +737,7 @@
         const x = sx(yl + p[1]), y = sy(p[0]);
         if (x < -12 || x > PW + 12) return;
         g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x - 6, y - 1, 12, 2); g.fillRect(x - 4, y - 2, 8, 4);
+        if (ringIds[a.id]) { g.fillStyle = '#ff3b3b'; g.fillRect(x - 7, y - 3, 14, 1); g.fillRect(x - 7, y + 2, 14, 1); g.fillRect(x - 8, y - 2, 1, 4); g.fillRect(x + 7, y - 2, 1, 4); }
         const hasBall = fr.ball.held === a.id && fi > 7;
         g.drawImage(spriteCanvas(a.side === 'off' ? ctx.offTeam : ctx.defTeam, a.side, frame, facing < 0, hasBall), x - 7, y - 22);
       });
@@ -696,7 +767,9 @@
         }
       }
       g.restore();
-      g.drawImage(scan, 0, 0);
+      // Scanlines/Vignette nur auf großen Bildschirmen (auf dem Handy kosten sie Lesbarkeit)
+      if (!SO.small()) g.drawImage(scan, 0, 0);
+      SO.present();
       // HUD: Laufrichtung immer, Play-Name und Routen-Namen bis kurz nach dem Wurf
       h.clearRect(0, 0, hud.width, hud.height);
       h.globalAlpha = 1;
@@ -714,66 +787,248 @@
   }
 
   // ============================================================
-  //  Renderer 2: Taktik-Ansicht von oben (Canvas)
+  //  Renderer 2: Draufsicht „Von oben" (seit 09.12.2026 Pixel-Draufsicht)
   // ============================================================
-  function TopView(canvas) {
-    const g = canvas.getContext('2d');
-    const S = 10, W = 53.3 * S, VIEW = 38;
-    canvas.width = Math.round(W); canvas.height = VIEW * S;
-    let camD = 8, lastTop = 0;
-    function draw(sim, fi, ctx) {
-      const fr = sim.frames[Math.min(fi, sim.frames.length - 1)];
-      const yl = ctx.yl, bd = fr.ball.p[1];
-      const want = clamp(bd + 6, 12, 120);
-      camD += (Math.max(16, want) - camD) * (fi === 0 ? 1 : 0.1);
-      const top = camD + VIEW / 2 - 6; lastTop = top;
-      const Y = d => (top - d) * S;
-      g.fillStyle = '#3f7d3a'; g.fillRect(0, 0, canvas.width, canvas.height);
-      for (let u = -10; u < 110; u += 5) {
-        const d0 = u - yl;
-        const inEnd = u < 0 || u >= 100;
-        g.fillStyle = inEnd ? (u < 0 ? ctx.offTeam.end : ctx.defTeam.end) : (Math.floor(u / 5) % 2 ? '#44863f' : '#3f7d3a');
-        g.fillRect(0, Y(d0 + 5), canvas.width, 5 * S);
-      }
-      g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.2;
-      for (let u = 0; u <= 100; u += 5) { const y = Y(u - yl); g.beginPath(); g.moveTo(0, y); g.lineTo(canvas.width, y); g.stroke(); }
-      g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '700 16px "Barlow Condensed", sans-serif'; g.textAlign = 'center';
-      for (let u = 10; u < 100; u += 10) { const y = Y(u - yl); g.fillText(String(u <= 50 ? u : 100 - u), 40, y + 6); g.fillText(String(u <= 50 ? u : 100 - u), canvas.width - 40, y + 6); }
-      g.lineWidth = 3;
-      g.strokeStyle = '#3b82f6'; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(canvas.width, Y(0)); g.stroke();
-      if (ctx.toGo && yl + ctx.toGo < 100) { g.strokeStyle = '#facc15'; g.beginPath(); g.moveTo(0, Y(ctx.toGo)); g.lineTo(canvas.width, Y(ctx.toGo)); g.stroke(); }
-      const ra = routeAlpha(sim, fr.t);
-      if (ra > 0 && sim.routes && ctx.routes !== false) {
-        g.globalAlpha = ra; g.strokeStyle = '#ffffff'; g.fillStyle = '#ffffff'; g.lineWidth = 2; g.setLineDash([6, 5]);
-        sim.routes.forEach(rt => {
-          const P = rt.pts.map(q => [q[0] * S, Y(q[1])]);
-          g.beginPath(); P.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
-          const e = P[P.length - 1], b = P[Math.max(0, P.length - 4)], ang = Math.atan2(e[1] - b[1], e[0] - b[0]);
-          g.setLineDash([]); g.beginPath(); g.moveTo(e[0] + Math.cos(ang) * 8, e[1] + Math.sin(ang) * 8); g.lineTo(e[0] + Math.cos(ang + 2.5) * 7, e[1] + Math.sin(ang + 2.5) * 7); g.lineTo(e[0] + Math.cos(ang - 2.5) * 7, e[1] + Math.sin(ang - 2.5) * 7); g.closePath(); g.fill(); g.setLineDash([6, 5]);
-          if (rt.name) { const txt = ctx.kids ? (ROUTE_KIDS[rt.name] || rt.name) : rt.name; g.font = '800 12px "Barlow Condensed", sans-serif'; g.textAlign = 'center'; const tw = g.measureText(txt).width; const lx = clamp(e[0], tw / 2 + 4, canvas.width - tw / 2 - 4), ly = e[1] - 12; g.fillStyle = 'rgba(10,14,30,.75)'; g.fillRect(lx - tw / 2 - 3, ly - 11, tw + 6, 15); g.fillStyle = '#ffe680'; g.fillText(txt, lx, ly); g.fillStyle = '#ffffff'; }
-        });
-        g.setLineDash([]); g.globalAlpha = 1;
-      }
-      // Laufrichtung: Offense spielt nach oben
-      g.font = '800 13px "Barlow Condensed", sans-serif'; g.textAlign = 'left';
-      { const txt = ctx.kids ? '▲ IN DIESE RICHTUNG ANGREIFEN' : '▲ ANGRIFFSRICHTUNG'; const tw = g.measureText(txt).width; g.fillStyle = 'rgba(10,14,30,.65)'; g.fillRect(6, 6, tw + 12, 20); g.fillStyle = '#fff'; g.fillText(txt, 12, 21); }
-      { const pn = ctx.playName || sim.play; if (pn && ra > 0 && ctx.routes !== false) { g.globalAlpha = ra; g.textAlign = 'right'; const tw = g.measureText(pn.toUpperCase()).width; g.fillStyle = 'rgba(10,14,30,.8)'; g.fillRect(canvas.width - tw - 18, 6, tw + 12, 20); g.fillStyle = '#ffd84d'; g.fillText(pn.toUpperCase(), canvas.width - 12, 21); g.globalAlpha = 1; } }
-      g.textAlign = 'center';
-      sim.actors.forEach(a => {
-        const p = fr.P[a.id];
-        const x = p[0] * S, y = Y(p[1]);
-        g.beginPath(); g.arc(x, y, 8.5, 0, Math.PI * 2);
-        g.fillStyle = a.side === 'off' ? ctx.offTeam.jersey : '#f4f4f4'; g.fill();
-        g.lineWidth = 2; g.strokeStyle = a.side === 'off' ? '#ffffff' : ctx.defTeam.jersey; g.stroke();
-        g.fillStyle = a.side === 'off' ? '#ffffff' : ctx.defTeam.jersey;
-        g.font = '800 9px "Barlow Condensed", sans-serif'; g.fillText(a.lab, x, y + 3.2);
-      });
-      const b = fr.ball, bx = b.p[0] * S + (b.held ? 6 : 0), by = Y(b.p[1]) - (b.held ? 0 : b.air * 10);
-      g.fillStyle = '#8b4513'; g.beginPath(); g.ellipse(bx, by, 5, 3.4, 0, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#fff'; g.lineWidth = 1; g.stroke();
+  //  Stil nach dem Kenney Sports Pack (CC0): flache Farben, Spieler von oben
+  //  als Helm + Schulterpolster. Die Sprites sind selbst gezeichnet (Kitbash-
+  //  Technik: Kontur, Lichtkante, Grundton, Schatten; farbige Außenkontur),
+  //  Teamfarben per Palettentausch. Feste Pixelgröße statt fester Auflösung:
+  //  Jeder Kunstpixel ist k ganze Gerätepixel, die Breite der Szene passt
+  //  sich dem Bildschirm an. Schrift wird scharf in voller Auflösung darüber
+  //  gezeichnet. Beim Run zoomt die Kamera im Read-Moment auf die Line und
+  //  zeigt die drei Lücken (Links/Mitte/Rechts) mit den Verteidigern darin.
+  const TD_BIG = [
+    '.....MMM.....',
+    '....oLHHo....',
+    '...oLHSHho...',
+    '...oHHSHho...',
+    '.oooHHSHhooo.',
+    'oTTJoHShoJJjo',
+    'oTJJJoooJJJjo',
+    'oJJJJJJJJJJjo',
+    '.ojJJJJJJJjo.',
+    '..ooooooooo..',
+  ];
+  const TD_SMALL = [
+    '...MMM...',
+    '..oLHho..',
+    '.ooHShoo.',
+    'oTJoHoJjo',
+    'oJJJoJJjo',
+    'oJJJJJJjo',
+    '.ojjjjjo.',
+    '..ooooo..',
+  ];
+  const tdCache = {};
+  function tdSprite(team, side, big) {
+    const key = [team.jersey, team.helmet, team.stripe, side, big].join('|');
+    if (tdCache[key]) return tdCache[key];
+    const off = side === 'off', J = off ? team.jersey : '#f1f1f1';
+    const pal = {
+      H: team.helmet, L: mix(team.helmet, '#ffffff', 0.45), h: mix(team.helmet, '#000000', 0.3), S: team.stripe, M: '#c9ced6',
+      J, T: off ? (lum(J) < 0.3 ? mix(team.trim, '#ffffff', 0.15) : mix(J, '#ffffff', 0.35)) : '#ffffff', j: off ? mix(J, '#000000', 0.3) : '#bfc5cf',
+    };
+    let rows = big ? TD_BIG : TD_SMALL;
+    // Defense schaut nach unten: vertikal spiegeln, Licht bleibt oben links
+    if (!off) { const sw = { L: 'h', h: 'L', T: 'j', j: 'T' }; rows = rows.slice().reverse().map(r => r.split('').map(c => sw[c] || c).join('')); }
+    const cv = paintRows(rows, pal, false);
+    // Schatten (Silhouette, 1 px nach rechts unten)
+    const sh = document.createElement('canvas'); sh.width = cv.width + 1; sh.height = cv.height + 1;
+    const sg = sh.getContext('2d'); sg.drawImage(cv, 1, 1); sg.globalCompositeOperation = 'source-in'; sg.fillStyle = 'rgba(0,40,10,.35)'; sg.fillRect(0, 0, sh.width, sh.height);
+    tdCache[key] = { cv, sh };
+    return tdCache[key];
+  }
+  // Pixel-Kreis (Mittelpunkt-Algorithmus), für die Markierung der Verteidiger in einer Lücke
+  function pixCircle(g, cx, cy, r, col) {
+    g.fillStyle = col; let x = r, y = 0, e = 1 - r;
+    while (x >= y) {
+      [[x, y], [y, x], [-y, x], [-x, y], [-x, -y], [-y, -x], [y, -x], [x, -y]].forEach(([a, b]) => g.fillRect(cx + a, cy + b, 1, 1));
+      y++; if (e < 0) e += 2 * y + 1; else { x--; e += 2 * (y - x) + 1; }
     }
-    const project = (p) => [p[0] * S / canvas.width, ((lastTop - p[1]) * S) / canvas.height];
-    return { draw, project, reset: () => { camD = 8; } };
+  }
+  const GAP_COL = o => o.open >= 0.9 ? '#2ee66b' : o.open >= 0.55 ? '#ffd84d' : '#ff4d4d';
+  const ease = s => s * s * (3 - 2 * s);
+  // Zoom-Gewicht im Read-Moment eines Runs (nur von der Spielzeit abhängig, dadurch auch im Standbild korrekt)
+  function readZoom(ctx, t) {
+    if (ctx.readT == null || !ctx.readRun) return 0;
+    const r = ctx.readT;
+    if (t < r - 0.8) return 0;
+    if (t < r) return ease((t - r + 0.8) / 0.8);
+    if (t < r + 0.25) return 1;
+    return 1 - ease(clamp((t - r - 0.25) / 0.6, 0, 1));
+  }
+  function TopView(canvas) {
+    const out = canvas.getContext('2d');
+    const lo = document.createElement('canvas'), g = lo.getContext('2d');
+    let W0 = 240, H0 = 150, k = 3, ox = 0, oy = 0, dw = 720, dh = 450, dpr = 1, cssW = 240;
+    let cam = null, view = { x: 26.65, d: 5, w: 56 };
+    function fit() {
+      dpr = window.devicePixelRatio || 1;
+      cssW = canvas.clientWidth || (canvas.parentNode && canvas.parentNode.clientWidth) || 640;
+      dw = Math.max(200, Math.round(cssW * dpr)); dh = Math.round(dw / 1.6);
+      if (canvas.width !== dw || canvas.height !== dh) { canvas.width = dw; canvas.height = dh; }
+      // Ziel: rund 220–300 Kunstpixel Breite, jeder Kunstpixel ganzzahlig groß
+      const T = clamp(cssW / 1.6, 220, 300);
+      k = Math.max(1, Math.round(dw / T));
+      W0 = Math.ceil(dw / k); H0 = Math.ceil(dh / k);
+      if (lo.width !== W0 || lo.height !== H0) { lo.width = W0; lo.height = H0; }
+      ox = Math.floor((dw - W0 * k) / 2); oy = Math.floor((dh - H0 * k) / 2);
+    }
+    const ppy = () => W0 / view.w;
+    const X = x => Math.round(W0 / 2 + (x - view.x) * ppy());
+    const Y = d => Math.round(H0 / 2 - (d - view.d) * ppy());
+    const DX = x => ox + X(x) * k, DY = d => oy + Y(d) * k;
+
+    function camTarget(sim, fr) {
+      const b = fr.ball.p;
+      let mn = 99, mx = -99;
+      sim.actors.forEach(a => { const q = fr.P[a.id]; if (Math.abs(q[1] - b[1]) > 22) return; mn = Math.min(mn, q[0]); mx = Math.max(mx, q[0]); });
+      const w = clamp(mx - mn + 10, 30, 58);
+      let x = (mn + mx) / 2; x = clamp(x, b[0] - w / 2 + 4, b[0] + w / 2 - 4);
+      x = w >= 57 ? 26.65 : clamp(x, w / 2 - 2, 53.3 - w / 2 + 2);
+      const vis = w * H0 / W0;
+      return { x, d: b[1] + vis * 0.16, w };
+    }
+    // Text in voller Auflösung (scharf), Koordinaten in Gerätepixeln
+    function tag(txt, x, y, o) {
+      o = o || {};
+      const fs = Math.round((o.size || 1) * clamp(cssW / 36, 10, 15) * dpr);
+      out.font = `800 ${fs}px "Barlow Condensed", "Arial Narrow", sans-serif`; out.textBaseline = 'middle';
+      const tw = out.measureText(txt).width, pad = fs * 0.4, bw = tw + pad * 2 + (o.bar ? fs * 0.3 : 0), bh = fs * 1.35;
+      let bx = o.align === 'left' ? x : o.align === 'right' ? x - bw : x - bw / 2;
+      bx = clamp(bx, 3 * dpr, dw - bw - 3 * dpr);
+      const by = clamp(y - bh / 2, 3 * dpr, dh - bh - 3 * dpr);
+      out.fillStyle = o.bg || 'rgba(10,14,30,.8)'; out.fillRect(bx, by, bw, bh);
+      if (o.bar) { out.fillStyle = o.bar; out.fillRect(bx, by, fs * 0.3, bh); }
+      out.fillStyle = o.color || '#fff'; out.textAlign = 'left';
+      out.fillText(txt, bx + pad + (o.bar ? fs * 0.3 : 0), by + bh / 2 + fs * 0.05);
+    }
+    function field(ctx) {
+      const yl = ctx.yl, p = ppy();
+      g.fillStyle = '#2e8a45'; g.fillRect(0, 0, W0, H0);
+      const xl = X(0), xr = X(53.3);
+      // Rasen in 5-Yard-Streifen, Endzonen in Teamfarbe
+      for (let u = -10; u < 110; u += 5) {
+        const y1 = Y(u + 5 - yl), y0 = Y(u - yl);
+        if (y0 < 0 || y1 > H0) continue;
+        const end = u < 0 || u >= 100;
+        g.fillStyle = end ? (u < 0 ? ctx.offTeam.end : ctx.defTeam.end) : (Math.floor(u / 5) % 2 ? '#3fae58' : '#39a252');
+        g.fillRect(xl, y1, xr - xl, y0 - y1);
+      }
+      // Seitenaus dunkler
+      g.fillStyle = '#2b7d40'; g.fillRect(0, 0, Math.max(0, xl), H0); g.fillRect(xr, 0, W0 - xr, H0);
+      g.fillStyle = '#f4fff4';
+      g.fillRect(xl - 1, 0, 1, H0); g.fillRect(xr, 0, 1, H0);
+      for (let u = 0; u <= 100; u += 5) { const y = Y(u - yl); if (y >= 0 && y < H0) g.fillRect(xl, y, xr - xl, 1); }
+      // Hash Marks und Yard-Striche
+      if (p >= 3.5) for (let u = 1; u < 100; u++) {
+        if (u % 5 === 0) continue; const y = Y(u - yl); if (y < 0 || y >= H0) continue;
+        [0.5, 23.6, 29.7, 52.8].forEach(x => g.fillRect(X(x) - 1, y, 2, 1));
+      }
+      // Zahlen
+      if (p >= 3.5) for (let u = 10; u < 100; u += 10) {
+        const y = Y(u - yl); if (y < -6 || y > H0 + 6) continue;
+        const s = String(u <= 50 ? u : 100 - u), sc = p >= 8 ? 2 : 1, w = s.length * 4 * sc - sc;
+        [7, 46.3].forEach(x => { const x0 = X(x) - Math.floor(w / 2); s.split('').forEach((ch, i) => digit5(g, +ch, x0 + i * 4 * sc, y + 2, sc, 'rgba(244,255,244,.8)')); });
+      }
+      // Line of Scrimmage (blau) und First-Down-Linie (gelb)
+      g.fillStyle = '#3b82f6'; g.fillRect(xl, Y(0), xr - xl, 2);
+      if (ctx.toGo && yl + ctx.toGo < 100) { g.fillStyle = '#facc15'; g.fillRect(xl, Y(ctx.toGo), xr - xl, 2); }
+    }
+    function routes(sim, ctx, ra) {
+      g.globalAlpha = ra;
+      sim.routes.forEach(rt => {
+        const P = rt.pts.map(q => [X(q[0]), Y(q[1])]);
+        let acc = 0;
+        for (let i = 1; i < P.length; i++) {
+          const a = P[i - 1], b = P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          for (let s = 0; s < L; s += 1) { acc++; if (acc % 3) continue; const x = Math.round(a[0] + (b[0] - a[0]) * s / L), y = Math.round(a[1] + (b[1] - a[1]) * s / L); g.fillStyle = 'rgba(0,30,10,.45)'; g.fillRect(x + 1, y + 1, 1, 1); g.fillStyle = '#ffffff'; g.fillRect(x, y, 1, 1); }
+        }
+        const e = P[P.length - 1], b = P[Math.max(0, P.length - 4)], ang = Math.atan2(e[1] - b[1], e[0] - b[0]);
+        g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(e[0] + Math.cos(ang) * 3.5, e[1] + Math.sin(ang) * 3.5); g.lineTo(e[0] + Math.cos(ang + 2.5) * 3.5, e[1] + Math.sin(ang + 2.5) * 3.5); g.lineTo(e[0] + Math.cos(ang - 2.5) * 3.5, e[1] + Math.sin(ang - 2.5) * 3.5); g.closePath(); g.fill();
+      });
+      g.globalAlpha = 1;
+    }
+    // Gap-Anzeige: drei Spalten vor der Line, Verteidiger darin rot markiert
+    function gaps(ctx, fr, a) {
+      const ro = ctx.gaps, y0 = Y(-0.6), y1 = Y(5.6);
+      g.globalAlpha = a;
+      ro.opts.forEach(o => {
+        const x0 = X(o.x - 2.5), x1 = X(o.x + 2.5), col = ctx.gapHint ? GAP_COL(o) : '#ffffff';
+        g.globalAlpha = a * 0.22; g.fillStyle = col; g.fillRect(x0, y1, x1 - x0, y0 - y1);
+        g.globalAlpha = a; g.fillStyle = col;
+        for (let y = y1; y < y0; y += 4) { g.fillRect(x0, y, 1, 2); g.fillRect(x1 - 1, y, 1, 2); }
+        for (let x = x0; x < x1; x += 4) g.fillRect(x, y1, 2, 1);
+      });
+      g.globalAlpha = 1;
+    }
+    function gapRings(ctx, fr, a, big) {
+      if (a < 0.5) return;
+      const r = big ? 8 : 6;
+      ctx.gaps.opts.forEach(o => (o.defIds || []).forEach(id => { const p = fr.P[id]; if (p) { pixCircle(g, X(p[0]), Y(p[1]), r, '#1a0505'); pixCircle(g, X(p[0]), Y(p[1]), r - 1, '#ff3b3b'); } }));
+    }
+    function draw(sim, fi, ctx) {
+      fit();
+      const fr = sim.frames[Math.min(fi, sim.frames.length - 1)], t = fr.t;
+      // Kamera: weich dem Ball folgen, im Read-Moment eines Runs auf die Line zoomen
+      const tg = camTarget(sim, fr);
+      if (!cam || fi === 0) cam = Object.assign({}, tg);
+      else { const f = 0.12; cam.x += (tg.x - cam.x) * f; cam.d += (tg.d - cam.d) * f; cam.w += (tg.w - cam.w) * f; }
+      const z = readZoom(ctx, t);
+      if (z > 0) {
+        const fR = sim.frames[Math.min(sim.frames.length - 1, Math.round(ctx.readT / sim.dt))];
+        const zx = ctx.gaps ? ctx.gaps.opts[1].x : clamp(fR.ball.p[0] + 1, 8, 45);
+        const zt = { x: zx, d: 3.4, w: 22 };
+        view = { x: cam.x + (zt.x - cam.x) * z, d: cam.d + (zt.d - cam.d) * z, w: cam.w + (zt.w - cam.w) * z };
+      } else view = Object.assign({}, cam);
+      g.imageSmoothingEnabled = false;
+      field(ctx);
+      const ra = routeAlpha(sim, t), big = ppy() >= 7.5;
+      const ga = ctx.gaps ? Math.max(clamp(z * 1.6, 0, 1), ctx.gapsHold ? 1 : 0) : 0;
+      if (ga > 0) gaps(ctx, fr, ga);
+      if (ra > 0 && sim.routes && ctx.routes !== false) routes(sim, ctx, ra);
+      // Spieler: hinten zuerst (weiter vorne im Feld = weiter oben im Bild)
+      const list = sim.actors.map(a => ({ a, p: fr.P[a.id] })).sort((m, n) => n.p[1] - m.p[1]);
+      const carrier = fr.ball.held && fi > 7 ? fr.ball.held : null;
+      list.forEach(({ a, p }) => {
+        const sp = tdSprite(a.side === 'off' ? ctx.offTeam : ctx.defTeam, a.side, big);
+        const x = X(p[0]) - (sp.cv.width >> 1), y = Y(p[1]) - (sp.cv.height >> 1);
+        if (x < -16 || x > W0 + 16 || y < -16 || y > H0 + 16) return;
+        g.drawImage(sp.sh, x, y); g.drawImage(sp.cv, x, y);
+      });
+      if (ga > 0) gapRings(ctx, fr, ga, big);
+      // Ball: beim Träger an der Seite, im Flug mit Schatten
+      const b = fr.ball;
+      if (carrier && fr.P[carrier]) {
+        const p = fr.P[carrier], x = X(p[0]), y = Y(p[1]), sp = big ? 7 : 5;
+        g.fillStyle = '#3b1e08'; g.fillRect(x + sp - 1, y - 2, 4, 4); g.fillStyle = '#9a5424'; g.fillRect(x + sp, y - 1, 2, 2); g.fillStyle = '#f4f4f4'; g.fillRect(x + sp, y - 1, 1, 1);
+        // Ballträger-Markierung: gelber Pfeil über dem Kopf
+        const my = y - (big ? 9 : 7); g.fillStyle = '#ffd84d'; g.fillRect(x - 2, my, 5, 1); g.fillRect(x - 1, my + 1, 3, 1); g.fillRect(x, my + 2, 1, 1);
+      } else {
+        const x = X(b.p[0]), y = Y(b.p[1]), h = Math.round((b.air || 0) * ppy() * 1.1);
+        g.fillStyle = 'rgba(0,30,10,.4)'; g.fillRect(x - 1, y, 3, 2);
+        g.fillStyle = '#3b1e08'; g.fillRect(x - 2, y - h - 2, 5, 4); g.fillStyle = '#9a5424'; g.fillRect(x - 1, y - h - 1, 3, 2); g.fillStyle = '#f4f4f4'; g.fillRect(x, y - h - 1, 1, 1);
+      }
+      // Auf den Bildschirm: ganzzahlig hochskalieren
+      out.imageSmoothingEnabled = false;
+      out.drawImage(lo, ox, oy, W0 * k, H0 * k);
+      // Schrift (scharf)
+      // Laufrichtung unten links (oben ist Platz für Hinweise und Play-Namen)
+      tag(ctx.kids ? '▲ HIER LANG ANGREIFEN' : '▲ ANGRIFFSRICHTUNG', 6 * dpr, dh - 15 * dpr, { align: 'left', bar: ctx.offTeam.jersey, size: 0.9 });
+      if (ra > 0 && ctx.routes !== false && !ctx.gaps) {
+        out.globalAlpha = ra;
+        const pn = ctx.playName || sim.play;
+        if (pn) tag(pn.toUpperCase(), dw - 6 * dpr, 15 * dpr, { align: 'right', color: '#ffd84d', size: 0.95 });
+        if (sim.routes && t < sim.tRoutes - 0.75) sim.routes.forEach(rt => {
+          if (!rt.name) return;
+          const e = rt.pts[rt.pts.length - 1];
+          tag(ctx.kids ? (ROUTE_KIDS[rt.name] || rt.name) : rt.name, DX(e[0]), DY(e[1]) - 9 * dpr * (big ? 1.3 : 1), { color: '#ffe680', size: 0.85 });
+        });
+        out.globalAlpha = 1;
+      }
+    }
+    const project = p => [(ox + X(p[0]) * k) / dw, (oy + Y(p[1]) * k) / dh];
+    return { draw, project, laneD: 6.6, reset: () => { cam = null; } };
   }
 
   // ============================================================
@@ -781,8 +1036,7 @@
   // ============================================================
   function EgoView(canvas) {
     const W = 384, H = 240, HOR = 62;
-    canvas.width = W; canvas.height = H;
-    const g = canvas.getContext('2d'); g.imageSmoothingEnabled = false;
+    const SO = sharpOut(canvas, W, H), g = SO.lo.getContext('2d'); g.imageSmoothingEnabled = false;
     const crowd = crowdCanvas();
     const HK = 3, hud = document.createElement('canvas'); hud.className = 'fd-hud'; hud.width = W * HK; hud.height = H * HK;
     if (canvas.parentNode) canvas.parentNode.insertBefore(hud, canvas.nextSibling);
@@ -863,6 +1117,7 @@
         const z = 1.4 + (fr.ball.air || 0) * 7, s = P(fr.ball.p[0], fr.ball.p[1], z);
         if (s) { const r = Math.max(1.5, s[2] * 0.25); g.fillStyle = '#8a4a1c'; g.beginPath(); g.ellipse(s[0], s[1], r * 1.4, r, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#f4f4f4'; g.fillRect(Math.round(s[0]) - 1, Math.round(s[1]), 2, 1); }
       }
+      SO.present();
       // HUD
       h.clearRect(0, 0, hud.width, hud.height);
       h.font = `${14}px "Press Start 2P", monospace`; h.textBaseline = 'middle';

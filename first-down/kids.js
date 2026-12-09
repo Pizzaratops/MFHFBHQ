@@ -78,7 +78,8 @@
       <div class="g-ctrl"><div class="fd-seg"><button type="button" data-kview="pixel">👾 Spiel-Bild</button><button type="button" data-kview="ego">🎮 Wie der QB</button><button type="button" data-kview="top">🗺️ Von oben</button></div>
       <button class="fd-btn" type="button" data-act="fs">⛶ Groß</button></div></div>`;
   }
-  let V = null, view = 'pixel';
+  // Auf dem Handy startet die Draufsicht (klarer: Links ist links)
+  let V = null, view = window.matchMedia && window.matchMedia('(max-width: 700px)').matches ? 'top' : 'pixel';
   function makeViewer() {
     const root = $('.k-viewer'), pixC = root.querySelector('.c-pix'), topC = root.querySelector('.c-top'), egoC = root.querySelector('.c-ego');
     const v = { pv: PixelView(pixC), tv: TopView(topC), ev: EgoView(egoC), ovl: root.querySelector('.c-ovl'), label: root.querySelector('.g-label'), raf: 0 };
@@ -88,6 +89,7 @@
     v.draw = (sim, fi, ctx) => { v.cur().draw(sim, fi, ctx); v.last = { sim, fi, ctx }; };
     v.stop = () => { cancelAnimationFrame(v.raf); };
     v.play = (sim, ctx, from, stopT, done) => {
+      if (stopT != null) { ctx.readT = stopT; ctx.readRun = sim.type === 'run'; }
       v.stop(); if (!from) { v.pv.reset(); v.tv.reset(); v.ev.reset(); v.label.hidden = true; }
       let fi = from || 0, last = 0, acc = (!from && sim.routes && ctx.routes !== false) ? -1.6 : 0, labeled = !!from && sim.frames[fi].t >= sim.labelAt;
       const step = ts => {
@@ -145,26 +147,39 @@
     const sim = buildSim(o, d, dec, yl, Object.assign({ seed }, ro.kind === 'run' ? { lane: best.x } : { target: best.id }));
     V.ovl.innerHTML = `<div class="c-ovl-hint">⭐ Bruno zeigt's: ${ro.kind === 'run' ? 'Lücke ' + esc(best.name) : 'Schau, wohin der Ball fliegt!'}</div>`; V.ovl.hidden = false;
     setPlaying(true); AU('snap');
-    V.play(sim, ctx, 0, null, () => { V.ovl.hidden = true; V.ovl.innerHTML = ''; setPlaying(false); if (onEnd) onEnd(); });
+    if (ro.kind === 'run') { ctx.gaps = ro; ctx.gapHint = true; }
+    V.play(sim, ctx, 0, null, () => { ctx.gaps = null; ctx.gapHint = false; V.ovl.hidden = true; V.ovl.innerHTML = ''; setPlaying(false); if (onEnd) onEnd(); });
   }
   const replayBtn = '<button class="k-big k-replay" data-act="kreplay">▶ Bruno, zeig mir die beste Wahl!</button>';
   // Read ohne Zeitdruck; Bruno zeigt auf Wunsch die beste Wahl
+  // Lücken-Buttons, die sich überdecken (Retro-Seitenansicht: Lücken liegen übereinander), auseinanderziehen
+  function spreadPicks(btns) {
+    const pos = btns.map(b => [parseFloat(b.style.left), parseFloat(b.style.top)]);
+    const close = pos.some((p, i) => pos.some((q, j) => j > i && Math.abs(p[0] - q[0]) < 22 && Math.abs(p[1] - q[1]) < 20));
+    if (!close) return;
+    const ord = pos.map((p, i) => i).sort((i, j) => pos[i][1] - pos[j][1]);
+    const mid = pos.reduce((a, p) => a + p[1], 0) / pos.length, gap = 22;
+    ord.forEach((i, r) => { btns[i].style.top = clamp(mid + (r - (ord.length - 1) / 2) * gap, 26, 86) + '%'; btns[i].style.left = clamp(pos[i][0] + 12, 10, 90) + '%'; });
+  }
   function askRead(ro, ctx, frame, onPick) {
     V.ovl.innerHTML = ''; V.ovl.hidden = false;
+    if (ro.kind === 'run' && V.last) { ctx.gaps = ro; ctx.gapHint = false; V.draw(V.last.sim, V.last.fi, ctx); }
     const btns = ro.opts.map(o => {
-      const p = ro.kind === 'run' ? [o.x, 1.5] : frame.P[o.id];
+      const p = ro.kind === 'run' ? [o.x, V.cur().laneD || 1.5] : frame.P[o.id];
       const [fx, fy] = V.cur().project(p, ctx);
       const b = document.createElement('button');
       b.className = 'c-pick' + (ro.kind === 'run' ? ' lane' : ''); b.dataset.oid = o.id;
       b.style.left = clamp(fx * 100, 4, 96) + '%'; b.style.top = clamp(fy * 100, 6, 94) + '%';
-      b.innerHTML = `<span>${ro.kind === 'run' ? o.name : '🏈'}</span>`;
-      b.addEventListener('click', e => { e.stopPropagation(); V.ovl.hidden = true; V.ovl.innerHTML = ''; AU('click'); onPick(o); });
+      b.innerHTML = ro.kind === 'run' ? `<span>${o.name}</span><small${o.nDef ? '' : ' class="free"'}>${o.nDef === 0 ? 'frei!' : '●'.repeat(o.nDef)}</small>` : '<span>🏈</span>';
+      b.addEventListener('click', e => { e.stopPropagation(); ctx.gaps = null; ctx.gapHint = false; V.ovl.hidden = true; V.ovl.innerHTML = ''; AU('click'); onPick(o); });
       V.ovl.appendChild(b); return b;
     });
+    if (ro.kind === 'run') spreadPicks(btns);
     const h = document.createElement('div'); h.className = 'c-ovl-hint'; h.textContent = ro.kind === 'run' ? 'Wo ist die Lücke?' : 'Wem wirfst du den Ball zu?';
     V.ovl.appendChild(h);
     const tb = document.createElement('button'); tb.className = 'c-ovl-tip'; tb.textContent = '💡 Bruno fragen';
-    tb.addEventListener('click', e => { e.stopPropagation(); tb.remove(); const best = ro.kind === 'run' ? ro.opts.reduce((m, o) => o.open > m.open ? o : m).id : ro.bestEv; btns.forEach(b => { if (b.dataset.oid === best) { b.classList.add('best'); b.querySelector('span').textContent = ro.kind === 'run' ? '⭐ ' + b.textContent : '⭐'; } }); });
+    tb.addEventListener('click', e => { e.stopPropagation(); tb.remove(); const best = ro.kind === 'run' ? ro.opts.reduce((m, o) => o.open > m.open ? o : m).id : ro.bestEv; btns.forEach(b => { if (b.dataset.oid === best) { b.classList.add('best'); const sp = b.querySelector('span'); sp.textContent = ro.kind === 'run' ? '⭐ ' + sp.textContent : '⭐'; } });
+      if (ro.kind === 'run') { ctx.gapHint = true; V.draw(V.last.sim, V.last.fi, ctx); btns.forEach((b, i) => { const o = ro.opts[i]; b.classList.add(o.open >= 0.9 ? 'open' : o.open >= 0.55 ? 'mid' : 'shut'); }); } });
     V.ovl.appendChild(tb);
   }
   function setPlaying(on) {
@@ -217,6 +232,7 @@
     const tv = TopView(cv), ctx = { yl: (c.demo && c.demo.yl) || 30, toGo: 10, offTeam: myTeam(), defTeam: KIDS_TEAMS.wuermer, kids: true };
     if (!c.demo) { tv.draw(staticSim('iz', 'c2'), 0, ctx); return; }
     const dm = c.demo, ro = readOptions(dm.o, dm.d, 7), opts = { seed: 7 };
+    if (dm.lane && ro && ro.kind === 'run') Object.assign(ctx, { readT: ro.tDec, readRun: true, gaps: ro, gapHint: true });
     if (dm.target && ro) opts.target = ro.best;
     if (dm.lane && ro) opts.lane = ro.opts.find(x => x.id === ro.best).x;
     const sim = buildSim(dm.o, dm.d, dm.dec, ctx.yl, opts);
@@ -242,7 +258,7 @@
     }
     const dr = l.drills[R.di], ctx = { yl: 30, toGo: 10, offTeam: myTeam(), defTeam: KIDS_TEAMS[l.opp], kids: true, playName: kidPlay(dr.o) }, seed = Math.floor(rnd() * 1e9);
     app.innerHTML = `<section class="c-play"><div class="c-crumb"><a href="#" data-act="hub">← Zurück</a> · Level ${l.n} · Training ${R.di + 1}/3</div>
-      <div class="g-grid c-grid"><div>${viewerHTML()}</div><div class="k-card" id="kPanel">${bruno(OPLAYS[dr.o].kind === 'run' ? 'Run (laufen)! Nach dem Snap (dem Start) bleibt das Bild stehen. Tipp auf die Lücke, wo am wenigsten Verteidiger stehen!' : 'Pass (werfen)! Nach dem Snap (dem Start) bleibt das Bild stehen. Such den Receiver mit viel Platz, am besten einen, der schon weit vorne ist!', 'happy')}<button class="k-big" data-act="ksnap">🏈 Start!</button></div></div></section>`;
+      <div class="g-grid c-grid"><div>${viewerHTML()}</div><div class="k-card" id="kPanel">${bruno(OPLAYS[dr.o].kind === 'run' ? 'Run (laufen)! Nach dem Snap (dem Start) bleibt das Bild stehen. Tipp auf die Lücke mit den wenigsten roten Kreisen. Rot = freier Verteidiger!' : 'Pass (werfen)! Nach dem Snap (dem Start) bleibt das Bild stehen. Such den Receiver mit viel Platz, am besten einen, der schon weit vorne ist!', 'happy')}<button class="k-big" data-act="ksnap">🏈 Start!</button></div></div></section>`;
     V = makeViewer();
     const ro = scoreRead(readOptions(dr.o, dr.d, seed), { toGo: 10 });
     const pre = buildSim(dr.o, dr.d, OPLAYS[dr.o].kind === 'run' ? { type: 'run', yards: 0 } : { type: 'inc' }, 30, { seed });

@@ -603,6 +603,11 @@
   pv = PixelView($('#gPix'));
   tv = TopView($('#gTop'));
   ev = EgoView($('#gEgo'));
+  // Auf dem Handy startet die Draufsicht
+  if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches) {
+    view = 'top'; $('#gPix').hidden = true; $('#gTop').hidden = false;
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === 'top'));
+  }
   renderSetup();
   window.addEventListener('hashchange', route);
   route();
