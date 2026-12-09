@@ -2,9 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-08",
   "games": [
-    "Southern Utah Thunderbirds 63 @ Washington Huskies 87 (Final)",
-    "Mercer Bears 63 @ Arizona State Sun Devils 88 (Final)",
-    "Long Beach State Beach @ San José State Spartans (1:08 - 2nd)",
     "Alabama Crimson Tide 78 @ Houston Cougars 84 (Final)",
     "Illinois Fighting Illini 91 @ Minnesota Golden Gophers 77 (Final)",
     "Jackson State Tigers 41 @ Texas Longhorns 83 (Final)",
@@ -40,10 +37,13 @@
     "Northwestern State Demons 54 @ Grand Canyon Lopes 70 (Final)",
     "IU Indianapolis Jaguars 66 @ Kansas State Wildcats 81 (Final)",
     "Maine Black Bears 52 @ DePaul Blue Demons 74 (Final)",
-    "Grace (CA) Talons 50 @ San Francisco Dons 111 (Final)"
+    "Grace (CA) Talons 50 @ San Francisco Dons 111 (Final)",
+    "Southern Utah Thunderbirds 63 @ Washington Huskies 87 (Final)",
+    "Mercer Bears 63 @ Arizona State Sun Devils 88 (Final)",
+    "Long Beach State Beach 71 @ San José State Spartans 80 (Final)"
   ],
   "leagueAvg": {
-    "fg": 47.1,
-    "ft": 73.2
+    "fg": 47.2,
+    "ft": 73.4
   }
 }
