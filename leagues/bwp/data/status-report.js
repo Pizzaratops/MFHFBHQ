@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-09T00:04:00.248Z",
+  "generatedAt": "2026-12-09T02:03:19.243Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -724,7 +724,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.2
+          "projPoints": 17.3
         },
         {
           "name": "Brock Bowers",
@@ -867,7 +867,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.9,
           "last3AvgPoints": 10.1,
-          "projPoints": 9.3
+          "projPoints": 9.2
         },
         {
           "name": "John Metchie III",
@@ -989,7 +989,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.2
+          "projPoints": 17.3
         },
         {
           "name": "Blake Corum",
@@ -1176,7 +1176,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 8
+          "projPoints": 8.1
         },
         {
           "name": "Chris Olave",
@@ -1243,7 +1243,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.8,
           "last3AvgPoints": 16.6,
-          "projPoints": 14.3
+          "projPoints": 14.2
         },
         {
           "name": "Brevyn Spann-Ford",
@@ -1364,7 +1364,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.6,
           "last3AvgPoints": 6,
-          "projPoints": 5.8
+          "projPoints": 5.7
         },
         {
           "name": "Sam Roush",
@@ -1971,7 +1971,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.5,
           "last3AvgPoints": 11.8,
-          "projPoints": 15.3
+          "projPoints": 15.4
         },
         {
           "name": "Garrett Wilson",
@@ -2049,7 +2049,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.3,
           "last3AvgPoints": 4.7,
-          "projPoints": 5.6
+          "projPoints": 5.7
         },
         {
           "name": "Emanuel Wilson",
@@ -2347,7 +2347,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.9,
           "last3AvgPoints": 10.1,
-          "projPoints": 9.3
+          "projPoints": 9.2
         },
         {
           "name": "CeeDee Lamb",
@@ -2380,7 +2380,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2.6,
-          "projPoints": 4.6
+          "projPoints": 4.7
         },
         {
           "name": "Chase Brown",
@@ -3852,7 +3852,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15,
           "last3AvgPoints": 10,
-          "projPoints": 7.8
+          "projPoints": 7.7
         }
       ],
       "flaggedCount": 0
@@ -3875,7 +3875,7 @@ const STATUS_REPORT_DATA = {
           "flag": true,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.2
+          "projPoints": 17.3
         },
         {
           "name": "Blake Corum",
@@ -4040,7 +4040,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2.6,
-          "projPoints": 4.6
+          "projPoints": 4.7
         },
         {
           "name": "Chris Olave",
@@ -4107,7 +4107,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.8,
           "last3AvgPoints": 16.6,
-          "projPoints": 14.3
+          "projPoints": 14.2
         },
         {
           "name": "George Holani",
@@ -4327,7 +4327,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.1,
           "last3AvgPoints": 6.1,
-          "projPoints": 9.7
+          "projPoints": 9.6
         },
         {
           "name": "San Francisco 49ers",
