@@ -7805,7 +7805,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-08": {
-      games: ["Boston Celtics 111 @ Atlanta Hawks 97 (Final)","San Antonio Spurs @ Memphis Grizzlies (Halftime)"],
+      games: ["Boston Celtics 111 @ Atlanta Hawks 97 (Final)","San Antonio Spurs @ Memphis Grizzlies (10:50 - 3rd)"],
       leagueAvg: { fg: 41.2, ft: 83 },
       players: [
         { rank: 1, name: "Jayson Tatum", team: "BOS", min: 37, pts: 33, reb: 10, ast: 3, stl: 2, blk: 0, to: 4, tpm: 7, fgPct: 58.8, ftPct: 85.7, composite: 8.55, zScores: { pts: 2.678, reb: 1.066, ast: 0.18, stl: 1.27, blk: -0.62, tpm: 2.897, fgImpact: 2.105, ftImpact: 0.437, to: -1.459 } },

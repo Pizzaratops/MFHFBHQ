@@ -3173,9 +3173,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937080",
-      line: "San Antonio Spurs @ Memphis Grizzlies (Halftime)",
+      line: "San Antonio Spurs @ Memphis Grizzlies (10:50 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "10:50 - 3rd",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
