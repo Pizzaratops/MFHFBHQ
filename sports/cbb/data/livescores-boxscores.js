@@ -6268,9 +6268,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401906764",
-      line: "Alabama Crimson Tide @ Houston Cougars (12/8 - 6:30 PM EST)",
+      line: "Alabama Crimson Tide @ Houston Cougars (7:09 - 1st)",
       completed: false,
-      statusText: "12/8 - 6:30 PM EST",
+      statusText: "7:09 - 1st",
       away: {
         abbr: "Bama", name: "Alabama Crimson Tide", score: null,
         players: [
@@ -6286,9 +6286,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401920684",
-      line: "Wagner Seahawks @ St. John's Red Storm (12/8 - 6:30 PM EST)",
+      line: "Wagner Seahawks @ St. John's Red Storm (7:51 - 1st)",
       completed: false,
-      statusText: "12/8 - 6:30 PM EST",
+      statusText: "7:51 - 1st",
       away: {
         abbr: "WAG", name: "Wagner Seahawks", score: null,
         players: [
@@ -6304,9 +6304,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401921012",
-      line: "Denver Pioneers @ Kansas City Roos (12/8 - 6:30 PM EST)",
+      line: "Denver Pioneers @ Kansas City Roos (7:26 - 1st)",
       completed: false,
-      statusText: "12/8 - 6:30 PM EST",
+      statusText: "7:26 - 1st",
       away: {
         abbr: "Denv", name: "Denver Pioneers", score: null,
         players: [
@@ -6322,9 +6322,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401921883",
-      line: "Illinois Fighting Illini @ Minnesota Golden Gophers (12/8 - 7:00 PM EST)",
+      line: "Illinois Fighting Illini @ Minnesota Golden Gophers (18:11 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:11 - 1st",
       away: {
         abbr: "Ill", name: "Illinois Fighting Illini", score: null,
         players: [
@@ -6340,9 +6340,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401920431",
-      line: "Bethune-Cookman Wildcats @ Virginia Cavaliers (12/8 - 7:00 PM EST)",
+      line: "Bethune-Cookman Wildcats @ Virginia Cavaliers (18:18 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:18 - 1st",
       away: {
         abbr: "BCU", name: "Bethune-Cookman Wildcats", score: null,
         players: [
@@ -6358,9 +6358,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401920688",
-      line: "Mississippi Valley State Delta Devils @ UConn Huskies (12/8 - 7:00 PM EST)",
+      line: "Mississippi Valley State Delta Devils @ UConn Huskies (18:46 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:46 - 1st",
       away: {
         abbr: "MVSU", name: "Mississippi Valley State Delta Devils", score: null,
         players: [
@@ -6376,9 +6376,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401927371",
-      line: "Evansville Purple Aces @ Ball State Cardinals (12/8 - 7:00 PM EST)",
+      line: "Evansville Purple Aces @ Ball State Cardinals (18:51 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:51 - 1st",
       away: {
         abbr: "Evans", name: "Evansville Purple Aces", score: null,
         players: [
@@ -6394,9 +6394,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401925815",
-      line: "La Salle Explorers @ Monmouth Hawks (12/8 - 7:00 PM EST)",
+      line: "La Salle Explorers @ Monmouth Hawks (19:40 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "19:40 - 1st",
       away: {
         abbr: "LaSal", name: "La Salle Explorers", score: null,
         players: [
@@ -6412,9 +6412,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401924739",
-      line: "Bryant & Stratton-Albany Bobcats @ Princeton Tigers (12/8 - 7:00 PM EST)",
+      line: "Bryant & Stratton-Albany Bobcats @ Princeton Tigers (19:37 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "19:37 - 1st",
       away: {
         abbr: "B&SA", name: "Bryant & Stratton-Albany Bobcats", score: null,
         players: [
@@ -6430,9 +6430,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401924707",
-      line: "Hofstra Pride @ Columbia Lions (12/8 - 7:00 PM EST)",
+      line: "Hofstra Pride @ Columbia Lions (18:06 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:06 - 1st",
       away: {
         abbr: "HOF", name: "Hofstra Pride", score: null,
         players: [
@@ -6448,9 +6448,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401923318",
-      line: "UAlbany Great Danes @ Cornell Big Red (12/8 - 7:00 PM EST)",
+      line: "UAlbany Great Danes @ Cornell Big Red (18:51 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:51 - 1st",
       away: {
         abbr: "UALB", name: "UAlbany Great Danes", score: null,
         players: [
@@ -6484,9 +6484,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401920079",
-      line: "Morgan State Bears @ George Mason Patriots (12/8 - 7:00 PM EST)",
+      line: "Morgan State Bears @ George Mason Patriots (19:06 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "19:06 - 1st",
       away: {
         abbr: "MORG", name: "Morgan State Bears", score: null,
         players: [
@@ -6502,9 +6502,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401919812",
-      line: "Long Island University Sharks @ Notre Dame Fighting Irish (12/8 - 7:00 PM EST)",
+      line: "Long Island University Sharks @ Notre Dame Fighting Irish (18:19 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:19 - 1st",
       away: {
         abbr: "LIU", name: "Long Island University Sharks", score: null,
         players: [
@@ -6520,9 +6520,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401919024",
-      line: "Belmont Bruins @ UAB Blazers (12/8 - 7:00 PM EST)",
+      line: "Belmont Bruins @ UAB Blazers (18:22 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:22 - 1st",
       away: {
         abbr: "Belm", name: "Belmont Bruins", score: null,
         players: [
@@ -6538,9 +6538,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909733",
-      line: "Hampton Pirates @ Wake Forest Demon Deacons (12/8 - 7:00 PM EST)",
+      line: "Hampton Pirates @ Wake Forest Demon Deacons (17:46 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "17:46 - 1st",
       away: {
         abbr: "HAMP", name: "Hampton Pirates", score: null,
         players: [
@@ -6556,9 +6556,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909721",
-      line: "Colgate Raiders @ Syracuse Orange (12/8 - 7:00 PM EST)",
+      line: "Colgate Raiders @ Syracuse Orange (17:57 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "17:57 - 1st",
       away: {
         abbr: "COLG", name: "Colgate Raiders", score: null,
         players: [
@@ -6574,9 +6574,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909539",
-      line: "Fairfield Stags @ Providence Friars (12/8 - 7:00 PM EST)",
+      line: "Fairfield Stags @ Providence Friars (18:37 - 1st)",
       completed: false,
-      statusText: "12/8 - 7:00 PM EST",
+      statusText: "18:37 - 1st",
       away: {
         abbr: "FAIR", name: "Fairfield Stags", score: null,
         players: [
