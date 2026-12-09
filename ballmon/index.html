@@ -451,6 +451,7 @@ const MAPS={
     mkEnt({id:'moma',x:6,y:14,look:'oma',dir:'down',talk:async()=>{await say('Alte Frau','Siehst du den Himmel? Leer. Früher flogen hier im Herbst tausende Pusteballs.');await say('Alte Frau','Seit wir das Spiel gegen die Städter verloren haben, werden es jedes Jahr weniger.')}}),
     mkEnt({id:'agent',x:20,y:8,look:'agent',dir:'left',talk:async()=>{if(!F.siegel){await say('Mann im Anzug','Verdant Agrar. Wir sorgen dafür, dass Messis eine sichere Zukunft hat.');await say('Mann im Anzug','Viel Glück im Spiel, Rookie. Wir verfolgen alle Ergebnisse. Sehr genau.')}else{await say('Mann im Anzug','Ein Sieg gegen Hilde. Wie ... überraschend.');await say('Mann im Anzug','Grüß Coach Varga von uns. Er weiß schon, von wem.')}}})]},
   route2:{w:QW,h:QH,g:QG,solid:'RTh|wBSynkp',cv:renderTiles(QG,QW,QH),ents:[
+    mkEnt({id:'kade2',x:11,y:4,look:'kade',dir:'up',visible:false,talk:async()=>{await say('Kade','Was glotzt du? Geh nach Altus. Und denk dran, was ich gesagt hab.')}}),
     mkEnt({id:'moench',x:15,y:12,look:'moench',dir:'down',talk:()=>routeTrainer('moench')}),
     mkEnt({id:'wanderin',x:8,y:6,look:'frau',dir:'right',talk:async()=>{await say('Wanderin','Oben in Altus spielen sie mit dem Fuß. Sora Vehn trifft aus 50 Yards, sagt man.');await say('Wanderin','Und die Luft da oben ... deine Ballmons werden schneller müde. Pack genug Geduld ein.')}})]},
   altus:{w:AW,h:AH,g:SNG,solid:'RTh|wBSykp',cv:renderMap(SNG,AW,AH,BLDA),ents:[
@@ -597,6 +598,7 @@ function onArrive(){
   else if(cur==='messis'&&P.y===0)runScript(()=>warp('route',P.x,34,'up'));
   else if(cur==='messis'&&P.y===19&&F.siegel>=1)runScript(()=>warp('route2',P.x,1,'down'));
   else if(cur==='messis'&&P.y===19)runScript(async()=>{await say('','Ein Schild am Südtor: „Route 2 nach Altus. Nur für Teams mit Division-Siegel.“');await say('','Hilde Korn im Harvest Field vergibt das erste Siegel.');hideTB();await stepAsync(P,'up',true)});
+  else if(cur==='route2'&&P.y===2&&!F.kade2)runScript(()=>kadeRival());
   else if(cur==='route2'&&P.y===0)runScript(()=>warp('messis',P.x,18,'up'));
   else if(cur==='route2'&&P.y===27)runScript(()=>warp('altus',P.x,1,'down'));
   else if(cur==='altus'&&P.y===0)runScript(()=>warp('route2',P.x,26,'up'));
@@ -1126,6 +1128,24 @@ async function mineTalk(){
   await say('Ovi','Ferrum nimmt das Land. Und mit dem Land die Monster. Steht alles im Buch, Rookie. Alles.');
   save()}
 
+
+async function kadeRival(){
+  F.kade2=1;const K=ent('kade2');K.x=P.x;K.y=P.y+2;K.dir='up';K.visible=true;sfxPop();
+  await say('Kade','Hey, Rookie! Schon ein Siegel? Hilde wird alt.');
+  await say('Kade','Ich wollte sehen, ob du besser geworden bist. Oder nur Vargas Lieblingsspielzeug.');
+  const ks=STARTERS[COUNTER[F.starter]].name;
+  const T={opp:'Kade',tr:'kade',team:[['Schotterkatz',12],[ks,14]],rounds:2};
+  if(!firstHealthy()){await say('Kade','Dein Team ist ja platt. Langweilig. Ein andermal.');return}
+  const r=await trainerBattle(T);
+  if(r>0){await say('Kade','... Okay. Du kannst was. Zufrieden?')}else{await say('Kade','Wie erwartet. Du spielst wie jemand, dem man sagt, wohin er laufen soll.')}
+  await say('Kade','Hör zu. Ich sag das nur einmal.');
+  await say('Kade','Frag Varga mal, wer seine Reisekosten zahlt. Und warum er so genau weiß, welche Spiele wichtig sind.');
+  await say('Kade','Und wenn du in Altus bist ... schau dir die Mine an. Dann reden wir weiter.');
+  await say('Ovi','Der ist gar nicht so übel. Für einen Angeber.');
+  hideTB();K.dir='down';for(let i=0;i<3;i++)await stepAsync(K,'down',true).catch(()=>{});K.visible=false;
+  if(!firstHealthy()){healAll();await say('','Du ruhst dich kurz aus. Dein Team ist wieder fit.')}
+  save()}
+
 const SORA={opp:'Sora Vehn',tr:'sora',team:[['Hasenpunt',13],['Gipfelbock',14]],rounds:3,gim:'luft',ai:'kick',champ:true,kick:true};
 async function soraTalk(){F.tr=F.tr||{};
   if(F.tr.sora){await say('Sora Vehn','Du hast den Berg geschafft. Jetzt schaffe ich etwas: Ich rede. Über die Mine.');return}
@@ -1295,9 +1315,9 @@ function pickTeam(i){const m=P.party[i];if(!m||!teamRes)return;if(teamMode==='ba
 function closeTeam(){if(!teamRes)return;const r=teamRes;teamRes=null;teamOv.classList.remove('on');r(null)}
 teamOv.addEventListener('click',e=>{if(e.target===teamOv)closeTeam()});
 const SKEY='mfhfb:ballmon:save2';
-function save(){if(!F.prologue)return;try{localStorage.setItem(SKEY,JSON.stringify({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,ms:!!F.messisSeen,rec:F.rec||[0,0],map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir}))}catch(e){}}
+function save(){if(!F.prologue)return;try{localStorage.setItem(SKEY,JSON.stringify({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir}))}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
-function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siegel=d.siegel||0;F.minekey=d.mk||0;F.mine=d.mine||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;F.rec=d.rec||[0,0];ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
+function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siegel=d.siegel||0;F.minekey=d.mk||0;F.mine=d.mine||0;F.kade2=d.k2||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;F.rec=d.rec||[0,0];ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
   F.prologue=true;F.hallSeen=true;PODS.forEach(p=>{if(p.sid===F.starter||p.sid===COUNTER[F.starter])p.taken=true});
   cur=MAPS[d.map]?d.map:'town';P.x=d.x;P.y=d.y;P.dir=d.dir||'down';P.px=P.x*16;P.py=P.y*16;
   follower=mkEnt({id:'mon',kind:'mon',leader:P,map:cur});placeFollower();playSong(songFor(cur))}
