@@ -3173,9 +3173,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937080",
-      line: "San Antonio Spurs @ Memphis Grizzlies (9:39 - 2nd)",
+      line: "San Antonio Spurs @ Memphis Grizzlies (3:40 - 2nd)",
       completed: false,
-      statusText: "9:39 - 2nd",
+      statusText: "3:40 - 2nd",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
