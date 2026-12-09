@@ -6008,9 +6008,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401925951",
-      line: "Washington State Cougars @ Weber State Wildcats (0:32 - 2nd)",
+      line: "Washington State Cougars @ Weber State Wildcats (0:11 - 2nd)",
       completed: false,
-      statusText: "0:32 - 2nd",
+      statusText: "0:11 - 2nd",
       away: {
         abbr: "WaSt", name: "Washington State Cougars", score: null,
         players: [
