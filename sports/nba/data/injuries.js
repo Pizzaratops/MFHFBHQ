@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-09T22:43:56.803Z",
+  "updated": "2026-12-09T23:19:58.441Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -20,7 +20,7 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Craig Porter Jr.": ["CLE","Out","OUT","2026-12-12","Illness",0,"2026-12-09"],
     "Dalton Knecht": ["NY","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-12-07"],
-    "Damian Lillard": ["POR","Out","GTD","2026-12-10","Calf",0,"2026-12-05"],
+    "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-09"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-09"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
@@ -51,7 +51,7 @@ const NBA_INJURIES = {
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Giddey": ["CHI","Day-To-Day","GTD","2026-12-10","Hamstring",0,"2026-12-09"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-16","Ankle",0,"2026-12-05"],
-    "Jrue Holiday": ["POR","Day-To-Day","GTD","2026-12-10","Shoulder",0,"2026-12-06"],
+    "Jrue Holiday": ["POR","Out","OUT","2026-12-12","Shoulder",0,"2026-12-09"],
     "Julian Reese": ["NO","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-11-25"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karlo Matkovic": ["NO","Day-To-Day","GTD","2026-12-10","Achilles",0,"2026-12-09"],
@@ -95,7 +95,7 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Day-To-Day","GTD","2026-12-12","Hamstring",0,"2026-12-09"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Walter Clayton Jr.": ["DAL","Day-To-Day","GTD","2026-12-10","Knee",0,"2026-12-09"],
-    "Yang Hansen": ["POR","Out","GTD","2026-12-10","Ankle",0,"2026-12-05"],
+    "Yang Hansen": ["POR","Out","GTD","2026-12-11","Ankle",0,"2026-12-05"],
     "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-10","Toe",0,"2026-12-04"],
     "Zach LaVine": ["SAC","Out","OUT","2026-12-16","Knee",0,"2026-12-02"]
   }
