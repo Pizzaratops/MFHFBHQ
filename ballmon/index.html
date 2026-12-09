@@ -23,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 <body><div class="wrap">
 
 <style>.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hd h1{font-size:clamp(20px,3.4vw,28px);line-height:1.05;margin:0}.hd span{color:var(--mut);font-size:14px}</style>
-<header class="hd"><h1>Ball-Mon: Praetempus &amp; Route 1</h1><span>Ball-Mon (Arbeitstitel) · Prototyp</span></header>
+<header class="hd"><h1>Ball-Mon: Praetempus bis Messis</h1><span>Ball-Mon (Arbeitstitel) · Prototyp</span></header>
 
 <style>
 .screen{position:relative;width:100%;aspect-ratio:3/2;border:5px solid #0c1018;border-radius:10px;overflow:hidden;background:#000;container-type:inline-size;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 3px #3a4660}
@@ -35,7 +35,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 #tbArrow{position:absolute;right:2.6cqw;bottom:1.4cqw;color:#e05048;font-size:3.4cqw;animation:bob .7s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(.6cqw)}}
 #ch{position:absolute;right:3.5%;bottom:36%;background:#f8f8f8;border:.9cqw solid #58a0d8;border-radius:1.6cqw;padding:1.6cqw 3.4cqw 1.6cqw 5.4cqw;font-size:4.4cqw;color:#383838;display:none}
-#ch.on{display:block}#ch div{position:relative}#ch div.sel::before{content:"";position:absolute;left:-3.4cqw;top:.35em;border:1.3cqw solid transparent;border-left-color:#383838;border-right:0}
+#ch.on{display:block}
+#ch.many{font-size:3.1cqw;line-height:1.18;bottom:34%;padding-top:1cqw;padding-bottom:1cqw}#ch div{position:relative}#ch div.sel::before{content:"";position:absolute;left:-3.4cqw;top:.35em;border:1.3cqw solid transparent;border-left-color:#383838;border-right:0}
 #card{position:absolute;left:3%;right:3%;top:4%;background:#f8f8f8;border:.9cqw solid #58a0d8;border-radius:1.6cqw;padding:2cqw;color:#383838;display:none;grid-template-columns:30% minmax(0,1fr);gap:2.4cqw;align-items:center;font-size:3.3cqw;line-height:1.3}
 #card.on{display:grid}#card canvas{display:block;width:100%;image-rendering:pixelated;background:#e8f4e0;border-radius:1cqw}
 #card b{display:block;font-size:4cqw}#card .chips{display:flex;gap:1.2cqw;flex-wrap:wrap;margin:.8cqw 0}#card .chip{padding:.2cqw 1.4cqw;border-radius:1cqw;color:#fff;font-size:2.8cqw}
@@ -108,7 +109,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 <div id="tb"><div id="tbName"></div><div id="tbText"></div><div id="tbArrow" hidden>&#9660;</div></div>
 <div id="ch"></div>
 <div class="ov" id="nameBox"><form id="nameForm"><label for="nameIn">Wie heißt du?</label><input id="nameIn" maxlength="10" autocomplete="off" placeholder="Rookie"><button type="submit">Bestätigen</button></form></div>
-<div class="ov on" id="title"><div class="logo">BALL-MON</div><div class="sub">Prolog &amp; Route 1</div><div class="mons" id="titleMons"></div><div class="go" id="titleGo">Drücke A oder tippe hier</div><div class="tbtns" id="tbtns"></div></div>
+<div class="ov on" id="title"><div class="logo">BALL-MON</div><div class="sub">Prolog bis Messis</div><div class="mons" id="titleMons"></div><div class="go" id="titleGo">Drücke A oder tippe hier</div><div class="tbtns" id="tbtns"></div></div>
 <div id="teamOv" class="ov"><div class="pb"><h3>Team</h3><div id="teamList"></div><div class="go" id="teamHint"></div></div></div>
 </section>
 
@@ -440,7 +441,7 @@ const fmt=t=>t.replaceAll('{N}',P.name).replaceAll('{S}',sName());
 function say(name,text){return new Promise(res=>{text=fmt(text);tb.classList.add('on');tbName.textContent=name;tbName.hidden=!name;tbText.textContent=reduced?text:'';tbArrow.hidden=!reduced;dlg={full:text,i:reduced?text.length:0,res}})}
 function hideTB(){tb.classList.remove('on')}
 function choose(opts){return new Promise(res=>{ch={opts,i:0,res};drawChoice();chBox.classList.add('on')})}
-function drawChoice(){chBox.innerHTML='';ch.opts.forEach((o,i)=>{const d=document.createElement('div');d.textContent=o;if(i===ch.i)d.className='sel';chBox.appendChild(d)})}
+function drawChoice(){chBox.innerHTML='';chBox.classList.toggle('many',ch.opts.length>4);ch.opts.forEach((o,i)=>{const d=document.createElement('div');d.textContent=o;if(i===ch.i)d.className='sel';chBox.appendChild(d)})}
 function moveChoice(k){if(!ch)return;ch.i=(ch.i+(k==='down'?1:-1)+ch.opts.length)%ch.opts.length;drawChoice();sfxBlip()}
 async function runScript(fn){if(scriptRunning)return;scriptRunning=true;try{await fn()}catch(err){console.error(err)}finally{scriptRunning=false;hideTB()}}
 const fadeEl=$('fade');
@@ -560,8 +561,8 @@ function interact(){
   if(follower&&follower.map===cur&&follower.x===tx&&follower.y===ty){runScript(async()=>{sfxPop();const L=P.party[0]||{sid:F.starter,bind:F.bind};await say('',L.bind<50?sName()+' hält etwas Abstand zu dir.':sName()+' '+(STARTERS[L.sid].happy||'schaut dich neugierig an.'))});return}
   if(cur==='hall'){const pi=PODS.findIndex(p=>p.x===tx&&p.y===ty&&!p.taken);if(pi>=0){runScript(()=>podTalk(pi));return}
     if(tileAt(tx,ty)==='Q'){const n2=entAt(tx+dx,ty+dy,P);if(n2){runScript(async()=>{n2.dir=OPP[P.dir];if(n2.talk)await n2.talk()});return}}}
-  if(cur==='town'&&tx===5&&ty===7&&F.prologue){runScript(async()=>{await say('Reha-Center','Willkommen! Wir päppeln deine Ballmons wieder auf.');healAll();jingle();await wait(reduced?100:1200);await say('','Dein Team ist wieder topfit!');save()});return}
-  if(cur==='messis'&&tx===4&&ty===7){runScript(async()=>{await say('Reha-Center Messis','Willkommen! Frische Luft, frisches Korn, frische Ballmons.');healAll();jingle();await wait(reduced?100:1200);await say('','Dein Team ist wieder topfit!');save()});return}
+  if(cur==='town'&&tx===5&&ty===7&&F.prologue){runScript(()=>rehaTalk('Reha-Center','Willkommen! Wir päppeln deine Ballmons wieder auf. Und wir verwalten deine Box.'));return}
+  if(cur==='messis'&&tx===4&&ty===7){runScript(()=>rehaTalk('Reha-Center Messis','Willkommen! Frische Luft, frisches Korn, frische Ballmons.'));return}
   if(cur==='messis'){const s=MSIGNS[tx+','+ty];if(s)runScript(async()=>{await say('',s)});return}
   if(cur==='town'){const s=SIGNS[tx+','+ty];if(s)runScript(async()=>{await say('',s)})}
   if(cur==='route'){const it=ITEMS.find(i=>!i.taken&&i.x===tx&&i.y===ty);if(it){runScript(async()=>{it.taken=true;F.kap+=it.n;sfxPop();await say('','{N} findet '+it.n+' Ball-Kapsel'+(it.n>1?'n':'')+'!');save()});return}
@@ -657,6 +658,14 @@ function buildSong(def){
   ev.sort((a,b)=>a.t-b.t);return{ev,loop:bar*16,E:def.E,swing:def.swing||0};
 }
 const SONGDEF={
+ champ:{E:60/176/4,inst:'lead',bass:'pump',bb:26,comp:['arp','power'],form:['A','B'],dv:1,
+  sec:{A:{pp:'x.x.x.x.x.x.x.x.',ch:['Dm','Bb','C','A','Dm','Bb','Gm','A7'],
+    lead:["D5 - - - A5 - - - F5 - G5 - A5 - D6 -","D6 - C6 - Bb5 - - - F5 - - - Bb5 - D6 -","C6 - - - G5 - - - E5 - G5 - C6 - E6 -","E6 - - - C#6 - - - A5 - - - E5 - - -","F6 - E6 - D6 - A5 - F5 - A5 - D6 - F6 -","F6 - - - D6 - Bb5 - D6 - F6 - Bb6 - A6 -","G6 - F6 - D6 - Bb5 - G5 - Bb5 - D6 - G6 -","A6 - - - G6 - F6 - E6 - - - C#6 - - -"],
+    first:["k.k...k.k.k...k.","....s.......s...","x.h.h.h.h.h.h.h."],dr:["k.k...k.k.k...k.","....s.......s...","h.h.h.h.h.h.h.h."],fill:["k.k...k.k.k.....","....s.......tTtT","h.h.h.h.h.h....."]},
+   B:{ch:['Bb','C','Dm','Dm','Bb','C','A','A'],comp:['power','pad'],pp:'x...x...x.x.x...',inst:'brass',
+    lead:["F5 . F5 . F5 - D5 - F5 - - - Bb5 - A5 -","G5 . G5 . G5 - E5 - G5 - - - C6 - Bb5 -","A5 - - - F5 - D5 - F5 - A5 - D6 - - -","D6 - - - A5 - - - F5 - - - D5 - - -","D6 . D6 . D6 - C6 - Bb5 - - - F5 - Bb5 -","E6 . E6 . E6 - D6 - C6 - - - G5 - C6 -","C#6 - - - E6 - - - A6 - - - G6 - - -","E6 - C#6 - A5 - G5 - E5 - C#5 - A4 - - -"],
+    lead2:["D5 . D5 . D5 - Bb4 - D5 - - - F5 - F5 -","E5 . E5 . E5 - C5 - E5 - - - G5 - G5 -","F5 - - - D5 - A4 - D5 - F5 - A5 - - -","A5 - - - F5 - - - D5 - - - A4 - - -","Bb5 . Bb5 . Bb5 - A5 - F5 - - - D5 - F5 -","C6 . C6 . C6 - Bb5 - G5 - - - E5 - G5 -","A5 - - - C#6 - - - E6 - - - E6 - - -","C#6 - A5 - E5 - E5 - C#5 - A4 - E4 - - -"],inst2:'bell',
+    first:["k...k...k...k...","....s..s....s...","x.h.h.h.h.h.h.h."],dr:["k...k...k...k...","....s..s....s...","h.h.h.h.h.h.h.h."],fill:["k...k...k...k...","....s.s.ssssssss","h.h.h.h.x......."]}}},
  messis:{E:60/144/4,swing:.12,inst:'pluck',bass:'boom',bb:31,comp:['stab'],dv:.8,form:['A','B'],
   sec:{A:{ch:['G','G','C','G','G','Em','D','G'],
     lead:["G4 B4 D5 G5 B4 D5 G5 B4 D5 G5 B5 G5 D5 B4 G4 B4","G5 - - . E5 . D5 . B4 . D5 . E5 - D5 .","C5 E5 G5 C6 E5 G5 C6 E5 G5 C6 E6 C6 G5 E5 C5 E5","B5 - - . A5 . G5 . E5 . D5 . B4 - - .","G4 B4 D5 G5 B4 D5 G5 B4 D5 G5 B5 G5 D5 B4 G4 B4","E5 - G5 . B5 - G5 . E5 . G5 . B5 - A5 .","A5 - F#5 . D5 . F#5 . A5 . D6 . C6 - A5 .","G5 - - - D5 . B4 . G4 - - - . . . ."],
@@ -1025,6 +1034,30 @@ const TRAINERS={
     win:['Na sowas. Du schiebst ja doch was weg.','Weißt du ... seit die Minen Ferrum gehören, werden meine Kieselköpfe immer blasser.','Als würde ihnen jemand den Kern rausnehmen. Keiner sagt mir, warum.'],
     lose:['Stein schlägt Rookie. Komm wieder, wenn du mehr Druck hast.'],after:'Grüß mir die Berge, falls du mal nach Altus kommst.'}};
 const HILDE={opp:'Hilde Korn',tr:'hilde',team:[['Kieselkopf',7],['Zahnlöwe',9]],rounds:3,gim:'korn',ai:'power',champ:true};
+
+async function rehaTalk(who,greet){
+  await say(who,greet);
+  const c=await choose(['Heilen','Box','Tschüss']);
+  if(c===0){healAll();jingle();await wait(reduced?100:1200);await say('','Dein Team ist wieder topfit!');save()}
+  else if(c===1)await boxFlow();
+}
+const monLabel=m=>STARTERS[m.sid].name.replace(' (Burnout)',' (B)')+' Lv'+m.lvl;
+async function boxFlow(){
+  for(;;){
+    if(!F.box.length){await say('Box','Die Box ist leer. Neue Ballmons landen hier, wenn dein Team voll ist.');return}
+    await say('Box','Wen holst du ins Team? ('+F.box.length+' in der Box)');
+    const page=F.box.slice(0,5),opts=page.map(monLabel).concat(['Fertig']);
+    const bi=await choose(opts);if(bi>=page.length)return;
+    const bm=page[bi];
+    if(P.party.length<6){F.box.splice(F.box.indexOf(bm),1);P.party.push(bm);sfxPop();await say('',STARTERS[bm.sid].name+' ist jetzt im Team.');save();continue}
+    await say('Box','Dein Team ist voll. Wen tauschst du aus?');
+    const pi=await choose(P.party.map(monLabel).concat(['Abbrechen']));if(pi>=P.party.length)continue;
+    if(P.party.length===1){await say('Box','Ohne Team geht es nicht.');continue}
+    const out=P.party[pi];P.party[pi]=bm;F.box.splice(F.box.indexOf(bm),1,out);sfxPop();
+    await say('',monLabel(bm)+' kommt ins Team, '+monLabel(out)+' wartet in der Box.');save();
+  }
+}
+
 async function routeTrainer(k){const T=TRAINERS[k];F.tr=F.tr||{};
   if(F.tr[k]){await say(T.opp,T.after);return}
   for(const l of T.pre)await say(T.opp,l);
@@ -1064,7 +1097,7 @@ async function trainerBattle(T){
   const lead=firstHealthy();if(!lead)return -1;
   const team=T.team.map(([n,l])=>fighterFrom({sid:sidOf(n),lvl:l,hp:null}));
   BT={me:fighterFrom(lead),meMon:lead,foe:team[0],foeTeam:team,opp:T.opp,tr:T.tr,gim:T.gim,ai:T.ai,pts:[0,0],round:1,off:0,yard:20,down:1,togo:10,od:false,hist:[],histO:[],kO:[],kD:[],odUsed:0,ovi:true,phase:'tr',fx:{me:{dx:-150,dy:0},foe:{dx:150,dy:0}}};
-  hideTB();await fade(1);mode='battle';screenEl.classList.add('battle','trph');playSong('battle');updBoxes();hud();await fade(0);
+  hideTB();await fade(1);mode='battle';screenEl.classList.add('battle','trph');playSong(T.champ?'champ':'battle');updBoxes();hud();await fade(0);
   await tween(600,k=>{BT.fx.me.dx=-150*(1-k);BT.fx.foe.dx=150*(1-k)});BT.fx.me.dx=0;BT.fx.foe.dx=0;
   await say('',T.opp+(T.champ?' fordert dich zum Division-Champion-Spiel heraus!':' fordert dich zum Drill heraus!'));
   hideTB();await tween(300,k=>{BT.fx.foe.dx=160*k});BT.phase='mon';BT.fx.me.dx=-160;sfxPop();
@@ -1103,7 +1136,7 @@ async function tryout(w){
       let ok=true;for(let n=0;n<3;n++){await wait(reduced?50:350);await tween(240,k=>{BT.capShake=Math.sin(k*Math.PI*2)*3});BT.capShake=0;sfxBlip();if(Math.random()>Math.pow(p,1/3)){ok=false;break}}
       if(ok){BT.capDone=true;jingle();await wait(reduced?100:1600);
         const nm={sid:foe.sid,lvl:foe.lvl,xp:0,hp:foe.hp,bind:50};const inTeam=P.party.length<6;if(inTeam)P.party.push(nm);else F.box.push(nm);
-        await say('',foe.name+' unterschreibt! Willkommen im Team!'+(inTeam?'':' Es wartet in der Coach-Halle.'));result='caught';
+        await say('',foe.name+' unterschreibt! Willkommen im Team!'+(inTeam?'':' Dein Team ist voll, es wartet in der Box im Reha-Center.'));result='caught';
       }else{BT.capIn=false;BT.cap=null;BT.imp=Math.max(0,BT.imp-5);updBoxes();await say('','Knapp! '+foe.name+' ist noch nicht überzeugt.');
         if(Math.random()<.12){await say('',foe.name+' hat keine Lust mehr und läuft davon.');result='fled'}}
       BT.turn++;continue}
