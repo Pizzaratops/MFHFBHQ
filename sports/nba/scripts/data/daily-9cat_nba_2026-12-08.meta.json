@@ -1,0 +1,12 @@
+{
+  "league": "nba",
+  "date": "2026-12-08",
+  "games": [
+    "Boston Celtics 111 @ Atlanta Hawks 97 (Final)",
+    "San Antonio Spurs @ Memphis Grizzlies (8:48 - 1st)"
+  ],
+  "leagueAvg": {
+    "fg": 41.2,
+    "ft": 83
+  }
+}

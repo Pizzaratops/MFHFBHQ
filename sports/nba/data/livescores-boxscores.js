@@ -3139,27 +3139,43 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401937079",
-      line: "Boston Celtics @ Atlanta Hawks (28.1 - 4th)",
-      completed: false,
-      statusText: "28.1 - 4th",
+      line: "Boston Celtics 111 @ Atlanta Hawks 97 (Final)",
+      completed: true,
+      statusText: "Final",
       away: {
-        abbr: "BOS", name: "Boston Celtics", score: null,
+        abbr: "BOS", name: "Boston Celtics", score: 111,
         players: [
-
+          { name: "Paul George", min: 34, pts: 9, reb: 5, ast: 3, stl: 3, blk: 0, to: 2, tpm: 1, fgm: 3, fga: 15, ftm: 2, fta: 2, composite: -0.36, zScores: { pts: -0.319, reb: 0, ast: 0.18, stl: 2.413, blk: -0.62, tpm: -0.329, fgImpact: -2.228, ftImpact: 0.78, to: -0.237 } },
+          { name: "Jayson Tatum", min: 37, pts: 33, reb: 10, ast: 3, stl: 2, blk: 0, to: 4, tpm: 7, fgm: 10, fga: 17, ftm: 6, fta: 7, composite: 8.55, zScores: { pts: 2.678, reb: 1.066, ast: 0.18, stl: 1.27, blk: -0.62, tpm: 2.897, fgImpact: 2.104, ftImpact: 0.439, to: -1.459 } },
+          { name: "Neemias Queta", min: 27, pts: 8, reb: 6, ast: 3, stl: 0, blk: 1, to: 2, tpm: 1, fgm: 3, fga: 3, ftm: 1, fta: 2, composite: -0.29, zScores: { pts: -0.444, reb: 0.213, ast: 0.18, stl: -1.016, blk: 1.612, tpm: -0.329, fgImpact: 1.238, ftImpact: -1.511, to: -0.237 } },
+          { name: "Derrick White", min: 32, pts: 16, reb: 1, ast: 5, stl: 1, blk: 1, to: 0, tpm: 2, fgm: 5, fga: 12, ftm: 4, fta: 6, composite: 1.54, zScores: { pts: 0.555, reb: -0.853, ast: 1.104, stl: 0.127, blk: 1.612, tpm: 0.209, fgImpact: 0.041, ftImpact: -2.242, to: 0.984 } },
+          { name: "Jordan Walsh", min: 13, pts: 2, reb: 0, ast: 0, stl: 1, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 3, ftm: 0, fta: 0, composite: -4.01, zScores: { pts: -1.193, reb: -1.066, ast: -1.207, stl: 0.127, blk: -0.62, tpm: -0.866, fgImpact: -0.165, ftImpact: 0, to: 0.984 } },
+          { name: "Sam Hauser", min: 13, pts: 3, reb: 2, ast: 1, stl: 2, blk: 0, to: 0, tpm: 1, fgm: 1, fga: 5, ftm: 0, fta: 0, composite: -1.89, zScores: { pts: -1.068, reb: -0.64, ast: -0.745, stl: 1.27, blk: -0.62, tpm: -0.329, fgImpact: -0.743, ftImpact: 0, to: 0.984 } },
+          { name: "Mitchell Robinson", min: 21, pts: 7, reb: 15, ast: 0, stl: 1, blk: 1, to: 1, tpm: 0, fgm: 2, fga: 3, ftm: 3, fta: 4, composite: 1.41, zScores: { pts: -0.569, reb: 2.132, ast: -1.207, stl: 0.127, blk: 1.612, tpm: -0.866, fgImpact: 0.536, ftImpact: -0.731, to: 0.373 } },
+          { name: "Payton Pritchard", min: 33, pts: 20, reb: 2, ast: 5, stl: 1, blk: 0, to: 2, tpm: 2, fgm: 9, fga: 19, ftm: 0, fta: 0, composite: 1.82, zScores: { pts: 1.054, reb: -0.64, ast: 1.104, stl: 0.127, blk: -0.62, tpm: 0.209, fgImpact: 0.825, ftImpact: 0, to: -0.237 } },
+          { name: "Baylor Scheierman", min: 19, pts: 2, reb: 2, ast: 2, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 1, fga: 2, ftm: 0, fta: 0, composite: -2.98, zScores: { pts: -1.193, reb: -0.64, ast: -0.282, stl: 0.127, blk: -0.62, tpm: -0.866, fgImpact: 0.124, ftImpact: 0, to: 0.373 } },
+          { name: "Hugo Gonzalez", min: 12, pts: 11, reb: 1, ast: 0, stl: 0, blk: 1, to: 0, tpm: 2, fgm: 3, fga: 3, ftm: 3, fta: 4, composite: 0.17, zScores: { pts: -0.069, reb: -0.853, ast: -1.207, stl: -1.016, blk: 1.612, tpm: 0.209, fgImpact: 1.238, ftImpact: -0.731, to: 0.984 } }
         ]
       },
       home: {
-        abbr: "ATL", name: "Atlanta Hawks", score: null,
+        abbr: "ATL", name: "Atlanta Hawks", score: 97,
         players: [
-
+          { name: "Onyeka Okongwu", min: 37, pts: 19, reb: 14, ast: 8, stl: 0, blk: 0, to: 4, tpm: 5, fgm: 7, fga: 15, ftm: 0, fta: 0, composite: 4.64, zScores: { pts: 0.93, reb: 1.919, ast: 2.49, stl: -1.016, blk: -0.62, tpm: 1.822, fgImpact: 0.578, ftImpact: 0, to: -1.459 } },
+          { name: "Jalen Johnson", min: 37, pts: 14, reb: 7, ast: 4, stl: 0, blk: 0, to: 5, tpm: 1, fgm: 5, fga: 14, ftm: 3, fta: 3, composite: -2.03, zScores: { pts: 0.305, reb: 0.426, ast: 0.642, stl: -1.016, blk: -0.62, tpm: -0.329, fgImpact: -0.536, ftImpact: 1.17, to: -2.069 } },
+          { name: "Nickeil Alexander-Walker", min: 36, pts: 20, reb: 6, ast: 4, stl: 0, blk: 1, to: 2, tpm: 1, fgm: 5, fga: 16, ftm: 9, fta: 10, composite: 2.43, zScores: { pts: 1.054, reb: 0.213, ast: 0.642, stl: -1.016, blk: 1.612, tpm: -0.329, fgImpact: -1.114, ftImpact: 1.608, to: -0.237 } },
+          { name: "Dyson Daniels", min: 36, pts: 11, reb: 10, ast: 4, stl: 2, blk: 0, to: 4, tpm: 0, fgm: 4, fga: 10, ftm: 3, fta: 3, composite: 1.05, zScores: { pts: -0.069, reb: 1.066, ast: 0.642, stl: 1.27, blk: -0.62, tpm: -0.866, fgImpact: -0.083, ftImpact: 1.17, to: -1.459 } },
+          { name: "Kingston Flemings", min: 25, pts: 5, reb: 0, ast: 3, stl: 1, blk: 0, to: 2, tpm: 1, fgm: 1, fga: 5, ftm: 2, fta: 2, composite: -2.73, zScores: { pts: -0.819, reb: -1.066, ast: 0.18, stl: 0.127, blk: -0.62, tpm: -0.329, fgImpact: -0.743, ftImpact: 0.78, to: -0.237 } },
+          { name: "Corey Kispert", min: 24, pts: 11, reb: 8, ast: 0, stl: 0, blk: 0, to: 0, tpm: 1, fgm: 4, fga: 8, ftm: 2, fta: 2, composite: -0.34, zScores: { pts: -0.069, reb: 0.64, ast: -1.207, stl: -1.016, blk: -0.62, tpm: -0.329, fgImpact: 0.495, ftImpact: 0.78, to: 0.984 } },
+          { name: "Zuby Ejiofor", min: 11, pts: 1, reb: 1, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 2, ftm: 1, fta: 2, composite: -6.98, zScores: { pts: -1.318, reb: -0.853, ast: -1.207, stl: -1.016, blk: -0.62, tpm: -0.866, fgImpact: -0.578, ftImpact: -1.511, to: 0.984 } },
+          { name: "Aaron Wiggins", min: 34, pts: 16, reb: 0, ast: 2, stl: 1, blk: 0, to: 0, tpm: 4, fgm: 6, fga: 18, ftm: 0, fta: 0, composite: -0.01, zScores: { pts: 0.555, reb: -1.066, ast: -0.282, stl: 0.127, blk: -0.62, tpm: 1.284, fgImpact: -0.99, ftImpact: 0, to: 0.984 } }
         ]
       }
     },
       {
       id: "401937080",
-      line: "San Antonio Spurs @ Memphis Grizzlies (12/8 - 9:30 PM EST)",
+      line: "San Antonio Spurs @ Memphis Grizzlies (8:48 - 1st)",
       completed: false,
-      statusText: "12/8 - 9:30 PM EST",
+      statusText: "8:48 - 1st",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
