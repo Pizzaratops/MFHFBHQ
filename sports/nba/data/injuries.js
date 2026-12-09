@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-09T21:34:08.934Z",
+  "updated": "2026-12-09T22:01:08.874Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -18,16 +18,16 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
+    "Craig Porter Jr.": ["CLE","Out","OUT","2026-12-12","Illness",0,"2026-12-09"],
     "Dalton Knecht": ["NY","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-12-07"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-10","Calf",0,"2026-12-05"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-09"],
-    "Deandre Ayton": ["WSH","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-07"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Dylan Harper": ["SA","Day-To-Day","GTD","2026-12-11","Ankle",0,"2026-12-09"],
-    "Evan Mobley": ["CLE","Out","GTD","2026-12-10","Toe",0,"2026-11-30"],
+    "Evan Mobley": ["CLE","Out","GTD","2026-12-10","Toe",0,"2026-12-09"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
-    "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-10","Knee",0,"2026-12-08"],
+    "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-10","Knee",0,"2026-12-09"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-12-10","Toe",0,"2026-12-09"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
@@ -68,7 +68,7 @@ const NBA_INJURIES = {
     "Marcus Sasser": ["DAL","Day-To-Day","GTD","2026-12-10","Leg",0,"2026-12-06"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-07"],
-    "Moritz Wagner": ["BKN","Out","GTD","2026-12-10","Knee",0,"2026-12-06"],
+    "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
     "Moses Moody": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-19","Foot",0,"2026-11-13"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
