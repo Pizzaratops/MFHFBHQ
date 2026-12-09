@@ -25,7 +25,7 @@ h2{font-size:15px;color:var(--dim);margin:20px 0 8px;text-transform:uppercase;le
 <h2>Jingles</h2><div class="j"><button data-j="j">Starter erhalten</button><button data-j="w">Sieg</button><button data-j="l">Niederlage</button></div>
 <p class="foot">Eigene Kompositionen, Web-Audio-Synthese ohne Samples. Vorbild für Energie und Sound: N64-Klassiker, ohne deren Melodien.</p>
 </main><script>
-const TR=[["town", "Praetempus", "Startstadt", "F-Dur · 116 bpm · Swing", "Glocken-Melodie, Walking Bass, Offbeat-Plucks. B-Teil: Bläser-Fanfare."], ["hall", "Coach-Halle", "Innenraum", "B-Dur · 96 bpm · Swing", "Bossa/Lounge mit Flöte, E-Piano und Clap."], ["route", "Route 1", "Route", "D-Dur · 134 bpm", "Abenteuer-Ohrwurm mit Arpeggien und Oktav-Bass, am Ende ein Ganzton hoch."], ["wild", "Probetraining", "Wilde Ballmons", "G-Dur · 152 bpm", "Slap-Bass, Plucks, Bläser-Hits im B-Teil."], ["battle", "Kade-Duell", "Rivalen-Kämpfe", "e-Moll · 168 bpm", "Verzerrer-Powerchords im Galopp, Toms-Fills, Bläser-Lead."], ["dream", "Superb Owl", "Traum-Tutorial", "C-Dur · 138 bpm", "Stadion-Hymne: Stomp-Clap, große Bläser-Melodie, Pads."]];let mode='x';
+const TR=[["town", "Praetempus", "Startstadt", "F-Dur · 116 bpm · Swing", "Glocken-Melodie, Walking Bass, Offbeat-Plucks. B-Teil: Bläser-Fanfare."], ["hall", "Coach-Halle", "Innenraum", "B-Dur · 96 bpm · Swing", "Bossa/Lounge mit Flöte, E-Piano und Clap."], ["route", "Route 1", "Route", "D-Dur · 134 bpm", "Abenteuer-Ohrwurm mit Arpeggien und Oktav-Bass, am Ende ein Ganzton hoch."], ["wild", "Probetraining", "Wilde Ballmons", "G-Dur · 152 bpm", "Slap-Bass, Plucks, Bläser-Hits im B-Teil."], ["battle", "Kade-Duell", "Rivalen-Kämpfe", "e-Moll · 168 bpm", "Verzerrer-Powerchords im Galopp, Toms-Fills, Bläser-Lead."], ["dream", "Superb Owl", "Traum-Tutorial", "C-Dur · 138 bpm", "Stadion-Hymne: Stomp-Clap, große Bläser-Melodie, Pads."], ["messis", "Messis", "Kornkammer-Stadt", "G-Dur · 144 bpm · leichter Swing", "Bluegrass-Banger: Banjo-Rolls, Boom-Chick-Bass, im B-Teil Fiddle-Lead über Banjo-Arpeggien."]];let mode='x';
 /* ---------- Audio ---------- */
 let ac=null,master,mus,sfx,noiseBuf,muted=false,songStart=0,nIdx=0,loopN=0;
 const mtof=m=>440*Math.pow(2,(m-69)/12);let song=null,wantSong='town';const SONGS={};
@@ -88,7 +88,7 @@ const CHQ={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11]};
 function chordOf(sym,tr){const m=sym.match(/^([A-G][#b]?)(.*)$/);return{r:((NN[m[1]]+tr)%12+12)%12,iv:CHQ[m[2]]||CHQ['']}}
 const BASSP={walk:[[0,0,3],[3,0,1],[6,1,2],[8,0,2],[10,3,2],[12,1,2],[14,2,2]],oct8:[0,2,4,6,8,10,12,14].map((s,i)=>[s,i%2?3:0,2]),
   slap:[[0,0,2],[3,3,1],[4,0,1],[6,0,2],[8,1,1],[10,3,2],[12,0,1],[14,1,2]],pump:[0,2,4,6,8,10,12,14].map(s=>[s,0,2]),
-  bossa:[[0,0,3],[3,1,1],[4,1,4],[8,0,3],[11,1,1],[12,1,4]],half:[[0,0,6],[6,0,2],[8,1,6],[14,3,2]]};
+  boom:[[0,0,2],[4,1,2],[8,0,2],[12,1,2],[14,2,1]],bossa:[[0,0,3],[3,1,1],[4,1,4],[8,0,3],[11,1,1],[12,1,4]],half:[[0,0,6],[6,0,2],[8,1,6],[14,3,2]]};
 function voicing(c){let b=60+((c.r-0)%12);if(b>66)b-=12;return c.iv.map(i=>b+i)}
 function buildSong(def){
   const ev=[],add=(t,f)=>ev.push({t,f});let bar=0;
@@ -113,6 +113,14 @@ function buildSong(def){
   ev.sort((a,b)=>a.t-b.t);return{ev,loop:bar*16,E:def.E,swing:def.swing||0};
 }
 const SONGDEF={
+ messis:{E:60/144/4,swing:.12,inst:'pluck',bass:'boom',bb:31,comp:['stab'],dv:.8,form:['A','B'],
+  sec:{A:{ch:['G','G','C','G','G','Em','D','G'],
+    lead:["G4 B4 D5 G5 B4 D5 G5 B4 D5 G5 B5 G5 D5 B4 G4 B4","G5 - - . E5 . D5 . B4 . D5 . E5 - D5 .","C5 E5 G5 C6 E5 G5 C6 E5 G5 C6 E6 C6 G5 E5 C5 E5","B5 - - . A5 . G5 . E5 . D5 . B4 - - .","G4 B4 D5 G5 B4 D5 G5 B4 D5 G5 B5 G5 D5 B4 G4 B4","E5 - G5 . B5 - G5 . E5 . G5 . B5 - A5 .","A5 - F#5 . D5 . F#5 . A5 . D6 . C6 - A5 .","G5 - - - D5 . B4 . G4 - - - . . . ."],
+    dr:["k.......k.......","....s.......s...","h.h.h.h.h.h.h.h."],fill:["k.......k...k.k.","....s.......ssss","h.h.h.h.h.h....."]},
+   B:{ch:['C','C','G','G','D','D','G','D7'],inst:'lead',lv:.85,
+    lead:["E5 . G5 . C6 - - . B5 . A5 . G5 . E5 .","G5 - - . E5 . C5 . E5 . G5 . A5 - - .","B5 . D6 . G6 - - . F#6 . E6 . D6 . B5 .","D6 - - . B5 . G5 . B5 . D6 . G6 - - .","F#6 . E6 . D6 . A5 . F#5 . A5 . D6 - - .","C6 - B5 . A5 . F#5 . D5 . F#5 . A5 - - .","G5 . B5 . D6 . G6 . D6 . B5 . G5 . B5 .","A5 - - . F#5 . D5 . A5 . C6 . D6 - - ."],
+    lead2:["C5 E5 G5 C5 E5 G5 C5 E5 G5 C5 E5 G5 C5 E5 G5 E5","C5 E5 G5 C5 E5 G5 C5 E5 G5 C5 E5 G5 C5 E5 G5 E5","B4 D5 G5 B4 D5 G5 B4 D5 G5 B4 D5 G5 B4 D5 G5 D5","B4 D5 G5 B4 D5 G5 B4 D5 G5 B4 D5 G5 B4 D5 G5 D5","A4 D5 F#5 A4 D5 F#5 A4 D5 F#5 A4 D5 F#5 A4 D5 F#5 D5","A4 D5 F#5 A4 D5 F#5 A4 D5 F#5 A4 D5 F#5 A4 D5 F#5 D5","B4 D5 G5 B4 D5 G5 B4 D5 G5 B4 D5 G5 B4 D5 G5 D5","A4 C5 F#5 A4 C5 F#5 A4 C5 F#5 A4 C5 F#5 A4 C5 D5 F#5"],inst2:'pluck',
+    first:["k.......k.......","....s.......s...","x.h.h.h.h.h.h.h."],dr:["k.......k.......","....s.......s...","h.h.h.h.h.h.h.h."],fill:["k.......k...k.k.","....s...s.s.ssss","h.h.h.h........."]}}},
  town:{E:60/116/4,swing:.18,inst:'bell',bass:'walk',bb:36,comp:['stab','pad'],dv:.85,form:['A','B'],
   sec:{A:{ch:['F','Am7','Bb','C','F','Dm','Gm7','F'],
     lead:["A4 . C5 . F5 - - . E5 . F5 . G5 - A5 .","G5 - E5 - C5 . . . E5 . D5 . C5 . A4 .","Bb4 . D5 . F5 - - . D5 . F5 . Bb5 - A5 .","G5 - - - . . E5 F5 G5 . . . . . . .","A5 . . A5 G5 . F5 . A5 . C6 - - . A5 .","G5 . F5 . D5 - - . F5 . E5 . D5 . C5 .","Bb4 . D5 . G5 - F5 . E5 . G5 . C6 - Bb5 .","A5 - - - F5 . . . . . C5 . D5 . E5 ."],
@@ -196,7 +204,7 @@ function buildBattle(){
     add(o,kick);add(o+4,kick);add(o+2,T=>noise(T,.1,.09,'bandpass',1800,mus));add(o+6,T=>noise(T,.1,.09,'bandpass',1800,mus));if(b%2)add(o+7,kick)});
   ev.sort((a,b)=>a.t-b.t);return{ev,loop:64,E};
 }
-let curSong=null;const songFor=m=>m==='route'?'route':m==='hall'?'hall':'town';
+let curSong=null;const songFor=m=>m==='route'?'route':m==='hall'?'hall':m==='messis'?'messis':'town';
 function playSong(name,force){wantSong=name;if(!ac)return;if(name===curSong&&!force&&song)return;curSong=name;song=SONGS[name]||(SONGS[name]=buildSong(SONGDEF[name]||SONGDEF.town));songStart=ac.currentTime+.1;nIdx=0;loopN=0;mus.gain.cancelScheduledValues(ac.currentTime);mus.gain.setValueAtTime(musLevel(),ac.currentTime)}
 function sched(){if(!ac||!song||ac.state!=='running')return;const ahead=ac.currentTime+.2;for(let g=0;g<300;g++){const e=song.ev[nIdx];let T=songStart+(loopN*song.loop+e.t)*song.E;if(T>ahead)break;if(Math.floor(e.t)%2===1&&e.t%1===0)T+=song.swing*song.E;if(T>=ac.currentTime-.02)e.f(T);nIdx++;if(nIdx>=song.ev.length){nIdx=0;loopN++}}}
 const musLevel=()=>mode==='battle'?.55:.5;
@@ -204,7 +212,6 @@ function setMusLevel(){if(ac){mus.gain.cancelScheduledValues(ac.currentTime);mus
 function jingle(){if(!ac)return;const t=ac.currentTime+.05;mus.gain.cancelScheduledValues(t);mus.gain.setValueAtTime(mus.gain.value,t);mus.gain.linearRampToValueAtTime(0,t+.1);
   let x=0;[[67,1],[72,1],[76,1],[79,3],[76,1],[79,6]].forEach(([n,l])=>{const T=t+.15+x*.12;INST.brass(T,n,l*.12,1.2);INST.bell(T,n+12,l*.12,.8);x+=l});drum('x',t+.15+9*.12,.6);
   mus.gain.setValueAtTime(0,t+2.1);mus.gain.linearRampToValueAtTime(musLevel(),t+2.8)}
-
 const fanfare=(win)=>{if(!ac)return;const t=ac.currentTime+.05;mus.gain.cancelScheduledValues(t);mus.gain.setValueAtTime(mus.gain.value,t);mus.gain.linearRampToValueAtTime(0,t+.1);let x=0;(win?[[72,1],[72,1],[72,1],[76,3],[74,1],[77,1],[79,6]]:[[69,2],[67,2],[65,2],[64,6]]).forEach(([n,l])=>{const T=t+.15+x*.13;INST.brass(T,n,l*.13,1.2);INST.brass(T,n-12,l*.13,.7);if(win)drum(l>2?'s':'h',T,.8);x+=l});if(win)drum('x',t+.15+9*.13,.8)};
 let cur=-1,playing=false,an=null,shuffle=false;
 const $=id=>document.getElementById(id);

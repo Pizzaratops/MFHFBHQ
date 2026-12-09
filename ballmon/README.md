@@ -4,7 +4,7 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Das Spiel (Single-File): Traum-Tutorial, Prolog in Praetempus, Duell gegen Kade, Route 1 mit Tryouts/Rekrutieren, Entwicklungen, Burnout-Formen |
+| `index.html` | Das Spiel (Single-File): Traum-Tutorial, Prolog in Praetempus, Kade-Duell, Route 1 (Tryouts, Trainer Mia & Udo), Messis mit Division Champion Hilde Korn, Entwicklungen, Burnout |
 | `soundtrack.html` | Jukebox: alle Tracks und Jingles live per Web Audio, gleiche Engine wie im Spiel |
 | `dex.html` | Ball-Dex-Neustart: alle Linien (Starter, Route 1, Legendäre) mit Rücken- und Burnout-Formen |
 | `starter.html` | Die drei Starter-Linien: Glimmzisch (Feuer, QB), Haftling (Wald, WR), Krokolino (Wasser, LB) |
