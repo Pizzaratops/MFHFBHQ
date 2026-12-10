@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-10T14:03:34.510Z",
+  "generatedAt": "2026-12-10T16:03:32.904Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -663,7 +663,7 @@ const STATUS_REPORT_DATA = {
           "name": "Trey McBride",
           "pos": "TE",
           "nfl": "ARI",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
@@ -2591,7 +2591,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 2.9,
-          "projPoints": 9.9
+          "projPoints": 9.8
         },
         {
           "name": "Eli Stowers",
@@ -3686,7 +3686,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 2.9,
-          "projPoints": 9.9
+          "projPoints": 9.8
         },
         {
           "name": "Chris Boswell",
