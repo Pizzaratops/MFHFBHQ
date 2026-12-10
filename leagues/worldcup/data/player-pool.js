@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-10T13:02:56.387Z
+//  Stand: 2026-12-10T14:03:03.612Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -426,7 +426,7 @@ const WC_PLAYER_POOL = [
 ["06cdh","GG Jackson","MEM","PF","SF,PF,F,Flx","FA"],
 ["031m2","Giannis Antetokounmpo","MIA","PF","PF,C,F,Flx","T"],
 ["05xo5","Giorgi Bezhanishvili","(N/A)","PF","PF,F,Flx","FA"],
-["051oy","Goga Bitadze","ORL","C","C,Flx","T"],
+["051oy","Goga Bitadze","ORL","C","C,Flx","FA"],
 ["048zq","Gracin Bakumanya","(N/A)","C","C,Flx","FA"],
 ["06cc2","Gradey Dick","LAC","SG","SG,G,SF,F,Flx","FA"],
 ["07ag3","Graham Ike","GSW","F","SF,PF,C,F,Flx","FA"],
@@ -559,7 +559,7 @@ const WC_PLAYER_POOL = [
 ["01eo6","James Harden","CLE","PG","PG,SG,G,Flx","T"],
 ["01en7","James Johnson","(N/A)","PF","PF,F,Flx","FA"],
 ["06cbj","James Nnaji","(N/A)","C","C,Flx","FA"],
-["05qu1","James Wiseman","NYK","C","C,Flx","T"],
+["05qu1","James Wiseman","NYK","C","C,Flx","FA"],
 ["06v89","Jamir Watkins","WAS","SG","SG,G,SF,F,Flx","FA"],
 ["06q2e","Jamison Battle","TOR","SF","SF,PF,F,Flx","FA"],
 ["05wvv","Jamorko Pickett","(N/A)","SF","SF,F,Flx","FA"],
@@ -604,7 +604,7 @@ const WC_PLAYER_POOL = [
 ["076ur","Jaylin Sellers","CHI","PG","PG,G,Flx","FA"],
 ["06ps6","Jaylin Williams","(N/A)","F","SF,PF,F,Flx","FA"],
 ["0621x","Jaylin Williams","OKC","PF","PF,C,F,Flx","FA"],
-["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","WW"],
+["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","FA"],
 ["073rx","Jayson Kent","POR","SF","SF,F,Flx","FA"],
 ["03xmv","Jayson Tatum","BOS","PF","SF,PF,F,Flx","T"],
 ["06hi9","Jazian Gortman","(N/A)","PG","PG,G,Flx","FA"],
