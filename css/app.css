@@ -739,3 +739,24 @@ body.fs-open { overflow: hidden; }
 .team-note { margin: 8px 0 4px; }
 .team-note-mark.warn { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; border-radius: 50%; background: #d93a3a; color: #fff; font-weight: 800; font-size: .78em; line-height: 1; vertical-align: .12em; }
 .team-note.warn { border-left: 3px solid #d93a3a; }
+
+/* Playoff-Szenarien (tools/nfl-scenarios.js, 10.12.2026) */
+.sc-games { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sc-game { padding: 3px 9px; border: 1px solid var(--border); border-radius: 99px; font-size: 12.5px; }
+.sc-card { padding: 0; margin-top: 10px; }
+.sc-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 14px; cursor: pointer; list-style: none; }
+.sc-sum::-webkit-details-marker { display: none; }
+.sc-team { font-weight: 800; font-size: 15px; }
+.sc-range { margin-left: auto; font-weight: 700; }
+.sc-badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--border); }
+.sc-badge.in { color: #3fb27f; border-color: #3fb27f66; }
+.sc-badge.out { color: #e06363; border-color: #e0636366; }
+.sc-badge.open { color: #e0b04a; border-color: #e0b04a66; }
+.sc-body { padding: 0 14px 12px; border-top: 1px solid var(--border); }
+.sc-place { padding-top: 10px; }
+.sc-head { font-weight: 700; }
+.sc-share { font-weight: 400; font-size: 12px; margin-left: 4px; }
+.sc-list { margin: 6px 0 0; padding-left: 22px; font-size: 13.5px; line-height: 1.6; }
+.sc-list .pos { color: #3fb27f; } .sc-list .neg { color: #e06363; }
+.sc-note { font-size: 12.5px; margin-top: 4px; }
+.sc-pf { font-size: 12.5px; color: var(--muted); margin: 1px 0 3px; }
