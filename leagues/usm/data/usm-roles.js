@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-09T01:49:01.845Z",
+ "updated": "2026-12-10T01:05:10.361Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -237,6 +237,24 @@ const USM_ROLES = {
     }
    }
   ],
+  "Cam Spencer": [
+   {
+    "mate": "Cameron Boozer",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-21",
+    "with": {
+     "g": 17,
+     "min": 22.9,
+     "fpg": 20.2
+    },
+    "without": {
+     "g": 8,
+     "min": 27.9,
+     "fpg": 23.5
+    }
+   }
+  ],
   "Kris Murray": [
    {
     "mate": "Cameron Boozer",
@@ -249,9 +267,9 @@ const USM_ROLES = {
      "fpg": 5.1
     },
     "without": {
-     "g": 7,
-     "min": 30.4,
-     "fpg": 18.6
+     "g": 8,
+     "min": 29.5,
+     "fpg": 16.9
     }
    }
   ],
@@ -267,9 +285,9 @@ const USM_ROLES = {
      "fpg": 16.8
     },
     "without": {
-     "g": 7,
-     "min": 15.3,
-     "fpg": 10.6
+     "g": 8,
+     "min": 14.8,
+     "fpg": 10.3
     }
    }
   ],
@@ -285,9 +303,9 @@ const USM_ROLES = {
      "fpg": 3.7
     },
     "without": {
-     "g": 5,
-     "min": 14.8,
-     "fpg": 7.9
+     "g": 6,
+     "min": 14.2,
+     "fpg": 7.3
     }
    }
   ],
@@ -381,39 +399,21 @@ const USM_ROLES = {
     }
    }
   ],
-  "Jarrett Allen": [
+  "Corey Kispert": [
    {
-    "mate": "Evan Mobley",
+    "mate": "CJ McCollum",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-10",
+    "ret": "2026-12-19",
     "with": {
-     "g": 17,
-     "min": 27.6,
-     "fpg": 23.3
+     "g": 7,
+     "min": 10.6,
+     "fpg": 9.4
     },
     "without": {
-     "g": 3,
-     "min": 32,
-     "fpg": 30
-    }
-   }
-  ],
-  "Craig Porter Jr.": [
-   {
-    "mate": "Evan Mobley",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-10",
-    "with": {
-     "g": 13,
-     "min": 11.8,
-     "fpg": 6.7
-    },
-    "without": {
-     "g": 3,
-     "min": 4,
-     "fpg": 0.2
+     "g": 9,
+     "min": 17.2,
+     "fpg": 12.6
     }
    }
   ],
