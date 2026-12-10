@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-10T18:03:31.398Z",
+  "generatedAt": "2026-12-10T20:03:25.223Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1430,7 +1430,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.3,
           "last3AvgPoints": 8.3,
-          "projPoints": 6.1
+          "projPoints": 7
         },
         {
           "name": "Demarcus Robinson",
@@ -1761,7 +1761,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.3,
           "last3AvgPoints": 10.1,
-          "projPoints": 7.8
+          "projPoints": 8.9
         },
         {
           "name": "Aaron Jones Sr.",
@@ -2679,7 +2679,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.6,
           "last3AvgPoints": 28.8,
-          "projPoints": 15.3
+          "projPoints": 15.2
         },
         {
           "name": "Trey McBride",
@@ -4029,7 +4029,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.3,
           "last3AvgPoints": 10.1,
-          "projPoints": 7.8
+          "projPoints": 8.9
         },
         {
           "name": "Christian McCaffrey",
