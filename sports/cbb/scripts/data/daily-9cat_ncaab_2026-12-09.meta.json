@@ -2,7 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-09",
   "games": [
-    "Hawaiʻi Hilo Vulcans @ Hawai'i Rainbow Warriors (0:33 - 2nd)",
     "Michigan State Spartans 76 @ Maryland Terrapins 66 (Final)",
     "Utah State Aggies 95 @ BYU Cougars 82 (Final)",
     "West Virginia Mountaineers 93 @ Pittsburgh Panthers 59 (Final)",
@@ -35,10 +34,11 @@
     "Northeastern Huskies 58 @ Boston College Eagles 80 (Final)",
     "Prairie View A&M Panthers 68 @ Pepperdine Waves 75 (Final)",
     "New Mexico State Aggies 73 @ Saint Mary's Gaels 77 (Final)",
-    "Loyola Marymount Lions 68 @ Nevada Wolf Pack 78 (Final)"
+    "Loyola Marymount Lions 68 @ Nevada Wolf Pack 78 (Final)",
+    "Hawaiʻi Hilo Vulcans 70 @ Hawai'i Rainbow Warriors 92 (Final)"
   ],
   "leagueAvg": {
     "fg": 48.4,
-    "ft": 72.3
+    "ft": 72.1
   }
 }
