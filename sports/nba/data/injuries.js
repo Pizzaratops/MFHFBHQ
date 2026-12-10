@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T02:01:06.846Z",
+  "updated": "2026-12-10T02:52:13.764Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
@@ -60,7 +60,7 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-16","Hamstring",0,"2026-12-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-12","Ankle",0,"2026-12-10"],
-    "Lauri Markkanen": ["UTAH","Out","GTD","2026-12-10","Hand",0,"2026-12-08"],
+    "Lauri Markkanen": ["UTAH","Out","GTD","2026-12-10","Hand",0,"2026-12-10"],
     "Luguentz Dort": ["ATL","Out","OUT","2026-12-17","Shoulder",0,"2026-12-07"],
     "Luka Doncic": ["LAL","Out","OUT","2026-12-14","Calf",0,"2026-12-10"],
     "Luke Kornet": ["SA","Day-To-Day","GTD","2026-12-11","Personal",0,"2026-12-09"],
