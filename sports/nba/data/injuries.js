@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T19:01:06.535Z",
+  "updated": "2026-12-10T20:01:05.815Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
@@ -45,7 +45,7 @@ const NBA_INJURIES = {
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-13","Back",0,"2026-12-10"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-12","Calf",0,"2026-12-09"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-10-16"],
-    "Joan Beringer": ["MIN","Day-To-Day","GTD","2026-12-10","Knee",0,"2026-12-10"],
+    "Joan Beringer": ["MIN","Out","OUT","2026-12-12","Knee",0,"2026-12-10"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-12-10"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-12","Foot",0,"2026-12-09"],
@@ -87,12 +87,11 @@ const NBA_INJURIES = {
     "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-12","Calf",0,"2026-12-10"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
-    "Terrence Shannon Jr.": ["MIN","Day-To-Day","GTD","2026-12-10","Knee",0,"2026-12-10"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-13","Calf",0,"2026-12-10"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
-    "Ty Jerome": ["MEM","Day-To-Day","GTD","2026-12-12","Hamstring",0,"2026-12-09"],
+    "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-12-10"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Walter Clayton Jr.": ["DAL","Day-To-Day","GTD","2026-12-10","Knee",0,"2026-12-09"],
