@@ -197,6 +197,7 @@
         .concat(x.close.map(c => ({ p: x.p + (c.gap < 0 ? -1 : 1), key: pfText(x.me, c, false) })));
     const covers = (c, x) => (x & ~c.m) === c.v;
     const MAX = 6;
+    let hidden = 0;
     const cards = cur.map(r => {
       const id = r.teamId, t = team(id);
       const opt = E.scen.map(s => options(Object.assign({ me: id }, s[id])));
@@ -204,6 +205,7 @@
       const lo = Math.min(...allP), hi = Math.max(...allP);
       const poOut = allP.every(p => p > po.teams);
       const status = allP.every(p => p <= po.teams) ? '<span class="sc-badge in">✅ Playoffs sicher</span>' : poOut ? '<span class="sc-badge out">❌ Playoffs verpasst</span>' : '<span class="sc-badge open">⏳ Playoffs offen</span>';
+      if (poOut) { hidden++; return ''; }
       const lines = [];
       for (let p = lo; p <= hi; p++) {
         const clean = [], cond = {};
@@ -239,6 +241,7 @@
         <div class="page-sub">Stand nach Woche ${lastWeek} · ${E.games.length} offene Spiele = ${E.N} mögliche Ausgänge · Top ${po.teams} in die Playoffs</div></div>
       <div class="card sc-games"><div class="muted" style="margin-bottom:6px">Noch offen ${wk.length > 1 ? `(W${wk[0]}–W${wk[wk.length - 1]})` : `in Woche ${wk[0]}`}:</div>${gamesHtml}</div>
       ${cards}
+      ${hidden ? `<p class="muted sc-note">${hidden} Team${hidden > 1 ? 's' : ''} ohne Playoff-Chance ausgeblendet.</p>` : ''}
       <p class="explain">Gerechnet wird mit allen Kombinationen aus Sieg und Niederlage der offenen Spiele. Gleichstand wie in den Standings: ${po.tiebreak === 'h2h' ? 'zuerst direkter Vergleich der punktgleichen Teams (nur wenn alle gleich oft gegeneinander gespielt haben), dann ' : ''}erzielte Punkte. Beim Punkte-Tiebreak gilt der aktuelle Punktestand; liegen die Teams höchstens ${PF_CLOSE_PER_WEEK * Math.max(1, left)} Punkte auseinander, steht ⚖️ dabei: Dann zählt, wer in den letzten Wochen mehr Punkte holt. Die Prozentzahl zählt jede Kombination gleich – echte Siegchancen fließen nicht ein.</p>`;
   }
 
