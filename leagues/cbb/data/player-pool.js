@@ -1,7 +1,7 @@
 // ============================================================
 //  CBB_PLAYER_POOL — Spielerpool der Liga (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, Schule, Position, eligiblePos, Status (T = vergeben, FA = frei)]
-//  Stand: 2026-12-09T23:28:32.455Z
+//  Stand: 2026-12-10T00:02:36.421Z
 // ============================================================
 
 const CBB_PLAYER_POOL = [
@@ -718,6 +718,7 @@ const CBB_PLAYER_POOL = [
 ["070h5","Drew Snively","Ind","G","G,Flx","FA"],
 ["079cx","Dreylan Creasy-Quirindoongo","ECU","G","F/C,G,Flx","FA"],
 ["070sc","Duce Paschal","IndSt","G","G,Flx","FA"],
+["064ez","Dug McDaniel","Pacif","G","G,Flx","FA"],
 ["064dy","Duke Brennan","Okla","F","F/C,Flx","FA"],
 ["06gkb","Dusty Stromer","USD","G","G,Flx","FA"],
 ["06nh4","Dutch Dowdell","Harv","G","G,Flx","FA"],
