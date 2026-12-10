@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-10T03:02:56.924Z
+//  Stand: 2026-12-10T04:02:48.822Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -1045,7 +1045,7 @@ const WC_PLAYER_POOL = [
 ["06pw1","RayJ Dennis","ATL","PG","PG,G,Flx","FA"],
 ["059qe","Rayjon Tucker","(N/A)","SG","SG,G,Flx","FA"],
 ["05qt7","Rayshaun Hammonds","(N/A)","SF","SF,PF,F,Flx","FA"],
-["06mmb","Reece Beekman","(N/A)","PG","PG,G,Flx","FA"],
+["06mmb","Reece Beekman","WAS","PG","PG,G,Flx","FA"],
 ["06mjv","Reed Sheppard","HOU","PG","PG,SG,G,Flx","T"],
 ["07ag4","Reese Dixon-Waters","(N/A)","SG","SG,G,Flx","FA"],
 ["027p9","Reggie Jackson","(N/A)","PG","PG,G,Flx","FA"],
