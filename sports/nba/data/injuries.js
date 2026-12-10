@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T20:45:52.658Z",
+  "updated": "2026-12-10T21:01:07.733Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "AJ Dybantsa": ["WSH","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
@@ -29,6 +29,7 @@ const NBA_INJURIES = {
     "Evan Mobley": ["CLE","Out","GTD","2026-12-10","Toe",0,"2026-12-09"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-10","Knee",0,"2026-12-09"],
+    "Gary Trent Jr.": ["MIL","Out","OUT","2026-12-12","Groin",0,"2026-12-10"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Giannis Antetokounmpo": ["MIA","Day-To-Day","GTD","2026-12-10","Toe",0,"2026-12-09"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
