@@ -18,7 +18,7 @@
 //   Verfügbarkeit = Consensus-Spiele/82 × Anteil verpasster Spiele laut
 //   ESPN-Verletzungsliste (sport:injuries, seit 10.11.2026) oder eigener Wert.
 //  Gehaltsformel (gelöst am 1. Update, 15.11.2026): Gehalt = max(0,5; −1,024 +
-//   0,3247·x + 0,001717·x²), x = FP pro gespieltem Spiel dieser Saison. Jeden
+//   0,3247·x + 0,001717·x²; −0,174 + 0,214·x), x = FP pro gespieltem Spiel dieser Saison. Jeden
 //   Sonntag komplette Neuberechnung (altes Gehalt egal), unter 6 Spielen bleibt
 //   das Startgehalt. Ziel = Gehalt beim nächsten Update (echte FP + Projection
 //   für die Spiele bis dahin). Repo-Snapshots: leagues/usm/data/usm-snapshots.js.
@@ -149,10 +149,12 @@
   }
 
   // ---------------- Gehaltsmodell ----------------
-  const SAL_FIT = { a: -1.024, b: 0.3247, c: 0.001717 };
+  // Untere Gerade (Fit 10.12.2026 auf 423 „saubere“ Werte: 15.11. + Neubewertungen beim 6. Spiel):
+  // Unter ~7 FP/G liegen die echten Gehälter über der Parabel (5 FP/G: 0,89 statt 0,64). Fehler dort 0,14 → 0,025.
+  const SAL_FIT = { a: -1.024, b: 0.3247, c: 0.001717, la: -0.174, lb: 0.214 };
   // Grenzwert (Gehalt pro FP/G) bei typischem Spieler (~20 FP/G) für die Marktwert-Gewichtung
   SAL_FIT.slope = SAL_FIT.b + 2 * SAL_FIT.c * 20;
-  const targetSal = (fit, fpg) => Math.max(SAL_MIN, fit.a + fit.b * fpg + fit.c * fpg * fpg);
+  const targetSal = (fit, fpg) => Math.max(SAL_MIN, fit.a + fit.b * fpg + fit.c * fpg * fpg, fit.la != null ? fit.la + fit.lb * fpg : -Infinity);
   // Nächstes Gehalts-Update: sonntags 22:00. Es zählen die FP vom täglichen 12:00-Update,
   // also Spiele bis Samstagnacht (US) → Stichzeit Sonntag 11:00 UTC.
   function nextUpdateCutoff(now = new Date()) {

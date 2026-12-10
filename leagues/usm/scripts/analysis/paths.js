@@ -9,7 +9,7 @@ load('leagues/usm/data/usm-live.js', ['USM_LIVE']);
 load('tools/usm.js');
 const d = ctx.__d;
 const W = ctx.MFHFB.usm.buildPool(d, { get: k => k === 'horizon' ? 'week' : null, getJSON: (k, x) => x });
-const f = x => Math.max(0.5, -1.024 + 0.3247 * x + 0.001717 * x * x);
+const f = x => Math.max(0.5, -1.024 + 0.3247 * x + 0.001717 * x * x, -0.174 + 0.214 * x); // untere Gerade: Fit 10.12.
 
 const games = {};
 for (const g of d.USM_SCHEDULE.games) { const [ts, a, h] = g.split(' '); const t = Date.UTC(+ts.slice(0, 4), +ts.slice(4, 6) - 1, +ts.slice(6, 8), +ts.slice(8, 10), +ts.slice(10, 12)); (games[a] = games[a] || []).push(t); (games[h] = games[h] || []).push(t); }

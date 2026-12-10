@@ -40,7 +40,7 @@ const flip = n => { const i = n.indexOf(','); return i < 0 ? n.trim() : n.slice(
 const readConst = (file, name) => new Function(fs.readFileSync(file, 'utf8') + `;return ${name};`)();
 const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const weekday = iso => new Date(iso + 'T12:00:00Z').getUTCDay();
-const f = x => Math.max(0.5, -1.024 + 0.3247 * x + 0.001717 * x * x);
+const f = x => Math.max(0.5, -1.024 + 0.3247 * x + 0.001717 * x * x, -0.174 + 0.214 * x); // untere Gerade: Fit 10.12.
 
 // ---------- Spieler (Startgehalt, Position) ----------
 const BASE = readConst(path.join(DATA, 'usm-base.js'), 'USM_BASE');
