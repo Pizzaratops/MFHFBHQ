@@ -98,6 +98,8 @@
     'trey alexander': [0, 'gewaivt'], 'keshon gilbert': [0, 'gewaivt'], 'riley minix': [0, 'gewaivt'],
     // 29.11.2026: Kevin Porter Jr. am 25.11. bei ORL unterschrieben → raus; Orlando Robinson (CHI) am 24.11. gewaivt
     'orlando robinson': [0, 'gewaivt'],
+    // 10.12.2026: Tony Bradley (UTA) am 30.11., Mason Plumlee (SAC) am 07.12., Reece Beekman (WAS) am 08.12. gewaivt
+    'tony bradley': [0, 'gewaivt'], 'mason plumlee': [0, 'gewaivt'], 'reece beekman': [0, 'gewaivt'],
     'ben simmons': [0, 'Out Saison'], 'kristaps porzingis': [0, 'Karriereende'],
   };
   // Gehaltsformel von basketball.de, gelöst am 1. Update (15.11.2026): Fit über 364 Spieler
