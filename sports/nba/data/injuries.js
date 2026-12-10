@@ -1,9 +1,8 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T22:01:09.346Z",
+  "updated": "2026-12-10T23:01:04.846Z",
   "players": {
-    "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "AJ Dybantsa": ["WSH","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -21,7 +20,7 @@ const NBA_INJURIES = {
     "Craig Porter Jr.": ["CLE","Out","OUT","2026-12-12","Illness",0,"2026-12-09"],
     "Dalton Knecht": ["NY","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-12-07"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-09"],
-    "Dean Wade": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-09"],
+    "Dean Wade": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-10"],
     "DeAndre Jordan": ["NO","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
@@ -57,7 +56,7 @@ const NBA_INJURIES = {
     "Karlo Matkovic": ["NO","Day-To-Day","GTD","2026-12-10","Achilles",0,"2026-12-10"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-09"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
-    "Kon Knueppel": ["CHA","Out","OUT","2026-12-16","Hamstring",0,"2026-12-08"],
+    "Kon Knueppel": ["CHA","Out","OUT","2026-12-18","Hamstring",0,"2026-12-10"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-12","Ankle",0,"2026-12-10"],
     "Lauri Markkanen": ["UTAH","Out","GTD","2026-12-10","Hand",0,"2026-12-10"],
