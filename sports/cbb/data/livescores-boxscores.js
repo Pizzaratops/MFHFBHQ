@@ -5802,9 +5802,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401917565",
-      line: "Lamar Cardinals @ Portland Pilots (12/10 - 4:00 PM EST)",
+      line: "Lamar Cardinals @ Portland Pilots (10:23 - 2nd)",
       completed: false,
-      statusText: "12/10 - 4:00 PM EST",
+      statusText: "10:23 - 2nd",
       away: {
         abbr: "LAM", name: "Lamar Cardinals", score: null,
         players: [
