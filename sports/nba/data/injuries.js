@@ -1,13 +1,12 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T00:44:02.135Z",
+  "updated": "2026-12-10T01:24:42.050Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
-    "Austin Reaves": ["LAL","Day-To-Day","GTD","2026-12-10","Heel",0,"2026-12-08"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Day-To-Day","GTD","2026-12-10","Foot",0,"2026-12-09"],
@@ -62,7 +61,7 @@ const NBA_INJURIES = {
     "LaMelo Ball": ["MIN","Out","GTD","2026-12-10","Ankle",0,"2026-12-05"],
     "Lauri Markkanen": ["UTAH","Out","OUT","2027-01-04","Hand",0,"2026-12-08"],
     "Luguentz Dort": ["ATL","Out","OUT","2026-12-17","Shoulder",0,"2026-12-07"],
-    "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-10","Calf",0,"2026-12-08"],
+    "Luka Doncic": ["LAL","Out","OUT","2026-12-14","Calf",0,"2026-12-10"],
     "Luke Kornet": ["SA","Day-To-Day","GTD","2026-12-11","Personal",0,"2026-12-09"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-09"],
