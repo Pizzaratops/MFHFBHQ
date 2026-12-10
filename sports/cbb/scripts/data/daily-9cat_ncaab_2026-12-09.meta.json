@@ -2,10 +2,9 @@
   "league": "ncaab",
   "date": "2026-12-09",
   "games": [
-    "Utah State Aggies @ BYU Cougars (2:39 - 2nd)",
-    "New Mexico State Aggies 73 @ Saint Mary's Gaels 77 (Final)",
-    "Loyola Marymount Lions @ Nevada Wolf Pack (3:38 - 2nd)",
+    "Hawaiʻi Hilo Vulcans @ Hawai'i Rainbow Warriors (Halftime)",
     "Michigan State Spartans 76 @ Maryland Terrapins 66 (Final)",
+    "Utah State Aggies 95 @ BYU Cougars 82 (Final)",
     "West Virginia Mountaineers 93 @ Pittsburgh Panthers 59 (Final)",
     "Washington State Cougars 75 @ Weber State Wildcats 76 (Final)",
     "Sam Houston Bearkats 77 @ Denver Pioneers 64 (Final)",
@@ -35,10 +34,11 @@
     "Cal State Northridge Matadors 75 @ Fresno State Bulldogs 89 (Final)",
     "Northeastern Huskies 58 @ Boston College Eagles 80 (Final)",
     "Prairie View A&M Panthers 68 @ Pepperdine Waves 75 (Final)",
-    "Hawaiʻi Hilo Vulcans @ Hawai'i Rainbow Warriors (12/9 - 11:59 PM EST)"
+    "New Mexico State Aggies 73 @ Saint Mary's Gaels 77 (Final)",
+    "Loyola Marymount Lions 68 @ Nevada Wolf Pack 78 (Final)"
   ],
   "leagueAvg": {
-    "fg": 48.6,
-    "ft": 73.1
+    "fg": 48.4,
+    "ft": 72.3
   }
 }
