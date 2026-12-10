@@ -1,0 +1,168 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-10",
+  "games": [
+    {
+      "id": "401917565",
+      "line": "Lamar Cardinals @ Portland Pilots (12/10 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 4:00 PM EST",
+      "away": {
+        "abbr": "LAM",
+        "name": "Lamar Cardinals",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Portl",
+        "name": "Portland Pilots",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924269",
+      "line": "Long Beach State Beach @ Illinois State Redbirds (12/10 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 7:00 PM EST",
+      "away": {
+        "abbr": "LBSU",
+        "name": "Long Beach State Beach",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IlSt",
+        "name": "Illinois State Redbirds",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920385",
+      "line": "Maryland Eastern Shore Hawks @ Virginia Tech Hokies (12/10 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 7:00 PM EST",
+      "away": {
+        "abbr": "UMES",
+        "name": "Maryland Eastern Shore Hawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "VaTec",
+        "name": "Virginia Tech Hokies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911206",
+      "line": "Bryant Bulldogs @ Fordham Rams (12/10 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 7:00 PM EST",
+      "away": {
+        "abbr": "BRY",
+        "name": "Bryant Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ford",
+        "name": "Fordham Rams",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909778",
+      "line": "Iowa State Cyclones @ Iowa Hawkeyes (12/10 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 7:00 PM EST",
+      "away": {
+        "abbr": "IaSt",
+        "name": "Iowa State Cyclones",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Iowa",
+        "name": "Iowa Hawkeyes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927394",
+      "line": "Loyola Chicago Ramblers @ Howard Bison (12/10 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 8:00 PM EST",
+      "away": {
+        "abbr": "LoyIL",
+        "name": "Loyola Chicago Ramblers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "HOW",
+        "name": "Howard Bison",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921100",
+      "line": "Nicholls Colonels @ Rice Owls (12/10 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 8:00 PM EST",
+      "away": {
+        "abbr": "NICH",
+        "name": "Nicholls Colonels",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Rice",
+        "name": "Rice Owls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911341",
+      "line": "Air Force Falcons @ Austin Peay Governors (12/10 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 8:00 PM EST",
+      "away": {
+        "abbr": "AF",
+        "name": "Air Force Falcons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "APSU",
+        "name": "Austin Peay Governors",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918060",
+      "line": "SE Louisiana Lions @ California Golden Bears (12/10 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/10 - 10:00 PM EST",
+      "away": {
+        "abbr": "SELA",
+        "name": "SE Louisiana Lions",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Cal",
+        "name": "California Golden Bears",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
