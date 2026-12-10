@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T18:01:11.748Z",
+  "updated": "2026-12-10T19:01:06.535Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
@@ -57,7 +57,6 @@ const NBA_INJURIES = {
     "Karlo Matkovic": ["NO","Day-To-Day","GTD","2026-12-10","Achilles",0,"2026-12-10"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-09"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
-    "Klay Thompson": ["MIA","Day-To-Day","GTD","2026-12-10","Ankle",0,"2026-12-09"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-16","Hamstring",0,"2026-12-08"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-12","Ankle",0,"2026-12-10"],
@@ -66,7 +65,7 @@ const NBA_INJURIES = {
     "Luka Doncic": ["LAL","Out","OUT","2026-12-14","Calf",0,"2026-12-10"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-13","Personal",0,"2026-12-10"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
-    "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-09"],
+    "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
     "Moses Moody": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-10-16"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-19","Foot",0,"2026-11-13"],
