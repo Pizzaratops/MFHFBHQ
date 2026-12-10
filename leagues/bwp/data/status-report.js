@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-10T02:03:29.186Z",
+  "generatedAt": "2026-12-10T04:03:27.503Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2402,7 +2402,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.5,
           "last3AvgPoints": 18.3,
-          "projPoints": 15.4
+          "projPoints": 15.5
         }
       ],
       "flaggedCount": 0
@@ -3653,7 +3653,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11,
           "last3AvgPoints": 8,
-          "projPoints": 8.9
+          "projPoints": 9
         },
         {
           "name": "Emmett Johnson",
@@ -3730,7 +3730,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.7,
           "last3AvgPoints": 9.1,
-          "projPoints": 12.2
+          "projPoints": 12.1
         },
         {
           "name": "Chris Olave",
@@ -4040,7 +4040,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.7,
           "last3AvgPoints": 9.1,
-          "projPoints": 12.2
+          "projPoints": 12.1
         },
         {
           "name": "Rachaad White",
