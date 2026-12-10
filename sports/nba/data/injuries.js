@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T02:52:13.764Z",
+  "updated": "2026-12-10T05:01:06.394Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
@@ -21,7 +21,7 @@ const NBA_INJURIES = {
     "Craig Porter Jr.": ["CLE","Out","OUT","2026-12-12","Illness",0,"2026-12-09"],
     "Dalton Knecht": ["NY","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-12-07"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-09"],
-    "Dean Wade": ["PHI","Out","GTD","2026-12-10","Hamstring",0,"2026-12-09"],
+    "Dean Wade": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-09"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Dylan Harper": ["SA","Day-To-Day","GTD","2026-12-11","Ankle",0,"2026-12-09"],
