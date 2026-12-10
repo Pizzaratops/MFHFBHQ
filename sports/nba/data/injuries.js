@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-09T23:19:58.441Z",
+  "updated": "2026-12-10T00:18:55.060Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -35,14 +35,13 @@ const NBA_INJURIES = {
     "Jaden McDaniels": ["MIN","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-07"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-16","Ankle",0,"2026-12-09"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
-    "Jamal Murray": ["DEN","Day-To-Day","GTD","2026-12-10","Ankle",0,"2026-12-08"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-23","Knee",0,"2026-12-08"],
     "Javonte Green": ["DET","Out","OUT","2026-12-13","Groin",0,"2026-12-09"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-09"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
-    "Jaylin Williams": ["OKC","Out","GTD","2026-12-10","Back",0,"2026-12-01"],
+    "Jaylin Williams": ["OKC","Out","OUT","2026-12-13","Back",0,"2026-12-01"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-12","Calf",0,"2026-12-09"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-10-16"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-12-09"],
