@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T00:18:55.060Z",
+  "updated": "2026-12-10T00:44:02.135Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -41,7 +41,7 @@ const NBA_INJURIES = {
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","OUT","2026-12-12","Hamstring",0,"2026-12-09"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-10","Hamstring",0,"2026-12-07"],
-    "Jaylin Williams": ["OKC","Out","OUT","2026-12-13","Back",0,"2026-12-01"],
+    "Jaylin Williams": ["OKC","Out","OUT","2026-12-13","Back",0,"2026-12-10"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-12","Calf",0,"2026-12-09"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-10-16"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-12-09"],
