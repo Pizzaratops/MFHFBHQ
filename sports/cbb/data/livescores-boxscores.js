@@ -4765,9 +4765,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401929006",
-      line: "Hawaiʻi Hilo Vulcans @ Hawai'i Rainbow Warriors (Halftime)",
+      line: "Hawaiʻi Hilo Vulcans @ Hawai'i Rainbow Warriors (0:33 - 2nd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "0:33 - 2nd",
       away: {
         abbr: "HAWH", name: "Hawaiʻi Hilo Vulcans", score: null,
         players: [
