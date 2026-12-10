@@ -1,10 +1,9 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-10T20:01:05.815Z",
+  "updated": "2026-12-10T20:45:52.658Z",
   "players": {
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-09"],
-    "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
     "AJ Dybantsa": ["WSH","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -13,7 +12,7 @@ const NBA_INJURIES = {
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Day-To-Day","GTD","2026-12-10","Foot",0,"2026-12-09"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
-    "Cade Cunningham": ["DET","Out","OUT","2026-12-13","Knee",0,"2026-12-09"],
+    "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-21","Hand",0,"2026-12-10"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
@@ -63,6 +62,7 @@ const NBA_INJURIES = {
     "Lauri Markkanen": ["UTAH","Out","GTD","2026-12-10","Hand",0,"2026-12-10"],
     "Luguentz Dort": ["ATL","Out","OUT","2026-12-17","Shoulder",0,"2026-12-07"],
     "Luka Doncic": ["LAL","Out","OUT","2026-12-14","Calf",0,"2026-12-10"],
+    "Luke Kennard": ["PHX","Day-To-Day","GTD","2026-12-10","Back",0,"2026-12-10"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-13","Personal",0,"2026-12-10"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-10","Illness",0,"2026-12-10"],
@@ -86,7 +86,7 @@ const NBA_INJURIES = {
     "Spencer Jones": ["DEN","Out","OUT","2026-12-17","Thumb",0,"2026-12-02"],
     "Svi Mykhailiuk": ["UTAH","Out","OUT","2026-12-12","Calf",0,"2026-12-10"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-19","Heel",0,"2026-12-01"],
-    "Taurean Prince": ["DET","Out","OUT","2026-12-26","Knee",0,"2026-11-24"],
+    "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-13","Calf",0,"2026-12-10"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
