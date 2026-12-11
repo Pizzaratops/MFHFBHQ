@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-11T04:43:09.653Z",
+ "updated": "2026-12-11T06:31:58.204Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -33,9 +33,9 @@ const USM_ROLES = {
      "fpg": 19.5
     },
     "without": {
-     "g": 19,
-     "min": 33.8,
-     "fpg": 23.3
+     "g": 20,
+     "min": 33.9,
+     "fpg": 23.5
     }
    }
   ],
@@ -51,8 +51,8 @@ const USM_ROLES = {
      "fpg": 7.2
     },
     "without": {
-     "g": 19,
-     "min": 18.5,
+     "g": 20,
+     "min": 18.9,
      "fpg": 17.9
     }
    }
@@ -69,9 +69,9 @@ const USM_ROLES = {
      "fpg": 9.1
     },
     "without": {
-     "g": 19,
-     "min": 21.5,
-     "fpg": 12.6
+     "g": 20,
+     "min": 21.6,
+     "fpg": 12.8
     }
    }
   ],
@@ -525,6 +525,42 @@ const USM_ROLES = {
     }
    }
   ],
+  "Precious Achiuwa": [
+   {
+    "mate": "Zach LaVine",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-16",
+    "with": {
+     "g": 17,
+     "min": 23.6,
+     "fpg": 16.9
+    },
+    "without": {
+     "g": 3,
+     "min": 19,
+     "fpg": 10.7
+    }
+   }
+  ],
+  "Keegan Murray": [
+   {
+    "mate": "Zach LaVine",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-16",
+    "with": {
+     "g": 13,
+     "min": 31.2,
+     "fpg": 14.5
+    },
+    "without": {
+     "g": 3,
+     "min": 34.7,
+     "fpg": 23.3
+    }
+   }
+  ],
   "Obi Toppin": [
    {
     "mate": "Tyrese Haliburton",
@@ -645,9 +681,25 @@ const USM_ROLES = {
      "fpg": 21.8
     },
     "without": {
-     "g": 3,
-     "min": 37,
-     "fpg": 29.8
+     "g": 4,
+     "min": 36.3,
+     "fpg": 25.8
+    }
+   },
+   {
+    "mate": "Lauri Markkanen",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 20,
+     "min": 30.4,
+     "fpg": 21.1
+    },
+    "without": {
+     "g": 5,
+     "min": 34.8,
+     "fpg": 27.4
     }
    }
   ],
@@ -663,9 +715,9 @@ const USM_ROLES = {
      "fpg": 7.7
     },
     "without": {
-     "g": 3,
-     "min": 15,
-     "fpg": 3.3
+     "g": 4,
+     "min": 12.8,
+     "fpg": 1.8
     }
    }
   ],
@@ -681,9 +733,43 @@ const USM_ROLES = {
      "fpg": 12.9
     },
     "without": {
-     "g": 3,
-     "min": 27.3,
-     "fpg": 20.7
+     "g": 4,
+     "min": 26.5,
+     "fpg": 19.5
+    }
+   },
+   {
+    "mate": "Lauri Markkanen",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 20,
+     "min": 18.4,
+     "fpg": 12.6
+    },
+    "without": {
+     "g": 5,
+     "min": 28.4,
+     "fpg": 19.4
+    }
+   }
+  ],
+  "Kyle Filipowski": [
+   {
+    "mate": "Lauri Markkanen",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 13,
+     "min": 9.2,
+     "fpg": 5.6
+    },
+    "without": {
+     "g": 5,
+     "min": 14.6,
+     "fpg": 11.1
     }
    }
   ],
@@ -702,6 +788,42 @@ const USM_ROLES = {
      "g": 3,
      "min": 25.3,
      "fpg": 20
+    }
+   }
+  ],
+  "Will Richard": [
+   {
+    "mate": "Stephen Curry",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 18.8,
+     "fpg": 9.2
+    },
+    "without": {
+     "g": 3,
+     "min": 14.3,
+     "fpg": 5.7
+    }
+   }
+  ],
+  "De'Anthony Melton": [
+   {
+    "mate": "Stephen Curry",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 22.5,
+     "fpg": 15.3
+    },
+    "without": {
+     "g": 3,
+     "min": 27,
+     "fpg": 20.2
     }
    }
   ],
