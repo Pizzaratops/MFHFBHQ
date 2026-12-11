@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-11T03:46:33.372Z",
+  "updated": "2026-12-11T04:18:39.210Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -16,7 +16,7 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
-    "Craig Porter Jr.": ["CLE","Out","OUT","2026-12-12","Illness",0,"2026-12-09"],
+    "Craig Porter Jr.": ["CLE","Day-To-Day","GTD","2026-12-12","Illness",0,"2026-12-11"],
     "Dalton Knecht": ["NY","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-12-07"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-12","Calf",0,"2026-12-09"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-12","Hamstring",0,"2026-12-10"],
@@ -60,7 +60,7 @@ const NBA_INJURIES = {
     "Luke Kennard": ["PHX","Out","OUT","2026-12-12","Back",0,"2026-12-11"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-13","Personal",0,"2026-12-10"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
-    "Meleek Thomas": ["CLE","Out","OUT","2026-12-12","Illness",0,"2026-12-10"],
+    "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-12","Illness",0,"2026-12-11"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-19","Foot",0,"2026-11-13"],
