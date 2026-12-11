@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-11T05:02:49.392Z
+//  Stand: 2026-12-11T06:02:54.306Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -665,7 +665,7 @@ const WC_PLAYER_POOL = [
 ["06ccw","Jordan Miller","LAC","SF","SF,F,Flx","FA"],
 ["059cx","Jordan Murphy","(N/A)","SG","SG,G,Flx","FA"],
 ["05qt6","Jordan Nwora","(N/A)","SF","SF,F,Flx","FA"],
-["051p8","Jordan Poole","NOR","SG","PG,SG,G,Flx","T"],
+["051p8","Jordan Poole","BKN","SG","PG,SG,G,Flx","T"],
 ["05x7g","Jordan Schakel","(N/A)","SF","SF,F,Flx","FA"],
 ["06mov","Jordan Tucker","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["06fk6","Jordan Walker","(N/A)","PG","PG,SG,G,Flx","FA"],
@@ -910,7 +910,7 @@ const WC_PLAYER_POOL = [
 ["076we","Michael Ajayi","CHA","SF","SF,F,Flx","FA"],
 ["0623b","Michael Devoe","(N/A)","SG","SG,G,Flx","FA"],
 ["0623g","Michael Foster","(N/A)","PF","SF,PF,F,Flx","FA"],
-["04qrr","Michael Porter","BKN","SF","SF,PF,F,Flx","T"],
+["04qrr","Michael Porter","NOR","SF","SF,PF,F,Flx","T"],
 ["04qrn","Mikal Bridges","NYK","SF","SG,G,SF,PF,F,Flx","T"],
 ["0015e","Mike Conley","BOS","PG","PG,G,Flx","FA"],
 ["06ceh","Mike Miles","(N/A)","PG","PG,G,Flx","FA"],
@@ -1147,7 +1147,7 @@ const WC_PLAYER_POOL = [
 ["06qf9","Taylor Funk","(N/A)","F","SF,PF,F,Flx","FA"],
 ["06cc0","Taylor Hendricks","MEM","PF","SF,PF,C,F,Flx","T"],
 ["06ho4","Taze Moore","(N/A)","SG","SG,G,Flx","FA"],
-["051ps","Terance Mann","BKN","SG","PG,SG,G,SF,F,Flx","FA"],
+["051ps","Terance Mann","NOR","SG","PG,SG,G,SF,F,Flx","FA"],
 ["056aq","Terence Davis","(N/A)","SG","SG,G,Flx","FA"],
 ["06cet","Terquavion Smith","(N/A)","PG","PG,G,Flx","FA"],
 ["04ewl","Terrance Ferguson","(N/A)","SG","SG,G,SF,F,Flx","FA"],
@@ -1199,7 +1199,7 @@ const WC_PLAYER_POOL = [
 ["06him","Trey Jemison","(N/A)","C","C,Flx","FA"],
 ["076ue","Trey Kaufman-Renn","(N/A)","PF","PF,F,Flx","FA"],
 ["03ad5","Trey Lyles","MIN","PF","PF,F,Flx","FA"],
-["05uir","Trey Murphy","NOR","SF","SG,G,SF,PF,F,Flx","T"],
+["05uir","Trey Murphy","BKN","SF","SG,G,SF,PF,F,Flx","T"],
 ["07946","Trey Townsend","(N/A)","F","SF,PF,F,Flx","FA"],
 ["06moq","Trey Woodbury","(N/A)","G","PG,SG,G,Flx","FA"],
 ["06qf7","Trhae Mitchell","(N/A)","G","PG,SG,G,Flx","FA"],
