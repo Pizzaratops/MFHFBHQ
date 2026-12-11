@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-11T22:01:04.259Z",
+  "updated": "2026-12-11T22:21:02.358Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -37,14 +37,14 @@ const NBA_INJURIES = {
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-23","Knee",0,"2026-12-08"],
     "Javonte Green": ["DET","Day-To-Day","GTD","2026-12-13","Groin",0,"2026-12-11"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
-    "Jaylen Brown": ["PHI","Out","GTD","2026-12-12","Hamstring",0,"2026-12-09"],
+    "Jaylen Brown": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-09"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-12","Hamstring",0,"2026-12-10"],
     "Jaylin Williams": ["OKC","Out","GTD","2026-12-13","Back",0,"2026-12-10"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-12","Calf",0,"2026-12-09"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Day-To-Day","GTD","2026-12-12","Knee",0,"2026-12-11"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
-    "Jordan Clarkson": ["NY","Out","OUT","2026-12-14","Foot",0,"2026-12-09"],
+    "Jordan Clarkson": ["NY","Out","OUT","2026-12-14","Foot",0,"2026-12-11"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-16","Ankle",0,"2026-12-05"],
     "Jrue Holiday": ["POR","Day-To-Day","GTD","2026-12-12","Shoulder",0,"2026-12-11"],
@@ -63,6 +63,7 @@ const NBA_INJURIES = {
     "Luke Kornet": ["SA","Out","OUT","2026-12-13","Personal",0,"2026-12-10"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Meleek Thomas": ["CLE","Day-To-Day","GTD","2026-12-12","Illness",0,"2026-12-11"],
+    "Miles McBride": ["NY","Out","OUT","2026-12-14","Groin",0,"2026-12-11"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-11"],
