@@ -2757,9 +2757,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401937107",
-      line: "New York Knicks @ Charlotte Hornets (2:55 - 3rd)",
+      line: "New York Knicks @ Charlotte Hornets (5.7 - 3rd)",
       completed: false,
-      statusText: "2:55 - 3rd",
+      statusText: "5.7 - 3rd",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -2775,9 +2775,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937108",
-      line: "Chicago Bulls @ Orlando Magic (End of 3rd)",
+      line: "Chicago Bulls @ Orlando Magic (9:00 - 4th)",
       completed: false,
-      statusText: "End of 3rd",
+      statusText: "9:00 - 4th",
       away: {
         abbr: "CHI", name: "Chicago Bulls", score: null,
         players: [
@@ -2793,9 +2793,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937109",
-      line: "Indiana Pacers @ Washington Wizards (End of 3rd)",
+      line: "Indiana Pacers @ Washington Wizards (9:28 - 4th)",
       completed: false,
-      statusText: "End of 3rd",
+      statusText: "9:28 - 4th",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -2811,9 +2811,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401938680",
-      line: "Detroit Pistons @ Philadelphia 76ers (10:43 - 4th)",
+      line: "Detroit Pistons @ Philadelphia 76ers (6:49 - 4th)",
       completed: false,
-      statusText: "10:43 - 4th",
+      statusText: "6:49 - 4th",
       away: {
         abbr: "DET", name: "Detroit Pistons", score: null,
         players: [
@@ -2829,9 +2829,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937110",
-      line: "New Orleans Pelicans @ Brooklyn Nets (Halftime)",
+      line: "New Orleans Pelicans @ Brooklyn Nets (10:21 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "10:21 - 3rd",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
@@ -2847,9 +2847,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937111",
-      line: "Cleveland Cavaliers @ Miami Heat (Halftime)",
+      line: "Cleveland Cavaliers @ Miami Heat (8:10 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "8:10 - 3rd",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
@@ -2865,9 +2865,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937112",
-      line: "Toronto Raptors @ Milwaukee Bucks (5:23 - 2nd)",
+      line: "Toronto Raptors @ Milwaukee Bucks (3:18 - 2nd)",
       completed: false,
-      statusText: "5:23 - 2nd",
+      statusText: "3:18 - 2nd",
       away: {
         abbr: "TOR", name: "Toronto Raptors", score: null,
         players: [
@@ -2883,9 +2883,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401938765",
-      line: "Portland Trail Blazers @ Dallas Mavericks (8:53 - 2nd)",
+      line: "Portland Trail Blazers @ Dallas Mavericks (5:33 - 2nd)",
       completed: false,
-      statusText: "8:53 - 2nd",
+      statusText: "5:33 - 2nd",
       away: {
         abbr: "POR", name: "Portland Trail Blazers", score: null,
         players: [
