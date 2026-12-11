@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-11T03:48:43.949Z",
+ "updated": "2026-12-11T04:43:09.653Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -195,9 +195,9 @@ const USM_ROLES = {
      "fpg": 10.5
     },
     "without": {
-     "g": 18,
-     "min": 29.3,
-     "fpg": 16.8
+     "g": 19,
+     "min": 29.5,
+     "fpg": 17.1
     }
    }
   ],
@@ -213,9 +213,9 @@ const USM_ROLES = {
      "fpg": 19
     },
     "without": {
-     "g": 18,
-     "min": 27.2,
-     "fpg": 22.4
+     "g": 19,
+     "min": 27.3,
+     "fpg": 22.5
     }
    }
   ],
@@ -231,9 +231,9 @@ const USM_ROLES = {
      "fpg": 6.3
     },
     "without": {
-     "g": 18,
+     "g": 19,
      "min": 24.6,
-     "fpg": 16.2
+     "fpg": 15.9
     }
    }
   ],
@@ -249,9 +249,9 @@ const USM_ROLES = {
      "fpg": 9
     },
     "without": {
-     "g": 13,
+     "g": 14,
      "min": 25.1,
-     "fpg": 22.8
+     "fpg": 22.6
     }
    }
   ],
@@ -267,9 +267,9 @@ const USM_ROLES = {
      "fpg": 3.5
     },
     "without": {
-     "g": 18,
-     "min": 20.9,
-     "fpg": 13.6
+     "g": 19,
+     "min": 21,
+     "fpg": 14.3
     }
    }
   ],
@@ -291,24 +291,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Shai Gilgeous-Alexander": [
-   {
-    "mate": "Jalen Williams",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-03-02",
-    "with": {
-     "g": 16,
-     "min": 33.5,
-     "fpg": 34.9
-    },
-    "without": {
-     "g": 6,
-     "min": 36.7,
-     "fpg": 38.8
-    }
-   }
-  ],
   "Alex Caruso": [
    {
     "mate": "Jalen Williams",
@@ -321,9 +303,27 @@ const USM_ROLES = {
      "fpg": 14.8
     },
     "without": {
-     "g": 5,
-     "min": 26.4,
-     "fpg": 20.3
+     "g": 6,
+     "min": 26.7,
+     "fpg": 18.3
+    }
+   }
+  ],
+  "Nique Clifford": [
+   {
+    "mate": "Jalen Williams",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-03-02",
+    "with": {
+     "g": 7,
+     "min": 18,
+     "fpg": 8.1
+    },
+    "without": {
+     "g": 6,
+     "min": 11.7,
+     "fpg": 4.6
     }
    }
   ],
@@ -612,6 +612,24 @@ const USM_ROLES = {
      "g": 5,
      "min": 30.8,
      "fpg": 24.1
+    }
+   }
+  ],
+  "Jalen Green": [
+   {
+    "mate": "Dejounte Murray",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 17,
+     "min": 27.9,
+     "fpg": 16.1
+    },
+    "without": {
+     "g": 3,
+     "min": 24.3,
+     "fpg": 11
     }
    }
   ],
