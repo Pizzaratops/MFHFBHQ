@@ -2757,9 +2757,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401937107",
-      line: "New York Knicks @ Charlotte Hornets (1:41 - 1st)",
+      line: "New York Knicks @ Charlotte Hornets (5:12 - 2nd)",
       completed: false,
-      statusText: "1:41 - 1st",
+      statusText: "5:12 - 2nd",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -2775,9 +2775,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937108",
-      line: "Chicago Bulls @ Orlando Magic (0.1 - 1st)",
+      line: "Chicago Bulls @ Orlando Magic (2:46 - 2nd)",
       completed: false,
-      statusText: "0.1 - 1st",
+      statusText: "2:46 - 2nd",
       away: {
         abbr: "CHI", name: "Chicago Bulls", score: null,
         players: [
@@ -2793,9 +2793,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937109",
-      line: "Indiana Pacers @ Washington Wizards (1.5 - 1st)",
+      line: "Indiana Pacers @ Washington Wizards (4:38 - 2nd)",
       completed: false,
-      statusText: "1.5 - 1st",
+      statusText: "4:38 - 2nd",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -2811,9 +2811,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401938680",
-      line: "Detroit Pistons @ Philadelphia 76ers (1:23 - 1st)",
+      line: "Detroit Pistons @ Philadelphia 76ers (2:54 - 2nd)",
       completed: false,
-      statusText: "1:23 - 1st",
+      statusText: "2:54 - 2nd",
       away: {
         abbr: "DET", name: "Detroit Pistons", score: null,
         players: [
@@ -2829,9 +2829,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937110",
-      line: "New Orleans Pelicans @ Brooklyn Nets (12/10 - 7:30 PM EST)",
+      line: "New Orleans Pelicans @ Brooklyn Nets (2:16 - 1st)",
       completed: false,
-      statusText: "12/10 - 7:30 PM EST",
+      statusText: "2:16 - 1st",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
@@ -2847,9 +2847,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937111",
-      line: "Cleveland Cavaliers @ Miami Heat (12/10 - 7:30 PM EST)",
+      line: "Cleveland Cavaliers @ Miami Heat (2:32 - 1st)",
       completed: false,
-      statusText: "12/10 - 7:30 PM EST",
+      statusText: "2:32 - 1st",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
