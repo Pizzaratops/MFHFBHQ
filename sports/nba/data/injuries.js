@@ -1,8 +1,9 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-11T22:21:02.358Z",
+  "updated": "2026-12-11T23:01:07.555Z",
   "players": {
+    "Alex Morales": ["ORL","Day-To-Day","GTD","2026-12-12","Thumb",0,"2026-12-11"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -20,7 +21,7 @@ const NBA_INJURIES = {
     "Craig Porter Jr.": ["CLE","Day-To-Day","GTD","2026-12-12","Illness",0,"2026-12-11"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-12","Calf",0,"2026-12-09"],
     "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-12","Back",0,"2026-12-11"],
-    "Dean Wade": ["PHI","Out","GTD","2026-12-12","Hamstring",0,"2026-12-10"],
+    "Dean Wade": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-12","Neck",0,"2026-12-11"],
@@ -37,7 +38,7 @@ const NBA_INJURIES = {
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-23","Knee",0,"2026-12-08"],
     "Javonte Green": ["DET","Day-To-Day","GTD","2026-12-13","Groin",0,"2026-12-11"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
-    "Jaylen Brown": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-09"],
+    "Jaylen Brown": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-12","Hamstring",0,"2026-12-10"],
     "Jaylin Williams": ["OKC","Out","GTD","2026-12-13","Back",0,"2026-12-10"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-12","Calf",0,"2026-12-09"],
