@@ -2757,9 +2757,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401937107",
-      line: "New York Knicks @ Charlotte Hornets (12/10 - 7:00 PM EST)",
+      line: "New York Knicks @ Charlotte Hornets (1:41 - 1st)",
       completed: false,
-      statusText: "12/10 - 7:00 PM EST",
+      statusText: "1:41 - 1st",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -2775,9 +2775,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937108",
-      line: "Chicago Bulls @ Orlando Magic (12/10 - 7:00 PM EST)",
+      line: "Chicago Bulls @ Orlando Magic (0.1 - 1st)",
       completed: false,
-      statusText: "12/10 - 7:00 PM EST",
+      statusText: "0.1 - 1st",
       away: {
         abbr: "CHI", name: "Chicago Bulls", score: null,
         players: [
@@ -2793,9 +2793,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937109",
-      line: "Indiana Pacers @ Washington Wizards (12/10 - 7:00 PM EST)",
+      line: "Indiana Pacers @ Washington Wizards (1.5 - 1st)",
       completed: false,
-      statusText: "12/10 - 7:00 PM EST",
+      statusText: "1.5 - 1st",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -2811,9 +2811,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401938680",
-      line: "Detroit Pistons @ Philadelphia 76ers (12/10 - 7:00 PM EST)",
+      line: "Detroit Pistons @ Philadelphia 76ers (1:23 - 1st)",
       completed: false,
-      statusText: "12/10 - 7:00 PM EST",
+      statusText: "1:23 - 1st",
       away: {
         abbr: "DET", name: "Detroit Pistons", score: null,
         players: [
