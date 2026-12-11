@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-11T18:01:02.780Z",
+  "updated": "2026-12-11T19:01:05.171Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -14,6 +14,7 @@ const NBA_INJURIES = {
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-21","Hand",0,"2026-12-10"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
+    "Charles Bassey": ["GS","Day-To-Day","GTD","2026-12-12","Quadriceps",0,"2026-12-11"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Craig Porter Jr.": ["CLE","Day-To-Day","GTD","2026-12-12","Illness",0,"2026-12-11"],
