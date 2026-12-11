@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-11T02:01:05.881Z",
+  "updated": "2026-12-11T02:31:56.647Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -86,7 +86,7 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-11","Knee",0,"2026-12-10"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
-    "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-13","Toe",0,"2026-12-10"],
+    "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-13","Toe",0,"2026-12-11"],
     "Zach LaVine": ["SAC","Out","OUT","2026-12-16","Knee",0,"2026-12-02"]
   }
 };
