@@ -3097,9 +3097,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937114",
-      line: "Denver Nuggets @ Golden State Warriors (5:14 - 3rd)",
+      line: "Denver Nuggets @ Golden State Warriors (10:04 - 4th)",
       completed: false,
-      statusText: "5:14 - 3rd",
+      statusText: "10:04 - 4th",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
@@ -3115,9 +3115,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937115",
-      line: "Utah Jazz @ Los Angeles Lakers (8:07 - 3rd)",
+      line: "Utah Jazz @ Los Angeles Lakers (1:03 - 3rd)",
       completed: false,
-      statusText: "8:07 - 3rd",
+      statusText: "1:03 - 3rd",
       away: {
         abbr: "UTAH", name: "Utah Jazz", score: null,
         players: [
@@ -3133,9 +3133,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937116",
-      line: "Minnesota Timberwolves @ Sacramento Kings (6:45 - 3rd)",
+      line: "Minnesota Timberwolves @ Sacramento Kings (11:53 - 4th)",
       completed: false,
-      statusText: "6:45 - 3rd",
+      statusText: "11:53 - 4th",
       away: {
         abbr: "MIN", name: "Minnesota Timberwolves", score: null,
         players: [
@@ -3151,9 +3151,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401937117",
-      line: "Houston Rockets @ LA Clippers (1.8 - 2nd)",
+      line: "Houston Rockets @ LA Clippers (9:58 - 3rd)",
       completed: false,
-      statusText: "1.8 - 2nd",
+      statusText: "9:58 - 3rd",
       away: {
         abbr: "HOU", name: "Houston Rockets", score: null,
         players: [
@@ -3162,6 +3162,28 @@ const LIVESCORES_BOXSCORES = {
       },
       home: {
         abbr: "LAC", name: "LA Clippers", score: null,
+        players: [
+
+        ]
+      }
+    }
+    ]
+  },
+    "2026-12-11": {
+    games: [
+      {
+      id: "401909456",
+      line: "San Antonio Spurs @ Boston Celtics (12/11 - 8:00 PM EST)",
+      completed: false,
+      statusText: "12/11 - 8:00 PM EST",
+      away: {
+        abbr: "SA", name: "San Antonio Spurs", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
 
         ]

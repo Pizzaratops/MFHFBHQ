@@ -1,0 +1,24 @@
+{
+  "league": "nba",
+  "date": "2026-12-11",
+  "games": [
+    {
+      "id": "401909456",
+      "line": "San Antonio Spurs @ Boston Celtics (12/11 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 8:00 PM EST",
+      "away": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}

@@ -6064,9 +6064,9 @@
     },
     {
       "id": "401937114",
-      "line": "Denver Nuggets @ Golden State Warriors (5:14 - 3rd)",
+      "line": "Denver Nuggets @ Golden State Warriors (10:04 - 4th)",
       "completed": false,
-      "statusText": "5:14 - 3rd",
+      "statusText": "10:04 - 4th",
       "away": {
         "abbr": "DEN",
         "name": "Denver Nuggets",
@@ -6082,9 +6082,9 @@
     },
     {
       "id": "401937115",
-      "line": "Utah Jazz @ Los Angeles Lakers (8:07 - 3rd)",
+      "line": "Utah Jazz @ Los Angeles Lakers (1:03 - 3rd)",
       "completed": false,
-      "statusText": "8:07 - 3rd",
+      "statusText": "1:03 - 3rd",
       "away": {
         "abbr": "UTAH",
         "name": "Utah Jazz",
@@ -6100,9 +6100,9 @@
     },
     {
       "id": "401937116",
-      "line": "Minnesota Timberwolves @ Sacramento Kings (6:45 - 3rd)",
+      "line": "Minnesota Timberwolves @ Sacramento Kings (11:53 - 4th)",
       "completed": false,
-      "statusText": "6:45 - 3rd",
+      "statusText": "11:53 - 4th",
       "away": {
         "abbr": "MIN",
         "name": "Minnesota Timberwolves",
@@ -6118,9 +6118,9 @@
     },
     {
       "id": "401937117",
-      "line": "Houston Rockets @ LA Clippers (1.8 - 2nd)",
+      "line": "Houston Rockets @ LA Clippers (9:58 - 3rd)",
       "completed": false,
-      "statusText": "1.8 - 2nd",
+      "statusText": "9:58 - 3rd",
       "away": {
         "abbr": "HOU",
         "name": "Houston Rockets",
