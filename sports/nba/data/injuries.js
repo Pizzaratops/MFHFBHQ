@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-11T01:24:00.279Z",
+  "updated": "2026-12-11T01:54:17.361Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -38,7 +38,7 @@ const NBA_INJURIES = {
     "Jaylen Clark": ["MIN","Out","OUT","2026-12-12","Hamstring",0,"2026-12-10"],
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-13","Back",0,"2026-12-10"],
     "Jerami Grant": ["MEM","Out","GTD","2026-12-12","Calf",0,"2026-12-09"],
-    "Jimmy Butler III": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-12-11"],
+    "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2026-12-12","Knee",0,"2026-12-10"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-13","Knee",0,"2026-12-10"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
@@ -54,7 +54,6 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-18","Hamstring",0,"2026-12-10"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-12","Ankle",0,"2026-12-10"],
-    "Lauri Markkanen": ["UTAH","Out","GTD","2026-12-10","Hand",0,"2026-12-10"],
     "Luguentz Dort": ["ATL","Out","OUT","2026-12-17","Shoulder",0,"2026-12-07"],
     "Luka Doncic": ["LAL","Out","OUT","2026-12-14","Calf",0,"2026-12-10"],
     "Luke Kennard": ["PHX","Out","OUT","2026-12-12","Back",0,"2026-12-11"],
@@ -62,7 +61,7 @@ const NBA_INJURIES = {
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Meleek Thomas": ["CLE","Out","OUT","2026-12-12","Illness",0,"2026-12-10"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
-    "Moses Moody": ["GS","Out","OUT","2027-01-14","Knee",0,"2026-12-11"],
+    "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2026-12-19","Foot",0,"2026-11-13"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2026-12-15","Back",0,"2026-11-30"],
