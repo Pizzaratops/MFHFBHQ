@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-11T16:03:23.400Z",
+  "generatedAt": "2026-12-11T17:54:12.907Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -465,7 +465,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "MIA",
           "isStarter": false,
-          "status": "Q",
+          "status": "D",
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 10.9,
@@ -1706,7 +1706,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.3,
           "last3AvgPoints": 6,
-          "projPoints": 7.4
+          "projPoints": 7.3
         },
         {
           "name": "Carnell Tate",
@@ -4173,7 +4173,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.3,
           "last3AvgPoints": 6,
-          "projPoints": 7.4
+          "projPoints": 7.3
         },
         {
           "name": "Jalon Daniels",
