@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-11T18:03:22.474Z",
+  "generatedAt": "2026-12-11T20:03:22.686Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -358,7 +358,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5,
           "last3AvgPoints": 7,
-          "projPoints": 5.8
+          "projPoints": 5.6
         },
         {
           "name": "Jonah Coleman",
@@ -513,7 +513,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.7,
           "last3AvgPoints": 11.6,
-          "projPoints": 11.7
+          "projPoints": 11.8
         },
         {
           "name": "Tony Pollard",
@@ -1320,7 +1320,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 21.9,
           "last3AvgPoints": 21.9,
-          "projPoints": 13.2
+          "projPoints": 13.3
         },
         {
           "name": "Gavin Bartholomew",
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.4,
           "last3AvgPoints": 14.4,
-          "projPoints": 10.9
+          "projPoints": 11
         },
         {
           "name": "Keenan Allen",
@@ -2558,7 +2558,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.4,
           "last3AvgPoints": 9.5,
-          "projPoints": 11.3
+          "projPoints": null
         },
         {
           "name": "Colston Loveland",
@@ -2768,7 +2768,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.7,
           "last3AvgPoints": 11.6,
-          "projPoints": 11.7
+          "projPoints": 11.8
         },
         {
           "name": "Chris Olave",
@@ -2790,7 +2790,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 1,
-          "projPoints": 11
+          "projPoints": 11.2
         },
         {
           "name": "Vikings D/ST",
@@ -3000,7 +3000,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.1,
           "last3AvgPoints": 11,
-          "projPoints": 15.1
+          "projPoints": 15.5
         },
         {
           "name": "Jaylen Warren",
@@ -3542,7 +3542,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 1,
-          "projPoints": 11
+          "projPoints": 11.2
         },
         {
           "name": "Will Reichard",
@@ -3586,7 +3586,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5,
           "last3AvgPoints": 7,
-          "projPoints": 5.8
+          "projPoints": 5.6
         },
         {
           "name": "Caleb Douglas",
@@ -4305,7 +4305,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 11,
-          "projPoints": 10
+          "projPoints": 10.1
         },
         {
           "name": "Jahan Dotson",
