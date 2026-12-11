@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-11T23:11:31.533Z",
+  "updated": "2026-12-11T23:51:19.252Z",
   "players": {
     "Alex Morales": ["ORL","Day-To-Day","GTD","2026-12-12","Thumb",0,"2026-12-11"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -41,7 +41,6 @@ const NBA_INJURIES = {
     "Jaylen Brown": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-12","Hamstring",0,"2026-12-10"],
     "Jaylin Williams": ["OKC","Out","GTD","2026-12-13","Back",0,"2026-12-10"],
-    "Jerami Grant": ["MEM","Out","","","",0,"2026-12-09"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Day-To-Day","GTD","2026-12-12","Knee",0,"2026-12-11"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
@@ -57,7 +56,7 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-18","Hamstring",0,"2026-12-10"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-14","Groin",0,"2026-12-11"],
-    "LaMelo Ball": ["MIN","Out","GTD","2026-12-12","Ankle",0,"2026-12-10"],
+    "LaMelo Ball": ["MIN","Out","OUT","2026-12-14","Ankle",0,"2026-12-11"],
     "Luguentz Dort": ["ATL","Out","OUT","2026-12-17","Shoulder",0,"2026-12-07"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-14","Calf",0,"2026-12-11"],
     "Luke Kennard": ["PHX","Day-To-Day","GTD","2026-12-12","Back",0,"2026-12-11"],
