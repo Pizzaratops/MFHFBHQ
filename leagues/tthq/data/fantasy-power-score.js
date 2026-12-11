@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-11T05:45:52.965Z",
+  "generatedAt": "2026-12-11T06:01:28.033Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 25 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -66,12 +66,12 @@ const FANTASY_POWER_SCORE = {
       "name": "Fighting Illini",
       "owner": "Kong Power",
       "values": {
-        "pts": 441.3,
+        "pts": 440.7,
         "reb": 162.4,
         "ast": 105,
-        "stl": 27.39,
-        "blk": 19.11,
-        "tpm": 39.8,
+        "stl": 27.43,
+        "blk": 19.09,
+        "tpm": 39.7,
         "to": 54.5,
         "fgPct": 48,
         "ftPct": 79.1
@@ -84,7 +84,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 1,
         "tpm": 4,
         "fgPct": 1,
-        "ftPct": 5,
+        "ftPct": 4,
         "to": 12
       },
       "includedCount": 28,
@@ -128,13 +128,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Neukoelln Hustlers",
       "owner": "Timo Xtremo",
       "values": {
-        "pts": 346.5,
-        "reb": 111.5,
-        "ast": 78.8,
-        "stl": 25.04,
+        "pts": 346.4,
+        "reb": 111.6,
+        "ast": 78.9,
+        "stl": 25.23,
         "blk": 11.96,
         "tpm": 46.1,
-        "to": 38.1,
+        "to": 38.2,
         "fgPct": 45.3,
         "ftPct": 78.2
       },
@@ -190,12 +190,12 @@ const FANTASY_POWER_SCORE = {
       "name": "Anadolu Ballers",
       "owner": "Murat Oguz",
       "values": {
-        "pts": 317.1,
-        "reb": 115.5,
-        "ast": 72.8,
-        "stl": 21.24,
+        "pts": 317,
+        "reb": 115.3,
+        "ast": 72.9,
+        "stl": 21.29,
         "blk": 12.33,
-        "tpm": 37.6,
+        "tpm": 37.4,
         "to": 37.3,
         "fgPct": 46.1,
         "ftPct": 81.4
@@ -221,15 +221,15 @@ const FANTASY_POWER_SCORE = {
       "name": "3-POINT MAFIA",
       "owner": "Patrick & Bennet",
       "values": {
-        "pts": 281.5,
+        "pts": 282.3,
         "reb": 113.4,
-        "ast": 58.5,
-        "stl": 19.73,
-        "blk": 14.57,
-        "tpm": 35.5,
-        "to": 35.2,
+        "ast": 58.8,
+        "stl": 19.78,
+        "blk": 14.56,
+        "tpm": 35.6,
+        "to": 35.3,
         "fgPct": 46.8,
-        "ftPct": 76.8
+        "ftPct": 76.7
       },
       "rank": {
         "pts": 11,
@@ -238,7 +238,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 11,
         "blk": 5,
         "tpm": 7,
-        "fgPct": 5,
+        "fgPct": 6,
         "ftPct": 10,
         "to": 2
       },
@@ -288,12 +288,12 @@ const FANTASY_POWER_SCORE = {
       "owner": "Harald Peterson",
       "values": {
         "pts": 314.5,
-        "reb": 147.8,
+        "reb": 148,
         "ast": 77.4,
-        "stl": 22.72,
-        "blk": 16.48,
-        "tpm": 33.5,
-        "to": 41.6,
+        "stl": 22.79,
+        "blk": 16.47,
+        "tpm": 33.4,
+        "to": 42,
         "fgPct": 47.7,
         "ftPct": 76.6
       },
@@ -301,7 +301,7 @@ const FANTASY_POWER_SCORE = {
         "pts": 8,
         "reb": 2,
         "ast": 6,
-        "stl": 8,
+        "stl": 7,
         "blk": 3,
         "tpm": 9,
         "fgPct": 2,
@@ -332,7 +332,7 @@ const FANTASY_POWER_SCORE = {
         "pts": 10,
         "reb": 11,
         "ast": 10,
-        "stl": 7,
+        "stl": 8,
         "blk": 11,
         "tpm": 11,
         "fgPct": 3,
@@ -349,14 +349,14 @@ const FANTASY_POWER_SCORE = {
       "name": "S-Town Grizzlies",
       "owner": "Jan Schattschneider",
       "values": {
-        "pts": 306.5,
-        "reb": 118.5,
-        "ast": 69.6,
-        "stl": 22.06,
+        "pts": 306.8,
+        "reb": 118.4,
+        "ast": 69.8,
+        "stl": 22.02,
         "blk": 15.61,
-        "tpm": 33.5,
+        "tpm": 33.4,
         "to": 38.7,
-        "fgPct": 46.8,
+        "fgPct": 46.9,
         "ftPct": 78.2
       },
       "rank": {
@@ -366,7 +366,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 9,
         "blk": 4,
         "tpm": 10,
-        "fgPct": 6,
+        "fgPct": 5,
         "ftPct": 9,
         "to": 6
       },
@@ -380,15 +380,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Double Dribble Trouble",
       "owner": "Nils",
       "values": {
-        "pts": 347.1,
-        "reb": 120.3,
-        "ast": 88.3,
-        "stl": 24.31,
-        "blk": 13.88,
+        "pts": 347,
+        "reb": 119.9,
+        "ast": 88,
+        "stl": 24.28,
+        "blk": 13.83,
         "tpm": 38.1,
-        "to": 44.7,
-        "fgPct": 46.7,
-        "ftPct": 79.2
+        "to": 44.6,
+        "fgPct": 46.8,
+        "ftPct": 79.1
       },
       "rank": {
         "pts": 3,
@@ -398,7 +398,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 7,
         "tpm": 5,
         "fgPct": 7,
-        "ftPct": 4,
+        "ftPct": 5,
         "to": 10
       },
       "includedCount": 28,
@@ -411,11 +411,11 @@ const FANTASY_POWER_SCORE = {
       "name": "Vancouver Curry-Wurst",
       "owner": "German Bratwurst",
       "values": {
-        "pts": 267.6,
-        "reb": 85.7,
-        "ast": 58.4,
+        "pts": 268.2,
+        "reb": 85.8,
+        "ast": 58.5,
         "stl": 18.64,
-        "blk": 9.64,
+        "blk": 9.68,
         "tpm": 30.4,
         "to": 35,
         "fgPct": 46.5,
