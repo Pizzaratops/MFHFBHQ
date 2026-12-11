@@ -1,0 +1,240 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-11",
+  "games": [
+    {
+      "id": "401927372",
+      "line": "Brescia Bearcats @ Evansville Purple Aces (12/11 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 12:00 PM EST",
+      "away": {
+        "abbr": "BRES",
+        "name": "Brescia Bearcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Evans",
+        "name": "Evansville Purple Aces",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401926231",
+      "line": "Denver Pioneers @ UTSA Roadrunners (12/11 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 12:00 PM EST",
+      "away": {
+        "abbr": "Denv",
+        "name": "Denver Pioneers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UTSA",
+        "name": "UTSA Roadrunners",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918963",
+      "line": "UNC Greensboro Spartans @ NC State Wolfpack (12/11 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 7:00 PM EST",
+      "away": {
+        "abbr": "UNCG",
+        "name": "UNC Greensboro Spartans",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NCSU",
+        "name": "NC State Wolfpack",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401912236",
+      "line": "Army Black Knights @ Columbia Lions (12/11 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 7:00 PM EST",
+      "away": {
+        "abbr": "ARMY",
+        "name": "Army Black Knights",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Colum",
+        "name": "Columbia Lions",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927355",
+      "line": "North Carolina Central Eagles @ Drake Bulldogs (12/11 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 7:30 PM EST",
+      "away": {
+        "abbr": "NCCU",
+        "name": "North Carolina Central Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Drake",
+        "name": "Drake Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906856",
+      "line": "Tennessee Volunteers @ Purdue Boilermakers (12/11 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 8:00 PM EST",
+      "away": {
+        "abbr": "Tenn",
+        "name": "Tennessee Volunteers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Pur",
+        "name": "Purdue Boilermakers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924923",
+      "line": "Wyoming Cowboys @ Colorado State Rams (12/11 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 8:00 PM EST",
+      "away": {
+        "abbr": "Wyo",
+        "name": "Wyoming Cowboys",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ColSt",
+        "name": "Colorado State Rams",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911402",
+      "line": "Grand Canyon Lopes @ Memphis Tigers (12/11 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 8:00 PM EST",
+      "away": {
+        "abbr": "GrCan",
+        "name": "Grand Canyon Lopes",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mem",
+        "name": "Memphis Tigers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909803",
+      "line": "Wichita State Shockers @ Kansas State Wildcats (12/11 - 8:30 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 8:30 PM EST",
+      "away": {
+        "abbr": "WichSt",
+        "name": "Wichita State Shockers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "KSU",
+        "name": "Kansas State Wildcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925016",
+      "line": "Lamar Cardinals @ Oregon State Beavers (12/11 - 9:30 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 9:30 PM EST",
+      "away": {
+        "abbr": "LAM",
+        "name": "Lamar Cardinals",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OrSt",
+        "name": "Oregon State Beavers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917566",
+      "line": "Prairie View A&M Panthers @ San Diego Toreros (12/11 - 9:30 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 9:30 PM EST",
+      "away": {
+        "abbr": "PV",
+        "name": "Prairie View A&M Panthers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "USD",
+        "name": "San Diego Toreros",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927391",
+      "line": "Northern Iowa Panthers @ UC Irvine Anteaters (12/11 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 10:00 PM EST",
+      "away": {
+        "abbr": "NrthIA",
+        "name": "Northern Iowa Panthers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCI",
+        "name": "UC Irvine Anteaters",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925883",
+      "line": "Montana State Bobcats @ San Diego State Aztecs (12/11 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/11 - 10:00 PM EST",
+      "away": {
+        "abbr": "MTST",
+        "name": "Montana State Bobcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SDSU",
+        "name": "San Diego State Aztecs",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}

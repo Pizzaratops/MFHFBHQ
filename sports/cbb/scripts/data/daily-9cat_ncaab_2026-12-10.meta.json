@@ -2,18 +2,18 @@
   "league": "ncaab",
   "date": "2026-12-10",
   "games": [
-    "Loyola Chicago Ramblers @ Howard Bison (12:00 - 2nd)",
-    "Nicholls Colonels @ Rice Owls (7:21 - 2nd)",
-    "Air Force Falcons @ Austin Peay Governors (9:19 - 2nd)",
     "Lamar Cardinals 79 @ Portland Pilots 88 (Final)",
     "Long Beach State Beach 54 @ Illinois State Redbirds 78 (Final)",
     "Maryland Eastern Shore Hawks 51 @ Virginia Tech Hokies 83 (Final)",
     "Bryant Bulldogs 60 @ Fordham Rams 77 (Final)",
     "Iowa State Cyclones 73 @ Iowa Hawkeyes 61 (Final)",
-    "SE Louisiana Lions @ California Golden Bears (12/10 - 10:00 PM EST)"
+    "Loyola Chicago Ramblers 71 @ Howard Bison 61 (Final)",
+    "Nicholls Colonels 59 @ Rice Owls 88 (Final)",
+    "Air Force Falcons 68 @ Austin Peay Governors 76 (Final)",
+    "SE Louisiana Lions 62 @ California Golden Bears 77 (Final)"
   ],
   "leagueAvg": {
-    "fg": 51.1,
-    "ft": 65.3
+    "fg": 48.3,
+    "ft": 67
   }
 }
