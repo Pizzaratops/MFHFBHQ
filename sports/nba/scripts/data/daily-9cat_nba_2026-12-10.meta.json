@@ -6,18 +6,18 @@
     "Chicago Bulls 106 @ Orlando Magic 101 (Final)",
     "Indiana Pacers 105 @ Washington Wizards 106 (Final)",
     "Detroit Pistons 110 @ Philadelphia 76ers 93 (Final)",
-    "New Orleans Pelicans @ Brooklyn Nets (8.3 - OT)",
+    "New Orleans Pelicans 116 @ Brooklyn Nets 121 (Final/OT)",
     "Cleveland Cavaliers 89 @ Miami Heat 139 (Final)",
-    "Toronto Raptors @ Milwaukee Bucks (4:59 - 4th)",
-    "Portland Trail Blazers @ Dallas Mavericks (9:54 - 4th)",
-    "Oklahoma City Thunder @ Phoenix Suns (14.9 - 2nd)",
-    "Denver Nuggets @ Golden State Warriors (10:28 - 1st)",
-    "Utah Jazz @ Los Angeles Lakers (11:15 - 1st)",
-    "Minnesota Timberwolves @ Sacramento Kings (9:34 - 1st)",
-    "Houston Rockets @ LA Clippers (12/10 - 10:30 PM EST)"
+    "Toronto Raptors 130 @ Milwaukee Bucks 119 (Final)",
+    "Portland Trail Blazers 95 @ Dallas Mavericks 129 (Final)",
+    "Oklahoma City Thunder @ Phoenix Suns (5:01 - 3rd)",
+    "Denver Nuggets @ Golden State Warriors (9:58 - 2nd)",
+    "Utah Jazz @ Los Angeles Lakers (10:54 - 2nd)",
+    "Minnesota Timberwolves @ Sacramento Kings (8:04 - 2nd)",
+    "Houston Rockets @ LA Clippers (9:16 - 1st)"
   ],
   "leagueAvg": {
-    "fg": 45,
-    "ft": 82
+    "fg": 45.5,
+    "ft": 81.3
   }
 }
