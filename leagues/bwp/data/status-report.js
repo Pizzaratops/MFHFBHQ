@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-11T20:03:22.686Z",
+  "generatedAt": "2026-12-11T22:03:22.261Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -111,7 +111,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "GB",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 25.6,
           "last3AvgPoints": 10.2,
@@ -697,7 +697,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "GB",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -746,7 +746,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 18.2
+          "projPoints": 18.1
         },
         {
           "name": "Rome Odunze",
@@ -944,7 +944,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 16,
-          "projPoints": 21.7
+          "projPoints": 21.5
         },
         {
           "name": "Denver Broncos",
@@ -1022,7 +1022,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 18.2
+          "projPoints": 18.1
         },
         {
           "name": "Rome Odunze",
@@ -1220,7 +1220,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 16,
-          "projPoints": 21.7
+          "projPoints": 21.5
         },
         {
           "name": "Denver Broncos",
@@ -1573,7 +1573,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 11,
-          "projPoints": 3
+          "projPoints": null
         }
       ],
       "flaggedCount": 0
@@ -1706,7 +1706,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.3,
           "last3AvgPoints": 6,
-          "projPoints": 7.3
+          "projPoints": 7.4
         },
         {
           "name": "Carnell Tate",
@@ -1982,7 +1982,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.5,
           "last3AvgPoints": 11.8,
-          "projPoints": 15.1
+          "projPoints": 15.2
         },
         {
           "name": "Garrett Wilson",
@@ -2071,7 +2071,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.7,
           "last3AvgPoints": 10.7,
-          "projPoints": 5.4
+          "projPoints": 5.5
         },
         {
           "name": "Blake Corum",
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.4,
           "last3AvgPoints": 14.4,
-          "projPoints": 11
+          "projPoints": 10.9
         },
         {
           "name": "Keenan Allen",
@@ -2742,7 +2742,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "NYG",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 4.4,
@@ -2786,7 +2786,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 1,
@@ -2996,7 +2996,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "CLE",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 16.1,
           "last3AvgPoints": 11,
@@ -3128,7 +3128,7 @@ const STATUS_REPORT_DATA = {
           "pos": "?",
           "nfl": "LV",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 4.1,
@@ -3151,7 +3151,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "GB",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 25.6,
           "last3AvgPoints": 10.2,
@@ -3339,7 +3339,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "NYG",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -3538,7 +3538,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 1,
@@ -3631,7 +3631,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 18.2
+          "projPoints": 18.1
         },
         {
           "name": "Cam Skattebo",
@@ -3741,7 +3741,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.7,
           "last3AvgPoints": 9.1,
-          "projPoints": 12
+          "projPoints": 11.9
         },
         {
           "name": "Chris Olave",
@@ -4051,7 +4051,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.7,
           "last3AvgPoints": 9.1,
-          "projPoints": 12
+          "projPoints": 11.9
         },
         {
           "name": "Rachaad White",
@@ -4173,7 +4173,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.3,
           "last3AvgPoints": 6,
-          "projPoints": 7.3
+          "projPoints": 7.4
         },
         {
           "name": "Jalon Daniels",
@@ -4327,7 +4327,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 10.9
+          "projPoints": 10.8
         },
         {
           "name": "De'Von Achane",
@@ -4349,7 +4349,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 12,
-          "projPoints": 3.5
+          "projPoints": null
         },
         {
           "name": "Jordan Addison",
