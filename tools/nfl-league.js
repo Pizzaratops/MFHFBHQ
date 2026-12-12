@@ -255,6 +255,7 @@
     root.querySelectorAll('[data-htab]').forEach(b => b.addEventListener('click', () => save({ tab: b.dataset.htab })));
     root.querySelectorAll('[data-h2hpo]').forEach(b => b.addEventListener('click', () => save({ h2hPo: b.dataset.h2hpo === '1' })));
     root.querySelectorAll('[data-draftr]').forEach(b => b.addEventListener('click', () => save({ draftRounds: +b.dataset.draftr })));
+    root.querySelectorAll('[data-hseason]').forEach(b => b.addEventListener('click', () => { const [k, y] = b.dataset.hseason.split(':'); save({ [k]: +y }); }));
     root.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.pick;
       let sel = st.sel.filter(x => x !== id);

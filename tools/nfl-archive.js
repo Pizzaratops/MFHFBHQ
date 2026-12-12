@@ -342,6 +342,13 @@ MFHFB.nflArchive = (function () {
     });
     const pName = p => { const S = A.seasons[p.y]; return e(((S.players[p.pid] || [])[0]) || String(p.pid)); };
     const evalTbl = (title, list) => `<div class="card ah-rec"><h3>${title}</h3><table class="table compact"><tbody>${list.map((p, i) => `<tr><td class="num muted">${i + 1}</td><td>${pName(p)} <small class="muted">${p.pos} · ${p.y} Pick ${p.pk}</small></td><td>${e(m.mgr[p.m].emoji)} ${e(m.mgr[p.m].names[p.y] || m.mgr[p.m].label)}</td><td class="num strong">${p.val >= 0 ? '+' : ''}${fmt(p.val, 0)}</td></tr>`).join('')}</tbody></table></div>`;
+    const pv = pickValues(A, ys);
+    const card = {}; pv.forEach(p => { const k = p.m + '|' + p.y; card[k] = (card[k] || 0) + p.val; });
+    const cardYs = [...new Set(pv.map(p => p.y))].sort();
+    const cardFs = Object.values(m.mgr).filter(f => cardYs.some(y => card[f.id + '|' + y] != null)).sort((a, b) => (b.active - a.active) || a.label.localeCompare(b.label));
+    const cardHtml = cardYs.length ? `<h2 class="group-title">📝 Draft-Zeugnis</h2>
+      <div class="page-sub explain" style="margin:-4px 0 10px">Summe der Pick-Bewertungen (Runden 1–8, ohne Keeper) je Manager und Draft: Punkte über bzw. unter dem, was die gleiche Position in der gleichen Runde im Schnitt brachte.</div>
+      <div class="table-wrap"><table class="table compact ah-grid"><thead><tr><th>Manager</th>${cardYs.map(y => `<th class="num">${y}</th>`).join('')}<th class="num">Ø</th></tr></thead><tbody>${cardFs.map(f => { const v = cardYs.map(y => card[f.id + '|' + y]); const ok = v.filter(x => x != null); const avg = ok.reduce((a, b) => a + b, 0) / ok.length; return `<tr><td>${fCell(ui, f)}</td>${v.map(x => x == null ? '<td class="num muted">–</td>' : `<td class="num ${x >= 0 ? 'ah-up' : 'ah-down'}" data-sort-value="${x}">${x >= 0 ? '+' : ''}${fmt(x, 0)}</td>`).join('')}<td class="num strong" data-sort-value="${avg}">${avg >= 0 ? '+' : ''}${fmt(avg, 0)}</td></tr>`; }).join('')}</tbody></table></div>` : '';
     const evalHtml = haveSeason ? `<h2 class="group-title">💎 Steals und 💀 Busts</h2>
       <div class="page-sub explain" style="margin:-4px 0 10px">Saisonpunkte des Spielers minus Ø der gleichen Position in derselben Draft-Runde (±1). Ohne Keeper, Runden 1–8.</div>
       <div class="ah-recs">${evalTbl('💎 Größte Steals', hits.sort((a, b) => b.val - a.val).slice(0, 15))}${evalTbl('💀 Größte Busts', busts.sort((a, b) => a.val - b.val).slice(0, 15))}</div>`
@@ -353,6 +360,7 @@ MFHFB.nflArchive = (function () {
       <div class="page-sub explain" style="margin:-4px 0 10px">Positionsanteile der Picks in den Runden 1–${maxR}, ohne Keeper. Jüngere Drafts zählen mehr (je Jahr ×0,75). Ab 2027 sind nur die Runden 1–5 frei: Daran sieht man, wer vor deinem nächsten Pick wahrscheinlich welche Position nimmt.</div>
       ${tend}
       ${evalHtml}
+      ${cardHtml}
       <h2 class="group-title">🎲 Bilanz je Draft-Position</h2>
       <div class="page-sub explain" style="margin:-4px 0 10px">Hauptrunden-Bilanz und Ø Endplatz der Teams je Startplatz in Runde 1.</div>
       <div class="table-wrap"><table class="table compact"><thead><tr><th class="num">Pick</th><th class="num">Saisons</th><th class="num">Bilanz</th><th class="num">Ø Endplatz</th><th>Titel</th></tr></thead><tbody>${slotRows}</tbody></table></div>`;
@@ -406,13 +414,196 @@ MFHFB.nflArchive = (function () {
       </div>`;
   }
 
+
+  // ---------- gemeinsame Helfer ----------
+  const ownerMap = S => { const o = {}; S.teams.forEach(t => { o[t.id] = t.owner; }); return o; };
+  const sd = a => { if (a.length < 2) return 0; const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); };
+  const wkPts = (S, pid, w) => { const v = (S.season || {})[pid]; return v && v[1] ? (v[1][w] || 0) : 0; };
+  const posOf = (S, pid) => POS[((S.players || {})[pid] || [])[1]] || '?';
+  // Beste Aufstellung aus einer Spielerliste für eine Woche (QB, 2 RB, 2 WR, TE, FLEX, K, D/ST – laut Liga-Slots)
+  function bestBall(S, pids, w) {
+    const sl = S.settings.slots || {};
+    const need = { QB: sl[0] || 1, RB: sl[2] || 2, WR: sl[4] || 2, TE: sl[6] || 1, K: sl[17] || 1, 'D/ST': sl[16] || 1 };
+    const flex = sl[23] || 1;
+    const by = {};
+    pids.forEach(id => { const p = posOf(S, id); (by[p] = by[p] || []).push(wkPts(S, id, w)); });
+    Object.values(by).forEach(a => a.sort((x, y) => y - x));
+    let sum = 0; const rest = [];
+    Object.entries(need).forEach(([p, n]) => { const a = by[p] || []; sum += a.slice(0, n).reduce((x, y) => x + y, 0); if (['RB', 'WR', 'TE'].includes(p)) rest.push(...a.slice(n)); });
+    rest.sort((x, y) => y - x);
+    return sum + rest.slice(0, flex).reduce((x, y) => x + y, 0);
+  }
+  // Pick-Bewertung: Saisonpunkte minus Ø der Position in derselben Runde (±1)
+  function pickValues(A, years) {
+    const out = [];
+    years.forEach(y => {
+      const S = A.seasons[y]; if (!S) return; const own = ownerMap(S);
+      const picks = S.draft.filter(p => !p[4]).map(p => ({ y, pk: p[0], rd: p[1], m: own[p[2]], pid: p[3], pos: posOf(S, p[3]), pts: ((S.season || {})[p[3]] || [])[0] }));
+      if (!picks.some(p => p.pts)) return;
+      picks.forEach(p => {
+        if (p.pts == null || p.rd > 8) return;
+        const peers = picks.filter(q => q.pos === p.pos && Math.abs(q.rd - p.rd) <= 1 && q.pts != null);
+        p.val = p.pts - peers.reduce((a, q) => a + q.pts, 0) / peers.length;
+        out.push(p);
+      });
+    });
+    return out;
+  }
+  const seasonSeg = (m, st, key) => { const ys = m.years.filter(y => m.A.seasons[y]); const cur = ys.includes(st[key]) ? st[key] : ys[ys.length - 1]; return { cur, html: `<div class="seg" role="group">${ys.map(y => `<button type="button" class="seg-btn${y === cur ? ' active' : ''}" data-hseason="${key}:${y}">${y}</button>`).join('')}</div>` }; };
+
+  // ---------- Was wäre wenn ----------
+  function whatif(ctx, m, st) {
+    const { ui } = ctx; const e = ui.esc; const A = m.A;
+    const { cur: y, html: seg } = seasonSeg(m, st, 'wiSeason');
+    const S = A.seasons[y]; const own = ownerMap(S);
+    const reg = S.settings.regWeeks;
+    const regGames = S.games.filter(g => g[5] === 'NONE' && g[0] <= reg);
+    const score = {}, opp = {};
+    regGames.forEach(g => { score[g[0] + '|' + g[1]] = g[3]; score[g[0] + '|' + g[2]] = g[4]; opp[g[0] + '|' + g[1]] = g[2]; opp[g[0] + '|' + g[2]] = g[1]; });
+    const teams = S.teams.slice().sort((a, b) => a.seed - b.seed);
+    const lab = t => `${e(m.mgr[t.owner].emoji)} ${e(t.name)}`;
+    // Schedule-Swap: Zeile A mit dem Spielplan von Spalte B
+    const swap = (a, b) => {
+      let w = 0, l = 0;
+      for (let wk = 1; wk <= reg; wk++) {
+        let o = opp[wk + '|' + b.id]; if (o == null) continue;
+        if (o === a.id) o = b.id;
+        const sa = score[wk + '|' + a.id], so = score[wk + '|' + o];
+        if (sa == null || so == null) continue;
+        if (sa > so) w++; else if (sa < so) l++;
+      }
+      return [w, l];
+    };
+    const mat = teams.map(a => `<tr><td>${lab(a)}</td>${teams.map(b => { const [w, l] = swap(a, b); const self = a.id === b.id; const d = w - a.w; return `<td class="num ${self ? 'ah-diag' : d > 0 ? 'ah-up' : d < 0 ? 'ah-down' : ''}" title="${e(a.name)} mit dem Spielplan von ${e(b.name)}: ${w}-${l} (echt ${a.w}-${a.l})">${w}-${l}</td>`; }).join('')}<td class="num muted">${(() => { const r = teams.map(b => swap(a, b)[0]); return `${Math.min(...r)}–${Math.max(...r)}`; })()}</td></tr>`).join('');
+    // Median-Spiel: jede Woche zusätzlich Sieg, wenn über dem Median
+    const med = {};
+    teams.forEach(t => { med[t.id] = { w: t.w, l: t.l, pf: t.pf }; });
+    for (let wk = 1; wk <= reg; wk++) {
+      const arr = teams.map(t => score[wk + '|' + t.id]).filter(x => x != null).sort((a, b) => a - b);
+      if (!arr.length) continue;
+      const mid = (arr[Math.floor((arr.length - 1) / 2)] + arr[Math.ceil((arr.length - 1) / 2)]) / 2;
+      teams.forEach(t => { const sc = score[wk + '|' + t.id]; if (sc == null) return; if (sc > mid) med[t.id].w++; else med[t.id].l++; });
+    }
+    const medRank = teams.slice().sort((a, b) => (med[b.id].w - med[a.id].w) || (b.pf - a.pf));
+    const medRows = medRank.map((t, i) => { const d = t.seed - (i + 1); return `<tr><td class="num">${i + 1}</td><td>${lab(t)}</td><td class="num">${med[t.id].w}-${med[t.id].l}</td><td class="num">${t.seed}</td><td class="num ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '–'}</td><td class="num">${(i + 1 <= S.settings.playoffTeams) !== (t.seed <= S.settings.playoffTeams) ? (i + 1 <= S.settings.playoffTeams ? '✅ rein' : '❌ raus') : ''}</td></tr>`; }).join('');
+    // Shadow Best Ball: Draft-Kader (inkl. Keeper) ohne jeden Wechsel, jede Woche beste Aufstellung
+    const draftBy = {}; S.draft.forEach(p => { (draftBy[p[2]] = draftBy[p[2]] || []).push(p[3]); });
+    const haveWk = Object.values(S.season || {}).some(v => v[1] && Object.keys(v[1]).length);
+    let bbHtml = '<div class="note">Shadow Best Ball folgt, sobald der Archiv-Sync die Wochenpunkte geladen hat.</div>';
+    if (haveWk) {
+      const bb = teams.map(t => { let tot = 0; for (let wk = 1; wk <= reg; wk++) tot += bestBall(S, draftBy[t.id] || [], wk); return { t, tot, real: t.pf }; }).sort((a, b) => b.tot - a.tot);
+      // Waiver-Team: alle Spieler, die nicht gedraftet, aber im Lauf der Saison aufgenommen wurden
+      const drafted = new Set(S.draft.map(p => p[3]));
+      const wv = [...new Set(S.tx.flatMap(x => x[4].filter(i => i[1] === 'ADD').map(i => i[0])))].filter(id => !drafted.has(id));
+      let wvTot = 0; for (let wk = 1; wk <= reg; wk++) wvTot += bestBall(S, wv, wk);
+      const worse = bb.filter(x => x.tot < wvTot).length;
+      bbHtml = `<div class="page-sub explain" style="margin:-4px 0 10px">Jeder Draft-Kader (inkl. Keeper) ohne einen einzigen Wechsel, jede Woche automatisch die beste Aufstellung (Best Ball), Hauptrunde. Zum Vergleich ein <b>Waiver-Team</b> aus allen ungedrafteten Spielern, die im Lauf der Saison jemand aufgenommen hat: <b>${fmt(wvTot, 0)}</b> Punkte – ${worse ? `<b>${worse} Draft-Kader ${worse === 1 ? 'war' : 'waren'} schlechter</b>.` : 'kein Draft-Kader war schlechter.'}</div>
+        <div class="table-wrap"><table class="table compact"><thead><tr><th>#</th><th>Team</th><th class="num">Draft-Best-Ball</th><th class="num">Echte Punkte</th><th class="num" title="Echte Punkte minus Draft-Best-Ball: was Waiver, Trades und Aufstellung gebracht haben">Δ Management</th><th class="num">Hauptrunde</th></tr></thead>
+        <tbody>${bb.map((x, i) => `<tr><td class="num">${i + 1}</td><td>${lab(x.t)}</td><td class="num strong">${fmt(x.tot, 0)}</td><td class="num">${fmt(x.real, 0)}</td><td class="num ${x.real >= x.tot ? 'up' : 'down'}">${x.real >= x.tot ? '+' : ''}${fmt(x.real - x.tot, 0)}</td><td class="num">Platz ${x.t.seed}</td></tr>`).join('')}
+        <tr class="ah-ref"><td></td><td>🗑️ Waiver-Team</td><td class="num strong">${fmt(wvTot, 0)}</td><td></td><td></td><td></td></tr></tbody></table></div>`;
+    }
+    return `<div class="ah-toolbar"><span class="muted">Saison:</span> ${seg}</div>
+      <h2 class="group-title">🔀 Spielplan-Tausch</h2>
+      <div class="page-sub explain" style="margin:-4px 0 10px">Zeile = Team mit seinen eigenen Punkten, Spalte = Spielplan eines anderen Teams. Grün = mit diesem Spielplan mehr Siege als in echt, rot = weniger. Rechte Spalte: Spanne über alle Spielpläne.</div>
+      <div class="table-wrap"><table class="table compact ah-swap"><thead><tr><th>mit Spielplan von →</th>${teams.map(t => `<th class="num" title="${e(t.name)}">${e(m.mgr[t.owner].emoji)}</th>`).join('')}<th class="num">Spanne</th></tr></thead><tbody>${mat}</tbody></table></div>
+      <h2 class="group-title">➗ Mit Median-Spiel</h2>
+      <div class="page-sub explain" style="margin:-4px 0 10px">So hätte die Hauptrunde ausgesehen, wenn es jede Woche zusätzlich einen Sieg für alle über dem Median gegeben hätte (wie in DOPE). Gleichstand nach Punkten.</div>
+      <div class="table-wrap"><table class="table compact"><thead><tr><th>#</th><th>Team</th><th class="num">Bilanz mit Median</th><th class="num">Echter Platz</th><th class="num">Δ</th><th class="num">Playoffs</th></tr></thead><tbody>${medRows}</tbody></table></div>
+      <h2 class="group-title">🧺 Shadow Best Ball</h2>${bbHtml}`;
+  }
+
+  // ---------- Trades & Waiver ----------
+  function moves(ctx, m, st) {
+    const { ui } = ctx; const e = ui.esc; const A = m.A;
+    const ys = m.years.filter(y => A.seasons[y]);
+    const haveWk = ys.some(y => Object.values(A.seasons[y].season || {}).some(v => v[1] && Object.keys(v[1]).length));
+    const per = {}; const P = id => per[id] || (per[id] = { f: m.mgr[id], trades: 0, tNet: 0, tWin: 0, adds: 0, addPts: 0, drops: 0 });
+    const trades = [], pickups = [], partners = {}, playerTrades = {};
+    ys.forEach(y => {
+      const S = A.seasons[y]; const own = ownerMap(S);
+      const last = Math.max(...Object.keys(S.weeks).map(Number));
+      const tx = S.tx.slice().sort((a, b) => a[0] - b[0]);
+      // Besitz-Ende: nächster Abgang desselben Spielers vom selben Team
+      const endOf = (i, pid, team) => { for (let j = i + 1; j < tx.length; j++) if (tx[j][4].some(it => it[0] === pid && it[2] === team && (it[1] === 'DROP' || it[1] === 'TRADE'))) return tx[j][3]; return last; };
+      const ros = (pid, from, to) => { let s = 0; for (let w = from; w <= to; w++) s += wkPts(S, pid, w); return s; };
+      tx.forEach((x, i) => {
+        const w = x[3];
+        if (x[1] === 'TRADE_ACCEPT') {
+          const sides = {};
+          x[4].filter(it => it[1] === 'TRADE').forEach(it => { const to = it[3]; (sides[to] = sides[to] || []).push(it[0]); (playerTrades[y + '|' + it[0]] = playerTrades[y + '|' + it[0]] || { y, pid: it[0], n: 0, S }).n++; });
+          const tids = Object.keys(sides).map(Number);
+          if (tids.length !== 2) return;
+          const val = {}; tids.forEach(t => { val[t] = sides[t].reduce((a, pid) => a + ros(pid, w + 1, endOf(i, pid, t)), 0); });
+          const [a, b] = tids;
+          trades.push({ y, w, a: own[a], b: own[b], ta: a, tb: b, pa: sides[a], pb: sides[b], va: val[a], vb: val[b], S });
+          [[a, b], [b, a]].forEach(([p, q]) => { const r = P(own[p]); r.trades++; r.tNet += val[p] - val[q]; if (val[p] > val[q]) r.tWin++; });
+          const k = [own[a], own[b]].sort().join('|'); partners[k] = (partners[k] || 0) + 1;
+        } else {
+          x[4].forEach(it => {
+            if (it[1] === 'ADD' && own[it[3]]) {
+              const pts = ros(it[0], w + 1, endOf(i, it[0], it[3]));
+              const r = P(own[it[3]]); r.adds++; r.addPts += pts;
+              pickups.push({ y, w, m: own[it[3]], pid: it[0], pts, S });
+            }
+            if (it[1] === 'DROP' && own[it[2]]) P(own[it[2]]).drops++;
+          });
+        }
+      });
+    });
+    const lab = (id, y) => `${e(m.mgr[id].emoji)} ${e(m.mgr[id].names[y] || m.mgr[id].label)}`;
+    const pn = (S, id) => e(((S.players || {})[id] || [])[0] || String(id));
+    const rows = Object.values(per).sort((a, b) => b.addPts - a.addPts);
+    const best = trades.slice().sort((a, b) => Math.abs(b.va - b.vb) - Math.abs(a.va - a.vb)).slice(0, 12);
+    const tradeLine = t => { const win = t.va >= t.vb; const [wm, lm, wp, lp, wv, lv] = win ? [t.a, t.b, t.pa, t.pb, t.va, t.vb] : [t.b, t.a, t.pb, t.pa, t.vb, t.va]; return `<tr><td class="muted">${t.y} W${t.w}</td><td>${lab(wm, t.y)} <small class="muted">bekam ${wp.map(id => pn(t.S, id)).join(', ')}</small></td><td>${lab(lm, t.y)} <small class="muted">bekam ${lp.map(id => pn(t.S, id)).join(', ') || '–'}</small></td><td class="num strong">+${fmt(wv - lv, 0)}</td></tr>`; };
+    const pk = pickups.sort((a, b) => b.pts - a.pts).slice(0, 15);
+    const part = Object.entries(partners).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const mostTraded = Object.values(playerTrades).sort((a, b) => b.n - a.n).filter(x => x.n > 1).slice(0, 6);
+    const note = haveWk ? '' : '<div class="note">Die Punkte nach dem Wechsel erscheinen, sobald der Archiv-Sync die Wochenpunkte aller bewegten Spieler geladen hat.</div>';
+    return `${note}
+      <div class="page-sub explain" style="margin-bottom:10px">Gezählt werden die Punkte, die ein Spieler <b>ab der Woche nach dem Wechsel</b> holte, solange er beim neuen Team blieb (egal ob Startelf oder Bank). <b>Trade-Netto</b> = Punkte der erhaltenen minus der abgegebenen Spieler. Draft-Picks in Trades zählen nicht. ESPN liefert Transaktionen ${ys[0]}–${ys[ys.length - 1]}.</div>
+      <div class="table-wrap"><table class="table compact"><thead><tr><th>Manager</th><th class="num">Trades</th><th class="num" title="Trades, bei denen man mehr Punkte bekommen als abgegeben hat">Gewonnen</th><th class="num">Trade-Netto</th><th class="num">Adds</th><th class="num" title="Punkte aller aufgenommenen Spieler nach der Aufnahme">Punkte aus Adds</th><th class="num">Ø je Add</th><th class="num">Drops</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${fCell(ui, r.f)}</td><td class="num">${r.trades}</td><td class="num">${r.trades ? `${r.tWin} <small class="muted">(${pct(r.tWin / r.trades)})</small>` : '–'}</td><td class="num ${r.tNet >= 0 ? 'up' : 'down'}" data-sort-value="${r.tNet}">${r.trades ? (r.tNet >= 0 ? '+' : '') + fmt(r.tNet, 0) : '–'}</td><td class="num">${r.adds}</td><td class="num" data-sort-value="${r.addPts}">${fmt(r.addPts, 0)}</td><td class="num" data-sort-value="${r.adds ? r.addPts / r.adds : 0}">${r.adds ? fmt(r.addPts / r.adds) : '–'}</td><td class="num">${r.drops}</td></tr>`).join('')}</tbody></table></div>
+      <h2 class="group-title">⚖️ Die einseitigsten Trades</h2>
+      <div class="table-wrap"><table class="table compact"><thead><tr><th>Wann</th><th>Gewinner</th><th>Verlierer</th><th class="num">Netto</th></tr></thead><tbody>${best.map(tradeLine).join('')}</tbody></table></div>
+      <div class="ah-recs">
+        <div class="card ah-rec"><h3>💰 Beste Waiver-Pickups</h3><table class="table compact"><tbody>${pk.map((p, i) => `<tr><td class="num muted">${i + 1}</td><td>${pn(p.S, p.pid)} <small class="muted">${posOf(p.S, p.pid)}</small></td><td>${lab(p.m, p.y)}</td><td class="num strong">${fmt(p.pts, 0)}</td><td class="muted">${p.y} W${p.w}</td></tr>`).join('')}</tbody></table></div>
+        <div class="card ah-rec"><h3>🤝 Häufigste Trade-Partner</h3><table class="table compact"><tbody>${part.map(([k, n], i) => { const [x, y2] = k.split('|'); return `<tr><td class="num muted">${i + 1}</td><td>${e(m.mgr[x].emoji)} ${e(m.mgr[x].label)} ⇄ ${e(m.mgr[y2].emoji)} ${e(m.mgr[y2].label)}</td><td class="num strong">${n}</td></tr>`; }).join('')}</tbody></table>
+          ${mostTraded.length ? `<h3 style="margin-top:10px">🔁 Mehrfach getradet (in einer Saison)</h3><table class="table compact"><tbody>${mostTraded.map(x => `<tr><td>${pn(x.S, x.pid)}</td><td class="muted">${x.y}</td><td class="num strong">${x.n}×</td></tr>`).join('')}</tbody></table>` : ''}</div>
+      </div>`;
+  }
+
+  // ---------- Profil-Kennzahlen (Konstanz, knappe Spiele, Playoff-Form) ----------
+  function profile(ctx, m) {
+    const { ui } = ctx;
+    const rows = Object.values(m.mgr).map(f => {
+      const reg = [], po = []; let cw = 0, cl = 0, hiW = 0, hiN = 0, loW = 0, loN = 0;
+      m.games.forEach(g => {
+        const side = g.a === f.id ? [g.pa, g.pb] : g.b === f.id ? [g.pb, g.pa] : null; if (!side) return;
+        if (g.kind === 'reg') {
+          reg.push(side[0]);
+          if (Math.abs(side[0] - side[1]) < 10) { if (side[0] > side[1]) cw++; else cl++; }
+        } else if (g.kind === 'po') po.push(side[0]);
+      });
+      const avg = reg.reduce((a, b) => a + b, 0) / (reg.length || 1);
+      m.games.filter(g => g.kind === 'reg' && (g.a === f.id || g.b === f.id)).forEach(g => { const me = g.a === f.id ? g.pa : g.pb, op = g.a === f.id ? g.pb : g.pa; if (me >= avg) { hiN++; if (me > op) hiW++; } else { loN++; if (me > op) loW++; } });
+      const poAvg = po.length ? po.reduce((a, b) => a + b, 0) / po.length : null;
+      return { f, n: reg.length, avg, sd: sd(reg), best: Math.max(...reg), worst: Math.min(...reg), cw, cl, po: po.length, poAvg, loW, loN, hiW, hiN };
+    }).filter(r => r.n >= 13).sort((a, b) => a.sd - b.sd);
+    return `<div class="page-sub explain" style="margin-bottom:10px">Hauptrunde, alle Jahre. <b>Konstanz</b> = Standardabweichung der Wochenscores (klein = verlässlich). <b>Knappe Spiele</b> = weniger als 10 Punkte Unterschied. <b>Playoff-Form</b> = Ø in Playoff-Spielen minus Ø Hauptrunde. <b>Unter Ø gewonnen</b> = Siegquote in Wochen unter dem eigenen Schnitt (Glück oder schwache Gegner).</div>
+      <div class="table-wrap"><table class="table compact"><thead><tr><th>Manager</th><th class="num">Ø</th><th class="num" title="Standardabweichung">Konstanz ±</th><th class="num">Bester</th><th class="num">Schlechtester</th><th class="num">Knappe Spiele</th><th class="num" title="Playoff-Spiele: Ø und Abweichung vom Hauptrunden-Ø">Playoff-Form</th><th class="num">Über Ø gewonnen</th><th class="num">Unter Ø gewonnen</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${fCell(ui, r.f)}</td><td class="num">${fmt(r.avg)}</td><td class="num strong" data-sort-value="${r.sd}">±${fmt(r.sd)}</td><td class="num">${fmt(r.best)}</td><td class="num">${fmt(r.worst)}</td><td class="num" data-sort-value="${r.cw + r.cl ? r.cw / (r.cw + r.cl) : 0}">${r.cw}-${r.cl}</td><td class="num ${r.poAvg == null ? '' : r.poAvg >= r.avg ? 'up' : 'down'}" data-sort-value="${r.poAvg == null ? -999 : r.poAvg - r.avg}">${r.poAvg == null ? '–' : `${fmt(r.poAvg)} <small>(${r.poAvg >= r.avg ? '+' : ''}${fmt(r.poAvg - r.avg)})</small>`} <small class="muted">${r.po ? r.po + ' Sp.' : ''}</small></td><td class="num" data-sort-value="${r.hiN ? r.hiW / r.hiN : 0}">${r.hiN ? pct(r.hiW / r.hiN) : '–'}</td><td class="num" data-sort-value="${r.loN ? r.loW / r.loN : 0}">${r.loN ? pct(r.loW / r.loN) : '–'}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+
   const TABS = [
     { id: 'alltime', label: '🏆 Ewige Tabelle', fn: alltime },
     { id: 'records', label: '📊 Rekorde', fn: records },
     { id: 'shame', label: '🤡 Hall of Shame', fn: shame },
+    { id: 'profile', label: '📈 Profil', fn: profile },
     { id: 'h2h', label: '⚔️ H2H', fn: h2h },
+    { id: 'whatif', label: '🔀 Was wäre wenn', fn: whatif },
     { id: 'draft', label: '📋 Draft', fn: draft },
     { id: 'lineup', label: '🧠 Lineup-IQ', fn: lineup },
+    { id: 'moves', label: '🔄 Trades & Waiver', fn: moves },
   ];
   return { model, TABS };
 })();

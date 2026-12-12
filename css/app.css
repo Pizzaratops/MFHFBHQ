@@ -779,3 +779,7 @@ body.fs-open { overflow: hidden; }
 .ah-h2h td.ah-self { background: var(--border); }
 .ah-h2h th, .ah-h2h td { white-space: nowrap; }
 .ah-bar { display: inline-block; vertical-align: middle; width: 36px; height: 6px; margin-right: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent, #e07a3f) var(--w), var(--border) var(--w)); }
+.ah-swap td.ah-diag, .ah-grid td.ah-diag { background: var(--border); font-weight: 800; }
+.ah-swap td.ah-up, .ah-grid td.ah-up { background: rgba(63, 178, 127, .2); }
+.ah-swap td.ah-down, .ah-grid td.ah-down { background: rgba(224, 99, 99, .18); }
+tr.ah-ref td { border-top: 2px dashed var(--border); font-style: italic; }
