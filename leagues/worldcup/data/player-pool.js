@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-12T13:02:45.901Z
+//  Stand: 2026-12-12T14:02:46.674Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -604,7 +604,7 @@ const WC_PLAYER_POOL = [
 ["076ur","Jaylin Sellers","CHI","PG","PG,G,Flx","FA"],
 ["06ps6","Jaylin Williams","(N/A)","F","SF,PF,F,Flx","FA"],
 ["0621x","Jaylin Williams","OKC","PF","PF,C,F,Flx","FA"],
-["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","FA"],
+["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","T"],
 ["073rx","Jayson Kent","POR","SF","SF,F,Flx","FA"],
 ["03xmv","Jayson Tatum","BOS","PF","SF,PF,F,Flx","T"],
 ["06hi9","Jazian Gortman","(N/A)","PG","PG,G,Flx","FA"],
