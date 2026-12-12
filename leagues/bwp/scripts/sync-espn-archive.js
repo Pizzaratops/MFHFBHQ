@@ -26,7 +26,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function get(url, headers = {}) {
   for (let i = 0; i < 3; i++) {
     const r = await fetch(url, { headers: Object.assign({ 'User-Agent': 'mfhfb-hq-bot', Cookie: COOKIE, Accept: 'application/json' }, headers) });
-    if (r.status === 404) return null;
+    if (r.status === 404 || r.status === 400) { await sleep(250); return null; }
     if (r.ok) { await sleep(250); return r.json(); }
     console.warn('HTTP', r.status, url); await sleep(1500 * (i + 1));
   }
@@ -136,8 +136,21 @@ async function run() {
     const ids = [...new Set(S.draft.map(p => p[3]))];
     for (let i = 0; i < ids.length; i += 100) {
       const chunk = ids.slice(i, i + 100);
-      const filter = { players: { filterIds: { value: chunk }, limit: chunk.length } };
-      const k = await get(`${BASE}/seasons/${y}/segments/0/leagues/${LEAGUE}?view=kona_player_info&scoringPeriodId=0`, { 'X-Fantasy-Filter': JSON.stringify(filter) });
+      // Mehrere Varianten (ESPN antwortet je nach Saison/Filter mit 400)
+      const filters = [
+        { players: { filterIds: { value: chunk }, limit: chunk.length, filterStatsForTopScoringPeriodIds: { value: 18, additionalValue: ['00' + y, '10' + y] } } },
+        { players: { filterIds: { value: chunk }, limit: chunk.length } },
+      ];
+      let k = null;
+      for (const f of filters) {
+        for (const u of [`${BASE}/seasons/${y}/segments/0/leagues/${LEAGUE}?view=kona_player_info`, `${BASE}/seasons/${y}/players?view=kona_player_info&scoringPeriodId=0`]) {
+          k = await get(u, { 'X-Fantasy-Filter': JSON.stringify(f) });
+          if (k && ((k.players && k.players.length) || (Array.isArray(k) && k.length))) break;
+          k = null;
+        }
+        if (k) break;
+      }
+      if (Array.isArray(k)) k = { players: k.map(p => ({ player: p })) };
       ((k && k.players) || []).forEach(e => {
         const pl = e.player || {};
         playerNames[pl.id] = playerNames[pl.id] || [pl.fullName, pl.defaultPositionId, pl.proTeamId];
