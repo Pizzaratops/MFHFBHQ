@@ -35,7 +35,7 @@ jobs:
           S: ${{ inputs.season }}
           G: ${{ inputs.sport }}
           ESPN_S2: ${{ secrets.ESPN_S2 }}
-          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+          ESPN_SWID: ${{ secrets.SWID || secrets.ESPN_SWID }}
         run: |
           mkdir -p _probe
           B="https://lm-api-reads.fantasy.espn.com/apis/v3/games/$G/seasons/$S/segments/0/leagues/$L"
