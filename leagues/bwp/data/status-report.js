@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-12T00:03:31.405Z",
+  "generatedAt": "2026-12-12T02:03:32.473Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1298,7 +1298,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 6.8,
-          "projPoints": 9.9
+          "projPoints": 9.8
         },
         {
           "name": "Quinn Ewers",
@@ -1562,7 +1562,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 14.3,
-          "projPoints": 11.4
+          "projPoints": 11.5
         },
         {
           "name": "Kayshon Boutte",
@@ -1706,7 +1706,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.3,
           "last3AvgPoints": 6,
-          "projPoints": 7.3
+          "projPoints": 7.4
         },
         {
           "name": "Carnell Tate",
@@ -1827,7 +1827,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 7.7,
-          "projPoints": 8.9
+          "projPoints": 9
         },
         {
           "name": "Michael Mayer",
@@ -2214,7 +2214,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 14.3,
-          "projPoints": 11.4
+          "projPoints": 11.5
         }
       ],
       "flaggedCount": 0
@@ -4173,7 +4173,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.3,
           "last3AvgPoints": 6,
-          "projPoints": 7.3
+          "projPoints": 7.4
         },
         {
           "name": "Jalon Daniels",
@@ -4327,7 +4327,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 10.8
+          "projPoints": 10.9
         },
         {
           "name": "De'Von Achane",
