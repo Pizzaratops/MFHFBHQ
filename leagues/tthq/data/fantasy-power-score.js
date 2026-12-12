@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-12T06:29:47.795Z",
+  "generatedAt": "2026-12-12T06:44:15.326Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 26 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -128,25 +128,25 @@ const FANTASY_POWER_SCORE = {
       "name": "Neukoelln Hustlers",
       "owner": "Timo Xtremo",
       "values": {
-        "pts": 346.5,
-        "reb": 111.8,
-        "ast": 78.9,
-        "stl": 25.15,
-        "blk": 11.98,
-        "tpm": 46.1,
-        "to": 38,
+        "pts": 349.1,
+        "reb": 115.3,
+        "ast": 79.5,
+        "stl": 25.27,
+        "blk": 12.12,
+        "tpm": 46.3,
+        "to": 38.3,
         "fgPct": 45.3,
-        "ftPct": 78.3
+        "ftPct": 78.1
       },
       "rank": {
-        "pts": 4,
-        "reb": 10,
+        "pts": 3,
+        "reb": 8,
         "ast": 5,
         "stl": 2,
         "blk": 10,
         "tpm": 2,
         "fgPct": 12,
-        "ftPct": 7,
+        "ftPct": 9,
         "to": 5
       },
       "includedCount": 28,
@@ -202,7 +202,7 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 7,
-        "reb": 8,
+        "reb": 9,
         "ast": 8,
         "stl": 10,
         "blk": 9,
@@ -233,7 +233,7 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 11,
-        "reb": 9,
+        "reb": 10,
         "ast": 11,
         "stl": 11,
         "blk": 5,
@@ -336,7 +336,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 11,
         "tpm": 11,
         "fgPct": 3,
-        "ftPct": 8,
+        "ftPct": 7,
         "to": 3
       },
       "includedCount": 28,
@@ -367,7 +367,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 4,
         "tpm": 10,
         "fgPct": 5,
-        "ftPct": 9,
+        "ftPct": 8,
         "to": 6
       },
       "includedCount": 28,
@@ -391,7 +391,7 @@ const FANTASY_POWER_SCORE = {
         "ftPct": 79.1
       },
       "rank": {
-        "pts": 3,
+        "pts": 4,
         "reb": 5,
         "ast": 2,
         "stl": 4,
