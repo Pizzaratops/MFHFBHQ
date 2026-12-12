@@ -10,7 +10,7 @@
 // ============================================================
 const NBA_POWER_SCORE = {
   "season": 2027,
-  "generatedAt": "2026-12-12T10:42:32.089Z",
+  "generatedAt": "2026-12-12T23:57:02.805Z",
   "categories": [
     {
       "key": "ortg",
@@ -3099,7 +3099,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 7,
             "oppPtsPg": 11,
             "tovPg": 10,
-            "drebPg": 21
+            "drebPg": 20
           }
         },
         {
@@ -3135,7 +3135,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 119,
             "oppPtsPg": 110.5,
             "tovPg": 21,
-            "drebPg": 31
+            "drebPg": 30.5
           },
           "rank": {
             "ortg": 10,
@@ -3143,7 +3143,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 10,
             "oppPtsPg": 12,
             "tovPg": 27,
-            "drebPg": 19
+            "drebPg": 21
           }
         },
         {
@@ -3165,7 +3165,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 2,
             "oppPtsPg": 13,
             "tovPg": 24,
-            "drebPg": 20
+            "drebPg": 19
           }
         },
         {
@@ -3697,7 +3697,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 18,
             "oppPtsPg": 10,
             "tovPg": 17,
-            "drebPg": 24
+            "drebPg": 23
           }
         },
         {
@@ -3755,7 +3755,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 117,
             "oppPtsPg": 125,
             "tovPg": 25,
-            "drebPg": 24
+            "drebPg": 23
           },
           "rank": {
             "ortg": 16,
@@ -3763,7 +3763,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 11,
             "oppPtsPg": 20,
             "tovPg": 23,
-            "drebPg": 23
+            "drebPg": 24
           }
         },
         {
@@ -4124,7 +4124,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 3,
             "oppPtsPg": 8,
             "tovPg": 8,
-            "drebPg": 23
+            "drebPg": 22
           }
         },
         {
@@ -4380,7 +4380,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 119,
             "oppPtsPg": 110.5,
             "tovPg": 21,
-            "drebPg": 31
+            "drebPg": 30.5
           },
           "rank": {
             "ortg": 10,
@@ -4388,7 +4388,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 9,
             "oppPtsPg": 9,
             "tovPg": 29,
-            "drebPg": 21
+            "drebPg": 23
           }
         },
         {
@@ -4410,7 +4410,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 1,
             "oppPtsPg": 10,
             "tovPg": 26,
-            "drebPg": 22
+            "drebPg": 21
           }
         },
         {
@@ -5477,7 +5477,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 6,
             "oppPtsPg": 11,
             "tovPg": 9,
-            "drebPg": 22
+            "drebPg": 21
           }
         },
         {
@@ -5513,7 +5513,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 113,
             "oppPtsPg": 109.7,
             "tovPg": 22.7,
-            "drebPg": 30.7
+            "drebPg": 30.3
           },
           "rank": {
             "ortg": 18,
@@ -5521,7 +5521,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 16,
             "oppPtsPg": 10,
             "tovPg": 30,
-            "drebPg": 21
+            "drebPg": 22
           }
         },
         {
@@ -6618,7 +6618,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 113,
             "oppPtsPg": 109.7,
             "tovPg": 22.7,
-            "drebPg": 30.7
+            "drebPg": 30.3
           },
           "rank": {
             "ortg": 20,
@@ -6626,7 +6626,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 17,
             "oppPtsPg": 10,
             "tovPg": 30,
-            "drebPg": 21
+            "drebPg": 22
           }
         },
         {
@@ -6692,7 +6692,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 28,
             "oppPtsPg": 24,
             "tovPg": 8,
-            "drebPg": 22
+            "drebPg": 21
           }
         },
         {
@@ -7779,7 +7779,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 113,
             "oppPtsPg": 109.7,
             "tovPg": 22.7,
-            "drebPg": 30.7
+            "drebPg": 30.3
           },
           "rank": {
             "ortg": 21,
@@ -7787,7 +7787,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 19,
             "oppPtsPg": 8,
             "tovPg": 30,
-            "drebPg": 23
+            "drebPg": 24
           }
         },
         {
@@ -7853,7 +7853,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 27,
             "oppPtsPg": 24,
             "tovPg": 8,
-            "drebPg": 24
+            "drebPg": 23
           }
         },
         {
@@ -8800,7 +8800,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 106.5,
             "oppPtsPg": 108,
             "tovPg": 23,
-            "drebPg": 30.3
+            "drebPg": 30
           },
           "rank": {
             "ortg": 28,
@@ -10045,7 +10045,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 106.5,
             "oppPtsPg": 108,
             "tovPg": 23,
-            "drebPg": 30.3
+            "drebPg": 30
           },
           "rank": {
             "ortg": 28,
@@ -11038,7 +11038,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 105.4,
             "oppPtsPg": 111.8,
             "tovPg": 21.8,
-            "drebPg": 30.4
+            "drebPg": 30.2
           },
           "rank": {
             "ortg": 29,
@@ -11046,7 +11046,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 29,
             "oppPtsPg": 14,
             "tovPg": 30,
-            "drebPg": 24
+            "drebPg": 25
           }
         },
         {
@@ -11244,7 +11244,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 25,
             "oppPtsPg": 21,
             "tovPg": 23,
-            "drebPg": 25
+            "drebPg": 24
           }
         },
         {
@@ -12227,7 +12227,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 105.4,
             "oppPtsPg": 111.8,
             "tovPg": 21.8,
-            "drebPg": 30.4
+            "drebPg": 30.2
           },
           "rank": {
             "ortg": 29,
@@ -12235,7 +12235,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 29,
             "oppPtsPg": 15,
             "tovPg": 30,
-            "drebPg": 23
+            "drebPg": 24
           }
         },
         {
@@ -12433,7 +12433,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 23,
             "oppPtsPg": 22,
             "tovPg": 23,
-            "drebPg": 24
+            "drebPg": 23
           }
         },
         {
@@ -13332,7 +13332,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 106.5,
             "oppPtsPg": 113.8,
             "tovPg": 20.5,
-            "drebPg": 30
+            "drebPg": 29.8
           },
           "rank": {
             "ortg": 26,
@@ -13340,7 +13340,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 28,
             "oppPtsPg": 15,
             "tovPg": 30,
-            "drebPg": 24
+            "drebPg": 25
           }
         },
         {
@@ -13362,7 +13362,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 5,
             "oppPtsPg": 17,
             "tovPg": 27,
-            "drebPg": 25
+            "drebPg": 24
           }
         },
         {
@@ -14097,7 +14097,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 12,
             "oppPtsPg": 15,
             "tovPg": 9,
-            "drebPg": 25
+            "drebPg": 24
           }
         },
         {
@@ -14353,7 +14353,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 108.1,
             "oppPtsPg": 115.4,
             "tovPg": 19.6,
-            "drebPg": 29.7
+            "drebPg": 29.6
           },
           "rank": {
             "ortg": 26,
@@ -14361,7 +14361,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 24,
             "oppPtsPg": 20,
             "tovPg": 30,
-            "drebPg": 24
+            "drebPg": 25
           }
         },
         {
@@ -15426,7 +15426,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 12,
             "oppPtsPg": 15,
             "tovPg": 9,
-            "drebPg": 25
+            "drebPg": 24
           }
         },
         {
@@ -15682,7 +15682,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 108.1,
             "oppPtsPg": 115.4,
             "tovPg": 19.6,
-            "drebPg": 29.7
+            "drebPg": 29.6
           },
           "rank": {
             "ortg": 26,
@@ -15690,7 +15690,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 24,
             "oppPtsPg": 20,
             "tovPg": 30,
-            "drebPg": 24
+            "drebPg": 25
           }
         },
         {
@@ -16591,7 +16591,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 109.1,
             "oppPtsPg": 115.6,
             "tovPg": 19.4,
-            "drebPg": 31.1
+            "drebPg": 31
           },
           "rank": {
             "ortg": 25,
@@ -17892,7 +17892,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 109.1,
             "oppPtsPg": 115.6,
             "tovPg": 19.4,
-            "drebPg": 31.1
+            "drebPg": 31
           },
           "rank": {
             "ortg": 25,
@@ -18667,7 +18667,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 30,
             "oppPtsPg": 9,
             "tovPg": 29,
-            "drebPg": 21
+            "drebPg": 20
           }
         },
         {
@@ -18857,7 +18857,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 109.1,
             "oppPtsPg": 115.6,
             "tovPg": 19.4,
-            "drebPg": 31.1
+            "drebPg": 31
           },
           "rank": {
             "ortg": 26,
@@ -18865,7 +18865,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 26,
             "oppPtsPg": 23,
             "tovPg": 30,
-            "drebPg": 20
+            "drebPg": 21
           }
         },
         {
@@ -19828,7 +19828,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 30,
             "oppPtsPg": 9,
             "tovPg": 29,
-            "drebPg": 23
+            "drebPg": 22
           }
         },
         {
@@ -20018,7 +20018,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 109.1,
             "oppPtsPg": 115.6,
             "tovPg": 19.4,
-            "drebPg": 31.1
+            "drebPg": 31
           },
           "rank": {
             "ortg": 27,
@@ -20026,7 +20026,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 25,
             "oppPtsPg": 22,
             "tovPg": 30,
-            "drebPg": 22
+            "drebPg": 23
           }
         },
         {
@@ -20955,7 +20955,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 16,
             "oppPtsPg": 30,
             "tovPg": 18,
-            "drebPg": 25
+            "drebPg": 24
           }
         },
         {
@@ -21123,7 +21123,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 112.4,
             "oppPtsPg": 116.4,
             "tovPg": 18.4,
-            "drebPg": 30.2
+            "drebPg": 30.1
           },
           "rank": {
             "ortg": 20,
@@ -21131,7 +21131,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 17,
             "oppPtsPg": 23,
             "tovPg": 30,
-            "drebPg": 24
+            "drebPg": 25
           }
         },
         {

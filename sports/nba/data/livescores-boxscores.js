@@ -2881,9 +2881,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910090",
-      line: "Milwaukee Bucks @ Memphis Grizzlies (11:51 - 3rd)",
+      line: "Milwaukee Bucks @ Memphis Grizzlies (9:23 - 4th)",
       completed: false,
-      statusText: "11:51 - 3rd",
+      statusText: "9:23 - 4th",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [
