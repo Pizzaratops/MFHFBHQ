@@ -332,9 +332,9 @@ body.pseudo-fs { overflow: hidden; }
 #cApp:fullscreen .c-play, body.pseudo-fs .c-play { max-width: none; }
 #cApp:fullscreen .c-score, body.pseudo-fs .c-score { margin-bottom: 6px; padding: 4px; }
 @media (orientation: landscape) {
-  #cApp:fullscreen .c-grid, body.pseudo-fs .c-grid { grid-template-columns: auto minmax(280px, 420px); justify-content: center; align-items: start; gap: 12px; }
-  #cApp:fullscreen .c-screen, body.pseudo-fs .c-screen { width: min(calc((100vh - 150px) * 1.6), calc(100vw - 470px)); }
-  body.pseudo-fs .c-screen { width: min(calc((100dvh - 150px) * 1.6), calc(100vw - 330px)); }
+  #cApp:fullscreen .c-grid, body.pseudo-fs .c-grid { grid-template-columns: auto minmax(240px, 340px); justify-content: center; align-items: start; gap: 12px; }
+  #cApp:fullscreen .c-screen, body.pseudo-fs .c-screen { width: min(calc((100vh - 110px) * 1.6), calc(100vw - 290px)); }
+  body.pseudo-fs .c-screen { width: min(calc((100dvh - 110px) * 1.6), calc(100vw - 290px)); }
   #cApp:fullscreen .c-screen canvas, body.pseudo-fs .c-screen canvas { width: 100%; height: auto; }
   #cApp:fullscreen .g-panel, body.pseudo-fs .g-panel { max-height: calc(100vh - 110px); overflow: auto; }
 }
@@ -407,8 +407,8 @@ body.kids .c-pick.lane span { font: 600 clamp(10px, 1.6vw, 14px) 'Fredoka', sans
 #kApp:fullscreen, body.pseudo-fs #kApp { background: #fff8e1; overflow: auto; padding: 8px 12px; max-width: none; width: 100%; height: 100%; }
 body.pseudo-fs #kApp { position: fixed; inset: 0; z-index: 200; }
 @media (orientation: landscape) {
-  #kApp:fullscreen .c-grid, body.pseudo-fs #kApp .c-grid { grid-template-columns: auto minmax(280px, 420px); justify-content: center; }
-  #kApp:fullscreen .c-screen, body.pseudo-fs #kApp .c-screen { width: min(calc((100vh - 150px) * 1.6), calc(100vw - 470px)); }
+  #kApp:fullscreen .c-grid, body.pseudo-fs #kApp .c-grid { grid-template-columns: auto minmax(240px, 340px); justify-content: center; gap: 12px; }
+  #kApp:fullscreen .c-screen, body.pseudo-fs #kApp .c-screen { width: min(calc((100dvh - 70px) * 1.6), calc(100vw - 290px)); }
   #kApp:fullscreen .c-crumb, body.pseudo-fs #kApp .c-crumb { display: none; }
 }
 
@@ -417,11 +417,11 @@ body.pseudo-fs #kApp { position: fixed; inset: 0; z-index: 200; }
 body.kids .c-ovl-tip { font: 600 16px 'Fredoka', sans-serif; padding: 8px 12px; border-radius: 12px; }
 @media (max-width: 560px) { .c-ovl-tip, body.kids .c-ovl-tip { font-size: 13px; padding: 4px 8px; right: 5px; bottom: 5px; } }
 .c-pick.best { border-color: #ffd84d; box-shadow: 0 0 0 4px rgba(255, 216, 77, .5), 0 0 18px #ffd84d; }
-/* Während des Spielzugs: Feld groß, Panel weg */
-body.fd-playing .c-grid { grid-template-columns: minmax(0, 1fr) !important; }
-body.fd-playing .c-grid > div:last-child, body.fd-playing .c-grid > aside { display: none; }
-body.fd-playing .c-screen { width: min(100%, calc((100vh - 90px) * 1.6)) !important; margin: 0 auto; }
-body.fd-playing .g-ctrl { justify-content: center; }
+/* Feldgröße bleibt in allen Phasen gleich (seit 12.12.2026): so groß wie die Spalte,
+   höchstens so hoch, dass Feld + Knopfleiste in den Bildschirm passen. Kein Springen beim Snap. */
+.c-screen { width: min(100%, calc((100vh - 135px) * 1.6)); margin: 0 auto; }
+/* Nur am Handy (Panel steht unter dem Feld) während des Spielzugs ausblenden */
+@media (max-width: 960px) { body.fd-playing .c-grid > div:last-child, body.fd-playing .c-grid > aside { display: none; } }
 
 /* Glück/Pech, Incomplete-Grund, Replay des besten Reads */
 .c-luck { margin: .45rem 0 0; font-size: .92em; line-height: 1.4; }
