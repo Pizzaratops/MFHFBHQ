@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401909456",
-      "line": "San Antonio Spurs @ Boston Celtics (End of 3rd)",
+      "line": "San Antonio Spurs @ Boston Celtics (8:33 - 4th)",
       "completed": false,
-      "statusText": "End of 3rd",
+      "statusText": "8:33 - 4th",
       "away": {
         "abbr": "SA",
         "name": "San Antonio Spurs",
