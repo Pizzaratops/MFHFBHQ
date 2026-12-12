@@ -70,6 +70,10 @@ async function run() {
     const st = d.settings || {};
     const sch = st.scheduleSettings || {};
     const slotCounts = (st.rosterSettings || {}).lineupSlotCounts || {};
+    // Liga-Scoring: falls ESPN keine appliedTotal liefert, selbst rechnen
+    const scoring = {};
+    (((st.scoringSettings || {}).scoringItems) || []).forEach(i => { scoring[i.statId] = i.points; });
+    const pts = s => s.appliedTotal != null ? s.appliedTotal : Object.entries(s.stats || {}).reduce((a, [id, v]) => a + (scoring[id] || 0) * v, 0);
     const S = out.seasons[y] = {
       name: st.name || '',
       settings: {
@@ -158,8 +162,8 @@ async function run() {
         playerNames[pl.id] = playerNames[pl.id] || [pl.fullName, pl.defaultPositionId, pl.proTeamId];
         const tot = (pl.stats || []).find(s => s.statSourceId === 0 && s.statSplitTypeId === 0 && s.seasonId === y);
         const wkly = {};
-        (pl.stats || []).filter(s => s.statSourceId === 0 && s.statSplitTypeId === 1 && s.seasonId === y).forEach(s => { wkly[s.scoringPeriodId] = r2(s.appliedTotal || 0); });
-        S.season[pl.id] = [tot ? r2(tot.appliedTotal || 0) : null, wkly];
+        (pl.stats || []).filter(s => s.statSourceId === 0 && s.statSplitTypeId === 1 && s.seasonId === y).forEach(s => { wkly[s.scoringPeriodId] = r2(pts(s)); });
+        S.season[pl.id] = [tot ? r2(pts(tot)) : null, wkly];
       });
     }
     // Spielernamen nur für Spieler, die im Archiv vorkommen
