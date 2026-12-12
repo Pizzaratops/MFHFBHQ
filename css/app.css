@@ -760,3 +760,22 @@ body.fs-open { overflow: hidden; }
 .sc-list .pos { color: #3fb27f; } .sc-list .neg { color: #e06363; }
 .sc-note { font-size: 12.5px; margin-top: 4px; }
 .sc-pf { font-size: 12.5px; color: var(--muted); margin: 1px 0 3px; }
+
+/* League History – Archiv-Reiter (tools/nfl-archive.js, 12.12.2026) */
+.ah-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 14px; }
+.ah-body { margin-top: 4px; }
+.ah-sub { display: block; font-size: 11px; }
+.ah-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ah-recs { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; margin: 12px 0; }
+.ah-rec { padding: 10px 12px; }
+.ah-rec h3 { margin: 0 0 6px; font-size: 14px; }
+.ah-rec .table td { padding: 4px 6px; font-size: 12.5px; }
+.ah-grid td.ah-gold { background: rgba(230, 180, 40, .22); font-weight: 800; }
+.ah-grid td.ah-silver { background: rgba(170, 180, 195, .22); font-weight: 700; }
+.ah-grid td.ah-bronze { background: rgba(190, 120, 60, .2); font-weight: 700; }
+.ah-grid td.ah-spoon { background: rgba(224, 99, 99, .16); }
+.ah-h2h td.ah-w { background: rgba(63, 178, 127, calc(.08 + var(--p) * .35)); }
+.ah-h2h td.ah-l { background: rgba(224, 99, 99, calc(.08 + var(--p) * .35)); }
+.ah-h2h td.ah-self { background: var(--border); }
+.ah-h2h th, .ah-h2h td { white-space: nowrap; }
+.ah-bar { display: inline-block; vertical-align: middle; width: 36px; height: 6px; margin-right: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent, #e07a3f) var(--w), var(--border) var(--w)); }

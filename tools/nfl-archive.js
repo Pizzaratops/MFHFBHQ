@@ -1,0 +1,418 @@
+// ============================================================
+//  Foodball-Historie aus dem ESPN-Archiv (12.12.2026)
+//  Datenquelle: leagues/bwp/data/history-archive.js (HISTORY_ARCHIVE,
+//  Workflow "BWP Archiv-Sync") + laufende Saison aus WEEKLY_SCORES.
+//  Franchises = ESPN-Manager-IDs (übersteht jede Umbenennung).
+//  Wird von tools/nfl-league.js (League History) als Reiter genutzt:
+//  Ewige Tabelle · Rekorde · Hall of Shame · H2H · Draft · Lineup-IQ.
+// ============================================================
+
+window.MFHFB = window.MFHFB || {};
+MFHFB.nflArchive = (function () {
+  const POS = { 1: 'QB', 2: 'RB', 3: 'WR', 4: 'TE', 5: 'K', 16: 'D/ST' };
+  const BLOWOUT = 50;
+
+  // ---------- Modell ----------
+  const cacheKey = new WeakMap();
+  function model(ctx) {
+    const { data, ui } = ctx;
+    const A = data.HISTORY_ARCHIVE;
+    if (!A) return null;
+    if (cacheKey.has(A)) return cacheKey.get(A);
+    const team = ui.teamIndex(data.LEAGUE_TEAMS);
+    const curByTeam = {}; Object.entries(A.current || {}).forEach(([m, t]) => { if (t) curByTeam[t] = m; });
+    const years = Object.keys(A.seasons).map(Number).sort((a, b) => a - b);
+    const mgr = {}; // memberId -> franchise
+    const M = id => mgr[id] || (mgr[id] = { id, names: {}, seasons: [], cur: (A.current || {})[id] || null });
+    const games = []; // {y, w, a, b, pa, pb, kind: 'reg'|'po'|'cons'}
+    const seasonRows = []; // je Manager-Saison
+    years.forEach(y => {
+      const S = A.seasons[y];
+      const own = {}; S.teams.forEach(t => { own[t.id] = t.owner; M(t.owner).names[y] = t.name; });
+      const reg = S.settings.regWeeks;
+      S.games.forEach(g => {
+        const kind = g[5] === 'NONE' ? 'reg' : g[5] === 'WINNERS_BRACKET' ? 'po' : 'cons';
+        if (!own[g[1]] || !own[g[2]]) return;
+        if (g[3] === 0 && g[4] === 0) return;
+        games.push({ y, w: g[0], a: own[g[1]], b: own[g[2]], pa: g[3], pb: g[4], kind, tA: g[1], tB: g[2] });
+      });
+      S.teams.forEach(t => {
+        const row = { y, m: t.owner, team: t.id, name: t.name, w: t.w, l: t.l, t: t.t, pf: t.pf, pa: t.pa, seed: t.seed, final: t.final, n: S.teams.length, po: S.settings.playoffTeams, live: false };
+        seasonRows.push(row); M(t.owner).seasons.push(row);
+      });
+    });
+    // Laufende Saison aus WEEKLY_SCORES (nur Hauptrunde, live)
+    const W = data.WEEKLY_SCORES || {};
+    const liveY = Object.keys(W).map(Number).filter(y => !A.seasons[y]).sort().pop();
+    if (liveY) {
+      const seen = new Set();
+      const st = {};
+      Object.entries(W[liveY]).forEach(([w, list]) => list.forEach(r => {
+        const a = curByTeam[r.teamId], b = curByTeam[r.opponentId];
+        if (!a) return;
+        const s = st[a] || (st[a] = { w: 0, l: 0, t: 0, pf: 0, pa: 0 });
+        s.pf += r.points; s.pa += r.opponentPoints;
+        if (r.points > r.opponentPoints) s.w++; else if (r.points < r.opponentPoints) s.l++; else s.t++;
+        const k = [liveY, w, ...[r.teamId, r.opponentId].sort()].join('|');
+        if (!b || seen.has(k)) return; seen.add(k);
+        games.push({ y: liveY, w: +w, a, b, pa: r.points, pb: r.opponentPoints, kind: 'reg', live: true });
+      }));
+      Object.entries(st).forEach(([m, s]) => {
+        M(m).names[liveY] = team(A.current[m]).name;
+        const row = { y: liveY, m, name: team(A.current[m]).name, ...s, pf: Math.round(s.pf * 100) / 100, pa: Math.round(s.pa * 100) / 100, live: true, n: Object.keys(st).length };
+        seasonRows.push(row); M(m).seasons.push(row);
+      });
+      years.push(liveY);
+    }
+    // Anzeige-Name je Franchise
+    Object.values(mgr).forEach(f => {
+      const ys = Object.keys(f.names).map(Number).sort((a, b) => b - a);
+      const t = f.cur ? team(f.cur) : null;
+      const mm = (A.managers || {})[f.id] || {};
+      f.person = [mm.first, mm.last ? mm.last + '.' : ''].filter(Boolean).join(' ');
+      f.label = t ? t.name : (f.names[ys[0]] || f.person || '?');
+      f.emoji = t ? (t.emoji || '') : '👻';
+      f.active = !!t;
+      f.lastName = f.names[ys[0]];
+    });
+    const out = { A, years, liveY, mgr, games, seasonRows };
+    cacheKey.set(A, out);
+    return out;
+  }
+
+  const fmt = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = x => (x * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' %';
+  function fCell(ui, f, sub) {
+    const e = ui.esc;
+    return `<span class="team-cell"><span class="team-emoji">${e(f.emoji)}</span><span class="team-name">${e(f.label)}${f.active ? '' : ' <small class="muted">(ehemalig)</small>'}${sub ? `<small class="muted ah-sub">${sub}</small>` : ''}</span></span>`;
+  }
+  const nameIn = (m, f, y) => { const n = f.names[y]; return n && n !== f.label ? ` <small class="muted">als ${MFHFB.ui.esc(n)}</small>` : ''; };
+
+  // ---------- Ewige Tabelle ----------
+  function alltime(ctx, m) {
+    const { ui } = ctx; const e = ui.esc;
+    const rows = Object.values(m.mgr).map(f => {
+      const r = { f, w: 0, l: 0, t: 0, pf: 0, pa: 0, g: 0, pw: 0, pl: 0, ap: 0, apg: 0, xw: 0 };
+      m.games.forEach(g => {
+        const side = g.a === f.id ? [g.pa, g.pb] : g.b === f.id ? [g.pb, g.pa] : null;
+        if (!side) return;
+        if (g.kind === 'reg') {
+          r.g++; r.pf += side[0]; r.pa += side[1];
+          if (side[0] > side[1]) r.w++; else if (side[0] < side[1]) r.l++; else r.t++;
+        } else if (g.kind === 'po') { if (side[0] > side[1]) r.pw++; else r.pl++; }
+      });
+      // All-Play je Hauptrunden-Woche
+      const byWeek = {};
+      m.games.filter(g => g.kind === 'reg').forEach(g => { const k = g.y + '|' + g.w; (byWeek[k] = byWeek[k] || []).push([g.a, g.pa], [g.b, g.pb]); });
+      Object.values(byWeek).forEach(list => {
+        const me = list.find(x => x[0] === f.id); if (!me) return;
+        const others = list.filter(x => x[0] !== f.id);
+        const beat = others.filter(x => x[1] < me[1]).length + others.filter(x => x[1] === me[1]).length / 2;
+        r.ap += beat; r.apg += others.length; r.xw += beat / others.length;
+      });
+      const done = f.seasons.filter(s => !s.live);
+      r.seasons = f.seasons.length;
+      r.titles = done.filter(s => s.final === 1).map(s => s.y);
+      r.finals = done.filter(s => s.final && s.final <= 2).length;
+      r.poApps = done.filter(s => s.seed && s.seed <= s.po).length;
+      r.last = done.filter(s => s.seed === s.n).length;
+      r.best = done.length ? Math.min(...done.map(s => s.final || 99)) : null;
+      r.pct = r.g ? (r.w + r.t / 2) / r.g : 0;
+      r.luck = r.w + r.t / 2 - r.xw;
+      return r;
+    }).filter(r => r.g).sort((a, b) => ((b.g >= 26) - (a.g >= 26)) || b.pct - a.pct);
+    const yrs = m.years;
+    return `
+      <div class="page-sub explain" style="margin-bottom:10px">Alle Hauptrunden-Spiele ${yrs[0]}–${yrs[yrs.length - 1]}${m.liveY ? ` (${m.liveY} läuft)` : ''}, je Manager über alle Teamnamen hinweg. Playoffs separat. Manager mit weniger als zwei Saisons stehen unten. <b>Glück</b> = echte Siege minus erwartete Siege (All-Play: jede Woche gegen alle).</div>
+      <div class="table-wrap"><table class="table compact ah-table">
+        <thead><tr><th>#</th><th>Manager</th><th class="num" title="Saisons">S</th><th class="num">W-L-T</th><th class="num">Sieg-%</th><th class="num">Ø PF</th><th class="num">Ø PA</th><th class="num" title="All-Play-Siegquote">All-Play</th><th class="num" title="Siege minus erwartete Siege">Glück</th><th class="num" title="Playoff-Teilnahmen">PO</th><th class="num" title="Playoff-Bilanz">PO W-L</th><th class="num" title="Finals">Finals</th><th class="num">🏆</th><th class="num" title="Letzter nach der Hauptrunde">🥄</th></tr></thead>
+        <tbody>${rows.map((r, i) => `<tr>
+          <td class="num">${i + 1}</td><td>${fCell(ui, r.f, r.f.person ? e(r.f.person) : '')}</td>
+          <td class="num">${r.seasons}</td>
+          <td class="num" data-sort-value="${r.w + r.t / 2}">${r.w}-${r.l}${r.t ? '-' + r.t : ''}</td>
+          <td class="num strong" data-sort-value="${r.pct}">${pct(r.pct)}</td>
+          <td class="num" data-sort-value="${r.pf / r.g}">${fmt(r.pf / r.g)}</td>
+          <td class="num" data-sort-value="${r.pa / r.g}">${fmt(r.pa / r.g)}</td>
+          <td class="num" data-sort-value="${r.ap / r.apg}">${pct(r.ap / r.apg)}</td>
+          <td class="num ${r.luck >= 0 ? 'up' : 'down'}" data-sort-value="${r.luck}">${r.luck >= 0 ? '+' : ''}${fmt(r.luck)}</td>
+          <td class="num">${r.poApps}</td>
+          <td class="num" data-sort-value="${r.pw}">${r.pw}-${r.pl}</td>
+          <td class="num">${r.finals}</td>
+          <td class="num" data-sort-value="${r.titles.length}" title="${r.titles.join(', ')}">${'🏆'.repeat(r.titles.length)}</td>
+          <td class="num">${r.last || ''}</td></tr>`).join('')}</tbody>
+      </table></div>
+      ${seasonGrid(ctx, m)}`;
+  }
+
+  // Platzierungen je Saison (Endplatz nach Playoffs, Hauptrunde im Tooltip)
+  function seasonGrid(ctx, m) {
+    const { ui } = ctx; const e = ui.esc;
+    const ys = m.years.filter(y => y !== m.liveY);
+    const fs = Object.values(m.mgr).filter(f => f.seasons.some(s => !s.live)).sort((a, b) => (b.active - a.active) || a.label.localeCompare(b.label));
+    return `<h2 class="group-title">🗓️ Endplatzierung je Saison</h2>
+      <div class="page-sub explain" style="margin:-4px 0 10px">Endplatz nach den Playoffs (ESPN). Tooltip: Hauptrunden-Platz, Bilanz und Teamname im jeweiligen Jahr.</div>
+      <div class="table-wrap"><table class="table compact ah-grid">
+        <thead><tr><th>Manager</th>${ys.map(y => `<th class="num">${y}</th>`).join('')}</tr></thead>
+        <tbody>${fs.map(f => `<tr><td>${fCell(ui, f)}</td>${ys.map(y => { const s = f.seasons.find(x => x.y === y); if (!s) return '<td class="num muted">–</td>'; const c = s.final === 1 ? 'ah-gold' : s.final === 2 ? 'ah-silver' : s.final === 3 ? 'ah-bronze' : s.seed === s.n ? 'ah-spoon' : ''; return `<td class="num ${c}" data-sort-value="${s.final || 99}" title="${e(s.name)} · Hauptrunde Platz ${s.seed} · ${s.w}-${s.l}${s.t ? '-' + s.t : ''}">${s.final === 1 ? '🏆' : s.final || '?'}</td>`; }).join('')}</tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+
+  // ---------- Rekorde ----------
+  function records(ctx, m) {
+    const { ui } = ctx; const e = ui.esc;
+    const F = id => m.mgr[id];
+    const label = (id, y) => `${e(F(id).emoji)} ${e(F(id).names[y] || F(id).label)}`;
+    const scores = [];
+    m.games.filter(g => g.kind !== 'cons').forEach(g => { scores.push({ y: g.y, w: g.w, m: g.a, p: g.pa, o: g.b, op: g.pb, kind: g.kind }); scores.push({ y: g.y, w: g.w, m: g.b, p: g.pb, o: g.a, op: g.pa, kind: g.kind }); });
+    const wk = s => `${s.y} W${s.w}${s.kind === 'po' ? ' (Playoffs)' : ''}`;
+    const top = (list, n = 10) => list.slice(0, n);
+    const tbl = (title, list, cols) => `<div class="card ah-rec"><h3>${title}</h3><table class="table compact"><tbody>${list.map((s, i) => `<tr><td class="num muted">${i + 1}</td>${cols(s)}</tr>`).join('')}</tbody></table></div>`;
+    const hi = top(scores.slice().sort((a, b) => b.p - a.p));
+    const lo = top(scores.slice().sort((a, b) => a.p - b.p));
+    const blow = top(scores.filter(s => s.p > s.op).sort((a, b) => (b.p - b.op) - (a.p - a.op)));
+    const close = top(scores.filter(s => s.p > s.op).sort((a, b) => (a.p - a.op) - (b.p - b.op)));
+    const hiLoss = top(scores.filter(s => s.p < s.op).sort((a, b) => b.p - a.p));
+    const loWin = top(scores.filter(s => s.p > s.op).sort((a, b) => a.p - b.p));
+    const ss = m.seasonRows.filter(s => !s.live);
+    const bestSeason = top(ss.slice().sort((a, b) => (b.w - a.w) || (b.pf - a.pf)), 5);
+    const mostPf = top(ss.slice().sort((a, b) => (b.pf / (b.w + b.l + (b.t || 0))) - (a.pf / (a.w + a.l + (a.t || 0)))), 5);
+    // Serien (Hauptrunde, saisonübergreifend)
+    const streaks = [];
+    Object.values(m.mgr).forEach(f => {
+      const gs = m.games.filter(g => g.kind === 'reg' && (g.a === f.id || g.b === f.id)).sort((a, b) => a.y - b.y || a.w - b.w);
+      let cur = 0, typ = '', start = null;
+      gs.forEach((g, i) => {
+        const me = g.a === f.id ? g.pa : g.pb, op = g.a === f.id ? g.pb : g.pa;
+        const t = me > op ? 'W' : me < op ? 'L' : 'T';
+        if (t === typ) cur++; else { if (cur >= 5) streaks.push({ f, typ, n: cur, from: start, to: gs[i - 1] }); typ = t; cur = 1; start = g; }
+        if (i === gs.length - 1 && cur >= 5) streaks.push({ f, typ, n: cur, from: start, to: g, open: true });
+      });
+    });
+    const sW = top(streaks.filter(s => s.typ === 'W').sort((a, b) => b.n - a.n), 5);
+    const sL = top(streaks.filter(s => s.typ === 'L').sort((a, b) => b.n - a.n), 5);
+    const stTxt = s => `${s.from.y} W${s.from.w} – ${s.to.y} W${s.to.w}${s.open ? ' <b>(läuft)</b>' : ''}`;
+    return `<div class="ah-recs">
+      ${tbl('🔥 Höchste Scores', hi, s => `<td>${label(s.m, s.y)}</td><td class="num strong">${fmt(s.p, 2)}</td><td class="muted">${wk(s)}</td>`)}
+      ${tbl('🧊 Niedrigste Scores', lo, s => `<td>${label(s.m, s.y)}</td><td class="num strong">${fmt(s.p, 2)}</td><td class="muted">${wk(s)}</td>`)}
+      ${tbl('💥 Höchste Siege', blow, s => `<td>${label(s.m, s.y)} <small class="muted">vs ${label(s.o, s.y)}</small></td><td class="num strong">+${fmt(s.p - s.op)}</td><td class="muted">${wk(s)}</td>`)}
+      ${tbl('🪶 Knappste Spiele', close, s => `<td>${label(s.m, s.y)} <small class="muted">vs ${label(s.o, s.y)}</small></td><td class="num strong">+${fmt(s.p - s.op, 2)}</td><td class="muted">${wk(s)}</td>`)}
+      ${tbl('😭 Höchste Niederlagen-Scores', hiLoss, s => `<td>${label(s.m, s.y)}</td><td class="num strong">${fmt(s.p, 2)}</td><td class="muted">${wk(s)} · ${fmt(s.op, 2)} kassiert</td>`)}
+      ${tbl('🍀 Billigste Siege', loWin, s => `<td>${label(s.m, s.y)}</td><td class="num strong">${fmt(s.p, 2)}</td><td class="muted">${wk(s)} · Gegner ${fmt(s.op, 2)}</td>`)}
+      ${tbl('👑 Beste Hauptrunden', bestSeason, s => `<td>${label(s.m, s.y)}</td><td class="num strong">${s.w}-${s.l}${s.t ? '-' + s.t : ''}</td><td class="muted">${s.y}${s.final === 1 ? ' · 🏆' : s.final ? ` · Endplatz ${s.final}` : ''}</td>`)}
+      ${tbl('📈 Meiste Punkte pro Spiel (Saison)', mostPf, s => `<td>${label(s.m, s.y)}</td><td class="num strong">${fmt(s.pf / (s.w + s.l + (s.t || 0)))}</td><td class="muted">${s.y}${s.final === 1 ? ' · 🏆' : ''}</td>`)}
+      ${tbl('🚀 Längste Siegesserien', sW, s => `<td>${fCell(ui, s.f)}</td><td class="num strong">${s.n}</td><td class="muted">${stTxt(s)}</td>`)}
+      ${tbl('🕳️ Längste Niederlagenserien', sL, s => `<td>${fCell(ui, s.f)}</td><td class="num strong">${s.n}</td><td class="muted">${stTxt(s)}</td>`)}
+    </div><div class="page-sub explain">Scores aus Hauptrunde und Playoffs, ohne Platzierungsspiele. Serien: nur Hauptrunde, über Saisongrenzen hinweg.</div>`;
+  }
+
+  // ---------- Hall of Shame ----------
+  function shame(ctx, m) {
+    const { ui } = ctx; const e = ui.esc;
+    const byWeek = {};
+    m.games.filter(g => g.kind === 'reg').forEach(g => { const k = g.y + '|' + g.w; (byWeek[k] = byWeek[k] || []).push([g.a, g.pa, g.pb], [g.b, g.pb, g.pa]); });
+    const r = {};
+    const R = id => r[id] || (r[id] = { f: m.mgr[id], low: 0, high: 0, blown: 0, bad: 0, games: 0, tf: [] });
+    Object.values(byWeek).forEach(list => {
+      const sorted = list.slice().sort((a, b) => a[1] - b[1]);
+      R(sorted[0][0]).low++; R(sorted[sorted.length - 1][0]).high++;
+      list.forEach(([id, p, op]) => {
+        R(id).games++;
+        if (op - p >= BLOWOUT) R(id).blown++;
+        // Pech: verloren, obwohl zweithöchster Score der Woche
+        if (p < op && sorted.length > 2 && p >= sorted[sorted.length - 2][1]) R(id).bad++;
+      });
+    });
+    // Total Failure: meiste Punkte der Hauptrunde, aber keine Playoffs
+    m.years.filter(y => y !== m.liveY).forEach(y => {
+      const ss = m.seasonRows.filter(s => s.y === y);
+      const top = ss.slice().sort((a, b) => b.pf - a.pf)[0];
+      if (top && top.seed > top.po) R(top.m).tf.push(y);
+    });
+    m.seasonRows.filter(s => !s.live && s.seed === s.n).forEach(s => { (R(s.m).spoon = R(s.m).spoon || []).push(s.y); });
+    const rows = Object.values(r).filter(x => x.games).sort((a, b) => b.low - a.low || b.blown - a.blown);
+    return `
+      <div class="page-sub explain" style="margin-bottom:10px">Nur Hauptrunde. <b>Klatsche</b> = mit ${BLOWOUT}+ Punkten verloren. <b>Pech</b> = verloren, obwohl zweitbester Score der Woche. <b>Total Failure</b> = meiste Punkte der Saison, aber keine Playoffs.</div>
+      <div class="table-wrap"><table class="table compact">
+        <thead><tr><th>Manager</th><th class="num">Spiele</th><th class="num" title="Wochen als schlechtester Score der Liga">🧊 Wochen-Letzter</th><th class="num" title="Wochen als bester Score der Liga">🔥 Wochen-Bester</th><th class="num">💥 Klatschen</th><th class="num">😭 Pech</th><th class="num">🥄 Letzter</th><th>🤡 Total Failure</th></tr></thead>
+        <tbody>${rows.map(x => `<tr><td>${fCell(ui, x.f)}</td><td class="num">${x.games}</td>
+          <td class="num strong" data-sort-value="${x.low}">${x.low} <small class="muted">(${pct(x.low / x.games)})</small></td>
+          <td class="num" data-sort-value="${x.high}">${x.high}</td>
+          <td class="num" data-sort-value="${x.blown}">${x.blown}</td>
+          <td class="num">${x.bad}</td>
+          <td class="num" data-sort-value="${(x.spoon || []).length}" title="${(x.spoon || []).join(', ')}">${(x.spoon || []).join(', ')}</td>
+          <td>${x.tf.join(', ')}</td></tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+
+  // ---------- H2H ----------
+  function h2h(ctx, m, st) {
+    const { ui } = ctx; const e = ui.esc;
+    const incl = st.h2hPo ? ['reg', 'po'] : ['reg'];
+    const fs = Object.values(m.mgr).filter(f => f.active).sort((a, b) => a.label.localeCompare(b.label));
+    const rec = {};
+    m.games.filter(g => incl.includes(g.kind)).forEach(g => {
+      [[g.a, g.b, g.pa, g.pb], [g.b, g.a, g.pb, g.pa]].forEach(([x, y, p, o]) => {
+        const k = x + '|' + y, c = rec[k] || (rec[k] = { w: 0, l: 0, t: 0, pf: 0, pa: 0 });
+        c.pf += p; c.pa += o; if (p > o) c.w++; else if (p < o) c.l++; else c.t++;
+      });
+    });
+    const cell = (a, b) => {
+      if (a.id === b.id) return '<td class="ah-self"></td>';
+      const c = rec[a.id + '|' + b.id];
+      if (!c) return '<td class="num muted">–</td>';
+      const n = c.w + c.l + c.t, p = (c.w + c.t / 2) / n;
+      const cls = p > 0.5 ? 'ah-w' : p < 0.5 ? 'ah-l' : '';
+      return `<td class="num ${cls}" style="--p:${Math.abs(p - 0.5) * 2}" title="${e(a.label)} vs ${e(b.label)}: ${c.w}-${c.l}${c.t ? '-' + c.t : ''} · Ø ${fmt(c.pf / n)} : ${fmt(c.pa / n)}" data-sort-value="${p}">${c.w}-${c.l}${c.t ? '-' + c.t : ''}</td>`;
+    };
+    // Lieblings-/Angstgegner (min. 4 Spiele)
+    const fav = fs.map(a => {
+      const opp = fs.filter(b => b !== a).map(b => ({ b, c: rec[a.id + '|' + b.id] })).filter(x => x.c && x.c.w + x.c.l + x.c.t >= 4).map(x => ({ ...x, p: (x.c.w + x.c.t / 2) / (x.c.w + x.c.l + x.c.t) }));
+      if (!opp.length) return '';
+      const best = opp.slice().sort((x, y) => y.p - x.p || (y.c.w - x.c.w))[0], worst = opp.slice().sort((x, y) => x.p - y.p || (y.c.l - x.c.l))[0];
+      return `<tr><td>${fCell(ui, a)}</td><td>${e(best.b.emoji)} ${e(best.b.label)} <b>${best.c.w}-${best.c.l}</b></td><td>${e(worst.b.emoji)} ${e(worst.b.label)} <b>${worst.c.w}-${worst.c.l}</b></td></tr>`;
+    }).join('');
+    return `
+      <div class="ah-toolbar"><div class="seg" role="group"><button type="button" class="seg-btn${st.h2hPo ? '' : ' active'}" data-h2hpo="0">Nur Hauptrunde</button><button type="button" class="seg-btn${st.h2hPo ? ' active' : ''}" data-h2hpo="1">Mit Playoffs</button></div></div>
+      <div class="page-sub explain" style="margin:6px 0 10px">Zeile gegen Spalte, alle Jahre. Grün = positive Bilanz. Tooltip: Ø Punkte. Nur aktuelle Manager.</div>
+      <div class="table-wrap"><table class="table compact ah-h2h">
+        <thead><tr><th></th>${fs.map(b => `<th class="num" title="${e(b.label)}">${e(b.emoji)}</th>`).join('')}</tr></thead>
+        <tbody>${fs.map(a => `<tr><td>${fCell(ui, a)}</td>${fs.map(b => cell(a, b)).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+      <h2 class="group-title">❤️ Lieblings- und 😱 Angstgegner</h2>
+      <div class="page-sub explain" style="margin:-4px 0 10px">Mindestens 4 Duelle.</div>
+      <div class="table-wrap"><table class="table compact"><thead><tr><th>Manager</th><th>❤️ Lieblingsgegner</th><th>😱 Angstgegner</th></tr></thead><tbody>${fav}</tbody></table></div>`;
+  }
+
+  // ---------- Draft ----------
+  function draft(ctx, m, st) {
+    const { ui } = ctx; const e = ui.esc;
+    const A = m.A;
+    const ys = m.years.filter(y => A.seasons[y]);
+    const lastY = ys[ys.length - 1];
+    const maxR = st.draftRounds || 5;
+    // Tendenzen: Positionsanteil je Manager in den Runden 1..maxR (ohne Keeper), jüngere Saisons stärker
+    const T = {};
+    ys.forEach(y => {
+      const S = A.seasons[y]; const own = {}; S.teams.forEach(t => { own[t.id] = t.owner; });
+      const wgt = Math.pow(0.75, lastY - y);
+      S.draft.forEach(([pk, rd, tm, pid, kp]) => {
+        if (kp || rd > maxR) return;
+        const pos = POS[(S.players[pid] || [])[1]] || '?';
+        const t = T[own[tm]] || (T[own[tm]] = { n: 0, pos: {}, first: {}, picks: 0 });
+        t.n += wgt; t.picks++; t.pos[pos] = (t.pos[pos] || 0) + wgt;
+        const f = t.first[y] || (t.first[y] = {}); if (f[pos] == null) f[pos] = rd;
+      });
+    });
+    const posList = ['QB', 'RB', 'WR', 'TE'];
+    const fs = Object.values(m.mgr).filter(f => f.active && T[f.id]).sort((a, b) => a.label.localeCompare(b.label));
+    const avgFirst = (t, p) => { const v = Object.values(t.first).map(f => f[p]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const tend = `<div class="table-wrap"><table class="table compact ah-draft">
+      <thead><tr><th>Manager</th>${posList.map(p => `<th class="num">${p}-Anteil</th>`).join('')}<th class="num" title="Ø Runde des ersten RB">1. RB</th><th class="num" title="Ø Runde des ersten WR">1. WR</th><th class="num" title="Ø Runde des ersten QB">1. QB</th><th class="num" title="Ø Runde des ersten TE">1. TE</th><th class="num">Picks</th></tr></thead>
+      <tbody>${fs.map(f => { const t = T[f.id]; return `<tr><td>${fCell(ui, f)}</td>${posList.map(p => { const v = (t.pos[p] || 0) / t.n; return `<td class="num" data-sort-value="${v}"><span class="ah-bar" style="--w:${Math.round(v * 100)}%"></span>${Math.round(v * 100)} %</td>`; }).join('')}${posList.map(p => p).sort((a, b) => ['RB', 'WR', 'QB', 'TE'].indexOf(a) - ['RB', 'WR', 'QB', 'TE'].indexOf(b)).map(p => { const v = avgFirst(t, p); return `<td class="num" data-sort-value="${v == null ? 99 : v}">${v == null ? '–' : fmt(v)}</td>`; }).join('')}<td class="num">${t.picks}</td></tr>`; }).join('')}</tbody></table></div>`;
+
+    // Bilanz je Draft-Position (Startplatz Runde 1)
+    const slot = {};
+    ys.forEach(y => {
+      const S = A.seasons[y];
+      S.draft.filter(p => p[1] === 1).forEach(p => {
+        const tm = S.teams.find(t => t.id === p[2]); if (!tm) return;
+        const pos = p[0];
+        const s = slot[pos] || (slot[pos] = { n: 0, w: 0, l: 0, t: 0, titles: [], fin: [] });
+        s.n++; s.w += tm.w; s.l += tm.l; s.t += tm.t || 0; s.fin.push(tm.final); if (tm.final === 1) s.titles.push(y);
+      });
+    });
+    const slotRows = Object.entries(slot).sort((a, b) => a[0] - b[0]).map(([p, s]) => `<tr><td class="num strong">${p}</td><td class="num">${s.n}</td><td class="num" data-sort-value="${(s.w + s.t / 2) / (s.w + s.l + s.t)}">${s.w}-${s.l} <small class="muted">(${pct((s.w + s.t / 2) / (s.w + s.l + s.t))})</small></td><td class="num">${fmt(s.fin.reduce((a, b) => a + (b || 0), 0) / s.n)}</td><td>${'🏆'.repeat(s.titles.length)} <small class="muted">${s.titles.join(', ')}</small></td></tr>`).join('');
+
+    // Draft-Bewertung (nur wenn Saisonpunkte vorhanden): Punkte über/unter Positions-Erwartung am Pick
+    const hits = [], busts = [];
+    let haveSeason = false;
+    ys.forEach(y => {
+      const S = A.seasons[y]; const own = {}; S.teams.forEach(t => { own[t.id] = t.owner; });
+      const picks = S.draft.filter(p => !p[4]).map(p => ({ y, pk: p[0], rd: p[1], m: own[p[2]], pid: p[3], pos: POS[(S.players[p[3]] || [])[1]] || '?', pts: ((S.season || {})[p[3]] || [])[0] }));
+      if (!picks.some(p => p.pts)) return;
+      haveSeason = true;
+      // Erwartung: Ø Punkte der gleichen Position in derselben Runde (±1)
+      picks.forEach(p => {
+        if (p.pts == null || p.rd > 8) return;
+        const peers = picks.filter(q => q.pos === p.pos && Math.abs(q.rd - p.rd) <= 1 && q.pts != null);
+        const exp = peers.reduce((a, q) => a + q.pts, 0) / peers.length;
+        p.val = p.pts - exp;
+        (p.val > 0 ? hits : busts).push(p);
+      });
+    });
+    const pName = p => { const S = A.seasons[p.y]; return e(((S.players[p.pid] || [])[0]) || String(p.pid)); };
+    const evalTbl = (title, list) => `<div class="card ah-rec"><h3>${title}</h3><table class="table compact"><tbody>${list.map((p, i) => `<tr><td class="num muted">${i + 1}</td><td>${pName(p)} <small class="muted">${p.pos} · ${p.y} Pick ${p.pk}</small></td><td>${e(m.mgr[p.m].emoji)} ${e(m.mgr[p.m].names[p.y] || m.mgr[p.m].label)}</td><td class="num strong">${p.val >= 0 ? '+' : ''}${fmt(p.val, 0)}</td></tr>`).join('')}</tbody></table></div>`;
+    const evalHtml = haveSeason ? `<h2 class="group-title">💎 Steals und 💀 Busts</h2>
+      <div class="page-sub explain" style="margin:-4px 0 10px">Saisonpunkte des Spielers minus Ø der gleichen Position in derselben Draft-Runde (±1). Ohne Keeper, Runden 1–8.</div>
+      <div class="ah-recs">${evalTbl('💎 Größte Steals', hits.sort((a, b) => b.val - a.val).slice(0, 15))}${evalTbl('💀 Größte Busts', busts.sort((a, b) => a.val - b.val).slice(0, 15))}</div>`
+      : `<div class="note">Steals & Busts folgen, sobald der Archiv-Sync die Saisonpunkte der gedrafteten Spieler geladen hat.</div>`;
+
+    return `
+      <div class="ah-toolbar"><span class="muted">Runden:</span> <div class="seg" role="group">${[3, 5, 8].map(n => `<button type="button" class="seg-btn${maxR === n ? ' active' : ''}" data-draftr="${n}">1–${n}</button>`).join('')}</div></div>
+      <h2 class="group-title">🎯 Draft-Tendenzen</h2>
+      <div class="page-sub explain" style="margin:-4px 0 10px">Positionsanteile der Picks in den Runden 1–${maxR}, ohne Keeper. Jüngere Drafts zählen mehr (je Jahr ×0,75). Ab 2027 sind nur die Runden 1–5 frei: Daran sieht man, wer vor deinem nächsten Pick wahrscheinlich welche Position nimmt.</div>
+      ${tend}
+      ${evalHtml}
+      <h2 class="group-title">🎲 Bilanz je Draft-Position</h2>
+      <div class="page-sub explain" style="margin:-4px 0 10px">Hauptrunden-Bilanz und Ø Endplatz der Teams je Startplatz in Runde 1.</div>
+      <div class="table-wrap"><table class="table compact"><thead><tr><th class="num">Pick</th><th class="num">Saisons</th><th class="num">Bilanz</th><th class="num">Ø Endplatz</th><th>Titel</th></tr></thead><tbody>${slotRows}</tbody></table></div>`;
+  }
+
+  // ---------- Lineup-IQ ----------
+  function lineup(ctx, m) {
+    const { ui } = ctx; const e = ui.esc;
+    const A = m.A;
+    const r = {};
+    const R = id => r[id] || (r[id] = { f: m.mgr[id], n: 0, act: 0, opt: 0, proj: 0, lostLine: [], wonLuck: 0, perfect: 0 });
+    Object.entries(A.seasons).forEach(([y, S]) => {
+      const own = {}; S.teams.forEach(t => { own[t.id] = t.owner; });
+      const kinds = {}; S.games.forEach(g => { const k = g[5] === 'NONE' ? 'reg' : g[5] === 'WINNERS_BRACKET' ? 'po' : 'cons'; kinds[g[0] + '|' + g[1]] = k; kinds[g[0] + '|' + g[2]] = k; });
+      const opp = {}; S.games.forEach(g => { opp[g[0] + '|' + g[1]] = g[2]; opp[g[0] + '|' + g[2]] = g[1]; });
+      Object.entries(S.weeks).forEach(([w, teams]) => Object.entries(teams).forEach(([tid, v]) => {
+        if (kinds[w + '|' + tid] === 'cons' || !own[tid]) return;
+        const [act, opt, projPick, , op] = v;
+        if (!act && !opt) return;
+        const x = R(own[tid]);
+        x.n++; x.act += act; x.opt += opt; x.proj += projPick;
+        if (opt - act < 0.01) x.perfect++;
+        if (act < op && opt > op) x.lostLine.push({ y: +y, w: +w, act, opt, op, o: own[opp[w + '|' + tid]] });
+        const o = teams[opp[w + '|' + tid]];
+        if (o && act > op && o[1] > act) x.wonLuck++;
+      }));
+    });
+    const rows = Object.values(r).filter(x => x.n).sort((a, b) => b.act / b.opt - a.act / a.opt);
+    const allLost = rows.flatMap(x => x.lostLine.map(l => ({ ...l, m: x.f.id }))).sort((a, b) => (b.opt - b.act) - (a.opt - a.act)).slice(0, 12);
+    const ev = (kind) => Object.entries(A.seasons).flatMap(([y, S]) => { const own = {}; S.teams.forEach(t => { own[t.id] = t.owner; }); return (S.events[kind] || []).map(x => ({ y: +y, x, m: own[x[1]], S })); });
+    const pn = (S, id) => e(((S.players || {})[id] || [])[0] || String(id));
+    const starts = ev('starts').sort((a, b) => (b.x[3] - b.x[4]) - (a.x[3] - a.x[4])).slice(0, 10);
+    const benches = ev('benches').sort((a, b) => (b.x[3] - b.x[5]) - (a.x[3] - a.x[5])).slice(0, 10);
+    const lab = (id, y) => `${e(m.mgr[id].emoji)} ${e(m.mgr[id].names[y] || m.mgr[id].label)}`;
+    return `
+      <div class="page-sub explain" style="margin-bottom:10px">Aus den ESPN-Wochenaufstellungen ${Object.keys(A.seasons)[0]}–${Object.keys(A.seasons).pop()} (Hauptrunde und Playoffs, ohne Platzierungsspiele). <b>Effizienz</b> = Punkte ÷ bestmögliche Aufstellung. <b>Vs. Projektion</b> = eigene Punkte minus die Punkte, die die ESPN-Projektions-Bestaufstellung geholt hätte: positiv heißt, die eigenen Entscheidungen waren besser als stur nach Projektion.</div>
+      <div class="table-wrap"><table class="table compact">
+        <thead><tr><th>Manager</th><th class="num">Wochen</th><th class="num">Effizienz</th><th class="num" title="Ø Punkte pro Woche auf der Bank verschenkt">Ø liegen gelassen</th><th class="num" title="Wochen mit perfekter Aufstellung">Perfekt</th><th class="num" title="Ø pro Woche gegenüber der Projektions-Bestaufstellung">Vs. Projektion</th><th class="num" title="Niederlagen, die mit der besten Aufstellung Siege gewesen wären">Durch Aufstellung verloren</th><th class="num" title="Siege, obwohl der Gegner mit seiner besten Aufstellung gewonnen hätte">Glück gehabt</th></tr></thead>
+        <tbody>${rows.map(x => `<tr><td>${fCell(ui, x.f)}</td><td class="num">${x.n}</td>
+          <td class="num strong" data-sort-value="${x.act / x.opt}">${pct(x.act / x.opt)}</td>
+          <td class="num" data-sort-value="${(x.opt - x.act) / x.n}">${fmt((x.opt - x.act) / x.n)}</td>
+          <td class="num">${x.perfect}</td>
+          <td class="num ${x.act >= x.proj ? 'up' : 'down'}" data-sort-value="${(x.act - x.proj) / x.n}">${x.act >= x.proj ? '+' : ''}${fmt((x.act - x.proj) / x.n, 2)}</td>
+          <td class="num" data-sort-value="${x.lostLine.length}">${x.lostLine.length}</td>
+          <td class="num">${x.wonLuck}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <div class="ah-recs">
+        <div class="card ah-rec"><h3>🤦 Teuerste Aufstellungs-Niederlagen</h3><table class="table compact"><tbody>${allLost.map((l, i) => `<tr><td class="num muted">${i + 1}</td><td>${lab(l.m, l.y)} <small class="muted">vs ${l.o ? lab(l.o, l.y) : '?'}</small></td><td class="num">${fmt(l.act, 2)} : ${fmt(l.op, 2)}</td><td class="muted">${l.y} W${l.w} · optimal ${fmt(l.opt, 2)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="card ah-rec"><h3>🍀 Lucky Starts</h3><table class="table compact"><tbody>${starts.map((s, i) => `<tr><td class="num muted">${i + 1}</td><td>${pn(s.S, s.x[2])} <small class="muted">bei ${lab(s.m, s.y)}</small></td><td class="num strong">${fmt(s.x[3])}</td><td class="muted">${s.y} W${s.x[0]} · Proj. ${fmt(s.x[4])}</td></tr>`).join('')}</tbody></table></div>
+        <div class="card ah-rec"><h3>🪑 Bitterste Bankentscheidungen</h3><table class="table compact"><tbody>${benches.map((s, i) => `<tr><td class="num muted">${i + 1}</td><td>${pn(s.S, s.x[2])} <b>${fmt(s.x[3])}</b> auf der Bank <small class="muted">statt ${pn(s.S, s.x[4])} (${fmt(s.x[5])})</small></td><td>${lab(s.m, s.y)}</td><td class="muted">${s.y} W${s.x[0]}</td></tr>`).join('')}</tbody></table></div>
+      </div>`;
+  }
+
+  const TABS = [
+    { id: 'alltime', label: '🏆 Ewige Tabelle', fn: alltime },
+    { id: 'records', label: '📊 Rekorde', fn: records },
+    { id: 'shame', label: '🤡 Hall of Shame', fn: shame },
+    { id: 'h2h', label: '⚔️ H2H', fn: h2h },
+    { id: 'draft', label: '📋 Draft', fn: draft },
+    { id: 'lineup', label: '🧠 Lineup-IQ', fn: lineup },
+  ];
+  return { model, TABS };
+})();
