@@ -137,7 +137,8 @@ async function run() {
     S.events.starts = S.events.starts.sort((a, b) => (b[3] - b[4]) - (a[3] - a[4])).slice(0, 40);
     S.events.benches = S.events.benches.sort((a, b) => (b[3] - b[5]) - (a[3] - a[5])).slice(0, 40);
     // Saisonpunkte aller gedrafteten Spieler (Draft-Bewertung, Shadow Best Ball)
-    const ids = [...new Set(S.draft.map(p => p[3]))];
+    // Gedraftete + per Trade/Waiver bewegte Spieler (Trade- und Waiver-Bilanz)
+    const ids = [...new Set(S.draft.map(p => p[3]).concat(S.tx.flatMap(x => x[4].map(i => i[0]))))];
     for (let i = 0; i < ids.length; i += 100) {
       const chunk = ids.slice(i, i + 100);
       // Mehrere Varianten (ESPN antwortet je nach Saison/Filter mit 400)
