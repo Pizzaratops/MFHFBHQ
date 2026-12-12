@@ -1,0 +1,47 @@
+name: BWP Archiv-Sync (Foodball-Historie)
+
+# 12.12.2026: holt einmalig (oder bei Bedarf erneut) alle abgeschlossenen
+# Foodball-Saisons von ESPN → leagues/bwp/data/history-archive.js.
+# Nach Saisonende 2026 mit last_season=2026 erneut starten.
+
+on:
+  workflow_dispatch:
+    inputs:
+      first_season:
+        description: 'Erste Saison'
+        required: false
+        default: '2018'
+      last_season:
+        description: 'Letzte abgeschlossene Saison'
+        required: false
+        default: '2025'
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Archiv abrufen
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+          FIRST_SEASON: ${{ inputs.first_season }}
+          LAST_SEASON: ${{ inputs.last_season }}
+        run: node leagues/bwp/scripts/sync-espn-archive.js
+      - name: Commit
+        run: |
+          git config user.name "mfhfb-hq-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add leagues/bwp/data/history-archive.js
+          git commit -m "chore: Foodball-Archiv aktualisiert" || exit 0
+          for i in 1 2 3; do git push && exit 0; git fetch origin "${GITHUB_REF_NAME}"; git rebase "origin/${GITHUB_REF_NAME}"; done
+          exit 1

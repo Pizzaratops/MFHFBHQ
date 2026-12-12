@@ -1,0 +1,173 @@
+// ============================================================
+//  Foodball-Archiv: alle abgeschlossenen ESPN-Saisons (12.12.2026)
+// ============================================================
+//  Holt je Saison Teams/Manager, Spielplan + Ergebnisse, Draft (inkl.
+//  Keeper), Wochen-Aufstellungen (mit Projektionen), Transaktionen und
+//  Saisonpunkte der gedrafteten Spieler. Daraus wird kompakt
+//  data/history-archive.js (HISTORY_ARCHIVE) gebaut: Rohdaten für
+//  Ewige Tabelle, H2H, Draft-Historie und Lineup-IQ.
+//  Läuft nur in GitHub Actions (Sandbox erreicht ESPN nicht):
+//  Workflow "BWP Archiv-Sync". Secrets ESPN_S2 + SWID (private Liga).
+//  Saisons < 2019 liefert ESPN nur über /leagueHistory – wird versucht.
+//  Keine externen Dependencies.
+// ============================================================
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const LEAGUE = 91260355;
+const FIRST = Number(process.env.FIRST_SEASON || 2018);
+const LAST = Number(process.env.LAST_SEASON || 2025);
+const OUT = path.join(__dirname, '..', 'data', 'history-archive.js');
+const COOKIE = process.env.ESPN_S2 ? `espn_s2=${process.env.ESPN_S2}; SWID=${process.env.SWID}` : '';
+const BASE = 'https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl';
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function get(url, headers = {}) {
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(url, { headers: Object.assign({ 'User-Agent': 'mfhfb-hq-bot', Cookie: COOKIE, Accept: 'application/json' }, headers) });
+    if (r.status === 404) return null;
+    if (r.ok) { await sleep(250); return r.json(); }
+    console.warn('HTTP', r.status, url); await sleep(1500 * (i + 1));
+  }
+  return null;
+}
+// Normale Saison-URL, sonst leagueHistory (ältere Saisons) → einheitlich ein Objekt
+async function season(y, query, headers) {
+  const a = await get(`${BASE}/seasons/${y}/segments/0/leagues/${LEAGUE}?${query}`, headers);
+  if (a) return a;
+  const b = await get(`${BASE}/leagueHistory/${LEAGUE}?seasonId=${y}&${query}`, headers);
+  return Array.isArray(b) ? b[0] || null : b;
+}
+
+const r2 = x => Math.round(x * 100) / 100;
+const FLEX_ORDER = [23, 7, 3, 5]; // FLEX, OP, RB/WR, WR/TE zuletzt füllen
+const ACT = (pl, y, w) => { const s = (pl.stats || []).find(s => s.statSourceId === 0 && s.statSplitTypeId === 1 && s.scoringPeriodId === w && s.seasonId === y); return s ? s.appliedTotal || 0 : null; };
+const PRJ = (pl, y, w) => { const s = (pl.stats || []).find(s => s.statSourceId === 1 && s.statSplitTypeId === 1 && s.scoringPeriodId === w && s.seasonId === y); return s ? s.appliedTotal || 0 : null; };
+
+// Beste Aufstellung: feste Slots zuerst, Flex-Slots danach (bei verschachtelten Flex-Slots optimal)
+function bestLineup(players, slotCounts, key) {
+  const slots = [];
+  Object.entries(slotCounts).forEach(([id, n]) => { id = +id; if (id === 20 || id === 21 || !n) return; for (let i = 0; i < n; i++) slots.push(id); });
+  slots.sort((a, b) => (FLEX_ORDER.indexOf(a) - FLEX_ORDER.indexOf(b)) || a - b);
+  const used = new Set(), pick = [];
+  slots.forEach(s => {
+    let best = null;
+    players.forEach(p => { if (!used.has(p.id) && p.elig.includes(s) && (!best || p[key] > best[key])) best = p; });
+    if (best) { used.add(best.id); pick.push({ slot: s, p: best }); }
+  });
+  return pick;
+}
+
+async function run() {
+  const out = { syncedAt: new Date().toISOString(), league: LEAGUE, managers: {}, seasons: {}, missing: [] };
+  const playerNames = {};
+  for (let y = FIRST; y <= LAST; y++) {
+    const d = await season(y, 'view=mSettings&view=mTeam&view=mRoster&view=mMatchupScore&view=mDraftDetail&view=mStandings&view=mNav');
+    if (!d || !d.teams) { console.log(y, 'nicht verfügbar'); out.missing.push(y); continue; }
+    console.log(y, 'Teams', d.teams.length);
+    (d.members || []).forEach(m => { out.managers[m.id] = { first: (m.firstName || '').trim(), last: (m.lastName || '').trim().slice(0, 1) }; });
+    const st = d.settings || {};
+    const sch = st.scheduleSettings || {};
+    const slotCounts = (st.rosterSettings || {}).lineupSlotCounts || {};
+    const S = out.seasons[y] = {
+      name: st.name || '',
+      settings: {
+        teams: d.teams.length, regWeeks: sch.matchupPeriodCount, playoffTeams: sch.playoffTeamCount,
+        keepers: ((st.draftSettings || {}).keeperCount) || 0, slots: slotCounts,
+        tiebreak: sch.playoffSeedingRule || '',
+      },
+      teams: d.teams.map(t => ({
+        id: t.id, name: ((t.name || ((t.location || '') + ' ' + (t.nickname || ''))) || '').replace(/\s+/g, ' ').trim(), abbrev: t.abbrev,
+        owners: t.owners || [], owner: t.primaryOwner || (t.owners || [])[0] || null,
+        seed: t.playoffSeed, final: t.rankCalculatedFinal || t.rankFinal || null,
+        w: ((t.record || {}).overall || {}).wins, l: ((t.record || {}).overall || {}).losses, t: ((t.record || {}).overall || {}).ties,
+        pf: r2(((t.record || {}).overall || {}).pointsFor || 0), pa: r2(((t.record || {}).overall || {}).pointsAgainst || 0),
+      })),
+      games: (d.schedule || []).filter(m => m.home && m.away).map(m => [m.matchupPeriodId, m.home.teamId, m.away.teamId, r2(m.home.totalPoints || 0), r2(m.away.totalPoints || 0), m.playoffTierType || 'NONE', m.winner || '']),
+      draft: (((d.draftDetail || {}).picks) || []).map(p => [p.overallPickNumber, p.roundId, p.teamId, p.playerId, p.keeper ? 1 : 0]),
+      players: {}, season: {}, weeks: {}, events: { starts: [], benches: [] }, tx: [],
+    };
+    // Wochen-Aufstellungen
+    const lastWeek = Math.max(0, ...S.games.filter(g => g[3] || g[4]).map(g => g[0]));
+    for (let w = 1; w <= lastWeek; w++) {
+      const b = await season(y, `view=mBoxscore&view=mMatchupScore&scoringPeriodId=${w}`);
+      if (!b) continue;
+      const wk = S.weeks[w] = {};
+      (b.schedule || []).filter(m => m.matchupPeriodId === w).forEach(m => {
+        [m.home, m.away].forEach((side, i) => {
+          if (!side || !side.rosterForCurrentScoringPeriod) return;
+          const opp = i ? m.home : m.away;
+          const ps = side.rosterForCurrentScoringPeriod.entries.map(e => {
+            const pl = (e.playerPoolEntry || {}).player || {};
+            playerNames[e.playerId] = [pl.fullName || String(e.playerId), pl.defaultPositionId || 0, pl.proTeamId || 0];
+            return { id: e.playerId, slot: e.lineupSlotId, elig: pl.eligibleSlots || [], act: ACT(pl, y, w) ?? (e.playerPoolEntry || {}).appliedStatTotal ?? 0, prj: PRJ(pl, y, w) ?? 0 };
+          });
+          const starters = ps.filter(p => p.slot !== 20 && p.slot !== 21);
+          const actual = r2(starters.reduce((s, p) => s + p.act, 0));
+          const opt = bestLineup(ps, slotCounts, 'act');
+          const optimal = r2(opt.reduce((s, x) => s + x.p.act, 0));
+          const byProj = bestLineup(ps, slotCounts, 'prj');
+          const projPick = r2(byProj.reduce((s, x) => s + x.p.act, 0));
+          const projStart = r2(starters.reduce((s, p) => s + p.prj, 0));
+          // [Punkte, Optimal, Punkte der Projektions-Bestaufstellung, Projektion der eigenen Aufstellung, Gegner, Bankpunkte]
+          wk[side.teamId] = [actual, optimal, projPick, projStart, r2((opp && opp.totalPoints) || 0), r2(ps.filter(p => p.slot === 20).reduce((s, p) => s + p.act, 0))];
+          // Lucky Start: Starter weit über Projektion
+          starters.forEach(p => { if (p.prj > 0 && p.act - p.prj >= 15) S.events.starts.push([w, side.teamId, p.id, r2(p.act), r2(p.prj)]); });
+          // Bitterste Bank: Bankspieler, der den schwächsten passenden Starter ersetzt hätte
+          ps.filter(p => p.slot === 20).forEach(bp => {
+            const cand = starters.filter(s => bp.elig.includes(s.slot));
+            if (!cand.length) return;
+            const worst = cand.reduce((a, c) => c.act < a.act ? c : a);
+            if (bp.act - worst.act >= 15) S.events.benches.push([w, side.teamId, bp.id, r2(bp.act), worst.id, r2(worst.act)]);
+          });
+        });
+      });
+      // Transaktionen dieser Woche
+      const t = await season(y, `view=mTransactions2&scoringPeriodId=${w}`);
+      ((t && t.transactions) || []).filter(x => x.status === 'EXECUTED' && x.type !== 'ROSTER' && x.type !== 'FUTURE_ROSTER' && x.type !== 'DRAFT').forEach(x => {
+        const items = (x.items || []).filter(i => i.type !== 'LINEUP').map(i => [i.playerId, i.type, i.fromTeamId || 0, i.toTeamId || 0]);
+        if (items.length) S.tx.push([x.processDate || x.proposedDate || 0, x.type, x.teamId || 0, w, items]);
+      });
+    }
+    S.events.starts = S.events.starts.sort((a, b) => (b[3] - b[4]) - (a[3] - a[4])).slice(0, 40);
+    S.events.benches = S.events.benches.sort((a, b) => (b[3] - b[5]) - (a[3] - a[5])).slice(0, 40);
+    // Saisonpunkte aller gedrafteten Spieler (Draft-Bewertung, Shadow Best Ball)
+    const ids = [...new Set(S.draft.map(p => p[3]))];
+    for (let i = 0; i < ids.length; i += 100) {
+      const chunk = ids.slice(i, i + 100);
+      const filter = { players: { filterIds: { value: chunk }, limit: chunk.length } };
+      const k = await get(`${BASE}/seasons/${y}/segments/0/leagues/${LEAGUE}?view=kona_player_info&scoringPeriodId=0`, { 'X-Fantasy-Filter': JSON.stringify(filter) });
+      ((k && k.players) || []).forEach(e => {
+        const pl = e.player || {};
+        playerNames[pl.id] = playerNames[pl.id] || [pl.fullName, pl.defaultPositionId, pl.proTeamId];
+        const tot = (pl.stats || []).find(s => s.statSourceId === 0 && s.statSplitTypeId === 0 && s.seasonId === y);
+        const wkly = {};
+        (pl.stats || []).filter(s => s.statSourceId === 0 && s.statSplitTypeId === 1 && s.seasonId === y).forEach(s => { wkly[s.scoringPeriodId] = r2(s.appliedTotal || 0); });
+        S.season[pl.id] = [tot ? r2(tot.appliedTotal || 0) : null, wkly];
+      });
+    }
+    // Spielernamen nur für Spieler, die im Archiv vorkommen
+    const need = new Set(ids);
+    S.events.starts.forEach(e => need.add(e[2])); S.events.benches.forEach(e => { need.add(e[2]); need.add(e[4]); });
+    S.tx.forEach(x => x[4].forEach(i => need.add(i[0])));
+    need.forEach(id => { if (playerNames[id]) S.players[id] = playerNames[id]; });
+    console.log(y, 'Wochen', Object.keys(S.weeks).length, 'Draft', S.draft.length, 'Saisonwerte', Object.keys(S.season).length, 'Tx', S.tx.length);
+  }
+  // Aktuelle Zuordnung Manager → Hub-Team (aus der laufenden Saison)
+  const cur = await season(2026, 'view=mTeam');
+  const teamsSrc = fs.readFileSync(path.join(__dirname, '..', 'data', 'teams.js'), 'utf8');
+  const sb = {}; vm.createContext(sb); vm.runInContext(teamsSrc + '\nthis.T = LEAGUE_TEAMS;', sb);
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  out.current = {};
+  ((cur && cur.teams) || []).forEach(t => {
+    const hub = sb.T.find(h => norm(h.name) === norm(t.name || ((t.location || '') + (t.nickname || ''))));
+    (t.owners || []).forEach(o => { out.current[o] = hub ? hub.id : null; });
+  });
+  ((cur && cur.members) || []).forEach(m => { out.managers[m.id] = { first: (m.firstName || '').trim(), last: (m.lastName || '').trim().slice(0, 1) }; });
+
+  const header = `// ============================================================\n//  HISTORY_ARCHIVE — automatisch aus ESPN (scripts/sync-espn-archive.js)\n//  Abgeschlossene Foodball-Saisons ${FIRST}–${LAST}. Nicht von Hand editieren.\n//  games: [Woche, Heim-Team, Gast-Team, Heim-Pkt, Gast-Pkt, Playoff-Tier, Sieger]\n//  draft: [Pick, Runde, Team, Spieler, Keeper]\n//  weeks[w][team]: [Punkte, Optimal, Optimal-nach-Projektion (echte Pkt), Projektion eigene Aufstellung, Gegner, Bank]\n// ============================================================\n`;
+  fs.writeFileSync(OUT, header + 'const HISTORY_ARCHIVE = ' + JSON.stringify(out) + ';\n');
+  console.log('geschrieben', OUT, Math.round(fs.statSync(OUT).size / 1024) + ' KB', 'fehlend', out.missing);
+}
+run().catch(e => { console.error(e); process.exit(1); });
