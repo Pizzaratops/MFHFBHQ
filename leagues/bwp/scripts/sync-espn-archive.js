@@ -151,8 +151,10 @@ async function run() {
         if (k) break;
       }
       if (Array.isArray(k)) k = { players: k.map(p => ({ player: p })) };
+      const want = new Set(chunk);
       ((k && k.players) || []).forEach(e => {
         const pl = e.player || {};
+        if (!want.has(pl.id)) return; // ESPN ignoriert filterIds teils und liefert alle Spieler
         playerNames[pl.id] = playerNames[pl.id] || [pl.fullName, pl.defaultPositionId, pl.proTeamId];
         const tot = (pl.stats || []).find(s => s.statSourceId === 0 && s.statSplitTypeId === 0 && s.seasonId === y);
         const wkly = {};
