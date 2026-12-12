@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-12T21:56:18.522Z",
+  "updated": "2026-12-12T22:37:50.433Z",
   "players": {
     "Alex Morales": ["ORL","Day-To-Day","GTD","2026-12-13","Thumb",0,"2026-12-11"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -18,6 +18,7 @@ const NBA_INJURIES = {
     "Charles Bassey": ["GS","Day-To-Day","GTD","2026-12-12","Quadriceps",0,"2026-12-11"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
+    "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-13","Lower Leg",0,"2026-12-12"],
     "Craig Porter Jr.": ["CLE","Day-To-Day","GTD","2026-12-12","Illness",0,"2026-12-11"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-12","Calf",0,"2026-12-12"],
     "De'Aaron Fox": ["SA","Day-To-Day","GTD","2026-12-13","Hamstring",0,"2026-12-12"],
@@ -46,6 +47,7 @@ const NBA_INJURIES = {
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-14","Foot",0,"2026-12-11"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
+    "Jordan Poole": ["BKN","Day-To-Day","GTD","2026-12-13","Not Injury Related",0,"2026-12-12"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-16","Ankle",0,"2026-12-05"],
     "Jrue Holiday": ["POR","Out","OUT","2026-12-15","Shoulder",0,"2026-12-12"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
@@ -96,6 +98,7 @@ const NBA_INJURIES = {
     "Trey Murphy III": ["BKN","Day-To-Day","GTD","2026-12-13","Undisclosed",0,"2026-12-12"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
+    "Tyrese Haliburton": ["IND","Day-To-Day","GTD","2026-12-13","Calf",0,"2026-12-12"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-13","Toe",0,"2026-12-11"],
     "Zach LaVine": ["SAC","Out","OUT","2026-12-16","Knee",0,"2026-12-02"]
