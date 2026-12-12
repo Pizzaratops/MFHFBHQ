@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-12T06:03:23.599Z",
+  "generatedAt": "2026-12-12T08:03:28.519Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1254,7 +1254,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.8,
           "last3AvgPoints": 16.6,
-          "projPoints": 15.7
+          "projPoints": 15.8
         },
         {
           "name": "Brevyn Spann-Ford",
@@ -1375,7 +1375,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.6,
           "last3AvgPoints": 6,
-          "projPoints": 5.7
+          "projPoints": 5.8
         },
         {
           "name": "Sam Roush",
@@ -2602,7 +2602,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.7,
           "last3AvgPoints": 4.7,
-          "projPoints": 2.4
+          "projPoints": 2.5
         },
         {
           "name": "Eli Raridon",
@@ -2668,7 +2668,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16,
           "last3AvgPoints": 22.7,
-          "projPoints": 14.9
+          "projPoints": 15
         },
         {
           "name": "Rhamondre Stevenson",
@@ -4129,7 +4129,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.8,
           "last3AvgPoints": 16.6,
-          "projPoints": 15.7
+          "projPoints": 15.8
         },
         {
           "name": "George Holani",
