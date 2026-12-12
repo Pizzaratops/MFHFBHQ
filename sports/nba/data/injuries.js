@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-12T20:01:00.110Z",
+  "updated": "2026-12-12T21:00:24.826Z",
   "players": {
     "Alex Morales": ["ORL","Day-To-Day","GTD","2026-12-13","Thumb",0,"2026-12-11"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -58,6 +58,7 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-14","Groin",0,"2026-12-11"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-14","Thumb",0,"2026-12-12"],
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-14","Ankle",0,"2026-12-11"],
+    "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-13","Illness",0,"2026-12-12"],
     "Luguentz Dort": ["ATL","Out","OUT","2026-12-17","Shoulder",0,"2026-12-07"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-14","Calf",0,"2026-12-11"],
     "Luke Kennard": ["PHX","Day-To-Day","GTD","2026-12-12","Back",0,"2026-12-12"],
@@ -73,6 +74,7 @@ const NBA_INJURIES = {
     "Noah Penda": ["ORL","Out","OUT","2026-12-14","Hamstring",0,"2026-12-05"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norchad Omier": ["CLE","Out","OUT","2027-01-13","Foot",0,"2026-12-01"],
+    "Norman Powell": ["CHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-12"],
     "OG Anunoby": ["NY","Day-To-Day","GTD","2026-12-12","Hamstring",0,"2026-12-11"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
     "Paul Reed": ["DET","Day-To-Day","GTD","2026-12-13","Ankle",0,"2026-12-11"],
