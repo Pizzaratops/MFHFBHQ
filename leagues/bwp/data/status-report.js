@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-12T02:03:32.473Z",
+  "generatedAt": "2026-12-12T04:03:19.508Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -115,7 +115,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.6,
           "last3AvgPoints": 10.2,
-          "projPoints": 16.6
+          "projPoints": 16.7
         },
         {
           "name": "Drake Maye",
@@ -568,7 +568,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 12.8,
-          "projPoints": 14.1
+          "projPoints": 14
         }
       ],
       "flaggedCount": 0
@@ -2967,7 +2967,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.1,
           "last3AvgPoints": 13.7,
-          "projPoints": 15.3
+          "projPoints": 15.4
         },
         {
           "name": "Ashton Jeanty",
@@ -3155,7 +3155,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.6,
           "last3AvgPoints": 10.2,
-          "projPoints": 16.6
+          "projPoints": 16.7
         },
         {
           "name": "Isaiah Likely",
@@ -3188,7 +3188,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 9.6,
-          "projPoints": 16.6
+          "projPoints": 16.5
         },
         {
           "name": "Stefon Diggs",
@@ -3509,7 +3509,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 13.2,
-          "projPoints": 15.3
+          "projPoints": 15.4
         },
         {
           "name": "Alec Pierce",
