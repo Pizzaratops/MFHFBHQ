@@ -2,22 +2,22 @@
   "league": "ncaab",
   "date": "2026-12-11",
   "games": [
+    "Tennessee Volunteers @ Purdue Boilermakers (10:57 - 2nd)",
+    "North Carolina Central Eagles 67 @ Drake Bulldogs 85 (Final)",
+    "Wyoming Cowboys @ Colorado State Rams (10:04 - 2nd)",
+    "Grand Canyon Lopes @ Memphis Tigers (11:02 - 2nd)",
+    "Wichita State Shockers @ Kansas State Wildcats (Halftime)",
     "Brescia Bearcats 62 @ Evansville Purple Aces 105 (Final)",
     "Denver Pioneers 81 @ UTSA Roadrunners 73 (Final)",
-    "UNC Greensboro Spartans @ NC State Wolfpack (12/11 - 7:00 PM EST)",
-    "Army Black Knights @ Columbia Lions (12/11 - 7:00 PM EST)",
-    "North Carolina Central Eagles @ Drake Bulldogs (12/11 - 7:30 PM EST)",
-    "Tennessee Volunteers @ Purdue Boilermakers (12/11 - 8:00 PM EST)",
-    "Wyoming Cowboys @ Colorado State Rams (12/11 - 8:00 PM EST)",
-    "Grand Canyon Lopes @ Memphis Tigers (12/11 - 8:00 PM EST)",
-    "Wichita State Shockers @ Kansas State Wildcats (12/11 - 8:30 PM EST)",
+    "UNC Greensboro Spartans 49 @ NC State Wolfpack 80 (Final)",
+    "Army Black Knights 82 @ Columbia Lions 88 (Final)",
     "Lamar Cardinals @ Oregon State Beavers (12/11 - 9:30 PM EST)",
     "Prairie View A&M Panthers @ San Diego Toreros (12/11 - 9:30 PM EST)",
     "Northern Iowa Panthers @ UC Irvine Anteaters (12/11 - 10:00 PM EST)",
     "Montana State Bobcats @ San Diego State Aztecs (12/11 - 10:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 51.4,
-    "ft": 75
+    "fg": 53.4,
+    "ft": 73
   }
 }
