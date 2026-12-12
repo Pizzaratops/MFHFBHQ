@@ -2,8 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-11",
   "games": [
-    "Northern Iowa Panthers @ UC Irvine Anteaters (0:34 - 2nd)",
-    "Montana State Bobcats 60 @ San Diego State Aztecs 81 (Final)",
     "Tennessee Volunteers 63 @ Purdue Boilermakers 90 (Final)",
     "Brescia Bearcats 62 @ Evansville Purple Aces 105 (Final)",
     "Denver Pioneers 81 @ UTSA Roadrunners 73 (Final)",
@@ -14,10 +12,12 @@
     "Grand Canyon Lopes 84 @ Memphis Tigers 78 (Final/OT)",
     "Wichita State Shockers 69 @ Kansas State Wildcats 75 (Final)",
     "Lamar Cardinals 90 @ Oregon State Beavers 117 (Final)",
-    "Prairie View A&M Panthers 66 @ San Diego Toreros 87 (Final)"
+    "Prairie View A&M Panthers 66 @ San Diego Toreros 87 (Final)",
+    "Northern Iowa Panthers 79 @ UC Irvine Anteaters 89 (Final)",
+    "Montana State Bobcats 60 @ San Diego State Aztecs 81 (Final)"
   ],
   "leagueAvg": {
-    "fg": 50.4,
-    "ft": 73.5
+    "fg": 50.3,
+    "ft": 74.1
   }
 }
