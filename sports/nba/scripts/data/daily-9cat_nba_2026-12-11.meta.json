@@ -1,0 +1,11 @@
+{
+  "league": "nba",
+  "date": "2026-12-11",
+  "games": [
+    "San Antonio Spurs 84 @ Boston Celtics 94 (Final)"
+  ],
+  "leagueAvg": {
+    "fg": 37.5,
+    "ft": 71.4
+  }
+}
