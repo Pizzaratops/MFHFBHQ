@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-12T16:03:21.847Z",
+  "generatedAt": "2026-12-12T18:03:23.718Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -735,7 +735,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.6
+          "projPoints": 17.7
         },
         {
           "name": "Brock Bowers",
@@ -1000,7 +1000,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.6
+          "projPoints": 17.7
         },
         {
           "name": "Blake Corum",
@@ -1420,6 +1420,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 4.9,
           "last3AvgPoints": 12.1,
           "projPoints": 10.6
+        },
+        {
+          "name": "Ameer Abdullah",
+          "pos": "RB",
+          "nfl": "JAX",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 7.9,
+          "last3AvgPoints": 7.7,
+          "projPoints": 3.2
         },
         {
           "name": "Hunter Henry",
@@ -1949,7 +1960,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.4,
           "last3AvgPoints": 11,
-          "projPoints": 6.7
+          "projPoints": 6.8
         },
         {
           "name": "Jeremiyah Love",
@@ -2591,7 +2602,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 2.9,
-          "projPoints": 9.6
+          "projPoints": 9.7
         },
         {
           "name": "Eli Stowers",
@@ -3686,7 +3697,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 2.9,
-          "projPoints": 9.6
+          "projPoints": 9.7
         },
         {
           "name": "Chris Boswell",
@@ -3741,7 +3752,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.7,
           "last3AvgPoints": 9.1,
-          "projPoints": 12
+          "projPoints": 12.1
         },
         {
           "name": "Chris Olave",
@@ -3897,7 +3908,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 8.5,
-          "projPoints": 17.6
+          "projPoints": 17.7
         },
         {
           "name": "Blake Corum",
@@ -4007,7 +4018,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.4,
           "last3AvgPoints": 11,
-          "projPoints": 6.7
+          "projPoints": 6.8
         },
         {
           "name": "De'Zhaun Stribling",
@@ -4051,7 +4062,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.7,
           "last3AvgPoints": 9.1,
-          "projPoints": 12
+          "projPoints": 12.1
         },
         {
           "name": "Rachaad White",
@@ -4316,7 +4327,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 6.1
+          "projPoints": 6.2
         },
         {
           "name": "Malik Willis",
