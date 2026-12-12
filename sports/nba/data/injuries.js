@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-11T23:51:19.252Z",
+  "updated": "2026-12-12T00:01:09.369Z",
   "players": {
     "Alex Morales": ["ORL","Day-To-Day","GTD","2026-12-12","Thumb",0,"2026-12-11"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -39,7 +39,7 @@ const NBA_INJURIES = {
     "Javonte Green": ["DET","Day-To-Day","GTD","2026-12-13","Groin",0,"2026-12-11"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-13","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
-    "Jaylen Clark": ["MIN","Out","GTD","2026-12-12","Hamstring",0,"2026-12-10"],
+    "Jaylen Clark": ["MIN","Out","GTD","2026-12-12","Hamstring",0,"2026-12-11"],
     "Jaylin Williams": ["OKC","Out","GTD","2026-12-13","Back",0,"2026-12-10"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Day-To-Day","GTD","2026-12-12","Knee",0,"2026-12-11"],
