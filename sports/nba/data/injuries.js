@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-12T15:01:10.617Z",
+  "updated": "2026-12-12T18:01:04.323Z",
   "players": {
     "Alex Morales": ["ORL","Day-To-Day","GTD","2026-12-13","Thumb",0,"2026-12-11"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -23,9 +23,10 @@ const NBA_INJURIES = {
     "De'Aaron Fox": ["SA","Day-To-Day","GTD","2026-12-13","Hamstring",0,"2026-12-12"],
     "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-12","Back",0,"2026-12-11"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
+    "Deandre Ayton": ["WSH","Day-To-Day","GTD","2026-12-12","Achilles",0,"2026-12-12"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
-    "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-12","Neck",0,"2026-12-11"],
+    "Draymond Green": ["GS","Out","OUT","2026-12-14","Shoulder",0,"2026-12-12"],
     "Felix Okpara": ["WSH","Suspension","OUT","2026-12-12","Suspension",0,"2026-11-29"],
     "Gary Trent Jr.": ["MIL","Day-To-Day","GTD","2026-12-12","Groin",0,"2026-12-11"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
@@ -52,7 +53,7 @@ const NBA_INJURIES = {
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Jusuf Nurkic": ["UTAH","Day-To-Day","GTD","2026-12-12","Illness",0,"2026-12-12"],
     "Karlo Matkovic": ["NO","Out","GTD","2026-12-13","Achilles",0,"2026-12-10"],
-    "Kawhi Leonard": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-11"],
+    "Kawhi Leonard": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-12"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-18","Hamstring",0,"2026-12-10"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
@@ -76,7 +77,7 @@ const NBA_INJURIES = {
     "OG Anunoby": ["NY","Day-To-Day","GTD","2026-12-12","Hamstring",0,"2026-12-11"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
     "Paul Reed": ["DET","Day-To-Day","GTD","2026-12-13","Ankle",0,"2026-12-11"],
-    "Pelle Larsson": ["MIA","Day-To-Day","GTD","2026-12-12","Ankle",0,"2026-12-11"],
+    "Pelle Larsson": ["MIA","Day-To-Day","OUT","2026-12-14","Ankle",0,"2026-12-11"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-14","Knee",0,"2026-11-26"],
