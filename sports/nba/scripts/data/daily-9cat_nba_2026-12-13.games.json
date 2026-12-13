@@ -714,9 +714,9 @@
     },
     {
       "id": "401910099",
-      "line": "Toronto Raptors @ Oklahoma City Thunder (4:16 - 4th)",
+      "line": "Toronto Raptors @ Oklahoma City Thunder (30.6 - 4th)",
       "completed": false,
-      "statusText": "4:16 - 4th",
+      "statusText": "30.6 - 4th",
       "away": {
         "abbr": "TOR",
         "name": "Toronto Raptors",
@@ -732,9 +732,9 @@
     },
     {
       "id": "401910100",
-      "line": "Detroit Pistons @ Indiana Pacers (8:42 - 2nd)",
+      "line": "Detroit Pistons @ Indiana Pacers (2:22 - 2nd)",
       "completed": false,
-      "statusText": "8:42 - 2nd",
+      "statusText": "2:22 - 2nd",
       "away": {
         "abbr": "DET",
         "name": "Detroit Pistons",
