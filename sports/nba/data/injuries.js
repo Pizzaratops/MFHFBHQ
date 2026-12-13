@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-13T02:44:27.804Z",
+  "updated": "2026-12-13T03:01:08.999Z",
   "players": {
     "Alex Morales": ["ORL","Out","OUT","2026-12-14","Thumb",0,"2026-12-12"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -44,7 +44,6 @@ const NBA_INJURIES = {
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-14","Foot",0,"2026-12-11"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
-    "Jordan Poole": ["BKN","Day-To-Day","GTD","2026-12-13","Not Injury Related",0,"2026-12-12"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-16","Ankle",0,"2026-12-05"],
     "Jrue Holiday": ["POR","Out","OUT","2026-12-15","Shoulder",0,"2026-12-12"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
@@ -88,7 +87,6 @@ const NBA_INJURIES = {
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","GTD","2026-12-13","Calf",0,"2026-12-12"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
-    "Trey Murphy III": ["BKN","Day-To-Day","GTD","2026-12-13","Undisclosed",0,"2026-12-12"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-14","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyrese Haliburton": ["IND","Day-To-Day","GTD","2026-12-13","Calf",0,"2026-12-12"],

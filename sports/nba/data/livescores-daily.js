@@ -8169,7 +8169,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-12": {
-      games: ["Milwaukee Bucks 103 @ Memphis Grizzlies 136 (Final)","Charlotte Hornets 96 @ Washington Wizards 90 (Final)","Orlando Magic @ Philadelphia 76ers (10:05 - 4th)","Golden State Warriors @ Cleveland Cavaliers (4:42 - 3rd)","New York Knicks @ Miami Heat (Halftime)","Minnesota Timberwolves @ Phoenix Suns (8:27 - 2nd)","Denver Nuggets @ Utah Jazz (10:15 - 1st)","Atlanta Hawks @ Portland Trail Blazers (12/12 - 10:00 PM EST)"],
+      games: ["Milwaukee Bucks 103 @ Memphis Grizzlies 136 (Final)","Charlotte Hornets 96 @ Washington Wizards 90 (Final)","Orlando Magic @ Philadelphia 76ers (3:45 - 4th)","Golden State Warriors @ Cleveland Cavaliers (10:52 - 4th)","New York Knicks @ Miami Heat (10:42 - 3rd)","Minnesota Timberwolves @ Phoenix Suns (1:23 - 2nd)","Denver Nuggets @ Utah Jazz (3:29 - 1st)","Atlanta Hawks @ Portland Trail Blazers (12/12 - 10:00 PM EST)"],
       leagueAvg: { fg: 44.7, ft: 81.8 },
       players: [
         { rank: 1, name: "Brandon Miller", team: "CHA", min: 36, pts: 25, reb: 9, ast: 1, stl: 1, blk: 2, to: 1, tpm: 4, fgPct: 52.9, ftPct: 100, composite: 9.42, zScores: { pts: 2.262, reb: 1.391, ast: -0.594, stl: 0.24, blk: 1.811, tpm: 1.784, fgImpact: 1.045, ftImpact: 1.184, to: 0.305 } },

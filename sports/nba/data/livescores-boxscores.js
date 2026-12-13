@@ -2957,9 +2957,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910092",
-      line: "Orlando Magic @ Philadelphia 76ers (10:05 - 4th)",
+      line: "Orlando Magic @ Philadelphia 76ers (3:45 - 4th)",
       completed: false,
-      statusText: "10:05 - 4th",
+      statusText: "3:45 - 4th",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -2975,9 +2975,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910093",
-      line: "Golden State Warriors @ Cleveland Cavaliers (4:42 - 3rd)",
+      line: "Golden State Warriors @ Cleveland Cavaliers (10:52 - 4th)",
       completed: false,
-      statusText: "4:42 - 3rd",
+      statusText: "10:52 - 4th",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
@@ -2993,9 +2993,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910094",
-      line: "New York Knicks @ Miami Heat (Halftime)",
+      line: "New York Knicks @ Miami Heat (10:42 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "10:42 - 3rd",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -3011,9 +3011,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910095",
-      line: "Minnesota Timberwolves @ Phoenix Suns (8:27 - 2nd)",
+      line: "Minnesota Timberwolves @ Phoenix Suns (1:23 - 2nd)",
       completed: false,
-      statusText: "8:27 - 2nd",
+      statusText: "1:23 - 2nd",
       away: {
         abbr: "MIN", name: "Minnesota Timberwolves", score: null,
         players: [
@@ -3029,9 +3029,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910096",
-      line: "Denver Nuggets @ Utah Jazz (10:15 - 1st)",
+      line: "Denver Nuggets @ Utah Jazz (3:29 - 1st)",
       completed: false,
-      statusText: "10:15 - 1st",
+      statusText: "3:29 - 1st",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
