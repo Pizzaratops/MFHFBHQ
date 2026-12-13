@@ -2922,9 +2922,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910091",
-      line: "Charlotte Hornets @ Washington Wizards (8:30 - 4th)",
+      line: "Charlotte Hornets @ Washington Wizards (4:17 - 4th)",
       completed: false,
-      statusText: "8:30 - 4th",
+      statusText: "4:17 - 4th",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
@@ -2940,9 +2940,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910092",
-      line: "Orlando Magic @ Philadelphia 76ers (10:55 - 3rd)",
+      line: "Orlando Magic @ Philadelphia 76ers (9:26 - 3rd)",
       completed: false,
-      statusText: "10:55 - 3rd",
+      statusText: "9:26 - 3rd",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -2958,9 +2958,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910093",
-      line: "Golden State Warriors @ Cleveland Cavaliers (7:08 - 2nd)",
+      line: "Golden State Warriors @ Cleveland Cavaliers (52.1 - 2nd)",
       completed: false,
-      statusText: "7:08 - 2nd",
+      statusText: "52.1 - 2nd",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
@@ -2976,9 +2976,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910094",
-      line: "New York Knicks @ Miami Heat (4:12 - 1st)",
+      line: "New York Knicks @ Miami Heat (End of 1st)",
       completed: false,
-      statusText: "4:12 - 1st",
+      statusText: "End of 1st",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -2994,9 +2994,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910095",
-      line: "Minnesota Timberwolves @ Phoenix Suns (12/12 - 9:00 PM EST)",
+      line: "Minnesota Timberwolves @ Phoenix Suns (10:16 - 1st)",
       completed: false,
-      statusText: "12/12 - 9:00 PM EST",
+      statusText: "10:16 - 1st",
       away: {
         abbr: "MIN", name: "Minnesota Timberwolves", score: null,
         players: [

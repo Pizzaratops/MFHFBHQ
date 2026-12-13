@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-13T01:56:05.863Z",
+  "updated": "2026-12-13T02:13:30.686Z",
   "players": {
     "Alex Morales": ["ORL","Out","OUT","2026-12-14","Thumb",0,"2026-12-12"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -18,7 +18,7 @@ const NBA_INJURIES = {
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-13","Lower Leg",0,"2026-12-12"],
-    "Damian Lillard": ["POR","Out","GTD","2026-12-12","Calf",0,"2026-12-12"],
+    "Damian Lillard": ["POR","Out","OUT","2026-12-15","Calf",0,"2026-12-13"],
     "De'Aaron Fox": ["SA","Out","OUT","2026-12-15","Hamstring",0,"2026-12-12"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
