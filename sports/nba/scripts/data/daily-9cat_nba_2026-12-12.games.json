@@ -774,9 +774,9 @@
     },
     {
       "id": "401910091",
-      "line": "Charlotte Hornets @ Washington Wizards (5:46 - 1st)",
+      "line": "Charlotte Hornets @ Washington Wizards (3:39 - 2nd)",
       "completed": false,
-      "statusText": "5:46 - 1st",
+      "statusText": "3:39 - 2nd",
       "away": {
         "abbr": "CHA",
         "name": "Charlotte Hornets",
@@ -792,9 +792,9 @@
     },
     {
       "id": "401910092",
-      "line": "Orlando Magic @ Philadelphia 76ers (12/12 - 7:30 PM EST)",
+      "line": "Orlando Magic @ Philadelphia 76ers (2:18 - 1st)",
       "completed": false,
-      "statusText": "12/12 - 7:30 PM EST",
+      "statusText": "2:18 - 1st",
       "away": {
         "abbr": "ORL",
         "name": "Orlando Magic",
