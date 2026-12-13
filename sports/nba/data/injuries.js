@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-13T19:01:02.138Z",
+  "updated": "2026-12-13T19:51:39.474Z",
   "players": {
     "Alex Morales": ["ORL","Out","OUT","2026-12-14","Thumb",0,"2026-12-12"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -17,7 +17,7 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
-    "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-13","Lower Leg",0,"2026-12-12"],
+    "Collin Murray-Boyles": ["TOR","Out","OUT","2026-12-14","Lower Leg",0,"2026-12-13"],
     "Damian Lillard": ["POR","Out","OUT","2026-12-15","Calf",0,"2026-12-13"],
     "De'Aaron Fox": ["SA","Out","OUT","2026-12-15","Hamstring",0,"2026-12-12"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
@@ -30,6 +30,7 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Grant Nelson": ["BKN","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
+    "Isaiah Hartenstein": ["OKC","Out","OUT","2026-12-16","Back",0,"2026-12-13"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
     "Jalen Johnson": ["ATL","Day-To-Day","GTD","2026-12-14","Ankle",0,"2026-12-13"],
