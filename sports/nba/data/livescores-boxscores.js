@@ -2738,8 +2738,8 @@ const LIVESCORES_BOXSCORES = {
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: 96,
         players: [
-          { name: "Moussa Diabate", min: 30, pts: 11, reb: 10, ast: 1, stl: 2, blk: 1, to: 1, tpm: 0, fgm: 5, fga: 8, ftm: 1, fta: 2, composite: 2.99, zScores: { pts: 0.127, reb: 1.83, ast: -0.572, stl: 1.259, blk: 0.746, tpm: -0.757, fgImpact: 0.862, ftImpact: -0.722, to: 0.218 } },
-          { name: "Brandon Miller", min: 36, pts: 25, reb: 9, ast: 1, stl: 1, blk: 2, to: 1, tpm: 4, fgm: 9, fga: 17, ftm: 3, fta: 3, composite: 8.75, zScores: { pts: 1.774, reb: 1.539, ast: -0.572, stl: 0.248, blk: 2.143, tpm: 1.639, fgImpact: 0.693, ftImpact: 1.064, to: 0.218 } },
+          { name: "Moussa Diabate", min: 30, pts: 11, reb: 10, ast: 1, stl: 2, blk: 1, to: 1, tpm: 0, fgm: 5, fga: 8, ftm: 1, fta: 2, composite: 2.99, zScores: { pts: 0.127, reb: 1.83, ast: -0.572, stl: 1.259, blk: 0.746, tpm: -0.757, fgImpact: 0.861, ftImpact: -0.722, to: 0.218 } },
+          { name: "Brandon Miller", min: 36, pts: 25, reb: 9, ast: 1, stl: 1, blk: 2, to: 1, tpm: 4, fgm: 9, fga: 17, ftm: 3, fta: 3, composite: 8.74, zScores: { pts: 1.774, reb: 1.539, ast: -0.572, stl: 0.248, blk: 2.143, tpm: 1.639, fgImpact: 0.693, ftImpact: 1.064, to: 0.218 } },
           { name: "Naz Reid", min: 32, pts: 8, reb: 14, ast: 1, stl: 2, blk: 0, to: 5, tpm: 2, fgm: 2, fga: 10, ftm: 2, fta: 2, composite: -0.88, zScores: { pts: -0.226, reb: 2.993, ast: -0.572, stl: 1.259, blk: -0.65, tpm: 0.441, fgImpact: -1.899, ftImpact: 0.709, to: -2.935 } },
           { name: "Grayson Allen", min: 27, pts: 10, reb: 5, ast: 1, stl: 0, blk: 1, to: 1, tpm: 2, fgm: 3, fga: 10, ftm: 2, fta: 3, composite: -1.11, zScores: { pts: 0.01, reb: 0.375, ast: -0.572, stl: -0.763, blk: 0.746, tpm: 0.441, fgImpact: -1.199, ftImpact: -0.368, to: 0.218 } },
           { name: "Coby White", min: 33, pts: 16, reb: 2, ast: 8, stl: 2, blk: 1, to: 3, tpm: 2, fgm: 6, fga: 20, ftm: 2, fta: 2, composite: 1.93, zScores: { pts: 0.715, reb: -0.498, ast: 2.31, stl: 1.259, blk: 0.746, tpm: 0.441, fgImpact: -2.398, ftImpact: 0.709, to: -1.359 } },
@@ -2776,8 +2776,8 @@ const LIVESCORES_BOXSCORES = {
           { name: "Franz Wagner", min: 18, pts: 18, reb: 2, ast: 6, stl: 1, blk: 0, to: 2, tpm: 0, fgm: 7, fga: 11, ftm: 4, fta: 4, composite: 2.9, zScores: { pts: 0.951, reb: -0.498, ast: 1.486, stl: 0.248, blk: -0.65, tpm: -0.757, fgImpact: 1.272, ftImpact: 1.419, to: -0.57 } },
           { name: "Wendell Carter Jr.", min: 31, pts: 6, reb: 10, ast: 1, stl: 0, blk: 1, to: 1, tpm: 0, fgm: 2, fga: 4, ftm: 2, fta: 3, composite: -0.05, zScores: { pts: -0.461, reb: 1.83, ast: -0.572, stl: -0.763, blk: 0.746, tpm: -0.757, fgImpact: 0.081, ftImpact: -0.368, to: 0.218 } },
           { name: "Goga Bitadze", min: 28, pts: 6, reb: 11, ast: 2, stl: 1, blk: 2, to: 2, tpm: 0, fgm: 3, fga: 6, ftm: 0, fta: 0, composite: 2.68, zScores: { pts: -0.461, reb: 2.121, ast: -0.161, stl: 0.248, blk: 2.143, tpm: -0.757, fgImpact: 0.121, ftImpact: 0, to: -0.57 } },
-          { name: "Desmond Bane", min: 36, pts: 20, reb: 4, ast: 4, stl: 1, blk: 1, to: 3, tpm: 4, fgm: 5, fga: 9, ftm: 6, fta: 7, composite: 4.79, zScores: { pts: 1.186, reb: 0.084, ast: 0.663, stl: 0.248, blk: 0.746, tpm: 1.639, fgImpact: 0.532, ftImpact: 1.051, to: -1.359 } },
-          { name: "Jalen Suggs", min: 27, pts: 22, reb: 5, ast: 4, stl: 1, blk: 1, to: 4, tpm: 5, fgm: 8, fga: 19, ftm: 1, fta: 2, composite: 2.15, zScores: { pts: 1.421, reb: 0.375, ast: 0.663, stl: 0.248, blk: 0.746, tpm: 2.238, fgImpact: -0.668, ftImpact: -0.722, to: -2.147 } },
+          { name: "Desmond Bane", min: 36, pts: 20, reb: 4, ast: 4, stl: 1, blk: 1, to: 3, tpm: 4, fgm: 5, fga: 9, ftm: 6, fta: 7, composite: 4.79, zScores: { pts: 1.186, reb: 0.084, ast: 0.663, stl: 0.248, blk: 0.746, tpm: 1.639, fgImpact: 0.531, ftImpact: 1.051, to: -1.359 } },
+          { name: "Jalen Suggs", min: 27, pts: 22, reb: 5, ast: 4, stl: 1, blk: 1, to: 4, tpm: 5, fgm: 8, fga: 19, ftm: 1, fta: 2, composite: 2.16, zScores: { pts: 1.421, reb: 0.375, ast: 0.663, stl: 0.248, blk: 0.746, tpm: 2.238, fgImpact: -0.668, ftImpact: -0.722, to: -2.147 } },
           { name: "Jamal Cain", min: 2, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -4.39, zScores: { pts: -1.167, reb: -1.08, ast: -0.984, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: 0, ftImpact: 0, to: 1.007 } },
           { name: "Tristan da Silva", min: 32, pts: 15, reb: 3, ast: 2, stl: 1, blk: 0, to: 1, tpm: 5, fgm: 5, fga: 12, ftm: 0, fta: 0, composite: 1.83, zScores: { pts: 0.598, reb: -0.207, ast: -0.161, stl: 0.248, blk: -0.65, tpm: 2.238, fgImpact: -0.458, ftImpact: 0, to: 0.218 } },
           { name: "Nikola Vucevic", min: 11, pts: 0, reb: 5, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 3, ftm: 0, fta: 0, composite: -3.52, zScores: { pts: -1.167, reb: 0.375, ast: -0.572, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: -0.99, ftImpact: 0, to: 1.007 } },
@@ -2814,7 +2814,7 @@ const LIVESCORES_BOXSCORES = {
         abbr: "GS", name: "Golden State Warriors", score: 116,
         players: [
           { name: "Gui Santos", min: 25, pts: 6, reb: 1, ast: 4, stl: 0, blk: 0, to: 2, tpm: 0, fgm: 1, fga: 6, ftm: 4, fta: 6, composite: -5.34, zScores: { pts: -0.461, reb: -0.789, ast: 0.663, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: -1.28, ftImpact: -0.736, to: -0.57 } },
-          { name: "Yaxel Lendeborg", min: 36, pts: 27, reb: 7, ast: 9, stl: 2, blk: 2, to: 3, tpm: 3, fgm: 12, fga: 20, ftm: 0, fta: 0, composite: 10.57, zScores: { pts: 2.009, reb: 0.957, ast: 2.722, stl: 1.259, blk: 2.143, tpm: 1.04, fgImpact: 1.804, ftImpact: 0, to: -1.359 } },
+          { name: "Yaxel Lendeborg", min: 36, pts: 27, reb: 7, ast: 9, stl: 2, blk: 2, to: 3, tpm: 3, fgm: 12, fga: 20, ftm: 0, fta: 0, composite: 10.57, zScores: { pts: 2.009, reb: 0.957, ast: 2.722, stl: 1.259, blk: 2.143, tpm: 1.04, fgImpact: 1.803, ftImpact: 0, to: -1.359 } },
           { name: "Charles Bassey", min: 24, pts: 12, reb: 7, ast: 3, stl: 1, blk: 1, to: 2, tpm: 0, fgm: 4, fga: 5, ftm: 4, fta: 6, composite: 1.54, zScores: { pts: 0.245, reb: 0.957, ast: 0.251, stl: 0.248, blk: 0.746, tpm: -0.757, fgImpact: 1.151, ftImpact: -0.736, to: -0.57 } },
           { name: "Stephen Curry", min: 30, pts: 24, reb: 4, ast: 2, stl: 0, blk: 0, to: 2, tpm: 3, fgm: 9, fga: 16, ftm: 3, fta: 3, composite: 2.72, zScores: { pts: 1.656, reb: 0.084, ast: -0.161, stl: -0.763, blk: -0.65, tpm: 1.04, fgImpact: 1.023, ftImpact: 1.064, to: -0.57 } },
           { name: "Brandin Podziemski", min: 37, pts: 24, reb: 6, ast: 6, stl: 1, blk: 0, to: 1, tpm: 4, fgm: 8, fga: 10, ftm: 4, fta: 4, composite: 8.99, zScores: { pts: 1.656, reb: 0.666, ast: 1.486, stl: 0.248, blk: -0.65, tpm: 1.639, fgImpact: 2.302, ftImpact: 1.419, to: 0.218 } },
@@ -2832,7 +2832,7 @@ const LIVESCORES_BOXSCORES = {
           { name: "Jarrett Allen", min: 24, pts: 4, reb: 3, ast: 0, stl: 0, blk: 0, to: 1, tpm: 0, fgm: 2, fga: 3, ftm: 0, fta: 0, composite: -3.43, zScores: { pts: -0.696, reb: -0.207, ast: -0.984, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: 0.411, ftImpact: 0, to: 0.218 } },
           { name: "Evan Mobley", min: 36, pts: 25, reb: 10, ast: 4, stl: 2, blk: 0, to: 2, tpm: 1, fgm: 11, fga: 16, ftm: 2, fta: 8, composite: 0.82, zScores: { pts: 1.774, reb: 1.83, ast: 0.663, stl: 1.259, blk: -0.65, tpm: -0.158, fgImpact: 2.423, ftImpact: -5.753, to: -0.57 } },
           { name: "James Harden", min: 37, pts: 16, reb: 3, ast: 9, stl: 2, blk: 0, to: 2, tpm: 3, fgm: 4, fga: 10, ftm: 5, fta: 5, composite: 5.58, zScores: { pts: 0.715, reb: -0.207, ast: 2.722, stl: 1.259, blk: -0.65, tpm: 1.04, fgImpact: -0.499, ftImpact: 1.773, to: -0.57 } },
-          { name: "Donovan Mitchell", min: 37, pts: 38, reb: 4, ast: 4, stl: 1, blk: 0, to: 4, tpm: 6, fgm: 15, fga: 25, ftm: 2, fta: 3, composite: 6.23, zScores: { pts: 3.303, reb: 0.084, ast: 0.663, stl: 0.248, blk: -0.65, tpm: 2.838, fgImpact: 2.255, ftImpact: -0.368, to: -2.147 } },
+          { name: "Donovan Mitchell", min: 37, pts: 38, reb: 4, ast: 4, stl: 1, blk: 0, to: 4, tpm: 6, fgm: 15, fga: 25, ftm: 2, fta: 3, composite: 6.23, zScores: { pts: 3.303, reb: 0.084, ast: 0.663, stl: 0.248, blk: -0.65, tpm: 2.838, fgImpact: 2.254, ftImpact: -0.368, to: -2.147 } },
           { name: "Meleek Thomas", min: 21, pts: 6, reb: 3, ast: 2, stl: 1, blk: 0, to: 0, tpm: 0, fgm: 3, fga: 8, ftm: 0, fta: 0, composite: -1.52, zScores: { pts: -0.461, reb: -0.207, ast: -0.161, stl: 0.248, blk: -0.65, tpm: -0.757, fgImpact: -0.539, ftImpact: 0, to: 1.007 } },
           { name: "Norchad Omier", min: 15, pts: 2, reb: 5, ast: 2, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 1, fga: 4, ftm: 0, fta: 0, composite: -2.28, zScores: { pts: -0.931, reb: 0.375, ast: -0.161, stl: 0.248, blk: -0.65, tpm: -0.757, fgImpact: -0.62, ftImpact: 0, to: 0.218 } },
           { name: "Sam Merrill", min: 28, pts: 6, reb: 4, ast: 2, stl: 4, blk: 2, to: 2, tpm: 0, fgm: 2, fga: 7, ftm: 2, fta: 2, composite: 3.36, zScores: { pts: -0.461, reb: 0.084, ast: -0.161, stl: 3.282, blk: 2.143, tpm: -0.757, fgImpact: -0.909, ftImpact: 0.709, to: -0.57 } },
@@ -2860,7 +2860,7 @@ const LIVESCORES_BOXSCORES = {
           { name: "James Wiseman", min: 6, pts: 1, reb: 3, ast: 0, stl: 0, blk: 0, to: 1, tpm: 0, fgm: 0, fga: 1, ftm: 1, fta: 2, composite: -5.24, zScores: { pts: -1.049, reb: -0.207, ast: -0.984, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: -0.33, ftImpact: -0.722, to: 0.218 } },
           { name: "Landry Shamet", min: 26, pts: 3, reb: 2, ast: 1, stl: 1, blk: 0, to: 1, tpm: 1, fgm: 1, fga: 8, ftm: 0, fta: 0, composite: -4.17, zScores: { pts: -0.814, reb: -0.498, ast: -0.572, stl: 0.248, blk: -0.65, tpm: -0.158, fgImpact: -1.94, ftImpact: 0, to: 0.218 } },
           { name: "Jose Alvarado", min: 6, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 3, ftm: 0, fta: 0, composite: -5.38, zScores: { pts: -1.167, reb: -1.08, ast: -0.984, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: -0.99, ftImpact: 0, to: 1.007 } },
-          { name: "Tyler Kolek", min: 17, pts: 11, reb: 1, ast: 4, stl: 1, blk: 0, to: 0, tpm: 1, fgm: 5, fga: 8, ftm: 0, fta: 0, composite: 1.31, zScores: { pts: 0.127, reb: -0.789, ast: 0.663, stl: 0.248, blk: -0.65, tpm: -0.158, fgImpact: 0.862, ftImpact: 0, to: 1.007 } }
+          { name: "Tyler Kolek", min: 17, pts: 11, reb: 1, ast: 4, stl: 1, blk: 0, to: 0, tpm: 1, fgm: 5, fga: 8, ftm: 0, fta: 0, composite: 1.31, zScores: { pts: 0.127, reb: -0.789, ast: 0.663, stl: 0.248, blk: -0.65, tpm: -0.158, fgImpact: 0.861, ftImpact: 0, to: 1.007 } }
         ]
       },
       home: {
@@ -2875,7 +2875,7 @@ const LIVESCORES_BOXSCORES = {
           { name: "Bobby Portis", min: 15, pts: 12, reb: 7, ast: 0, stl: 0, blk: 0, to: 1, tpm: 4, fgm: 4, fga: 8, ftm: 0, fta: 0, composite: 0.82, zScores: { pts: 0.245, reb: 0.957, ast: -0.984, stl: -0.763, blk: -0.65, tpm: 1.639, fgImpact: 0.161, ftImpact: 0, to: 0.218 } },
           { name: "Nikola Jovic", min: 17, pts: 6, reb: 4, ast: 1, stl: 0, blk: 1, to: 1, tpm: 2, fgm: 2, fga: 4, ftm: 0, fta: 0, composite: -0.23, zScores: { pts: -0.461, reb: 0.084, ast: -0.572, stl: -0.763, blk: 0.746, tpm: 0.441, fgImpact: 0.081, ftImpact: 0, to: 0.218 } },
           { name: "Dru Smith", min: 10, pts: 0, reb: 1, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 3, ftm: 0, fta: 0, composite: -5.09, zScores: { pts: -1.167, reb: -0.789, ast: -0.984, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: -0.99, ftImpact: 0, to: 1.007 } },
-          { name: "Ryan Conwell", min: 28, pts: 17, reb: 4, ast: 0, stl: 1, blk: 0, to: 2, tpm: 4, fgm: 5, fga: 9, ftm: 3, fta: 6, composite: -1.04, zScores: { pts: 0.833, reb: 0.084, ast: -0.984, stl: 0.248, blk: -0.65, tpm: 1.639, fgImpact: 0.532, ftImpact: -2.167, to: -0.57 } }
+          { name: "Ryan Conwell", min: 28, pts: 17, reb: 4, ast: 0, stl: 1, blk: 0, to: 2, tpm: 4, fgm: 5, fga: 9, ftm: 3, fta: 6, composite: -1.04, zScores: { pts: 0.833, reb: 0.084, ast: -0.984, stl: 0.248, blk: -0.65, tpm: 1.639, fgImpact: 0.531, ftImpact: -2.167, to: -0.57 } }
         ]
       }
     },
@@ -2887,9 +2887,9 @@ const LIVESCORES_BOXSCORES = {
       away: {
         abbr: "MIN", name: "Minnesota Timberwolves", score: 131,
         players: [
-          { name: "Jaden McDaniels", min: 30, pts: 11, reb: 4, ast: 4, stl: 0, blk: 0, to: 2, tpm: 1, fgm: 5, fga: 9, ftm: 0, fta: 0, composite: -0.74, zScores: { pts: 0.127, reb: 0.084, ast: 0.663, stl: -0.763, blk: -0.65, tpm: -0.158, fgImpact: 0.532, ftImpact: 0, to: -0.57 } },
+          { name: "Jaden McDaniels", min: 30, pts: 11, reb: 4, ast: 4, stl: 0, blk: 0, to: 2, tpm: 1, fgm: 5, fga: 9, ftm: 0, fta: 0, composite: -0.74, zScores: { pts: 0.127, reb: 0.084, ast: 0.663, stl: -0.763, blk: -0.65, tpm: -0.158, fgImpact: 0.531, ftImpact: 0, to: -0.57 } },
           { name: "Jonathan Kuminga", min: 35, pts: 25, reb: 6, ast: 2, stl: 0, blk: 0, to: 1, tpm: 5, fgm: 9, fga: 14, ftm: 2, fta: 2, composite: 5.71, zScores: { pts: 1.774, reb: 0.666, ast: -0.161, stl: -0.763, blk: -0.65, tpm: 2.238, fgImpact: 1.683, ftImpact: 0.709, to: 0.218 } },
-          { name: "Rudy Gobert", min: 35, pts: 12, reb: 9, ast: 6, stl: 1, blk: 3, to: 0, tpm: 0, fgm: 5, fga: 10, ftm: 2, fta: 5, composite: 4.99, zScores: { pts: 0.245, reb: 1.539, ast: 1.486, stl: 0.248, blk: 3.539, tpm: -0.757, fgImpact: 0.202, ftImpact: -2.522, to: 1.007 } },
+          { name: "Rudy Gobert", min: 35, pts: 12, reb: 9, ast: 6, stl: 1, blk: 3, to: 0, tpm: 0, fgm: 5, fga: 10, ftm: 2, fta: 5, composite: 4.99, zScores: { pts: 0.245, reb: 1.539, ast: 1.486, stl: 0.248, blk: 3.539, tpm: -0.757, fgImpact: 0.201, ftImpact: -2.522, to: 1.007 } },
           { name: "Ayo Dosunmu", min: 36, pts: 23, reb: 2, ast: 8, stl: 0, blk: 0, to: 1, tpm: 4, fgm: 7, fga: 13, ftm: 5, fta: 6, composite: 5.1, zScores: { pts: 1.539, reb: -0.498, ast: 2.31, stl: -0.763, blk: -0.65, tpm: 1.639, fgImpact: 0.612, ftImpact: 0.696, to: 0.218 } },
           { name: "Bones Hyland", min: 34, pts: 28, reb: 5, ast: 6, stl: 1, blk: 0, to: 4, tpm: 7, fgm: 10, fga: 18, ftm: 1, fta: 1, composite: 6.29, zScores: { pts: 2.127, reb: 0.375, ast: 1.486, stl: 0.248, blk: -0.65, tpm: 3.437, fgImpact: 1.063, ftImpact: 0.355, to: -2.147 } },
           { name: "Trey Lyles", min: 29, pts: 2, reb: 6, ast: 0, stl: 2, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 7, ftm: 0, fta: 0, composite: -2, zScores: { pts: -0.931, reb: 0.666, ast: -0.984, stl: 1.259, blk: -0.65, tpm: -0.757, fgImpact: -1.61, ftImpact: 0, to: 1.007 } },
@@ -2936,9 +2936,9 @@ const LIVESCORES_BOXSCORES = {
           { name: "Zeke Nnaji", min: 3, pts: 2, reb: 0, ast: 0, stl: 0, blk: 1, to: 0, tpm: 0, fgm: 1, fga: 2, ftm: 0, fta: 0, composite: -2.72, zScores: { pts: -0.931, reb: -1.08, ast: -0.984, stl: -0.763, blk: 0.746, tpm: -0.757, fgImpact: 0.04, ftImpact: 0, to: 1.007 } },
           { name: "Trevon Brazile", min: 22, pts: 9, reb: 4, ast: 2, stl: 1, blk: 2, to: 0, tpm: 2, fgm: 3, fga: 5, ftm: 1, fta: 4, composite: 1.23, zScores: { pts: -0.108, reb: 0.084, ast: -0.161, stl: 0.248, blk: 2.143, tpm: 0.441, fgImpact: 0.451, ftImpact: -2.877, to: 1.007 } },
           { name: "DeMar DeRozan", min: 21, pts: 9, reb: 1, ast: 4, stl: 0, blk: 0, to: 1, tpm: 0, fgm: 3, fga: 7, ftm: 3, fta: 4, composite: -2.41, zScores: { pts: -0.108, reb: -0.789, ast: 0.663, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: -0.209, ftImpact: -0.013, to: 0.218 } },
-          { name: "Tyus Jones", min: 3, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -4.39, zScores: { pts: -1.167, reb: -1.08, ast: -0.984, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: 0, ftImpact: 0, to: 1.007 } },
+          { name: "Tyus Jones", min: 3, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 1, ftm: 0, fta: 0, composite: -4.72, zScores: { pts: -1.167, reb: -1.08, ast: -0.984, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: -0.33, ftImpact: 0, to: 1.007 } },
           { name: "Julian Strawther", min: 16, pts: 17, reb: 5, ast: 1, stl: 0, blk: 0, to: 2, tpm: 2, fgm: 6, fga: 10, ftm: 3, fta: 3, composite: 1.06, zScores: { pts: 0.833, reb: 0.375, ast: -0.572, stl: -0.763, blk: -0.65, tpm: 0.441, fgImpact: 0.902, ftImpact: 1.064, to: -0.57 } },
-          { name: "Ryan Nembhard", min: 16, pts: 5, reb: 0, ast: 3, stl: 3, blk: 0, to: 1, tpm: 1, fgm: 1, fga: 3, ftm: 2, fta: 2, composite: 0.69, zScores: { pts: -0.578, reb: -1.08, ast: 0.251, stl: 2.271, blk: -0.65, tpm: -0.158, fgImpact: -0.29, ftImpact: 0.709, to: 0.218 } }
+          { name: "Ryan Nembhard", min: 16, pts: 5, reb: 0, ast: 3, stl: 3, blk: 0, to: 1, tpm: 1, fgm: 1, fga: 2, ftm: 2, fta: 2, composite: 1.02, zScores: { pts: -0.578, reb: -1.08, ast: 0.251, stl: 2.271, blk: -0.65, tpm: -0.158, fgImpact: 0.04, ftImpact: 0.709, to: 0.218 } }
         ]
       },
       home: {
@@ -2950,7 +2950,7 @@ const LIVESCORES_BOXSCORES = {
           { name: "Ace Bailey", min: 18, pts: 8, reb: 3, ast: 0, stl: 1, blk: 0, to: 2, tpm: 0, fgm: 4, fga: 11, ftm: 0, fta: 0, composite: -3.97, zScores: { pts: -0.226, reb: -0.207, ast: -0.984, stl: 0.248, blk: -0.65, tpm: -0.757, fgImpact: -0.829, ftImpact: 0, to: -0.57 } },
           { name: "Darryn Peterson", min: 34, pts: 11, reb: 1, ast: 4, stl: 1, blk: 0, to: 2, tpm: 1, fgm: 4, fga: 14, ftm: 2, fta: 2, composite: -2.24, zScores: { pts: 0.127, reb: -0.789, ast: 0.663, stl: 0.248, blk: -0.65, tpm: -0.158, fgImpact: -1.819, ftImpact: 0.709, to: -0.57 } },
           { name: "Kyle Filipowski", min: 5, pts: 7, reb: 1, ast: 1, stl: 0, blk: 0, to: 1, tpm: 1, fgm: 3, fga: 5, ftm: 0, fta: 0, composite: -2.61, zScores: { pts: -0.343, reb: -0.789, ast: -0.572, stl: -0.763, blk: -0.65, tpm: -0.158, fgImpact: 0.451, ftImpact: 0, to: 0.218 } },
-          { name: "Brice Sensabaugh", min: 30, pts: 35, reb: 9, ast: 0, stl: 0, blk: 0, to: 2, tpm: 6, fgm: 12, fga: 17, ftm: 5, fta: 7, composite: 6.77, zScores: { pts: 2.95, reb: 1.539, ast: -0.984, stl: -0.763, blk: -0.65, tpm: 2.838, fgImpact: 2.794, ftImpact: -0.381, to: -0.57 } },
+          { name: "Brice Sensabaugh", min: 30, pts: 35, reb: 9, ast: 0, stl: 0, blk: 0, to: 2, tpm: 6, fgm: 12, fga: 17, ftm: 5, fta: 7, composite: 6.77, zScores: { pts: 2.95, reb: 1.539, ast: -0.984, stl: -0.763, blk: -0.65, tpm: 2.838, fgImpact: 2.793, ftImpact: -0.381, to: -0.57 } },
           { name: "Mo Bamba", min: 5, pts: 2, reb: 1, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 1, ftm: 0, fta: 0, composite: -3.09, zScores: { pts: -0.931, reb: -0.789, ast: -0.572, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: 0.37, ftImpact: 0, to: 1.007 } },
           { name: "Jaxson Hayes", min: 19, pts: 5, reb: 9, ast: 1, stl: 0, blk: 0, to: 1, tpm: 0, fgm: 1, fga: 2, ftm: 3, fta: 4, composite: -1.54, zScores: { pts: -0.578, reb: 1.539, ast: -0.572, stl: -0.763, blk: -0.65, tpm: -0.757, fgImpact: 0.04, ftImpact: -0.013, to: 0.218 } },
           { name: "Svi Mykhailiuk", min: 18, pts: 9, reb: 0, ast: 1, stl: 0, blk: 0, to: 0, tpm: 3, fgm: 3, fga: 6, ftm: 0, fta: 0, composite: -1.01, zScores: { pts: -0.108, reb: -1.08, ast: -0.572, stl: -0.763, blk: -0.65, tpm: 1.04, fgImpact: 0.121, ftImpact: 0, to: 1.007 } },
@@ -2962,9 +2962,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910097",
-      line: "Atlanta Hawks @ Portland Trail Blazers (10:23 - 4th)",
+      line: "Atlanta Hawks @ Portland Trail Blazers (6:05 - 4th)",
       completed: false,
-      statusText: "10:23 - 4th",
+      statusText: "6:05 - 4th",
       away: {
         abbr: "ATL", name: "Atlanta Hawks", score: null,
         players: [

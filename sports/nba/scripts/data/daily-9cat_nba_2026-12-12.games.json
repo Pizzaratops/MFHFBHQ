@@ -807,7 +807,7 @@
               "stl": 1.259,
               "blk": 0.746,
               "tpm": -0.757,
-              "fgImpact": 0.862,
+              "fgImpact": 0.861,
               "ftImpact": -0.722,
               "to": 0.218
             }
@@ -829,7 +829,7 @@
             "oreb": 3,
             "dreb": 6,
             "pm": 23,
-            "composite": 8.75,
+            "composite": 8.74,
             "zScores": {
               "pts": 1.774,
               "reb": 1.539,
@@ -1487,7 +1487,7 @@
               "stl": 0.248,
               "blk": 0.746,
               "tpm": 1.639,
-              "fgImpact": 0.532,
+              "fgImpact": 0.531,
               "ftImpact": 1.051,
               "to": -1.359
             }
@@ -1509,7 +1509,7 @@
             "oreb": 1,
             "dreb": 4,
             "pm": 20,
-            "composite": 2.15,
+            "composite": 2.16,
             "zScores": {
               "pts": 1.421,
               "reb": 0.375,
@@ -2167,7 +2167,7 @@
               "stl": 1.259,
               "blk": 2.143,
               "tpm": 1.04,
-              "fgImpact": 1.804,
+              "fgImpact": 1.803,
               "ftImpact": 0,
               "to": -1.359
             }
@@ -2564,7 +2564,7 @@
               "stl": 0.248,
               "blk": -0.65,
               "tpm": 2.838,
-              "fgImpact": 2.255,
+              "fgImpact": 2.254,
               "ftImpact": -0.368,
               "to": -2.147
             }
@@ -3087,7 +3087,7 @@
               "stl": 0.248,
               "blk": -0.65,
               "tpm": -0.158,
-              "fgImpact": 0.862,
+              "fgImpact": 0.861,
               "ftImpact": 0,
               "to": 1.007
             }
@@ -3394,7 +3394,7 @@
               "stl": 0.248,
               "blk": -0.65,
               "tpm": 1.639,
-              "fgImpact": 0.532,
+              "fgImpact": 0.531,
               "ftImpact": -2.167,
               "to": -0.57
             }
@@ -3437,7 +3437,7 @@
               "stl": -0.763,
               "blk": -0.65,
               "tpm": -0.158,
-              "fgImpact": 0.532,
+              "fgImpact": 0.531,
               "ftImpact": 0,
               "to": -0.57
             }
@@ -3497,7 +3497,7 @@
               "stl": 0.248,
               "blk": 3.539,
               "tpm": -0.757,
-              "fgImpact": 0.202,
+              "fgImpact": 0.201,
               "ftImpact": -2.522,
               "to": 1.007
             }
@@ -4433,13 +4433,13 @@
             "to": 0,
             "tpm": 0,
             "fgm": 0,
-            "fga": 0,
+            "fga": 1,
             "ftm": 0,
             "fta": 0,
             "oreb": 0,
             "dreb": 0,
             "pm": -12,
-            "composite": -4.39,
+            "composite": -4.72,
             "zScores": {
               "pts": -1.167,
               "reb": -1.08,
@@ -4447,7 +4447,7 @@
               "stl": -0.763,
               "blk": -0.65,
               "tpm": -0.757,
-              "fgImpact": 0,
+              "fgImpact": -0.33,
               "ftImpact": 0,
               "to": 1.007
             }
@@ -4493,13 +4493,13 @@
             "to": 1,
             "tpm": 1,
             "fgm": 1,
-            "fga": 3,
+            "fga": 2,
             "ftm": 2,
             "fta": 2,
             "oreb": 0,
             "dreb": 0,
             "pm": -8,
-            "composite": 0.69,
+            "composite": 1.02,
             "zScores": {
               "pts": -0.578,
               "reb": -1.08,
@@ -4507,7 +4507,7 @@
               "stl": 2.271,
               "blk": -0.65,
               "tpm": -0.158,
-              "fgImpact": -0.29,
+              "fgImpact": 0.04,
               "ftImpact": 0.709,
               "to": 0.218
             }
@@ -4724,7 +4724,7 @@
               "stl": -0.763,
               "blk": -0.65,
               "tpm": 2.838,
-              "fgImpact": 2.794,
+              "fgImpact": 2.793,
               "ftImpact": -0.381,
               "to": -0.57
             }
@@ -4914,9 +4914,9 @@
     },
     {
       "id": "401910097",
-      "line": "Atlanta Hawks @ Portland Trail Blazers (10:23 - 4th)",
+      "line": "Atlanta Hawks @ Portland Trail Blazers (6:05 - 4th)",
       "completed": false,
-      "statusText": "10:23 - 4th",
+      "statusText": "6:05 - 4th",
       "away": {
         "abbr": "ATL",
         "name": "Atlanta Hawks",
