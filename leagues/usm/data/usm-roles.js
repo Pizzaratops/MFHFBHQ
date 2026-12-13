@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-13T03:15:51.562Z",
+ "updated": "2026-12-13T05:10:30.615Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -33,9 +33,9 @@ const USM_ROLES = {
      "fpg": 19.5
     },
     "without": {
-     "g": 20,
-     "min": 33.9,
-     "fpg": 23.5
+     "g": 21,
+     "min": 34,
+     "fpg": 23.9
     }
    }
   ],
@@ -51,9 +51,9 @@ const USM_ROLES = {
      "fpg": 7.2
     },
     "without": {
-     "g": 20,
-     "min": 18.9,
-     "fpg": 17.9
+     "g": 21,
+     "min": 19.6,
+     "fpg": 18.5
     }
    }
   ],
@@ -69,9 +69,9 @@ const USM_ROLES = {
      "fpg": 9.1
     },
     "without": {
-     "g": 20,
-     "min": 21.6,
-     "fpg": 12.8
+     "g": 21,
+     "min": 21.9,
+     "fpg": 12.6
     }
    }
   ],
@@ -586,9 +586,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 17,
-     "min": 27.1,
-     "fpg": 21.8
+     "g": 18,
+     "min": 26.9,
+     "fpg": 20.8
     },
     "without": {
      "g": 4,
@@ -615,6 +615,24 @@ const USM_ROLES = {
     }
    }
   ],
+  "Jaxson Hayes": [
+   {
+    "mate": "Mo Bamba",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 23.2,
+     "fpg": 17.5
+    },
+    "without": {
+     "g": 3,
+     "min": 26.3,
+     "fpg": 26.2
+    }
+   }
+  ],
   "Ace Bailey": [
    {
     "mate": "Mo Bamba",
@@ -622,9 +640,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 22,
-     "min": 30.3,
-     "fpg": 19.6
+     "g": 23,
+     "min": 29.8,
+     "fpg": 19
     },
     "without": {
      "g": 3,
@@ -638,9 +656,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 21,
-     "min": 30.3,
-     "fpg": 18.7
+     "g": 22,
+     "min": 29.8,
+     "fpg": 18.1
     },
     "without": {
      "g": 4,
@@ -656,9 +674,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 22,
-     "min": 30.5,
-     "fpg": 21.9
+     "g": 23,
+     "min": 30.7,
+     "fpg": 21.4
     },
     "without": {
      "g": 3,
@@ -672,9 +690,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 21,
-     "min": 30.6,
-     "fpg": 21.3
+     "g": 22,
+     "min": 30.8,
+     "fpg": 20.9
     },
     "without": {
      "g": 4,
@@ -690,9 +708,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 21,
-     "min": 17.8,
-     "fpg": 7.4
+     "g": 22,
+     "min": 17.6,
+     "fpg": 7.1
     },
     "without": {
      "g": 3,
@@ -708,9 +726,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 22,
-     "min": 19.3,
-     "fpg": 13.2
+     "g": 23,
+     "min": 19.8,
+     "fpg": 14.2
     },
     "without": {
      "g": 3,
@@ -724,9 +742,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 21,
-     "min": 18.5,
-     "fpg": 13
+     "g": 22,
+     "min": 19,
+     "fpg": 14
     },
     "without": {
      "g": 4,
