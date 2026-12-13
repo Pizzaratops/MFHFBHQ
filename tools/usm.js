@@ -1083,24 +1083,25 @@
           ${p.val.map(v => `<td class="num">${de(v, 2)}</td>`).join('')}<td class="num">${sg(p.val[p.val.length - 1] - p.val[0], 2)}</td><td class="muted usm-small">${e(p.inj)}</td></tr>`).join('')}
         </tbody></table></div>`;
 
-      const scen = `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Szenario</th><th class="num">FP bis 20.12.</th><th class="num">FP danach</th><th class="num">Teamwert</th><th class="num">Cash</th><th class="num">gekauft</th><th>Trades</th><th>Urteil</th></tr></thead><tbody>
+      const scen = `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Szenario</th><th class="num">FP bis ${P.bis || '20.12.'}</th><th class="num">FP danach</th><th class="num">Teamwert</th><th class="num">Cash</th><th class="num">gekauft</th><th>Trades</th><th>Urteil</th></tr></thead><tbody>
         ${P.szenarien.map(s => `<tr${/Plan/.test(s.name) ? ' class="usm-me"' : ''}><td class="strong">${e(s.name)}</td><td class="num">${sg(s.fp)}</td><td class="num">${sg(s.rest)}</td><td class="num">${sg(s.wert, 2)}</td><td class="num">${de(s.cash, 2)}</td><td class="num">${s.gekauft}</td><td class="usm-small">${e(s.trades)}</td><td class="muted usm-small">${e(s.urteil)}</td></tr>`).join('')}
         </tbody></table></div>`;
 
-      return head('Plan', `Trade-Pfad bis 20.12. · Stand ${stand} · ${e(P.daten)}`)
+      const BIS = P.bis || '20.12.';
+      return head('Plan', `Trade-Pfad bis ${BIS} · Stand ${stand} · ${e(P.daten)}`)
         + `<div class="stat-row usm-row">
-            ${stat('FP bis 20.12.', `${deInt(E.fp)} <span class="usm-sv-s">${delta(E.fp, B.fp)}</span>`)}
+            ${stat(`FP bis ${BIS}`, `${deInt(E.fp)} <span class="usm-sv-s">${delta(E.fp, B.fp)}</span>`)}
             ${stat('FP danach (Rest)', `${deInt(E.rest)} <span class="usm-sv-s">${delta(E.rest, B.rest)}</span>`)}
-            ${stat('Teamwert 20.12.', `${de(E.wert, 2)} <span class="usm-sv-s">${delta(E.wert, B.wert, 2)}</span>`)}
-            ${stat('Cash 20.12.', de(E.cash, 2))}
+            ${stat(`Teamwert ${BIS}`, `${de(E.wert, 2)} <span class="usm-sv-s">${delta(E.wert, B.wert, 2)}</span>`)}
+            ${stat(`Cash ${BIS}`, de(E.cash, 2))}
             ${stat('Schritte', `${steps.filter(s => s.st === 'done').length}/${steps.length}`)}
           </div>
-          <p class="muted usm-small usm-pad">Ziel: ${e(P.ziel)} Vergleich jeweils gegen „keine Trades“ (${deInt(B.fp)} FP bis 20.12., ${deInt(B.rest)} danach, Teamwert ${de(B.wert, 2)}).</p>
+          <p class="muted usm-small usm-pad">Ziel: ${e(P.ziel)} Vergleich jeweils gegen „keine Trades“ (${deInt(B.fp)} FP bis ${BIS}, ${deInt(B.rest)} danach, Teamwert ${de(B.wert, 2)}).</p>
           ${stepCards}
           ${roadCard()}
           <section class="card usm-mt"><div class="card-head"><h2>Szenarien</h2><span class="muted usm-small">Δ gegenüber „keine Trades“</span></div>${scen}</section>
           <section class="card usm-mt"><div class="card-head"><h2>Werte-Verlauf</h2><span class="muted usm-small">erwartetes Gehalt ab So 22:00</span></div>${valTable}
-            <p class="muted usm-small usm-pad">Spieler unter 6 Spielen bleiben beim Startgehalt, bis sie 6 Spiele haben (Beal, Lively, Niederhauser). Werte nach Formel mit echten FP + Projection; Formel-Ungenauigkeit ±0,1–0,2.</p></section>
+            <p class="muted usm-small usm-pad">Spieler unter 6 Spielen bleiben beim Startgehalt, bis sie 6 Spiele haben. Werte nach Formel + Transfer-Rest mit echten FP + Projection; Formel-Ungenauigkeit ±0,1–0,2.</p></section>
           <div class="usm-grid usm-live-grid usm-mt">
             <section class="card"><div class="card-head"><h2>Beobachten</h2></div><div class="usm-pad"><ul class="usm-plan-ul">${P.beobachten.map(x => `<li>${e(x)}</li>`).join('')}</ul></div></section>
             <section class="card"><div class="card-head"><h2>Regeln</h2></div><div class="usm-pad"><ul class="usm-plan-ul">${P.regeln.map(x => `<li>${e(x)}</li>`).join('')}</ul><p class="muted usm-small">${e(P.next)}</p></div></section>
