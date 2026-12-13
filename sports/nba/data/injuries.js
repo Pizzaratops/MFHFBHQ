@@ -1,9 +1,8 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-13T21:01:05.022Z",
+  "updated": "2026-12-13T22:01:02.089Z",
   "players": {
-    "Alex Morales": ["ORL","Out","OUT","2026-12-14","Thumb",0,"2026-12-12"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -25,7 +24,7 @@ const NBA_INJURIES = {
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Draymond Green": ["GS","Out","OUT","2026-12-14","Shoulder",0,"2026-12-12"],
     "Dylan Harper": ["SA","Day-To-Day","GTD","2026-12-13","Ankle",0,"2026-12-12"],
-    "Franz Wagner": ["ORL","Day-To-Day","GTD","2026-12-14","Ankle",0,"2026-12-13"],
+    "Franz Wagner": ["ORL","Out","OUT","2026-12-28","Ankle",0,"2026-12-13"],
     "Gary Trent Jr.": ["MIL","Out","OUT","2026-12-14","Groin",0,"2026-12-12"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Grant Nelson": ["BKN","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
@@ -53,7 +52,7 @@ const NBA_INJURIES = {
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karlo Matkovic": ["NO","Out","GTD","2026-12-13","Achilles",0,"2026-12-13"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-12"],
-    "Keegan Murray": ["SAC","Day-To-Day","GTD","2026-12-13","Ankle",0,"2026-12-13"],
+    "Keegan Murray": ["SAC","Out","OUT","2026-12-16","Ankle",0,"2026-12-13"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-18","Hamstring",0,"2026-12-10"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],

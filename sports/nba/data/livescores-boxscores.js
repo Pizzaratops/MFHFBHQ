@@ -3000,9 +3000,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910098",
-      line: "Boston Celtics @ Brooklyn Nets (Halftime)",
+      line: "Boston Celtics @ Brooklyn Nets (10:24 - 4th)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "10:24 - 4th",
       away: {
         abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
@@ -3018,9 +3018,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910099",
-      line: "Toronto Raptors @ Oklahoma City Thunder (9:20 - 2nd)",
+      line: "Toronto Raptors @ Oklahoma City Thunder (7:52 - 3rd)",
       completed: false,
-      statusText: "9:20 - 2nd",
+      statusText: "7:52 - 3rd",
       away: {
         abbr: "TOR", name: "Toronto Raptors", score: null,
         players: [
