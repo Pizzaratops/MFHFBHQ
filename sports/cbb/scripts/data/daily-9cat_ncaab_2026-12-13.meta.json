@@ -2,17 +2,17 @@
   "league": "ncaab",
   "date": "2026-12-13",
   "games": [
-    "LSU Tigers @ Houston Cougars (8:25 - 1st)",
-    "USC Trojans @ Texas Tech Red Raiders (1:43 - 2nd)",
-    "Alabama A&M Bulldogs @ Georgia Bulldogs (0:00 - 2nd)",
-    "Johnson C. Smith Golden Bulls @ Charlotte 49ers (Halftime)",
-    "Coppin State Eagles @ West Virginia Mountaineers (Halftime)",
-    "Abilene Christian Wildcats @ Utah Utes (Halftime)",
+    "LSU Tigers @ Houston Cougars (Halftime)",
+    "Johnson C. Smith Golden Bulls @ Charlotte 49ers (7:56 - 2nd)",
+    "Coppin State Eagles @ West Virginia Mountaineers (10:56 - 2nd)",
+    "Abilene Christian Wildcats @ Utah Utes (11:40 - 2nd)",
+    "Alabama State Hornets @ Auburn Tigers (6:16 - 1st)",
+    "Eastern Washington Eagles @ Portland Pilots (6:20 - 1st)",
+    "USC Trojans 69 @ Texas Tech Red Raiders 63 (Final)",
     "Western Carolina Catamounts 54 @ Virginia Cavaliers 92 (Final)",
     "Radford Highlanders 48 @ Virginia Tech Hokies 86 (Final)",
     "East Carolina Pirates 62 @ App State Mountaineers 89 (Final)",
-    "Alabama State Hornets @ Auburn Tigers (19:45 - 1st)",
-    "Eastern Washington Eagles @ Portland Pilots (12/13 - 4:00 PM EST)",
+    "Alabama A&M Bulldogs 56 @ Georgia Bulldogs 92 (Final)",
     "Texas State Bobcats @ North Texas Mean Green (12/13 - 4:30 PM EST)",
     "UT Arlington Mavericks @ Arkansas Razorbacks (12/13 - 5:00 PM EST)",
     "North Dakota State Bison @ Illinois State Redbirds (12/13 - 5:00 PM EST)",
@@ -23,7 +23,7 @@
     "UCLA Bruins @ Washington Huskies (12/13 - 8:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 46.9,
-    "ft": 81.1
+    "fg": 45.7,
+    "ft": 81.7
   }
 }
