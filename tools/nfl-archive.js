@@ -594,6 +594,138 @@ MFHFB.nflArchive = (function () {
       <tbody>${rows.map(r => `<tr><td>${fCell(ui, r.f)}</td><td class="num">${fmt(r.avg)}</td><td class="num strong" data-sort-value="${r.sd}">±${fmt(r.sd)}</td><td class="num">${fmt(r.best)}</td><td class="num">${fmt(r.worst)}</td><td class="num" data-sort-value="${r.cw + r.cl ? r.cw / (r.cw + r.cl) : 0}">${r.cw}-${r.cl}</td><td class="num ${r.poAvg == null ? '' : r.poAvg >= r.avg ? 'up' : 'down'}" data-sort-value="${r.poAvg == null ? -999 : r.poAvg - r.avg}">${r.poAvg == null ? '–' : `${fmt(r.poAvg)} <small>(${r.poAvg >= r.avg ? '+' : ''}${fmt(r.poAvg - r.avg)})</small>`} <small class="muted">${r.po ? r.po + ' Sp.' : ''}</small></td><td class="num" data-sort-value="${r.hiN ? r.hiW / r.hiN : 0}">${r.hiN ? pct(r.hiW / r.hiN) : '–'}</td><td class="num" data-sort-value="${r.loN ? r.loW / r.loN : 0}">${r.loN ? pct(r.loW / r.loN) : '–'}</td></tr>`).join('')}</tbody></table></div>`;
   }
 
+  // ---------- Erklärungen für Spaltenköpfe und Listen (Tooltip) ----------
+  const GLOSSARY = {
+    '#': 'Platz in dieser Tabelle',
+    'manager': 'Manager über alle Teamnamen hinweg (ESPN-Konto)',
+    'franchise': 'Franchise über alle Teamnamen hinweg (umbenannte Teams zusammengeführt)',
+    'team': 'Teamname in dieser Saison',
+    'jahr': 'Saison',
+    'champion': 'Sieger des Finals',
+    'vize': 'Verlierer des Finals',
+    'dritter': 'Sieger des Spiels um Platz 3',
+    'ø platz': 'Durchschnittlicher Hauptrunden-Platz über alle Saisons',
+    'titel': 'Anzahl Meisterschaften',
+    's': 'Saisons in der Liga',
+    'w-l-t': 'Siege-Niederlagen-Unentschieden in der Hauptrunde',
+    'sieg-%': 'Siegquote in der Hauptrunde: Siege (+ halbe Unentschieden) ÷ Spiele',
+    'ø pf': 'Points For: Ø eigene Punkte pro Hauptrunden-Spiel',
+    'ø pa': 'Points Against: Ø Punkte der Gegner pro Hauptrunden-Spiel – hoch heißt, man hatte meist starke Gegner',
+    'all-play': 'Siegquote, wenn man jede Woche gegen alle anderen Teams gespielt hätte – zeigt die echte Stärke ohne Spielplan-Glück',
+    'glück': 'Echte Siege minus erwartete Siege laut All-Play. Plus = Spielplan hat geholfen, Minus = Pech mit den Gegnern',
+    'po': 'Playoff-Teilnahmen',
+    'po w-l': 'Bilanz in Playoff-Spielen (ohne Platzierungsspiele)',
+    'finals': 'Final-Teilnahmen',
+    '🏆': 'Meisterschaften',
+    '🥄': 'Letzter Platz der Hauptrunde (Holzlöffel)',
+    'spiele': 'Hauptrunden-Spiele',
+    'wochen-letzter': 'Wochen mit dem schlechtesten Score der ganzen Liga',
+    'wochen-bester': 'Wochen mit dem besten Score der ganzen Liga',
+    'klatschen': `Niederlagen mit ${BLOWOUT} oder mehr Punkten Rückstand`,
+    'pech': 'Niederlagen, obwohl man den zweitbesten Score der ganzen Woche hatte – nur der eine Gegner war besser',
+    'letzter': 'Saisons als Letzter der Hauptrunde',
+    'total failure': 'Saisons mit den meisten Punkten der Liga, aber ohne Playoffs',
+    'ø': 'Durchschnitt',
+    'konstanz ±': 'Standardabweichung der Wochenscores: so stark schwankt ein Team im Schnitt um seinen Ø. Klein = verlässlich, groß = Wundertüte',
+    'bester': 'Höchster Score in einem Hauptrunden-Spiel',
+    'schlechtester': 'Niedrigster Score in einem Hauptrunden-Spiel',
+    'knappe spiele': 'Bilanz in Spielen mit weniger als 10 Punkten Unterschied – Nervenstärke oder Glück',
+    'playoff-form': 'Ø Punkte in Playoff-Spielen; in Klammern der Unterschied zum Hauptrunden-Ø',
+    'über ø gewonnen': 'Siegquote in Wochen, in denen man mindestens den eigenen Schnitt erreicht hat',
+    'unter ø gewonnen': 'Siegquote in Wochen unter dem eigenen Schnitt – hoch heißt: schwache Wochen trotzdem gewonnen (Glück oder schwache Gegner)',
+    'lieblingsgegner': 'Gegner mit der besten eigenen Bilanz (mindestens 4 Duelle)',
+    'angstgegner': 'Gegner mit der schlechtesten eigenen Bilanz (mindestens 4 Duelle)',
+    'mit spielplan von →': 'Zeile = Team mit seinen echten Punkten, Spalte = Spielplan eines anderen Teams',
+    'spanne': 'Wenigste bis meiste Siege über alle möglichen Spielpläne',
+    'bilanz mit median': 'Bilanz, wenn es jede Woche zusätzlich einen Sieg für alle über dem Wochen-Median gegeben hätte',
+    'echter platz': 'Tatsächlicher Platz nach der Hauptrunde',
+    'δ': 'Plätze gewonnen (▲) oder verloren (▼) gegenüber dem echten Platz',
+    'playoffs': 'Hätte das Median-Spiel über die Playoff-Teilnahme entschieden?',
+    'draft-best-ball': 'Punkte des Draft-Kaders ohne jeden Wechsel, jede Woche mit der bestmöglichen Aufstellung (Hauptrunde)',
+    'echte punkte': 'Tatsächlich erzielte Punkte in der Hauptrunde',
+    'δ management': 'Echte Punkte minus Draft-Best-Ball: was Waiver, Trades und Aufstellung gebracht (oder gekostet) haben',
+    'hauptrunde': 'Platz nach der Hauptrunde',
+    'qb-anteil': 'Anteil der Picks, die ein QB waren (gewichtet, jüngere Drafts zählen mehr)',
+    'rb-anteil': 'Anteil der Picks, die ein RB waren (gewichtet, jüngere Drafts zählen mehr)',
+    'wr-anteil': 'Anteil der Picks, die ein WR waren (gewichtet, jüngere Drafts zählen mehr)',
+    'te-anteil': 'Anteil der Picks, die ein TE waren (gewichtet, jüngere Drafts zählen mehr)',
+    'picks': 'Anzahl der ausgewerteten Picks',
+    'pick': 'Draft-Position in Runde 1',
+    'saisons': 'Anzahl Saisons',
+    'bilanz': 'Hauptrunden-Bilanz',
+    'ø endplatz': 'Durchschnittlicher Endplatz nach den Playoffs',
+    'wochen': 'Ausgewertete Wochen',
+    'effizienz': 'Erzielte Punkte ÷ Punkte der bestmöglichen Aufstellung. 100 % = immer perfekt aufgestellt',
+    'ø liegen gelassen': 'Ø Punkte pro Woche, die auf der Bank verschenkt wurden',
+    'perfekt': 'Wochen mit perfekter Aufstellung',
+    'vs. projektion': 'Ø pro Woche gegenüber der Aufstellung, die ESPN-Projektionen empfohlen hätten. Plus = besser als ESPN',
+    'durch aufstellung verloren': 'Niederlagen, die mit der besten Aufstellung gewonnen worden wären',
+    'glück gehabt': 'Siege, obwohl die ESPN-Projektions-Aufstellung verloren hätte',
+    'trades': 'Anzahl Trades',
+    'gewonnen': 'Trades, bei denen man danach mehr Punkte bekommen als abgegeben hat',
+    'trade-netto': 'Punkte der erhaltenen minus der abgegebenen Spieler nach dem Trade (solange sie beim neuen Team blieben)',
+    'adds': 'Spieler vom Waiver/Free Agency aufgenommen',
+    'punkte aus adds': 'Punkte aller aufgenommenen Spieler ab der Woche nach der Aufnahme, solange sie im Kader blieben',
+    'ø je add': 'Punkte aus Adds ÷ Anzahl Adds',
+    'drops': 'Entlassene Spieler',
+    'wann': 'Saison und Woche',
+    'gewinner': 'Team, das nach dem Trade mehr Punkte bekam',
+    'verlierer': 'Team, das nach dem Trade weniger Punkte bekam',
+    'netto': 'Punkte-Unterschied der beiden Trade-Seiten nach dem Trade',
+    // Listen-Überschriften
+    'höchste scores': 'Höchste Punktzahlen eines Teams in einem Spiel (Hauptrunde und Playoffs)',
+    'niedrigste scores': 'Niedrigste Punktzahlen eines Teams in einem Spiel',
+    'höchste siege': 'Größter Punkte-Vorsprung in einem Spiel',
+    'knappste spiele': 'Kleinster Punkte-Unterschied in einem Spiel',
+    'höchste niederlagen-scores': 'Die meisten Punkte, mit denen man trotzdem verloren hat',
+    'billigste siege': 'Die wenigsten Punkte, mit denen man trotzdem gewonnen hat',
+    'beste hauptrunden': 'Beste Bilanz einer Hauptrunde',
+    'meiste punkte pro spiel (saison)': 'Höchster Punkteschnitt über eine ganze Hauptrunde',
+    'längste siegesserien': 'Meiste Hauptrunden-Siege in Folge, auch über Saisongrenzen',
+    'längste niederlagenserien': 'Meiste Hauptrunden-Niederlagen in Folge, auch über Saisongrenzen',
+    'größte steals': 'Picks, die viel mehr Punkte brachten als die gleiche Position in derselben Runde im Schnitt',
+    'größte busts': 'Picks, die viel weniger Punkte brachten als die gleiche Position in derselben Runde im Schnitt',
+    'teuerste aufstellungs-niederlagen': 'Niederlagen mit dem größten Abstand zwischen bester und tatsächlicher Aufstellung',
+    'lucky starts': 'Starter, die mindestens 15 Punkte über ihrer ESPN-Projektion lagen',
+    'bitterste bankentscheidungen': 'Bankspieler, die mindestens 15 Punkte mehr holten als der schwächste mögliche Starter',
+    'beste waiver-pickups': 'Aufgenommene Spieler mit den meisten Punkten danach (solange im Kader)',
+    'häufigste trade-partner': 'Manager-Paare mit den meisten gemeinsamen Trades',
+    'mehrfach getradet (in einer saison)': 'Spieler, die in einer Saison mehr als einmal getradet wurden',
+  };
+  const glossKey = t => t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  // Setzt Erklärungen auf alle Spaltenköpfe/Listen-Titel ohne eigenen Tooltip und macht sie auch per Tippen sichtbar
+  function annotate(root) {
+    root.querySelectorAll('th, .ah-rec h3, .lg-hist th').forEach(el => {
+      const raw = el.textContent.trim();
+      if (!raw) return;
+      let tip = el.getAttribute('title');
+      if (!tip) {
+        const k = glossKey(raw);
+        tip = GLOSSARY[k] || GLOSSARY[raw] || (/^\d{4}$/.test(k) ? `Endplatz nach den Playoffs ${k} (Tooltip in der Zelle: Hauptrunden-Platz, Bilanz, Teamname)` : null);
+      }
+      if (!tip) return;
+      el.removeAttribute('title');
+      el.dataset.tip = tip;
+      el.classList.add('has-tip');
+    });
+    if (window._mfhfbTipBound) return; window._mfhfbTipBound = true; const R = document;
+    let box = null, timer = null;
+    const hide = () => { if (box) { box.remove(); box = null; } clearTimeout(timer); };
+    const show = el => {
+      hide();
+      box = document.createElement('div'); box.className = 'tip-box'; box.textContent = el.dataset.tip;
+      document.body.appendChild(box);
+      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+      const left = Math.max(8, Math.min(window.innerWidth - b.width - 8, r.left + r.width / 2 - b.width / 2));
+      const top = r.top - b.height - 8 < 8 ? r.bottom + 8 : r.top - b.height - 8;
+      box.style.left = left + 'px'; box.style.top = top + 'px';
+    };
+    R.addEventListener('mouseover', ev => { const el = ev.target.closest('[data-tip]'); if (el) show(el); });
+    R.addEventListener('mouseout', ev => { const el = ev.target.closest('[data-tip]'); if (el && !el.contains(ev.relatedTarget)) hide(); });
+    R.addEventListener('touchstart', ev => { const el = ev.target.closest('[data-tip]'); if (!el) return; show(el); timer = setTimeout(hide, 3500); }, { passive: true });
+    window.addEventListener('scroll', hide, { passive: true, capture: true }); window.addEventListener('hashchange', hide);
+  }
+
   const TABS = [
     { id: 'alltime', label: '🏆 Ewige Tabelle', fn: alltime },
     { id: 'records', label: '📊 Rekorde', fn: records },
@@ -605,5 +737,5 @@ MFHFB.nflArchive = (function () {
     { id: 'lineup', label: '🧠 Lineup-IQ', fn: lineup },
     { id: 'moves', label: '🔄 Trades & Waiver', fn: moves },
   ];
-  return { model, TABS };
+  return { model, TABS, annotate, GLOSSARY };
 })();

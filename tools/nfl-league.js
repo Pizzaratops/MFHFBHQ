@@ -225,7 +225,16 @@
         <div class="page-sub">${m.hist.length ? `${m.hist.length} Saison${m.hist.length === 1 ? '' : 's'} seit ${m.hist[m.hist.length - 1].year}` : ''}${m.years.length ? ` · Regular-Season-Platzierungen ${m.years[0]}–${m.years[m.years.length - 1]}` : ''}</div>
       </div>
       ${tabBar}
-      ${titleRows.length ? `<div class="lg-titles">${titleRows.map(([c, ys]) => `<div class="lg-title-card"><span class="lg-trophies">${'🏆'.repeat(ys.length)}</span><b>${e(c)}</b><small>${ys.slice().sort((a, b) => a.year - b.year).map(t => t.as ? `${t.year} <i>(als ${e(t.as)})</i>` : t.year).join(', ')}</small></div>`).join('')}</div>` : ''}
+      ${titleRows.length ? `<div class="lg-titles">${titleRows.map(([c, ys]) => {
+        const srt = ys.slice().sort((a, b) => a.year - b.year);
+        // Name, unter dem der letzte Titel geholt wurde (Groß-/Kleinschreibung egal); aktueller Name als Hinweis
+        const shown = srt[srt.length - 1].as || c;
+        const same = n => (n || c).toLowerCase() === shown.toLowerCase();
+        const f = m.list.find(x => x.id === c);
+        const since = f ? (m.years.find((y, i) => f.names[i] === c) || null) : null;
+        const renamed = shown !== c ? `<small class="lg-rename">ab ${since || (m.years.length ? m.years[m.years.length - 1] + 1 : '')} ${e(c)}</small>` : '';
+        return `<div class="lg-title-card"><span class="lg-trophies">${'🏆'.repeat(ys.length)}</span><b>${e(shown)}</b>${renamed}<small>${srt.map(t => !same(t.as) ? `${t.year} <i>(als ${e(t.as || c)})</i>` : t.year).join(', ')}</small></div>`;
+      }).join('')}</div>` : ''}
       ${m.hist.length ? `<div class="table-wrap"><table class="table compact lg-hist">
         <thead><tr><th>Jahr</th><th>🥇 Champion</th><th>🥈 Vize</th><th>🥉 Dritter</th></tr></thead>
         <tbody>${m.hist.map(h => `<tr><td class="strong">${h.year}</td><td class="strong">${franchise(h.champion)}${h.notes ? `<div class="lg-note">${e(h.notes)}</div>` : ''}</td><td>${franchise(h.runnerUp)}</td><td>${franchise(h.thirdPlace)}</td></tr>`).join('')}</tbody>
@@ -240,7 +249,7 @@
         <div class="card bump-card"><div class="bump-wrap" data-bump></div><div class="bump-tip" hidden></div>
           <div class="bump-hint explain">${sel.length ? '' : 'Tipp: bis zu drei Franchises oben antippen, um ihren Verlauf hervorzuheben. '}Hovern zeigt Details.</div></div>
         <div class="table-wrap"><table class="table compact">
-          <thead><tr><th>Franchise</th>${m.years.map(y => `<th class="num">${y}</th>`).join('')}<th class="num">Ø Platz</th><th class="num">🏆</th></tr></thead>
+          <thead><tr><th>Franchise</th>${m.years.map(y => `<th class="num" title="Platz nach der Hauptrunde ${y} (Tooltip in der Zelle: Teamname und Bilanz)">${y}</th>`).join('')}<th class="num">Ø Platz</th><th class="num">🏆</th></tr></thead>
           <tbody>${sorted.map(f => { const k = sel.indexOf(f.id); return `<tr${k > -1 ? ` class="row-${MFHFB.charts.SEL[k]}"` : ''}>
             <td><span class="team-cell"><span class="team-emoji">${e(f.emoji || '')}</span><span class="team-name">${e(f.name)}</span></span>${f.current ? '' : ' <small class="muted">(ehemalig)</small>'}</td>
             ${f.ranks.map((r, i) => `<td class="num${r === 1 ? ' strong up' : ''}" title="${f.names[i] ? e(f.names[i]) + (f.recs[i] ? ' · ' + e(f.recs[i]) : '') : 'nicht dabei'}">${r != null ? r : '–'}</td>`).join('')}
@@ -253,6 +262,7 @@
     const st = histState(ctx);
     const save = patch => { ctx.store.setJSON('history', { ...histState(ctx), ...patch }); ctx.refresh(); };
     root.querySelectorAll('[data-htab]').forEach(b => b.addEventListener('click', () => save({ tab: b.dataset.htab })));
+    if (MFHFB.nflArchive && MFHFB.nflArchive.annotate) MFHFB.nflArchive.annotate(root);
     root.querySelectorAll('[data-h2hpo]').forEach(b => b.addEventListener('click', () => save({ h2hPo: b.dataset.h2hpo === '1' })));
     root.querySelectorAll('[data-draftr]').forEach(b => b.addEventListener('click', () => save({ draftRounds: +b.dataset.draftr })));
     root.querySelectorAll('[data-hseason]').forEach(b => b.addEventListener('click', () => { const [k, y] = b.dataset.hseason.split(':'); save({ [k]: +y }); }));

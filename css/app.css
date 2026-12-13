@@ -783,3 +783,6 @@ body.fs-open { overflow: hidden; }
 .ah-swap td.ah-up, .ah-grid td.ah-up { background: rgba(63, 178, 127, .2); }
 .ah-swap td.ah-down, .ah-grid td.ah-down { background: rgba(224, 99, 99, .18); }
 tr.ah-ref td { border-top: 2px dashed var(--border); font-style: italic; }
+.has-tip { cursor: help; text-decoration: underline dotted rgba(127,127,127,.6); text-underline-offset: 3px; }
+.tip-box { position: fixed; z-index: 9999; max-width: 280px; padding: 8px 10px; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border, #444); box-shadow: 0 6px 20px rgba(0,0,0,.35); font-size: 12.5px; line-height: 1.4; font-weight: 500; text-transform: none; letter-spacing: 0; pointer-events: none; }
+.lg-rename { display: block; font-size: 11px; opacity: .7; margin: -2px 0 4px; }
