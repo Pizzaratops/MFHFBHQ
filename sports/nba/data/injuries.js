@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-13T17:01:08.364Z",
+  "updated": "2026-12-13T19:01:02.138Z",
   "players": {
     "Alex Morales": ["ORL","Out","OUT","2026-12-14","Thumb",0,"2026-12-12"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -59,7 +59,7 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-14","Groin",0,"2026-12-11"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-14","Thumb",0,"2026-12-12"],
     "LaMelo Ball": ["MIN","Out","OUT","2026-12-14","Ankle",0,"2026-12-11"],
-    "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-13","Illness",0,"2026-12-12"],
+    "Leonard Miller": ["CHI","Out","OUT","2026-12-14","Illness",0,"2026-12-13"],
     "Luguentz Dort": ["ATL","Out","OUT","2026-12-17","Shoulder",0,"2026-12-07"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-14","Calf",0,"2026-12-11"],
     "Luke Kennard": ["PHX","Out","OUT","2026-12-14","Back",0,"2026-12-13"],
@@ -70,13 +70,13 @@ const NBA_INJURIES = {
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-11"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2026-12-15","Back",0,"2026-11-30"],
-    "Neemias Queta": ["BOS","Day-To-Day","GTD","2026-12-13","Rest",0,"2026-12-12"],
+    "Neemias Queta": ["BOS","Out","OUT","2026-12-14","Rest",0,"2026-12-13"],
     "Noah Penda": ["ORL","Out","OUT","2026-12-14","Hamstring",0,"2026-12-05"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norchad Omier": ["CLE","Out","OUT","2027-01-13","Foot",0,"2026-12-01"],
     "Norman Powell": ["CHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-12"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
-    "Paul George": ["BOS","Day-To-Day","GTD","2026-12-13","Rest",0,"2026-12-12"],
+    "Paul George": ["BOS","Out","OUT","2026-12-14","Rest",0,"2026-12-13"],
     "Paul Reed": ["DET","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
     "Payton Pritchard": ["BOS","Out","OUT","2026-12-14","Personal",0,"2026-12-13"],
     "Pelle Larsson": ["MIA","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
