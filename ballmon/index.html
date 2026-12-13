@@ -1119,7 +1119,7 @@ function aiDef(){if(BT.forceD){const k=BT.forceD;BT.forceD=null;BT.kD.push(k);re
 function aiDef0(){const f=BT.foe;if(BT.ai==='wall'&&Math.random()<.4)return f.def[ri(0,1)];if(f.en>0&&Math.random()<.22)return f.def[3];const h3=BT.histO.slice(-3),runs=h3.filter(k=>k==='power').length,deep=h3.filter(k=>k==='lang').length;if(Math.random()<.4)return f.def[ri(0,2)];if(deep>=2)return f.def[2];return runs>=2?f.def[0]:f.def[1]}
 /* ---------- Spielzug-Kamera: Vogelperspektive, 11 gegen 11, Zoom ins Matchup ---------- */
 const FCV=mk(240,160),FG=FCV.getContext('2d'),YPX=6;
-const TEAMC={marlo:['#2a5cb8','#f4f4ec','#c83838'],jana:['#38a8c8','#f8f8f0','#f8f8f0'],pit:['#e8c060','#c84848','#383848'],me:['#24326e','#f07a18','#f8f8f0'],kade:['#202028','#c0c8d0','#c0c8d0'],hilde:['#3e8a48','#f0c030','#f8f8f0'],sora:['#4a6aa0','#e8f0f8','#e8f0f8'],mia:['#c84848','#f8f8f0','#f8f8f0'],udo:['#6a5030','#e8c040','#e8c040'],moench:['#a06030','#f0d8a0','#f0d8a0'],aufseher:['#505868','#c84a28','#f0f0f0'],wild:['#7a8090','#c0c8d0','#f0f0f0'],dream:['#301848','#8050c0','#c8a0f8']};
+const TEAMC={bruno:['#3a3440','#e86a18','#f8d048'],ole:['#c84838','#f8d048','#f8f8f0'],rita:['#5a6a48','#f8f8f0','#f8f8f0'],marlo:['#2a5cb8','#f4f4ec','#c83838'],jana:['#38a8c8','#f8f8f0','#f8f8f0'],pit:['#e8c060','#c84848','#383848'],me:['#24326e','#f07a18','#f8f8f0'],kade:['#202028','#c0c8d0','#c0c8d0'],hilde:['#3e8a48','#f0c030','#f8f8f0'],sora:['#4a6aa0','#e8f0f8','#e8f0f8'],mia:['#c84848','#f8f8f0','#f8f8f0'],udo:['#6a5030','#e8c040','#e8c040'],moench:['#a06030','#f0d8a0','#f0d8a0'],aufseher:['#505868','#c84a28','#f0f0f0'],wild:['#7a8090','#c0c8d0','#f0f0f0'],dream:['#301848','#8050c0','#c8a0f8']};
 const camFoeC=()=>TEAMC[BT.dream?'dream':BT.wild?'wild':(BT.tr||'kade')]||TEAMC.kade;
 const lerp=(a,b,k)=>a+(b-a)*k,ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 function pathAt(P,k){if(P.length===1)return P[0];const seg=P.length-1,f=Math.min(seg-1e-6,k*seg),i=Math.floor(f),t=f-i;return[lerp(P[i][0],P[i+1][0],t),lerp(P[i][1],P[i+1][1],t)]}
@@ -1137,6 +1137,13 @@ function defForm(k){
   if(k==='breath')return DL.concat([{x:7,y:62,r:'lb'},{x:8,y:80,r:'key'},{x:7,y:98,r:'lb'},{x:20,y:52,r:'s',q:'s1'},{x:20,y:108,r:'s'}],CB.map(c=>({...c,x:10})));
   return DL.concat([{x:4,y:62,r:'lb'},{x:4,y:80,r:'key'},{x:4,y:98,r:'lb'},{x:11,y:50,r:'s',q:'s1'},{x:11,y:110,r:'s'}],CB);
 }
+/* Coach-Ansicht: Formation verändert die Aufstellung */
+function formO(k,f){const O=offForm(k);if(!f)return O;const pass=k==='finte'||k==='lang',Q=O.find(p=>p.q==='qb'),set=(p,x,y,r)=>{if(p){p.x=x;p.y=y;if(r)p.r=r}};
+  if(pass){if(f==='I'){set(Q,-1.6,80);set(O.find(p=>p.r==='rb'),-7,80);set(O.find(p=>p.r==='wr'&&p.y===118),-4,80,'fb')}else if(f==='P'){set(Q,-4,80);set(O.find(p=>p.r==='rb'),-7,80)}}
+  else if(k==='power'){if(f==='S'){set(Q,-5,80);set(O.find(p=>p.r==='car'),-5,94);set(O.find(p=>p.r==='fb'),-1.5,42,'wr')}else if(f==='P'){set(Q,-4,80);set(O.find(p=>p.r==='fb'),-1.5,42,'wr')}}
+  else if(k==='sprint'){if(f==='I'){set(Q,-1.6,80);set(O.find(p=>p.r==='car'),-7,80);set(O.find(p=>p.r==='wr'&&p.y===42),-4,80,'fb')}else if(f==='P'){set(Q,-4,80);set(O.find(p=>p.r==='car'),-7,80)}}
+  return O}
+function formD(k,f){const D=defForm(k);if(f==='N'){const l=D.find(p=>p.r==='lb'&&p.y>90);if(l){l.r='cb';l.y=114;l.x=Math.max(l.x,5)}}return D}
 function carrierPath(k,y,start){
   const s=[start.x,start.y];
   if(k==='sprint')return[s,[-1,122],[Math.max(-1,Math.min(y,2)),130],[y,128]];
@@ -1149,7 +1156,7 @@ function passPaths(k,y,res){
   return{rp,qp};
 }
 const HK=4,HDC=$('hdcv'),HG=HDC.getContext('2d');
-const TNAME={marlo:'GULLS',jana:'SWIMMERS',pit:'BEACH',me:'ROOKIES',kade:'KADE',hilde:'HARVESTERS',sora:'SUMMIT',mia:'SCOUTS',udo:'MINERS',moench:'MONKS',aufseher:'FERRUM',wild:'WILD',dream:'SHADOWS'};
+const TNAME={bruno:'FORGERS',ole:'FURNACE',rita:'GUARDS',marlo:'GULLS',jana:'SWIMMERS',pit:'BEACH',me:'ROOKIES',kade:'KADE',hilde:'HARVESTERS',sora:'SUMMIT',mia:'SCOUTS',udo:'MINERS',moench:'MONKS',aufseher:'FERRUM',wild:'WILD',dream:'SHADOWS'};
 const camFoeKey=()=>BT.dream?'dream':BT.wild?'wild':(BT.tr||'kade');
 function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return'rgb('+r+','+g+','+b+')'}
 function hdField(g,C,X){
@@ -1294,8 +1301,9 @@ async function kickCam(ok){
 async function fieldCam(offM,defM,y,meOff){
   if(!CAMON)return;
   const off=meOff?BT.me:BT.foe,def=meOff?BT.foe:BT.me,los=100-BT.yard;
-  const O=offForm(offM.k),D=defForm(defM.k),pass=offM.k==='finte'||offM.k==='lang',pres=BT.passRes||'catch';
+  const O=formO(offM.k,BT.pf&&BT.pf.o),D=formD(defM.k,BT.pf&&BT.pf.d),pass=offM.k==='finte'||offM.k==='lang',pres=BT.passRes||'catch';
   const st=O.find(p=>p.r==='car')||O.find(p=>p.q==='qb'),cp=carrierPath(offM.k,y,st),PP=pass?passPaths(offM.k,y,pres):null;
+  if(PP){const Q=O.find(p=>p.q==='qb');if(Q){PP.qp[0]=[Q.x,Q.y];if(Q.x>-4)PP.qp.splice(1,0,[-4,80])}}
   const offPos=(STARTERS[off.sid]||{}).pos,combo=!!off.members;
   let keySlot,slot2=null,offSid=off.sid,offSid2=null;
   if(pass){if(combo){keySlot='wr1';slot2='qb';offSid=off.sid2;offSid2=off.sid}else if(offPos==='Quarterback')keySlot='qb';else keySlot='wr1'}
@@ -1600,7 +1608,7 @@ TRAINERS.rita={opp:'Werkschützin Rita',tr:'rita',fmt:2,team:[['Kranling',19],['
     pre:['Halt! Werksgelände von Ferrum. Nur wer zwei gegen zwei besteht, kommt durch.'],
     win:['Okay, du darfst passieren. Ich hab dich nicht gesehen.','Unter uns: Ferrum bezahlt mich, damit ich Leute von der Werkshalle 3 fernhalte. Was da drin ist, will ich gar nicht wissen.'],
     lose:['Zurück nach Portus mit dir.'],after:'Ich hab dich immer noch nicht gesehen.'};
-const BRUNO={opp:'Bruno Kessler',tr:'bruno',fmt:3,team:[['Ambossaurus',24],['Bolzkrabbe',23],['Kranotaur',23],['Schlotmolch',23],['Panzerpuppe',22],['Schmiedling',22]],rounds:3,gim:'laerm',ai:'wall',champ:true};
+const BRUNO={opp:'Bruno Kessler',tr:'bruno',fmt:3,team:[['Ambossaurus',23],['Bolzkrabbe',22],['Kranotaur',22],['Schlotmolch',22],['Panzerpuppe',21],['Schmiedling',21]],rounds:3,gim:'laerm',ai:'wall',champ:true};
 async function brunoTalk(){F.tr=F.tr||{};
   if(F.tr.bruno){await say('Bruno Kessler','...');await say('Bruno Kessler','Ferrum hat angerufen. Sie wollen Ambossaurus nach Neonis traden. Mitten in der Saison.');await say('Bruno Kessler','Nicht mit mir. Wenn du gegen die Konsortien spielst, steh ich an deiner Line.');return}
   if((F.siegel||0)<3){await say('Bruno Kessler','...');await say('Bruno Kessler','Drei Siegel. Dann reden wir.');return}
