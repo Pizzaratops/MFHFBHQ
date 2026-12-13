@@ -3000,9 +3000,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910098",
-      line: "Boston Celtics @ Brooklyn Nets (12/13 - 3:00 PM EST)",
+      line: "Boston Celtics @ Brooklyn Nets (7:43 - 1st)",
       completed: false,
-      statusText: "12/13 - 3:00 PM EST",
+      statusText: "7:43 - 1st",
       away: {
         abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
