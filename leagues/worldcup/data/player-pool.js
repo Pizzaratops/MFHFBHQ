@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-13T13:02:48.533Z
+//  Stand: 2026-12-13T14:02:46.083Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -102,7 +102,7 @@ const WC_PLAYER_POOL = [
 ["05ujv","Balsa Koprivica","(N/A)","C","C,Flx","FA"],
 ["04ewf","Bam Adebayo","MIA","C","PF,C,F,Flx","T"],
 ["059vu","Barry Brown Jr.","(N/A)","PG","PG,G,Flx","FA"],
-["06mkm","Baylor Scheierman","BOS","SG","SG,G,SF,F,Flx","FA"],
+["06mkm","Baylor Scheierman","BOS","SG","SG,G,SF,F,Flx","T"],
 ["07apk","Ben Humrichous","(N/A)","F","SF,PF,F,Flx","FA"],
 ["06v5t","Ben Saraf","BKN","SG","SG,G,Flx","FA"],
 ["06caa","Ben Sheppard","IND","SG","SG,G,SF,F,Flx","FA"],
@@ -241,7 +241,7 @@ const WC_PLAYER_POOL = [
 ["06v5a","Collin Murray-Boyles","TOR","PF","PF,C,F,Flx","T"],
 ["04qrm","Collin Sexton","LAL","SG","PG,SG,G,Flx","FA"],
 ["06v5l","Cooper Flagg","DAL","SF","PG,SG,G,SF,F,Flx","T"],
-["05uip","Corey Kispert","ATL","SF","SG,G,SF,PF,F,Flx","T"],
+["05uip","Corey Kispert","ATL","SF","SG,G,SF,PF,F,Flx","FA"],
 ["06pvt","Cormac Ryan","MIL","SG","SG,G,Flx","FA"],
 ["027pf","Cory Joseph","(N/A)","PG","PG,G,Flx","FA"],
 ["06cp4","Craig Porter","CLE","PG","PG,G,Flx","FA"],
@@ -731,7 +731,7 @@ const WC_PLAYER_POOL = [
 ["06213","Keegan Murray","SAC","PF","SF,PF,F,Flx","T"],
 ["06pty","Keion Brooks","(N/A)","SF","SF,F,Flx","FA"],
 ["06mpg","Keisei Tominaga","(N/A)","PG","PG,G,Flx","FA"],
-["051p9","Keldon Johnson","SAS","SF","SG,G,SF,F,Flx","T"],
+["051p9","Keldon Johnson","SAS","SF","SG,G,SF,F,Flx","FA"],
 ["06mk7","Kelel Ware","MIL","C","PF,C,F,Flx","T"],
 ["062sq","Kellan Grady","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["031m0","Kelly Olynyk","(N/A)","C","C,Flx","FA"],
@@ -1001,7 +1001,7 @@ const WC_PLAYER_POOL = [
 ["0622z","Orlando Robinson","(N/A)","C","C,Flx","FA"],
 ["06cef","Oscar Tshiebwe","HOU","C","C,Flx","FA"],
 ["059ca","Oshae Brissett","(N/A)","SF","SF,F,Flx","FA"],
-["06mlm","Oso Ighodaro","PHO","PF","PF,C,F,Flx","T"],
+["06mlm","Oso Ighodaro","PHO","PF","PF,C,F,Flx","FA"],
 ["076u7","Otega Oweh","(N/A)","SG","SG,G,Flx","FA"],
 ["0621a","Ousmane Dieng","MIL","C","PF,C,F,Flx","T"],
 ["051os","P.J. Washington","DAL","PF","SF,PF,C,F,Flx","T"],
@@ -1145,7 +1145,7 @@ const WC_PLAYER_POOL = [
 ["042n8","Taurean Prince","DET","SF","SG,G,SF,F,Flx","FA"],
 ["07atg","Taye Fields","(N/A)","G","PG,SG,G,Flx","FA"],
 ["06qf9","Taylor Funk","(N/A)","F","SF,PF,F,Flx","FA"],
-["06cc0","Taylor Hendricks","MEM","PF","SF,PF,C,F,Flx","T"],
+["06cc0","Taylor Hendricks","MEM","PF","SF,PF,C,F,Flx","FA"],
 ["06ho4","Taze Moore","(N/A)","SG","SG,G,Flx","FA"],
 ["051ps","Terance Mann","NOR","SG","PG,SG,G,SF,F,Flx","FA"],
 ["056aq","Terence Davis","(N/A)","SG","SG,G,Flx","FA"],
