@@ -71,7 +71,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 .screen.battle #tb{height:35%}
 #menu .mv{grid-column:span 6}
 #menu .mv.mv3{grid-column:span 4;font-size:2.35cqw;padding-left:2.4cqw}
-#menu .mv.mv3 small{font-size:1.75cqw}#menu .mini{grid-column:span 4;padding-left:2.6cqw}#menu .mini.m4{grid-column:span 3;padding-left:2.2cqw}#menu .mini span{font-size:2.2cqw}
+#menu .mv.mv3 small{font-size:1.75cqw}#menu .mini{grid-column:span 4;padding-left:2.6cqw}#menu .mini.m4{grid-column:span 3;padding-left:2.2cqw}#menu .mini span{font-size:2.05cqw}
 #menu.on{display:grid}
 #menu button{font:inherit;font-size:2.8cqw;line-height:1.1;white-space:nowrap;overflow:hidden;text-align:left;background:transparent;border:0;border-radius:1cqw;padding:.3cqw 1cqw .3cqw 3cqw;color:#383838;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:center}
 #menu button small{font-size:2.1cqw;color:#687080;overflow:hidden;text-overflow:ellipsis}#menu button.sel{background:#dcecfa}
@@ -108,7 +108,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 <li><b>Spezialzüge</b> (3× pro Spiel): +3 Yards, Typ-Vorteil ×1,5. Spezial-Abwehr kostet den Gegner Yards, egal was er läuft.</li>
 <li><b>Ausdauer</b> unter 30: schwächer, unter 25 Fumble-Gefahr. Durchatmen: +30, kostet einen Versuch.</li>
 <li><b>Antreiben:</b> +30 % Stärke für einen Spielzug, aber Bindung −8.</li>
-<li><b>Scouting</b> unten links zeigt, was Kade zuletzt oft gespielt hat. Er liest aber auch deine Muster.</li></ul>
+<li><b>Scouting</b> unten links zeigt, was Kade zuletzt oft gespielt hat. Er liest aber auch deine Muster.</li>
+<li><b>Coach-Ansicht</b> (Knopf unten, Trainerkämpfe): Vor jedem Call wählst du eine Formation. <b>I-Formation</b> +2 Power, Pässe schwächer. <b>Shotgun</b> +2 langer Pass, Power −2. <b>Pistol</b> ausgewogen, +1 Sprint. Abwehr: <b>Base 4-3</b> stoppt Läufe, <b>Nickel</b> stoppt Pässe. Pre-Snap siehst du die gegnerische Formation: lies sie und such die Lücke.</li></ul>
 <div class="go">A, B oder Tippen schließt das Playbook</div></div></div>
 <div id="fade"></div>
 <div id="card"><canvas id="cardCv" width="64" height="64"></canvas><div><b id="cardName"></b><div class="chips" id="cardChips"></div><div id="cardDesc"></div></div></div>
@@ -135,7 +136,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 <div class="dpad"><button class="u" data-d="up" aria-label="Hoch">&#9650;</button><button class="l" data-d="left" aria-label="Links">&#9664;</button><button class="r" data-d="right" aria-label="Rechts">&#9654;</button><button class="d" data-d="down" aria-label="Runter">&#9660;</button></div>
 <div class="ab"><button class="b" data-k="b" aria-label="B-Knopf">B</button><button class="a" data-k="a" aria-label="A-Knopf">A</button></div>
 </div>
-<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller)</span><span style="display:flex;gap:8px"><button type="button" id="teamBtn">Team (T)</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="mute">Musik: an</button></span></div>
+<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller)</span><span style="display:flex;gap:8px"><button type="button" id="teamBtn">Team (T)</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="coachBtn">Coach: an</button><button type="button" id="mute">Musik: an</button></span></div>
 <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Figuren-Sprites: <a href="https://github.com/Tuxemon/Tuxemon" style="color:inherit">Tuxemon-Projekt</a> (Catch Challenger, Sanglorian, Pixel Scuba u. a.), Lizenz CC BY-SA 4.0. Monster, Stadt und Musik: eigene Werke.</p>
 <p style="font-size:13px;margin:6px 0 0"><a href="dex.html" style="color:inherit">📖 Ball-Dex</a> · <a href="soundtrack.html" style="color:inherit">🎵 Soundtrack</a> · <a href="sprites.html" style="color:inherit">🎨 Sprite-Vergleich</a> · <a href="../" style="color:inherit">← MFHFB HQ</a></p>
 </div>
@@ -1011,6 +1012,8 @@ const fanfare=(win)=>{if(!ac)return;const t=ac.currentTime+.05;mus.gain.cancelSc
 const sfxTrain=()=>{if(ac){const t=ac.currentTime;tone(t,79,.5,'square',.04,sfx);tone(t,83,.5,'square',.04,sfx);tone(t+.55,79,.8,'square',.04,sfx);tone(t+.55,83,.8,'square',.04,sfx)}};
 document.addEventListener('visibilitychange',()=>{if(ac){if(document.hidden)ac.suspend();else ac.resume()}});
 $('teamBtn').addEventListener('click',()=>press('t'));
+let COACH=true;try{COACH=localStorage.getItem('bm-coach')!=='0'}catch(e){}
+const coachBtn=$('coachBtn');const showCoach=()=>coachBtn.textContent='Coach: '+(COACH?'an':'aus');showCoach();coachBtn.addEventListener('click',()=>{COACH=!COACH;try{localStorage.setItem('bm-coach',COACH?'1':'0')}catch(e){}showCoach()});
 const camBtn=$('camBtn');const showCam=()=>camBtn.textContent='Kamera: '+(CAMON?'an':'aus');showCam();camBtn.addEventListener('click',()=>{CAMON=!CAMON;try{localStorage.setItem('mfhfb:ballmon:cam',CAMON?'1':'0')}catch(e){}showCam()});
 const muteBtn=$('mute');const showMute=()=>muteBtn.textContent='Musik: '+(muted?'aus':'an');showMute();
 muteBtn.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('mfhfb:ballmon:muted',muted?'1':'0')}catch(e){}if(master)master.gain.value=muted?0:.8;showMute()});
@@ -1074,26 +1077,39 @@ function scoutTip(phase){
   const tip=phase==='off'?{tackle:'Sprint oder Pass',read:'Power-Lauf',blitz:'Kurzer Pass',spdef:'ein normaler Lauf'}[top]:{power:'Tackle oder Blitz',sprint:'Lesen',finte:'Lesen',lang:'Blitz'}[top];
   return'Scouting: '+who+' spielte zuletzt '+c[top]+'× '+KNAME[top]+(tip?'. Tipp: '+tip+'.':'.');
 }
+
+/* ---------- Coach-Ansicht: Formationen vor dem Call ---------- */
+const FNM={I:'I-Formation',S:'Shotgun',P:'Pistol',B:'Base 4-3',N:'Nickel'},FSUB={I:'Form. +Lauf',S:'Form. +Pass',P:'Form. +Sprint',B:'Form. vs. Lauf',N:'Form. vs. Pass'};
+const FMO={I:{power:2,sprint:1,finte:-1,lang:-2},S:{power:-2,sprint:0,finte:1,lang:2},P:{power:0,sprint:1,finte:0,lang:0}};
+const FMD={B:{power:-2,sprint:-1,finte:1,lang:2},N:{power:2,sprint:1,finte:-1,lang:-2}};
+const coachOn=()=>COACH&&BT&&!BT.wild&&!BT.dream&&!BT.dmg;
+function aiOffForm(){const r=Math.random();if(BT.ai==='bomb')return r<.6?'S':r<.8?'P':'I';if(BT.ai==='power'||BT.ai==='wall')return r<.6?'I':r<.8?'P':'S';return['I','S','P'][ri(0,2)]}
+function aiDefForm(){const h3=BT.histO.slice(-3),pas=h3.filter(k=>k==='finte'||k==='lang').length,run=h3.filter(k=>k==='power'||k==='sprint').length;
+  if(BT.formO==='S'&&Math.random()<.5)return'N';if(BT.formO==='I'&&Math.random()<.5)return'B';if(pas>=2)return'N';if(run>=2)return'B';return Math.random()<.5?'B':'N'}
 const NAV=[{r:1,d:2},{l:0,d:3},{u:0,r:3,d:4},{u:1,l:2,d:6},{u:2,r:5},{u:2,l:4,r:6},{u:3,l:5,r:7},{u:3,l:6}];
 function pickMove(phase){return new Promise(res=>{const f=BT.me,list=phase==='off'?f.off:f.def;
   const SUB={power:'schlägt Lesen',sprint:'schlägt Tackle, Blitz',finte:'schlägt Blitz, Tackle',lang:'Big Play · Blitz = Sack',tackle:'stoppt Power-Lauf',read:'stoppt Sprint, Pässe',blitz:'Risiko · stoppt Lauf'};
-  const items=list.map(m=>({label:m.n,sub:m.sp?m.t+'-Spezial · '+f.en+'/3':SUB[m.k],val:m,dis:!!(m.sp&&f.en<=0),cls:list.length>4?'mv mv3':'mv'}));
+  const items=list.map(m=>({label:m.n,sub:m.sp?m.t+'-Spezial · '+f.en+'/3':SUB[m.k],val:m,dis:!!(m.sp&&f.en<=0),cls:(list.length>4||(coachOn()&&!BT.wild))?'mv mv3':'mv'}));
   if(BT.wild)items.push({label:'Kapsel ×'+F.kap,sub:'',val:'cap',cls:'mini m4',dis:F.kap<=0},{label:BT.od?'Antreiben: AN':'Antreiben',sub:'',val:'od',cls:'mini m4'},{label:'Team',sub:'',val:'team',cls:'mini m4'},{label:'Weiter',sub:'',val:'run',cls:'mini m4'});
-  else{items.push({label:BT.od?'Antreiben: AN':'Antreiben',sub:'',val:'od',cls:'mini'});
-  if(phase==='off')items.push(BT.down===4?{label:'Field Goal '+Math.round(fgP()*100)+'%',sub:'',val:'fg',cls:'mini'}:{label:'Durchatmen',sub:'',val:'breath',cls:'mini'});
-  else items.push({label:'Verschnaufen',sub:'',val:'breath',cls:'mini'});
-  items.push({label:'Playbook ?',sub:'',val:'pb',cls:'mini'});}
+  else{const co=coachOn(),mc='mini';
+  if(co){if(phase==='off'){BT.formO=BT.formO||'P';BT.fD=aiDefForm();BT.fO=null}else{BT.formD=BT.formD||'B';BT.fO=aiOffForm();BT.fD=null}
+    const fk=phase==='off'?BT.formO:BT.formD;items.splice(list.length,0,{label:FNM[fk],sub:FSUB[fk],val:'form',cls:'mv mv3'})}
+  items.push({label:BT.od?'Antreiben: AN':'Antreiben',sub:'',val:'od',cls:mc});
+  if(phase==='off')items.push(BT.down===4?{label:'Field Goal '+Math.round(fgP()*100)+'%',sub:'',val:'fg',cls:mc}:{label:'Durchatmen',sub:'',val:'breath',cls:mc});
+  else items.push({label:'Verschnaufen',sub:'',val:'breath',cls:mc});
+  items.push({label:'Playbook ?',sub:'',val:'pb',cls:mc});}
   const prev=menu&&menu.phase===phase?menu.i:0;menu={items,i:items[prev]&&!items[prev].dis?prev:0,res,phase};
-  tb.classList.add('on','split');tbName.hidden=true;tbArrow.hidden=true;tbText.textContent=phase==='off'?'Angriff! Dein Call?':'Abwehr! Dein Call?';const sc=document.createElement('span');sc.className='scout';sc.textContent=BT.scout||scoutTip(phase);tbText.appendChild(sc);
+  tb.classList.add('on','split');tbName.hidden=true;tbArrow.hidden=true;tbText.textContent=phase==='off'?'Angriff! Dein Call?':'Abwehr! Dein Call?';const sc=document.createElement('span');sc.className='scout';sc.textContent=(coachOn()&&!BT.scout?(phase==='off'?'Pre-Snap: Abwehr steht in '+FNM[BT.fD]+'. ':'Pre-Snap: Angriff kommt in '+FNM[BT.fO]+'. '):'')+(BT.scout||scoutTip(phase));tbText.appendChild(sc);
   drawMenu();menuEl.classList.add('on')})}
 function drawMenu(){menuEl.innerHTML='';menu.items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className=(it.cls||'')+(i===menu.i?' sel':'');b.disabled=it.dis;const l=document.createElement('span');l.textContent=it.label;b.append(l);if(it.sub){const sm=document.createElement('small');sm.textContent=it.sub;b.append(sm)}b.addEventListener('click',()=>selMenu(i));menuEl.appendChild(b)})}
 function moveMenu(k){if(!menu||pbRes)return;const bs=[...menuEl.children],r0=bs[menu.i]&&bs[menu.i].getBoundingClientRect();if(!r0)return;const cx=r0.left+r0.width/2,cy=r0.top+r0.height/2,d={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[k[0]];let best=-1,bd=1e9;
   bs.forEach((b,i)=>{if(i===menu.i)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy,along=x*d[0]+y*d[1];if(along<=4)return;const off=Math.abs(x*d[1])+Math.abs(y*d[0]),sc=along+off*2.2;if(sc<bd){bd=sc;best=i}});if(best<0)return;menu.i=best;drawMenu();sfxBlip()}
 function selMenu(i){if(!menu)return;const it=menu.items[i];menu.i=i;if(!it||it.dis)return;sfxBlip();
+  if(it.val==='form'){if(menu.phase==='off'){const o=['P','I','S'];BT.formO=o[(o.indexOf(BT.formO)+1)%3];it.label=FNM[BT.formO];it.sub=FSUB[BT.formO]}else{BT.formD=BT.formD==='B'?'N':'B';it.label=FNM[BT.formD];it.sub=FSUB[BT.formD]}drawMenu();return}
   if(it.val==='od'){BT.od=!BT.od;it.label=BT.od?'Antreiben: AN':'Antreiben';drawMenu();return}
   if(it.val==='pb'){openPB();return}
   const r=menu.res;menu.res=null;menuEl.classList.remove('on');tb.classList.remove('split');const keep=menu;menu=null;keep.last=i;r(it.val)}
-function aiOff(){if(BT.forceO){const k=BT.forceO;BT.forceO=null;BT.kO.push(k);return BT.foe.off.find(m=>m.k===k)}const v=aiOff0();if(v&&v.k)BT.kO.push(v.k);return v}
+function aiOff(){if(BT.forceO){const k=BT.forceO;BT.forceO=null;BT.kO.push(k);return BT.foe.off.find(m=>m.k===k)}let v=aiOff0();if(coachOn()&&BT.fO&&v&&v.k&&!v.sp&&Math.random()<.6){const N=BT.foe.off.filter(m=>!m.sp),G=k=>N.find(m=>m.k===k);if(BT.fO==='S'&&v.k==='power')v=G(Math.random()<.5?'finte':'lang')||v;else if(BT.fO==='I'&&(v.k==='lang'||v.k==='finte'))v=G('power')||v}if(v&&v.k)BT.kO.push(v.k);return v}
 function aiOff0(){const f=BT.foe,N=f.off.filter(m=>!m.sp),S=f.off.find(m=>m.sp),G=k=>N.find(m=>m.k===k)||N[0];
   if(BT.down===4)return BT.togo<=2?G('power'):'fg';if(BT.ai==='power'&&Math.random()<.4)return G('power');if(BT.ai==='kick'&&BT.down>=3&&BT.yard<=40)return 'fg';if(BT.ai==='bomb'&&Math.random()<.35)return G('lang');if(BT.ai==='wall'&&Math.random()<.35)return G('power');if(f.en>0&&Math.random()<.3)return S;
   const h3=BT.hist.slice(-3),reads=h3.filter(k=>k==='read').length,bl=h3.filter(k=>k==='blitz').length;if(Math.random()<.35)return N[ri(0,N.length-1)];if(reads>=2)return G('power');if(bl>=2)return G('finte');return[G('sprint'),G('finte'),G('lang')][ri(0,2)]}
@@ -1236,7 +1252,8 @@ function hdUI(g,C){
     box(W/2-300,12,600,46,'rgba(12,16,32,.88)');box(W/2-296,16,292,38,C.offC[0]);box(W/2+4,16,292,38,C.defC[0]);
     g.font='900 22px "Arial Black",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(C.offN,W/2-150,36);g.fillText(C.defN,W/2+150,36);
     g.fillStyle='#ffd84a';g.font='900 16px Arial';g.fillText('VS',W/2,36);
-    if(BT.gim==='wind'){const w=BT.wind||0;box(W-196,62,184,28,'rgba(12,16,32,.82)');g.fillStyle=w>0?'#7af08c':w<0?'#ff8a64':'#f4f6ee';g.font='bold 16px Arial';g.fillText(w>0?'WIND  ➜  RÜCKEN':w<0?'WIND  ⬅  GEGEN':'WINDSTILL',W-104,77)}
+    if(BT.pf){g.font='900 14px Arial';[[BT.pf.o,W/2-250],[BT.pf.d,W/2+250]].forEach(([f,x])=>{const t=FNM[f].toUpperCase();const w=g.measureText(t).width+20;box(x-w/2,60,w,22,'rgba(12,16,32,.82)');g.fillStyle='#ffd84a';g.fillText(t,x,72)})}
+    if(BT.gim==='wind'){const w=BT.wind||0;box(W-196,90,184,28,'rgba(12,16,32,.82)');g.fillStyle=w>0?'#7af08c':w<0?'#ff8a64':'#f4f6ee';g.font='bold 16px Arial';g.fillText(w>0?'WIND  ➜  RÜCKEN':w<0?'WIND  ⬅  GEGEN':'WINDSTILL',W-104,105)}
     const sc=BT.wild?'PROBETRAINING':(BT.dream?'SUPERB OWL · Q4':'DU '+BT.pts[0]+' : '+BT.pts[1]+' '+(BT.opp||'Kade').toUpperCase());box(W/2-150,62,300,28,'rgba(12,16,32,.82)');g.fillStyle='#f4f6ee';g.font='bold 17px Arial';g.fillText(sc,W/2,77);
     const dn=ORDB[Math.min(BT.down,4)].toUpperCase()+' & '+(C.togo>=C.ydl?'GOAL':C.togo),spot=C.los<50?'OWN '+Math.round(C.los):'OPP '+Math.round(100-C.los);
     box(W/2-200,588,400,40,'rgba(12,16,32,.9)');box(W/2-196,592,190,32,'#ffd84a');g.fillStyle='#101018';g.font='900 20px "Arial Black",Arial';g.fillText(dn,W/2-101,609);g.fillStyle='#fff';g.font='bold 20px Arial';g.fillText('BALL: '+spot,W/2+97,609)}
@@ -1312,6 +1329,7 @@ async function play(offM,defM){
   if(offM.sp){y+=3;eO=eff(off.type,def.type);if(y>0)y*=eO}
   if(defM.k==='spdef'){eD=eff(def.type,off.type);y-=4*eD}
   if(BT.gim==='korn'){if(offM.k==='sprint'||offM.k==='finte')y+=2;if(defM.k==='read')y+=1}
+  BT.pf=null;if(coachOn()){const oF=meOff?BT.formO:BT.fO,dF=meOff?BT.fD:BT.formD;if(oF&&dF){const fk=offM.sp?(off.offKind||offM.k):offM.k;y+=((FMO[oF]||{})[fk]||0)+((FMD[dF]||{})[fk]||0);BT.pf={o:oF,d:dF}}}
   const isPass=offM.k==='finte'||offM.k==='lang';let passRes=null;
   if(isPass){if(defM.k==='blitz'&&mx<0){passRes='sack';y=Math.min(y,-3)}else if(y<=0||(offM.k==='lang'&&y<12&&Math.random()<.18)){passRes='inc';y=0}else passRes='catch'}
   if(BT.gim==='wind'&&offM.k==='lang'&&passRes==='catch')y+=5*(BT.wind||0);
