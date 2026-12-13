@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-13T05:10:30.615Z",
+ "updated": "2026-12-13T06:22:48.207Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -285,9 +285,9 @@ const USM_ROLES = {
      "fpg": 9.4
     },
     "without": {
-     "g": 9,
-     "min": 17.2,
-     "fpg": 12.6
+     "g": 10,
+     "min": 17.5,
+     "fpg": 12.7
     }
    }
   ],
@@ -876,96 +876,6 @@ const USM_ROLES = {
      "g": 3,
      "min": 21.3,
      "fpg": 13.8
-    }
-   }
-  ],
-  "Toumani Camara": [
-   {
-    "mate": "Robert Williams III",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 21,
-     "min": 30.5,
-     "fpg": 15.9
-    },
-    "without": {
-     "g": 3,
-     "min": 35,
-     "fpg": 22.3
-    }
-   }
-  ],
-  "Deni Avdija": [
-   {
-    "mate": "Robert Williams III",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 19,
-     "min": 33.4,
-     "fpg": 31.1
-    },
-    "without": {
-     "g": 3,
-     "min": 27.7,
-     "fpg": 27.7
-    }
-   }
-  ],
-  "Donovan Clingan": [
-   {
-    "mate": "Robert Williams III",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 21,
-     "min": 26.3,
-     "fpg": 25.6
-    },
-    "without": {
-     "g": 3,
-     "min": 34,
-     "fpg": 31.2
-    }
-   }
-  ],
-  "Scoot Henderson": [
-   {
-    "mate": "Robert Williams III",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 21,
-     "min": 24,
-     "fpg": 10.1
-    },
-    "without": {
-     "g": 3,
-     "min": 31.7,
-     "fpg": 24
-    }
-   }
-  ],
-  "Micah Potter": [
-   {
-    "mate": "Robert Williams III",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 12,
-     "min": 8,
-     "fpg": 4.8
-    },
-    "without": {
-     "g": 3,
-     "min": 15,
-     "fpg": 8.8
     }
    }
   ]
