@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-13T02:15:53.469Z",
+ "updated": "2026-12-13T03:15:51.562Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -339,9 +339,9 @@ const USM_ROLES = {
      "fpg": 33.3
     },
     "without": {
-     "g": 20,
-     "min": 33.5,
-     "fpg": 26.1
+     "g": 21,
+     "min": 33.6,
+     "fpg": 25.6
     }
    }
   ],
@@ -357,8 +357,8 @@ const USM_ROLES = {
      "fpg": 18.6
     },
     "without": {
-     "g": 20,
-     "min": 34.8,
+     "g": 21,
+     "min": 34.7,
      "fpg": 25.4
     }
    }
@@ -375,9 +375,9 @@ const USM_ROLES = {
      "fpg": 12.5
     },
     "without": {
-     "g": 18,
-     "min": 18.7,
-     "fpg": 7.5
+     "g": 19,
+     "min": 18.5,
+     "fpg": 7.6
     }
    }
   ],
@@ -393,9 +393,9 @@ const USM_ROLES = {
      "fpg": -0.2
     },
     "without": {
-     "g": 18,
-     "min": 10.7,
-     "fpg": 4.9
+     "g": 19,
+     "min": 11.2,
+     "fpg": 5.1
     }
    }
   ],
@@ -504,6 +504,60 @@ const USM_ROLES = {
      "g": 4,
      "min": 4.3,
      "fpg": 1.4
+    }
+   }
+  ],
+  "Goga Bitadze": [
+   {
+    "mate": "Paolo Banchero",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-14",
+    "with": {
+     "g": 18,
+     "min": 15.2,
+     "fpg": 10.8
+    },
+    "without": {
+     "g": 3,
+     "min": 27.7,
+     "fpg": 17
+    }
+   }
+  ],
+  "Nikola Vucevic": [
+   {
+    "mate": "Paolo Banchero",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-14",
+    "with": {
+     "g": 17,
+     "min": 12.9,
+     "fpg": 8.4
+    },
+    "without": {
+     "g": 3,
+     "min": 9.7,
+     "fpg": 2.5
+    }
+   }
+  ],
+  "Jevon Carter": [
+   {
+    "mate": "Paolo Banchero",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-14",
+    "with": {
+     "g": 15,
+     "min": 14.9,
+     "fpg": 8.8
+    },
+    "without": {
+     "g": 3,
+     "min": 4.3,
+     "fpg": 2.5
     }
    }
   ],
