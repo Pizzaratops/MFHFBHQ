@@ -78,7 +78,7 @@ const DYNASTY_LIVE = [
   { name: "Sandro Mamukelashvili", baseRank: 193, liveRank: 212, delta: -19, games: 24, expRank: 97, seasonRank: 175, shift: -0.09, source: "season" },
   { name: "Jalen Smith", baseRank: 197, liveRank: 166, delta: 31, games: 20, expRank: 143, seasonRank: 42, shift: 0.17, source: "season" },
   { name: "Cam Spencer", baseRank: 199, liveRank: 167, delta: 32, games: 26, expRank: 144, seasonRank: 48, shift: 0.17, source: "season" },
-  { name: "Malik Monk", baseRank: 208, liveRank: 227, delta: -19, games: 19, expRank: 140, seasonRank: 253, shift: -0.09, source: "season" },
+  { name: "Malik Monk", baseRank: 208, liveRank: 227, delta: -19, games: 19, expRank: 140, seasonRank: 254, shift: -0.09, source: "season" },
   { name: "DeMar DeRozan", baseRank: 210, liveRank: 240, delta: -30, games: 21, expRank: 98, seasonRank: 238, shift: -0.13, source: "season" },
   { name: "Pelle Larsson", baseRank: 211, liveRank: 194, delta: 17, games: 20, expRank: 191, seasonRank: 121, shift: 0.08, source: "season" },
   { name: "Nolan Traoré", baseRank: 229, liveRank: 200, delta: 29, games: 14, expRank: 307, seasonRank: 142, shift: 0.14, source: "season" },
