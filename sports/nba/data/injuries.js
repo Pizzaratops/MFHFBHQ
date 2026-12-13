@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-13T00:01:07.254Z",
+  "updated": "2026-12-13T00:28:15.104Z",
   "players": {
     "Alex Morales": ["ORL","Out","OUT","2026-12-14","Thumb",0,"2026-12-12"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -21,7 +21,6 @@ const NBA_INJURIES = {
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-13","Lower Leg",0,"2026-12-12"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-12","Calf",0,"2026-12-12"],
     "De'Aaron Fox": ["SA","Out","OUT","2026-12-15","Hamstring",0,"2026-12-12"],
-    "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-12","Back",0,"2026-12-12"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
@@ -39,7 +38,7 @@ const NBA_INJURIES = {
     "Javonte Green": ["DET","Out","OUT","2026-12-14","Groin",0,"2026-12-12"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-15","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-11"],
-    "Jaylen Clark": ["MIN","Out","GTD","2026-12-12","Hamstring",0,"2026-12-11"],
+    "Jaylen Clark": ["MIN","Out","OUT","2026-12-14","Hamstring",0,"2026-12-13"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Day-To-Day","GTD","2026-12-12","Knee",0,"2026-12-12"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-14","Knee",0,"2026-12-05"],
@@ -61,7 +60,7 @@ const NBA_INJURIES = {
     "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-13","Illness",0,"2026-12-12"],
     "Luguentz Dort": ["ATL","Out","OUT","2026-12-17","Shoulder",0,"2026-12-07"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-14","Calf",0,"2026-12-11"],
-    "Luke Kennard": ["PHX","Day-To-Day","GTD","2026-12-12","Back",0,"2026-12-12"],
+    "Luke Kennard": ["PHX","Day-To-Day","GTD","2026-12-12","Back",0,"2026-12-13"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","OUT","2026-12-14","Groin",0,"2026-12-11"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
@@ -74,7 +73,6 @@ const NBA_INJURIES = {
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Norchad Omier": ["CLE","Out","OUT","2027-01-13","Foot",0,"2026-12-01"],
     "Norman Powell": ["CHI","Out","OUT","2026-12-14","Hamstring",0,"2026-12-12"],
-    "OG Anunoby": ["NY","Day-To-Day","GTD","2026-12-12","Hamstring",0,"2026-12-11"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
     "Paul George": ["BOS","Day-To-Day","GTD","2026-12-13","Rest",0,"2026-12-12"],
     "Paul Reed": ["DET","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
