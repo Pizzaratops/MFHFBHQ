@@ -4057,9 +4057,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401929007",
-      line: "SE Louisiana Lions @ Hawai'i Rainbow Warriors (Halftime)",
+      line: "SE Louisiana Lions @ Hawai'i Rainbow Warriors (3:26 - 2nd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "3:26 - 2nd",
       away: {
         abbr: "SELA", name: "SE Louisiana Lions", score: null,
         players: [
@@ -4075,9 +4075,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401917570",
-      line: "Santa Clara Broncos @ Murray State Racers (2:13 - 1st)",
+      line: "Santa Clara Broncos @ Murray State Racers (6:39 - 2nd)",
       completed: false,
-      statusText: "2:13 - 1st",
+      statusText: "6:39 - 2nd",
       away: {
         abbr: "SCla", name: "Santa Clara Broncos", score: null,
         players: [
