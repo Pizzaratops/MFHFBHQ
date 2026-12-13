@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-13T04:17:34.517Z",
+  "updated": "2026-12-13T16:01:04.546Z",
   "players": {
     "Alex Morales": ["ORL","Out","OUT","2026-12-14","Thumb",0,"2026-12-12"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -25,14 +25,14 @@ const NBA_INJURIES = {
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Draymond Green": ["GS","Out","OUT","2026-12-14","Shoulder",0,"2026-12-12"],
     "Dylan Harper": ["SA","Day-To-Day","GTD","2026-12-13","Ankle",0,"2026-12-12"],
-    "Franz Wagner": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-13"],
+    "Franz Wagner": ["ORL","Day-To-Day","GTD","2026-12-14","Ankle",0,"2026-12-13"],
     "Gary Trent Jr.": ["MIL","Out","OUT","2026-12-14","Groin",0,"2026-12-12"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Grant Nelson": ["BKN","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-13","Ankle",0,"2026-12-12"],
-    "Jalen Johnson": ["ATL","Out","OUT","2026-12-14","Ankle",0,"2026-12-13"],
+    "Jalen Johnson": ["ATL","Day-To-Day","GTD","2026-12-14","Ankle",0,"2026-12-13"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-23","Knee",0,"2026-12-08"],
@@ -76,6 +76,7 @@ const NBA_INJURIES = {
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-04"],
     "Paul George": ["BOS","Day-To-Day","GTD","2026-12-13","Rest",0,"2026-12-12"],
     "Paul Reed": ["DET","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
+    "Payton Pritchard": ["BOS","Out","OUT","2026-12-14","Personal",0,"2026-12-13"],
     "Pelle Larsson": ["MIA","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
