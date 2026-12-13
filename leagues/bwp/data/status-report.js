@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-13T00:03:28.340Z",
+  "generatedAt": "2026-12-13T01:55:17.540Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -424,7 +424,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 5.7
+          "projPoints": 5.6
         }
       ],
       "flaggedCount": 0
@@ -1055,7 +1055,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 5.5
+          "projPoints": 5.4
         },
         {
           "name": "Cam Skattebo",
@@ -1066,7 +1066,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 6.6,
-          "projPoints": 7.9
+          "projPoints": 7.8
         },
         {
           "name": "Tory Horton",
@@ -1838,7 +1838,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 7.7,
-          "projPoints": 9.7
+          "projPoints": 9.6
         },
         {
           "name": "Michael Mayer",
@@ -2214,7 +2214,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.1,
           "last3AvgPoints": 13.1,
-          "projPoints": 17
+          "projPoints": 16.9
         },
         {
           "name": "Parker Washington",
@@ -2424,7 +2424,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.5,
           "last3AvgPoints": 18.3,
-          "projPoints": 15.6
+          "projPoints": 15.7
         }
       ],
       "flaggedCount": 0
@@ -2635,7 +2635,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.3,
           "last3AvgPoints": 17.5,
-          "projPoints": 19.4
+          "projPoints": 19.3
         },
         {
           "name": "Chris Godwin Jr.",
@@ -3653,7 +3653,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 6.6,
-          "projPoints": 7.9
+          "projPoints": 7.8
         },
         {
           "name": "Emeka Egbuka",
@@ -3752,7 +3752,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.7,
           "last3AvgPoints": 9.1,
-          "projPoints": 11.6
+          "projPoints": 11.5
         },
         {
           "name": "Chris Olave",
@@ -3774,7 +3774,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.5,
           "last3AvgPoints": 33.2,
-          "projPoints": 25.5
+          "projPoints": 25.3
         },
         {
           "name": "De'Von Achane",
@@ -3952,7 +3952,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 5.5
+          "projPoints": 5.4
         },
         {
           "name": "Tory Horton",
@@ -4062,7 +4062,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.7,
           "last3AvgPoints": 9.1,
-          "projPoints": 11.6
+          "projPoints": 11.5
         },
         {
           "name": "Rachaad White",
