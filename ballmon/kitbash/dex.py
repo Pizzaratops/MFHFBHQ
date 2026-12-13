@@ -12,6 +12,10 @@ L('w',['kiesel','glut','erz'],['Kieselkopf','Glutgranit','Erzfront'],['Route 1',
 L('w',['hopp','punt'],['Hoppkick','Hasenpunt'],['Route 1','Lv 20'],'Normal','Normal / Wind','Kicker','#9a8ab8','Wiesen von Praetempus','Wird belächelt, bis es drei Sekunden vor Schluss steht. Hasenpunt trägt den Kicking Tee auf dem Kopf. Field Goals +15 %.',['Hasenhaken (Finte)','Konterkick (Abwehr)'],'squabbit-Reihe','Route 1'),
 L('w',['igel','lasso'],['Igelball','Lassobacker'],['Route 1','Lv 22 + Bindung 70'],'Normal','Normal / Erde','Linebacker','#c42a2a','Hecken an Route 1','Ängstlich. Entwickelt sich nur, wenn es dir vertraut. Dann fängt es Ballträger mit dem Lasso-Schwanz.',['Stachelrolle (Power)','Lassotackle (Abwehr)'],'tumblequill-Reihe','Route 1'),
 L('w',['puste','zahn'],['Pusteball','Zahnlöwe'],['Route 1','Lv 18'],'Wald','Wald / Wind','Kick Returner','#d8b840','Felder von Messis','Die Pusteball-Schwärme über Messis werden dünner, seit Verdant das Land verloren hat. Der sichtbarste Beweis in Akt 1, dass Ergebnisse Monster krank machen.',['Samenflug (Sprint)','Blütenwirbel (Abwehr)'],'dandicub-Reihe','Route 1'),
+L('w',['moew','kreisch','sturm'],['Möwling','Kreischmöwe','Sturmmöwe'],['Route 3','Lv 18','Lv 34'],'Wind','Wind / Wasser','Cornerback','#5aa0d8','Küste vor Portus','Schwärme kreisen über den Docks und schnappen jeden Ball, der zu hoch geworfen wird. Im Kampf wird aus Gekreisch ein Signal für die ganze Secondary.',['Sturzflug','Kreischruf','Ball-Hawk'],'Tuxemon elofly-Linie','Portus'),
+L('w',['muschel','schere'],['Muschelauge','Scherenblock'],['Route 3','Lv 22'],'Wasser','Wasser / Stahl','Defensive Tackle','#6a7a9a','Pier von Portus','Liegt still wie ein Stein, bis jemand durch die Mitte laufen will. Die Schere von Scherenblock hält jeden Runningback an der Line.',['Panzer','Zangengriff','Stopfen'],'Tuxemon sheye-Linie','Portus'),
+L('w',['floss','woge','kaihai'],['Flossling','Wogenwal','Kaihai'],['Route 3','Lv 18','Lv 36'],'Wasser','Wasser / Erde','Tight End','#2f8fd0','Hafenbecken von Portus','Blockt wie ein Lineman, fängt wie ein Receiver. Kaihai trägt Verteidiger einfach mit bis in die Endzone.',['Bugwelle','Brandung','Seam Route'],'Tuxemon dollfin-Linie','Portus'),
+L('w',['tint','kraken'],['Tintling','Krakenwurf'],['Route 3','Lv 24'],'Wasser','Wasser / Schatten','Quarterback','#3a3a7a','Tiefen vor dem Leuchtturm','Acht Arme, acht Wurfoptionen. Krakenwurf ist Marlo Reyes\' Franchise-QB und wirft die Tintenbombe tief in den Wind.',['Tintenschleier','Kurzer Pass','Tintenbombe'],'Tuxemon squink/hectapod-Linie','Portus'),
 ]
 LEG=[('new_solaris','Solaris','Licht','Superstar','#e8b828'),('new_eklipse','Eklipse','Schatten','Albtraum','#6a40c0')]
 cards='';groups={}
@@ -49,6 +53,7 @@ figcaption{{color:#283048;font-size:12.5px;line-height:1.3}}figcaption b{{displa
 <p class="lead">Alle Ballmons neu: jede Linie basiert auf einer echten Tuxemon-Entwicklungsreihe, damit die Stufen zusammenpassen, und jede Linie hängt an einer Region und ihrer Geschichte im Ledger. Starter tragen die Farben deines Teams, wilde Ballmons ihr eigenes Gear. Rechts bei jeder Linie: Rückansichten und Burnout-Formen. · <a href="./">← Spiel</a> · <a href="starter.html">Starter im Detail</a></p>
 <h2 class="sec">Starter</h2>{groups['Starter']}
 <h2 class="sec">Route 1 und Umgebung</h2>{groups['Route 1']}
+<h2 class="sec">Route 3 und Portus</h2>{groups['Portus']}
 <h2 class="sec">Legendär</h2><div class="leg">{leg}</div>
 <p class="base" style="margin-top:20px">Spiegel-Duo auf derselben Basis (criniotherme). Alle Basis-Sprites: Tuxemon-Projekt, CC BY-SA 4.0. Bearbeitungen ebenfalls CC BY-SA 4.0.</p>
 </main></body></html>'''
