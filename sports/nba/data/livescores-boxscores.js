@@ -3039,9 +3039,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910099",
-      line: "Toronto Raptors @ Oklahoma City Thunder (30.6 - 4th)",
+      line: "Toronto Raptors @ Oklahoma City Thunder (12.1 - 4th)",
       completed: false,
-      statusText: "30.6 - 4th",
+      statusText: "12.1 - 4th",
       away: {
         abbr: "TOR", name: "Toronto Raptors", score: null,
         players: [
@@ -3057,9 +3057,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910100",
-      line: "Detroit Pistons @ Indiana Pacers (2:22 - 2nd)",
+      line: "Detroit Pistons @ Indiana Pacers (11.5 - 2nd)",
       completed: false,
-      statusText: "2:22 - 2nd",
+      statusText: "11.5 - 2nd",
       away: {
         abbr: "DET", name: "Detroit Pistons", score: null,
         players: [

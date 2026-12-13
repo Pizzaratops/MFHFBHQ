@@ -8352,7 +8352,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-13": {
-      games: ["Boston Celtics 115 @ Brooklyn Nets 105 (Final)","Toronto Raptors @ Oklahoma City Thunder (30.6 - 4th)","Detroit Pistons @ Indiana Pacers (2:22 - 2nd)","Houston Rockets @ Chicago Bulls (12/13 - 6:00 PM EST)","LA Clippers @ San Antonio Spurs (12/13 - 7:00 PM EST)","New Orleans Pelicans @ Sacramento Kings (12/13 - 9:00 PM EST)"],
+      games: ["Boston Celtics 115 @ Brooklyn Nets 105 (Final)","Toronto Raptors @ Oklahoma City Thunder (12.1 - 4th)","Detroit Pistons @ Indiana Pacers (11.5 - 2nd)","Houston Rockets @ Chicago Bulls (12/13 - 6:00 PM EST)","LA Clippers @ San Antonio Spurs (12/13 - 7:00 PM EST)","New Orleans Pelicans @ Sacramento Kings (12/13 - 9:00 PM EST)"],
       leagueAvg: { fg: 44.7, ft: 86 },
       players: [
         { rank: 1, name: "Day'Ron Sharpe", team: "BKN", min: 27, pts: 13, reb: 9, ast: 1, stl: 2, blk: 1, to: 0, tpm: 1, fgPct: 66.7, ftPct: 0, composite: 8.27, zScores: { pts: 0.386, reb: 2.121, ast: -0.523, stl: 2.714, blk: 1.221, tpm: -0.477, fgImpact: 1.946, ftImpact: -0.002, to: 0.887 } },
