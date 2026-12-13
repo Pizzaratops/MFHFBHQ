@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-13T16:01:26.333Z",
+  "generatedAt": "2026-12-13T17:01:31.116Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 26 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -132,7 +132,7 @@ const FANTASY_POWER_SCORE = {
         "reb": 115.4,
         "ast": 79.3,
         "stl": 25.11,
-        "blk": 12.1,
+        "blk": 12.12,
         "tpm": 46.5,
         "to": 38.5,
         "fgPct": 45.3,
@@ -291,7 +291,7 @@ const FANTASY_POWER_SCORE = {
         "reb": 148.5,
         "ast": 77.9,
         "stl": 22.72,
-        "blk": 16.47,
+        "blk": 16.45,
         "tpm": 33.6,
         "to": 41.8,
         "fgPct": 47.7,
@@ -381,7 +381,7 @@ const FANTASY_POWER_SCORE = {
       "owner": "Nils",
       "values": {
         "pts": 345.2,
-        "reb": 119.9,
+        "reb": 120,
         "ast": 88.5,
         "stl": 24.05,
         "blk": 13.57,
