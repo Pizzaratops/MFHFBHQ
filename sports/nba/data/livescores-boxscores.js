@@ -2922,9 +2922,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910091",
-      line: "Charlotte Hornets @ Washington Wizards (3:39 - 2nd)",
+      line: "Charlotte Hornets @ Washington Wizards (1:33 - 2nd)",
       completed: false,
-      statusText: "3:39 - 2nd",
+      statusText: "1:33 - 2nd",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
@@ -2940,9 +2940,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910092",
-      line: "Orlando Magic @ Philadelphia 76ers (2:18 - 1st)",
+      line: "Orlando Magic @ Philadelphia 76ers (10.1 - 1st)",
       completed: false,
-      statusText: "2:18 - 1st",
+      statusText: "10.1 - 1st",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
