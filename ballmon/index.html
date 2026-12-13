@@ -23,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 <body><div class="wrap">
 
 <style>.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hd h1{font-size:clamp(20px,3.4vw,28px);line-height:1.05;margin:0}.hd span{color:var(--mut);font-size:14px}</style>
-<header class="hd"><h1>Ball-Mon: Praetempus bis Fornax</h1><span>Ball-Mon (Arbeitstitel) · Prototyp</span></header>
+<header class="hd"><h1>Ball-Mon: Praetempus bis Siccum</h1><span>Ball-Mon (Arbeitstitel) · Prototyp</span></header>
 
 <style>
 .screen{position:relative;width:100%;aspect-ratio:3/2;border:5px solid #0c1018;border-radius:10px;overflow:hidden;background:#000;container-type:inline-size;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 3px #3a4660}
@@ -115,7 +115,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 <div id="tb"><div id="tbName"></div><div id="tbText"></div><div id="tbArrow" hidden>&#9660;</div></div>
 <div id="ch"></div>
 <div class="ov" id="nameBox"><form id="nameForm"><label for="nameIn">Wie heißt du?</label><input id="nameIn" maxlength="10" autocomplete="off" placeholder="Rookie"><button type="submit">Bestätigen</button></form></div>
-<div class="ov on" id="title"><div class="logo">BALL-MON</div><div class="sub">Prolog bis Fornax</div><div class="mons" id="titleMons"></div><div class="go" id="titleGo">Drücke A oder tippe hier</div><div class="tbtns" id="tbtns"></div></div>
+<div class="ov on" id="title"><div class="logo">BALL-MON</div><div class="sub">Prolog bis Siccum</div><div class="mons" id="titleMons"></div><div class="go" id="titleGo">Drücke A oder tippe hier</div><div class="tbtns" id="tbtns"></div></div>
 <div id="teamOv" class="ov"><div class="pb"><h3>Team</h3><div id="teamList"></div><div class="go" id="teamHint"></div></div></div>
 </section>
 
@@ -327,7 +327,7 @@ function tRail(c,X,Y){px(c,'#b8ac98',X,Y,16,16);for(let i=0;i<4;i++)px(c,'#7a5a4
 function tTall(c,X,Y,x,y){px(c,'#4fae70',X,Y,16,16);for(let r=0;r<2;r++)for(let i=0;i<4;i++){const bx=X+i*4+(r?2:0)%4,by=Y+r*8;px(c,'#2c7448',bx,by+2,1,6);px(c,'#2c7448',bx+2,by+2,1,6);px(c,'#3c9058',bx+1,by+3,1,5);px(c,'#a8eab8',bx+1,by+1,1,2)}}
 function tWheat(c,X,Y){px(c,'#d8b048',X,Y,16,16);for(let i=0;i<4;i++){const sx=X+1+i*4;px(c,'#a88028',sx+1,Y+5,1,11);px(c,'#f4d878',sx,Y+1+(i%2)*2,3,4);px(c,'#c89830',sx+1,Y+2+(i%2)*2,1,2)}}
 function tBench(c,X,Y,x,y,g){gnd(c,X,Y,x,y,g);px(c,'rgba(0,0,0,.2)',X+2,Y+13,13,2);px(c,'#4a2a14',X,Y+1,16,5);px(c,'#8a5428',X+1,Y+2,14,3);px(c,'#4a2a14',X,Y+6,16,4);px(c,'#b07a40',X+1,Y+7,14,2);px(c,'#4a2a14',X+2,Y+10,2,5);px(c,'#4a2a14',X+12,Y+10,2,5)}
-function tRock(c,X,Y,x,y,g){const sd=g&&[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>(g[y+b]||[])[x+a]==='d').length>=2;(sd?tSand:tGrass)(c,X,Y,x,y);px(c,'rgba(0,0,0,.2)',X+2,Y+12,13,3);px(c,'#505868',X+2,Y+4,12,10);px(c,'#8890a0',X+3,Y+4,10,8);px(c,'#a8b0c0',X+4,Y+5,6,3);px(c,'#d0d8e0',X+5,Y+5,2,1);px(c,'#505868',X+4,Y+3,8,1)}
+function tRock(c,X,Y,x,y,g){gnd(c,X,Y,x,y,g);px(c,'rgba(0,0,0,.2)',X+2,Y+12,13,3);px(c,'#505868',X+2,Y+4,12,10);px(c,'#8890a0',X+3,Y+4,10,8);px(c,'#a8b0c0',X+4,Y+5,6,3);px(c,'#d0d8e0',X+5,Y+5,2,1);px(c,'#505868',X+4,Y+3,8,1)}
 function tPine(c,X,Y,x,y,g){const sn=g&&g===SNG;(sn?tSnow:tGrass)(c,X,Y,x,y);px(c,'rgba(0,0,0,.2)',X+3,Y+13,10,2);px(c,'#5a3a20',X+7,Y+11,2,4);for(let i=0;i<5;i++){const w=2+i*2;px(c,'#1e4a30',X+8-w/2-1,Y+1+i*2,w+2,3);px(c,'#2f6a40',X+8-w/2,Y+1+i*2,w,2)}px(c,'#4a8a58',X+7,Y+2,1,6);if(sn){px(c,'#f8f8ff',X+6,Y+1,4,1);px(c,'#f8f8ff',X+4,Y+5,3,1);px(c,'#f8f8ff',X+10,Y+7,3,1)}}
 function tSnow(c,X,Y,x,y){px(c,'#e8f0f8',X,Y,16,16);const k=hash(x,y,11);px(c,'#c8d8e8',X+k%12,Y+(k>>4)%12,3,1);px(c,'#ffffff',X+(k>>8)%13,Y+(k>>12)%13,1,1)}
 function tSand(c,X,Y,x,y){px(c,'#ecd8a0',X,Y,16,16);const k=hash(x,y,13);px(c,'#d8c088',X+k%13,Y+(k>>4)%13,2,1);px(c,'#f8ecc0',X+(k>>8)%14,Y+(k>>12)%14,1,1);px(c,'#d8c088',X+(k>>5)%12,Y+(k>>9)%12,1,1)}
@@ -335,8 +335,12 @@ function tPier(c,X,Y,x,y){px(c,'#68b0f0',X,Y,16,16);px(c,'#8a6038',X,Y+1,16,14);
 function tCobble(c,X,Y,x,y){px(c,'#6e6a76',X,Y,16,16);for(let j=0;j<4;j++){const o=(j+y)%2?4:0;for(let i=-1;i<3;i++){const a=Math.max(X,X+i*8+o),b=Math.min(X+16,X+i*8+o+7);if(b>a){const s=hash(x*3+i,y*4+j,5)%3;px(c,['#8a8690','#94909a','#827e88'][s],a,Y+j*4,b-a,3);px(c,'#a8a4b0',a,Y+j*4,b-a,1)}}}}
 function tSlag(c,X,Y,x,y){px(c,'#5c5458',X,Y,16,16);for(let k=0;k<6;k++){const hh=hash(x,y,k+30);px(c,k%3?'#463e44':'#74686c',X+hh%15,Y+(hh>>5)%15,2,1)}if(hash(x,y,44)%5===0)px(c,'#e8742a',X+hash(x,y,45)%14,Y+hash(x,y,46)%14,1,1)}
 function tCrate(c,X,Y,x,y,g){gnd(c,X,Y,x,y,g);const col=['#b85a28','#4a6a98','#5a8a48'][hash(x,y,9)%3];px(c,'rgba(0,0,0,.25)',X+1,Y+13,15,3);px(c,'#282028',X,Y,16,14);px(c,col,X+1,Y+1,14,12);for(let i=0;i<4;i++)px(c,'rgba(0,0,0,.22)',X+2+i*4,Y+2,1,10);px(c,'rgba(255,255,255,.25)',X+1,Y+1,14,1)}
-function gnd(c,X,Y,x,y,g){const n={};if(g)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const t=(g[y+b]||[])[x+a];n[t]=(n[t]||0)+1});const best=['b','x','d'].sort((a,b)=>(n[b]||0)-(n[a]||0))[0];if(n[best]&&(n[best]>=(n['.']||0)+(n['f']||0)))(best==='b'?tCobble:best==='x'?tSlag:tSand)(c,X,Y,x,y);else tGrass(c,X,Y,x,y)}
-const TF={'b':tCobble,'x':tSlag,'z':tCrate,'d':tSand,'q':tPier,'k':tRock,'p':tPine,'s':tSnow,'g':tTall,'y':tWheat,'n':tBench,'.':tGrass,'B':(c,X,Y,x,y,g)=>(typeof FX!=='undefined'&&g===FX?tCobble:tGrass)(c,X,Y,x,y),'D':tGrass,'F':tGrass,'f':tFlower,'=':tPath,'T':tTree,'h':tHedge,'|':tFence,'w':tWater,'S':tSign,'R':tRail};
+function gnd(c,X,Y,x,y,g){const n={};if(g)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const t=(g[y+b]||[])[x+a];n[t]=(n[t]||0)+1});const best=['b','x','d','c','l'].sort((a,b)=>(n[b]||0)-(n[a]||0))[0];if(n[best]&&(n[best]>=(n['.']||0)+(n['f']||0)))({b:tCobble,x:tSlag,d:tSand,c:tCrack,l:tDry}[best])(c,X,Y,x,y);else{if(g&&g._dom===undefined){const m={};g.forEach(r=>r.forEach(t=>{m[t]=(m[t]||0)+1}));g._dom=['b','x','d','c','l','.'].sort((a,b)=>(m[b]||0)-(m[a]||0))[0]}const D={b:tCobble,x:tSlag,c:tCrack}[g&&g._dom];(D&&!n['.']&&!n['f']?D:tGrass)(c,X,Y,x,y)}}
+function tCrack(c,X,Y,x,y){px(c,'#c8a878',X,Y,16,16);const k=hash(x,y,61);px(c,'#d8bc90',X+k%12,Y+(k>>4)%12,4,2);let cx=X+(k>>8)%10+3,cy=Y+(k>>12)%6+2;for(let i=0;i<5;i++){px(c,'#8a6a44',cx,cy,1,1);px(c,'#9a7a50',cx+1,cy,1,1);cx+=((k>>(i+3))&1)?1:-1;cy+=2;if(cx<X||cx>X+14)break}if(k%4===0)px(c,'#a88a5c',X+(k>>6)%14,Y+(k>>10)%14,2,1)}
+function tDead(c,X,Y,x,y){tCrack(c,X,Y,x,y);px(c,'rgba(0,0,0,.18)',X+3,Y+13,11,3);px(c,'#5a3e28',X+7,Y+4,3,11);px(c,'#6a4a30',X+8,Y+4,1,10);px(c,'#5a3e28',X+3,Y+3,4,1);px(c,'#5a3e28',X+4,Y+1,1,3);px(c,'#5a3e28',X+10,Y+5,4,1);px(c,'#5a3e28',X+12,Y+2,1,4);px(c,'#5a3e28',X+6,Y+6,1,2)}
+function tWell(c,X,Y,x,y){tCrack(c,X,Y,x,y);px(c,'rgba(0,0,0,.2)',X+1,Y+12,15,3);px(c,'#505058',X+1,Y+3,14,11);px(c,'#9a98a0',X+2,Y+4,12,9);px(c,'#b8b6c0',X+2,Y+4,12,2);px(c,'#2a2420',X+4,Y+6,8,5);px(c,'#3a3028',X+5,Y+7,6,3);px(c,'#6a4a30',X+1,Y,2,5);px(c,'#6a4a30',X+13,Y,2,5);px(c,'#6a4a30',X+1,Y,14,1)}
+function tDry(c,X,Y,x,y){px(c,'#bcac78',X,Y,16,16);const k=hash(x,y,71);px(c,'#a89868',X+k%13,Y+(k>>4)%13,3,2);px(c,'#ccbc88',X+(k>>7)%14,Y+(k>>11)%14,2,1);if(x%3===0)px(c,'rgba(240,232,210,.55)',X+7,Y,2,16)}
+const TF={'c':tCrack,'v':tDead,'o':tWell,'l':tDry,'b':tCobble,'x':tSlag,'z':tCrate,'d':tSand,'q':tPier,'k':tRock,'p':tPine,'s':tSnow,'g':tTall,'y':tWheat,'n':tBench,'.':tGrass,'B':(c,X,Y,x,y,g)=>gnd(c,X,Y,x,y,g),'D':tGrass,'F':tGrass,'f':tFlower,'=':tPath,'T':tTree,'h':tHedge,'|':tFence,'w':tWater,'S':tSign,'R':tRail};
 
 /* ---------- Stadt ---------- */
 const MW=24,MH=20,M=[...Array(MH)].map(()=>Array(MW).fill('.'));
@@ -477,7 +481,7 @@ r4(0,0,18,15,'x');r4(0,0,1,30,'T');r4(17,0,1,30,'T');r4(0,0,1,15,'z');r4(17,0,1,
 r4(8,0,2,30,'=');r4(2,19,5,5,'g');r4(11,16,5,4,'g');r4(2,7,5,5,'x');r4(2,8,4,4,'g');r4(11,3,5,5,'g');r4(3,25,3,2,'g');
 [[2,14],[15,13],[13,24],[4,3],[14,10],[1,27]].forEach(([x,y])=>{R4[y][x]=R4[y][x]==='x'?'z':'k'});
 [[12,26],[5,16],[14,22]].forEach(([x,y])=>{R4[y][x]='f'});
-R4[27][7]='S';R4[2][7]='S';R4[14][10]='n';
+r4(0,15,8,1,'=');R4[27][7]='S';R4[2][7]='S';R4[14][10]='n';
 const R4SIGNS={'7,27':'ROUTE 4. Von Portus hinauf zu den Hochöfen von Fornax.','7,2':'FORNAX. Stahlstadt. Bitte Gehörschutz tragen.'};
 const FXW=24,FXH=20,FX=[...Array(FXH)].map(()=>Array(FXW).fill('b'));
 const fx=(x,y,w,hh,c)=>{for(let j=0;j<hh;j++)for(let i=0;i<w;i++)if(x+i>=0&&y+j>=0&&x+i<FXW&&y+j<FXH)FX[y+j][x+i]=c};
@@ -490,6 +494,22 @@ const FXSIGNS={'10,8':'FORNAX. Stahlstadt der Liga. Seit 80 Jahren Feuer im Ofen
 STY.furnace={roof:'#4a4e5a',roofL:'#6a707e',roofD:'#2a2c34',wall:'#8a4a38',wallD:'#5a3024',door:'#e86a18',doorL:'#f8b060',pill:'#2a2c34',em:(c,x,y)=>{px(c,'#201818',x-20,y-7,40,14);px(c,'#e86a18',x-19,y-6,38,12);px(c,'#f8d048',x-15,y-4,30,8);px(c,'#fff4c0',x-9,y-2,18,4);for(let i=0;i<5;i++)px(c,'#201818',x-18+i*9,y-7,2,14)}};
 STY.factory={roof:'#9a3a28',roofL:'#c85a40',roofD:'#5a2014',wall:'#a8a4ac',wallD:'#7a7680',door:'#4a4e5a',doorL:'#8a8e9a',em:(c,x,y)=>{px(c,'#3a3440',x-18,y-14,6,12);px(c,'#3a3440',x+10,y-16,6,14);px(c,'rgba(200,200,210,.6)',x-19,y-18,8,4);px(c,'rgba(200,200,210,.6)',x+9,y-20,8,4)}};
 STY.workhouse={roof:'#5a5e6a',roofL:'#7a808e',roofD:'#383a44',wall:'#9a5a44',wallD:'#6a3a2a',door:'#3a2a20',doorL:'#7a5a40'};
+
+
+/* ---------- Siccum (Bye-Week) ---------- */
+const SCW=22,SCH=16,SC=[...Array(SCH)].map(()=>Array(SCW).fill('c'));
+const sc=(x,y,w,hh,c)=>{for(let j=0;j<hh;j++)for(let i=0;i<w;i++)if(x+i>=0&&y+j>=0&&x+i<SCW&&y+j<SCH)SC[y+j][x+i]=c};
+sc(0,0,22,1,'k');sc(0,0,1,16,'k');sc(21,0,1,16,'k');sc(0,15,22,1,'k');SC[7][21]='c';SC[8][21]='c';
+for(let i=1;i<21;i+=3)SC[0][i]='v';
+sc(13,10,7,4,'l');
+const BLDS=[{x:2,y:2,w:5,h:4,k:'adobe',door:[4,5]},{x:9,y:2,w:4,h:3,k:'adobe2',door:[10,4]},{x:2,y:10,w:4,h:3,k:'adobe2',door:[3,12]}];
+BLDS.forEach(b=>sc(b.x,b.y,b.w,b.h,'B'));
+SC[8][9]='o';
+[[7,7],[14,3],[19,3],[17,7],[1,6],[12,13],[20,12],[7,12]].forEach(([x,y])=>{SC[y][x]='v'});
+SC[9][13]='S';
+const SCSIGNS={'13,9':'SICCUM SANDCATS. Gegründet vor 60 Jahren. Das Feld wird gerade nicht bewässert.'};
+STY.adobe={roof:'#b89060',roofL:'#d0aa78',roofD:'#8a6a44',wall:'#dcc49c',wallD:'#b8a078',door:'#6a4a30',doorL:'#9a7a50',em:(c,x,y)=>{px(c,'#8a6a44',x-10,y-3,20,6);px(c,'#c8a878',x-9,y-2,18,4);px(c,'#5a8ac8',x-3,y-1,6,2)}};
+STY.adobe2={roof:'#a88058',roofL:'#c49a70',roofD:'#7a5a3a',wall:'#d4bc94',wallD:'#b09870',door:'#5a3e28',doorL:'#8a6a44'};
 
 /* ---------- Coach-Halle ---------- */
 const IW=12,IH=9,IM=[...Array(IH)].map(()=>Array(IW).fill('o'));
@@ -562,12 +582,18 @@ const MAPS={
     mkEnt({id:'fkumpel',x:6,y:15,look:'kumpel',dir:'down',talk:async()=>{await say('Stahlarbeiter','Dreifachschicht, jede Woche. Ferrum sagt, die Liga braucht Stahl für die neuen Stadien.');await say('Stahlarbeiter','Komisch nur, dass die Stadien alle in Neonis gebaut werden.')}}),
     mkEnt({id:'fagent',x:11,y:10,look:'agent',dir:'left',talk:async()=>{if(!(F.tr||{}).bruno){await say('Mann im Anzug','Ferrum Stahlwerke. Unser Stahl hält die Liga zusammen. Im wahrsten Sinne.');await say('Mann im Anzug','Und Kessler sollte sich überlegen, wie lange sein Team noch so gut sein darf.')}else{await say('Mann im Anzug','Kessler hat verloren? Gegen dich? ... Ich muss telefonieren.')}}}),
     mkEnt({id:'fkind',x:20,y:10,look:'kind',dir:'down',talk:async()=>{await say('Kind','Im Furnace ist es so laut, dass man sein eigenes Herz nicht hört! Brunos Mauer lässt nix durch!')}})]},
+  siccum:{w:SCW,h:SCH,g:SC,solid:'RTh|wBSynkpzvo',cv:renderMap(SC,SCW,SCH,BLDS),ents:[
+    mkEnt({id:'svarga',x:9,y:9,look:'varga',dir:'up',talk:async()=>{await say('Sol Varga','...')}}),
+    mkEnt({id:'ines',x:15,y:11,look:'frau',dir:'down',talk:()=>inesTalk()}),
+    mkEnt({id:'skind',x:17,y:12,look:'kind',dir:'up',talk:async()=>{await say('Kind','Mein Ballmon schläft nur noch. Früher hat es den ganzen Tag Bälle gejagt.');await say('Kind','Mama sagt, wenn die Sandcats wieder gewinnen, kommt der Regen zurück. Stimmt das?')}}),
+    mkEnt({id:'sopa',x:6,y:8,look:'opa',dir:'right',talk:async()=>{await say('Alter Mann','Der kleine Sol hat früher hier am Brunnen gespielt. Hat Bälle gegen die Wand geworfen, bis es dunkel war.');await say('Alter Mann','Jetzt kommt er nur noch nachts. Und redet mit niemandem.')}}),
+    mkEnt({id:'soma',x:12,y:5,look:'oma',dir:'down',talk:async()=>{await say('Alte Frau','Zwei Jahre ohne Regen. Und das Grundwasser gehört jetzt Meridian. Auf dem Papier.');await say('Alte Frau','Der nette Kapitän aus Portus bringt uns Fässer. Sonst wären wir längst weg.')}})]},
   hall:{w:IW,h:IH,g:IM,solid:'WQP',cv:renderHall(),ents:[
     mkEnt({id:'hvarga',x:6,y:3,look:'varga',talk:async()=>{await say('Varga',F.starter==null?'Nimm dir Zeit. Aber nicht zu viel. Die Saison wartet nicht.':'Woche 1 wartet, {N}. Und Kade auch.')}}),
     mkEnt({id:'hovi',x:8,y:3,kind:'ovi',dir:'left',talk:async()=>{if(F.starter==null){await say('Ovi','Psst. Die Natter qualmt, der Gecko klebt an allem, und das Krokodil ... das beißt nur, wenn es dich mag.');await say('Ovi','Sag ihm nicht, dass ich das gesagt hab.')}else await say('Ovi','Weißt du, was ich am Football mag? Alle schauen auf den Ball. Keiner fragt, wer ihn wirft.')}}),
     mkEnt({id:'kade',x:6,y:8,look:'kade',visible:false,spd:10})]}
 };
-const ent=id=>MAPS.town.ents.concat(MAPS.hall.ents,MAPS.route.ents,MAPS.messis.ents,MAPS.route2.ents,MAPS.altus.ents,MAPS.route3.ents,MAPS.portus.ents,MAPS.route4.ents,MAPS.fornax.ents).find(e=>e.id===id);
+const ent=id=>MAPS.town.ents.concat(MAPS.hall.ents,MAPS.route.ents,MAPS.messis.ents,MAPS.route2.ents,MAPS.altus.ents,MAPS.route3.ents,MAPS.portus.ents,MAPS.route4.ents,MAPS.fornax.ents,MAPS.siccum.ents).find(e=>e.id===id);
 const tileAt=(x,y)=>{const m=MAPS[cur];return(m.g[y]||[])[x]};
 function allEnts(){return[...MAPS[cur].ents,P,...(follower&&follower.map===cur?[follower]:[])]}
 function entAt(x,y,ex){return allEnts().find(e=>e!==ex&&e.visible&&e!==follower&&e.x===x&&e.y===y)}
@@ -711,6 +737,10 @@ function onArrive(){
   else if(cur==='portus'&&P.y===0&&(F.siegel||0)>=3)runScript(()=>warp('route4',P.x-6,28,'up'));
   else if(cur==='portus'&&P.y===0)runScript(async()=>{await say('','Ein Schild am Nordtor: „Route 4 nach Fornax. Nur für Teams mit drei Division-Siegeln.“');hideTB();await stepAsync(P,'down',true)});
   else if(cur==='route4'&&P.y===29)runScript(()=>warp('portus',P.x+6,1,'down'));
+  else if(cur==='route4'&&P.x===0&&(F.siccumHint||0)>=2)runScript(()=>warp('siccum',20,8,'left'));
+  else if(cur==='route4'&&P.x===0)runScript(async()=>{await say('','Ein staubiger Pfad nach Westen, ins Trockental. Ein verblasstes Schild: „Siccum, 3 Meilen. Kein Wasser unterwegs.“');await say('','Ohne guten Grund gehst du da nicht hin.');hideTB();await stepAsync(P,'right',true)});
+  else if(cur==='siccum'&&P.x===21)runScript(()=>warp('route4',1,15,'right'));
+  else if(cur==='siccum'&&!F.siccum&&P.x===18)runScript(()=>siccumScene());
   else if(cur==='route4'&&P.y===0)runScript(()=>warp('fornax',P.x,18,'up'));
   else if(cur==='fornax'&&P.y===19)runScript(()=>warp('route4',P.x,1,'down'));
   else if(cur==='route4'&&t==='g'&&P.party.length&&Math.random()<.13)runScript(()=>tryout(pickWild()));
@@ -730,6 +760,7 @@ function interact(){
   if(cur==='hall'){const pi=PODS.findIndex(p=>p.x===tx&&p.y===ty&&!p.taken);if(pi>=0){runScript(()=>podTalk(pi));return}
     if(tileAt(tx,ty)==='Q'){const n2=entAt(tx+dx,ty+dy,P);if(n2){runScript(async()=>{n2.dir=OPP[P.dir];if(n2.talk)await n2.talk()});return}}}
   if(cur==='town'&&tx===5&&ty===7&&F.prologue){runScript(()=>rehaTalk('Reha-Center','Willkommen! Wir päppeln deine Ballmons wieder auf. Und wir verwalten deine Box.'));return}
+  if(cur==='siccum'){if(tileAt(tx,ty)==='o'){runScript(async()=>{await say('','Der Brunnen ist trocken. Ganz unten liegt ein alter, abgewetzter Football.');if(!F.siccumBall){F.siccumBall=1;await say('Ovi','... Der ist älter als ich dachte. Lass ihn da liegen. Er gehört hierher.')}});return}const s=SCSIGNS[tx+','+ty];if(s)runScript(async()=>{await say('',s)});return}
   if(cur==='fornax'&&tx===4&&ty===5){runScript(()=>rehaTalk('Reha-Center Fornax','Glück auf! Hier wird geschweißt, gekühlt und geheilt. Box gibt es auch.'));return}
   if(cur==='fornax'){const s=FXSIGNS[tx+','+ty];if(s)runScript(async()=>{await say('',s)});return}
   if(cur==='route4'){if(tileAt(tx,ty)==='n'){runScript(async()=>{await say('','Du rastest auf einer alten Werkbank. Irgendwo hämmert es im Takt.');healAll();jingle();await wait(reduced?100:1200);await say('','Alle Ballmons sind wieder fit!')});return}const s=R4SIGNS[tx+','+ty];if(s)runScript(async()=>{await say('',s)});return}
@@ -835,6 +866,13 @@ function buildSong(def){
   ev.sort((a,b)=>a.t-b.t);return{ev,loop:bar*16,E:def.E,swing:def.swing||0};
 }
 const SONGDEF={
+ siccum:{E:60/72/4,inst:'flute',bass:'none',bb:33,comp:[],dv:0,lv:.8,form:['A','B'],
+  sec:{A:{ch:['Am','Am','F','F','C','C','E','E'],
+    lead:["A4 - - - - - C5 - E5 - - - - - - -","D5 - - - C5 - B4 - A4 - - - - - - -","F4 - - - - - A4 - C5 - - - - - - -","B4 - - - A4 - G4 - A4 - - - - - - -","E5 - - - - - G5 - E5 - D5 - C5 - - -","D5 - - - - - - - . . . . . . . .","B4 - - - - - G#4 - B4 - - - D5 - - -","C5 - - - B4 - - - G#4 - - - - - - -"],
+    dr:["................"]},
+   B:{ch:['Dm','Dm','Am','Am','F','G','E','Am'],comp:['pad'],
+    lead:["F5 - - - - - E5 - D5 - - - - - - -","A4 - - - - - - - . . . . . . . .","E5 - - - - - C5 - A4 - - - - - - -","C5 - - - B4 - A4 - . . . . . . . .","A4 - - - C5 - - - F5 - - - E5 - - -","D5 - - - - - B4 - G4 - - - - - - -","G#4 - - - B4 - - - E5 - - - D5 - - -","A4 - - - - - - - - - - - . . . ."],
+    dr:["................"]}}},
  fornax:{E:60/132/4,inst:'lead',bass:'oct8',bb:28,comp:['power'],dv:.85,form:['A','B'],
   sec:{A:{ch:['Em','Em','C','D','Em','Em','C','B'],
     lead:["E5 - - . E5 . G5 . B5 - - . A5 . G5 .","F#5 - - . E5 . D5 . E5 - - - . . . .","E5 - - . E5 . G5 . C6 - - . B5 . G5 .","A5 - - - F#5 . D5 . F#5 - A5 . D6 - - .","B5 - - . B5 . A5 . G5 - - . E5 . G5 .","A5 - G5 . F#5 . E5 . B4 - - - . . . .","C6 - - . B5 . A5 . G5 - - . E5 . C5 .","B4 - - - D#5 - - - F#5 - - - B5 - - -"],
@@ -957,7 +995,7 @@ function buildBattle(){
     add(o,kick);add(o+4,kick);add(o+2,T=>noise(T,.1,.09,'bandpass',1800,mus));add(o+6,T=>noise(T,.1,.09,'bandpass',1800,mus));if(b%2)add(o+7,kick)});
   ev.sort((a,b)=>a.t-b.t);return{ev,loop:64,E};
 }
-let curSong=null;const songFor=m=>m==='route'?'route':m==='hall'?'hall':m==='messis'?'messis':m==='route2'?'route':m==='altus'?'altus':m==='portus'?'portus':m==='fornax'?'fornax':m==='route4'?'route':m==='route3'?'route':'town';
+let curSong=null;const songFor=m=>m==='route'?'route':m==='hall'?'hall':m==='messis'?'messis':m==='route2'?'route':m==='altus'?'altus':m==='portus'?'portus':m==='fornax'?'fornax':m==='siccum'?'siccum':m==='route4'?'route':m==='route3'?'route':'town';
 function playSong(name,force){wantSong=name;if(!ac)return;if(name===curSong&&!force&&song)return;curSong=name;song=SONGS[name]||(SONGS[name]=buildSong(SONGDEF[name]||SONGDEF.town));songStart=ac.currentTime+.1;nIdx=0;loopN=0;mus.gain.cancelScheduledValues(ac.currentTime);mus.gain.setValueAtTime(musLevel(),ac.currentTime)}
 function sched(){if(!ac||!song||ac.state!=='running')return;const ahead=ac.currentTime+.2;for(let g=0;g<300;g++){const e=song.ev[nIdx];let T=songStart+(loopN*song.loop+e.t)*song.E;if(T>ahead)break;if(Math.floor(e.t)%2===1&&e.t%1===0)T+=song.swing*song.E;if(T>=ac.currentTime-.02)e.f(T);nIdx++;if(nIdx>=song.ev.length){nIdx=0;loopN++}}}
 const musLevel=()=>mode==='battle'?.55:.5;
@@ -1563,6 +1601,42 @@ async function brunoTalk(){F.tr=F.tr||{};
     await say('Ovi','Siccum ... Wir sollten hin. Bye-Week hin oder her.')}
   else{F.rec=[(F.rec||[0,0])[0]||0,((F.rec||[0,0])[1]||0)+1];await say('Bruno Kessler','Kopf hoch. Die Line wird besser, wenn sie zusammen verliert.');healAll();await say('','Bruno bringt dein Team ins Reha-Center. Alle sind wieder fit.')}
   save()}
+
+async function siccumScene(){F.siccum=1;const V=ent('svarga');
+  await say('Ovi','... Hier ist es so still. Nicht mal Grillen.');
+  hideTB();for(let i=0;i<5;i++)await stepAsync(P,'left',true).catch(()=>{});
+  await wait(reduced?100:500);V.dir='right';sfxPop();
+  await say('Sol Varga','{N}? Was machst du hier? Es ist Bye-Week. Du solltest trainieren.');
+  await say('Sol Varga','...');
+  await say('Sol Varga','Das ist Siccum. Hier bin ich aufgewachsen. An dem Brunnen da hab ich als Kind Pässe gegen die Wand geworfen. Jeden Tag, bis es dunkel war.');
+  await say('Sol Varga','Vor zwei Jahren haben die Sandcats ein Spiel verloren. Ein einziges. Seitdem gehört das Wasser jemand anderem.');
+  const c=await choose(['Wem gehört es jetzt?','Wie kostet ein Spiel Wasser?']);
+  if(c===0)await say('Sol Varga','Leuten, die nie hier waren. Die das Dorf nur als Zahl in einer Tabelle kennen.');
+  else await say('Sol Varga','Das ... ist kompliziert. So funktioniert die Liga eben. Das musst du nicht verstehen.');
+  await say('Sol Varga','Du musst nur eins wissen: Wir gewinnen. Jedes Spiel. Dann passiert so etwas nie wieder. Nicht hier, nirgends.');
+  await say('Sol Varga','Ich muss los. Ein Termin mit ... Sponsoren. Wir sehen uns in Woche 8.');
+  hideTB();await stepAsync(V,'down',true).catch(()=>{});for(let i=0;i<11;i++)await stepAsync(V,'right',true).catch(()=>{});V.visible=false;
+  await say('Ovi','Sponsoren. Klar. Um elf Uhr abends, im Trockental.');
+  await say('Ovi','Da hinten auf dem alten Feld steht jemand. Sieht aus, als würde sie sich um die Ballmons kümmern.');
+  save()}
+async function inesTalk(){
+  if(F.siccum>=2){await say('Ines','Ich bleib noch ein paar Tage. Wenn du mich brauchst: Reha-Center Portus, Hinterzimmer. Frag nach der mit den kalten Händen.');return}
+  await say('Ines','Hey. Pass auf, wo du hintrittst. Die Kleinen hier liegen überall im Schatten.');
+  await say('Ines','Ich bin Ines. Monster-Physio. Eigentlich in Portus, aber ich fahr mit Marlos Wasserfässern mit, so oft es geht.');
+  await say('Ines','Schau sie dir an. Keine Verletzung, kein Gift, keine Krankheit. Sie werden einfach ... blasser. Jede Woche ein bisschen.');
+  await say('Ines','Ich führe über alles Buch. Jede Woche. Und jedes Mal, wenn irgendwo eine Region ein Spiel verliert, kommen danach mehr Ballmons wie diese zu mir.');
+  await say('Ines','Ich glaub nicht mehr an Zufall.');
+  await say('Ovi','...');
+  await say('Ovi','Es steht alles im Buch. Was auf dem Feld passiert, wird aufgeschrieben. Und was im Buch steht, das gilt. Für das Land. Für alles, was darauf wächst.');
+  await say('Ines','Welches Buch?');
+  await say('Ovi','Hab ich Buch gesagt? Ich mein ... das Playbook. Ja. Das Playbook. Vergesst es.');
+  await say('Ines','Ein sprechender Football, der lügt. Das wird ja immer besser.');
+  await say('Ines','Komm, ich schau mir dein Team an. Wer so viel spielt, hat überall Verspannungen.');
+  healAll();jingle();P.party.forEach(m=>{m.bind=Math.min(100,(m.bind||50)+5)});F.bind=Math.min(100,(F.bind||50)+5);
+  await wait(reduced?100:1200);
+  await say('','Ines massiert und dehnt dein ganzes Team. Alle sind fit, und die Bindung jedes Ballmons steigt um 5.');
+  await say('Ines','Bindung ist das Einzige, was nicht im Buch steht. Hoffe ich jedenfalls.');
+  F.siccum=2;save()}
 const SORA={opp:'Sora Vehn',tr:'sora',team:[['Hasenpunt',13],['Gipfelbock',14]],rounds:3,gim:'luft',ai:'kick',champ:true,kick:true};
 async function soraTalk(){F.tr=F.tr||{};
   if(F.tr.sora){await say('Sora Vehn','Du hast den Berg geschafft. Jetzt schaffe ich etwas: Ich rede. Über die Mine.');return}
@@ -1741,9 +1815,9 @@ function pickTeam(i){const m=P.party[i];if(!m||!teamRes)return;if(teamMode==='ba
 function closeTeam(){if(!teamRes)return;const r=teamRes;teamRes=null;teamOv.classList.remove('on');r(null)}
 teamOv.addEventListener('click',e=>{if(e.target===teamOv)closeTeam()});
 const SKEY='mfhfb:ballmon:save2';
-function save(){if(!F.prologue)return;try{localStorage.setItem(SKEY,JSON.stringify({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},sh:F.siccumHint||0,siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir}))}catch(e){}}
+function save(){if(!F.prologue)return;try{localStorage.setItem(SKEY,JSON.stringify({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},sh:F.siccumHint||0,sc:F.siccum||0,sb:F.siccumBall||0,siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir}))}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
-function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siccumHint=d.sh||0;F.siegel=d.siegel||0;F.minekey=d.mk||0;F.mine=d.mine||0;F.kade2=d.k2||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;F.rec=d.rec||[0,0];ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
+function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siccumHint=d.sh||0;F.siccum=d.sc||0;F.siccumBall=d.sb||0;if(F.siccum){const v=ent('svarga');if(v)v.visible=false}F.siegel=d.siegel||0;F.minekey=d.mk||0;F.mine=d.mine||0;F.kade2=d.k2||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;F.rec=d.rec||[0,0];ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
   F.prologue=true;F.hallSeen=true;PODS.forEach(p=>{if(p.sid===F.starter||p.sid===COUNTER[F.starter])p.taken=true});
   cur=MAPS[d.map]?d.map:'town';P.x=d.x;P.y=d.y;P.dir=d.dir||'down';P.px=P.x*16;P.py=P.y*16;
   follower=mkEnt({id:'mon',kind:'mon',leader:P,map:cur});placeFollower();playSong(songFor(cur))}
