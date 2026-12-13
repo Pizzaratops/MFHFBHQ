@@ -2,8 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-12",
   "games": [
-    "SE Louisiana Lions @ Hawai'i Rainbow Warriors (3:26 - 2nd)",
-    "Santa Clara Broncos @ Murray State Racers (6:39 - 2nd)",
     "Penn State Nittany Lions 63 @ Illinois Fighting Illini 115 (Final)",
     "Miami Hurricanes 80 @ Texas Longhorns 85 (Final/OT)",
     "Merrimack Warriors 55 @ Michigan State Spartans 83 (Final)",
@@ -64,10 +62,12 @@
     "Southern Utah Thunderbirds 71 @ San José State Spartans 82 (Final)",
     "Central Arkansas Bears 72 @ Colorado Buffaloes 70 (Final)",
     "Sam Houston Bearkats 64 @ Nevada Wolf Pack 79 (Final)",
-    "Gonzaga Bulldogs 69 @ Creighton Bluejays 73 (Final)"
+    "Gonzaga Bulldogs 69 @ Creighton Bluejays 73 (Final)",
+    "SE Louisiana Lions 55 @ Hawai'i Rainbow Warriors 81 (Final)",
+    "Santa Clara Broncos 65 @ Murray State Racers 83 (Final)"
   ],
   "leagueAvg": {
-    "fg": 46.5,
-    "ft": 74.4
+    "fg": 46.4,
+    "ft": 74.2
   }
 }
