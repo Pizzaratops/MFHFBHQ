@@ -16,6 +16,11 @@ L('w',['moew','kreisch','sturm'],['Möwling','Kreischmöwe','Sturmmöwe'],['Rout
 L('w',['muschel','schere'],['Muschelauge','Scherenblock'],['Route 3','Lv 22'],'Wasser','Wasser / Stahl','Defensive Tackle','#6a7a9a','Pier von Portus','Liegt still wie ein Stein, bis jemand durch die Mitte laufen will. Die Schere von Scherenblock hält jeden Runningback an der Line.',['Panzer','Zangengriff','Stopfen'],'Tuxemon sheye-Linie','Portus'),
 L('w',['floss','woge','kaihai'],['Flossling','Wogenwal','Kaihai'],['Route 3','Lv 18','Lv 36'],'Wasser','Wasser / Erde','Tight End','#2f8fd0','Hafenbecken von Portus','Blockt wie ein Lineman, fängt wie ein Receiver. Kaihai trägt Verteidiger einfach mit bis in die Endzone.',['Bugwelle','Brandung','Seam Route'],'Tuxemon dollfin-Linie','Portus'),
 L('w',['tint','kraken'],['Tintling','Krakenwurf'],['Route 3','Lv 24'],'Wasser','Wasser / Schatten','Quarterback','#3a3a7a','Tiefen vor dem Leuchtturm','Acht Arme, acht Wurfoptionen. Krakenwurf ist Marlo Reyes\' Franchise-QB und wirft die Tintenbombe tief in den Wind.',['Tintenschleier','Kurzer Pass','Tintenbombe'],'Tuxemon squink/hectapod-Linie','Portus'),
+L('w',['schraub','bolz','funkbolz'],['Schraubling','Bolzkrabbe','Funkenbolzen'],['Route 4','Lv 20','Lv 36'],'Stahl','Stahl / Blitz','Guard','#8a8e9a','Schlackefelder vor Fornax','Schraubt sich in den Boden und bewegt sich keinen Millimeter. Funkenbolzen lädt sich an jedem Hochofen auf.',['Gewindestoß','Schraubstock','Kurzschluss'],'Tuxemon nut-Linie','Fornax'),
+L('w',['raupe','puppe','falter'],['Funkraupe','Panzerpuppe','Funkenfalter'],['Route 4','Lv 16','Lv 30'],'Stahl','Stahl / Wind','Safety','#d89a40','Funkenregen über Route 4','Frisst Metallspäne und sprüht Funken. Als Funkenfalter deckt er das ganze tiefe Feld ab.',['Funkenflug','Dornenpanzer','Funkenschwarm'],'Tuxemon cataspike-Linie','Fornax'),
+L('w',['schmied','amboss'],['Schmiedling','Ambossaurus'],['Route 4','Lv 32'],'Stahl','Stahl / Erde','Defensive Tackle','#3a6a9a','Schmieden von Fornax','Klopft mit dem Kopf auf alles, was nach Metall klingt. Ambossaurus ist Brunos Mauer in der Mitte.',['Hammerkopf','Amboss-Block','Stahlmauer'],'Tuxemon wrougon-Linie','Fornax'),
+L('w',['kran','kranotaur'],['Kranling','Kranotaur'],['Route 4','Lv 30'],'Stahl','Stahl / Erde','Tight End','#c8a040','Verladekräne am Werk','Hebt alles an, was nicht festgeschraubt ist. Kranotaur blockt wie ein Bagger.',['Kranhaken','Stahlträger','Abrissbirne'],'Tuxemon boltnu-Linie','Fornax'),
+L('w',['schlot'],['Schlotmolch'],['Route 4'],'Feuer/Stahl','Feuer / Stahl','Runningback','#e86a18','Warme Rohre und Schlote','Lebt in den Abgasrohren der Hochöfen. Läuft heiß, und zwar wörtlich.',['Hochofen-Lauf','Glutwand'],'Tuxemon embazook','Fornax'),
 ]
 LEG=[('new_solaris','Solaris','Licht','Superstar','#e8b828'),('new_eklipse','Eklipse','Schatten','Albtraum','#6a40c0')]
 cards='';groups={}
@@ -54,6 +59,7 @@ figcaption{{color:#283048;font-size:12.5px;line-height:1.3}}figcaption b{{displa
 <h2 class="sec">Starter</h2>{groups['Starter']}
 <h2 class="sec">Route 1 und Umgebung</h2>{groups['Route 1']}
 <h2 class="sec">Route 3 und Portus</h2>{groups['Portus']}
+<h2 class="sec">Route 4 und Fornax</h2>{groups['Fornax']}
 <h2 class="sec">Legendär</h2><div class="leg">{leg}</div>
 <p class="base" style="margin-top:20px">Spiegel-Duo auf derselben Basis (criniotherme). Alle Basis-Sprites: Tuxemon-Projekt, CC BY-SA 4.0. Bearbeitungen ebenfalls CC BY-SA 4.0.</p>
 </main></body></html>'''
