@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-13T08:03:18.586Z",
+  "generatedAt": "2026-12-13T10:03:24.353Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -663,7 +663,7 @@ const STATUS_REPORT_DATA = {
           "name": "Trey McBride",
           "pos": "TE",
           "nfl": "ARI",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
