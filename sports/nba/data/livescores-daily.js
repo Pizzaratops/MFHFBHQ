@@ -8169,7 +8169,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-12": {
-      games: ["Milwaukee Bucks 103 @ Memphis Grizzlies 136 (Final)","Charlotte Hornets @ Washington Wizards (9:47 - 3rd)","Orlando Magic @ Philadelphia 76ers (5:01 - 2nd)","Golden State Warriors @ Cleveland Cavaliers (4:17 - 1st)","New York Knicks @ Miami Heat (12/12 - 8:30 PM EST)","Minnesota Timberwolves @ Phoenix Suns (12/12 - 9:00 PM EST)","Denver Nuggets @ Utah Jazz (12/12 - 9:30 PM EST)","Atlanta Hawks @ Portland Trail Blazers (12/12 - 10:00 PM EST)"],
+      games: ["Milwaukee Bucks 103 @ Memphis Grizzlies 136 (Final)","Charlotte Hornets @ Washington Wizards (10:57 - 4th)","Orlando Magic @ Philadelphia 76ers (Halftime)","Golden State Warriors @ Cleveland Cavaliers (8:44 - 2nd)","New York Knicks @ Miami Heat (5:11 - 1st)","Minnesota Timberwolves @ Phoenix Suns (12/12 - 9:00 PM EST)","Denver Nuggets @ Utah Jazz (12/12 - 9:30 PM EST)","Atlanta Hawks @ Portland Trail Blazers (12/12 - 10:00 PM EST)"],
       leagueAvg: { fg: 49.7, ft: 76.5 },
       players: [
         { rank: 1, name: "Cedric Coward", team: "MEM", min: 30, pts: 25, reb: 11, ast: 7, stl: 0, blk: 1, to: 4, tpm: 6, fgPct: 47.1, ftPct: 100, composite: 8.18, zScores: { pts: 2.078, reb: 2.535, ast: 1.8, stl: -0.587, blk: 1.458, tpm: 2.697, fgImpact: -0.364, ftImpact: 1.505, to: -2.938 } },
