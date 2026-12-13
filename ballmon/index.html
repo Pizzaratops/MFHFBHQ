@@ -1213,7 +1213,7 @@ async function play(offM,defM){
   if(isPass){if(defM.k==='blitz'&&mx<0){passRes='sack';y=Math.min(y,-3)}else if(y<=0||(offM.k==='lang'&&y<12&&Math.random()<.18)){passRes='inc';y=0}else passRes='catch'}
   if(BT.gim==='wind'&&offM.k==='lang'&&passRes==='catch')y+=5*(BT.wind||0);
   y=Math.max(-6,Math.round(y));if(BT.dream&&meOff&&BT.step>=5){y=Math.max(y,BT.yard);if(passRes)passRes='catch'}BT.lastY=y;BT.passRes=passRes;
-  const lf=BT.gim==='luft'?1.25:1;
+  const lf=(BT.gim==='luft'?1.25:1)*(BT.dmg||1);
   off.hp=Math.max(0,Math.round(off.hp-lf*(5+ri(0,4)+(offM.sp?3:0)+(y<0?3:0)+(meOff&&od?6:0))));
   def.hp=Math.max(0,Math.round(def.hp-lf*(4+ri(0,4)+(defM.sp?3:0)+(y>8?4:0)+(!meOff&&od?6:0))));
   if(defM.k==='breath')def.hp=Math.min(def.max,def.hp+25);
@@ -1242,8 +1242,9 @@ async function drive(side){
     if(v==='breath'){BT.me.hp=Math.min(BT.me.max,BT.me.hp+30);updBoxes();await say('',BT.me.name+' atmet tief durch.');if(++BT.down>4){await say('','Turnover on Downs. Der Drive ist vorbei.');return}continue}
     if(defM==='breath')defM={n:'Verschnaufen',k:'breath'};
     offM=v;
-    if(await play(offM,defM)==='fumble')return;
-    if(BT.foeTeam&&await swapCheck())return;
+    const pr=await play(offM,defM);
+    if(BT.foeTeam){if(await swapCheck())return}else if(!BT.dream&&await koCheck())return;
+    if(pr==='fumble')return;
     if(BT.yard<=0){BT.pts[side]+=7;sfxPop();hud();await say('','TOUCHDOWN! '+(side===0?'Sieben Punkte für dich!':'Sieben Punkte für '+(BT.opp||'Kade')+'.'));return}
     if(BT.togo<=0){BT.down=1;BT.togo=Math.min(10,BT.yard);hud();await say('','First Down!')}
     else if(++BT.down>4){hud();await say('','Turnover on Downs. Der Drive ist vorbei.');return}
@@ -1303,7 +1304,7 @@ async function dream(){
 }
 async function battle(){
   const me=fighter(F.starter),foe=fighter(COUNTER[F.starter]);
-  BT={me,foe,opp:'Kade',pts:[0,0],round:1,off:0,yard:20,down:1,togo:10,od:false,hist:[],histO:[],kO:[],kD:[],odUsed:0,ovi:false,fx:{me:{dx:-150,dy:0},foe:{dx:150,dy:0}}};
+  BT={me,foe,opp:'Kade',dmg:.4,pts:[0,0],round:1,off:0,yard:20,down:1,togo:10,od:false,hist:[],histO:[],kO:[],kD:[],odUsed:0,ovi:false,fx:{me:{dx:-150,dy:0},foe:{dx:150,dy:0}}};
   BT.phase='tr';hideTB();await fade(1);mode='battle';screenEl.classList.add('battle','trph');playSong('battle');updBoxes();hud();await fade(0);
   await tween(600,k=>{BT.fx.me.dx=-150*(1-k);BT.fx.foe.dx=150*(1-k)});BT.fx.me.dx=0;BT.fx.foe.dx=0;
   await say('','Kade fordert dich zum Red-Zone-Drill heraus!');
@@ -1316,15 +1317,17 @@ async function battle(){
   await say('Varga','Drei Drives pro Seite, Start an der 20. Vier Versuche für zehn Yards. Touchdown zählt sieben, Field Goal drei.');
   await say('Varga','Die Regeln kennst du? Gut. Falls nicht: Dein Playbook steckt im Menü.');
   await say('Varga','Unten links siehst du, was Kade zuletzt gespielt hat. Aber er liest dich genauso.');
-  await say('Varga','Und wer seinem Monster zu viel abverlangt ... gewinnt vielleicht trotzdem. Mal sehen.');
-  for(let round=1;;round++){BT.round=round;for(const side of[0,1])await drive(side);if(round>=3&&BT.pts[0]!==BT.pts[1])break;if(round>=5)break;if(round>=3)await say('Varga','Gleichstand! Sudden Death: noch ein Drive pro Seite.')}
-  const r=BT.pts[0]>BT.pts[1]?1:BT.pts[0]<BT.pts[1]?-1:0;F.duel=r;
+  await say('Varga','Und achte auf die Ausdauer: Ist ein Monster erschöpft, ist das Spiel sofort vorbei, egal wie es steht. Verschnaufen in der Abwehr gibt Luft, Antreiben kostet Kraft.');
+  for(let round=1;!BT.over;round++){BT.round=round;for(const side of[0,1]){await drive(side);if(BT.over)break}if(BT.over)break;if(round>=3&&BT.pts[0]!==BT.pts[1])break;if(round>=5)break;if(round>=3)await say('Varga','Gleichstand! Sudden Death: noch ein Drive pro Seite.')}
+  const ko=BT.over==='win'||BT.over==='lose';const r=BT.over==='win'?1:BT.over==='lose'?-1:BT.pts[0]>BT.pts[1]?1:BT.pts[0]<BT.pts[1]?-1:0;F.duel=r;BT.over=null;
   fanfare(r>=0);
-  await say('',r>0?'Abpfiff! Du gewinnst '+BT.pts[0]+' : '+BT.pts[1]+'!':r<0?'Abpfiff. Kade gewinnt '+BT.pts[1]+' : '+BT.pts[0]+'.':'Abpfiff. Unentschieden, '+BT.pts[0]+' : '+BT.pts[1]+'.');
+  await say('',ko?(r>0?'Kades '+foe.name+' kann nicht mehr. Du gewinnst den Drill!':me.name+' kann nicht mehr. Kade gewinnt den Drill.'):r>0?'Abpfiff! Du gewinnst '+BT.pts[0]+' : '+BT.pts[1]+'!':r<0?'Abpfiff. Kade gewinnt '+BT.pts[1]+' : '+BT.pts[0]+'.':'Abpfiff. Unentschieden, '+BT.pts[0]+' : '+BT.pts[1]+'.');
   if(r>0){F.bind=Math.min(100,F.bind+5);await say('',me.name+' springt dir in die Arme. Bindung +5.')}
   hideTB();await fade(1);mode='map';screenEl.classList.remove('battle','trph');playSong('town');setMusLevel();await fade(0);
   return r;
 }
+/* Füße auf die Plattform: leere Zeilen unter dem Sprite zählen (auf 64 px skaliert) */
+function bpad(cv){if(cv._bp!=null)return cv._bp;let low=-1;try{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;for(let y=cv.height-1;y>=0&&low<0;y--)for(let x=0;x<cv.width;x++)if(d[(y*cv.width+x)*4+3]>40){low=y;break}}catch(e){}if(low<0)return 0;cv._bp=Math.round((cv.height-1-low)*64/cv.height);return cv._bp}
 function drawBattle(now){
   if(BT.cam){drawFieldCam(now);return}
   const c=ctx;c.imageSmoothingEnabled=false;
@@ -1337,15 +1340,15 @@ function drawBattle(now){
   if(dr)for(let k=0;k<3;k++){const ph=(tt*.6+k*.37)%1,seed=Math.floor(tt*.6+k*.37),cx=20+hash(k,seed,1)%200,cy=6+hash(k,seed,2)%26,r=ph*14,col=['#f8d040','#c048f0','#58d0f8'][k];for(let a=0;a<10;a++){const an=a/10*Math.PI*2;if(ph<.9)px(c,col,Math.round(cx+Math.cos(an)*r),Math.round(cy+Math.sin(an)*r),1,1)}}
   px(c,'#0f1628',0,10,240,2);for(const x of[18,108,200]){px(c,'#5a6478',x,0,22,6);px(c,'#fff8d0',x+2,1,18,3)}}
   for(let y=46;y<160;y+=12)px(c,(y/12)%2?'#58b060':'#4ca856',0,y,240,12);if(!BT.wild){px(c,'#f8f8f0',0,46,240,2);for(const y of[70,100,130])px(c,'#ffffff66',0,y,240,1)}else for(let i=0;i<40;i++){const h=hash(i,5,5);px(c,'#3c9058',h%240,50+(h>>8)%100,1,3)}
-  ellipse(c,178,80,46,9,'#3e8a48');ellipse(c,178,80,44,7,'#7cd07e');ellipse(c,58,100,52,10,'#3e8a48');ellipse(c,58,100,50,8,'#7cd07e');
+  ellipse(c,178,66,46,9,'#3e8a48');ellipse(c,178,66,44,7,'#7cd07e');ellipse(c,58,100,52,10,'#3e8a48');ellipse(c,58,100,50,8,'#7cd07e');
   const f=BT.foe,m=BT.me,bob=Math.round(Math.sin(now/300));
   if(BT.evo){px(c,'#101828',0,0,240,160);for(let i=0;i<40;i++){const h=hash(i,3,8);px(c,'#f8f0a0',(h%240),(h>>8)%160,1,1)}const el=now-BT.evo.t0,per=Math.max(50,320-el/9),id=BT.evo.done?BT.evo.b:(Math.floor(el/per)%2?BT.evo.b:BT.evo.a);ellipse(c,120,88,46,9,'#2a3a58');c.drawImage(STARTERS[id].cv,88,26,64,64);if(BT.evo.done&&now-BT.evo.t1<300){c.fillStyle='rgba(255,255,255,'+(1-(now-BT.evo.t1)/300)+')';c.fillRect(0,0,240,160)}return}
   if(BT.phase==='tr'){if(dr&&ready(TRI.kade)&&!SIL){SIL=mk(128,64);const g=SIL.getContext('2d');g.drawImage(TRI.kade,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#160c28';g.fillRect(0,0,128,64)}{const tk=BT.tr||'kade',TI=TRI[tk],[cx0,cw]=TRCROP[tk];if(ready(TI))c.drawImage(dr&&SIL?SIL:TI,cx0,0,cw,64,Math.round(176-cw*.7+BT.fx.foe.dx),6,Math.round(cw*1.4),90)};if(ready(TRI.me))c.drawImage(TRI.me,0,0,64,128,Math.round(22+BT.fx.me.dx),56,48,96);return}
-  if(!BT.capIn){if(f.sid2!=null){c.drawImage(STARTERS[f.sid2].cv,Math.round(170+BT.fx.foe.dx),Math.round(24+BT.fx.foe.dy-bob),64,64);c.drawImage(STARTERS[f.sid].cv,Math.round(122+BT.fx.foe.dx),Math.round(16+BT.fx.foe.dy+bob),64,64)}else c.drawImage(STARTERS[f.sid].cv,Math.round(146+BT.fx.foe.dx),Math.round(20+BT.fx.foe.dy+bob),64,64)}
-  if(m.sid2!=null){c.drawImage(STARTERS[m.sid2].cv.back,Math.round(58+BT.fx.me.dx),Math.round(42+BT.fx.me.dy+bob),64,64);c.drawImage(STARTERS[m.sid].cv.back,Math.round(6+BT.fx.me.dx),Math.round(36+BT.fx.me.dy-bob),64,64)}else c.drawImage(STARTERS[m.sid].cv.back,Math.round(26+BT.fx.me.dx),Math.round(38+BT.fx.me.dy-bob),64,64);
+  if(!BT.capIn){if(f.sid2!=null){const a=STARTERS[f.sid2].cv,b=STARTERS[f.sid].cv;c.drawImage(a,Math.round(170+BT.fx.foe.dx),Math.round(73-64+bpad(a)+BT.fx.foe.dy-bob),64,64);c.drawImage(b,Math.round(122+BT.fx.foe.dx),Math.round(67-64+bpad(b)+BT.fx.foe.dy+bob),64,64)}else{const a=STARTERS[f.sid].cv;c.drawImage(a,Math.round(146+BT.fx.foe.dx),Math.round(70-64+bpad(a)+BT.fx.foe.dy+bob),64,64)}}
+  if(m.sid2!=null){const a=STARTERS[m.sid2].cv.back,b=STARTERS[m.sid].cv.back;c.drawImage(a,Math.round(58+BT.fx.me.dx),Math.round(107-64+bpad(a)+BT.fx.me.dy+bob),64,64);c.drawImage(b,Math.round(6+BT.fx.me.dx),Math.round(102-64+bpad(b)+BT.fx.me.dy-bob),64,64)}else{const a=STARTERS[m.sid].cv.back;c.drawImage(a,Math.round(26+BT.fx.me.dx),Math.round(105-64+bpad(a)+BT.fx.me.dy-bob),64,64)}
   if(BT.cap){const cx=BT.capIn?178:BT.cap.x,cy=BT.capIn?66:BT.cap.y;drawPod(c,Math.round(cx-8+(BT.capShake||0)),Math.round(cy-5),'#e8742a');if(BT.capDone)for(let k=0;k<6;k++)px(c,'#f8f070',Math.round(cx+Math.cos(k+tt*4)*12),Math.round(cy+Math.sin(k+tt*4)*8),2,2)}
   if(BT.confetti)for(let i=0;i<90;i++){const x=(hash(i,1,9)%240+tt*18*(1+i%3))%240,y=(hash(i,2,9)%160+tt*36*(1+i%4))%160;px(c,['#f8d040','#e84848','#58a0d8','#58d058','#f8f8f0'][i%5],Math.round(x),Math.round(y),2,2)}
-  const bx=BT.off===0?92:150,by=BT.off===0?104:70;ellipse(c,bx+Math.round(BT.fx[BT.off===0?'me':'foe'].dx),by,5,3,'#282030');ellipse(c,bx+Math.round(BT.fx[BT.off===0?'me':'foe'].dx),by,4,2,'#8a4a20');
+  const bx=BT.off===0?92:150,by=BT.off===0?104:58;ellipse(c,bx+Math.round(BT.fx[BT.off===0?'me':'foe'].dx),by,5,3,'#282030');ellipse(c,bx+Math.round(BT.fx[BT.off===0?'me':'foe'].dx),by,4,2,'#8a4a20');
 }
 
 /* ---------- Team, Probetraining, Speichern ---------- */
@@ -1542,6 +1545,9 @@ async function hildeTalk(){
     await say('Hilde Korn','Hm? Hat dein Ball gerade was gesagt?');await say('Ovi','Nö.')}
   else{F.rec=[(F.rec||[0,0])[0],((F.rec||[0,0])[1]||0)+1];await say('Hilde Korn','Kopf hoch! Im Reha-Center päppeln sie dein Team auf. Und dann kommst du wieder.');healAll();await say('','Hilde bringt dein Team ins Reha-Center. Alle sind wieder fit.')}
   save()}
+async function koCheck(){const a=BT.me.hp<=0,b=BT.foe.hp<=0;if(!a&&!b)return false;
+  if(b)await say('',BT.foe.name+' ist erschöpft!');if(a)await say('',BT.me.name+' ist erschöpft!');
+  BT.over=a&&b?'both':a?'lose':'win';return true}
 async function swapCheck(){
   if(BT.foe.hp<=0){const nx=BT.foeTeam.find(f=>f.hp>0);await say('',BT.foe.name+(BT.foe.members?' sind erschöpft!':' ist erschöpft!'));
     if(!nx){BT.over='win';return true}
@@ -1639,7 +1645,7 @@ function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.
   F.prologue=true;F.hallSeen=true;PODS.forEach(p=>{if(p.sid===F.starter||p.sid===COUNTER[F.starter])p.taken=true});
   cur=MAPS[d.map]?d.map:'town';P.x=d.x;P.y=d.y;P.dir=d.dir||'down';P.px=P.x*16;P.py=P.y*16;
   follower=mkEnt({id:'mon',kind:'mon',leader:P,map:cur});placeFollower();playSong(songFor(cur))}
-window.__bm={get kickCam(){return kickCam},get MAPS(){return MAPS},get P(){return P},get F(){return F},get BT(){return BT},get cur(){return cur},get mode(){return mode}};
+window.__bm={get battle(){return battle},get kickCam(){return kickCam},get MAPS(){return MAPS},get P(){return P},get F(){return F},get BT(){return BT},get cur(){return cur},get mode(){return mode}};
 
 /* ---------- Loop ---------- */
 function update(){
