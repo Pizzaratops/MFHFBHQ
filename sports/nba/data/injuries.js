@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-13T02:13:30.686Z",
+  "updated": "2026-12-13T02:44:27.804Z",
   "players": {
     "Alex Morales": ["ORL","Out","OUT","2026-12-14","Thumb",0,"2026-12-12"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -25,6 +25,7 @@ const NBA_INJURIES = {
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Draymond Green": ["GS","Out","OUT","2026-12-14","Shoulder",0,"2026-12-12"],
     "Dylan Harper": ["SA","Day-To-Day","GTD","2026-12-13","Ankle",0,"2026-12-12"],
+    "Franz Wagner": ["ORL","Out","OUT","2026-12-14","Ankle",0,"2026-12-13"],
     "Gary Trent Jr.": ["MIL","Out","OUT","2026-12-14","Groin",0,"2026-12-12"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Grant Nelson": ["BKN","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],

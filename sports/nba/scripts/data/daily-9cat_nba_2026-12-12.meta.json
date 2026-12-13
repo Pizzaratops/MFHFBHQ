@@ -3,16 +3,16 @@
   "date": "2026-12-12",
   "games": [
     "Milwaukee Bucks 103 @ Memphis Grizzlies 136 (Final)",
-    "Charlotte Hornets @ Washington Wizards (4:17 - 4th)",
-    "Orlando Magic @ Philadelphia 76ers (9:26 - 3rd)",
-    "Golden State Warriors @ Cleveland Cavaliers (52.1 - 2nd)",
-    "New York Knicks @ Miami Heat (End of 1st)",
-    "Minnesota Timberwolves @ Phoenix Suns (10:16 - 1st)",
-    "Denver Nuggets @ Utah Jazz (12/12 - 9:30 PM EST)",
+    "Charlotte Hornets 96 @ Washington Wizards 90 (Final)",
+    "Orlando Magic @ Philadelphia 76ers (10:05 - 4th)",
+    "Golden State Warriors @ Cleveland Cavaliers (4:42 - 3rd)",
+    "New York Knicks @ Miami Heat (Halftime)",
+    "Minnesota Timberwolves @ Phoenix Suns (8:27 - 2nd)",
+    "Denver Nuggets @ Utah Jazz (10:15 - 1st)",
     "Atlanta Hawks @ Portland Trail Blazers (12/12 - 10:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 49.7,
-    "ft": 76.5
+    "fg": 44.7,
+    "ft": 81.8
   }
 }
