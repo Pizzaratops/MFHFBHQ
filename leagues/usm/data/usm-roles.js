@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-12T08:09:50.589Z",
+ "updated": "2026-12-13T02:15:53.469Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -123,9 +123,9 @@ const USM_ROLES = {
      "fpg": 20.2
     },
     "without": {
-     "g": 8,
-     "min": 27.9,
-     "fpg": 23.5
+     "g": 9,
+     "min": 28,
+     "fpg": 25
     }
    }
   ],
@@ -141,9 +141,9 @@ const USM_ROLES = {
      "fpg": 5.1
     },
     "without": {
-     "g": 8,
-     "min": 29.5,
-     "fpg": 16.9
+     "g": 9,
+     "min": 29.3,
+     "fpg": 17.3
     }
    }
   ],
@@ -159,9 +159,9 @@ const USM_ROLES = {
      "fpg": 16.8
     },
     "without": {
-     "g": 8,
-     "min": 14.8,
-     "fpg": 10.3
+     "g": 9,
+     "min": 15.2,
+     "fpg": 12.7
     }
    }
   ],
@@ -177,9 +177,9 @@ const USM_ROLES = {
      "fpg": 3.7
     },
     "without": {
-     "g": 6,
-     "min": 14.2,
-     "fpg": 7.3
+     "g": 7,
+     "min": 13.7,
+     "fpg": 6.8
     }
    }
   ],
@@ -399,24 +399,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "AJ Green": [
-   {
-    "mate": "Myles Turner",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-12",
-    "with": {
-     "g": 19,
-     "min": 15.3,
-     "fpg": 6.3
-    },
-    "without": {
-     "g": 4,
-     "min": 18.8,
-     "fpg": 14.6
-    }
-   }
-  ],
   "Ousmane Dieng": [
    {
     "mate": "Myles Turner",
@@ -429,9 +411,9 @@ const USM_ROLES = {
      "fpg": 8.5
     },
     "without": {
-     "g": 4,
-     "min": 22.8,
-     "fpg": 16.3
+     "g": 5,
+     "min": 21.6,
+     "fpg": 14.5
     }
    }
   ],
@@ -447,9 +429,9 @@ const USM_ROLES = {
      "fpg": 17.1
     },
     "without": {
-     "g": 4,
-     "min": 29.8,
-     "fpg": 30.5
+     "g": 5,
+     "min": 29.2,
+     "fpg": 29
     }
    }
   ],
@@ -522,132 +504,6 @@ const USM_ROLES = {
      "g": 4,
      "min": 4.3,
      "fpg": 1.4
-    }
-   }
-  ],
-  "Precious Achiuwa": [
-   {
-    "mate": "Zach LaVine",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-16",
-    "with": {
-     "g": 17,
-     "min": 23.6,
-     "fpg": 16.9
-    },
-    "without": {
-     "g": 3,
-     "min": 19,
-     "fpg": 10.7
-    }
-   }
-  ],
-  "Keegan Murray": [
-   {
-    "mate": "Zach LaVine",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-16",
-    "with": {
-     "g": 13,
-     "min": 31.2,
-     "fpg": 14.5
-    },
-    "without": {
-     "g": 3,
-     "min": 34.7,
-     "fpg": 23.3
-    }
-   }
-  ],
-  "Tre Jones": [
-   {
-    "mate": "Norman Powell",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 19,
-     "min": 19.4,
-     "fpg": 17.4
-    },
-    "without": {
-     "g": 4,
-     "min": 24.8,
-     "fpg": 23.9
-    }
-   }
-  ],
-  "Isaac Okoro": [
-   {
-    "mate": "Norman Powell",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 19,
-     "min": 25.4,
-     "fpg": 12.2
-    },
-    "without": {
-     "g": 4,
-     "min": 22,
-     "fpg": 7.6
-    }
-   }
-  ],
-  "Buddy Hield": [
-   {
-    "mate": "Norman Powell",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 17,
-     "min": 19.2,
-     "fpg": 13.8
-    },
-    "without": {
-     "g": 4,
-     "min": 23.8,
-     "fpg": 18.5
-    }
-   }
-  ],
-  "Dailyn Swain": [
-   {
-    "mate": "Norman Powell",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 4,
-     "min": 6.8,
-     "fpg": 2.3
-    },
-    "without": {
-     "g": 3,
-     "min": 13,
-     "fpg": 7.3
-    }
-   }
-  ],
-  "Nic Claxton": [
-   {
-    "mate": "Norman Powell",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 9,
-     "min": 22.2,
-     "fpg": 15.6
-    },
-    "without": {
-     "g": 4,
-     "min": 17.5,
-     "fpg": 9.8
     }
    }
   ],
