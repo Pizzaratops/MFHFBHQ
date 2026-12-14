@@ -3183,9 +3183,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910103",
-      line: "New Orleans Pelicans @ Sacramento Kings (10:03 - 4th)",
+      line: "New Orleans Pelicans @ Sacramento Kings (8:26 - 4th)",
       completed: false,
-      statusText: "10:03 - 4th",
+      statusText: "8:26 - 4th",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [

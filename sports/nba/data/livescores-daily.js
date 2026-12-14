@@ -8352,7 +8352,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-13": {
-      games: ["Boston Celtics 115 @ Brooklyn Nets 105 (Final)","Toronto Raptors 110 @ Oklahoma City Thunder 116 (Final)","Detroit Pistons 108 @ Indiana Pacers 122 (Final)","Houston Rockets 107 @ Chicago Bulls 115 (Final)","LA Clippers 106 @ San Antonio Spurs 111 (Final/OT)","New Orleans Pelicans @ Sacramento Kings (10:03 - 4th)"],
+      games: ["Boston Celtics 115 @ Brooklyn Nets 105 (Final)","Toronto Raptors 110 @ Oklahoma City Thunder 116 (Final)","Detroit Pistons 108 @ Indiana Pacers 122 (Final)","Houston Rockets 107 @ Chicago Bulls 115 (Final)","LA Clippers 106 @ San Antonio Spurs 111 (Final/OT)","New Orleans Pelicans @ Sacramento Kings (8:26 - 4th)"],
       leagueAvg: { fg: 46.1, ft: 78.1 },
       players: [
         { rank: 1, name: "Victor Wembanyama", team: "SA", min: 39, pts: 46, reb: 15, ast: 8, stl: 3, blk: 3, to: 2, tpm: 2, fgPct: 51.4, ftPct: 88.9, composite: 17.08, zScores: { pts: 3.842, reb: 3.169, ast: 2.092, stl: 2.226, blk: 2.803, tpm: 0.517, fgImpact: 1.284, ftImpact: 1.522, to: -0.373 } },
