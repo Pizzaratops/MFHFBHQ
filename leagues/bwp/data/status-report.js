@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-14T06:03:22.944Z",
+  "generatedAt": "2026-12-14T06:15:20.169Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -67,8 +67,8 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": true,
-          "status": "O",
-          "flag": true,
+          "status": "Q",
+          "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 2.4,
           "projPoints": 7.8
@@ -206,7 +206,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 5.4
         }
       ],
-      "flaggedCount": 1
+      "flaggedCount": 0
     },
     {
       "id": "beyaz-espn-320102468",
@@ -299,8 +299,8 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": true,
-          "status": "O",
-          "flag": true,
+          "status": "Q",
+          "flag": false,
           "lastGamePoints": 5.7,
           "last3AvgPoints": 4.3,
           "projPoints": 11
@@ -427,7 +427,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 5.6
         }
       ],
-      "flaggedCount": 1
+      "flaggedCount": 0
     },
     {
       "id": "beyaz-espn-783491558",
@@ -454,8 +454,8 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": true,
-          "status": "O",
-          "flag": true,
+          "status": "Q",
+          "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 2.4,
           "projPoints": 7.8
@@ -571,7 +571,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 14
         }
       ],
-      "flaggedCount": 1
+      "flaggedCount": 0
     },
     {
       "id": "beyaz-espn-1340233816",
