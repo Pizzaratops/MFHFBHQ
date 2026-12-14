@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-14T20:03:22.989Z",
+  "generatedAt": "2026-12-14T22:03:23.021Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -67,7 +67,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": true,
-          "status": "D",
+          "status": "O",
           "flag": true,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 2.4,
@@ -299,7 +299,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": true,
-          "status": "D",
+          "status": "O",
           "flag": true,
           "lastGamePoints": 5.7,
           "last3AvgPoints": 4.3,
@@ -454,7 +454,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": true,
-          "status": "D",
+          "status": "O",
           "flag": true,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 2.4,
@@ -2159,7 +2159,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.5,
           "last3AvgPoints": 5.6,
-          "projPoints": 7.9
+          "projPoints": 8
         },
         {
           "name": "Darren Waller",
