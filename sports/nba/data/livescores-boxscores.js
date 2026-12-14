@@ -3075,9 +3075,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910100",
-      line: "Detroit Pistons @ Indiana Pacers (4:08 - 3rd)",
+      line: "Detroit Pistons @ Indiana Pacers (7:24 - 4th)",
       completed: false,
-      statusText: "4:08 - 3rd",
+      statusText: "7:24 - 4th",
       away: {
         abbr: "DET", name: "Detroit Pistons", score: null,
         players: [
@@ -3093,9 +3093,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910101",
-      line: "Houston Rockets @ Chicago Bulls (10:31 - 2nd)",
+      line: "Houston Rockets @ Chicago Bulls (50.9 - 2nd)",
       completed: false,
-      statusText: "10:31 - 2nd",
+      statusText: "50.9 - 2nd",
       away: {
         abbr: "HOU", name: "Houston Rockets", score: null,
         players: [

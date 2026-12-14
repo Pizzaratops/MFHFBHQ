@@ -8352,7 +8352,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-13": {
-      games: ["Boston Celtics 115 @ Brooklyn Nets 105 (Final)","Toronto Raptors 110 @ Oklahoma City Thunder 116 (Final)","Detroit Pistons @ Indiana Pacers (4:08 - 3rd)","Houston Rockets @ Chicago Bulls (10:31 - 2nd)","LA Clippers @ San Antonio Spurs (12/13 - 7:00 PM EST)","New Orleans Pelicans @ Sacramento Kings (12/13 - 9:00 PM EST)"],
+      games: ["Boston Celtics 115 @ Brooklyn Nets 105 (Final)","Toronto Raptors 110 @ Oklahoma City Thunder 116 (Final)","Detroit Pistons @ Indiana Pacers (7:24 - 4th)","Houston Rockets @ Chicago Bulls (50.9 - 2nd)","LA Clippers @ San Antonio Spurs (12/13 - 7:00 PM EST)","New Orleans Pelicans @ Sacramento Kings (12/13 - 9:00 PM EST)"],
       leagueAvg: { fg: 43.8, ft: 81.4 },
       players: [
         { rank: 1, name: "Jayson Tatum", team: "BOS", min: 38, pts: 36, reb: 6, ast: 11, stl: 1, blk: 0, to: 6, tpm: 5, fgPct: 41.7, ftPct: 84.6, composite: 7, zScores: { pts: 2.981, reb: 0.595, ast: 3.36, stl: 0.705, blk: -0.381, tpm: 2.648, fgImpact: -0.399, ftImpact: 0.764, to: -3.264 } },
