@@ -1,14 +1,14 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-14T00:45:53.418Z",
+  "updated": "2026-12-14T01:17:15.641Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bennedict Mathurin": ["NO","Out","GTD","2026-12-13","Foot",0,"2026-12-13"],
+    "Bennedict Mathurin": ["NO","Out","OUT","2026-12-14","Foot",0,"2026-12-14"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-21","Hand",0,"2026-12-10"],
@@ -52,7 +52,7 @@ const NBA_INJURIES = {
     "Josh Green": ["UTAH","Out","OUT","2026-12-16","Ankle",0,"2026-12-05"],
     "Jrue Holiday": ["POR","Out","OUT","2026-12-15","Shoulder",0,"2026-12-12"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
-    "Karlo Matkovic": ["NO","Out","GTD","2026-12-13","Achilles",0,"2026-12-13"],
+    "Karlo Matkovic": ["NO","Out","OUT","2026-12-14","Achilles",0,"2026-12-14"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-16","Ankle",0,"2026-12-13"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Khaman Maluach": ["PHX","Day-To-Day","GTD","2026-12-14","Ankle",0,"2026-12-14"],
@@ -64,7 +64,7 @@ const NBA_INJURIES = {
     "LaMelo Ball": ["MIN","Out","GTD","2026-12-14","Ankle",0,"2026-12-13"],
     "Leonard Miller": ["CHI","Out","OUT","2026-12-14","Illness",0,"2026-12-13"],
     "Luguentz Dort": ["ATL","Out","GTD","2026-12-14","Shoulder",0,"2026-12-14"],
-    "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-14","Calf",0,"2026-12-11"],
+    "Luka Doncic": ["LAL","Out","OUT","2026-12-16","Calf",0,"2026-12-14"],
     "Luke Kennard": ["PHX","Out","OUT","2026-12-16","Back",0,"2026-12-14"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","OUT","2026-12-14","Groin",0,"2026-12-11"],

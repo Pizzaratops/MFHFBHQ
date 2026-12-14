@@ -3111,9 +3111,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910101",
-      line: "Houston Rockets @ Chicago Bulls (6:59 - 4th)",
+      line: "Houston Rockets @ Chicago Bulls (11.0 - 4th)",
       completed: false,
-      statusText: "6:59 - 4th",
+      statusText: "11.0 - 4th",
       away: {
         abbr: "HOU", name: "Houston Rockets", score: null,
         players: [
@@ -3129,9 +3129,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910102",
-      line: "LA Clippers @ San Antonio Spurs (3:48 - 2nd)",
+      line: "LA Clippers @ San Antonio Spurs (Halftime)",
       completed: false,
-      statusText: "3:48 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
