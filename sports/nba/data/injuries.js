@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-14T23:01:05.144Z",
+  "updated": "2026-12-14T23:19:19.647Z",
   "players": {
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-14","Illness",0,"2026-12-14"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-14","Illness",0,"2026-12-14"],
@@ -24,7 +24,7 @@ const NBA_INJURIES = {
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-17","Hamstring",0,"2026-12-13"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
-    "Dominick Barlow": ["PHI","Day-To-Day","GTD","2026-12-14","Knee",0,"2026-12-13"],
+    "Dominick Barlow": ["PHI","Day-To-Day","","","",0,"2026-12-13"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-14","Shoulder",0,"2026-12-13"],
     "Dylan Harper": ["SA","Day-To-Day","GTD","2026-12-15","Ankle",0,"2026-12-14"],
@@ -65,7 +65,7 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-18","Hamstring",0,"2026-12-10"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-16","Groin",0,"2026-12-14"],
-    "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-14","Thumb",0,"2026-12-13"],
+    "Kyrie Irving": ["DAL","Out","OUT","2026-12-16","Thumb",0,"2026-12-14"],
     "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-14","Wrist",0,"2026-12-13"],
     "LaMelo Ball": ["MIN","Out","GTD","2026-12-14","Ankle",0,"2026-12-14"],
     "Leonard Miller": ["CHI","Out","OUT","2026-12-16","Illness",0,"2026-12-14"],
@@ -79,7 +79,6 @@ const NBA_INJURIES = {
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-11"],
-    "Moussa Cisse": ["DAL","Day-To-Day","GTD","2026-12-14","Shoulder",0,"2026-12-14"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Noah Penda": ["ORL","Out","OUT","2026-12-16","Hamstring",0,"2026-12-05"],
