@@ -1,6 +1,6 @@
 // US-Manager — „Perfekter Verlauf“ (Rückblick), erzeugt von leagues/usm/scripts/build-hindsight.js. Nicht von Hand bearbeiten.
 const USM_HINDSIGHT = {
- "updated": "2026-12-14T04:20:52.616Z",
+ "updated": "2026-12-14T06:21:43.156Z",
  "through": "2026-12-13",
  "days": 52,
  "calibratedOn": "2026-12-13",
@@ -103,18 +103,18 @@ const USM_HINDSIGHT = {
    "team": "New Orleans Pelicans",
    "pos": "G",
    "sal": 4.91,
-   "fp": 510,
-   "gp": 25,
-   "fpg": 20.4
+   "fp": 527,
+   "gp": 26,
+   "fpg": 20.3
   },
   {
    "name": "Acuff Jr., Darius",
    "team": "Sacramento Kings",
    "pos": "G",
    "sal": 3.2,
-   "fp": 600,
-   "gp": 23,
-   "fpg": 26.1
+   "fp": 639,
+   "gp": 24,
+   "fpg": 26.6
   },
   {
    "name": "Burries, Brayden",
@@ -153,7 +153,7 @@ const USM_HINDSIGHT = {
    "in": "Sharpe, Day'Ron",
    "inSal": 4.49,
    "type": "Helpside Trade",
-   "gain": 47
+   "gain": 31
   },
   {
    "date": "2026-11-15",
@@ -239,12 +239,6 @@ const USM_HINDSIGHT = {
    "fp": 1196
   },
   {
-   "name": "Sensabaugh, Brice",
-   "team": "Utah Jazz",
-   "pos": "F",
-   "fp": 365
-  },
-  {
    "name": "Spencer, Cam",
    "team": "Memphis Grizzlies",
    "pos": "F",
@@ -281,10 +275,16 @@ const USM_HINDSIGHT = {
    "fp": 590
   },
   {
-   "name": "Thompson, Ausar",
-   "team": "Detroit Pistons",
+   "name": "Sensabaugh, Brice",
+   "team": "Utah Jazz",
+   "pos": "F",
+   "fp": 365
+  },
+  {
+   "name": "Burries, Brayden",
+   "team": "Milwaukee Bucks",
    "pos": "G",
-   "fp": 578
+   "fp": 432
   },
   {
    "name": "Castle, Stephon",
@@ -296,23 +296,23 @@ const USM_HINDSIGHT = {
    "name": "Acuff Jr., Darius",
    "team": "Sacramento Kings",
    "pos": "G",
-   "fp": 600
-  },
-  {
-   "name": "Burries, Brayden",
-   "team": "Milwaukee Bucks",
-   "pos": "G",
-   "fp": 432
+   "fp": 639
   },
   {
    "name": "McCain, Jared",
    "team": "Oklahoma City Thunder",
    "pos": "G",
    "fp": 371
+  },
+  {
+   "name": "Thompson, Ausar",
+   "team": "Detroit Pistons",
+   "pos": "G",
+   "fp": 578
   }
  ],
- "fp": 8856,
- "fpNoTrades": 8009,
+ "fp": 8895,
+ "fpNoTrades": 8065,
  "cash": 1.07,
  "compare": {
   "me": {
@@ -535,7 +535,7 @@ const USM_HINDSIGHT = {
   ],
   [
    "2026-12-13",
-   8856
+   8895
   ]
  ]
 };

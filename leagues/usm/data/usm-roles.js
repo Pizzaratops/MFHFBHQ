@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-14T04:20:54.969Z",
+ "updated": "2026-12-14T06:21:45.305Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -663,288 +663,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Mario Hezonja": [
-   {
-    "mate": "Evan Mobley",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 20,
-     "min": 18.6,
-     "fpg": 13.4
-    },
-    "without": {
-     "g": 3,
-     "min": 12.3,
-     "fpg": 6.5
-    }
-   }
-  ],
-  "Jarrett Allen": [
-   {
-    "mate": "Evan Mobley",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 18,
-     "min": 26.9,
-     "fpg": 20.8
-    },
-    "without": {
-     "g": 4,
-     "min": 32.3,
-     "fpg": 31.9
-    }
-   }
-  ],
-  "Craig Porter Jr.": [
-   {
-    "mate": "Evan Mobley",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 13,
-     "min": 11.8,
-     "fpg": 6.7
-    },
-    "without": {
-     "g": 3,
-     "min": 4,
-     "fpg": 0.2
-    }
-   }
-  ],
-  "Jaxson Hayes": [
-   {
-    "mate": "Mo Bamba",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 19,
-     "min": 23.2,
-     "fpg": 17.5
-    },
-    "without": {
-     "g": 3,
-     "min": 26.3,
-     "fpg": 26.2
-    }
-   }
-  ],
-  "Ace Bailey": [
-   {
-    "mate": "Mo Bamba",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 23,
-     "min": 29.8,
-     "fpg": 19
-    },
-    "without": {
-     "g": 3,
-     "min": 36,
-     "fpg": 24.3
-    }
-   },
-   {
-    "mate": "Lauri Markkanen",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 22,
-     "min": 29.8,
-     "fpg": 18.1
-    },
-    "without": {
-     "g": 4,
-     "min": 34.5,
-     "fpg": 27.6
-    }
-   }
-  ],
-  "Darryn Peterson": [
-   {
-    "mate": "Mo Bamba",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 23,
-     "min": 30.7,
-     "fpg": 21.4
-    },
-    "without": {
-     "g": 3,
-     "min": 37,
-     "fpg": 26
-    }
-   },
-   {
-    "mate": "Lauri Markkanen",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 22,
-     "min": 30.8,
-     "fpg": 20.9
-    },
-    "without": {
-     "g": 4,
-     "min": 35,
-     "fpg": 28
-    }
-   }
-  ],
-  "Josh Okogie": [
-   {
-    "mate": "Mo Bamba",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 22,
-     "min": 17.6,
-     "fpg": 7.1
-    },
-    "without": {
-     "g": 3,
-     "min": 13,
-     "fpg": 1.8
-    }
-   }
-  ],
-  "Brice Sensabaugh": [
-   {
-    "mate": "Mo Bamba",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 23,
-     "min": 19.8,
-     "fpg": 14.2
-    },
-    "without": {
-     "g": 3,
-     "min": 28.7,
-     "fpg": 19.3
-    }
-   },
-   {
-    "mate": "Lauri Markkanen",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 22,
-     "min": 19,
-     "fpg": 14
-    },
-    "without": {
-     "g": 4,
-     "min": 30.5,
-     "fpg": 19.3
-    }
-   }
-  ],
-  "Scottie Barnes": [
-   {
-    "mate": "RJ Barrett",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 15,
-     "min": 34.7,
-     "fpg": 34.9
-    },
-    "without": {
-     "g": 3,
-     "min": 38.3,
-     "fpg": 52.5
-    }
-   }
-  ],
-  "Allen Graves": [
-   {
-    "mate": "RJ Barrett",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 20,
-     "min": 17.4,
-     "fpg": 10.2
-    },
-    "without": {
-     "g": 4,
-     "min": 27.3,
-     "fpg": 17
-    }
-   }
-  ],
-  "Jeremiah Fears": [
-   {
-    "mate": "Jalen Green",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 22,
-     "min": 30.1,
-     "fpg": 21.3
-    },
-    "without": {
-     "g": 3,
-     "min": 36,
-     "fpg": 26.7
-    }
-   }
-  ],
-  "Bryce McGowens": [
-   {
-    "mate": "Jalen Green",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 9,
-     "min": 10.6,
-     "fpg": 6.6
-    },
-    "without": {
-     "g": 3,
-     "min": 25.3,
-     "fpg": 20
-    }
-   }
-  ],
-  "Trendon Watford": [
-   {
-    "mate": "Jalen Green",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 9,
-     "min": 17.4,
-     "fpg": 10.1
-    },
-    "without": {
-     "g": 3,
-     "min": 21.3,
-     "fpg": 13.8
-    }
-   }
-  ],
   "Julius Randle": [
    {
     "mate": "Trey Murphy III",
@@ -1078,6 +796,394 @@ const USM_ROLES = {
      "g": 4,
      "min": 27.8,
      "fpg": 26.1
+    }
+   }
+  ],
+  "Yves Missi": [
+   {
+    "mate": "Michael Porter Jr.",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 11,
+     "min": 22.1,
+     "fpg": 17.3
+    },
+    "without": {
+     "g": 3,
+     "min": 16.7,
+     "fpg": 8.5
+    }
+   }
+  ],
+  "Zion Williamson": [
+   {
+    "mate": "Michael Porter Jr.",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 32.9,
+     "fpg": 28.2
+    },
+    "without": {
+     "g": 4,
+     "min": 36,
+     "fpg": 40.4
+    }
+   }
+  ],
+  "Jordan Poole": [
+   {
+    "mate": "Michael Porter Jr.",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 15,
+     "min": 22.9,
+     "fpg": 17
+    },
+    "without": {
+     "g": 4,
+     "min": 19,
+     "fpg": 10.9
+    }
+   }
+  ],
+  "Bryce McGowens": [
+   {
+    "mate": "Michael Porter Jr.",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 10,
+     "min": 11.4,
+     "fpg": 8.2
+    },
+    "without": {
+     "g": 3,
+     "min": 26.7,
+     "fpg": 19.7
+    }
+   }
+  ],
+  "Domantas Sabonis": [
+   {
+    "mate": "Zach LaVine",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 32.6,
+     "fpg": 29
+    },
+    "without": {
+     "g": 4,
+     "min": 27,
+     "fpg": 17.3
+    }
+   }
+  ],
+  "Keegan Murray": [
+   {
+    "mate": "Zach LaVine",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 12,
+     "min": 31,
+     "fpg": 14.3
+    },
+    "without": {
+     "g": 4,
+     "min": 34.5,
+     "fpg": 21.6
+    }
+   }
+  ],
+  "Gabe Vincent": [
+   {
+    "mate": "Zach LaVine",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 3,
+     "min": 10.3,
+     "fpg": 1.8
+    },
+    "without": {
+     "g": 4,
+     "min": 15,
+     "fpg": 6.4
+    }
+   }
+  ],
+  "Jarrett Allen": [
+   {
+    "mate": "Evan Mobley",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 27.2,
+     "fpg": 21.7
+    },
+    "without": {
+     "g": 3,
+     "min": 32,
+     "fpg": 30
+    }
+   }
+  ],
+  "Craig Porter Jr.": [
+   {
+    "mate": "Evan Mobley",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 13,
+     "min": 11.8,
+     "fpg": 6.7
+    },
+    "without": {
+     "g": 3,
+     "min": 4,
+     "fpg": 0.2
+    }
+   }
+  ],
+  "Allen Graves": [
+   {
+    "mate": "RJ Barrett",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 21,
+     "min": 17.7,
+     "fpg": 10
+    },
+    "without": {
+     "g": 3,
+     "min": 28.7,
+     "fpg": 20.3
+    }
+   }
+  ],
+  "Ja'Kobe Walter": [
+   {
+    "mate": "RJ Barrett",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 21,
+     "min": 31.8,
+     "fpg": 16.8
+    },
+    "without": {
+     "g": 3,
+     "min": 28,
+     "fpg": 9.8
+    }
+   }
+  ],
+  "Jakob Poeltl": [
+   {
+    "mate": "RJ Barrett",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 25.3,
+     "fpg": 19.6
+    },
+    "without": {
+     "g": 3,
+     "min": 30.7,
+     "fpg": 23.3
+    }
+   }
+  ],
+  "Jamal Shead": [
+   {
+    "mate": "RJ Barrett",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 21,
+     "min": 22.7,
+     "fpg": 14.8
+    },
+    "without": {
+     "g": 3,
+     "min": 27.3,
+     "fpg": 21.3
+    }
+   }
+  ],
+  "Jaxson Hayes": [
+   {
+    "mate": "Mo Bamba",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 23.2,
+     "fpg": 17.5
+    },
+    "without": {
+     "g": 3,
+     "min": 26.3,
+     "fpg": 26.2
+    }
+   },
+   {
+    "mate": "Lauri Markkanen",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 19,
+     "min": 23.2,
+     "fpg": 16.9
+    },
+    "without": {
+     "g": 3,
+     "min": 26.3,
+     "fpg": 29.8
+    }
+   }
+  ],
+  "Ace Bailey": [
+   {
+    "mate": "Mo Bamba",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 23,
+     "min": 29.8,
+     "fpg": 19
+    },
+    "without": {
+     "g": 3,
+     "min": 36,
+     "fpg": 24.3
+    }
+   },
+   {
+    "mate": "Lauri Markkanen",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 23,
+     "min": 30,
+     "fpg": 18.3
+    },
+    "without": {
+     "g": 3,
+     "min": 34.7,
+     "fpg": 29.8
+    }
+   }
+  ],
+  "Darryn Peterson": [
+   {
+    "mate": "Mo Bamba",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 23,
+     "min": 30.7,
+     "fpg": 21.4
+    },
+    "without": {
+     "g": 3,
+     "min": 37,
+     "fpg": 26
+    }
+   },
+   {
+    "mate": "Lauri Markkanen",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 23,
+     "min": 30.9,
+     "fpg": 20.6
+    },
+    "without": {
+     "g": 3,
+     "min": 35.7,
+     "fpg": 32.3
+    }
+   }
+  ],
+  "Josh Okogie": [
+   {
+    "mate": "Mo Bamba",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 22,
+     "min": 17.6,
+     "fpg": 7.1
+    },
+    "without": {
+     "g": 3,
+     "min": 13,
+     "fpg": 1.8
+    }
+   }
+  ],
+  "Brice Sensabaugh": [
+   {
+    "mate": "Mo Bamba",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 23,
+     "min": 19.8,
+     "fpg": 14.2
+    },
+    "without": {
+     "g": 3,
+     "min": 28.7,
+     "fpg": 19.3
+    }
+   },
+   {
+    "mate": "Lauri Markkanen",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 23,
+     "min": 19.3,
+     "fpg": 14.1
+    },
+    "without": {
+     "g": 3,
+     "min": 32,
+     "fpg": 20.5
     }
    }
   ]
