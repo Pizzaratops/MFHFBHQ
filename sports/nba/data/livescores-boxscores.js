@@ -3093,9 +3093,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910101",
-      line: "Houston Rockets @ Chicago Bulls (50.9 - 2nd)",
+      line: "Houston Rockets @ Chicago Bulls (Halftime)",
       completed: false,
-      statusText: "50.9 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "HOU", name: "Houston Rockets", score: null,
         players: [
