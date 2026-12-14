@@ -1,12 +1,12 @@
 // US-Manager — „Perfekter Verlauf“ (Rückblick), erzeugt von leagues/usm/scripts/build-hindsight.js. Nicht von Hand bearbeiten.
 const USM_HINDSIGHT = {
- "updated": "2026-12-13T21:28:16.956Z",
- "through": "2026-12-12",
- "days": 51,
+ "updated": "2026-12-14T02:11:07.271Z",
+ "through": "2026-12-13",
+ "days": 52,
  "calibratedOn": "2026-12-13",
  "calibrated": 487,
  "rules": "Draft 63 Mio, 15 Spieler (min. 5 G / 5 F / 2 C), Startgehälter · Helpside Trade ab 01.11. · 3 Start-Trades ab 15.11. · 1 Gratis-Trade je Sonntag ab 22.11. · keine gekauften Trades · ein Trade je Tag, wirksam ab dem Spieltag",
- "variant": "Zufallsstart 5",
+ "variant": "Punkte bis 15.11.",
  "draft": [
   {
    "name": "Wembanyama, Victor",
@@ -45,15 +45,6 @@ const USM_HINDSIGHT = {
    "fpg": 31.9
   },
   {
-   "name": "McDaniels, Jaden",
-   "team": "Minnesota Timberwolves",
-   "pos": "F",
-   "sal": 5.88,
-   "fp": 603,
-   "gp": 25,
-   "fpg": 24.1
-  },
-  {
    "name": "Coward, Cedric",
    "team": "Memphis Grizzlies",
    "pos": "F",
@@ -63,13 +54,22 @@ const USM_HINDSIGHT = {
    "fpg": 23.6
   },
   {
-   "name": "Spencer, Cam",
+   "name": "Boozer, Cameron",
    "team": "Memphis Grizzlies",
    "pos": "F",
-   "sal": 5.5,
-   "fp": 550,
-   "gp": 26,
-   "fpg": 21.2
+   "sal": 5,
+   "fp": 409,
+   "gp": 16,
+   "fpg": 25.6
+  },
+  {
+   "name": "Wiggins, Aaron",
+   "team": "Atlanta Hawks",
+   "pos": "F",
+   "sal": 3.12,
+   "fp": 384,
+   "gp": 24,
+   "fpg": 16
   },
   {
    "name": "Lendeborg, Yaxel",
@@ -81,6 +81,15 @@ const USM_HINDSIGHT = {
    "fpg": 24.6
   },
   {
+   "name": "Hezonja, Mario",
+   "team": "Cleveland Cavaliers",
+   "pos": "F",
+   "sal": 1.7,
+   "fp": 268,
+   "gp": 23,
+   "fpg": 11.7
+  },
+  {
    "name": "Mitchell, Davion",
    "team": "Miami Heat",
    "pos": "G",
@@ -88,6 +97,15 @@ const USM_HINDSIGHT = {
    "fp": 596,
    "gp": 24,
    "fpg": 24.8
+  },
+  {
+   "name": "Harper, Dylan",
+   "team": "San Antonio Spurs",
+   "pos": "G",
+   "sal": 4.97,
+   "fp": 500,
+   "gp": 21,
+   "fpg": 23.8
   },
   {
    "name": "Fears, Jeremiah",
@@ -108,22 +126,13 @@ const USM_HINDSIGHT = {
    "fpg": 26.1
   },
   {
-   "name": "Burries, Brayden",
-   "team": "Milwaukee Bucks",
-   "pos": "G",
-   "sal": 2.7,
-   "fp": 432,
-   "gp": 26,
-   "fpg": 16.6
-  },
-  {
    "name": "McCain, Jared",
    "team": "Oklahoma City Thunder",
    "pos": "G",
    "sal": 2.13,
-   "fp": 353,
-   "gp": 24,
-   "fpg": 14.7
+   "fp": 371,
+   "gp": 25,
+   "fpg": 14.9
   },
   {
    "name": "Proctor, Tyrese",
@@ -133,90 +142,84 @@ const USM_HINDSIGHT = {
    "fp": 242,
    "gp": 24,
    "fpg": 10.1
-  },
-  {
-   "name": "Shannon Jr., Terrence",
-   "team": "Minnesota Timberwolves",
-   "pos": "G",
-   "sal": 0.71,
-   "fp": 334,
-   "gp": 22,
-   "fpg": 15.2
   }
  ],
  "draftCost": 62.99,
  "trades": [
   {
-   "date": "2026-11-14",
-   "out": "McCain, Jared",
-   "outSal": 2.13,
-   "in": "Hield, Buddy",
-   "inSal": 2.03,
+   "date": "2026-11-01",
+   "out": "Wiggins, Aaron",
+   "outSal": 3.12,
+   "in": "Burries, Brayden",
+   "inSal": 2.7,
    "type": "Helpside Trade",
-   "gain": 48
+   "gain": 108
   },
   {
    "date": "2026-11-15",
-   "out": "Proctor, Tyrese",
-   "outSal": 4.03,
-   "in": "Ware, Kel'el",
-   "inSal": 3.28,
+   "out": "Boozer, Cameron",
+   "outSal": 7.91,
+   "in": "Spencer, Cam",
+   "inSal": 5.13,
    "type": "Start-Trade",
-   "gain": 251
+   "gain": 229
   },
   {
    "date": "2026-11-16",
-   "out": "Maluach, Khaman",
-   "outSal": 3.74,
-   "in": "Sensabaugh, Brice",
-   "inSal": 1.96,
+   "out": "Proctor, Tyrese",
+   "outSal": 4.03,
+   "in": "Randle, Julius",
+   "inSal": 6.93,
    "type": "Start-Trade",
-   "gain": 100
+   "gain": 273
   },
   {
    "date": "2026-11-17",
-   "out": "Mitchell, Davion",
-   "outSal": 9.13,
+   "out": "Harper, Dylan",
+   "outSal": 8.14,
    "in": "Thompson, Ausar",
    "inSal": 6.88,
    "type": "Start-Trade",
-   "gain": 109
+   "gain": 194
   },
   {
    "date": "2026-11-22",
-   "out": "Fears, Jeremiah",
-   "outSal": 6.5,
-   "in": "Adebayo, Bam",
-   "inSal": 9.77,
+   "out": "Hezonja, Mario",
+   "outSal": 3.89,
+   "in": "Ware, Kel'el",
+   "inSal": 3.57,
    "type": "Gratis-Trade",
-   "gain": 146
+   "gain": 211
   },
   {
    "date": "2026-11-29",
-   "out": "McDaniels, Jaden",
-   "outSal": 8.83,
-   "in": "Mitchell, Donovan",
-   "inSal": 9.82,
+   "out": "Wagner, Franz",
+   "outSal": 11.25,
+   "in": "Barnes, Scottie",
+   "inSal": 11.11,
    "type": "Gratis-Trade",
-   "gain": 100
+   "gain": 80
   },
   {
    "date": "2026-12-06",
    "out": "Beringer, Joan",
    "outSal": 3.64,
-   "in": "Bridges, Mikal",
-   "inSal": 4.08,
+   "in": "Zubac, Ivica",
+   "inSal": 5.37,
    "type": "Gratis-Trade",
-   "gain": 63
+   "gain": 78
+  },
+  {
+   "date": "2026-12-13",
+   "out": "Wembanyama, Victor",
+   "outSal": 17.69,
+   "in": "Tatum, Jayson",
+   "inSal": 11.61,
+   "type": "Gratis-Trade",
+   "gain": 40
   }
  ],
  "final": [
-  {
-   "name": "Adebayo, Bam",
-   "team": "Miami Heat",
-   "pos": "C",
-   "fp": 716
-  },
   {
    "name": "Ware, Kel'el",
    "team": "Milwaukee Bucks",
@@ -224,22 +227,16 @@ const USM_HINDSIGHT = {
    "fp": 472
   },
   {
-   "name": "Wembanyama, Victor",
-   "team": "San Antonio Spurs",
+   "name": "Maluach, Khaman",
+   "team": "Phoenix Suns",
    "pos": "C",
-   "fp": 1126
+   "fp": 300
   },
   {
-   "name": "Spencer, Cam",
-   "team": "Memphis Grizzlies",
-   "pos": "F",
-   "fp": 550
-  },
-  {
-   "name": "Lendeborg, Yaxel",
-   "team": "Golden State Warriors",
-   "pos": "F",
-   "fp": 590
+   "name": "Zubac, Ivica",
+   "team": "Indiana Pacers",
+   "pos": "C",
+   "fp": 398
   },
   {
    "name": "Coward, Cedric",
@@ -248,46 +245,52 @@ const USM_HINDSIGHT = {
    "fp": 590
   },
   {
-   "name": "Wagner, Franz",
-   "team": "Orlando Magic",
+   "name": "Randle, Julius",
+   "team": "Brooklyn Nets",
    "pos": "F",
-   "fp": 734
+   "fp": 590
   },
   {
-   "name": "Bridges, Mikal",
-   "team": "New York Knicks",
+   "name": "Barnes, Scottie",
+   "team": "Toronto Raptors",
    "pos": "F",
-   "fp": 390
+   "fp": 652
   },
   {
-   "name": "Sensabaugh, Brice",
-   "team": "Utah Jazz",
+   "name": "Lendeborg, Yaxel",
+   "team": "Golden State Warriors",
    "pos": "F",
-   "fp": 365
+   "fp": 590
   },
   {
-   "name": "Acuff Jr., Darius",
-   "team": "Sacramento Kings",
-   "pos": "G",
-   "fp": 600
+   "name": "Tatum, Jayson",
+   "team": "Boston Celtics",
+   "pos": "F",
+   "fp": 800
   },
   {
-   "name": "Shannon Jr., Terrence",
-   "team": "Minnesota Timberwolves",
-   "pos": "G",
-   "fp": 334
+   "name": "Spencer, Cam",
+   "team": "Memphis Grizzlies",
+   "pos": "F",
+   "fp": 550
   },
   {
-   "name": "Thompson, Ausar",
-   "team": "Detroit Pistons",
+   "name": "Mitchell, Davion",
+   "team": "Miami Heat",
    "pos": "G",
-   "fp": 561
+   "fp": 596
   },
   {
-   "name": "Hield, Buddy",
-   "team": "Chicago Bulls",
+   "name": "Fears, Jeremiah",
+   "team": "New Orleans Pelicans",
    "pos": "G",
-   "fp": 290
+   "fp": 510
+  },
+  {
+   "name": "McCain, Jared",
+   "team": "Oklahoma City Thunder",
+   "pos": "G",
+   "fp": 371
   },
   {
    "name": "Burries, Brayden",
@@ -296,15 +299,21 @@ const USM_HINDSIGHT = {
    "fp": 432
   },
   {
-   "name": "Mitchell, Donovan",
-   "team": "Cleveland Cavaliers",
+   "name": "Thompson, Ausar",
+   "team": "Detroit Pistons",
    "pos": "G",
-   "fp": 703
+   "fp": 578
+  },
+  {
+   "name": "Acuff Jr., Darius",
+   "team": "Sacramento Kings",
+   "pos": "G",
+   "fp": 600
   }
  ],
- "fp": 8709,
- "fpNoTrades": 7893,
- "cash": 0.19,
+ "fp": 8767,
+ "fpNoTrades": 7554,
+ "cash": 6.38,
  "compare": {
   "me": {
    "team": "Kenora Hoops",
@@ -322,207 +331,211 @@ const USM_HINDSIGHT = {
  "curve": [
   [
    "2026-10-20",
-   49
+   71
   ],
   [
    "2026-10-21",
-   192
+   195
   ],
   [
    "2026-10-22",
-   189
+   210
   ],
   [
    "2026-10-23",
-   378
+   422
   ],
   [
    "2026-10-24",
-   532
+   617
   ],
   [
    "2026-10-25",
-   679
+   739
   ],
   [
    "2026-10-26",
-   886
+   922
   ],
   [
    "2026-10-27",
-   955
+   1019
   ],
   [
    "2026-10-28",
-   1158
+   1210
   ],
   [
    "2026-10-29",
-   1315
+   1430
   ],
   [
    "2026-10-30",
-   1439
+   1504
   ],
   [
    "2026-10-31",
-   1698
+   1772
   ],
   [
    "2026-11-01",
-   1764
+   1837
   ],
   [
    "2026-11-02",
-   2004
+   2133
   ],
   [
    "2026-11-04",
-   2298
+   2423
   ],
   [
    "2026-11-05",
-   2404
+   2529
   ],
   [
    "2026-11-06",
-   2640
+   2778
   ],
   [
    "2026-11-07",
-   2793
+   2954
   ],
   [
    "2026-11-08",
-   2950
+   3084
   ],
   [
    "2026-11-09",
-   3117
+   3301
   ],
   [
    "2026-11-10",
-   3268
+   3452
   ],
   [
    "2026-11-11",
-   3475
+   3709
   ],
   [
    "2026-11-12",
-   3537
+   3739
   ],
   [
    "2026-11-13",
-   3821
+   4052
   ],
   [
    "2026-11-14",
-   4042
+   4250
   ],
   [
    "2026-11-15",
-   4150
+   4383
   ],
   [
    "2026-11-16",
-   4410
+   4631
   ],
   [
    "2026-11-17",
-   4609
+   4732
   ],
   [
    "2026-11-18",
-   4870
+   5058
   ],
   [
    "2026-11-19",
-   5049
+   5191
   ],
   [
    "2026-11-20",
-   5178
+   5377
   ],
   [
    "2026-11-21",
-   5461
+   5597
   ],
   [
    "2026-11-22",
-   5652
+   5703
   ],
   [
    "2026-11-23",
-   5875
+   5901
   ],
   [
    "2026-11-24",
-   5935
+   5962
   ],
   [
    "2026-11-25",
-   6206
+   6213
   ],
   [
    "2026-11-27",
-   6479
+   6454
   ],
   [
    "2026-11-28",
-   6616
+   6588
   ],
   [
    "2026-11-29",
-   6939
+   6887
   ],
   [
    "2026-11-30",
-   7052
+   7059
   ],
   [
    "2026-12-01",
-   7224
+   7235
   ],
   [
    "2026-12-02",
-   7510
+   7562
   ],
   [
    "2026-12-03",
-   7623
+   7597
   ],
   [
    "2026-12-04",
-   7668
+   7642
   ],
   [
    "2026-12-05",
-   7751
+   7726
   ],
   [
    "2026-12-06",
-   7948
+   7825
   ],
   [
    "2026-12-07",
-   7989
+   7987
   ],
   [
    "2026-12-08",
-   8078
+   8076
   ],
   [
    "2026-12-10",
-   8367
+   8360
   ],
   [
    "2026-12-11",
-   8405
+   8398
   ],
   [
    "2026-12-12",
-   8709
+   8588
+  ],
+  [
+   "2026-12-13",
+   8767
   ]
  ]
 };
