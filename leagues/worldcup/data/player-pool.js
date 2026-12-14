@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-13T23:02:49.076Z
+//  Stand: 2026-12-14T00:02:56.797Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -355,7 +355,7 @@ const WC_PLAYER_POOL = [
 ["02nfz","Draymond Green","GSW","PF","PF,C,F,Flx","T"],
 ["04xdu","Drew Eubanks","(N/A)","C","C,Flx","FA"],
 ["06mnq","Drew Pember","(N/A)","F","SF,PF,F,Flx","FA"],
-["06hdy","Drew Peterson","(N/A)","PF","PF,F,Flx","FA"],
+["06hdy","Drew Peterson","CHI","PF","PF,F,Flx","FA"],
 ["06cf3","Drew Timme","PHO","PF","PF,C,F,Flx","FA"],
 ["05wqo","Dru Smith","MIA","SG","PG,SG,G,Flx","FA"],
 ["05uuh","Duane Washington","(N/A)","SG","SG,G,Flx","FA"],
