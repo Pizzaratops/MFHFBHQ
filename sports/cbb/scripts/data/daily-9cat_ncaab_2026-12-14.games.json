@@ -1,0 +1,168 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-14",
+  "games": [
+    {
+      "id": "401921750",
+      "line": "Stetson Hatters @ Cincinnati Bearcats (12/14 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 7:00 PM EST",
+      "away": {
+        "abbr": "STET",
+        "name": "Stetson Hatters",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Cin",
+        "name": "Cincinnati Bearcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920764",
+      "line": "Charleston Cougars @ Belmont Bruins (12/14 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 7:30 PM EST",
+      "away": {
+        "abbr": "COFC",
+        "name": "Charleston Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Belm",
+        "name": "Belmont Bruins",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919036",
+      "line": "Cameron Aggies @ Wichita State Shockers (12/14 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 7:30 PM EST",
+      "away": {
+        "abbr": "CAMR",
+        "name": "Cameron Aggies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "WichSt",
+        "name": "Wichita State Shockers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924924",
+      "line": "Winthrop Eagles @ Wyoming Cowboys (12/14 - 8:30 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 8:30 PM EST",
+      "away": {
+        "abbr": "WIN",
+        "name": "Winthrop Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Wyo",
+        "name": "Wyoming Cowboys",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925945",
+      "line": "Denver Pioneers @ Utah Tech Trailblazers (12/14 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 9:00 PM EST",
+      "away": {
+        "abbr": "Denv",
+        "name": "Denver Pioneers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UTU",
+        "name": "Utah Tech Trailblazers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917573",
+      "line": "Santa Clara Broncos @ McNeese Cowboys (12/14 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 9:00 PM EST",
+      "away": {
+        "abbr": "SCla",
+        "name": "Santa Clara Broncos",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MCN",
+        "name": "McNeese Cowboys",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911527",
+      "line": "California Baptist Lancers @ UC Davis Aggies (12/14 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 9:00 PM EST",
+      "away": {
+        "abbr": "CBU",
+        "name": "California Baptist Lancers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCDav",
+        "name": "UC Davis Aggies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921737",
+      "line": "Arizona State Sun Devils @ Oregon State Beavers (12/14 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 10:00 PM EST",
+      "away": {
+        "abbr": "AzSt",
+        "name": "Arizona State Sun Devils",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OrSt",
+        "name": "Oregon State Beavers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921730",
+      "line": "Northern Colorado Bears @ Stanford Cardinal (12/14 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/14 - 10:00 PM EST",
+      "away": {
+        "abbr": "UNCO",
+        "name": "Northern Colorado Bears",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Stan",
+        "name": "Stanford Cardinal",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
