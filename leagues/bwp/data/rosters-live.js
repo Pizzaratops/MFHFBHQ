@@ -4,7 +4,7 @@
 //  AUTO-GENERIERT von scripts/sync-espn-rosters.js über die GitHub
 //  Action ".github/workflows/sync-espn-rosters.yml". Nicht von Hand
 //  editieren — Änderungen werden beim nächsten Sync überschrieben.
-//  Zuletzt synchronisiert: 2026-12-14T04:03:12.382Z
+//  Zuletzt synchronisiert: 2026-12-14T06:03:16.745Z
 // ============================================================
 
 const ROSTERS_LIVE = {

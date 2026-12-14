@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-14T04:03:23.026Z",
+  "generatedAt": "2026-12-14T06:03:22.944Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1298,7 +1298,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 6.8,
-          "projPoints": 9.9
+          "projPoints": 9.8
         },
         {
           "name": "Quinn Ewers",
@@ -2159,7 +2159,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.5,
           "last3AvgPoints": 5.6,
-          "projPoints": 8
+          "projPoints": 7.9
         },
         {
           "name": "Darren Waller",
@@ -2203,7 +2203,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": -0.2,
           "last3AvgPoints": 3.7,
-          "projPoints": 6.9
+          "projPoints": 7
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -3841,7 +3841,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2,
           "last3AvgPoints": 10,
-          "projPoints": 8.8
+          "projPoints": 8.7
         },
         {
           "name": "Baltimore Ravens",
