@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-14T20:01:03.724Z",
+  "updated": "2026-12-14T21:01:05.703Z",
   "players": {
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-14","Illness",0,"2026-12-14"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-14","Illness",0,"2026-12-14"],
@@ -10,7 +10,7 @@ const NBA_INJURIES = {
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bennedict Mathurin": ["NO","Out","GTD","2026-12-14","Foot",0,"2026-12-14"],
+    "Bennedict Mathurin": ["NO","Out","OUT","2026-12-16","Foot",0,"2026-12-14"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-21","Hand",0,"2026-12-10"],
@@ -43,7 +43,7 @@ const NBA_INJURIES = {
     "Jaren Jackson Jr.": ["UTAH","Out","GTD","2026-12-14","Knee",0,"2026-12-14"],
     "Javonte Green": ["DET","Out","OUT","2026-12-16","Groin",0,"2026-12-14"],
     "Jayden Quaintance": ["SA","Out","GTD","2026-12-15","Knee",0,"2026-12-03"],
-    "Jaylen Brown": ["PHI","Out","OUT","2026-12-17","Hamstring",0,"2026-12-13"],
+    "Jaylen Brown": ["PHI","Out","OUT","2026-12-17","Hamstring",0,"2026-12-14"],
     "Jaylen Clark": ["MIN","Out","OUT","2026-12-16","Hamstring",0,"2026-12-14"],
     "Jayson Tatum": ["BOS","Out","OUT","2026-12-16","Rest",0,"2026-12-14"],
     "Jett Howard": ["DAL","Day-To-Day","GTD","2026-12-14","Knee",0,"2026-12-13"],
@@ -57,7 +57,7 @@ const NBA_INJURIES = {
     "Jrue Holiday": ["POR","Out","GTD","2026-12-15","Shoulder",0,"2026-12-12"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-16","Hamstring",0,"2026-12-14"],
-    "Karlo Matkovic": ["NO","Out","GTD","2026-12-14","Achilles",0,"2026-12-14"],
+    "Karlo Matkovic": ["NO","Out","OUT","2026-12-16","Achilles",0,"2026-12-14"],
     "Keegan Murray": ["SAC","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-14"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Khaman Maluach": ["PHX","Day-To-Day","GTD","2026-12-14","Ankle",0,"2026-12-14"],
