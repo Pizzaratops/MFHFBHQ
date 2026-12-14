@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-14T02:37:50.191Z",
+  "updated": "2026-12-14T03:42:37.104Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -33,6 +33,7 @@ const NBA_INJURIES = {
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Hartenstein": ["OKC","Out","OUT","2026-12-16","Back",0,"2026-12-13"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
+    "Jalen Brunson": ["NY","Day-To-Day","GTD","2026-12-14","Wrist",0,"2026-12-14"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-17","Ankle",0,"2026-12-14"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
