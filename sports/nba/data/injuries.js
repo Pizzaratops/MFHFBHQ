@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-14T21:01:05.703Z",
+  "updated": "2026-12-14T22:01:04.796Z",
   "players": {
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-14","Illness",0,"2026-12-14"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-14","Illness",0,"2026-12-14"],
@@ -12,6 +12,7 @@ const NBA_INJURIES = {
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-16","Foot",0,"2026-12-14"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
+    "Bronny James": ["LAL","Out","OUT","2026-12-16","Illness",0,"2026-12-14"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-21","Hand",0,"2026-12-10"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
