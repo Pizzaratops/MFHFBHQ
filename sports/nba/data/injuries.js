@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-14T22:01:04.796Z",
+  "updated": "2026-12-14T22:20:51.882Z",
   "players": {
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-14","Illness",0,"2026-12-14"],
     "Andre Drummond": ["NY","Day-To-Day","GTD","2026-12-14","Illness",0,"2026-12-14"],
@@ -68,7 +68,7 @@ const NBA_INJURIES = {
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-14","Thumb",0,"2026-12-13"],
     "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-14","Wrist",0,"2026-12-13"],
     "LaMelo Ball": ["MIN","Out","GTD","2026-12-14","Ankle",0,"2026-12-14"],
-    "Leonard Miller": ["CHI","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-14"],
+    "Leonard Miller": ["CHI","Out","OUT","2026-12-16","Illness",0,"2026-12-14"],
     "Luguentz Dort": ["ATL","Out","GTD","2026-12-14","Shoulder",0,"2026-12-14"],
     "Luka Doncic": ["LAL","Out","OUT","2026-12-16","Calf",0,"2026-12-14"],
     "Luke Kennard": ["PHX","Out","OUT","2026-12-16","Back",0,"2026-12-14"],
@@ -78,9 +78,9 @@ const NBA_INJURIES = {
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-11"],
-    "Moussa Cisse": ["DAL","Day-To-Day","GTD","2026-12-14","Shoulder",0,"2026-12-13"],
+    "Moussa Cisse": ["DAL","Day-To-Day","GTD","2026-12-14","Shoulder",0,"2026-12-14"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
-    "Nae'Qwan Tomlin": ["CLE","Out","GTD","2026-12-15","Back",0,"2026-11-30"],
+    "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-11-30"],
     "Noah Penda": ["ORL","Out","OUT","2026-12-16","Hamstring",0,"2026-12-05"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-16","Ankle",0,"2026-12-04"],
