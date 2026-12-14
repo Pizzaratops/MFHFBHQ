@@ -3146,9 +3146,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910102",
-      line: "LA Clippers @ San Antonio Spurs (6:40 - 4th)",
+      line: "LA Clippers @ San Antonio Spurs (5:54 - 4th)",
       completed: false,
-      statusText: "6:40 - 4th",
+      statusText: "5:54 - 4th",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
