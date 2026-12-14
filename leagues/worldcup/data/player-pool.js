@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-14T00:02:56.797Z
+//  Stand: 2026-12-14T01:02:47.668Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -283,7 +283,7 @@ const WC_PLAYER_POOL = [
 ["06fpq","Darius McGhee","(N/A)","PG","PG,G,Flx","FA"],
 ["06mke","DaRon Holmes","DEN","PF","PF,C,F,Flx","FA"],
 ["0663x","Darryl Morsell","(N/A)","SG","PG,SG,G,Flx","FA"],
-["076t9","Darryn Peterson","UTA","SG","SG,G,Flx","T"],
+["076t9","Darryn Peterson","UTA","SG","SG,G,SF,F,Flx","T"],
 ["05wvu","David Duke","(N/A)","SG","SG,G,Flx","FA"],
 ["05ujl","David Johnson","(N/A)","PG","PG,SG,G,Flx","FA"],
 ["06mor","David Jones Garcia","SAS","SF","SF,F,Flx","FA"],
@@ -902,7 +902,7 @@ const WC_PLAYER_POOL = [
 ["06cdg","Maxwell Lewis","(N/A)","SF","SF,F,Flx","FA"],
 ["05uuw","McKinley Wright","(N/A)","PG","PG,G,Flx","FA"],
 ["07aa6","Meechie Johnson","(N/A)","G","PG,SG,G,Flx","FA"],
-["076u4","Meleek Thomas","CLE","SG","SG,G,Flx","T"],
+["076u4","Meleek Thomas","CLE","SG","SG,G,SF,F,Flx","T"],
 ["06mlx","Melvin Ajinca","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["051p7","Mfiondu Kabengele","(N/A)","C","PF,C,F,Flx","FA"],
 ["06v86","Micah Peavy","OKC","SG","SG,G,SF,PF,F,Flx","FA"],
