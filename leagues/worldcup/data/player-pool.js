@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-14T13:02:53.037Z
+//  Stand: 2026-12-14T14:02:53.037Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -355,7 +355,7 @@ const WC_PLAYER_POOL = [
 ["02nfz","Draymond Green","GSW","PF","PF,C,F,Flx","T"],
 ["04xdu","Drew Eubanks","(N/A)","C","C,Flx","FA"],
 ["06mnq","Drew Pember","(N/A)","F","SF,PF,F,Flx","FA"],
-["06hdy","Drew Peterson","(N/A)","PF","PF,F,Flx","FA"],
+["06hdy","Drew Peterson","CHI","PF","PF,F,Flx","FA"],
 ["06cf3","Drew Timme","PHO","PF","PF,C,F,Flx","FA"],
 ["05wqo","Dru Smith","MIA","SG","PG,SG,G,Flx","FA"],
 ["05uuh","Duane Washington","(N/A)","SG","SG,G,Flx","FA"],
@@ -693,7 +693,7 @@ const WC_PLAYER_POOL = [
 ["062dn","Julian Champagnie","SAS","SF","SF,PF,F,Flx","T"],
 ["06cdf","Julian Phillips","HOU","SF","SF,PF,F,Flx","FA"],
 ["072af","Julian Reese","NOR","SF","SF,F,Flx","FA"],
-["06ca3","Julian Strawther","DEN","SG","SG,G,SF,F,Flx","FA"],
+["06ca3","Julian Strawther","DEN","SG","SG,G,SF,F,Flx","T"],
 ["03ajv","Julius Randle","BKN","PF","PF,F,Flx","T"],
 ["065uu","Justin Bean","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["05uud","Justin Champagnie","WAS","SF","SF,PF,F,Flx","T"],
