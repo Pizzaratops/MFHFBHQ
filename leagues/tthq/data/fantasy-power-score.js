@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-14T04:34:33.947Z",
+  "generatedAt": "2026-12-14T04:58:09.155Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 27 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -351,7 +351,7 @@ const FANTASY_POWER_SCORE = {
       "values": {
         "pts": 304.2,
         "reb": 117.4,
-        "ast": 68.8,
+        "ast": 68.9,
         "stl": 21.89,
         "blk": 15.67,
         "tpm": 33.8,
