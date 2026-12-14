@@ -131,12 +131,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 .bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mut)}
 .bar2 button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:3px solid #0c1018;border-radius:8px;background:#2c3648;color:var(--ink);cursor:pointer}
 .bar2 button:focus-visible,.pad button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* Vollbild */
+body.fs{overflow:hidden;--fsx:74px}
+body.fs .wrap{position:fixed;inset:0;max-width:none;margin:0;padding:6px;background:#0c1018;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999}
+body.fs .hd,body.fs .wrap>p,body.fs .bar2>span:first-child{display:none}
+body.fs .screen{width:min(calc(100vw - 12px),calc((100vh - var(--fsx)) * 1.5));width:min(calc(100vw - 12px),calc((100dvh - var(--fsx)) * 1.5));flex:none}
+body.fs .bar2{margin-top:8px;justify-content:center}
+body.fs .bar2 button{min-height:38px;font-size:14px;padding:4px 12px;opacity:.85}
+@media (pointer:coarse){body.fs{--fsx:280px}body.fs .pad{width:100%;max-width:520px}body.fs .bar2 button{white-space:nowrap;font-size:12px;padding:4px 8px}}
+@media (pointer:coarse) and (orientation:landscape){body.fs{--fsx:64px}body.fs .pad{position:fixed;left:0;right:0;bottom:10px;max-width:none;margin:0;padding:0 14px;pointer-events:none;opacity:.7;z-index:10000}body.fs .pad>*{pointer-events:auto}body.fs .dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}body.fs .ab button{width:60px;height:60px}body.fs .bar2{position:fixed;top:4px;right:6px;margin:0}body.fs .bar2 button{min-height:32px;font-size:12px}}
 </style>
 <div class="pad" aria-label="Touch-Steuerung">
 <div class="dpad"><button class="u" data-d="up" aria-label="Hoch">&#9650;</button><button class="l" data-d="left" aria-label="Links">&#9664;</button><button class="r" data-d="right" aria-label="Rechts">&#9654;</button><button class="d" data-d="down" aria-label="Runter">&#9660;</button></div>
 <div class="ab"><button class="b" data-k="b" aria-label="B-Knopf">B</button><button class="a" data-k="a" aria-label="A-Knopf">A</button></div>
 </div>
-<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller)</span><span style="display:flex;gap:8px"><button type="button" id="teamBtn">Team (T)</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="coachBtn">Coach: an</button><button type="button" id="mute">Musik: an</button></span></div>
+<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller)</span><span style="display:flex;gap:8px"><button type="button" id="fsBtn">Vollbild (F)</button><button type="button" id="teamBtn">Team (T)</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="coachBtn">Coach: an</button><button type="button" id="mute">Musik: an</button></span></div>
 <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Figuren-Sprites: <a href="https://github.com/Tuxemon/Tuxemon" style="color:inherit">Tuxemon-Projekt</a> (Catch Challenger, Sanglorian, Pixel Scuba u. a.), Lizenz CC BY-SA 4.0. Monster, Stadt und Musik: eigene Werke.</p>
 <p style="font-size:13px;margin:6px 0 0"><a href="dex.html" style="color:inherit">📖 Ball-Dex</a> · <a href="soundtrack.html" style="color:inherit">🎵 Soundtrack</a> · <a href="sprites.html" style="color:inherit">🎨 Sprite-Vergleich</a> · <a href="../" style="color:inherit">← MFHFB HQ</a></p>
 </div>
@@ -1075,6 +1084,14 @@ document.addEventListener('visibilitychange',()=>{if(ac){if(document.hidden)ac.s
 $('teamBtn').addEventListener('click',()=>press('t'));
 let COACH=true;try{COACH=localStorage.getItem('bm-coach')!=='0'}catch(e){}
 const coachBtn=$('coachBtn');const showCoach=()=>coachBtn.textContent='Coach: '+(COACH?'an':'aus');showCoach();coachBtn.addEventListener('click',()=>{COACH=!COACH;try{localStorage.setItem('bm-coach',COACH?'1':'0')}catch(e){}showCoach()});
+const fsBtn=$('fsBtn'),fsWrap=document.querySelector('.wrap');
+function setFs(on){document.body.classList.toggle('fs',on);fsBtn.textContent=on?'Vollbild aus (F)':'Vollbild (F)';setTimeout(()=>window.dispatchEvent(new Event('resize')),60)}
+function toggleFs(){const on=!document.body.classList.contains('fs');
+  if(on){setFs(true);const r=fsWrap.requestFullscreen||fsWrap.webkitRequestFullscreen;if(r){try{const pr=r.call(fsWrap);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
+  else{setFs(false);const x=document.exitFullscreen||document.webkitExitFullscreen;if((document.fullscreenElement||document.webkitFullscreenElement)&&x){try{const pr=x.call(document);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}}}
+fsBtn.addEventListener('click',toggleFs);
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&document.body.classList.contains('fs'))setFs(false)}));
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){e.preventDefault();toggleFs()}else if(e.key==='Escape'&&document.body.classList.contains('fs')&&!(document.fullscreenElement||document.webkitFullscreenElement))setFs(false)});
 const camBtn=$('camBtn');const showCam=()=>camBtn.textContent='Kamera: '+(CAMON?'an':'aus');showCam();camBtn.addEventListener('click',()=>{CAMON=!CAMON;try{localStorage.setItem('mfhfb:ballmon:cam',CAMON?'1':'0')}catch(e){}showCam()});
 const muteBtn=$('mute');const showMute=()=>muteBtn.textContent='Musik: '+(muted?'aus':'an');showMute();
 muteBtn.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('mfhfb:ballmon:muted',muted?'1':'0')}catch(e){}if(master)master.gain.value=muted?0:.8;showMute()});
