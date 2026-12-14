@@ -2,28 +2,28 @@
   "league": "ncaab",
   "date": "2026-12-13",
   "games": [
-    "LSU Tigers @ Houston Cougars (Halftime)",
-    "Johnson C. Smith Golden Bulls @ Charlotte 49ers (7:56 - 2nd)",
-    "Coppin State Eagles @ West Virginia Mountaineers (10:56 - 2nd)",
-    "Abilene Christian Wildcats @ Utah Utes (11:40 - 2nd)",
-    "Alabama State Hornets @ Auburn Tigers (6:16 - 1st)",
-    "Eastern Washington Eagles @ Portland Pilots (6:20 - 1st)",
+    "North Carolina Central Eagles 42 @ Iowa State Cyclones 93 (Final)",
+    "McNeese Cowboys @ Loyola Marymount Lions (Halftime)",
+    "LSU Tigers 76 @ Houston Cougars 63 (Final)",
     "USC Trojans 69 @ Texas Tech Red Raiders 63 (Final)",
     "Western Carolina Catamounts 54 @ Virginia Cavaliers 92 (Final)",
     "Radford Highlanders 48 @ Virginia Tech Hokies 86 (Final)",
     "East Carolina Pirates 62 @ App State Mountaineers 89 (Final)",
     "Alabama A&M Bulldogs 56 @ Georgia Bulldogs 92 (Final)",
-    "Texas State Bobcats @ North Texas Mean Green (12/13 - 4:30 PM EST)",
-    "UT Arlington Mavericks @ Arkansas Razorbacks (12/13 - 5:00 PM EST)",
-    "North Dakota State Bison @ Illinois State Redbirds (12/13 - 5:00 PM EST)",
-    "Pepperdine Waves @ Sacramento State Hornets (12/13 - 5:00 PM EST)",
-    "Western Illinois Leathernecks @ Iowa Hawkeyes (12/13 - 6:00 PM EST)",
-    "North Carolina Central Eagles @ Iowa State Cyclones (12/13 - 6:00 PM EST)",
-    "Loyola Marymount Lions @ McNeese Cowboys (12/13 - 7:00 PM EST)",
+    "Johnson C. Smith Golden Bulls 51 @ Charlotte 49ers 102 (Final)",
+    "Coppin State Eagles 47 @ West Virginia Mountaineers 89 (Final)",
+    "Abilene Christian Wildcats 96 @ Utah Utes 100 (Final/OT)",
+    "Alabama State Hornets 44 @ Auburn Tigers 88 (Final)",
+    "Eastern Washington Eagles 89 @ Portland Pilots 72 (Final)",
+    "Texas State Bobcats 83 @ North Texas Mean Green 73 (Final)",
+    "UT Arlington Mavericks 71 @ Arkansas Razorbacks 101 (Final)",
+    "North Dakota State Bison 73 @ Illinois State Redbirds 94 (Final)",
+    "Pepperdine Waves 76 @ Sacramento State Hornets 63 (Final)",
+    "Western Illinois Leathernecks 49 @ Iowa Hawkeyes 76 (Final)",
     "UCLA Bruins @ Washington Huskies (12/13 - 8:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 45.7,
-    "ft": 81.7
+    "fg": 48.9,
+    "ft": 75.6
   }
 }
