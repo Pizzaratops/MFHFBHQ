@@ -2,11 +2,10 @@
   "league": "ncaab",
   "date": "2026-12-13",
   "games": [
-    "North Carolina Central Eagles 42 @ Iowa State Cyclones 93 (Final)",
-    "McNeese Cowboys @ Loyola Marymount Lions (Halftime)",
     "LSU Tigers 76 @ Houston Cougars 63 (Final)",
     "USC Trojans 69 @ Texas Tech Red Raiders 63 (Final)",
     "Western Carolina Catamounts 54 @ Virginia Cavaliers 92 (Final)",
+    "UCLA Bruins 91 @ Washington Huskies 78 (Final)",
     "Radford Highlanders 48 @ Virginia Tech Hokies 86 (Final)",
     "East Carolina Pirates 62 @ App State Mountaineers 89 (Final)",
     "Alabama A&M Bulldogs 56 @ Georgia Bulldogs 92 (Final)",
@@ -20,10 +19,11 @@
     "North Dakota State Bison 73 @ Illinois State Redbirds 94 (Final)",
     "Pepperdine Waves 76 @ Sacramento State Hornets 63 (Final)",
     "Western Illinois Leathernecks 49 @ Iowa Hawkeyes 76 (Final)",
-    "UCLA Bruins @ Washington Huskies (12/13 - 8:00 PM EST)"
+    "North Carolina Central Eagles 42 @ Iowa State Cyclones 93 (Final)",
+    "McNeese Cowboys 75 @ Loyola Marymount Lions 56 (Final)"
   ],
   "leagueAvg": {
-    "fg": 48.9,
+    "fg": 48.6,
     "ft": 75.6
   }
 }
