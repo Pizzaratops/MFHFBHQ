@@ -8352,7 +8352,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-13": {
-      games: ["Boston Celtics 115 @ Brooklyn Nets 105 (Final)","Toronto Raptors 110 @ Oklahoma City Thunder 116 (Final)","Detroit Pistons 108 @ Indiana Pacers 122 (Final)","Houston Rockets @ Chicago Bulls (9.1 - 3rd)","LA Clippers @ San Antonio Spurs (9:21 - 2nd)","New Orleans Pelicans @ Sacramento Kings (12/13 - 9:00 PM EST)"],
+      games: ["Boston Celtics 115 @ Brooklyn Nets 105 (Final)","Toronto Raptors 110 @ Oklahoma City Thunder 116 (Final)","Detroit Pistons 108 @ Indiana Pacers 122 (Final)","Houston Rockets @ Chicago Bulls (6:59 - 4th)","LA Clippers @ San Antonio Spurs (3:48 - 2nd)","New Orleans Pelicans @ Sacramento Kings (12/13 - 9:00 PM EST)"],
       leagueAvg: { fg: 44.2, ft: 81.4 },
       players: [
         { rank: 1, name: "Aaron Nesmith", team: "IND", min: 34, pts: 32, reb: 6, ast: 3, stl: 0, blk: 0, to: 0, tpm: 6, fgPct: 57.1, ftPct: 90.9, composite: 9.03, zScores: { pts: 2.455, reb: 0.551, ast: 0.218, stl: -0.857, blk: -0.466, tpm: 3.103, fgImpact: 1.325, ftImpact: 1.76, to: 0.948 } },
