@@ -1,7 +1,7 @@
 // ============================================================
 //  CBB_PLAYER_POOL — Spielerpool der Liga (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, Schule, Position, eligiblePos, Status (T = vergeben, FA = frei)]
-//  Stand: 2026-12-14T07:03:07.818Z
+//  Stand: 2026-12-14T08:02:27.058Z
 // ============================================================
 
 const CBB_PLAYER_POOL = [
@@ -79,7 +79,7 @@ const CBB_PLAYER_POOL = [
 ["071qe","Aleksa Vlajic","IndSt","F","F/C,Flx","FA"],
 ["06myl","Aleksandar Gavalyugov","SCla","G","G,Flx","T"],
 ["079ll","Aleksandar Zecevic","PSU","F","F/C,Flx","FA"],
-["070n2","Aleksas Bieliauskas","SouthCar","F","F/C,Flx","FA"],
+["070n2","Aleksas Bieliauskas","SouthCar","F","F/C,Flx","T"],
 ["071yy","Aleksej Kostic","NW","G","G,Flx","FA"],
 ["07a1o","Alessio Calamita","IndSt","F","F/C,Flx","FA"],
 ["06nnr","Alex Chaikin","UCSD","G","G,Flx","T"],
@@ -705,7 +705,7 @@ const CBB_PLAYER_POOL = [
 ["0711n","Douglas Langford","Colum","F","F/C,Flx","FA"],
 ["07asx","Dovydas Buika","BYU","G","F/C,G,Flx","FA"],
 ["06ne8","Dovydas Butka","Bois","F","F/C,Flx","T"],
-["06g7i","Dra Gibbs-Lawhorn","TxTch","G","G,Flx","T"],
+["06g7i","Dra Gibbs-Lawhorn","TxTch","G","G,Flx","FA"],
 ["06hjs","Dragos Lungu","Fres","G","G,Flx","T"],
 ["06pxt","Drake Cardwell","Aub","G","G,Flx","FA"],
 ["06hv5","Drayton Jones","Butl","C","F/C,Flx","FA"],
@@ -825,7 +825,7 @@ const CBB_PLAYER_POOL = [
 ["06g6o","Evan Otten","Ariz","F","F/C,Flx","FA"],
 ["071bs","Evan Smith","UNC","G","G,Flx","FA"],
 ["06n8d","Evan Stinson","Stan","F","F/C,Flx","FA"],
-["0713i","Evangelos Zougris","StMar","F","F/C,Flx","FA"],
+["0713i","Evangelos Zougris","StMar","F","F/C,Flx","T"],
 ["0726y","Fabian Flores","DeP","C","F/C,Flx","FA"],
 ["079zv","Faruk Biberovic","Pepp","F","F/C,Flx","FA"],
 ["079r1","Favour Ibe","UVA","C","F/C,Flx","FA"],
@@ -1142,7 +1142,7 @@ const CBB_PLAYER_POOL = [
 ["06pzw","Janusz Ratowski","UTEP","F","F/C,Flx","FA"],
 ["06g6v","Jaqari Miles","GrCan","G","G,Flx","FA"],
 ["06gdl","JaQualon Roberts","David","F","F/C,Flx","FA"],
-["06nde","JaQuan Johnson","IaSt","G","G,Flx","T"],
+["06nde","JaQuan Johnson","IaSt","G","G,Flx","FA"],
 ["065t3","Jaret Valencia","WichSt","F","F/C,Flx","FA"],
 ["06g9l","Jarin Stevenson","UNC","F","F/C,Flx","T"],
 ["070hy","Jarne Elouna Eyenga","Rice","F","F/C,Flx","FA"],
@@ -1256,7 +1256,7 @@ const CBB_PLAYER_POOL = [
 ["079eg","Joaquim Boumtje Boumtje","Duke","F","F/C,Flx","T"],
 ["07993","Joaquin Rigdon","Ariz","G","G,Flx","FA"],
 ["07186","Joe Grahovac","StBon","F","F/C,Flx","FA"],
-["079nj","Joe Philon","UCLA","G","F/C,G,Flx","FA"],
+["079nj","Joe Philon","UCLA","G","F/C,G,Flx","T"],
 ["07a9i","Joe Sterling","Tex","G","G,Flx","FA"],
 ["071ax","Joel Foxwell","AzSt","G","G,Flx","T"],
 ["06hjx","Joey Chammaa","SJSU","G","G,Flx","FA"],
@@ -1328,7 +1328,7 @@ const CBB_PLAYER_POOL = [
 ["06q4a","Josh Ibukunoluwa","Brad","F","F/C,Flx","FA"],
 ["07agl","Josh Irving","TAMU","F","F/C,Flx","FA"],
 ["079n4","Josh Manchester","Wisc","G","G,Flx","FA"],
-["064k4","Josh Ojianwuna","OhSt","F","F/C,Flx","T"],
+["064k4","Josh Ojianwuna","OhSt","F","F/C,Flx","FA"],
 ["06neo","Josh Omojafo","SoFL","G","G,Flx","FA"],
 ["06hdt","Josh Pascarelli","ColSt","G","G,Flx","T"],
 ["0798v","Josh Pratt","Colum","G","G,Flx","FA"],
@@ -1408,7 +1408,7 @@ const CBB_PLAYER_POOL = [
 ["079b5","Kaiden Myers","Rice","G","G,Flx","FA"],
 ["064dp","Kaleb Banks","Tuls","F","F/C,Flx","FA"],
 ["079ap","Kaleb Davis","UAB","C","F/C,Flx","FA"],
-["06gf4","Kaleb Glenn","MSU","F","F/C,Flx","T"],
+["06gf4","Kaleb Glenn","MSU","F","F/C,Flx","FA"],
 ["07adt","Kaleb Jackson","UTEP","G","G,Flx","FA"],
 ["079fc","Kalek House","Xav","G","G,Flx","FA"],
 ["065wi","Kalu Anya","UVA","F","F/C,Flx","FA"],
@@ -2076,7 +2076,7 @@ const CBB_PLAYER_POOL = [
 ["0728c","Ryan Mandes","Princ","G","G,Flx","FA"],
 ["06myb","Ryan Mela","Prov","G","G,Flx","FA"],
 ["079b0","Ryan Meltzer","Tul","G","G,Flx","FA"],
-["079kl","Ryan Moesch","Syr","G","G,Flx","FA"],
+["079kl","Ryan Moesch","Syr","G","G,Flx","T"],
 ["0655s","Ryan Prather","IaSt","G","F/C,G,Flx","T"],
 ["06g8p","Ryan Sabol","Prov","G","G,Flx","T"],
 ["06g5y","Ryan Soulis","NW","F","F/C,Flx","FA"],
@@ -2267,7 +2267,7 @@ const CBB_PLAYER_POOL = [
 ["07104","Trent Steinour","Clem","F","F/C,Flx","FA"],
 ["065p8","Trevan Leonhardt","Nebras","G","G,Flx","T"],
 ["070ls","Trevian Carson","Cin","G","G,Flx","FA"],
-["06yl8","Trevin Jirak","Iowa","C","F/C,Flx","FA"],
+["06yl8","Trevin Jirak","Iowa","C","F/C,Flx","T"],
 ["079cd","Trevon Carter-Givens","Crei","F","F/C,Flx","FA"],
 ["0726h","Trevon Payton","Brad","G","G,Flx","FA"],
 ["06r8p","Trevor Best","ECU","G","G,Flx","FA"],
@@ -2323,7 +2323,7 @@ const CBB_PLAYER_POOL = [
 ["070t8","Tyrus Rathan-Mayes","WichSt","G","G,Flx","FA"],
 ["06h63","Tyshawn Archie","TAMU","G","G,Flx","FA"],
 ["0799t","Tyus Thomas","Hou","G","G,Flx","FA"],
-["065lv","Ugnius Jarusevicius","Ariz","F","F/C,Flx","T"],
+["065lv","Ugnius Jarusevicius","Ariz","F","F/C,Flx","FA"],
 ["06qcy","Urban Klavzar","Fla","G","G,Flx","T"],
 ["0711c","Uriah Tenette","NM","G","G,Flx","T"],
 ["07128","Uriyah Rojas","Wyo","G","G,Flx","FA"],
