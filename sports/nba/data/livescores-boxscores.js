@@ -3146,9 +3146,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910102",
-      line: "LA Clippers @ San Antonio Spurs (34.6 - 4th)",
+      line: "LA Clippers @ San Antonio Spurs (2:15 - OT)",
       completed: false,
-      statusText: "34.6 - 4th",
+      statusText: "2:15 - OT",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
@@ -3164,9 +3164,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910103",
-      line: "New Orleans Pelicans @ Sacramento Kings (4:15 - 1st)",
+      line: "New Orleans Pelicans @ Sacramento Kings (End of 1st)",
       completed: false,
-      statusText: "4:15 - 1st",
+      statusText: "End of 1st",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
