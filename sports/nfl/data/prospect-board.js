@@ -13,7 +13,7 @@
 const PROSPECT_BOARD = {
  "source": "Stick to the Model — Konsens-Big-Board",
  "url": "https://sticktothemodel.com/draft/prospect-overview/big-board",
- "asof": "2026-12-13",
+ "asof": "2026-12-14",
  "total": 728,
  "players": {
   "4569262": {
@@ -43,27 +43,27 @@ const PROSPECT_BOARD = {
    "slug": "raleek-brown"
   },
   "4685383": {
-   "rank": 544,
-   "posRank": 65,
+   "rank": 546,
+   "posRank": 66,
    "name": "Isaiah Horton",
    "pos": "WR",
    "school": "Texas A&M",
    "model": 63.9,
    "tier": "Undrafted",
-   "move": -1,
+   "move": -3,
    "start": 3,
    "comp": "Savion Williams",
    "slug": "isaiah-horton"
   },
   "4685401": {
-   "rank": 317,
+   "rank": 318,
    "posRank": 21,
    "name": "Josh Hoover",
    "pos": "QB",
    "school": "Indiana",
    "model": 68.3,
    "tier": "Undrafted",
-   "move": -2,
+   "move": -3,
    "start": 9,
    "comp": "Quinn Ewers",
    "slug": "josh-hoover"
@@ -82,27 +82,27 @@ const PROSPECT_BOARD = {
    "slug": "rayshon-luke"
   },
   "4685454": {
-   "rank": 76,
+   "rank": 77,
    "posRank": 9,
    "name": "Jayden Maiava",
    "pos": "QB",
    "school": "USC",
    "model": 73.7,
    "tier": "Third round",
-   "move": -4,
+   "move": -5,
    "start": 24,
    "comp": "Carson Beck",
    "slug": "jayden-maiava"
   },
   "4685560": {
-   "rank": 339,
+   "rank": 340,
    "posRank": 19,
    "name": "Jaleel Skinner",
    "pos": "TE",
    "school": "Louisville",
    "model": 72.5,
    "tier": "Undrafted",
-   "move": 1,
+   "move": 0,
    "start": 5,
    "comp": "Lawrence Cager",
    "slug": "jaleel-skinner"
@@ -238,14 +238,14 @@ const PROSPECT_BOARD = {
    "slug": "tayven-jackson"
   },
   "4801717": {
-   "rank": 305,
+   "rank": 304,
    "posRank": 20,
    "name": "Noah Fifita",
    "pos": "QB",
    "school": "Arizona",
    "model": 85,
    "tier": "Sixth round",
-   "move": 1,
+   "move": 2,
    "start": 8,
    "comp": null,
    "slug": "noah-fifita"
@@ -342,14 +342,14 @@ const PROSPECT_BOARD = {
    "slug": "javon-tracy"
   },
   "4832804": {
-   "rank": 363,
+   "rank": 364,
    "posRank": 39,
    "name": "Jordan Dwyer",
    "pos": "WR",
    "school": "TCU",
    "model": 67.8,
    "tier": "Undrafted",
-   "move": -17,
+   "move": -18,
    "start": 5,
    "comp": "Calvin Ridley",
    "slug": "jordan-dwyer"
@@ -433,14 +433,14 @@ const PROSPECT_BOARD = {
    "slug": "jeremiah-cobb"
   },
   "4870736": {
-   "rank": 149,
+   "rank": 148,
    "posRank": 10,
    "name": "Mark Fletcher Jr",
    "pos": "RB",
    "school": "Miami (FL)",
    "model": 79.3,
    "tier": "Fourth round",
-   "move": 3,
+   "move": 4,
    "start": 9,
    "comp": "Matt Jones",
    "slug": "mark-fletcher-jr"
@@ -485,14 +485,14 @@ const PROSPECT_BOARD = {
    "slug": "jaden-greathouse"
   },
   "4870799": {
-   "rank": 402,
+   "rank": 403,
    "posRank": 24,
    "name": "Nico Iamaleava",
    "pos": "QB",
    "school": "UCLA",
    "model": 69.8,
    "tier": "Undrafted",
-   "move": -30,
+   "move": -31,
    "start": 7,
    "comp": "Daniel Jones",
    "slug": "nico-iamaleava"
@@ -524,14 +524,14 @@ const PROSPECT_BOARD = {
    "slug": "theo-melin-ohrstrom"
   },
   "4870850": {
-   "rank": 105,
+   "rank": 104,
    "posRank": 16,
    "name": "Omarion Miller",
    "pos": "WR",
    "school": "Arizona State",
    "model": 81.5,
    "tier": "Third round",
-   "move": 1,
+   "move": 2,
    "start": 19,
    "comp": null,
    "slug": "omarion-miller"
@@ -589,40 +589,40 @@ const PROSPECT_BOARD = {
    "slug": "lawson-luckie"
   },
   "4870906": {
-   "rank": 25,
-   "posRank": 5,
+   "rank": 28,
+   "posRank": 6,
    "name": "Arch Manning",
    "pos": "QB",
    "school": "Texas",
    "model": 72.5,
    "tier": "Second round",
-   "move": -2,
+   "move": -5,
    "start": 49,
    "comp": "Jordan Love",
    "slug": "arch-manning"
   },
   "4870921": {
-   "rank": 28,
-   "posRank": 6,
+   "rank": 27,
+   "posRank": 5,
    "name": "Dante Moore",
    "pos": "QB",
    "school": "Oregon",
    "model": 79.9,
    "tier": "Second round",
-   "move": -2,
+   "move": -1,
    "start": 49,
    "comp": null,
    "slug": "dante-moore"
   },
   "4870922": {
-   "rank": 148,
+   "rank": 149,
    "posRank": 21,
    "name": "Duce Robinson",
    "pos": "WR",
    "school": "Florida State",
    "model": 89,
    "tier": "Third round",
-   "move": -2,
+   "move": -3,
    "start": 20,
    "comp": "Johnny Wilson",
    "slug": "duce-robinson"
@@ -641,14 +641,14 @@ const PROSPECT_BOARD = {
    "slug": "marcel-reed"
   },
   "4871039": {
-   "rank": 139,
+   "rank": 140,
    "posRank": 5,
    "name": "Jelani Thurman",
    "pos": "TE",
    "school": "North Carolina",
    "model": 89.8,
    "tier": "Third round",
-   "move": 8,
+   "move": 7,
    "start": 29,
    "comp": "Cole Turner",
    "slug": "jelani-thurman"
@@ -758,14 +758,14 @@ const PROSPECT_BOARD = {
    "slug": "jaden-platt"
   },
   "4899368": {
-   "rank": 292,
+   "rank": 293,
    "posRank": 22,
    "name": "Kendrick Raphael",
    "pos": "RB",
    "school": "SMU",
    "model": 73.1,
    "tier": "Undrafted",
-   "move": -2,
+   "move": -3,
    "start": 4,
    "comp": "Salvon Ahmed",
    "slug": "kendrick-raphael"
@@ -784,14 +784,14 @@ const PROSPECT_BOARD = {
    "slug": "andrew-rappleyea"
   },
   "4907671": {
-   "rank": 223,
+   "rank": 224,
    "posRank": 31,
    "name": "Anthony Evans III",
    "pos": "WR",
    "school": "Mississippi State",
    "model": 74.2,
    "tier": "Undrafted",
-   "move": -13,
+   "move": -14,
    "start": 7,
    "comp": null,
    "slug": "anthony-evans-iii"
@@ -836,14 +836,14 @@ const PROSPECT_BOARD = {
    "slug": "chase-sowell"
   },
   "4912130": {
-   "rank": 355,
+   "rank": 356,
    "posRank": 38,
    "name": "Trell Harris",
    "pos": "WR",
    "school": "Oklahoma",
    "model": 61,
    "tier": "Undrafted",
-   "move": 145,
+   "move": 144,
    "start": 4,
    "comp": "Trent Sherfield",
    "slug": "trell-harris"
@@ -979,14 +979,14 @@ const PROSPECT_BOARD = {
    "slug": "chase-hendricks"
   },
   "4921116": {
-   "rank": 225,
+   "rank": 226,
    "posRank": 19,
    "name": "Jamal Roberts",
    "pos": "RB",
    "school": "Missouri",
    "model": 77.3,
    "tier": "Undrafted",
-   "move": -3,
+   "move": -4,
    "start": 5,
    "comp": null,
    "slug": "jamal-roberts"
@@ -1096,14 +1096,14 @@ const PROSPECT_BOARD = {
    "slug": "bryson-washington"
   },
   "5031157": {
-   "rank": 26,
+   "rank": 25,
    "posRank": 4,
    "name": "Reed Harris",
    "pos": "WR",
    "school": "Arizona State",
    "model": 83.1,
    "tier": "Second round",
-   "move": 4,
+   "move": 5,
    "start": 69,
    "comp": "Michael Pittman Jr.",
    "slug": "reed-harris"
@@ -1148,14 +1148,14 @@ const PROSPECT_BOARD = {
    "slug": "devin-mccuin"
   },
   "5077060": {
-   "rank": 79,
+   "rank": 78,
    "posRank": 12,
    "name": "Amare Thomas",
    "pos": "WR",
    "school": "Houston",
    "model": 90.7,
-   "tier": "Second round",
-   "move": -1,
+   "tier": "First round",
+   "move": 0,
    "start": 31,
    "comp": "Luther Burden",
    "slug": "amare-thomas"
@@ -1252,14 +1252,14 @@ const PROSPECT_BOARD = {
    "slug": "joe-jackson"
   },
   "5079301": {
-   "rank": 267,
+   "rank": 266,
    "posRank": 18,
    "name": "CJ Bailey",
    "pos": "QB",
    "school": "NC State",
    "model": 81.1,
    "tier": "Undrafted",
-   "move": 0,
+   "move": 1,
    "start": 9,
    "comp": "Tyler Shough",
    "slug": "cj-bailey"
@@ -1434,27 +1434,27 @@ const PROSPECT_BOARD = {
    "slug": "jeremiah-mcclellan"
   },
   "5079555": {
-   "rank": 279,
+   "rank": 281,
    "posRank": 19,
    "name": "DJ Lagway",
    "pos": "QB",
    "school": "Baylor",
    "model": 69.3,
    "tier": "Undrafted",
-   "move": -51,
+   "move": -53,
    "start": 7,
    "comp": null,
    "slug": "dj-lagway"
   },
   "5079561": {
-   "rank": 337,
+   "rank": 339,
    "posRank": 23,
    "name": "Dwight Phillips Jr",
    "pos": "RB",
    "school": "Georgia",
    "model": null,
    "tier": "Undrafted",
-   "move": 74,
+   "move": 72,
    "start": 4,
    "comp": null,
    "slug": "dwight-phillips-jr"
@@ -1473,14 +1473,14 @@ const PROSPECT_BOARD = {
    "slug": "jordan-marshall"
   },
   "5079580": {
-   "rank": 132,
+   "rank": 131,
    "posRank": 18,
    "name": "Mike Matthews",
    "pos": "WR",
    "school": "Tennessee",
    "model": 69.2,
    "tier": "Fifth round",
-   "move": 0,
+   "move": 1,
    "start": 16,
    "comp": "Demarcus Robinson",
    "slug": "mike-matthews"
@@ -1525,14 +1525,14 @@ const PROSPECT_BOARD = {
    "slug": "caleb-odom"
   },
   "5079653": {
-   "rank": 350,
+   "rank": 349,
    "posRank": 22,
    "name": "Demond Williams Jr",
    "pos": "QB",
    "school": "Washington",
    "model": 87.2,
    "tier": "Sixth round",
-   "move": -12,
+   "move": -11,
    "start": 6,
    "comp": null,
    "slug": "demond-williams-jr"
@@ -1564,15 +1564,15 @@ const PROSPECT_BOARD = {
    "slug": "jordan-shipp"
   },
   "5079691": {
-   "rank": 256,
+   "rank": 258,
    "posRank": 34,
    "name": "Malcolm Simmons",
    "pos": "WR",
    "school": "Texas Tech",
    "model": 58,
    "tier": "Undrafted",
-   "move": 3,
-   "start": 2,
+   "move": 1,
+   "start": 4,
    "comp": null,
    "slug": "malcolm-simmons"
   },
@@ -1863,14 +1863,14 @@ const PROSPECT_BOARD = {
    "slug": "lee-beebe-jr"
   },
   "5092483": {
-   "rank": 536,
+   "rank": 535,
    "posRank": 63,
    "name": "Josiah Freeman",
    "pos": "WR",
    "school": "Fresno State",
    "model": 67.4,
    "tier": "Undrafted",
-   "move": -2,
+   "move": -1,
    "start": 5,
    "comp": "Preston Williams",
    "slug": "josiah-freeman"
@@ -1915,14 +1915,14 @@ const PROSPECT_BOARD = {
    "slug": "cole-tabb"
   },
   "5112674": {
-   "rank": 89,
+   "rank": 90,
    "posRank": 14,
    "name": "Bryant Wesco Jr",
    "pos": "WR",
    "school": "Clemson",
    "model": 68.7,
    "tier": "Fourth round",
-   "move": 0,
+   "move": -1,
    "start": 24,
    "comp": "Tre'Quan Smith",
    "slug": "bryant-wesco-jr"
@@ -1967,14 +1967,14 @@ const PROSPECT_BOARD = {
    "slug": "darian-mensah"
   },
   "5121453": {
-   "rank": 240,
+   "rank": 239,
    "posRank": 15,
    "name": "Eli Finley",
    "pos": "TE",
    "school": "Louisiana Tech",
    "model": 94.2,
    "tier": "Sixth round",
-   "move": 1,
+   "move": 2,
    "start": 6,
    "comp": null,
    "slug": "eli-finley"
@@ -2058,14 +2058,14 @@ const PROSPECT_BOARD = {
    "slug": "isiah-canion"
   },
   "5132629": {
-   "rank": 546,
-   "posRank": 66,
+   "rank": 545,
+   "posRank": 65,
    "name": "Braylon Staley",
    "pos": "WR",
    "school": "Tennessee",
    "model": 67.9,
    "tier": "Undrafted",
-   "move": -6,
+   "move": -5,
    "start": 5,
    "comp": null,
    "slug": "braylon-staley"
@@ -2110,14 +2110,14 @@ const PROSPECT_BOARD = {
    "slug": "austin-simmons"
   },
   "5141711": {
-   "rank": 54,
+   "rank": 53,
    "posRank": 8,
    "name": "Ryan Williams",
    "pos": "WR",
    "school": "Alabama",
    "model": 65.2,
    "tier": "Third round",
-   "move": 0,
+   "move": 1,
    "start": 35,
    "comp": "Tyquan Thornton",
    "slug": "ryan-williams-alabama"
@@ -2136,40 +2136,40 @@ const PROSPECT_BOARD = {
    "slug": "micah-ford"
   },
   "5144959": {
-   "rank": 241,
+   "rank": 242,
    "posRank": 17,
    "name": "Drake Lindsey",
    "pos": "QB",
    "school": "Minnesota",
    "model": 72.1,
    "tier": "Undrafted",
-   "move": -3,
+   "move": -4,
    "start": 2,
    "comp": null,
    "slug": "drake-lindsey"
   },
   "5146712": {
-   "rank": 111,
+   "rank": 112,
    "posRank": 8,
    "name": "Dylan Riley",
    "pos": "RB",
    "school": "Boise State",
    "model": 84,
    "tier": "Third round",
-   "move": 9,
+   "move": 8,
    "start": 13,
    "comp": null,
    "slug": "dylan-riley"
   },
   "5146724": {
-   "rank": 259,
+   "rank": 267,
    "posRank": 21,
    "name": "Turbo Richard",
    "pos": "RB",
    "school": "Indiana",
    "model": 74,
    "tier": "Undrafted",
-   "move": 37,
+   "move": 29,
    "start": 3,
    "comp": "Mike Boone",
    "slug": "turbo-richard"
@@ -2227,14 +2227,14 @@ const PROSPECT_BOARD = {
    "slug": "deuce-alexander"
   },
   "5152414": {
-   "rank": 473,
+   "rank": 474,
    "posRank": 54,
    "name": "Beau Sparks",
    "pos": "WR",
    "school": "Texas State",
    "model": 79.6,
    "tier": "Undrafted",
-   "move": -7,
+   "move": -8,
    "start": 7,
    "comp": null,
    "slug": "beau-sparks"
@@ -2292,14 +2292,14 @@ const PROSPECT_BOARD = {
    "slug": "yannick-smith"
   },
   "5173431": {
-   "rank": 83,
+   "rank": 82,
    "posRank": 3,
    "name": "Wayshawn Parker",
    "pos": "RB",
    "school": "Utah",
    "model": 82.2,
    "tier": "Third round",
-   "move": 2,
+   "move": 3,
    "start": 17,
    "comp": "Wendell Smallwood",
    "slug": "wayshawn-parker"
@@ -2630,14 +2630,14 @@ const PROSPECT_BOARD = {
    "slug": "quintrevion-wisner"
   },
   "x-cam-edwards": {
-   "rank": 545,
+   "rank": 544,
    "posRank": 34,
    "name": "Cam Edwards",
    "pos": "RB",
    "school": "Michigan State",
    "model": 70.7,
    "tier": "Undrafted",
-   "move": -8,
+   "move": -7,
    "start": 4,
    "comp": "Will Shipley",
    "slug": "cam-edwards"
