@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-14T03:42:37.104Z",
+  "updated": "2026-12-14T15:01:09.087Z",
   "players": {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -29,7 +29,7 @@ const NBA_INJURIES = {
     "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-14","Knee",0,"2026-12-13"],
     "Gary Trent Jr.": ["MIL","Day-To-Day","GTD","2026-12-14","Groin",0,"2026-12-13"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
-    "Grant Nelson": ["BKN","Out","OUT","2026-12-14","Ankle",0,"2026-12-12"],
+    "Grant Nelson": ["BKN","Day-To-Day","GTD","2026-12-14","Ankle",0,"2026-12-14"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Hartenstein": ["OKC","Out","OUT","2026-12-16","Back",0,"2026-12-13"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
@@ -38,7 +38,7 @@ const NBA_INJURIES = {
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-17","Ankle",0,"2026-12-14"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
-    "Jaren Jackson Jr.": ["UTAH","Out","OUT","2026-12-23","Knee",0,"2026-12-14"],
+    "Jaren Jackson Jr.": ["UTAH","Out","GTD","2026-12-14","Knee",0,"2026-12-14"],
     "Javonte Green": ["DET","Out","OUT","2026-12-14","Groin",0,"2026-12-12"],
     "Jayden Quaintance": ["SA","Out","OUT","2026-12-15","Knee",0,"2026-12-03"],
     "Jaylen Brown": ["PHI","Out","OUT","2026-12-17","Hamstring",0,"2026-12-13"],
