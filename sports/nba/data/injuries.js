@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-15T02:01:00.955Z",
+  "updated": "2026-12-15T02:29:57.740Z",
   "players": {
     "Alperen Sengun": ["HOU","Out","OUT","2026-12-16","Illness",0,"2026-12-15"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -32,6 +32,7 @@ const NBA_INJURIES = {
     "Isaiah Hartenstein": ["OKC","Day-To-Day","GTD","2026-12-16","Back",0,"2026-12-14"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-16","Ankle",0,"2026-12-14"],
+    "Jalen Brunson": ["NY","Day-To-Day","GTD","2026-12-14","Wrist",0,"2026-12-15"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-16","Ankle",0,"2026-12-14"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],

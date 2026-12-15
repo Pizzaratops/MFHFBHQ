@@ -1,0 +1,21 @@
+{
+  "league": "nba",
+  "date": "2026-12-14",
+  "games": [
+    "Toronto Raptors @ Charlotte Hornets (1:25 - 4th)",
+    "Brooklyn Nets @ Detroit Pistons (1:29 - 4th)",
+    "Philadelphia 76ers 101 @ Orlando Magic 133 (Final)",
+    "Washington Wizards @ Boston Celtics (26.2 - 3rd)",
+    "Miami Heat @ Chicago Bulls (10:33 - 3rd)",
+    "Milwaukee Bucks @ Dallas Mavericks (6:03 - 3rd)",
+    "Golden State Warriors @ Memphis Grizzlies (8:27 - 3rd)",
+    "New York Knicks @ Houston Rockets (5:27 - 2nd)",
+    "Atlanta Hawks @ Phoenix Suns (3:14 - 1st)",
+    "Minnesota Timberwolves @ Utah Jazz (4:27 - 1st)",
+    "New Orleans Pelicans @ Los Angeles Lakers (12/14 - 10:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 50.9,
+    "ft": 86.1
+  }
+}
