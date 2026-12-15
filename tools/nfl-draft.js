@@ -169,11 +169,8 @@
 
 
   // ---------- Draft-Reihenfolge des nächsten Drafts (15.12.2026) ----------
-  // Regelwerk Abschnitt 4 (gilt für den Draft 2027): Teams ohne Playoffs 1.01–1.04 in umgekehrter
-  // Tabellen-Reihenfolge nach der Hauptrunde (fix). Playoff-Teams außer dem Champion danach in
-  // umgekehrter Endplatzierung (Viertelfinal-Verlierer, dann Halbfinal-Verlierer, dann Finalverlierer,
-  // untereinander nach Tabelle), Champion als Letzter. Solange die Playoffs laufen: noch nicht
-  // ausgeschiedene Teams vorläufig in umgekehrter Tabellen-Reihenfolge hinter den Ausgeschiedenen.
+  // Regelwerk Abschnitt 4: umgekehrte Abschlusstabelle der Regular Season, der Champion rutscht ans
+  // Ende, alle hinter ihm rücken nach. Teams ohne Playoffs stehen damit nach der Hauptrunde fest.
   function nextDraftOrder(ctx) {
     const { data, ui, league } = ctx;
     if (!data.WEEKLY_SCORES || !MFHFB.playoffs) return null;
@@ -186,21 +183,16 @@
     const stand = ui.standings(data.WEEKLY_SCORES, season, regEnd, po.tiebreak === 'h2h' ? 'h2h' : '');
     const B = done ? MFHFB.playoffs.compute(data, ui, season, po, regEnd) : null;
     const rank = {}; stand.forEach((r, i) => { rank[r.teamId] = i + 1; });
-    const elim = {}; // teamId → Runde, in der das Team ausgeschieden ist (Champion = rounds + 1)
-    if (B) {
-      B.R.forEach(rd => rd.games.forEach(g => { if (g.winner && g.a && g.b && !g.bye) elim[(g.winner === g.a ? g.b : g.a).id] = rd.r; }));
-      if (B.champ) elim[B.champ.id] = B.rounds + 1;
-    }
+    const champ = B && B.champ ? B.champ.id : null;
     const nP = Math.min(po.teams, stand.length);
-    const non = stand.slice(nP).reverse().map(r => ({ id: r.teamId, fixed: done, why: `Platz ${rank[r.teamId]} · keine Playoffs` }));
-    const rdName = r => { const left = B ? B.rounds - r : 0; return left === 0 ? 'im Finale verloren' : left === 1 ? 'im Halbfinale raus' : left === 2 ? 'im Viertelfinale raus' : `in Runde ${r} raus`; };
-    const playoff = stand.slice(0, nP).map(r => ({ id: r.teamId, e: elim[r.teamId] || null }))
-      .sort((a, b) => {
-        const ka = a.e == null ? 99 : a.e, kb = b.e == null ? 99 : b.e;
-        return (ka - kb) || (rank[b.id] - rank[a.id]);
-      })
-      .map(x => ({ id: x.id, fixed: x.e != null, why: x.e == null ? `Platz ${rank[x.id]} · Playoffs laufen` : x.e === B.rounds + 1 ? '🏆 Champion' : `Platz ${rank[x.id]} · ${rdName(x.e)}` }));
-    return { season, next: Number(season) + 1, done, list: non.concat(playoff), rank, nP };
+    // Umgekehrte Tabelle, Champion ans Ende, alle anderen rücken nach (Regelwerk Abschnitt 4, Stand 15.12.2026)
+    const rev = stand.slice().reverse().map(r => r.teamId).filter(id => id !== champ);
+    if (champ) rev.push(champ);
+    const list = rev.map(id => {
+      const p = rank[id] <= nP;
+      return { id, fixed: !p || !!champ, why: id === champ ? '🏆 Champion' : `Platz ${rank[id]} · ${p ? 'Playoffs' : 'keine Playoffs'}` };
+    });
+    return { season, next: Number(season) + 1, done, list, rank, nP, champ };
   }
 
   function draftOrderHtml(ctx, d, year, rounds) {
@@ -228,7 +220,7 @@
     return `
       <h2 class="group-title">Draft-Reihenfolge ${year} <span>${O.done ? 'umgekehrte Tabelle nach Woche ' + (MFHFB.playoffs.poOf(ctx.league, data).weekStart - 1) : 'Hauptrunde läuft noch'}</span></h2>
       <div class="card po-warn"><b>Achtung:</b> Champion rutscht auf den letzten Spot, alle anderen rücken nach. Non-Playoffteams sind allerdings fest.
-        <div class="small muted" style="margin-top:6px">Picks 1–${nNon}: Teams ohne Playoffs, Letzter pickt zuerst. Picks ${nNon + 1}–${n - 1}: Playoff-Teams nach Ausscheiden (Viertelfinale, dann Halbfinale, dann Finale, untereinander nach Tabelle). Pick ${n}: Champion, in jeder Runde. Der Draft ist linear. Die Reihenfolge der Playoff-Teams aktualisiert sich mit jedem Ergebnis im Turnierbaum.</div></div>
+        <div class="small muted" style="margin-top:6px">Umgekehrte Abschlusstabelle der Regular Season: Der Letzte pickt zuerst. Steht der Champion fest, rutscht er auf Pick ${n} (in jeder Runde), alle Teams hinter ihm rücken einen Platz nach vorne. Picks 1–${nNon} (Teams ohne Playoffs) ändern sich dadurch nicht. Der Draft ist linear.</div></div>
       <div class="table-wrap draft-wrap" data-share="Draft-Reihenfolge ${year}"><table class="table compact do-table"><thead><tr><th class="num">#</th><th>Team</th><th></th>${rounds.map(r => `<th>${e(r)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
