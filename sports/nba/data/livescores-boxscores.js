@@ -2854,9 +2854,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910104",
-      line: "Toronto Raptors @ Charlotte Hornets (2:45 - 2nd)",
+      line: "Toronto Raptors @ Charlotte Hornets (Halftime)",
       completed: false,
-      statusText: "2:45 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "TOR", name: "Toronto Raptors", score: null,
         players: [
@@ -2872,9 +2872,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910105",
-      line: "Brooklyn Nets @ Detroit Pistons (5:38 - 2nd)",
+      line: "Brooklyn Nets @ Detroit Pistons (6.9 - 2nd)",
       completed: false,
-      statusText: "5:38 - 2nd",
+      statusText: "6.9 - 2nd",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
@@ -2890,9 +2890,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910106",
-      line: "Philadelphia 76ers @ Orlando Magic (3:05 - 2nd)",
+      line: "Philadelphia 76ers @ Orlando Magic (Halftime)",
       completed: false,
-      statusText: "3:05 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "PHI", name: "Philadelphia 76ers", score: null,
         players: [
@@ -2908,9 +2908,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910107",
-      line: "Washington Wizards @ Boston Celtics (4:05 - 1st)",
+      line: "Washington Wizards @ Boston Celtics (End of 1st)",
       completed: false,
-      statusText: "4:05 - 1st",
+      statusText: "End of 1st",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -2926,9 +2926,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910108",
-      line: "Miami Heat @ Chicago Bulls (12/14 - 8:00 PM EST)",
+      line: "Miami Heat @ Chicago Bulls (7:58 - 1st)",
       completed: false,
-      statusText: "12/14 - 8:00 PM EST",
+      statusText: "7:58 - 1st",
       away: {
         abbr: "MIA", name: "Miami Heat", score: null,
         players: [
@@ -2944,9 +2944,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910109",
-      line: "Milwaukee Bucks @ Dallas Mavericks (12/14 - 8:00 PM EST)",
+      line: "Milwaukee Bucks @ Dallas Mavericks (6:56 - 1st)",
       completed: false,
-      statusText: "12/14 - 8:00 PM EST",
+      statusText: "6:56 - 1st",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [
@@ -2962,9 +2962,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910110",
-      line: "Golden State Warriors @ Memphis Grizzlies (12/14 - 8:00 PM EST)",
+      line: "Golden State Warriors @ Memphis Grizzlies (8:31 - 1st)",
       completed: false,
-      statusText: "12/14 - 8:00 PM EST",
+      statusText: "8:31 - 1st",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
