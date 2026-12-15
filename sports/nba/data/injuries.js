@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-15T04:55:05.916Z",
+  "updated": "2026-12-15T06:01:03.316Z",
   "players": {
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -9,9 +9,9 @@ const NBA_INJURIES = {
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bennedict Mathurin": ["NO","Out","OUT","2026-12-16","Foot",0,"2026-12-14"],
+    "Bennedict Mathurin": ["NO","Out","GTD","2026-12-16","Foot",0,"2026-12-14"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
-    "Bronny James": ["LAL","Out","OUT","2026-12-16","Illness",0,"2026-12-14"],
+    "Bronny James": ["LAL","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2026-12-21","Hand",0,"2026-12-10"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
@@ -53,7 +53,7 @@ const NBA_INJURIES = {
     "Jrue Holiday": ["POR","Out","OUT","2026-12-17","Shoulder",0,"2026-12-15"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Day-To-Day","GTD","2026-12-16","Hamstring",0,"2026-12-15"],
-    "Karlo Matkovic": ["NO","Out","OUT","2026-12-16","Achilles",0,"2026-12-14"],
+    "Karlo Matkovic": ["NO","Out","GTD","2026-12-16","Achilles",0,"2026-12-14"],
     "Keegan Murray": ["SAC","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-14"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-15"],
@@ -62,7 +62,7 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Day-To-Day","GTD","2026-12-16","Groin",0,"2026-12-15"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-16","Thumb",0,"2026-12-15"],
     "Leonard Miller": ["CHI","Out","GTD","2026-12-16","Illness",0,"2026-12-14"],
-    "Luka Doncic": ["LAL","Out","OUT","2026-12-16","Calf",0,"2026-12-15"],
+    "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-16","Calf",0,"2026-12-15"],
     "Luke Kennard": ["PHX","Out","GTD","2026-12-16","Back",0,"2026-12-15"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-16","Personal",0,"2026-12-14"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
