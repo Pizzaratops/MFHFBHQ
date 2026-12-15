@@ -49,6 +49,7 @@ jobs:
           for p in $(seq $A $E); do
             suf=$([ "$A" = "$E" ] && [ "$p" = 1 ] && echo "" || echo "-w$p")
             curl -sSf -A "mfhfb-hq-bot" ${ESPN_S2:+-b "espn_s2=$ESPN_S2; SWID=$ESPN_SWID"} "$B?view=mBoxscore&view=mMatchupScore&scoringPeriodId=$p" -o "_probe/espn-$L-$S-box$suf.json" || true
+            curl -sSf -A "mfhfb-hq-bot" ${ESPN_S2:+-b "espn_s2=$ESPN_S2; SWID=$ESPN_SWID"} "$B?view=mTransactions2&scoringPeriodId=$p" -o "_probe/espn-$L-$S-tx-w$p.json" || true
           done
           curl -sSf -A "mfhfb-hq-bot" "https://lm-api-reads.fantasy.espn.com/apis/v3/games/$G/seasons/$S/segments/0/leagues/$L/communication/?view=kona_league_communication" -o "_probe/espn-$L-$S-comm.json" || true
           ls -la _probe
