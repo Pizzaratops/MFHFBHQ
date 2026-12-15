@@ -145,12 +145,10 @@
     while (o.length < n) { const m = o.length * 2 + 1; o = o.flatMap(x => [x, m - x]); }
     return o;
   }
-  function renderBracket(ctx, season, po, regEnd) {
-    const { data, ui, league } = ctx, e = ui.esc;
-    const team = ui.teamIndex(data.LEAGUE_TEAMS);
+  function computeBracket(data, ui, season, po, regEnd) {
     const stand = ui.standings(data.WEEKLY_SCORES, season, regEnd, po.tiebreak === 'h2h' ? 'h2h' : '');
     const nT = Math.min(po.teams, stand.length);
-    if (nT < 2) return ui.empty('Playoffs', 'Zu wenige Teams für einen Turnierbaum.', '🏆');
+    if (nT < 2) return null;
     const seeds = stand.slice(0, nT).map((r, i) => ({ seed: i + 1, id: r.teamId, rec: ui.record(r) }));
     let size = 2; while (size < nT) size *= 2;
     const rounds = Math.log2(size);
@@ -202,6 +200,16 @@
       }
     }
     const champ = R[rounds - 1].games[0].winner;
+    return { stand, nT, seeds, R, third, champ, rounds, sched };
+  }
+  // Für andere Seiten (Draft-Reihenfolge): Bracket ohne HTML
+  MFHFB.playoffs = { compute: computeBracket, poOf: (league, data) => Object.assign({ teams: ((data.LEAGUE_INFO || {}).settings || {}).playoffTeams, weekStart: ((data.LEAGUE_INFO || {}).settings || {}).playoffWeekStart }, league.playoffs || {}) };
+  function renderBracket(ctx, season, po, regEnd) {
+    const { data, ui, league } = ctx, e = ui.esc;
+    const team = ui.teamIndex(data.LEAGUE_TEAMS);
+    const B = computeBracket(data, ui, season, po, regEnd);
+    if (!B) return ui.empty('Playoffs', 'Zu wenige Teams für einen Turnierbaum.', '🏆');
+    const { stand, nT, seeds, R, third, champ, sched } = B;
     const fmt = x => (Math.round(x * 100) / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const side = (x, p, g) => {
       if (!x) return `<div class="po-side tbd"><span class="po-seed"></span><span class="po-name muted">${g.bye ? 'Freilos' : 'offen'}</span><span class="po-pts"></span></div>`;

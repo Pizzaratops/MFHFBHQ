@@ -818,3 +818,8 @@ tr.ah-ref td { border-top: 2px dashed var(--border); font-style: italic; }
 .po-warn ul { margin: 8px 0 0; padding-left: 18px; }
 .po-seeds { margin: 0; padding-left: 22px; columns: 2; }
 @media (max-width: 640px) { .po-seeds { columns: 1; } }
+/* Draft-Reihenfolge (tools/nfl-draft.js) */
+.do-table td, .do-table th { vertical-align: middle; }
+.do-table .dcell { white-space: nowrap; }
+.do-table tr.do-champ td, .do-table tr.do-champ th { background: color-mix(in srgb, var(--league-accent, var(--brand)) 10%, transparent); }
+.do-table .dcell { min-width: 120px; }
