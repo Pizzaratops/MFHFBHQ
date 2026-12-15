@@ -210,6 +210,9 @@ const LEAGUES = [
     // ESPN-Einstellungen (geprüft 10.11.2026): 14 Wochen Hauptrunde, 8 Playoff-Teams, Tiebreak direkter Vergleich.
     // Die Tabelle hier sortiert bei Gleichstand nach Punkten – kann bei gleicher Bilanz von ESPN abweichen.
     playoffs: { teams: 8, weekStart: 15, tiebreak: 'h2h' },
+    // Draft-Reihenfolge (Regelwerk Abschnitt 4, 15.12.2026): umgekehrte Regular-Season-Tabelle, Champion ans Ende.
+    // Andere Ligen zeigen unter Future Picks keine Reihenfolge, bis ihre Regel hier hinterlegt ist.
+    draftOrder: 'reverse-champ-last',
     // Liga-Beiträge: unbezahlt in der laufenden Saison = "muss zahlen";
     // Zukunftsjahre ebenso, sobald das Team an einem Pick-Trade dieses Jahres beteiligt ist
     dues: { currentOwes: true, tradedPicksOwe: true },

@@ -173,7 +173,7 @@
   // Ende, alle hinter ihm rücken nach. Teams ohne Playoffs stehen damit nach der Hauptrunde fest.
   function nextDraftOrder(ctx) {
     const { data, ui, league } = ctx;
-    if (!data.WEEKLY_SCORES || !MFHFB.playoffs) return null;
+    if (league.draftOrder !== 'reverse-champ-last' || !data.WEEKLY_SCORES || !MFHFB.playoffs) return null;
     const { season, weeks } = ui.seasonWeeks(data.WEEKLY_SCORES);
     if (!season || !weeks.length) return null;
     const po = MFHFB.playoffs.poOf(league, data);
