@@ -115,7 +115,7 @@
       const head = `
       <div class="page-head">
         <h1 class="page-title display">📈 Standings</h1>
-        <div class="page-sub">Stand nach Woche ${lastWeek} · Saison ${e(season)}${poNote ? ' · ' + e(poNote) : ''}${view === 'maxpf' ? '<span class="explain"> · sortiert nach MaxPF</span>' : `<span class="explain"> · sortiert nach Siegen, bei Gleichstand ${h2h ? 'wie bei ESPN nach direktem Vergleich der punktgleichen Teams (nur wenn alle gleich oft gegeneinander gespielt haben), sonst ' : ''}nach erzielten Punkten</span>`}</div>
+        <div class="page-sub">Stand nach Woche ${lastWeek} · Saison ${e(season)}${poNote ? ' · ' + e(poNote) : ''}${view === 'maxpf' ? '<span class="explain"> · sortiert nach MaxPF</span>' : `<span class="explain"> · sortiert nach Siegen, bei Gleichstand ${h2h ? 'nach Siegquote im direkten Vergleich der punktgleichen Teams (das beste bekommt den Platz, dann wird unter den übrigen neu gerechnet), bei gleicher Quote ' : ''}nach erzielten Punkten</span>`}</div>
       </div>
       ${seg}
       ${median ? `<div class="note explain">Bilanz <b>inkl. Median-Spiel</b>: jede Woche zusätzlich ein Sieg oder eine Niederlage gegen den Liga-Median, wie in Sleeper.</div>` : ''}

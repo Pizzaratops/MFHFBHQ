@@ -119,39 +119,56 @@ MFHFB.ui = {
     const pct = t => t.wins + t.ties / 2;
     const rows = Object.values(totals).sort((a, b) => (pct(b) - pct(a)) || (b.pf - a.pf));
     if (tiebreak !== 'h2h') return rows;
-    // ESPN-Tiebreak „Head to Head" (12.11.2026): Bei gleicher Bilanz zählt der direkte Vergleich
-    // unter den punktgleichen Teams – aber nur, wenn alle untereinander gleich oft gespielt haben
-    // (sonst, und bei weiterem Gleichstand, entscheiden die Punkte). r.h2h = Bilanz im Vergleich.
+    // Tiebreak „Head to Head" (15.12.2026, nachgebaut aus ESPNs echter Setzliste, entspricht dem
+    // Foodball-Regelwerk): Unter den punktgleichen Teams zählt die Siegquote untereinander. Das
+    // beste Team bekommt den Platz, danach wird unter den übrigen neu gerechnet. Haben mehrere
+    // die gleiche Quote, entscheiden die Punkte. r.h2h = Bilanz gegen die übrigen Punktgleichen.
     const out = [];
     for (let i = 0; i < rows.length;) {
       let j = i + 1;
       while (j < rows.length && pct(rows[j]) === pct(rows[i])) j++;
       const grp = rows.slice(i, j);
       if (grp.length > 1) {
-        const ids = new Set(grp.map(t => t.teamId)), h = {}, cnt = {};
-        grp.forEach(t => { h[t.teamId] = { w: 0, l: 0, t: 0 }; });
+        const rec = {};
         for (let w = 1; w <= uptoWeek; w++) {
           ((weekly[season] || {})[w] || []).forEach(e => {
-            if (!ids.has(e.teamId) || !ids.has(e.opponentId) || e.teamId === e.opponentId) return;
+            if (e.teamId === e.opponentId) return;
             const k = e.teamId + '|' + e.opponentId;
-            cnt[k] = (cnt[k] || 0) + 1;
-            if (e.points > e.opponentPoints) h[e.teamId].w++;
-            else if (e.points < e.opponentPoints) h[e.teamId].l++;
-            else h[e.teamId].t++;
+            const r = rec[k] || (rec[k] = { w: 0, l: 0, t: 0, n: 0 });
+            r.n++;
+            if (e.points > e.opponentPoints) r.w++; else if (e.points < e.opponentPoints) r.l++; else r.t++;
           });
         }
-        const n = cnt[grp[0].teamId + '|' + grp[1].teamId] || 0;
-        const even = n > 0 && grp.every(a => grp.every(b => a === b || (cnt[a.teamId + '|' + b.teamId] || 0) === n));
-        if (even) {
-          const hp = t => h[t.teamId].w + h[t.teamId].t / 2;
-          grp.forEach(t => { t.h2h = h[t.teamId]; });
-          grp.sort((a, b) => (hp(b) - hp(a)) || (b.pf - a.pf));
-        }
-      }
-      out.push(...grp);
+        const order = this.h2hOrder(grp.map(t => t.teamId), (a, b) => rec[a + '|' + b], id => grp.find(t => t.teamId === id).pf);
+        const all = id => grp.reduce((h, o) => { const r = rec[id + '|' + o.teamId]; if (r && o.teamId !== id) { h.w += r.w; h.l += r.l; h.t += r.t; } return h; }, { w: 0, l: 0, t: 0 });
+        order.forEach(st => { const t = grp.find(x => x.teamId === st.id); t.h2h = all(st.id); out.push(t); });
+      } else out.push(...grp);
       i = j;
     }
     return out;
+  },
+
+  // Reihenfolge einer Gruppe punktgleicher Teams nach direktem Vergleich (siehe standings).
+  // rec(a, b) → {w,l,t,n} aus Sicht von a, pf(id) → Punkte. Liefert [{id, h2h, byPf, pfGap}]:
+  // byPf = Platz per Punkte entschieden, pfGap = Vorsprung auf das nächste Team mit gleicher Quote.
+  h2hOrder(ids, rec, pf) {
+    let left = ids.slice();
+    const res = [];
+    while (left.length) {
+      const q = {};
+      left.forEach(a => {
+        const h = { w: 0, l: 0, t: 0 };
+        left.forEach(b => { if (a === b) return; const r = rec(a, b); if (r) { h.w += r.w; h.l += r.l; h.t += r.t; } });
+        const g = h.w + h.l + h.t;
+        q[a] = { h, p: g ? (h.w + h.t / 2) / g : 0.5 };
+      });
+      const best = Math.max(...left.map(a => q[a].p));
+      const cands = left.filter(a => Math.abs(q[a].p - best) < 1e-9).sort((a, b) => pf(b) - pf(a));
+      const id = cands[0];
+      res.push({ id, h2h: q[id].h, byPf: cands.length > 1, pfGap: cands.length > 1 ? pf(cands[0]) - pf(cands[1]) : null, next: cands[1] || null });
+      left = left.filter(a => a !== id);
+    }
+    return res;
   },
 
   hasMedian(weekly, season) {

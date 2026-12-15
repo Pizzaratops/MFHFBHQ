@@ -68,21 +68,11 @@
         const grp = rows.slice(i, j);
         if (grp.length === 1) res[grp[0].id] = { p: pos + 1, close: [] };
         else if (h2hMode) {
-          const n = D(grp[0].id + '|' + grp[1].id).n;
-          const even = n > 0 && grp.every(a => grp.every(b => a === b || D(a.id + '|' + b.id).n === n));
-          if (even) {
-            const hp = {};
-            grp.forEach(a => { hp[a.id] = grp.reduce((s, b) => { if (a === b) return s; const d = D(a.id + '|' + b.id); return s + d.w + d.t / 2; }, 0); });
-            const s = grp.slice().sort((a, b) => hp[b.id] - hp[a.id]);
-            let off = 0;
-            for (let k = 0; k < s.length;) {
-              let m = k + 1;
-              while (m < s.length && hp[s[m].id] === hp[s[k].id]) m++;
-              const sub = s.slice(k, m);
-              const save = pos; pos = save + off; byPf(sub); pos = save;
-              off += sub.length; k = m;
-            }
-          } else byPf(grp);
+          const order = MFHFB.ui.h2hOrder(grp.map(r => r.id), (a, b) => { const d = D(a + '|' + b); return d.n ? { w: d.w, t: d.t, l: d.n - d.w - d.t } : null; }, id => grp.find(r => r.id === id).pf);
+          order.forEach((st, k) => { res[st.id] = res[st.id] || { p: 0, close: [] }; res[st.id].p = pos + k + 1; });
+          order.forEach(st => {
+            if (st.byPf && st.pfGap <= pfClose) { res[st.id].close.push({ o: st.next, gap: st.pfGap }); (res[st.next] = res[st.next] || { p: 0, close: [] }).close.push({ o: st.id, gap: -st.pfGap }); }
+          });
         } else byPf(grp);
         pos += grp.length; i = j;
       }
@@ -242,7 +232,7 @@
       <div class="card sc-games"><div class="muted" style="margin-bottom:6px">Noch offen ${wk.length > 1 ? `(W${wk[0]}–W${wk[wk.length - 1]})` : `in Woche ${wk[0]}`}:</div>${gamesHtml}</div>
       ${cards}
       ${hidden ? `<p class="muted sc-note">${hidden} Team${hidden > 1 ? 's' : ''} ohne Playoff-Chance ausgeblendet.</p>` : ''}
-      <p class="explain">Gerechnet wird mit allen Kombinationen aus Sieg und Niederlage der offenen Spiele. Gleichstand wie in den Standings: ${po.tiebreak === 'h2h' ? 'zuerst direkter Vergleich der punktgleichen Teams (nur wenn alle gleich oft gegeneinander gespielt haben), dann ' : ''}erzielte Punkte. Beim Punkte-Tiebreak gilt der aktuelle Punktestand; liegen die Teams höchstens ${PF_CLOSE_PER_WEEK * Math.max(1, left)} Punkte auseinander, steht ⚖️ dabei: Dann zählt, wer in den letzten Wochen mehr Punkte holt. Die Prozentzahl zählt jede Kombination gleich – echte Siegchancen fließen nicht ein.</p>`;
+      <p class="explain">Gerechnet wird mit allen Kombinationen aus Sieg und Niederlage der offenen Spiele. Gleichstand wie in den Standings: ${po.tiebreak === 'h2h' ? 'zuerst Siegquote im direkten Vergleich der punktgleichen Teams (bester bekommt den Platz, dann unter den übrigen neu), bei gleicher Quote ' : ''}erzielte Punkte. Beim Punkte-Tiebreak gilt der aktuelle Punktestand; liegen die Teams höchstens ${PF_CLOSE_PER_WEEK * Math.max(1, left)} Punkte auseinander, steht ⚖️ dabei: Dann zählt, wer in den letzten Wochen mehr Punkte holt. Die Prozentzahl zählt jede Kombination gleich – echte Siegchancen fließen nicht ein.</p>`;
   }
 
   MFHFB.pages.register({
