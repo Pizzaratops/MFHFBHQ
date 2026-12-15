@@ -2854,9 +2854,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910104",
-      line: "Toronto Raptors @ Charlotte Hornets (12/14 - 7:00 PM EST)",
+      line: "Toronto Raptors @ Charlotte Hornets (2:45 - 2nd)",
       completed: false,
-      statusText: "12/14 - 7:00 PM EST",
+      statusText: "2:45 - 2nd",
       away: {
         abbr: "TOR", name: "Toronto Raptors", score: null,
         players: [
@@ -2872,9 +2872,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910105",
-      line: "Brooklyn Nets @ Detroit Pistons (12/14 - 7:00 PM EST)",
+      line: "Brooklyn Nets @ Detroit Pistons (5:38 - 2nd)",
       completed: false,
-      statusText: "12/14 - 7:00 PM EST",
+      statusText: "5:38 - 2nd",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
@@ -2890,9 +2890,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910106",
-      line: "Philadelphia 76ers @ Orlando Magic (12/14 - 7:00 PM EST)",
+      line: "Philadelphia 76ers @ Orlando Magic (3:05 - 2nd)",
       completed: false,
-      statusText: "12/14 - 7:00 PM EST",
+      statusText: "3:05 - 2nd",
       away: {
         abbr: "PHI", name: "Philadelphia 76ers", score: null,
         players: [
@@ -2908,9 +2908,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910107",
-      line: "Washington Wizards @ Boston Celtics (12/14 - 7:30 PM EST)",
+      line: "Washington Wizards @ Boston Celtics (4:05 - 1st)",
       completed: false,
-      statusText: "12/14 - 7:30 PM EST",
+      statusText: "4:05 - 1st",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
