@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-15T02:01:22.952Z",
+  "generatedAt": "2026-12-15T02:30:16.344Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 27 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -66,11 +66,11 @@ const FANTASY_POWER_SCORE = {
       "name": "Fighting Illini",
       "owner": "Kong Power",
       "values": {
-        "pts": 440.2,
+        "pts": 439.2,
         "reb": 161.3,
-        "ast": 104.5,
-        "stl": 27.63,
-        "blk": 19,
+        "ast": 104.1,
+        "stl": 27.62,
+        "blk": 18.97,
         "tpm": 39.7,
         "to": 54.7,
         "fgPct": 48,
@@ -114,7 +114,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 6,
         "blk": 8,
         "tpm": 3,
-        "fgPct": 7,
+        "fgPct": 8,
         "ftPct": 3,
         "to": 7
       },
@@ -177,7 +177,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 7,
         "tpm": 1,
         "fgPct": 11,
-        "ftPct": 1,
+        "ftPct": 2,
         "to": 11
       },
       "includedCount": 28,
@@ -190,25 +190,25 @@ const FANTASY_POWER_SCORE = {
       "name": "Anadolu Ballers",
       "owner": "Murat Oguz",
       "values": {
-        "pts": 315,
-        "reb": 115.5,
-        "ast": 72.7,
-        "stl": 21.43,
-        "blk": 12.64,
+        "pts": 315.4,
+        "reb": 115.4,
+        "ast": 72.8,
+        "stl": 21.4,
+        "blk": 12.61,
         "tpm": 37.2,
         "to": 37.4,
         "fgPct": 46.1,
-        "ftPct": 81.5
+        "ftPct": 81.6
       },
       "rank": {
-        "pts": 8,
+        "pts": 7,
         "reb": 8,
         "ast": 8,
         "stl": 10,
         "blk": 9,
         "tpm": 6,
         "fgPct": 10,
-        "ftPct": 2,
+        "ftPct": 1,
         "to": 4
       },
       "includedCount": 28,
@@ -221,13 +221,13 @@ const FANTASY_POWER_SCORE = {
       "name": "3-POINT MAFIA",
       "owner": "Patrick & Bennet",
       "values": {
-        "pts": 280.1,
+        "pts": 280.3,
         "reb": 113.4,
-        "ast": 58.3,
-        "stl": 19.86,
-        "blk": 14.45,
+        "ast": 58.4,
+        "stl": 19.84,
+        "blk": 14.44,
         "tpm": 35.2,
-        "to": 35.1,
+        "to": 35.3,
         "fgPct": 46.9,
         "ftPct": 76.7
       },
@@ -254,26 +254,26 @@ const FANTASY_POWER_SCORE = {
       "name": "Always Money In The BananaStand",
       "owner": "KraftPaket Knödel",
       "values": {
-        "pts": 339.2,
-        "reb": 148.3,
-        "ast": 81.8,
-        "stl": 23.81,
-        "blk": 19.38,
-        "tpm": 34,
-        "to": 44.3,
+        "pts": 339.8,
+        "reb": 148.5,
+        "ast": 81.9,
+        "stl": 23.89,
+        "blk": 19.37,
+        "tpm": 34.1,
+        "to": 44.4,
         "fgPct": 47.3,
         "ftPct": 75.6
       },
       "rank": {
         "pts": 5,
-        "reb": 3,
+        "reb": 2,
         "ast": 4,
         "stl": 5,
         "blk": 1,
         "tpm": 8,
         "fgPct": 4,
         "ftPct": 12,
-        "to": 9
+        "to": 10
       },
       "includedCount": 27,
       "projCount": 27,
@@ -298,8 +298,8 @@ const FANTASY_POWER_SCORE = {
         "ftPct": 76.5
       },
       "rank": {
-        "pts": 7,
-        "reb": 2,
+        "pts": 8,
+        "reb": 3,
         "ast": 6,
         "stl": 7,
         "blk": 3,
@@ -352,10 +352,10 @@ const FANTASY_POWER_SCORE = {
         "pts": 304.2,
         "reb": 117.4,
         "ast": 68.9,
-        "stl": 21.89,
-        "blk": 15.67,
+        "stl": 21.99,
+        "blk": 15.66,
         "tpm": 33.6,
-        "to": 38.1,
+        "to": 38.2,
         "fgPct": 46.9,
         "ftPct": 78.3
       },
@@ -381,13 +381,13 @@ const FANTASY_POWER_SCORE = {
       "owner": "Nils",
       "values": {
         "pts": 343.7,
-        "reb": 119.4,
-        "ast": 88.3,
-        "stl": 23.89,
-        "blk": 13.51,
-        "tpm": 37.9,
-        "to": 44.3,
-        "fgPct": 46.6,
+        "reb": 119,
+        "ast": 88.2,
+        "stl": 23.91,
+        "blk": 13.46,
+        "tpm": 38,
+        "to": 44.2,
+        "fgPct": 46.7,
         "ftPct": 79
       },
       "rank": {
@@ -397,9 +397,9 @@ const FANTASY_POWER_SCORE = {
         "stl": 4,
         "blk": 6,
         "tpm": 5,
-        "fgPct": 8,
+        "fgPct": 7,
         "ftPct": 5,
-        "to": 10
+        "to": 9
       },
       "includedCount": 28,
       "projCount": 28,
@@ -411,13 +411,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Vancouver Curry-Wurst",
       "owner": "German Bratwurst",
       "values": {
-        "pts": 269.1,
-        "reb": 85.3,
-        "ast": 58.8,
-        "stl": 18.68,
-        "blk": 9.66,
+        "pts": 268.6,
+        "reb": 85,
+        "ast": 58.7,
+        "stl": 18.66,
+        "blk": 9.6,
         "tpm": 30.5,
-        "to": 34.9,
+        "to": 34.8,
         "fgPct": 46.5,
         "ftPct": 79
       },
