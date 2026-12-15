@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-15T06:30:40.443Z",
+  "updated": "2026-12-15T15:21:02.559Z",
   "players": {
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -54,6 +54,7 @@ const NBA_INJURIES = {
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Day-To-Day","GTD","2026-12-16","Hamstring",0,"2026-12-15"],
     "Karlo Matkovic": ["NO","Out","GTD","2026-12-16","Achilles",0,"2026-12-14"],
+    "Kawhi Leonard": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-15"],
     "Keegan Murray": ["SAC","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-14"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-15"],
@@ -96,6 +97,7 @@ const NBA_INJURIES = {
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-16","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyrese Haliburton": ["IND","Day-To-Day","GTD","2026-12-16","Calf",0,"2026-12-14"],
-    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"]
+    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
+    "Yang Hansen": ["POR","Out","OUT","2026-12-17","Ankle",0,"2026-12-15"]
   }
 };
