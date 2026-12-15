@@ -95,7 +95,7 @@
     // Bilanz
     const { season, weeks } = ui.seasonWeeks(data.WEEKLY_SCORES);
     const rec = {};
-    if (weeks.length) ui.standings(data.WEEKLY_SCORES, season, weeks[weeks.length - 1]).forEach(r => { rec[r.teamId] = r; });
+    if (weeks.length) ui.standings(data.WEEKLY_SCORES, season, Math.min(weeks[weeks.length - 1], ui.regEnd(ctx.league, data))).forEach(r => { rec[r.teamId] = r; });
 
     const rows = teams.map(t => {
       const roster = rosters[t.id] || [];

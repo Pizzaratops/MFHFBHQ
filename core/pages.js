@@ -171,6 +171,15 @@ MFHFB.ui = {
     return res;
   },
 
+  // Letzte Woche der Hauptrunde (15.12.2026): Playoff-Wochen landen ebenfalls in WEEKLY_SCORES,
+  // zählen aber nicht für Bilanz, Tabelle und Setzliste. Quelle: league.playoffs.weekStart (ESPN,
+  // von Hand) oder LEAGUE_INFO.settings.playoffWeekStart (Sleeper). Ohne Angabe: keine Grenze.
+  regEnd(league, data) {
+    const li = (data && data.LEAGUE_INFO && data.LEAGUE_INFO.settings) || {};
+    const ws = ((league || {}).playoffs || {}).weekStart || li.playoffWeekStart;
+    return ws ? ws - 1 : Infinity;
+  },
+
   hasMedian(weekly, season) {
     return Object.values((weekly || {})[season] || {}).some(list => (list || []).some(e => e.medianResult));
   },

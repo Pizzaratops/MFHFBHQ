@@ -121,7 +121,7 @@ function nqRanking(ctx, team, weekly, season, weeks, st) {
   const last = weeks[weeks.length - 1];
   const MX = data.MAX_PF && data.MAX_PF.season == season ? data.MAX_PF : null;
   const tabs = `<div class="seg" role="group">${[['table', 'Tabelle'], ['allplay', 'All-Play'], ['totals', 'Totals']].concat(MX ? [['maxpf', 'MaxPF']] : []).map(([k, l]) => `<button type="button" class="seg-btn${st.rank === k ? ' active' : ''}" data-nqrank="${k}"${k === 'maxpf' ? ' title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Für die Draft-Reihenfolge laut Regelwerk, nicht für Tabelle und Playoffs."' : ''}>${l}</button>`).join('')}</div>`;
-  const stand = ui.standings(weekly, season, last, (ctx.league.playoffs || {}).tiebreak);
+  const stand = ui.standings(weekly, season, Math.min(last, ui.regEnd(ctx.league, data)), (ctx.league.playoffs || {}).tiebreak);
   const T = {};
   stand.forEach(r => { T[r.teamId] = { id: r.teamId, rec: ui.record(r), pf: r.pf, pa: r.pa, wins: r.wins, aw: 0, al: 0, hw: 0, g: 0, max: -Infinity, min: Infinity }; });
   weeks.forEach(w => { const L = (weekly[season] || {})[w] || []; L.forEach(x => { const t = T[x.teamId]; if (!t) return; t.g++; t.max = Math.max(t.max, x.points); t.min = Math.min(t.min, x.points); if (x.points > x.opponentPoints) t.hw++; L.forEach(o => { if (o.teamId === x.teamId) return; if (x.points > o.points) t.aw++; else if (x.points < o.points) t.al++; }); }); });

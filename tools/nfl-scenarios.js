@@ -129,18 +129,130 @@
   }
   const popc = x => { let c = 0; while (x) { c += x & 1; x >>= 1; } return c; };
 
+
+  // ============================================================
+  //  Playoff-Bracket (15.12.2026): Sobald die Hauptrunde vorbei ist, zeigt die Seite
+  //  den Turnierbaum. Setzliste = Standings nach der letzten Hauptrundenwoche (gleicher
+  //  Tiebreak). Gespielt wird ohne Neusetzen (1–8, 4–5, 3–6, 2–7), Unentschieden gewinnt
+  //  der besser Gesetzte. Ergebnis = Punkte des Teams in der Woche aus WEEKLY_SCORES,
+  //  unabhängig davon, gegen wen ESPN/Sleeper es gepaart hat. Fehlende Punkte lassen sich
+  //  in data/playoff-scores.js eintragen (PLAYOFF_SCORES[season][week][teamId] = Punkte).
+  //  Woche abgeschlossen: alle NFL-Spiele der Woche haben ein Ergebnis (sport:matchup-
+  //  advantage) oder es gibt schon Punkte aus der Folgewoche.
+  // ============================================================
+  function bracketOrder(n) { // Setzplätze in Turnierbaum-Reihenfolge, z. B. 8 → [1,8,4,5,3,6,2,7]
+    let o = [1];
+    while (o.length < n) { const m = o.length * 2 + 1; o = o.flatMap(x => [x, m - x]); }
+    return o;
+  }
+  function renderBracket(ctx, season, po, regEnd) {
+    const { data, ui, league } = ctx, e = ui.esc;
+    const team = ui.teamIndex(data.LEAGUE_TEAMS);
+    const stand = ui.standings(data.WEEKLY_SCORES, season, regEnd, po.tiebreak === 'h2h' ? 'h2h' : '');
+    const nT = Math.min(po.teams, stand.length);
+    if (nT < 2) return ui.empty('Playoffs', 'Zu wenige Teams für einen Turnierbaum.', '🏆');
+    const seeds = stand.slice(0, nT).map((r, i) => ({ seed: i + 1, id: r.teamId, rec: ui.record(r) }));
+    let size = 2; while (size < nT) size *= 2;
+    const rounds = Math.log2(size);
+    const weekly = (data.WEEKLY_SCORES || {})[season] || {};
+    const manual = ((data.PLAYOFF_SCORES || {})[season]) || {};
+    const sched = ((data.SCHEDULE || {})[season]) || {};
+    const nfl = data.MATCHUP_ADVANTAGE && String(data.MATCHUP_ADVANTAGE.season) === String(season) ? data.MATCHUP_ADVANTAGE.schedule || {} : null;
+    const pts = (w, id) => { const m = (manual[w] || {})[id]; if (m != null) return { v: +m, manual: true }; const r = (weekly[w] || []).find(x => x.teamId === id); return r ? { v: r.points } : null; };
+    const hasPts = w => (weekly[w] || []).length > 0 || Object.keys(manual[w] || {}).length > 0;
+    const isFinal = w => { if (hasPts(w + 1)) return true; const g = nfl && nfl[w]; return !!(g && g.length && g.every(x => x.homeScore != null && x.awayScore != null)); };
+    const roundName = (r) => { const left = rounds - r; return left === 0 ? 'Finale' : left === 1 ? 'Halbfinale' : left === 2 ? 'Viertelfinale' : left === 3 ? 'Achtelfinale' : `Runde ${r}`; };
+    const bySeed = {}; seeds.forEach(x => { bySeed[x.seed] = x; });
+    // Runde 1: Paare aus der Baumreihenfolge, fehlende Setzplätze = Freilos
+    let slots = bracketOrder(size).map(sd => bySeed[sd] || null);
+    const R = [];
+    const losersSF = [];
+    for (let r = 1; r <= rounds; r++) {
+      const w = po.weekStart + r - 1, fin = isFinal(w), games = [], next = [];
+      for (let i = 0; i < slots.length; i += 2) {
+        const a = slots[i], b = slots[i + 1];
+        const g = { a, b, week: w, state: 'open', winner: null };
+        if (a && !b) { g.bye = true; g.winner = a; }
+        else if (b && !a) { g.bye = true; g.winner = b; }
+        else if (a && b) {
+          g.pa = pts(w, a.id); g.pb = pts(w, b.id);
+          if (g.pa || g.pb) g.state = fin ? 'final' : 'live';
+          if (fin) {
+            if (g.pa && g.pb) g.winner = g.pa.v > g.pb.v ? a : g.pb.v > g.pa.v ? b : (a.seed < b.seed ? a : b);
+            else g.missing = true;
+          }
+        }
+        if (r === rounds - 1 && g.winner && a && b) losersSF.push(g.winner === a ? b : a);
+        games.push(g); next.push(g.winner || null);
+      }
+      R.push({ r, w, name: roundName(r), games, fin });
+      slots = next;
+    }
+    // Spiel um Platz 3 (Verlierer der Halbfinals, gleiche Woche wie das Finale)
+    let third = null;
+    if (rounds >= 2) {
+      const w = po.weekStart + rounds - 1, fin = isFinal(w);
+      const semis = R[rounds - 2].games;
+      const lz = semis.map(g => g.winner && g.a && g.b ? (g.winner === g.a ? g.b : g.a) : null);
+      third = { a: lz[0], b: lz[1], week: w, state: 'open', winner: null };
+      if (third.a && third.b) {
+        third.pa = pts(w, third.a.id); third.pb = pts(w, third.b.id);
+        if (third.pa || third.pb) third.state = fin ? 'final' : 'live';
+        if (fin && third.pa && third.pb) third.winner = third.pa.v > third.pb.v ? third.a : third.pb.v > third.pa.v ? third.b : (third.a.seed < third.b.seed ? third.a : third.b);
+      }
+    }
+    const champ = R[rounds - 1].games[0].winner;
+    const fmt = x => (Math.round(x * 100) / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const side = (x, p, g) => {
+      if (!x) return `<div class="po-side tbd"><span class="po-seed"></span><span class="po-name muted">${g.bye ? 'Freilos' : 'offen'}</span><span class="po-pts"></span></div>`;
+      const t = team(x.id), win = g.winner === x && !g.bye, lose = g.winner && g.winner !== x && !g.bye;
+      return `<div class="po-side${win ? ' win' : ''}${lose ? ' lose' : ''}${x.id === league.myTeam ? ' me' : ''}"><span class="po-seed">${x.seed}</span><span class="po-name">${e(t.emoji || '')} ${e(t.name)}</span><span class="po-pts">${p ? fmt(p.v) + (p.manual ? '<sup title="von Hand eingetragen">✎</sup>' : '') : g.bye ? '' : '–'}</span></div>`;
+    };
+    const tag = g => g.bye ? '<span class="po-tag">Freilos</span>' : g.state === 'final' ? (g.missing ? '<span class="po-tag warn">Punkte fehlen</span>' : '<span class="po-tag done">Endstand</span>') : g.state === 'live' ? '<span class="po-tag live">● läuft</span>' : '<span class="po-tag">offen</span>';
+    const gameHtml = g => `<div class="po-game${g.state === 'live' ? ' is-live' : ''}">${side(g.a, g.pa, g)}${side(g.b, g.pb, g)}<div class="po-meta">W${g.week} · ${tag(g)}</div></div>`;
+    // Abgleich mit den Paarungen der Plattform
+    const pairKey = (x, y) => [x, y].sort().join('|');
+    const diffs = [];
+    R.forEach(rd => {
+      const plat = (sched[rd.w] || []).map(m => pairKey(m.home, m.away));
+      if (!plat.length) return;
+      rd.games.forEach(g => {
+        if (!g.a || !g.b || g.bye) return;
+        if (!plat.includes(pairKey(g.a.id, g.b.id))) {
+          const other = id => { const m = (sched[rd.w] || []).find(x => x.home === id || x.away === id); return m ? (m.home === id ? m.away : m.home) : null; };
+          diffs.push({ rd, g, oa: other(g.a.id), ob: other(g.b.id) });
+        }
+      });
+    });
+    const plat = league.platform || 'ESPN';
+    const diffHtml = diffs.length ? `<div class="card po-warn"><b>⚠️ ${e(plat)} paart ${diffs.length === 1 ? 'ein Spiel' : diffs.length + ' Spiele'} anders.</b> ${e(plat)} kennt ${league.key === 'bwp' ? 'Woche 1 und 2 nicht und setzt deshalb anders' : 'eine andere Setzliste'}. Maßgeblich ist dieser Turnierbaum. Gewertet werden die Punkte jedes Teams in der Woche, egal gegen wen ${e(plat)} es gepaart hat.<ul>${diffs.map(d => `<li>${d.rd.name} (W${d.rd.w}): hier <b>${e(team(d.g.a.id).name)} – ${e(team(d.g.b.id).name)}</b>, bei ${e(plat)}: ${e(team(d.g.a.id).name)} – ${d.oa ? e(team(d.oa).name) : '?'} und ${e(team(d.g.b.id).name)} – ${d.ob ? e(team(d.ob).name) : '?'}</li>`).join('')}</ul></div>` : '';
+    const missing = R.some(rd => rd.games.some(g => g.missing)) || (third && third.state === 'final' && (!third.pa || !third.pb));
+    const cols = R.map(rd => `<div class="po-col"><div class="po-round">${rd.name}<span class="muted"> · W${rd.w}</span></div><div class="po-games">${rd.games.map(gameHtml).join('')}</div></div>`).join('');
+    const champHtml = `<div class="po-col po-champ-col"><div class="po-round">Meister</div><div class="po-games"><div class="po-champ${champ ? '' : ' tbd'}">${champ ? `<div class="po-trophy">🏆</div><div class="po-cname">${e(team(champ.id).emoji || '')} ${e(team(champ.id).name)}</div><div class="muted">Setzplatz ${champ.seed} · ${e(team(champ.id).owner || '')}</div>` : '<div class="po-trophy">🏆</div><div class="muted">noch offen</div>'}</div></div></div>`;
+    const thirdHtml = third && (third.a || third.b) ? `<div class="po-third"><div class="po-round">Spiel um Platz 3<span class="muted"> · W${third.week}</span></div>${gameHtml(third)}</div>` : '';
+    const out = stand.slice(nT).map((r, i) => `${e(team(r.teamId).name)} <span class="muted">(${nT + i + 1}.)</span>`).join(', ');
+    return `
+      <div class="page-head"><h1>🏆 Playoffs ${e(season)}</h1>
+        <div class="page-sub">Setzliste nach Woche ${regEnd} · Top ${nT} · ${R.map(rd => `${rd.name} W${rd.w}`).join(' · ')}</div></div>
+      ${diffHtml}
+      <section class="card po-card" data-share="Playoffs ${e(season)}"><div class="po-bracket">${cols}${champHtml}</div>${thirdHtml}</section>
+      ${missing ? `<p class="explain">„Punkte fehlen“: Die Plattform hat für das Team in dieser Woche kein Spiel geführt. Die Punkte lassen sich in <code>${e(league.dataBase || '')}playoff-scores.js</code> von Hand eintragen.</p>` : ''}
+      <details class="card sc-card"><summary class="sc-sum"><span class="sc-team">Setzliste</span><span class="muted">Stand nach Woche ${regEnd}</span></summary><div class="sc-body"><ol class="po-seeds">${seeds.map(x => `<li><b>${e(team(x.id).name)}</b> <span class="muted">${x.rec}</span></li>`).join('')}</ol>${out ? `<p class="muted">Nicht dabei: ${out}</p>` : ''}</div></details>
+      <p class="explain">Gesetzt wird nach der Abschlusstabelle der Hauptrunde${po.tiebreak === 'h2h' ? ' (Gleichstand: direkter Vergleich, dann Punkte)' : ''}. Kein Neusetzen: Die Sieger rücken im Baum weiter. Bei Punktgleichheit gewinnt das besser gesetzte Team. Ein Spiel gilt als entschieden, wenn alle NFL-Spiele der Woche beendet sind.</p>`;
+  }
+
   function render(ctx) {
     const { league, data, ui } = ctx;
     const e = ui.esc;
     const { season, weeks } = ui.seasonWeeks(data.WEEKLY_SCORES);
     if (!weeks.length) return ui.empty('Noch keine Saisondaten', 'Die Szenarien erscheinen gegen Ende der Hauptrunde.', '🔮');
-    if (ui.hasMedian(data.WEEKLY_SCORES, season)) return ui.empty('Median-Liga', 'Für Ligen mit Median-Spiel zeigt Sleeper die Playoff-Szenarien selbst (Liga → Playoff Scenarios).', '🔮');
     const li = (data.LEAGUE_INFO && data.LEAGUE_INFO.settings) || {};
     const po = Object.assign({ teams: li.playoffTeams, weekStart: li.playoffWeekStart }, league.playoffs || {});
     if (!po.weekStart || !po.teams) return ui.empty('Playoff-Format unbekannt', 'Für diese Liga ist kein Playoff-Start hinterlegt.', '🔮');
-    const lastWeek = weeks[weeks.length - 1];
+    const lastWeek = Math.min(weeks[weeks.length - 1], po.weekStart - 1);
     const left = po.weekStart - 1 - lastWeek;
-    if (left <= 0) return ui.empty('Hauptrunde beendet', 'Alle Plätze stehen fest – siehe Standings.', '🏁');
+    if (left <= 0) return renderBracket(ctx, season, po, po.weekStart - 1);
+    if (ui.hasMedian(data.WEEKLY_SCORES, season)) return ui.empty('Median-Liga', 'Für Ligen mit Median-Spiel zeigt Sleeper die Playoff-Szenarien selbst (Liga → Playoff Scenarios).', '🔮');
     if (left > 2) return ui.empty('Noch zu früh', `Die Szenarien werden ab den letzten zwei Wochen der Hauptrunde berechnet (noch ${left} Wochen).`, '🔮');
 
     const team = ui.teamIndex(data.LEAGUE_TEAMS);
@@ -241,7 +353,7 @@
     label: 'Playoff-Szenarien',
     icon: '🔮',
     applies: { scoring: ['points'] },
-    data: ['teams', 'weekly-scores', 'schedule', '?league-info'],
+    data: ['teams', 'weekly-scores', 'schedule', '?league-info', '?playoff-scores', '?sport:matchup-advantage'],
     render,
   });
 })();

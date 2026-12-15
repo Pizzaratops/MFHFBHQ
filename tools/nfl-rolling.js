@@ -61,7 +61,8 @@
       });
       return { season, weeks, byTeam };
     }
-    weeks.forEach(w => {
+    const regEnd = ui.regEnd(ctx.league, data);
+    weeks.filter(w => w <= regEnd).forEach(w => {
       let list = ui.standings(data.WEEKLY_SCORES, season, w, tb);
       if (mode === 'points') list = list.slice().sort((a, b) => b.pf - a.pf);
       list.forEach((r, i) => { (byTeam[r.teamId] = byTeam[r.teamId] || {})[w] = { ...r, rank: i + 1 }; });

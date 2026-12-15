@@ -64,11 +64,11 @@
     render(ctx) {
       const { league, data, href, ui } = ctx;
       const e = ui.esc;
-      const { season, weeks } = ui.seasonWeeks(data.WEEKLY_SCORES);
+      const sw = ui.seasonWeeks(data.WEEKLY_SCORES), season = sw.season, weeks = sw.weeks.filter(w => w <= ui.regEnd(league, data));
       if (!weeks.length) {
         return ui.empty('Noch keine Saisondaten', 'Die Tabelle füllt sich automatisch, sobald Weekly Scores synchronisiert sind.', '📈');
       }
-      const lastWeek = weeks[weeks.length - 1];
+      const lastWeek = Math.min(weeks[weeks.length - 1], ui.regEnd(league, data)); // Playoff-Wochen zählen nicht
       const team = ui.teamIndex(data.LEAGUE_TEAMS);
       const h2h = (league.playoffs || {}).tiebreak === 'h2h';
       const rows = ui.standings(data.WEEKLY_SCORES, season, lastWeek, h2h ? 'h2h' : '');
