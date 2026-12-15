@@ -2,7 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-14",
   "games": [
-    "Arizona State Sun Devils 81 @ Oregon State Beavers 83 (Final)",
     "Stetson Hatters 64 @ Cincinnati Bearcats 89 (Final)",
     "Charleston Cougars 74 @ Belmont Bruins 81 (Final)",
     "Cameron Aggies 65 @ Wichita State Shockers 102 (Final)",
@@ -10,6 +9,7 @@
     "Denver Pioneers 78 @ Utah Tech Trailblazers 89 (Final)",
     "Santa Clara Broncos 84 @ McNeese Cowboys 86 (Final)",
     "California Baptist Lancers 53 @ UC Davis Aggies 71 (Final)",
+    "Arizona State Sun Devils 81 @ Oregon State Beavers 83 (Final)",
     "Northern Colorado Bears 80 @ Stanford Cardinal 92 (Final)"
   ],
   "leagueAvg": {

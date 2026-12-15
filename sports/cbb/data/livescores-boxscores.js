@@ -5555,39 +5555,6 @@ const LIVESCORES_BOXSCORES = {
     "2026-12-14": {
     games: [
       {
-      id: "401921737",
-      line: "Arizona State Sun Devils 81 @ Oregon State Beavers 83 (Final)",
-      completed: true,
-      statusText: "Final",
-      away: {
-        abbr: "AzSt", name: "Arizona State Sun Devils", score: 81,
-        players: [
-          { name: "Paulius Murauskas", min: 37, pts: 25, reb: 8, ast: 6, stl: 1, blk: 0, to: 4, tpm: 2, fgm: 8, fga: 19, ftm: 7, fta: 9, composite: 4.84, zScores: { pts: 2.662, reb: 1.66, ast: 2.539, stl: 0.593, blk: -0.341, tpm: 0.891, fgImpact: -1.044, ftImpact: 0.514, to: -2.636 } },
-          { name: "Ben Defty", min: 14, pts: 2, reb: 3, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 2, ftm: 0, fta: 0, composite: -2.59, zScores: { pts: -0.881, reb: -0.079, ast: -0.76, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0.025, ftImpact: 0, to: 0.796 } },
-          { name: "Joel Foxwell", min: 40, pts: 16, reb: 5, ast: 3, stl: 2, blk: 0, to: 2, tpm: 1, fgm: 6, fga: 20, ftm: 3, fta: 3, composite: 1.75, zScores: { pts: 1.276, reb: 0.617, ast: 0.89, stl: 1.87, blk: -0.341, tpm: 0.113, fgImpact: -3.173, ftImpact: 1.417, to: -0.92 } },
-          { name: "Dillan Shaw", min: 38, pts: 10, reb: 13, ast: 5, stl: 1, blk: 0, to: 0, tpm: 1, fgm: 4, fga: 13, ftm: 1, fta: 2, composite: 4, zScores: { pts: 0.351, reb: 3.399, ast: 1.989, stl: 0.593, blk: -0.341, tpm: 0.113, fgImpact: -1.977, ftImpact: -0.924, to: 0.796 } },
-          { name: "Emmanuel Innocenti", min: 27, pts: 5, reb: 2, ast: 1, stl: 0, blk: 0, to: 0, tpm: 1, fgm: 2, fga: 4, ftm: 0, fta: 0, composite: -1.12, zScores: { pts: -0.419, reb: -0.427, ast: -0.21, stl: -0.685, blk: -0.341, tpm: 0.113, fgImpact: 0.051, ftImpact: 0, to: 0.796 } },
-          { name: "Jonathan Griman", min: 23, pts: 14, reb: 4, ast: 0, stl: 0, blk: 1, to: 2, tpm: 0, fgm: 6, fga: 8, ftm: 2, fta: 2, composite: 1.59, zScores: { pts: 0.968, reb: 0.269, ast: -0.76, stl: -0.685, blk: 0.62, tpm: -0.665, fgImpact: 1.815, ftImpact: 0.945, to: -0.92 } },
-          { name: "Filip Malesevic", min: 2, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.97, zScores: { pts: -1.189, reb: -1.122, ast: -0.76, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0, ftImpact: 0, to: 0.796 } },
-          { name: "JRob Croy", min: 18, pts: 9, reb: 2, ast: 1, stl: 0, blk: 0, to: 0, tpm: 3, fgm: 3, fga: 6, ftm: 0, fta: 0, composite: 1.08, zScores: { pts: 0.197, reb: -0.427, ast: -0.21, stl: -0.685, blk: -0.341, tpm: 1.669, fgImpact: 0.076, ftImpact: 0, to: 0.796 } }
-        ]
-      },
-      home: {
-        abbr: "OrSt", name: "Oregon State Beavers", score: 83,
-        players: [
-          { name: "DeShawn Gory", min: 23, pts: 4, reb: 1, ast: 2, stl: 0, blk: 0, to: 2, tpm: 0, fgm: 1, fga: 4, ftm: 2, fta: 2, composite: -3.48, zScores: { pts: -0.573, reb: -0.775, ast: 0.34, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: -0.806, ftImpact: 0.945, to: -0.92 } },
-          { name: "Xavion Staton", min: 19, pts: 9, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 3, fgm: 3, fga: 3, ftm: 0, fta: 0, composite: 1.08, zScores: { pts: 0.197, reb: -1.122, ast: -0.76, stl: -0.685, blk: -0.341, tpm: 1.669, fgImpact: 1.323, ftImpact: 0, to: 0.796 } },
-          { name: "Dennis Evans", min: 21, pts: 5, reb: 5, ast: 0, stl: 0, blk: 5, to: 0, tpm: 0, fgm: 2, fga: 3, ftm: 1, fta: 1, composite: 4.29, zScores: { pts: -0.419, reb: 0.617, ast: -0.76, stl: -0.685, blk: 4.463, tpm: -0.665, fgImpact: 0.466, ftImpact: 0.472, to: 0.796 } },
-          { name: "Josiah Lake II", min: 29, pts: 20, reb: 3, ast: 1, stl: 0, blk: 0, to: 1, tpm: 1, fgm: 7, fga: 15, ftm: 5, fta: 5, composite: 2.75, zScores: { pts: 1.892, reb: -0.079, ast: -0.21, stl: -0.685, blk: -0.341, tpm: 0.113, fgImpact: -0.238, ftImpact: 2.361, to: -0.062 } },
-          { name: "Daniel Freitag", min: 35, pts: 23, reb: 8, ast: 5, stl: 2, blk: 0, to: 3, tpm: 1, fgm: 7, fga: 14, ftm: 8, fta: 9, composite: 8.43, zScores: { pts: 2.354, reb: 1.66, ast: 1.989, stl: 1.87, blk: -0.341, tpm: 0.113, fgImpact: 0.178, ftImpact: 2.382, to: -1.778 } },
-          { name: "Peteris Pinnis", min: 19, pts: 8, reb: 7, ast: 1, stl: 0, blk: 0, to: 1, tpm: 0, fgm: 3, fga: 4, ftm: 2, fta: 2, composite: 1.24, zScores: { pts: 0.043, reb: 1.312, ast: -0.21, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0.908, ftImpact: 0.945, to: -0.062 } },
-          { name: "Jackson Rasmussen", min: 2, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.97, zScores: { pts: -1.189, reb: -1.122, ast: -0.76, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0, ftImpact: 0, to: 0.796 } },
-          { name: "Chris Johnson", min: 24, pts: 7, reb: 4, ast: 2, stl: 0, blk: 0, to: 1, tpm: 1, fgm: 3, fga: 13, ftm: 0, fta: 0, composite: -3.31, zScores: { pts: -0.111, reb: 0.269, ast: 0.34, stl: -0.685, blk: -0.341, tpm: 0.113, fgImpact: -2.833, ftImpact: 0, to: -0.062 } },
-          { name: "Legend Smiley", min: 27, pts: 7, reb: 4, ast: 1, stl: 0, blk: 0, to: 0, tpm: 1, fgm: 1, fga: 4, ftm: 4, fta: 4, composite: 0.91, zScores: { pts: -0.111, reb: 0.269, ast: -0.21, stl: -0.685, blk: -0.341, tpm: 0.113, fgImpact: -0.806, ftImpact: 1.889, to: 0.796 } }
-        ]
-      }
-    },
-      {
       id: "401921750",
       line: "Stetson Hatters 64 @ Cincinnati Bearcats 89 (Final)",
       completed: true,
@@ -5786,6 +5753,39 @@ const LIVESCORES_BOXSCORES = {
       }
     },
       {
+      id: "401921737",
+      line: "Arizona State Sun Devils 81 @ Oregon State Beavers 83 (Final)",
+      completed: true,
+      statusText: "Final",
+      away: {
+        abbr: "AzSt", name: "Arizona State Sun Devils", score: 81,
+        players: [
+          { name: "Paulius Murauskas", min: 37, pts: 25, reb: 8, ast: 6, stl: 1, blk: 0, to: 4, tpm: 2, fgm: 8, fga: 19, ftm: 7, fta: 9, composite: 4.84, zScores: { pts: 2.662, reb: 1.66, ast: 2.539, stl: 0.593, blk: -0.341, tpm: 0.891, fgImpact: -1.044, ftImpact: 0.514, to: -2.636 } },
+          { name: "Ben Defty", min: 14, pts: 2, reb: 3, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 2, ftm: 0, fta: 0, composite: -2.59, zScores: { pts: -0.881, reb: -0.079, ast: -0.76, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0.025, ftImpact: 0, to: 0.796 } },
+          { name: "Joel Foxwell", min: 40, pts: 16, reb: 5, ast: 3, stl: 2, blk: 0, to: 2, tpm: 1, fgm: 6, fga: 20, ftm: 3, fta: 3, composite: 1.75, zScores: { pts: 1.276, reb: 0.617, ast: 0.89, stl: 1.87, blk: -0.341, tpm: 0.113, fgImpact: -3.173, ftImpact: 1.417, to: -0.92 } },
+          { name: "Dillan Shaw", min: 38, pts: 10, reb: 13, ast: 5, stl: 1, blk: 0, to: 0, tpm: 1, fgm: 4, fga: 13, ftm: 1, fta: 2, composite: 4, zScores: { pts: 0.351, reb: 3.399, ast: 1.989, stl: 0.593, blk: -0.341, tpm: 0.113, fgImpact: -1.977, ftImpact: -0.924, to: 0.796 } },
+          { name: "Emmanuel Innocenti", min: 27, pts: 5, reb: 2, ast: 1, stl: 0, blk: 0, to: 0, tpm: 1, fgm: 2, fga: 4, ftm: 0, fta: 0, composite: -1.12, zScores: { pts: -0.419, reb: -0.427, ast: -0.21, stl: -0.685, blk: -0.341, tpm: 0.113, fgImpact: 0.051, ftImpact: 0, to: 0.796 } },
+          { name: "Jonathan Griman", min: 23, pts: 14, reb: 4, ast: 0, stl: 0, blk: 1, to: 2, tpm: 0, fgm: 6, fga: 8, ftm: 2, fta: 2, composite: 1.59, zScores: { pts: 0.968, reb: 0.269, ast: -0.76, stl: -0.685, blk: 0.62, tpm: -0.665, fgImpact: 1.815, ftImpact: 0.945, to: -0.92 } },
+          { name: "Filip Malesevic", min: 3, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.97, zScores: { pts: -1.189, reb: -1.122, ast: -0.76, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0, ftImpact: 0, to: 0.796 } },
+          { name: "JRob Croy", min: 18, pts: 9, reb: 2, ast: 1, stl: 0, blk: 0, to: 0, tpm: 3, fgm: 3, fga: 6, ftm: 0, fta: 0, composite: 1.08, zScores: { pts: 0.197, reb: -0.427, ast: -0.21, stl: -0.685, blk: -0.341, tpm: 1.669, fgImpact: 0.076, ftImpact: 0, to: 0.796 } }
+        ]
+      },
+      home: {
+        abbr: "OrSt", name: "Oregon State Beavers", score: 83,
+        players: [
+          { name: "DeShawn Gory", min: 23, pts: 4, reb: 1, ast: 2, stl: 0, blk: 0, to: 2, tpm: 0, fgm: 1, fga: 4, ftm: 2, fta: 2, composite: -3.48, zScores: { pts: -0.573, reb: -0.775, ast: 0.34, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: -0.806, ftImpact: 0.945, to: -0.92 } },
+          { name: "Xavion Staton", min: 19, pts: 9, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 3, fgm: 3, fga: 3, ftm: 0, fta: 0, composite: 1.08, zScores: { pts: 0.197, reb: -1.122, ast: -0.76, stl: -0.685, blk: -0.341, tpm: 1.669, fgImpact: 1.323, ftImpact: 0, to: 0.796 } },
+          { name: "Dennis Evans", min: 21, pts: 5, reb: 5, ast: 0, stl: 0, blk: 5, to: 0, tpm: 0, fgm: 2, fga: 3, ftm: 1, fta: 1, composite: 4.29, zScores: { pts: -0.419, reb: 0.617, ast: -0.76, stl: -0.685, blk: 4.463, tpm: -0.665, fgImpact: 0.466, ftImpact: 0.472, to: 0.796 } },
+          { name: "Josiah Lake II", min: 29, pts: 20, reb: 3, ast: 1, stl: 0, blk: 0, to: 1, tpm: 1, fgm: 7, fga: 15, ftm: 5, fta: 5, composite: 2.75, zScores: { pts: 1.892, reb: -0.079, ast: -0.21, stl: -0.685, blk: -0.341, tpm: 0.113, fgImpact: -0.238, ftImpact: 2.361, to: -0.062 } },
+          { name: "Daniel Freitag", min: 35, pts: 23, reb: 8, ast: 5, stl: 2, blk: 0, to: 3, tpm: 1, fgm: 7, fga: 14, ftm: 8, fta: 9, composite: 8.43, zScores: { pts: 2.354, reb: 1.66, ast: 1.989, stl: 1.87, blk: -0.341, tpm: 0.113, fgImpact: 0.178, ftImpact: 2.382, to: -1.778 } },
+          { name: "Peteris Pinnis", min: 19, pts: 8, reb: 7, ast: 1, stl: 0, blk: 0, to: 1, tpm: 0, fgm: 3, fga: 4, ftm: 2, fta: 2, composite: 1.24, zScores: { pts: 0.043, reb: 1.312, ast: -0.21, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0.908, ftImpact: 0.945, to: -0.062 } },
+          { name: "Jackson Rasmussen", min: 3, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.97, zScores: { pts: -1.189, reb: -1.122, ast: -0.76, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0, ftImpact: 0, to: 0.796 } },
+          { name: "Chris Johnson", min: 24, pts: 7, reb: 4, ast: 2, stl: 0, blk: 0, to: 1, tpm: 1, fgm: 3, fga: 13, ftm: 0, fta: 0, composite: -3.31, zScores: { pts: -0.111, reb: 0.269, ast: 0.34, stl: -0.685, blk: -0.341, tpm: 0.113, fgImpact: -2.833, ftImpact: 0, to: -0.062 } },
+          { name: "Legend Smiley", min: 27, pts: 7, reb: 4, ast: 1, stl: 0, blk: 0, to: 0, tpm: 1, fgm: 1, fga: 4, ftm: 4, fta: 4, composite: 0.91, zScores: { pts: -0.111, reb: 0.269, ast: -0.21, stl: -0.685, blk: -0.341, tpm: 0.113, fgImpact: -0.806, ftImpact: 1.889, to: 0.796 } }
+        ]
+      }
+    },
+      {
       id: "401921730",
       line: "Northern Colorado Bears 80 @ Stanford Cardinal 92 (Final)",
       completed: true,
@@ -5810,7 +5810,7 @@ const LIVESCORES_BOXSCORES = {
           { name: "Tallis Toure", min: 1, pts: 0, reb: 0, ast: 0, stl: 0, blk: 1, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.01, zScores: { pts: -1.189, reb: -1.122, ast: -0.76, stl: -0.685, blk: 0.62, tpm: -0.665, fgImpact: 0, ftImpact: 0, to: 0.796 } },
           { name: "Myles Jones", min: 1, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.97, zScores: { pts: -1.189, reb: -1.122, ast: -0.76, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: 0, ftImpact: 0, to: 0.796 } },
           { name: "Elias Obenyah", min: 18, pts: 8, reb: 1, ast: 1, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 3, fga: 4, ftm: 2, fta: 2, composite: 0.44, zScores: { pts: 0.043, reb: -0.775, ast: -0.21, stl: 0.593, blk: -0.341, tpm: -0.665, fgImpact: 0.908, ftImpact: 0.945, to: -0.062 } },
-          { name: "Isaiah Rogers", min: 8, pts: 0, reb: 0, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 2, ftm: 0, fta: 0, composite: -4.25, zScores: { pts: -1.189, reb: -1.122, ast: -0.21, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: -0.831, ftImpact: 0, to: 0.796 } },
+          { name: "Isaiah Rogers", min: 9, pts: 0, reb: 0, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 2, ftm: 0, fta: 0, composite: -4.25, zScores: { pts: -1.189, reb: -1.122, ast: -0.21, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: -0.831, ftImpact: 0, to: 0.796 } },
           { name: "Anthony Batson Jr.", min: 1, pts: 0, reb: 0, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 1, ftm: 0, fta: 0, composite: -3.83, zScores: { pts: -1.189, reb: -1.122, ast: -0.21, stl: -0.685, blk: -0.341, tpm: -0.665, fgImpact: -0.416, ftImpact: 0, to: 0.796 } },
           { name: "Christian Bliss", min: 26, pts: 6, reb: 3, ast: 5, stl: 2, blk: 0, to: 0, tpm: 0, fgm: 3, fga: 3, ftm: 0, fta: 0, composite: 4.63, zScores: { pts: -0.265, reb: -0.079, ast: 1.989, stl: 1.87, blk: -0.341, tpm: -0.665, fgImpact: 1.323, ftImpact: 0, to: 0.796 } }
         ]
