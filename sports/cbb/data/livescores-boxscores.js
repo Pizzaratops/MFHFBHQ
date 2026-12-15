@@ -6217,24 +6217,6 @@ const LIVESCORES_BOXSCORES = {
       }
     },
       {
-      id: "401917575",
-      line: "Pacific Tigers @ New Mexico State Aggies (12/15 - 8:30 PM EST)",
-      completed: false,
-      statusText: "12/15 - 8:30 PM EST",
-      away: {
-        abbr: "Pacif", name: "Pacific Tigers", score: null,
-        players: [
-
-        ]
-      },
-      home: {
-        abbr: "NMSU", name: "New Mexico State Aggies", score: null,
-        players: [
-
-        ]
-      }
-    },
-      {
       id: "401921744",
       line: "Weber State Wildcats @ BYU Cougars (12/15 - 9:00 PM EST)",
       completed: false,
@@ -6283,6 +6265,24 @@ const LIVESCORES_BOXSCORES = {
       },
       home: {
         abbr: "SouthCar", name: "South Carolina Gamecocks", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401917575",
+      line: "Pacific Tigers @ New Mexico State Aggies (12/15 - 9:00 PM EST)",
+      completed: false,
+      statusText: "12/15 - 9:00 PM EST",
+      away: {
+        abbr: "Pacif", name: "Pacific Tigers", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "NMSU", name: "New Mexico State Aggies", score: null,
         players: [
 
         ]
