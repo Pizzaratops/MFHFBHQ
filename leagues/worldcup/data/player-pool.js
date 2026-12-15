@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-15T13:02:57.143Z
+//  Stand: 2026-12-15T14:02:59.319Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -306,10 +306,10 @@ const WC_PLAYER_POOL = [
 ["05uxx","DeJon Jarreau","(N/A)","SG","SG,G,Flx","FA"],
 ["042nq","Dejounte Murray","PHO","PG","PG,SG,G,Flx","T"],
 ["03r7h","Delon Wright","(N/A)","PG","PG,SG,G,Flx","FA"],
-["01eon","DeMar DeRozan","DEN","SF","SF,PF,F,Flx","FA"],
+["01eon","DeMar DeRozan","DEN","SF","SF,PF,F,Flx","T"],
 ["04vxy","Deng Adel","(N/A)","C","C,Flx","FA"],
 ["05qtj","Deni Avdija","POR","SF","SG,G,SF,PF,F,Flx","T"],
-["031m4","Dennis Schroder","CHA","PG","PG,SG,G,Flx","T"],
+["031m4","Dennis Schroder","CHA","PG","PG,SG,G,Flx","FA"],
 ["049s5","Dennis Smith","(N/A)","PG","PG,G,Flx","FA"],
 ["06cc8","Dereck Lively","DAL","C","C,Flx","T"],
 ["05xp3","Derek Culver","(N/A)","C","C,Flx","FA"],
@@ -526,7 +526,7 @@ const WC_PLAYER_POOL = [
 ["06hso","Jake Stephens","(N/A)","C","C,Flx","FA"],
 ["042n6","Jakob Poeltl","TOR","C","C,Flx","T"],
 ["06mkb","JaKobe Walter","TOR","SG","PG,SG,G,Flx","T"],
-["076uk","JaKobi Gillespie","SAS","PG","PG,G,Flx","FA"],
+["076uk","JaKobi Gillespie","SAS","PG","PG,G,Flx","T"],
 ["06238","Jalen Adaway","(N/A)","SG","SG,G,Flx","FA"],
 ["06mma","Jalen Bridges","(N/A)","SF","SF,F,Flx","FA"],
 ["04qsa","Jalen Brunson","NYK","PG","PG,G,Flx","T"],
@@ -1003,7 +1003,7 @@ const WC_PLAYER_POOL = [
 ["059ca","Oshae Brissett","(N/A)","SF","SF,F,Flx","FA"],
 ["06mlm","Oso Ighodaro","PHO","PF","PF,C,F,Flx","FA"],
 ["076u7","Otega Oweh","(N/A)","SG","SG,G,Flx","FA"],
-["0621a","Ousmane Dieng","MIL","C","PF,C,F,Flx","T"],
+["0621a","Ousmane Dieng","MIL","C","PF,C,F,Flx","FA"],
 ["051os","P.J. Washington","DAL","PF","SF,PF,C,F,Flx","T"],
 ["06mkh","Pacome Dadiet","NYK","SG","SG,G,Flx","FA"],
 ["06210","Paolo Banchero","ORL","PF","PF,F,Flx","T"],
@@ -1087,7 +1087,7 @@ const WC_PLAYER_POOL = [
 ["059cb","Sagaba Konate","(N/A)","SF","SF,F,Flx","FA"],
 ["07245","Saint Thomas","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["06va2","Saliou Niang","(N/A)","SF","SF,PF,F,Flx","FA"],
-["05uug","Sam Hauser","BOS","PF","SF,PF,F,Flx","T"],
+["05uug","Sam Hauser","BOS","PF","SF,PF,F,Flx","FA"],
 ["05qtb","Sam Merrill","CLE","SG","SG,G,SF,F,Flx","T"],
 ["06mop","Samson Froling","(N/A)","C","C,Flx","FA"],
 ["05ujs","Sandro Mamukelashvili","LAL","PF","PF,C,F,Flx","T"],
@@ -1112,7 +1112,7 @@ const WC_PLAYER_POOL = [
 ["05r0f","Shaq Buchanan","(N/A)","PG","PG,G,Flx","FA"],
 ["048zs","Shaquille Harrison","(N/A)","SG","SG,G,Flx","FA"],
 ["05ujm","Sharife Cooper","(N/A)","PG","PG,G,Flx","FA"],
-["06cel","Sidy Cissoko","POR","SF","SF,F,Flx","FA"],
+["06cel","Sidy Cissoko","POR","SF","SF,F,Flx","T"],
 ["059g5","Simi Shittu","(N/A)","PF","PF,C,F,Flx","FA"],
 ["062pk","Simone Fontecchio","MIA","SF","SF,PF,F,Flx","FA"],
 ["06v7z","Sion James","CHA","SG","SG,G,SF,F,Flx","FA"],
