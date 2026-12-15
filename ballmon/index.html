@@ -1249,7 +1249,7 @@ document.querySelectorAll('.ab button').forEach(b=>{const k=b.dataset.k;b.addEve
 
 /* ---------- Duell ---------- */
 let mode='map',BT=null,menu=null,SIL=null;
-const TBEATS={Wasser:'Feuer',Feuer:'Wald',Wald:'Wasser',Licht:'Schatten'},eff=(a,d)=>{const A=a.split('/')[0];let m=1;d.split('/').forEach(x=>{if(TBEATS[A]===x)m*=1.5;else if(TBEATS[x]===A)m*=.6});return m};
+const TBEATS={Wasser:['Feuer','Erde'],Feuer:['Wald','Eis','Stahl'],Wald:['Wasser','Erde'],Licht:['Schatten'],Erde:['Blitz','Feuer','Stahl'],Blitz:['Wasser','Wind'],Wind:['Wald'],Eis:['Wald','Wind','Erde'],Stahl:['Eis']},eff=(a,d)=>{const A=a.split('/')[0];let m=1;d.split('/').forEach(x=>{if((TBEATS[A]||[]).includes(x))m*=1.5;else if((TBEATS[x]||[]).includes(A))m*=.6});return m};
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const OFFK={lang:{st:'t',base:1,lo:-7,hi:20,sc:6},power:{st:'k',base:3,lo:-2,hi:4,sc:3},sprint:{st:'t',base:2,lo:-4,hi:10,sc:5},finte:{st:'a',base:2.5,lo:-2,hi:7,sc:4}};
 const MXB={lang:{tackle:1,read:0,blitz:-2,spdef:0,breath:-1},power:{tackle:-1,read:1,blitz:-1,spdef:0,breath:1},sprint:{tackle:1,read:-1,blitz:1,spdef:0,breath:1},finte:{tackle:1,read:-1,blitz:2,spdef:0,breath:1}};
@@ -2031,7 +2031,7 @@ const VINCE={opp:'Vince Calloway',tr:'vince',fmt:3,team:[['Trojaner (Burnout)',3
 TRAINERS.guard1={opp:'Wache',tr:'guard',fmt:2,team:[['Bitpferd',29],['Neonflatter',29]],rounds:2,pre:['Halt! Wer bist du denn?'],win:['Uff ...'],lose:['Raus mit dir!'],after:'...'};
 TRAINERS.guard2={opp:'Wache',tr:'guard',fmt:2,team:[['Glitzerelster',30],['Spielertaube',30]],rounds:2,pre:['Eindringling! Alarm! ... Funk ist tot. Dann eben so.'],win:['Sag Thorne nicht, dass ich verloren hab.'],lose:['Ab nach draußen!'],after:'...'};
 TRAINERS.guard3={opp:'Sicherheitschefin Krell',tr:'guard',fmt:2,team:[['Trojaner',31],['Laternenhai',31]],rounds:2,pre:['Niemand kommt an Käfig 4 vorbei. Niemand.'],win:['Thorne wird das nicht gefallen. Mir auch nicht.'],lose:['Raus. Und komm nicht wieder.'],after:'...'};
-const THORNE={opp:'Magnus Thorne',tr:'thorne',fmt:2,team:[['Pyrothon (Burnout)',33],['Greifdieb (Burnout)',32],['Tiefseelicht (Burnout)',32],['Veloceiver (Burnout)',33]],rounds:3,ai:'bomb',champ:true};
+const THORNE={opp:'Magnus Thorne',tr:'thorne',fmt:2,team:[['Pyrothon (Burnout)',32],['Greifdieb (Burnout)',31],['Tiefseelicht (Burnout)',31],['Veloceiver (Burnout)',32]],rounds:3,ai:'bomb',champ:true};
 function heistSetup(){const E=id=>MAPS.katak.ents.find(e=>e.id===id);
   const tm=F.traded,base=tm?STARTERS[tm.sid].name:'Krakenwurf';
   E('cageD').sid=tm?tm.sid:sidOf('Krakenwurf');E('cageA').sid=sidOf('Laternenhai (Burnout)')>=0?sidOf('Laternenhai (Burnout)'):sidOf('Lockfisch');E('cageB').sid=sidOf('Nachtschwinge (Burnout)')>=0?sidOf('Nachtschwinge (Burnout)'):sidOf('Neonflatter');
