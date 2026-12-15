@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-15T19:01:06.322Z",
+  "updated": "2026-12-15T20:01:08.961Z",
   "players": {
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -17,7 +17,7 @@ const NBA_INJURIES = {
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
-    "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-11-17"],
+    "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
     "Collin Gillespie": ["PHX","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-15"],
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-16","Lower Leg",0,"2026-12-15"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-15","Calf",0,"2026-12-15"],
