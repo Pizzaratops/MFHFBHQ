@@ -8483,7 +8483,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-14": {
-      games: ["Toronto Raptors 99 @ Charlotte Hornets 110 (Final)","Brooklyn Nets 108 @ Detroit Pistons 106 (Final)","Philadelphia 76ers 101 @ Orlando Magic 133 (Final)","Washington Wizards 103 @ Boston Celtics 134 (Final)","Miami Heat 125 @ Chicago Bulls 120 (Final)","Milwaukee Bucks 104 @ Dallas Mavericks 119 (Final)","Golden State Warriors 129 @ Memphis Grizzlies 135 (Final)","New York Knicks 113 @ Houston Rockets 107 (Final)","Atlanta Hawks 106 @ Phoenix Suns 124 (Final)","Minnesota Timberwolves 119 @ Utah Jazz 115 (Final)","New Orleans Pelicans @ Los Angeles Lakers (9:33 - 4th)"],
+      games: ["Toronto Raptors 99 @ Charlotte Hornets 110 (Final)","Brooklyn Nets 108 @ Detroit Pistons 106 (Final)","Philadelphia 76ers 101 @ Orlando Magic 133 (Final)","Washington Wizards 103 @ Boston Celtics 134 (Final)","Miami Heat 125 @ Chicago Bulls 120 (Final)","Milwaukee Bucks 104 @ Dallas Mavericks 119 (Final)","Golden State Warriors 129 @ Memphis Grizzlies 135 (Final)","New York Knicks 113 @ Houston Rockets 107 (Final)","Atlanta Hawks 106 @ Phoenix Suns 124 (Final)","Minnesota Timberwolves 119 @ Utah Jazz 115 (Final)","New Orleans Pelicans @ Los Angeles Lakers (6:46 - 4th)"],
       leagueAvg: { fg: 47.7, ft: 82.7 },
       players: [
         { rank: 1, name: "Stephen Curry", team: "GS", min: 33, pts: 40, reb: 4, ast: 3, stl: 0, blk: 1, to: 0, tpm: 8, fgPct: 56.5, ftPct: 100, composite: 11.85, zScores: { pts: 3.371, reb: 0.117, ast: 0.255, stl: -0.852, blk: 0.772, tpm: 4.234, fgImpact: 1.419, ftImpact: 1.644, to: 0.894 } },
