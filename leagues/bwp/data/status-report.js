@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-15T00:03:26.088Z",
+  "generatedAt": "2026-12-15T02:03:25.383Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -768,7 +768,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 5.3,
-          "projPoints": 3.8
+          "projPoints": 4.7
         },
         {
           "name": "Ricky Pearsall",
@@ -801,7 +801,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 8.3,
-          "projPoints": 10.7
+          "projPoints": 12.6
         },
         {
           "name": "Tory Horton",
@@ -1298,7 +1298,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 6.8,
-          "projPoints": 9.8
+          "projPoints": 11.6
         },
         {
           "name": "Quinn Ewers",
@@ -1430,7 +1430,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.9,
           "last3AvgPoints": 7.7,
-          "projPoints": 3.4
+          "projPoints": 3.5
         },
         {
           "name": "Hunter Henry",
@@ -1717,7 +1717,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.3,
           "last3AvgPoints": 6,
-          "projPoints": 7.3
+          "projPoints": 7.2
         },
         {
           "name": "Carnell Tate",
@@ -1838,7 +1838,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 7.7,
-          "projPoints": 9.7
+          "projPoints": 9.4
         },
         {
           "name": "Michael Mayer",
@@ -1894,7 +1894,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 5.3,
-          "projPoints": 3.8
+          "projPoints": 4.7
         },
         {
           "name": "Will Reichard",
@@ -2159,7 +2159,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.5,
           "last3AvgPoints": 5.6,
-          "projPoints": 8
+          "projPoints": 7.8
         },
         {
           "name": "Darren Waller",
@@ -2203,7 +2203,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": -0.2,
           "last3AvgPoints": 3.7,
-          "projPoints": 7
+          "projPoints": 7.1
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -4184,7 +4184,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.3,
           "last3AvgPoints": 6,
-          "projPoints": 7.3
+          "projPoints": 7.2
         },
         {
           "name": "Jalon Daniels",
