@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-15T13:16:23.383Z",
+  "generatedAt": "2026-12-15T13:28:43.923Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 27 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -102,7 +102,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 75,
         "stl": 23.46,
         "blk": 12.91,
-        "tpm": 42,
+        "tpm": 41.9,
         "to": 40.6,
         "fgPct": 46.6,
         "ftPct": 79.6
@@ -135,7 +135,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 12.14,
         "tpm": 46.3,
         "to": 38.7,
-        "fgPct": 45.2,
+        "fgPct": 45.3,
         "ftPct": 78.2
       },
       "rank": {
@@ -259,7 +259,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 81.9,
         "stl": 23.82,
         "blk": 19.4,
-        "tpm": 34.2,
+        "tpm": 34.1,
         "to": 44.6,
         "fgPct": 47.3,
         "ftPct": 75.6
@@ -292,7 +292,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 77.9,
         "stl": 23.09,
         "blk": 16.7,
-        "tpm": 33.8,
+        "tpm": 33.7,
         "to": 42,
         "fgPct": 47.8,
         "ftPct": 76.6
@@ -303,7 +303,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 6,
         "stl": 7,
         "blk": 3,
-        "tpm": 9,
+        "tpm": 10,
         "fgPct": 2,
         "ftPct": 11,
         "to": 8
@@ -365,7 +365,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 9,
         "stl": 9,
         "blk": 4,
-        "tpm": 10,
+        "tpm": 9,
         "fgPct": 5,
         "ftPct": 7,
         "to": 5
@@ -387,7 +387,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 13.55,
         "tpm": 38,
         "to": 44.2,
-        "fgPct": 46.8,
+        "fgPct": 46.7,
         "ftPct": 78.9
       },
       "rank": {
@@ -416,7 +416,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 59.2,
         "stl": 18.78,
         "blk": 9.76,
-        "tpm": 30.9,
+        "tpm": 30.8,
         "to": 35.2,
         "fgPct": 46.5,
         "ftPct": 79.1
