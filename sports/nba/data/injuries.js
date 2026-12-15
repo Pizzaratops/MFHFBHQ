@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-15T03:01:13.121Z",
+  "updated": "2026-12-15T03:29:48.266Z",
   "players": {
     "Alperen Sengun": ["HOU","Out","OUT","2026-12-16","Illness",0,"2026-12-15"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -20,6 +20,7 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-19","Calf",0,"2026-11-17"],
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-16","Lower Leg",0,"2026-12-15"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-15","Calf",0,"2026-12-15"],
+    "Darryn Peterson": ["UTAH","Day-To-Day","GTD","2026-12-16","Thigh",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "Dean Wade": ["PHI","Out","OUT","2026-12-17","Hamstring",0,"2026-12-13"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
