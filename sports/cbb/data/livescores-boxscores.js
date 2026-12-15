@@ -5832,9 +5832,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401921750",
-      line: "Stetson Hatters @ Cincinnati Bearcats (12/14 - 7:00 PM EST)",
+      line: "Stetson Hatters @ Cincinnati Bearcats (7:29 - 2nd)",
       completed: false,
-      statusText: "12/14 - 7:00 PM EST",
+      statusText: "7:29 - 2nd",
       away: {
         abbr: "STET", name: "Stetson Hatters", score: null,
         players: [
@@ -5850,9 +5850,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401920764",
-      line: "Charleston Cougars @ Belmont Bruins (12/14 - 7:30 PM EST)",
+      line: "Charleston Cougars @ Belmont Bruins (15:33 - 2nd)",
       completed: false,
-      statusText: "12/14 - 7:30 PM EST",
+      statusText: "15:33 - 2nd",
       away: {
         abbr: "COFC", name: "Charleston Cougars", score: null,
         players: [
@@ -5868,9 +5868,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401919036",
-      line: "Cameron Aggies @ Wichita State Shockers (12/14 - 7:30 PM EST)",
+      line: "Cameron Aggies @ Wichita State Shockers (14:37 - 2nd)",
       completed: false,
-      statusText: "12/14 - 7:30 PM EST",
+      statusText: "14:37 - 2nd",
       away: {
         abbr: "CAMR", name: "Cameron Aggies", score: null,
         players: [
@@ -5886,9 +5886,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401924924",
-      line: "Winthrop Eagles @ Wyoming Cowboys (12/14 - 8:30 PM EST)",
+      line: "Winthrop Eagles @ Wyoming Cowboys (16:58 - 1st)",
       completed: false,
-      statusText: "12/14 - 8:30 PM EST",
+      statusText: "16:58 - 1st",
       away: {
         abbr: "WIN", name: "Winthrop Eagles", score: null,
         players: [
