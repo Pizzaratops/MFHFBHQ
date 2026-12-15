@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-15T06:01:03.316Z",
+  "updated": "2026-12-15T06:30:40.443Z",
   "players": {
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -43,7 +43,7 @@ const NBA_INJURIES = {
     "Jaylen Brown": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-14"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-16","Hamstring",0,"2026-12-14"],
     "Jayson Tatum": ["BOS","Day-To-Day","GTD","2026-12-16","Rest",0,"2026-12-15"],
-    "Jett Howard": ["DAL","Day-To-Day","GTD","2026-12-14","Knee",0,"2026-12-13"],
+    "Jett Howard": ["DAL","Day-To-Day","GTD","2026-12-16","Knee",0,"2026-12-13"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Day-To-Day","GTD","2026-12-16","Knee",0,"2026-12-15"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-16","Knee",0,"2026-12-05"],
