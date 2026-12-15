@@ -169,11 +169,20 @@
 
 
   // ---------- Draft-Reihenfolge des nächsten Drafts (15.12.2026) ----------
-  // Regelwerk Abschnitt 4: umgekehrte Abschlusstabelle der Regular Season, der Champion rutscht ans
-  // Ende, alle hinter ihm rücken nach. Teams ohne Playoffs stehen damit nach der Hauptrunde fest.
+  // Zwei Regeln, je Liga in js/leagues.js (draftOrder):
+  //  'reverse-champ-last' (BWP, Regelwerk Abschnitt 4): umgekehrte Abschlusstabelle der Regular Season,
+  //    der Champion rutscht ans Ende, alle hinter ihm rücken nach.
+  //  'maxpf-champ-last' (DOPE, Regeln Part I vom 12.09.2026 + Regelwerk Abschnitt 4): Teams ohne
+  //    Playoffs zuerst, aufsteigend nach Max PF der Regular Season (niedrigster Max PF = 1.01); danach
+  //    die Playoff-Teams außer dem Champion, ebenfalls aufsteigend nach Max PF; Champion pickt zuletzt.
+  //    Max PF = Summe der bestmöglichen Aufstellungen bis zur letzten Hauptrundenwoche (data/max-pf.js,
+  //    stimmt mit Sleepers „Max PF“ überein, geprüft 15.12.2026).
+  // Teams ohne Playoffs stehen damit nach der Hauptrunde fest.
+  const ORDER_RULES = ['reverse-champ-last', 'maxpf-champ-last'];
   function nextDraftOrder(ctx) {
     const { data, ui, league } = ctx;
-    if (league.draftOrder !== 'reverse-champ-last' || !data.WEEKLY_SCORES || !MFHFB.playoffs) return null;
+    const rule = league.draftOrder;
+    if (!ORDER_RULES.includes(rule) || !data.WEEKLY_SCORES || !MFHFB.playoffs) return null;
     const { season, weeks } = ui.seasonWeeks(data.WEEKLY_SCORES);
     if (!season || !weeks.length) return null;
     const po = MFHFB.playoffs.poOf(league, data);
@@ -185,14 +194,32 @@
     const rank = {}; stand.forEach((r, i) => { rank[r.teamId] = i + 1; });
     const champ = B && B.champ ? B.champ.id : null;
     const nP = Math.min(po.teams, stand.length);
-    // Umgekehrte Tabelle, Champion ans Ende, alle anderen rücken nach (Regelwerk Abschnitt 4, Stand 15.12.2026)
-    const rev = stand.slice().reverse().map(r => r.teamId).filter(id => id !== champ);
+    let rev, maxpf = null;
+    if (rule === 'maxpf-champ-last') {
+      const W = ((data.MAX_PF || {}).weeks) || {};
+      maxpf = {};
+      Object.keys(W).filter(w => +w <= regEnd).forEach(w => Object.entries(W[w]).forEach(([id, x]) => { maxpf[id] = (maxpf[id] || 0) + (x.max || 0); }));
+      if (!Object.keys(maxpf).length) return null;
+      const byMax = ids => ids.slice().sort((a, b) => (maxpf[a] || 0) - (maxpf[b] || 0));
+      const ids = stand.map(r => r.teamId);
+      const nonP = byMax(ids.filter(id => rank[id] > nP));
+      const pl = byMax(ids.filter(id => rank[id] <= nP && id !== champ));
+      rev = nonP.concat(pl);
+    } else {
+      // Umgekehrte Tabelle, Champion ans Ende, alle anderen rücken nach (Regelwerk Abschnitt 4, Stand 15.12.2026)
+      rev = stand.slice().reverse().map(r => r.teamId).filter(id => id !== champ);
+    }
     if (champ) rev.push(champ);
+    const fmt = v => ui.num(v, 1);
     const list = rev.map(id => {
       const p = rank[id] <= nP;
-      return { id, fixed: !p || !!champ, why: id === champ ? '🏆 Champion' : `Platz ${rank[id]} · ${p ? 'Playoffs' : 'keine Playoffs'}` };
+      const mp = maxpf ? ` · Max PF ${fmt(maxpf[id] || 0)}` : '';
+      return { id, fixed: !p || !!champ, why: id === champ ? '🏆 Champion' + mp : `Platz ${rank[id]} · ${p ? 'Playoffs' : 'keine Playoffs'}${mp}` };
     });
-    return { season, next: Number(season) + 1, done, list, rank, nP, champ };
+    // Gleicher Max PF (DOPE: Regel noch offen, Regelwerk Abschnitt 9)
+    const ties = [];
+    if (maxpf) for (let i = 1; i < rev.length; i++) { const a = rev[i - 1], b = rev[i]; if (Math.abs((maxpf[a] || 0) - (maxpf[b] || 0)) < 0.005 && (rank[a] <= nP) === (rank[b] <= nP)) ties.push([a, b]); }
+    return { season, next: Number(season) + 1, done, list, rank, nP, champ, rule, regEnd, ties };
   }
 
   function draftOrderHtml(ctx, d, year, rounds) {
@@ -218,9 +245,12 @@
     }).join('');
     const nNon = n - O.nP;
     return `
-      <h2 class="group-title">Draft-Reihenfolge ${year} <span>${O.done ? 'umgekehrte Tabelle nach Woche ' + (MFHFB.playoffs.poOf(ctx.league, data).weekStart - 1) : 'Hauptrunde läuft noch'}</span></h2>
-      <div class="card po-warn"><b>Achtung:</b> Champion rutscht auf den letzten Spot, alle anderen rücken nach. Non-Playoffteams sind allerdings fest.
-        <div class="small muted" style="margin-top:6px">Umgekehrte Abschlusstabelle der Regular Season: Der Letzte pickt zuerst. Steht der Champion fest, rutscht er auf Pick ${n} (in jeder Runde), alle Teams hinter ihm rücken einen Platz nach vorne. Picks 1–${nNon} (Teams ohne Playoffs) ändern sich dadurch nicht. Der Draft ist linear.</div></div>
+      <h2 class="group-title">Draft-Reihenfolge ${year} <span>${!O.done ? 'Hauptrunde läuft noch' : O.rule === 'maxpf-champ-last' ? 'nach Max PF der Regular Season (bis Woche ' + O.regEnd + ')' : 'umgekehrte Tabelle nach Woche ' + O.regEnd}</span></h2>
+      ${O.rule === 'maxpf-champ-last'
+        ? `<div class="card po-warn"><b>Achtung:</b> Champion rutscht auf den letzten Spot, alle Playoff-Teams hinter ihm rücken nach. Non-Playoffteams sind fest.
+        <div class="small muted" style="margin-top:6px">Teams ohne Playoffs picken zuerst, aufsteigend nach Max PF (niedrigster Max PF = 1.01). Danach die Playoff-Teams außer dem Champion, ebenfalls aufsteigend nach Max PF (Picks ${nNon + 1}–${n - 1}). Der Champion pickt in jeder Runde als Letzter (Pick ${n}). Max PF = bestmögliche Aufstellung jeder Woche, über die Regular Season summiert (wie bei Sleeper unter Standings → Details). Der Draft ist linear. Sanktionen aus der Tanking-Regel sind hier nicht eingerechnet.</div>${O.ties.length ? `<div class="small" style="margin-top:6px">⚠️ Gleicher Max PF: ${O.ties.map(([a, b]) => e((tById[a] || {}).name || a) + ' / ' + e((tById[b] || {}).name || b)).join(', ')} – Regel noch offen (Regelwerk Abschnitt 9).</div>` : ''}</div>`
+        : `<div class="card po-warn"><b>Achtung:</b> Champion rutscht auf den letzten Spot, alle anderen rücken nach. Non-Playoffteams sind allerdings fest.
+        <div class="small muted" style="margin-top:6px">Umgekehrte Abschlusstabelle der Regular Season: Der Letzte pickt zuerst. Steht der Champion fest, rutscht er auf Pick ${n} (in jeder Runde), alle Teams hinter ihm rücken einen Platz nach vorne. Picks 1–${nNon} (Teams ohne Playoffs) ändern sich dadurch nicht. Der Draft ist linear.</div></div>`}
       <div class="table-wrap draft-wrap" data-share="Draft-Reihenfolge ${year}"><table class="table compact do-table"><thead><tr><th class="num">#</th><th>Team</th><th></th>${rounds.map(r => `<th>${e(r)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
@@ -273,7 +303,7 @@
   }
 
   const DATA = ['teams', 'draft', 'trades'];
-  const DATA_FUT = DATA.concat(['?weekly-scores', '?schedule', '?league-info', '?playoff-scores', '?sport:matchup-advantage']);
+  const DATA_FUT = DATA.concat(['?weekly-scores', '?schedule', '?league-info', '?playoff-scores', '?sport:matchup-advantage', '?max-pf']);
   MFHFB.pages.register({ id: 'draftboard', section: 'draft', label: 'Draft Board', icon: '📋', applies: { sport: ['nfl'] }, data: DATA, render: draftboard });
   MFHFB.pages.register({ id: 'keepers', section: 'draft', label: 'Keeper', icon: '🔒', applies: { sport: ['nfl'], keepers: [true] }, data: DATA, render: keepersPage });
   MFHFB.pages.register({

@@ -248,6 +248,8 @@ const LEAGUES = [
     accent2: '#f25c8a',
     mode: 'native',           // Cutover 29.09.2026 — Daten + Syncs unter leagues/dope/
     dataBase: 'leagues/dope/data/',
+    // Draft-Reihenfolge (Future Picks): Max PF der Regular Season, Champion zuletzt (Regeln Part I 12.09.2026, Regelwerk Abschnitt 4)
+    draftOrder: 'maxpf-champ-last',
     rookieDraft: { teams: 14, rounds: 4 }, // für 📈 Draft Range (College Scouting)
     // Zusätzliche Countdowns auf der Übersicht (aus LEAGUE_COUNTDOWNS, js/league-config.js)
     countdowns: [{ label: '🏆 Playoffs (Woche 15)', iso: '2026-12-18T02:15:00+01:00' }],
