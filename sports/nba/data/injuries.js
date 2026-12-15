@@ -1,9 +1,8 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-15T01:16:51.212Z",
+  "updated": "2026-12-15T02:01:00.955Z",
   "players": {
-    "Allen Graves": ["TOR","Day-To-Day","GTD","2026-12-14","Head",0,"2026-12-15"],
     "Alperen Sengun": ["HOU","Out","OUT","2026-12-16","Illness",0,"2026-12-15"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -60,7 +59,7 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-16","Groin",0,"2026-12-14"],
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-16","Thumb",0,"2026-12-14"],
     "Leonard Miller": ["CHI","Out","OUT","2026-12-16","Illness",0,"2026-12-14"],
-    "Luka Doncic": ["LAL","Out","OUT","2026-12-16","Calf",0,"2026-12-14"],
+    "Luka Doncic": ["LAL","Out","OUT","2026-12-16","Calf",0,"2026-12-15"],
     "Luke Kennard": ["PHX","Out","OUT","2026-12-16","Back",0,"2026-12-15"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-16","Personal",0,"2026-12-14"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
