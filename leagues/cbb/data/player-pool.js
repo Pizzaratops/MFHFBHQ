@@ -1,7 +1,7 @@
 // ============================================================
 //  CBB_PLAYER_POOL — Spielerpool der Liga (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, Schule, Position, eligiblePos, Status (T = vergeben, FA = frei)]
-//  Stand: 2026-12-15T17:02:40.246Z
+//  Stand: 2026-12-16T22:44:49.480Z
 // ============================================================
 
 const CBB_PLAYER_POOL = [
@@ -826,6 +826,7 @@ const CBB_PLAYER_POOL = [
 ["071bs","Evan Smith","UNC","G","G,Flx","FA"],
 ["06n8d","Evan Stinson","Stan","F","F/C,Flx","FA"],
 ["0713i","Evangelos Zougris","StMar","F","F/C,Flx","T"],
+["064pu","Ezra Ausar","GrCan","F","F/C,Flx","FA"],
 ["0726y","Fabian Flores","DeP","C","F/C,Flx","FA"],
 ["079zv","Faruk Biberovic","Pepp","F","F/C,Flx","FA"],
 ["079r1","Favour Ibe","UVA","C","F/C,Flx","FA"],
@@ -1242,6 +1243,7 @@ const CBB_PLAYER_POOL = [
 ["06yk5","Jerry Easter","Oreg","G","G,Flx","FA"],
 ["06na4","JeShawn Stevenson","N TX","G","G,Flx","T"],
 ["06q58","Jesse McCulloch","MSU","F","F/C,Flx","FA"],
+["065x7","Jevin Muniz","ColSt","G","G,Flx","FA"],
 ["064t9","Jevon Hill","USD","F","F/C,Flx","FA"],
 ["065b0","Jevon Porter","LoyMa","F","F/C,Flx","T"],
 ["07a6r","Jikany Deang","Bois","F","F/C,Flx","FA"],
