@@ -5473,9 +5473,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401921101",
-      line: "College of Biblical Studies Ambassadors @ Rice Owls (12/16 - 12:00 PM EST)",
+      line: "College of Biblical Studies Ambassadors @ Rice Owls (15:16 - 1st)",
       completed: false,
-      statusText: "12/16 - 12:00 PM EST",
+      statusText: "15:16 - 1st",
       away: {
         abbr: "CBS", name: "College of Biblical Studies Ambassadors", score: null,
         players: [
