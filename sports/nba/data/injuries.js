@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T19:24:48.912Z",
+  "updated": "2026-12-16T19:36:02.975Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -11,6 +11,7 @@ const NBA_INJURIES = {
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-18","Foot",0,"2026-12-15"],
+    "Bones Hyland": ["MIN","Day-To-Day","GTD","2026-12-16","Lower Leg",0,"2026-12-16"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Bronny James": ["LAL","Out","OUT","2026-12-18","Illness",0,"2026-12-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
@@ -91,7 +92,7 @@ const NBA_INJURIES = {
     "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-16","Elbow",0,"2026-12-16"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-22","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
-    "Terrence Shannon Jr.": ["MIN","Day-To-Day","OUT","2026-12-18","Wrist",0,"2026-12-15"],
+    "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-18","Wrist",0,"2026-12-16"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-18","Calf",0,"2026-12-16"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
