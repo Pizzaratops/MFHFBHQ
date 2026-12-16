@@ -3016,9 +3016,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910115",
-      line: "San Antonio Spurs @ Cleveland Cavaliers (End of 3rd)",
+      line: "San Antonio Spurs @ Cleveland Cavaliers (2:41 - 4th)",
       completed: false,
-      statusText: "End of 3rd",
+      statusText: "2:41 - 4th",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
