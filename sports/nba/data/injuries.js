@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T16:01:14.538Z",
+  "updated": "2026-12-16T16:17:18.721Z",
   "players": {
     "Alex Sarr": ["WSH","Day-To-Day","GTD","2026-12-16","Foot",0,"2026-12-15"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -103,6 +103,6 @@ const NBA_INJURIES = {
     "Tyrese Haliburton": ["IND","Day-To-Day","GTD","2026-12-16","Calf",0,"2026-12-15"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Out","OUT","2026-12-17","Ankle",0,"2026-12-15"],
-    "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-18","Toe",0,"2026-12-15"]
+    "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-18","Toe",0,"2026-12-16"]
   }
 };
