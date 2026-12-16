@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T17:54:12.704Z",
+  "updated": "2026-12-16T18:01:08.006Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -27,7 +27,7 @@ const NBA_INJURIES = {
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-13"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
-    "Derrick White": ["BOS","Day-To-Day","GTD","2026-12-16","Rest",0,"2026-12-15"],
+    "Derrick White": ["BOS","Out","OUT","2026-12-18","Rest",0,"2026-12-16"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-16","Shoulder",0,"2026-12-15"],
     "Dylan Harper": ["SA","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-16"],
@@ -83,7 +83,6 @@ const NBA_INJURIES = {
     "P.J. Washington": ["DAL","Out","OUT","2026-12-17","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-15"],
     "Paul Reed": ["DET","Out","OUT","2026-12-18","Ankle",0,"2026-12-15"],
-    "Payton Pritchard": ["BOS","Day-To-Day","GTD","2026-12-16","Personal",0,"2026-12-15"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-17","Knee",0,"2026-12-16"],
