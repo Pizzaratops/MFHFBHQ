@@ -76,6 +76,35 @@ function compare(a, b) {
   return { w, l, t };
 }
 
+// Box Scores eines Tages: <prefix><tag>.games.json (nur die letzten ~21 Tage vorhanden) oder — für ältere
+// Tage — die Tages-CSV <prefix><tag>.csv (bleibt dauerhaft liegen). 16.12.2026: Ohne den CSV-Rückgriff
+// wurden alte Wochen nach Ablauf der games.json mit Lücken neu gerechnet (Woche 1 nur 11 Spiele),
+// Bilanz-Abgleich fiel auf 0/14.
+function loadSides(day) {
+  const fj = path.join(BOX, `${CFG.prefix}${day}.games.json`);
+  if (fs.existsSync(fj)) {
+    const out = [];
+    JSON.parse(fs.readFileSync(fj, 'utf8')).games.forEach(g => { out.push(g.away, g.home); });
+    return out;
+  }
+  const fc = path.join(BOX, `${CFG.prefix}${day}.csv`);
+  if (!fs.existsSync(fc)) return null;
+  const lines = fs.readFileSync(fc, 'utf8').split('\n').filter(Boolean);
+  const cells = l => { const o = []; let q = false, c = ''; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(c); c = ''; } else c += ch; } o.push(c); return o; };
+  const h = cells(lines[0]).map(x => x.trim()), ix = n => h.indexOf(n);
+  if (ix('Name') < 0 || ix('Team') < 0) return null;
+  const num = (r, n) => parseFloat(r[ix(n)]) || 0;
+  const bySide = new Map();
+  for (let i = 1; i < lines.length; i++) {
+    const r = cells(lines[i]); const name = (r[ix('Name')] || '').trim(), abbr = (r[ix('Team')] || '').trim();
+    if (!name || !abbr) continue;
+    if (!bySide.has(abbr)) bySide.set(abbr, { abbr, players: [] });
+    bySide.get(abbr).players.push({ name, min: num(r, 'MIN'), pts: num(r, 'PTS'), reb: num(r, 'REB'), ast: num(r, 'AST'), stl: num(r, 'STL'), blk: num(r, 'BLK'),
+      to: num(r, 'TO'), tpm: num(r, '3PM'), fgm: num(r, 'FGM'), fga: num(r, 'FGA'), ftm: num(r, 'FTM'), fta: num(r, 'FTA') });
+  }
+  return [...bySide.values()];
+}
+
 async function main() {
   const TEAMS = load(`${DATA}/teams-rosters.js`, 'TEAMS');
   const SCH = load(`${DATA}/fantasy-schedule.js`, CFG.schedule);
@@ -117,20 +146,22 @@ async function main() {
     // Wochen der letzten 18 Tage immer neu rechnen (Box Scores liegen 21 Tage vor; Nachträge,
     // verspätete Spiele und neue Namens-Zuordnungen landen so auch in abgeschlossenen Wochen)
     const settled = w.days[w.days.length - 1] < addDay(today, -18);
-    if (done && settled && oldHasGames && OLD.complete && OLD.complete.includes(w.n)) { periods[w.n] = OLD.periods[w.n]; matchups[w.n] = OLD.matchups[w.n]; continue; }
+    // Alten Stand nur übernehmen, wenn er den Fantrax-Abgleich bestanden hat (sonst alles neu rechnen)
+    const oldOk = OLD && typeof OLD.check === 'string' && /^(\d+)\/\1$/.test(OLD.check);
+    if (done && settled && oldOk && oldHasGames && OLD.complete && OLD.complete.includes(w.n)) { periods[w.n] = OLD.periods[w.n]; matchups[w.n] = OLD.matchups[w.n]; continue; }
     const tot = {};
     TEAMS.forEach(t => { tot[t.id] = zero(); });
     for (const day of w.days) {
       if (day > today) break;
-      const f = path.join(BOX, `${CFG.prefix}${day}.games.json`);
-      if (!fs.existsSync(f)) continue;
+      const sides = loadSides(day);
+      if (!sides) continue;
       const box = new Map(), played = new Set();
       const dup = new Set();
       const bySchool = new Map(); // Team-Kürzel → [[key, p]] (College: Fantrax- und ESPN-Kürzel sind gleich)
-      JSON.parse(fs.readFileSync(f, 'utf8')).games.forEach(g => [g.away, g.home].forEach(side => {
+      sides.forEach(side => {
         if ((side.players || []).length) played.add(canon(side.abbr));
         (side.players || []).forEach(p => { const k = key(p.name); if (box.has(k)) dup.add(k); box.set(k, p); const sc = canon(side.abbr); if (!bySchool.has(sc)) bySchool.set(sc, []); bySchool.get(sc).push([k, p]); });
-      }));
+      });
       dup.forEach(k => box.delete(k)); // gleicher Name zweimal am selben Tag (College) → nicht raten
       // Ersatz-Index für Kurzformen (Will ↔ William, Matt ↔ Matthew …): Nachname + gleiche ersten 3 Buchstaben
       const byLast = new Map();
