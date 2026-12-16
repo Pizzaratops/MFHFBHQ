@@ -82,12 +82,15 @@ function compare(a, b) {
 // Bilanz-Abgleich fiel auf 0/14.
 function loadSides(day) {
   const fj = path.join(BOX, `${CFG.prefix}${day}.games.json`);
-  if (fs.existsSync(fj)) {
+  const fc = path.join(BOX, `${CFG.prefix}${day}.csv`);
+  // College: CSV zuerst — gleiche Spielerzeilen wie games.json, aber Schulkürzel in Fantrax-Schreibweise
+  // (games.json hat ESPN-Kürzel wie „SF“ statt „USF“ → Nachnamen-Rückgriff im selben Team griff nicht,
+  // z. B. Ismalia/Ismaila Diagne, Jacob/Jake Ensminger). NBA bleibt bei games.json.
+  if (fs.existsSync(fj) && !(LKEY === 'cbb' && fs.existsSync(fc))) {
     const out = [];
     JSON.parse(fs.readFileSync(fj, 'utf8')).games.forEach(g => { out.push(g.away, g.home); });
     return out;
   }
-  const fc = path.join(BOX, `${CFG.prefix}${day}.csv`);
   if (!fs.existsSync(fc)) return null;
   const lines = fs.readFileSync(fc, 'utf8').split('\n').filter(Boolean);
   const cells = l => { const o = []; let q = false, c = ''; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(c); c = ''; } else c += ch; } o.push(c); return o; };
