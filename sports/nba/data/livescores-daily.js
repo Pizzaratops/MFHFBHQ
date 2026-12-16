@@ -8733,7 +8733,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-15": {
-      games: ["San Antonio Spurs 117 @ Cleveland Cavaliers 113 (Final)","Denver Nuggets @ Portland Trail Blazers (58.2 - 3rd)"],
+      games: ["San Antonio Spurs 117 @ Cleveland Cavaliers 113 (Final)","Denver Nuggets @ Portland Trail Blazers (24.3 - 3rd)"],
       leagueAvg: { fg: 46.1, ft: 78.5 },
       players: [
         { rank: 1, name: "Victor Wembanyama", team: "SA", min: 31, pts: 39, reb: 12, ast: 1, stl: 2, blk: 0, to: 1, tpm: 2, fgPct: 51.9, ftPct: 90, composite: 8.71, zScores: { pts: 2.859, reb: 2.345, ast: -0.487, stl: 1.095, blk: -0.655, tpm: 0.637, fgImpact: 1.436, ftImpact: 1.337, to: 0.136 } },
