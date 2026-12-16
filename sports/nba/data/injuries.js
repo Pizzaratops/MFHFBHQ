@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T19:36:02.975Z",
+  "updated": "2026-12-16T21:54:42.016Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -85,11 +85,12 @@ const NBA_INJURIES = {
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-15"],
     "Paul Reed": ["DET","Out","OUT","2026-12-18","Ankle",0,"2026-12-15"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
+    "Quinten Post": ["MEM","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-16"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Sergio de Larrea": ["DAL","Out","OUT","2026-12-17","Knee",0,"2026-12-16"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-21","Thumb",0,"2026-12-02"],
-    "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-16","Elbow",0,"2026-12-16"],
+    "Stephen Curry": ["GS","Out","OUT","2026-12-18","Elbow",0,"2026-12-16"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-22","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-18","Wrist",0,"2026-12-16"],
