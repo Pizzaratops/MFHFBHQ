@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-16T20:04:15.311Z",
+  "generatedAt": "2026-12-16T22:03:32.287Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -67,7 +67,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": false,
-          "status": "O",
+          "status": "IR",
           "flag": false,
           "lastGamePoints": 8.7,
           "last3AvgPoints": 5.3,
@@ -299,7 +299,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": false,
-          "status": "O",
+          "status": "IR",
           "flag": false,
           "lastGamePoints": 12.7,
           "last3AvgPoints": 8.5,
@@ -454,7 +454,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "GB",
           "isStarter": true,
-          "status": "O",
+          "status": "IR",
           "flag": true,
           "lastGamePoints": 8.7,
           "last3AvgPoints": 5.3,
@@ -520,7 +520,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "TEN",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 24.8,
           "last3AvgPoints": 16.9,
@@ -900,7 +900,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.5,
           "last3AvgPoints": 7.5,
-          "projPoints": 12.8
+          "projPoints": 12.7
         },
         {
           "name": "Brian Robinson Jr.",
@@ -1011,7 +1011,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.1,
           "last3AvgPoints": 17.9,
-          "projPoints": 18.6
+          "projPoints": 18.5
         },
         {
           "name": "Brock Bowers",
@@ -1496,7 +1496,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.3,
           "last3AvgPoints": 4,
-          "projPoints": 6.3
+          "projPoints": 6.2
         },
         {
           "name": "Tutu Atwell",
@@ -2996,7 +2996,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "CLE",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 22.5,
           "last3AvgPoints": 18.5,
@@ -3440,7 +3440,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "DAL",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 13.6,
@@ -3909,7 +3909,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.1,
           "last3AvgPoints": 17.9,
-          "projPoints": 18.6
+          "projPoints": 18.5
         },
         {
           "name": "Ladd McConkey",
