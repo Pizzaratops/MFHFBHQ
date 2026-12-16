@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T18:01:08.006Z",
+  "updated": "2026-12-16T18:19:58.225Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -25,7 +25,6 @@ const NBA_INJURIES = {
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-23","Groin",0,"2026-12-15"],
     "Day'Ron Sharpe": ["BKN","Day-To-Day","GTD","2026-12-16","Knee",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
-    "Dean Wade": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-13"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Derrick White": ["BOS","Out","OUT","2026-12-18","Rest",0,"2026-12-16"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
@@ -35,6 +34,7 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Hartenstein": ["OKC","Day-To-Day","GTD","2026-12-16","Back",0,"2026-12-15"],
+    "Isaiah Joe": ["DET","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-16"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-18","Ankle",0,"2026-12-15"],
     "Jalen Duren": ["DET","Out","GTD","2026-12-16","Ankle",0,"2026-12-15"],
@@ -43,7 +43,7 @@ const NBA_INJURIES = {
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Javonte Green": ["DET","Out","OUT","2026-12-18","Groin",0,"2026-12-15"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
-    "Jaylen Brown": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-14"],
+    "Jaylen Brown": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-16"],
     "Jaylen Clark": ["MIN","Out","GTD","2026-12-16","Hamstring",0,"2026-12-15"],
     "Jett Howard": ["DAL","Out","OUT","2026-12-17","Knee",0,"2026-12-16"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
