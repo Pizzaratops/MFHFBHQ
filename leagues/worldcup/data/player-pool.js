@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-15T17:03:04.704Z
+//  Stand: 2026-12-16T22:52:53.532Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -241,7 +241,7 @@ const WC_PLAYER_POOL = [
 ["06v5a","Collin Murray-Boyles","TOR","PF","PF,C,F,Flx","T"],
 ["04qrm","Collin Sexton","LAL","SG","PG,SG,G,Flx","FA"],
 ["06v5l","Cooper Flagg","DAL","SF","PG,SG,G,SF,F,Flx","T"],
-["05uip","Corey Kispert","ATL","SF","SG,G,SF,PF,F,Flx","FA"],
+["05uip","Corey Kispert","ATL","SF","SG,G,SF,PF,F,Flx","T"],
 ["06pvt","Cormac Ryan","MIL","SG","SG,G,Flx","FA"],
 ["027pf","Cory Joseph","(N/A)","PG","PG,G,Flx","FA"],
 ["06cp4","Craig Porter","CLE","PG","PG,G,Flx","FA"],
@@ -742,7 +742,7 @@ const WC_PLAYER_POOL = [
 ["06235","Kenneth Lofton","(N/A)","PF","PF,F,Flx","FA"],
 ["059cn","Kenny Wooten","(N/A)","PF","PF,F,Flx","FA"],
 ["04t8w","Kenrich Williams","OKC","PF","PF,F,Flx","FA"],
-["031lv","Kentavious Caldwell-Pope","PHI","SG","SG,G,SF,F,Flx","FA"],
+["031lv","Kentavious Caldwell-Pope","PHI","SG","SG,G,SF,F,Flx","T"],
 ["05qym","Kenyon Martin","(N/A)","SF","SF,F,Flx","FA"],
 ["0623m","Keon Ellis","BKN","SG","PG,SG,G,Flx","FA"],
 ["05uiv","Keon Johnson","(N/A)","SG","PG,SG,G,Flx","FA"],
@@ -813,7 +813,7 @@ const WC_PLAYER_POOL = [
 ["03r7l","Larry Nance","IND","PF","PF,C,F,Flx","FA"],
 ["07atk","Latrell Wrightsell","(N/A)","G","PG,SG,G,Flx","FA"],
 ["04azw","Lauri Markkanen","UTA","PF","SF,PF,F,Flx","T"],
-["07232","Lawson Lovering","MEM","C","C,Flx","FA"],
+["07232","Lawson Lovering","(N/A)","C","C,Flx","FA"],
 ["06dob","Leaky Black","SAC","SF","SF,F,Flx","FA"],
 ["05qsw","Leandro Bolmaro","(N/A)","SG","SG,G,Flx","FA"],
 ["0011e","LeBron James","PHI","SF","SF,PF,F,Flx","T"],
