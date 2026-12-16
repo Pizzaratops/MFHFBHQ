@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T22:36:36.721Z",
+  "updated": "2026-12-16T23:00:59.920Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -21,7 +21,7 @@ const NBA_INJURIES = {
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
     "Collin Gillespie": ["PHX","Out","OUT","2026-12-18","Ankle",0,"2026-12-15"],
-    "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-16","Lower Leg",0,"2026-12-15"],
+    "Collin Murray-Boyles": ["TOR","Out","OUT","2026-12-18","Lower Leg",0,"2026-12-16"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-23","Groin",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
@@ -69,7 +69,7 @@ const NBA_INJURIES = {
     "Labaron Philon Jr.": ["PHI","Day-To-Day","GTD","2026-12-17","Illness",0,"2026-12-16"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-16","Calf",0,"2026-12-15"],
-    "Luke Kennard": ["PHX","Out","GTD","2026-12-16","Back",0,"2026-12-16"],
+    "Luke Kennard": ["PHX","Out","OUT","2026-12-18","Back",0,"2026-12-16"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-18","Personal",0,"2026-12-16"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","OUT","2026-12-18","Groin",0,"2026-12-15"],
