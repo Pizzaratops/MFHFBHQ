@@ -67,9 +67,10 @@ jobs:
 
       - name: Fantrax (Teams, Kader, Spielplan, Standings)
         id: fantrax
-        # PAUSIERT seit 15.12.2026: Fantrax' fxea-API verlangt jetzt einen API-Key (beim Support
-        # beantragt). Wenn Secret FANTRAX_API_KEY da ist: Scripts umbauen, dann diese if-Zeile löschen.
-        if: ${{ false }}
+        # Seit 15.12.2026 verlangt Fantrax' fxea-API einen Key (gilt nur für Dizzle CBB Dynasty).
+        # Secret FANTRAX_API_KEY legt Beyaz selbst an; ohne Secret überspringt das Script den Abruf.
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
         continue-on-error: true
         run: node leagues/cbb/scripts/sync-fantrax.js
 
@@ -159,6 +160,8 @@ jobs:
       - name: Wochen-Kategorien (Fantrax-Aufstellung × College-Box-Scores)
         id: weekstats
         continue-on-error: true
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
         run: node scripts/fantrax-week-stats.js --league=cbb
 
       - name: Commit & Push falls geändert

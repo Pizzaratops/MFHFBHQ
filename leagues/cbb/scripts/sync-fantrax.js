@@ -23,6 +23,13 @@ const path = require('path');
 
 const LEAGUE_ID = 'z8gwfku2mpmwh0xe';
 const BASE = 'https://www.fantrax.com/fxea/general';
+
+// Seit 15.12.2026 verlangt Fantrax einen API-Key (Parameter apiKey, siehe fantrax.com/developer).
+// Key kommt aus dem GitHub-Secret FANTRAX_API_KEY, steht nie im Code und nie in Fehlermeldungen.
+const FANTRAX_API_KEY = process.env.FANTRAX_API_KEY || '';
+if (!FANTRAX_API_KEY) { console.log('FANTRAX_API_KEY fehlt (GitHub-Secret) – Fantrax-Abruf übersprungen, alter Stand bleibt.'); process.exit(0); }
+const withKey = u => u + (u.includes('?') ? '&' : '?') + 'apiKey=' + encodeURIComponent(FANTRAX_API_KEY);
+const FX_UA = 'mfhfb-hq-bot (privater Liga-Hub, github.com/Pizzaratops/MFHFBHQ)';
 const OUT = path.join(__dirname, '..', 'data');
 
 // Fantrax-Team-ID → feste interne ID, Owner (= Name in der NIL-Auktion), Farben
@@ -45,7 +52,7 @@ const TEAM_META = {
 const STATUS = { ACTIVE: 'A', RESERVE: 'R', INJURED_RESERVE: 'IR' };
 
 async function getJson(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': 'mfhfb-hq-bot', Accept: 'application/json' } });
+  const res = await fetch(withKey(url), { headers: { 'User-Agent': FX_UA, Accept: 'application/json' } });
   if (!res.ok) throw new Error(`HTTP ${res.status} für ${url.replace(BASE, '')}`);
   return res.json();
 }
