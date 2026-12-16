@@ -67,7 +67,7 @@ const DYNASTY_LIVE = [
   { name: "Miles Bridges", baseRank: 120, liveRank: 104, delta: 16, games: 25, expRank: 104, seasonRank: 41, shift: 0.14, source: "season" },
   { name: "Devin Vassell", baseRank: 122, liveRank: 109, delta: 13, games: 26, expRank: 120, seasonRank: 59, shift: 0.11, source: "season" },
   { name: "Rudy Gobert", baseRank: 123, liveRank: 147, delta: -24, games: 25, expRank: 88, seasonRank: 266, shift: -0.18, source: "season" },
-  { name: "Aday Mara", baseRank: 126, liveRank: 106, delta: 20, games: 20, expRank: 272, seasonRank: 123, shift: 0.17, source: "season" },
+  { name: "Aday Mara", baseRank: 126, liveRank: 106, delta: 20, games: 20, expRank: 272, seasonRank: 122, shift: 0.17, source: "season" },
   { name: "Ayo Dosunmu", baseRank: 133, liveRank: 114, delta: 19, games: 27, expRank: 103, seasonRank: 38, shift: 0.15, source: "season" },
   { name: "Christian Braun", baseRank: 142, liveRank: 126, delta: 16, games: 23, expRank: 94, seasonRank: 48, shift: 0.12, source: "season" },
   { name: "Moussa Diabaté", baseRank: 147, liveRank: 115, delta: 32, games: 21, expRank: 136, seasonRank: 31, shift: 0.25, source: "season" },
