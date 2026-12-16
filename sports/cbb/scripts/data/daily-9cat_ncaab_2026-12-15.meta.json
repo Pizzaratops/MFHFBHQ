@@ -2,7 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-15",
   "games": [
-    "Austin Peay Governors @ Seattle U Redhawks (0:52 - 2nd)",
     "Campbell Fighting Camels 69 @ Duke Blue Devils 80 (Final)",
     "Delaware State Hornets 54 @ UConn Huskies 97 (Final)",
     "Incarnate Word Cardinals 35 @ Texas Tech Red Raiders 79 (Final)",
@@ -30,10 +29,11 @@
     "Clemson Tigers 66 @ South Carolina Gamecocks 57 (Final)",
     "Pacific Tigers 52 @ New Mexico State Aggies 55 (Final)",
     "Cal Poly Mustangs 79 @ Colorado Buffaloes 99 (Final)",
-    "Gardner-Webb Runnin' Bulldogs 61 @ Wake Forest Demon Deacons 96 (Final)"
+    "Gardner-Webb Runnin' Bulldogs 61 @ Wake Forest Demon Deacons 96 (Final)",
+    "Austin Peay Governors 61 @ Seattle U Redhawks 81 (Final)"
   ],
   "leagueAvg": {
-    "fg": 49.4,
-    "ft": 70.3
+    "fg": 49.3,
+    "ft": 70.2
   }
 }
