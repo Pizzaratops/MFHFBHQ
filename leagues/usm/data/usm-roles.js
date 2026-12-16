@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-15T12:36:20.540Z",
+ "updated": "2026-12-16T04:51:07.106Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -53,7 +53,7 @@ const USM_ROLES = {
     "without": {
      "g": 22,
      "min": 19.8,
-     "fpg": 19
+     "fpg": 19.1
     }
    },
    {
@@ -64,7 +64,7 @@ const USM_ROLES = {
     "with": {
      "g": 22,
      "min": 15.9,
-     "fpg": 14.6
+     "fpg": 14.7
     },
     "without": {
      "g": 5,
@@ -98,7 +98,7 @@ const USM_ROLES = {
     "with": {
      "g": 22,
      "min": 19.3,
-     "fpg": 11.3
+     "fpg": 11.2
     },
     "without": {
      "g": 5,
@@ -391,24 +391,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Kingston Flemings": [
-   {
-    "mate": "CJ McCollum",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-19",
-    "with": {
-     "g": 12,
-     "min": 21.5,
-     "fpg": 12.4
-    },
-    "without": {
-     "g": 9,
-     "min": 28.6,
-     "fpg": 16.2
-    }
-   }
-  ],
   "Alex Caruso": [
    {
     "mate": "Jalen Williams",
@@ -603,7 +585,7 @@ const USM_ROLES = {
     "without": {
      "g": 6,
      "min": 29.7,
-     "fpg": 26.8
+     "fpg": 27.2
     }
    }
   ],
@@ -621,7 +603,7 @@ const USM_ROLES = {
     "without": {
      "g": 6,
      "min": 21.2,
-     "fpg": 13
+     "fpg": 12.7
     }
    }
   ],
@@ -639,7 +621,7 @@ const USM_ROLES = {
     "without": {
      "g": 10,
      "min": 27.8,
-     "fpg": 25.3
+     "fpg": 25.1
     }
    }
   ],
@@ -657,7 +639,7 @@ const USM_ROLES = {
     "without": {
      "g": 10,
      "min": 27,
-     "fpg": 15.9
+     "fpg": 16.1
     }
    },
    {
@@ -673,7 +655,7 @@ const USM_ROLES = {
     "without": {
      "g": 4,
      "min": 30.8,
-     "fpg": 16.9
+     "fpg": 17.4
     }
    }
   ],
@@ -726,96 +708,6 @@ const USM_ROLES = {
      "g": 4,
      "min": 4.3,
      "fpg": 1.4
-    }
-   }
-  ],
-  "Wendell Carter Jr.": [
-   {
-    "mate": "Paolo Banchero",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-16",
-    "with": {
-     "g": 20,
-     "min": 32.5,
-     "fpg": 22
-    },
-    "without": {
-     "g": 4,
-     "min": 28.8,
-     "fpg": 18.1
-    }
-   }
-  ],
-  "Jase Richardson": [
-   {
-    "mate": "Paolo Banchero",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-16",
-    "with": {
-     "g": 14,
-     "min": 17.8,
-     "fpg": 8.2
-    },
-    "without": {
-     "g": 3,
-     "min": 2.3,
-     "fpg": 3.2
-    }
-   }
-  ],
-  "Goga Bitadze": [
-   {
-    "mate": "Paolo Banchero",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-16",
-    "with": {
-     "g": 18,
-     "min": 15.2,
-     "fpg": 10.8
-    },
-    "without": {
-     "g": 4,
-     "min": 27.8,
-     "fpg": 20.4
-    }
-   }
-  ],
-  "Jamal Cain": [
-   {
-    "mate": "Paolo Banchero",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-16",
-    "with": {
-     "g": 16,
-     "min": 14.6,
-     "fpg": 5.2
-    },
-    "without": {
-     "g": 3,
-     "min": 2.3,
-     "fpg": 1.2
-    }
-   }
-  ],
-  "Jevon Carter": [
-   {
-    "mate": "Paolo Banchero",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-16",
-    "with": {
-     "g": 15,
-     "min": 14.9,
-     "fpg": 8.8
-    },
-    "without": {
-     "g": 4,
-     "min": 6.3,
-     "fpg": 3.6
     }
    }
   ],
@@ -880,9 +772,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 19,
-     "min": 27.2,
-     "fpg": 21.7
+     "g": 20,
+     "min": 27.4,
+     "fpg": 21.9
     },
     "without": {
      "g": 3,
