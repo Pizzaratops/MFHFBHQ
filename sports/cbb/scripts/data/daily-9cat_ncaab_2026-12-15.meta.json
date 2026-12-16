@@ -1,0 +1,39 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-15",
+  "games": [
+    "Incarnate Word Cardinals @ Texas Tech Red Raiders (2:53 - 2nd)",
+    "Weber State Wildcats @ BYU Cougars (12:46 - 1st)",
+    "North Carolina Tar Heels @ NC State Wolfpack (0:05 - 2nd)",
+    "Our Lady of the Lake Saints 55 @ UTSA Roadrunners 85 (Final)",
+    "Mississippi Valley State Delta Devils 47 @ Mississippi State Bulldogs 85 (Final)",
+    "Drake Bulldogs @ Evansville Purple Aces (12:51 - 2nd)",
+    "Jackson State Tigers @ Tulsa Golden Hurricane (15:23 - 2nd)",
+    "Auburn Tigers @ Middle Tennessee Blue Raiders (12:34 - 2nd)",
+    "UC San Diego Tritons @ St. Thomas Tommies (15:33 - 2nd)",
+    "Morgan State Bears @ Maryland Terrapins (15:28 - 2nd)",
+    "Florida A&M Rattlers @ Saint Louis Billikens (15:44 - 2nd)",
+    "Mount St. Mary's Mountaineers @ Creighton Bluejays (13:03 - 2nd)",
+    "Mercer Bears @ New Mexico Lobos (13:13 - 1st)",
+    "Clemson Tigers @ South Carolina Gamecocks (12:10 - 1st)",
+    "Pacific Tigers @ New Mexico State Aggies (12:02 - 1st)",
+    "Cal Poly Mustangs @ Colorado Buffaloes (12:03 - 1st)",
+    "Gardner-Webb Runnin' Bulldogs @ Wake Forest Demon Deacons (12:45 - 1st)",
+    "Campbell Fighting Camels 69 @ Duke Blue Devils 80 (Final)",
+    "Delaware State Hornets 54 @ UConn Huskies 97 (Final)",
+    "Youngstown State Penguins 64 @ Ole Miss Rebels 94 (Final)",
+    "Stony Brook Seawolves 76 @ Ohio State Buckeyes 99 (Final)",
+    "Indiana State Sycamores 64 @ UIC Flames 79 (Final)",
+    "Iona Gaels 71 @ Charlotte 49ers 84 (Final)",
+    "Delaware Blue Hens 71 @ Duquesne Dukes 68 (Final)",
+    "UNC Greensboro Spartans 61 @ Seton Hall Pirates 76 (Final)",
+    "Central Connecticut Blue Devils 38 @ VCU Rams 67 (Final)",
+    "UT Rio Grande Valley Vaqueros 55 @ Dayton Flyers 67 (Final)",
+    "Drexel Dragons 67 @ Pittsburgh Panthers 93 (Final)",
+    "Austin Peay Governors @ Seattle U Redhawks (12/15 - 10:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 50.5,
+    "ft": 69.1
+  }
+}
