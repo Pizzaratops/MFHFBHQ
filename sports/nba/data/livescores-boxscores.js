@@ -2761,9 +2761,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910116",
-      line: "Denver Nuggets @ Portland Trail Blazers (Halftime)",
+      line: "Denver Nuggets @ Portland Trail Blazers (4:37 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "4:37 - 3rd",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
