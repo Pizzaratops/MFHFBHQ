@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T15:55:28.761Z",
+  "updated": "2026-12-16T16:01:14.538Z",
   "players": {
     "Alex Sarr": ["WSH","Day-To-Day","GTD","2026-12-16","Foot",0,"2026-12-15"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -76,7 +76,7 @@ const NBA_INJURIES = {
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-18","Calf",0,"2026-12-15"],
     "Moritz Wagner": ["BKN","Out","OUT","2026-12-18","Knee",0,"2026-12-09"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
-    "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-11"],
+    "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-16"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Nate Ament": ["MIL","Day-To-Day","GTD","2026-12-16","Back",0,"2026-12-15"],
