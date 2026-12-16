@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T23:11:20.838Z",
+  "updated": "2026-12-16T23:24:07.145Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -35,14 +35,13 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Hartenstein": ["OKC","Day-To-Day","GTD","2026-12-16","Back",0,"2026-12-15"],
-    "Isaiah Joe": ["DET","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-16"],
+    "Isaiah Joe": ["DET","Out","OUT","2026-12-18","Illness",0,"2026-12-16"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-18","Ankle",0,"2026-12-15"],
-    "Jalen Duren": ["DET","Out","GTD","2026-12-16","Ankle",0,"2026-12-15"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
-    "Jamison Battle": ["TOR","Day-To-Day","GTD","2026-12-16","Back",0,"2026-12-16"],
+    "Jamison Battle": ["TOR","Out","OUT","2026-12-18","Back",0,"2026-12-16"],
     "Javonte Green": ["DET","Out","OUT","2026-12-18","Groin",0,"2026-12-15"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jaylen Brown": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-16"],
@@ -82,7 +81,7 @@ const NBA_INJURIES = {
     "Nate Ament": ["MIL","Out","OUT","2026-12-18","Back",0,"2026-12-16"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
-    "P.J. Washington": ["DAL","Out","OUT","2026-12-17","Finger",0,"2026-12-16"],
+    "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-15"],
     "Paul Reed": ["DET","Out","OUT","2026-12-18","Ankle",0,"2026-12-15"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
