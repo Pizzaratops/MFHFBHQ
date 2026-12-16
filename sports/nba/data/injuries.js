@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T00:01:09.439Z",
+  "updated": "2026-12-16T01:01:03.998Z",
   "players": {
     "Alex Sarr": ["WSH","Day-To-Day","GTD","2026-12-16","Foot",0,"2026-12-15"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -23,6 +23,7 @@ const NBA_INJURIES = {
     "Collin Murray-Boyles": ["TOR","Day-To-Day","GTD","2026-12-16","Lower Leg",0,"2026-12-15"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-23","Groin",0,"2026-12-15"],
+    "Day'Ron Sharpe": ["BKN","Day-To-Day","GTD","2026-12-16","Knee",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-13"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
@@ -30,7 +31,6 @@ const NBA_INJURIES = {
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-16","Shoulder",0,"2026-12-15"],
     "Dylan Harper": ["SA","Out","OUT","2026-12-16","Ankle",0,"2026-12-15"],
-    "Evan Mobley": ["CLE","Day-To-Day","GTD","2026-12-15","Illness",0,"2026-12-15"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
@@ -68,7 +68,7 @@ const NBA_INJURIES = {
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-15","Toe",0,"2026-12-15"],
     "Leonard Miller": ["CHI","Out","GTD","2026-12-16","Illness",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-16","Calf",0,"2026-12-15"],
-    "Luke Kennard": ["PHX","Out","GTD","2026-12-16","Back",0,"2026-12-15"],
+    "Luke Kennard": ["PHX","Out","GTD","2026-12-16","Back",0,"2026-12-16"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-16","Personal",0,"2026-12-14"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","OUT","2026-12-18","Groin",0,"2026-12-15"],
