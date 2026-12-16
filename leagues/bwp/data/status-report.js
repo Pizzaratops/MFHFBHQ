@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-16T12:03:30.457Z",
+  "generatedAt": "2026-12-16T14:03:31.015Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -3261,7 +3261,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "TB",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 9.8,
           "last3AvgPoints": 20.1,
