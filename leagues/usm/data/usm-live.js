@@ -1,9 +1,9 @@
 // US-Manager (basketball.de) — tägliche Übersicht, erzeugt von leagues/usm/scripts/sync-usm.js
 // (GitHub Action usm-sync.yml, täglich 12:30 Berlin nach dem FP-Update von basketball.de). Nicht von Hand bearbeiten.
 const USM_LIVE = {
- "updated": "2026-12-15T12:36:18.305Z",
- "date": "2026-12-15",
- "gameday": "2026-12-14",
+ "updated": "2026-12-16T20:02:00.867Z",
+ "date": "2026-12-16",
+ "gameday": "2026-12-15",
  "team": {
   "name": "Kenora Hoops",
   "manager": "MFHFB",
@@ -12,15 +12,15 @@ const USM_LIVE = {
   "value": 103.61
  },
  "me": {
-  "rank": 61,
-  "diff": -2,
+  "rank": 67,
+  "diff": -6,
   "team": "Kenora Hoops",
   "mgr": "MFHFB",
   "pts": 7286.5,
-  "day": 225,
+  "day": 0,
   "avg": 20.88,
   "premium": 0,
-  "dayRank": 316
+  "dayRank": 1036
  },
  "managers": 1279,
  "players": [
@@ -34,8 +34,8 @@ const USM_LIVE = {
    "last": 39.5,
    "fp": 639.5,
    "fpg": 26.65,
-   "today": 39.5,
-   "played": 1
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "G",
@@ -60,8 +60,8 @@ const USM_LIVE = {
    "last": 27,
    "fp": 459.5,
    "fpg": 17.02,
-   "today": 27,
-   "played": 1
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "G",
@@ -86,8 +86,8 @@ const USM_LIVE = {
    "last": 24,
    "fp": 202.5,
    "fpg": 10.66,
-   "today": 34.5,
-   "played": 2
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "G",
@@ -99,8 +99,8 @@ const USM_LIVE = {
    "last": 23,
    "fp": 619,
    "fpg": 24.76,
-   "today": 23,
-   "played": 1
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "F",
@@ -112,8 +112,8 @@ const USM_LIVE = {
    "last": 18.5,
    "fp": 608.5,
    "fpg": 24.34,
-   "today": 18.5,
-   "played": 1
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "F",
@@ -138,8 +138,8 @@ const USM_LIVE = {
    "last": 32.5,
    "fp": 635.5,
    "fpg": 24.44,
-   "today": 32.5,
-   "played": 1
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "F",
@@ -151,8 +151,8 @@ const USM_LIVE = {
    "last": 18,
    "fp": 607.5,
    "fpg": 24.3,
-   "today": 41,
-   "played": 2
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "F",
@@ -164,8 +164,8 @@ const USM_LIVE = {
    "last": 38.5,
    "fp": 690,
    "fpg": 36.32,
-   "today": 76.5,
-   "played": 2
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "C",
@@ -177,8 +177,8 @@ const USM_LIVE = {
    "last": 8.5,
    "fp": 208,
    "fpg": 13.87,
-   "today": 30,
-   "played": 2
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "C",
@@ -190,8 +190,8 @@ const USM_LIVE = {
    "last": 20,
    "fp": 523.5,
    "fpg": 20.94,
-   "today": 45.5,
-   "played": 2
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "C",
@@ -203,8 +203,8 @@ const USM_LIVE = {
    "last": 0.5,
    "fp": 334.5,
    "fpg": 13.38,
-   "today": 0.5,
-   "played": 1
+   "today": 0,
+   "played": 0
   },
   {
    "pos": "C",
@@ -216,8 +216,8 @@ const USM_LIVE = {
    "last": 14.5,
    "fp": 487,
    "fpg": 18.04,
-   "today": 14.5,
-   "played": 1
+   "today": 0,
+   "played": 0
   }
  ],
  "sold": [],
@@ -225,435 +225,435 @@ const USM_LIVE = {
   {
    "rank": 1,
    "diff": 2,
-   "team": "MortyJerks",
-   "mgr": "MortyJerks",
-   "pts": 7834.5,
-   "day": 280,
-   "avg": 21.46,
+   "team": "SuperTrooper",
+   "mgr": "Super Trooper",
+   "pts": 7885.5,
+   "day": 91.5,
+   "avg": 21.49,
    "premium": 0,
-   "dayRank": 57
+   "dayRank": 197
   },
   {
    "rank": 2,
-   "diff": 0,
+   "diff": -1,
+   "team": "MortyJerks",
+   "mgr": "MortyJerks",
+   "pts": 7871,
+   "day": 36.5,
+   "avg": 21.51,
+   "premium": 0,
+   "dayRank": 513
+  },
+  {
+   "rank": 3,
+   "diff": -1,
    "team": "BW_Allstars",
    "mgr": "bawa2k",
    "pts": 7811.5,
    "day": 220.5,
    "avg": 21.17,
    "premium": 0,
-   "dayRank": 354
-  },
-  {
-   "rank": 3,
-   "diff": -2,
-   "team": "SuperTrooper",
-   "mgr": "Super Trooper",
-   "pts": 7794,
-   "day": 196,
-   "avg": 21.41,
-   "premium": 0,
-   "dayRank": 575
+   "dayRank": 66
   },
   {
    "rank": 4,
-   "diff": 0,
-   "team": "FStoffers",
-   "mgr": "FStoffers",
-   "pts": 7775.5,
-   "day": 268,
-   "avg": 20.96,
-   "premium": 1,
-   "dayRank": 99
-  },
-  {
-   "rank": 5,
    "diff": 1,
    "team": "Seestadt Sugar Pimps",
    "mgr": "The Big Jak",
-   "pts": 7726.5,
-   "day": 245.5,
-   "avg": 21.76,
+   "pts": 7786,
+   "day": 59.5,
+   "avg": 21.81,
    "premium": 1,
-   "dayRank": 178
+   "dayRank": 281
+  },
+  {
+   "rank": 5,
+   "diff": -1,
+   "team": "FStoffers",
+   "mgr": "FStoffers",
+   "pts": 7785,
+   "day": 9.5,
+   "avg": 20.93,
+   "premium": 1,
+   "dayRank": 912
   },
   {
    "rank": 6,
-   "diff": -1,
+   "diff": 0,
    "team": "Mazulla Aleikum",
    "mgr": "Dirt Luhpinski",
-   "pts": 7700.5,
-   "day": 199.5,
-   "avg": 21.16,
+   "pts": 7746,
+   "day": 45.5,
+   "avg": 21.22,
    "premium": 0,
-   "dayRank": 541
+   "dayRank": 398
   },
   {
    "rank": 7,
-   "diff": 3,
+   "diff": 1,
+   "team": "TheBigSleep",
+   "mgr": "Eyalter",
+   "pts": 7702.5,
+   "day": 45.5,
+   "avg": 21.7,
+   "premium": 0,
+   "dayRank": 398
+  },
+  {
+   "rank": 8,
+   "diff": -1,
    "team": "filialgeneration",
    "mgr": "cestodea",
    "pts": 7697.5,
    "day": 316,
    "avg": 21.26,
    "premium": 1,
-   "dayRank": 10
-  },
-  {
-   "rank": 8,
-   "diff": -1,
-   "team": "TheBigSleep",
-   "mgr": "Eyalter",
-   "pts": 7657,
-   "day": 206,
-   "avg": 21.63,
-   "premium": 0,
-   "dayRank": 488
+   "dayRank": 1
   },
   {
    "rank": 9,
-   "diff": 4,
-   "team": "Goon Squad",
-   "mgr": "BumpetyBoo",
-   "pts": 7634,
-   "day": 266.5,
-   "avg": 21.15,
-   "premium": 1,
-   "dayRank": 102
+   "diff": 8,
+   "team": "Area51",
+   "mgr": "Area51",
+   "pts": 7684,
+   "day": 104,
+   "avg": 21.89,
+   "premium": 0,
+   "dayRank": 186
   },
   {
    "rank": 10,
-   "diff": -2,
-   "team": "MoFred18",
-   "mgr": "Nebo",
-   "pts": 7626,
-   "day": 241.5,
-   "avg": 20.61,
-   "premium": 0,
-   "dayRank": 202
+   "diff": -1,
+   "team": "Goon Squad",
+   "mgr": "BumpetyBoo",
+   "pts": 7679.5,
+   "day": 45.5,
+   "avg": 21.21,
+   "premium": 1,
+   "dayRank": 398
   },
   {
    "rank": 11,
-   "diff": 1,
+   "diff": 3,
+   "team": "Apocalypse in four",
+   "mgr": "El Duderino",
+   "pts": 7653,
+   "day": 46,
+   "avg": 21.44,
+   "premium": 1,
+   "dayRank": 374
+  },
+  {
+   "rank": 12,
+   "diff": 4,
+   "team": "Hoopies",
+   "mgr": "QuintoD",
+   "pts": 7645.5,
+   "day": 58,
+   "avg": 21.6,
+   "premium": 0,
+   "dayRank": 297
+  },
+  {
+   "rank": 13,
+   "diff": -3,
+   "team": "MoFred18",
+   "mgr": "Nebo",
+   "pts": 7626,
+   "day": 0,
+   "avg": 20.61,
+   "premium": 0,
+   "dayRank": 1036
+  },
+  {
+   "rank": 14,
+   "diff": -1,
+   "team": "Hellballers ((//))",
+   "mgr": "tomo",
+   "pts": 7618,
+   "day": 9.5,
+   "avg": 21.16,
+   "premium": 1,
+   "dayRank": 912
+  },
+  {
+   "rank": 15,
+   "diff": -4,
    "team": "el.corruptos",
    "mgr": "el.corrupto",
    "pts": 7618,
    "day": 241,
    "avg": 20.7,
    "premium": 0,
-   "dayRank": 205
+   "dayRank": 36
   },
   {
-   "rank": 12,
-   "diff": 5,
+   "rank": 16,
+   "diff": -4,
    "team": "Isotopes",
    "mgr": "Lennart",
    "pts": 7612,
-   "day": 266.5,
+   "day": 0,
    "avg": 20.68,
    "premium": 0,
-   "dayRank": 102
+   "dayRank": 1036
   },
   {
-   "rank": 13,
-   "diff": 3,
-   "team": "Hellballers ((//))",
-   "mgr": "tomo",
-   "pts": 7608.5,
-   "day": 262.5,
-   "avg": 21.19,
-   "premium": 1,
-   "dayRank": 115
+   "rank": 17,
+   "diff": 1,
+   "team": "Brooklyn Heights",
+   "mgr": "Stef_Frischling",
+   "pts": 7601,
+   "day": 41,
+   "avg": 21.23,
+   "premium": 0,
+   "dayRank": 488
   },
   {
-   "rank": 14,
-   "diff": 10,
-   "team": "Apocalypse in four",
-   "mgr": "El Duderino",
-   "pts": 7607,
-   "day": 324.5,
-   "avg": 21.43,
-   "premium": 1,
-   "dayRank": 6
-  },
-  {
-   "rank": 15,
-   "diff": 0,
+   "rank": 18,
+   "diff": -3,
    "team": "MainEvent",
    "mgr": "AnDieMische",
    "pts": 7598.5,
    "day": 235,
    "avg": 21.59,
    "premium": 0,
-   "dayRank": 246
-  },
-  {
-   "rank": 16,
-   "diff": -5,
-   "team": "Hoopies",
-   "mgr": "QuintoD",
-   "pts": 7587.5,
-   "day": 210.5,
-   "avg": 21.56,
-   "premium": 0,
-   "dayRank": 442
-  },
-  {
-   "rank": 17,
-   "diff": -3,
-   "team": "Area51",
-   "mgr": "Area51",
-   "pts": 7580,
-   "day": 214,
-   "avg": 21.84,
-   "premium": 0,
-   "dayRank": 413
-  },
-  {
-   "rank": 18,
-   "diff": -9,
-   "team": "Brooklyn Heights",
-   "mgr": "Stef_Frischling",
-   "pts": 7560,
-   "day": 176.5,
-   "avg": 21.24,
-   "premium": 0,
-   "dayRank": 759
+   "dayRank": 46
   },
   {
    "rank": 19,
-   "diff": 6,
+   "diff": 0,
    "team": "Klopptrottelz Revengers",
    "mgr": "mouthman",
-   "pts": 7545.5,
-   "day": 276.5,
-   "avg": 20.9,
+   "pts": 7591.5,
+   "day": 46,
+   "avg": 20.91,
    "premium": 0,
-   "dayRank": 70
+   "dayRank": 374
   },
   {
    "rank": 20,
-   "diff": 0,
-   "team": "D''City 34ers",
-   "mgr": "Skillinger34",
-   "pts": 7535.5,
-   "day": 238.5,
-   "avg": 21.11,
-   "premium": 0,
-   "dayRank": 221
-  },
-  {
-   "rank": 21,
    "diff": 1,
    "team": "Rogätz Warriors",
    "mgr": "Becks23",
-   "pts": 7529,
-   "day": 244.5,
-   "avg": 21.57,
+   "pts": 7565.5,
+   "day": 36.5,
+   "avg": 21.62,
    "premium": 0,
-   "dayRank": 185
+   "dayRank": 513
+  },
+  {
+   "rank": 21,
+   "diff": 7,
+   "team": "Derbysieger!",
+   "mgr": "Felickzdadamaja 1.0",
+   "pts": 7554.5,
+   "day": 58,
+   "avg": 22.35,
+   "premium": 0,
+   "dayRank": 297
   },
   {
    "rank": 22,
-   "diff": -1,
-   "team": "Kohlscheid Miners",
-   "mgr": "Elmar11",
-   "pts": 7521.5,
-   "day": 230,
-   "avg": 20.84,
-   "premium": 0,
-   "dayRank": 280
+   "diff": 1,
+   "team": "Kellerkinder",
+   "mgr": "DerKeller",
+   "pts": 7546.5,
+   "day": 32,
+   "avg": 21.26,
+   "premium": 1,
+   "dayRank": 619
   },
   {
    "rank": 23,
-   "diff": 5,
-   "team": "Kellerkinder",
-   "mgr": "DerKeller",
-   "pts": 7514.5,
-   "day": 249,
-   "avg": 21.23,
-   "premium": 1,
-   "dayRank": 167
+   "diff": -1,
+   "team": "Kohlscheid Miners",
+   "mgr": "Elmar11",
+   "pts": 7543.5,
+   "day": 22,
+   "avg": 20.84,
+   "premium": 0,
+   "dayRank": 717
   },
   {
    "rank": 24,
-   "diff": 3,
-   "team": "Powpow",
-   "mgr": "PowPow",
-   "pts": 7511,
-   "day": 245.5,
-   "avg": 21.04,
+   "diff": 7,
+   "team": "Gugiligugiligu",
+   "mgr": "ThiloThree",
+   "pts": 7540,
+   "day": 61,
+   "avg": 20.32,
    "premium": 0,
-   "dayRank": 178
+   "dayRank": 279
   },
   {
    "rank": 25,
-   "diff": 4,
-   "team": "Orenhofen Cashcows",
-   "mgr": "D-Lehm",
-   "pts": 7510.5,
-   "day": 251,
-   "avg": 21.1,
-   "premium": 1,
-   "dayRank": 158
+   "diff": 9,
+   "team": "madcaddies",
+   "mgr": "schnuppi02",
+   "pts": 7537.5,
+   "day": 90,
+   "avg": 20.71,
+   "premium": 0,
+   "dayRank": 200
   }
  ],
  "around": [
   {
-   "rank": 56,
-   "diff": 15,
-   "team": "Wicked Athletic",
-   "mgr": "mafuzzy_chef",
-   "pts": 7305.5,
-   "day": 294,
-   "avg": 20.64,
+   "rank": 62,
+   "diff": 6,
+   "team": "Renegademaster",
+   "mgr": "Renegademaster",
+   "pts": 7315,
+   "day": 68.5,
+   "avg": 20.61,
    "premium": 0,
-   "dayRank": 34
+   "dayRank": 246
   },
   {
-   "rank": 57,
-   "diff": -3,
+   "rank": 63,
+   "diff": -8,
+   "team": "CoachD",
+   "mgr": "CoachD",
+   "pts": 7308.5,
+   "day": 0,
+   "avg": 20.7,
+   "premium": 0,
+   "dayRank": 1036
+  },
+  {
+   "rank": 64,
+   "diff": -7,
    "team": "Raw Diamonds",
    "mgr": "Big Five",
    "pts": 7302,
    "day": 216,
    "avg": 20.57,
    "premium": 0,
-   "dayRank": 397
-  },
-  {
-   "rank": 58,
-   "diff": -6,
-   "team": "Rookies Finest",
-   "mgr": "rookie2202",
-   "pts": 7292,
-   "day": 188.5,
-   "avg": 19.92,
-   "premium": 0,
-   "dayRank": 651
-  },
-  {
-   "rank": 59,
-   "diff": -1,
-   "team": "Bronsexual",
-   "mgr": "Ewigkeitslast Dance",
-   "pts": 7288.5,
-   "day": 222.5,
-   "avg": 20.94,
-   "premium": 0,
-   "dayRank": 337
-  },
-  {
-   "rank": 60,
-   "diff": -5,
-   "team": "Funkybunch",
-   "mgr": "Quise",
-   "pts": 7286.5,
-   "day": 209,
-   "avg": 20.3,
-   "premium": 0,
-   "dayRank": 455
-  },
-  {
-   "rank": 61,
-   "diff": -2,
-   "team": "Kenora Hoops",
-   "mgr": "MFHFB",
-   "pts": 7286.5,
-   "day": 225,
-   "avg": 20.88,
-   "premium": 0,
-   "dayRank": 316
-  },
-  {
-   "rank": 62,
-   "diff": 1,
-   "team": "AAA",
-   "mgr": "TechTycoon",
-   "pts": 7266,
-   "day": 227.5,
-   "avg": 20.88,
-   "premium": 0,
-   "dayRank": 301
-  },
-  {
-   "rank": 63,
-   "diff": 21,
-   "team": "So Sick Widdit",
-   "mgr": "djsoulclap",
-   "pts": 7266,
-   "day": 294.5,
-   "avg": 21.06,
-   "premium": 0,
-   "dayRank": 31
-  },
-  {
-   "rank": 64,
-   "diff": 8,
-   "team": "Airball & Alkohol",
-   "mgr": "TheJuiceIsLoose",
-   "pts": 7263,
-   "day": 253.5,
-   "avg": 20.01,
-   "premium": 1,
-   "dayRank": 144
+   "dayRank": 72
   },
   {
    "rank": 65,
-   "diff": 8,
-   "team": "Big A´s Lost Boyz",
-   "mgr": "Big-as Lost Boyz",
-   "pts": 7262.5,
-   "day": 257,
-   "avg": 20.34,
+   "diff": 11,
+   "team": "Cologne 99ers",
+   "mgr": "Simme31",
+   "pts": 7299.5,
+   "day": 82,
+   "avg": 21.22,
    "premium": 0,
-   "dayRank": 133
+   "dayRank": 215
   },
   {
    "rank": 66,
-   "diff": -2,
-   "team": "The_Bronnies",
-   "mgr": "The_Bronnies",
-   "pts": 7258.5,
-   "day": 225.5,
-   "avg": 21.41,
+   "diff": -1,
+   "team": "Big A´s Lost Boyz",
+   "mgr": "Big-as Lost Boyz",
+   "pts": 7294.5,
+   "day": 32,
+   "avg": 20.38,
    "premium": 0,
-   "dayRank": 311
+   "dayRank": 619
+  },
+  {
+   "rank": 67,
+   "diff": -6,
+   "team": "Kenora Hoops",
+   "mgr": "MFHFB",
+   "pts": 7286.5,
+   "day": 0,
+   "avg": 20.88,
+   "premium": 0,
+   "dayRank": 1036
+  },
+  {
+   "rank": 68,
+   "diff": -6,
+   "team": "AAA",
+   "mgr": "TechTycoon",
+   "pts": 7280,
+   "day": 14,
+   "avg": 20.86,
+   "premium": 0,
+   "dayRank": 784
+  },
+  {
+   "rank": 69,
+   "diff": 15,
+   "team": "Ozzyballerz",
+   "mgr": "Ozzy Ozzball",
+   "pts": 7278.5,
+   "day": 90,
+   "avg": 20.62,
+   "premium": 0,
+   "dayRank": 200
+  },
+  {
+   "rank": 70,
+   "diff": -7,
+   "team": "So Sick Widdit",
+   "mgr": "djsoulclap",
+   "pts": 7278.5,
+   "day": 12.5,
+   "avg": 21.04,
+   "premium": 0,
+   "dayRank": 816
+  },
+  {
+   "rank": 71,
+   "diff": -7,
+   "team": "Airball & Alkohol",
+   "mgr": "TheJuiceIsLoose",
+   "pts": 7275.5,
+   "day": 12.5,
+   "avg": 19.99,
+   "premium": 1,
+   "dayRank": 816
+  },
+  {
+   "rank": 72,
+   "diff": 1,
+   "team": "Love and Happiness",
+   "mgr": "The Joernian",
+   "pts": 7267,
+   "day": 34.5,
+   "avg": 19.59,
+   "premium": 0,
+   "dayRank": 610
   }
  ],
  "watch": [
   {
-   "rank": 70,
-   "diff": 4,
+   "rank": 75,
+   "diff": -5,
    "team": "MueckeHGW",
    "mgr": "Muecke",
-   "pts": 7235,
-   "day": 231,
-   "avg": 20.97,
+   "pts": 7261.5,
+   "day": 26.5,
+   "avg": 20.93,
    "premium": 1,
-   "dayRank": 274
+   "dayRank": 680
   },
   {
-   "rank": 30,
-   "diff": 8,
+   "rank": 35,
+   "diff": -5,
    "team": "MagicBallers",
    "mgr": "QuattroD",
    "pts": 7479.5,
-   "day": 291,
+   "day": 0,
    "avg": 21.01,
    "premium": 1,
-   "dayRank": 39
+   "dayRank": 1036
   },
   {
-   "rank": 16,
-   "diff": -5,
+   "rank": 12,
+   "diff": 4,
    "team": "Hoopies",
    "mgr": "QuintoD",
-   "pts": 7587.5,
-   "day": 210.5,
-   "avg": 21.56,
+   "pts": 7645.5,
+   "day": 58,
+   "avg": 21.6,
    "premium": 0,
-   "dayRank": 442
+   "dayRank": 297
   }
  ],
  "labels": {
@@ -663,168 +663,168 @@ const USM_LIVE = {
  },
  "dayTop": [
   {
-   "rank": 260,
-   "diff": 99,
-   "team": "The Brodie Tribute",
-   "mgr": "Huddl",
-   "pts": 6861,
-   "day": 342.5,
-   "avg": 18.59,
-   "premium": 0,
-   "dayRank": 1
-  },
-  {
-   "rank": 388,
-   "diff": 94,
-   "team": "Swisherman‘s Friends",
-   "mgr": "Otto von Swishmarck",
-   "pts": 6678,
-   "day": 338.5,
-   "avg": 19.76,
-   "premium": 1,
-   "dayRank": 2
-  },
-  {
-   "rank": 506,
-   "diff": 77,
-   "team": "TG21",
-   "mgr": "TG21",
-   "pts": 6519,
-   "day": 331.5,
-   "avg": 19.69,
-   "premium": 0,
-   "dayRank": 3
-  },
-  {
-   "rank": 402,
-   "diff": 81,
-   "team": "AirBaller",
-   "mgr": "J.Shuttlesworth",
-   "pts": 6664.5,
-   "day": 329.5,
-   "avg": 18.51,
-   "premium": 0,
-   "dayRank": 4
-  },
-  {
-   "rank": 189,
-   "diff": 55,
-   "team": "Snow Lakers",
-   "mgr": "Chubbies",
-   "pts": 6995,
-   "day": 329,
-   "avg": 20.45,
-   "premium": 0,
-   "dayRank": 5
-  },
-  {
-   "rank": 14,
-   "diff": 10,
-   "team": "Apocalypse in four",
-   "mgr": "El Duderino",
-   "pts": 7607,
-   "day": 324.5,
-   "avg": 21.43,
-   "premium": 1,
-   "dayRank": 6
-  },
-  {
-   "rank": 738,
-   "diff": 78,
-   "team": "Muss City Nutrias",
-   "mgr": "Diggedy Dre",
-   "pts": 6125.5,
-   "day": 322.5,
-   "avg": 17.86,
-   "premium": 0,
-   "dayRank": 7
-  },
-  {
-   "rank": 26,
-   "diff": 13,
-   "team": "Lixi",
-   "mgr": "Lixi",
-   "pts": 7500,
-   "day": 321,
-   "avg": 21.01,
-   "premium": 1,
-   "dayRank": 8
-  },
-  {
-   "rank": 452,
-   "diff": 79,
-   "team": "Hell‘s KATchen",
-   "mgr": "KATmandu",
-   "pts": 6580.5,
-   "day": 318,
-   "avg": 20.06,
-   "premium": 0,
-   "dayRank": 9
-  },
-  {
-   "rank": 7,
-   "diff": 3,
+   "rank": 8,
+   "diff": -1,
    "team": "filialgeneration",
    "mgr": "cestodea",
    "pts": 7697.5,
    "day": 316,
    "avg": 21.26,
    "premium": 1,
-   "dayRank": 10
+   "dayRank": 1
   },
   {
-   "rank": 735,
-   "diff": 70,
-   "team": "DeineFreunde",
-   "mgr": "KingLui",
-   "pts": 6131.5,
-   "day": 316,
-   "avg": 17.93,
+   "rank": 82,
+   "diff": -10,
+   "team": "Shokoku82",
+   "mgr": "Hansisama",
+   "pts": 7234.5,
+   "day": 308.5,
+   "avg": 20.73,
    "premium": 0,
+   "dayRank": 2
+  },
+  {
+   "rank": 222,
+   "diff": -14,
+   "team": "Die Wilden",
+   "mgr": "Der Wilde",
+   "pts": 6956,
+   "day": 307.5,
+   "avg": 19.65,
+   "premium": 0,
+   "dayRank": 3
+  },
+  {
+   "rank": 229,
+   "diff": -13,
+   "team": "Saarland Hurricanes",
+   "mgr": "Dotterbart",
+   "pts": 6942,
+   "day": 296.5,
+   "avg": 19.95,
+   "premium": 0,
+   "dayRank": 4
+  },
+  {
+   "rank": 752,
+   "diff": -11,
+   "team": "ersatzbank",
+   "mgr": "Hansi H.",
+   "pts": 6116,
+   "day": 294,
+   "avg": 17.88,
+   "premium": 0,
+   "dayRank": 5
+  },
+  {
+   "rank": 273,
+   "diff": -15,
+   "team": "Lowell Literats",
+   "mgr": "Moriarty",
+   "pts": 6867.5,
+   "day": 289.5,
+   "avg": 19.51,
+   "premium": 0,
+   "dayRank": 6
+  },
+  {
+   "rank": 138,
+   "diff": -19,
+   "team": "Wähle einen Teamnamen",
+   "mgr": "JasonN",
+   "pts": 7101.5,
+   "day": 288.5,
+   "avg": 21.45,
+   "premium": 0,
+   "dayRank": 7
+  },
+  {
+   "rank": 149,
+   "diff": -19,
+   "team": "Loud City",
+   "mgr": "Pieter",
+   "pts": 7075.5,
+   "day": 286,
+   "avg": 20.57,
+   "premium": 1,
+   "dayRank": 8
+  },
+  {
+   "rank": 547,
+   "diff": -15,
+   "team": "Klay from the Milky Way",
+   "mgr": "JaySa",
+   "pts": 6468,
+   "day": 284.5,
+   "avg": 19.02,
+   "premium": 0,
+   "dayRank": 9
+  },
+  {
+   "rank": 42,
+   "diff": -3,
+   "team": "a walker team",
+   "mgr": "a walker",
+   "pts": 7415.5,
+   "day": 283.5,
+   "avg": 21.49,
+   "premium": 1,
    "dayRank": 10
   },
   {
-   "rank": 203,
-   "diff": 55,
-   "team": "Vienna Warriors",
-   "mgr": "Dr. J",
-   "pts": 6967,
-   "day": 315.5,
-   "avg": 21.05,
-   "premium": 1,
+   "rank": 570,
+   "diff": -15,
+   "team": "noob",
+   "mgr": "noob",
+   "pts": 6436,
+   "day": 279,
+   "avg": 18.55,
+   "premium": 0,
+   "dayRank": 11
+  },
+  {
+   "rank": 659,
+   "diff": -15,
+   "team": "SteglitzDream",
+   "mgr": "DFM41",
+   "pts": 6298.5,
+   "day": 274.5,
+   "avg": 18.36,
+   "premium": 0,
    "dayRank": 12
   },
   {
-   "rank": 115,
-   "diff": 58,
-   "team": "Oaktreez",
-   "mgr": "Oaktree",
-   "pts": 7114,
-   "day": 313,
-   "avg": 20.74,
+   "rank": 673,
+   "diff": -8,
+   "team": "Team Buschmann",
+   "mgr": "Die Raufbolde",
+   "pts": 6266,
+   "day": 273.5,
+   "avg": 19.16,
    "premium": 0,
    "dayRank": 13
   },
   {
-   "rank": 80,
-   "diff": 36,
-   "team": "HeROes",
-   "mgr": "Coachflex",
-   "pts": 7199.5,
-   "day": 311,
-   "avg": 20.51,
+   "rank": 348,
+   "diff": -17,
+   "team": "TheTruth34",
+   "mgr": "JJ2806",
+   "pts": 6760.5,
+   "day": 269.5,
+   "avg": 21.13,
    "premium": 0,
    "dayRank": 14
   },
   {
-   "rank": 47,
-   "diff": 14,
-   "team": "Balldontdie",
-   "mgr": "JKain",
-   "pts": 7349,
-   "day": 308.5,
-   "avg": 20.76,
-   "premium": 1,
+   "rank": 243,
+   "diff": -17,
+   "team": "Lamelo Ball Driving School",
+   "mgr": "Knutenchamun",
+   "pts": 6924,
+   "day": 269,
+   "avg": 19.39,
+   "premium": 0,
    "dayRank": 15
   }
  ]
@@ -846,5 +846,6 @@ const USM_HISTORY = [
  {"d":"2026-12-08","g":"2026-12-07","rank":34,"pts":6514.5,"day":93,"dayRank":163,"n":1279,"top":6872.5,"dayBest":172,"avgDay":56.7,"roster":{"Acuff Jr., Darius":[568,22,8.56],"Doncic, Luka":[850,21,14.92],"Burries, Brayden":[391.5,24,4.86],"Shannon Jr., Terrence":[330,21,4.42],"Demin, Egor":[169,16,2.45],"Mitchell, Davion":[562,22,8.84],"Lendeborg, Yaxel":[504,22,7.59],"Murray-Boyles, Collin":[280,19,4.01],"McDaniels, Jaden":[569,23,8.23],"Randle, Julius":[533.5,22,7.84],"Flagg, Cooper":[745.5,21,12.67],"Missi, Yves":[165,12,4.05],"Sharpe, Day'Ron":[461,22,6.58],"Beringer, Joan":[334,24,3.64],"Ware, Kel'el":[434,24,5.68]},"watch":{"MueckeHGW":[91,6304.5,53],"MagicBallers":[43,6477.5,76.5],"Hoopies":[13,6661,82.5]}},
  {"d":"2026-12-12","g":"2026-12-11","rank":49,"pts":6778,"day":263.5,"dayRank":537,"n":1279,"top":7250.5,"dayBest":405,"avgDay":243,"roster":{"Acuff Jr., Darius":[600,23,8.56],"Doncic, Luka":[850,21,14.92],"Burries, Brayden":[410.5,25,4.86],"Shannon Jr., Terrence":[333.5,22,4.42],"Demin, Egor":[168,17,2.45],"Mitchell, Davion":[573,23,8.84],"Lendeborg, Yaxel":[544.5,23,7.59],"Murray-Boyles, Collin":[299,20,4.01],"McDaniels, Jaden":[590.5,24,8.23],"Randle, Julius":[566.5,23,7.84],"Flagg, Cooper":[784.5,22,12.67],"Missi, Yves":[178,13,4.05],"Sharpe, Day'Ron":[478,23,6.58],"Beringer, Joan":[334,24,3.64],"Ware, Kel'el":[450,25,5.68]},"watch":{"MueckeHGW":[79,6655,323.5],"MagicBallers":[32,6882.5,405],"Hoopies":[21,6971,270.5]}},
  {"d":"2026-12-13","g":"2026-12-12","rank":60,"pts":6903.5,"day":125.5,"dayRank":788,"n":1279,"top":7450.5,"dayBest":268.5,"avgDay":138.7,"roster":{"Acuff Jr., Darius":[600,23,8.64],"Doncic, Luka":[850,21,14.83],"Burries, Brayden":[432.5,26,4.87],"Shannon Jr., Terrence":[333.5,22,4.27],"Demin, Egor":[168,17,2.06],"Mitchell, Davion":[596,24,8.23],"Lendeborg, Yaxel":[590,24,8.04],"Murray-Boyles, Collin":[299,20,4.06],"McDaniels, Jaden":[603,25,7.94],"Randle, Julius":[566.5,23,8.11],"Barnes, Scottie":[613.5,17,13.01],"Missi, Yves":[178,13,3.68],"Sharpe, Day'Ron":[478,23,6.46],"Beringer, Joan":[334,24,3.66],"Ware, Kel'el":[472.5,26,5.75]},"moves":[{"out":"Flagg, Cooper","outSal":12.67,"in":"Barnes, Scottie","inSal":13.01}],"watch":{"MueckeHGW":[81,6829.5,174.5],"MagicBallers":[35,7068.5,186],"Hoopies":[23,7139,131.5]}},
- {"d":"2026-12-15","g":"2026-12-14","rank":61,"pts":7286.5,"day":225,"dayRank":316,"n":1279,"top":7834.5,"dayBest":342.5,"avgDay":187.7,"roster":{"Acuff Jr., Darius":[639.5,24,8.64],"Doncic, Luka":[850,21,14.83],"Burries, Brayden":[459.5,27,4.87],"Shannon Jr., Terrence":[333.5,22,4.27],"Demin, Egor":[202.5,19,2.06],"Mitchell, Davion":[619,25,8.23],"Lendeborg, Yaxel":[608.5,25,8.04],"Murray-Boyles, Collin":[299,20,4.06],"McDaniels, Jaden":[635.5,26,7.94],"Randle, Julius":[607.5,25,8.11],"Barnes, Scottie":[690,19,13.01],"Missi, Yves":[208,15,3.68],"Sharpe, Day'Ron":[523.5,25,6.46],"Beringer, Joan":[334.5,25,3.66],"Ware, Kel'el":[487,27,5.75]},"watch":{"MueckeHGW":[70,7235,231],"MagicBallers":[30,7479.5,291],"Hoopies":[16,7587.5,210.5]}}
+ {"d":"2026-12-15","g":"2026-12-14","rank":61,"pts":7286.5,"day":225,"dayRank":316,"n":1279,"top":7834.5,"dayBest":342.5,"avgDay":187.7,"roster":{"Acuff Jr., Darius":[639.5,24,8.64],"Doncic, Luka":[850,21,14.83],"Burries, Brayden":[459.5,27,4.87],"Shannon Jr., Terrence":[333.5,22,4.27],"Demin, Egor":[202.5,19,2.06],"Mitchell, Davion":[619,25,8.23],"Lendeborg, Yaxel":[608.5,25,8.04],"Murray-Boyles, Collin":[299,20,4.06],"McDaniels, Jaden":[635.5,26,7.94],"Randle, Julius":[607.5,25,8.11],"Barnes, Scottie":[690,19,13.01],"Missi, Yves":[208,15,3.68],"Sharpe, Day'Ron":[523.5,25,6.46],"Beringer, Joan":[334.5,25,3.66],"Ware, Kel'el":[487,27,5.75]},"watch":{"MueckeHGW":[70,7235,231],"MagicBallers":[30,7479.5,291],"Hoopies":[16,7587.5,210.5]}},
+ {"d":"2026-12-16","g":"2026-12-15","rank":67,"pts":7286.5,"day":0,"dayRank":1036,"n":1279,"top":7885.5,"dayBest":316,"avgDay":51.7,"roster":{"Acuff Jr., Darius":[639.5,24,8.64],"Doncic, Luka":[850,21,14.83],"Burries, Brayden":[459.5,27,4.87],"Shannon Jr., Terrence":[333.5,22,4.27],"Demin, Egor":[202.5,19,2.06],"Mitchell, Davion":[619,25,8.23],"Lendeborg, Yaxel":[608.5,25,8.04],"Murray-Boyles, Collin":[299,20,4.06],"McDaniels, Jaden":[635.5,26,7.94],"Randle, Julius":[607.5,25,8.11],"Barnes, Scottie":[690,19,13.01],"Missi, Yves":[208,15,3.68],"Sharpe, Day'Ron":[523.5,25,6.46],"Beringer, Joan":[334.5,25,3.66],"Ware, Kel'el":[487,27,5.75]},"watch":{"MueckeHGW":[75,7261.5,26.5],"MagicBallers":[35,7479.5,0],"Hoopies":[12,7645.5,58]}}
 ];

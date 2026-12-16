@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-16T07:40:41.825Z",
+ "updated": "2026-12-16T20:02:04.492Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -142,42 +142,6 @@ const USM_ROLES = {
      "g": 3,
      "min": 16.7,
      "fpg": 9.7
-    }
-   }
-  ],
-  "Isaac Okoro": [
-   {
-    "mate": "Caleb Wilson",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-21",
-    "with": {
-     "g": 22,
-     "min": 24.4,
-     "fpg": 11.1
-    },
-    "without": {
-     "g": 3,
-     "min": 29.7,
-     "fpg": 19.7
-    }
-   }
-  ],
-  "Nic Claxton": [
-   {
-    "mate": "Caleb Wilson",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-21",
-    "with": {
-     "g": 12,
-     "min": 20.5,
-     "fpg": 13.9
-    },
-    "without": {
-     "g": 3,
-     "min": 24.3,
-     "fpg": 18
     }
    }
   ],
