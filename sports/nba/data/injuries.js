@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T03:38:23.007Z",
+  "updated": "2026-12-16T15:01:20.308Z",
   "players": {
     "Alex Sarr": ["WSH","Day-To-Day","GTD","2026-12-16","Foot",0,"2026-12-15"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -65,7 +65,7 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Day-To-Day","GTD","2026-12-16","Groin",0,"2026-12-15"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-16","Thumb",0,"2026-12-15"],
-    "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-15","Toe",0,"2026-12-15"],
+    "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Leonard Miller": ["CHI","Out","GTD","2026-12-16","Illness",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-16","Calf",0,"2026-12-15"],
     "Luke Kennard": ["PHX","Out","GTD","2026-12-16","Back",0,"2026-12-16"],
