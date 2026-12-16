@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T16:17:18.721Z",
+  "updated": "2026-12-16T16:59:21.421Z",
   "players": {
     "Alex Sarr": ["WSH","Day-To-Day","GTD","2026-12-16","Foot",0,"2026-12-15"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -48,7 +48,7 @@ const NBA_INJURIES = {
     "Jett Howard": ["DAL","Day-To-Day","GTD","2026-12-16","Knee",0,"2026-12-13"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Day-To-Day","GTD","2026-12-16","Knee",0,"2026-12-15"],
-    "Johnny Furphy": ["IND","Out","OUT","2026-12-17","Knee",0,"2026-12-15"],
+    "Johnny Furphy": ["IND","Out","OUT","2026-12-17","Knee",0,"2026-12-16"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-21","Foot",0,"2026-12-15"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
@@ -80,7 +80,6 @@ const NBA_INJURIES = {
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Nate Ament": ["MIL","Day-To-Day","GTD","2026-12-16","Back",0,"2026-12-15"],
-    "Nikola Jovic": ["MIA","Day-To-Day","GTD","2026-12-16","Elbow",0,"2026-12-15"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Day-To-Day","GTD","2026-12-16","Hand",0,"2026-12-15"],
