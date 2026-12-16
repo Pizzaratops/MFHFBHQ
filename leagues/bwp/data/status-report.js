@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-16T00:03:26.739Z",
+  "generatedAt": "2026-12-16T02:03:19.042Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1121,7 +1121,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.9,
           "last3AvgPoints": 4.9,
-          "projPoints": 10.4
+          "projPoints": 10.5
         },
         {
           "name": "Makai Lemon",
@@ -1971,7 +1971,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 8.5
+          "projPoints": 8.4
         },
         {
           "name": "Antonio Williams",
@@ -2148,7 +2148,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 7.6
+          "projPoints": 7.5
         },
         {
           "name": "Josh Cameron",
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 8.5
+          "projPoints": 8.4
         },
         {
           "name": "KC Concepcion Jr.",
@@ -2701,7 +2701,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 16.1,
-          "projPoints": 16.1
+          "projPoints": 16
         },
         {
           "name": "Sean Tucker",
@@ -3128,7 +3128,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "CHI",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 1.8,
@@ -3473,7 +3473,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "CHI",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 10.9,
@@ -4008,7 +4008,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.9,
           "last3AvgPoints": 4.9,
-          "projPoints": 10.4
+          "projPoints": 10.5
         },
         {
           "name": "Malachi Fields",
