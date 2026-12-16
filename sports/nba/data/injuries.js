@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T19:05:45.929Z",
+  "updated": "2026-12-16T19:24:48.912Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -14,7 +14,7 @@ const NBA_INJURIES = {
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Bronny James": ["LAL","Out","OUT","2026-12-18","Illness",0,"2026-12-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
-    "Caleb Wilson": ["CHI","Out","OUT","2026-12-21","Hand",0,"2026-12-10"],
+    "Caleb Wilson": ["CHI","Out","OUT","2026-12-21","Hand",0,"2026-12-16"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
@@ -91,14 +91,14 @@ const NBA_INJURIES = {
     "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-16","Elbow",0,"2026-12-16"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-22","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
-    "Terrence Shannon Jr.": ["MIN","Day-To-Day","GTD","2026-12-16","Wrist",0,"2026-12-15"],
+    "Terrence Shannon Jr.": ["MIN","Day-To-Day","OUT","2026-12-18","Wrist",0,"2026-12-15"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-18","Calf",0,"2026-12-16"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyrese Haliburton": ["IND","Day-To-Day","GTD","2026-12-16","Calf",0,"2026-12-15"],
-    "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-16","Back",0,"2026-12-16"],
+    "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-16","Lower Body",0,"2026-12-16"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Out","GTD","2026-12-17","Ankle",0,"2026-12-15"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-18","Toe",0,"2026-12-16"]
