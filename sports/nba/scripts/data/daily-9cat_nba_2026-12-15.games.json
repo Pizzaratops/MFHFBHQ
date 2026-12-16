@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401910115",
-      "line": "San Antonio Spurs @ Cleveland Cavaliers (2:25 - 2nd)",
+      "line": "San Antonio Spurs @ Cleveland Cavaliers (10:38 - 3rd)",
       "completed": false,
-      "statusText": "2:25 - 2nd",
+      "statusText": "10:38 - 3rd",
       "away": {
         "abbr": "SA",
         "name": "San Antonio Spurs",
