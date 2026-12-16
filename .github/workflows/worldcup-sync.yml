@@ -33,8 +33,14 @@ jobs:
         with:
           node-version: 20
       - name: Fantrax-Sync
+        env:
+          # eigener Single-League-Key der World Cup (Secret von Beyaz); Scripts lesen FANTRAX_API_KEY
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY_WORLDCUP }}
         run: node leagues/worldcup/scripts/sync-fantrax.js
       - name: Wochen-Kategorien (Fantrax-Aufstellung × Hub-Box-Scores)
+        env:
+          # eigener Single-League-Key der World Cup (Secret von Beyaz); Scripts lesen FANTRAX_API_KEY
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY_WORLDCUP }}
         run: node scripts/fantrax-week-stats.js --league=worldcup
       - name: Commit
         run: |
