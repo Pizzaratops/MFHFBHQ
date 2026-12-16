@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-16T21:54:42.016Z",
+  "updated": "2026-12-16T22:01:06.482Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
@@ -54,7 +54,7 @@ const NBA_INJURIES = {
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-21","Foot",0,"2026-12-15"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-23","Ankle",0,"2026-12-05"],
-    "Jrue Holiday": ["POR","Out","GTD","2026-12-17","Shoulder",0,"2026-12-15"],
+    "Jrue Holiday": ["POR","Out","GTD","2026-12-17","Shoulder",0,"2026-12-16"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-21","Hamstring",0,"2026-12-15"],
     "Karlo Matkovic": ["NO","Out","OUT","2026-12-18","Achilles",0,"2026-12-15"],
@@ -95,6 +95,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-18","Wrist",0,"2026-12-16"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
+    "Tobi Lawal": ["DAL","Out","OUT","2026-12-17","Ankle",0,"2026-12-16"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-18","Calf",0,"2026-12-16"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
