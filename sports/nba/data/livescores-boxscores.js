@@ -3052,9 +3052,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910116",
-      line: "Denver Nuggets @ Portland Trail Blazers (8:13 - 2nd)",
+      line: "Denver Nuggets @ Portland Trail Blazers (4:59 - 2nd)",
       completed: false,
-      statusText: "8:13 - 2nd",
+      statusText: "4:59 - 2nd",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
