@@ -2803,9 +2803,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910117",
-      line: "Washington Wizards @ Boston Celtics (12/16 - 7:00 PM EST)",
+      line: "Washington Wizards @ Boston Celtics (2:51 - 1st)",
       completed: false,
-      statusText: "12/16 - 7:00 PM EST",
+      statusText: "2:51 - 1st",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -2821,9 +2821,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910118",
-      line: "LA Clippers @ Charlotte Hornets (12/16 - 7:00 PM EST)",
+      line: "LA Clippers @ Charlotte Hornets (13.2 - 1st)",
       completed: false,
-      statusText: "12/16 - 7:00 PM EST",
+      statusText: "13.2 - 1st",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
@@ -2839,9 +2839,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910119",
-      line: "Phoenix Suns @ Detroit Pistons (12/16 - 7:00 PM EST)",
+      line: "Phoenix Suns @ Detroit Pistons (3:19 - 1st)",
       completed: false,
-      statusText: "12/16 - 7:00 PM EST",
+      statusText: "3:19 - 1st",
       away: {
         abbr: "PHX", name: "Phoenix Suns", score: null,
         players: [
@@ -2857,9 +2857,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910120",
-      line: "Golden State Warriors @ Indiana Pacers (12/16 - 7:00 PM EST)",
+      line: "Golden State Warriors @ Indiana Pacers (24.4 - 1st)",
       completed: false,
-      statusText: "12/16 - 7:00 PM EST",
+      statusText: "24.4 - 1st",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
@@ -2875,9 +2875,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910121",
-      line: "Cleveland Cavaliers @ Orlando Magic (12/16 - 7:00 PM EST)",
+      line: "Cleveland Cavaliers @ Orlando Magic (2:24 - 1st)",
       completed: false,
-      statusText: "12/16 - 7:00 PM EST",
+      statusText: "2:24 - 1st",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
