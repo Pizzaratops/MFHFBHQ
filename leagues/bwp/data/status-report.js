@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-17T16:03:21.543Z",
+  "generatedAt": "2026-12-17T18:04:17.139Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -911,7 +911,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 4
+          "projPoints": 3.9
         },
         {
           "name": "Breece Hall",
@@ -1540,7 +1540,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.5,
           "last3AvgPoints": 24.4,
-          "projPoints": 22.9
+          "projPoints": 22.8
         },
         {
           "name": "Rashid Shaheed",
@@ -1684,7 +1684,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.9,
           "last3AvgPoints": 12.6,
-          "projPoints": 11.8
+          "projPoints": 11.9
         },
         {
           "name": "TreVeyon Henderson",
@@ -1794,7 +1794,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.5,
           "last3AvgPoints": 24.4,
-          "projPoints": 22.9
+          "projPoints": 22.8
         },
         {
           "name": "Jordan Mason",
@@ -2115,7 +2115,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.4,
           "last3AvgPoints": 12.1,
-          "projPoints": 10.8
+          "projPoints": 10.9
         },
         {
           "name": "Colston Loveland",
@@ -2458,7 +2458,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5,
           "last3AvgPoints": 8,
-          "projPoints": 7.3
+          "projPoints": 7.4
         },
         {
           "name": "Houston Texans",
@@ -3864,7 +3864,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15,
           "last3AvgPoints": 7.7,
-          "projPoints": 3.5
+          "projPoints": 3.6
         },
         {
           "name": "Philadelphia Eagles",
@@ -4041,7 +4041,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.6,
           "last3AvgPoints": 19.2,
-          "projPoints": 21.3
+          "projPoints": 21.2
         },
         {
           "name": "Isaiah Likely",
@@ -4251,7 +4251,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.2,
           "last3AvgPoints": 15.6,
-          "projPoints": 10.1
+          "projPoints": 10
         },
         {
           "name": "Ty Johnson",
@@ -4317,7 +4317,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.7,
           "last3AvgPoints": 1.7,
-          "projPoints": 7.6
+          "projPoints": 7.7
         },
         {
           "name": "Malik Willis",
