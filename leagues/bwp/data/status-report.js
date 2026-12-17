@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-17T18:04:17.139Z",
+  "generatedAt": "2026-12-17T18:53:44.759Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -597,7 +597,7 @@ const STATUS_REPORT_DATA = {
           "name": "George Kittle",
           "pos": "TE",
           "nfl": "SF",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
@@ -812,7 +812,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.6
+          "projPoints": 2.5
         },
         {
           "name": "Emeka Egbuka",
@@ -944,7 +944,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 42.1,
           "last3AvgPoints": 24.7,
-          "projPoints": 25.1
+          "projPoints": 24.8
         },
         {
           "name": "Denver Broncos",
@@ -1003,6 +1003,17 @@ const STATUS_REPORT_DATA = {
           "projPoints": 19.2
         },
         {
+          "name": "Bucky Irving",
+          "pos": "RB",
+          "nfl": "TB",
+          "isStarter": false,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 9.8,
+          "last3AvgPoints": 20.1,
+          "projPoints": null
+        },
+        {
           "name": "Blake Corum",
           "pos": "RB",
           "nfl": "LAR",
@@ -1036,17 +1047,6 @@ const STATUS_REPORT_DATA = {
           "projPoints": 13.9
         },
         {
-          "name": "Xavier Worthy",
-          "pos": "WR",
-          "nfl": "KC",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 8.5,
-          "projPoints": 5.5
-        },
-        {
           "name": "Tyrone Tracy Jr.",
           "pos": "RB",
           "nfl": "NYG",
@@ -1077,7 +1077,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.6
+          "projPoints": 2.5
         },
         {
           "name": "Emeka Egbuka",
@@ -1132,7 +1132,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.7,
           "last3AvgPoints": 10,
-          "projPoints": 6.1
+          "projPoints": 6
         },
         {
           "name": "Derrick Henry",
@@ -1198,7 +1198,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 42.1,
           "last3AvgPoints": 24.7,
-          "projPoints": 25.1
+          "projPoints": 24.8
         },
         {
           "name": "Sean Tucker",
@@ -1243,7 +1243,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 15.5,
-          "projPoints": 9.1
+          "projPoints": 9
         },
         {
           "name": "Brevyn Spann-Ford",
@@ -1540,7 +1540,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.5,
           "last3AvgPoints": 24.4,
-          "projPoints": 22.8
+          "projPoints": 23
         },
         {
           "name": "Rashid Shaheed",
@@ -1551,7 +1551,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.7,
           "last3AvgPoints": 3,
-          "projPoints": 4.9
+          "projPoints": 4.8
         },
         {
           "name": "Parker Washington",
@@ -1629,7 +1629,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18,
           "last3AvgPoints": 13.7,
-          "projPoints": 13.7
+          "projPoints": 13.8
         },
         {
           "name": "Ricky Pearsall",
@@ -1673,7 +1673,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.6
+          "projPoints": 2.5
         },
         {
           "name": "Omarion Hampton",
@@ -1794,7 +1794,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.5,
           "last3AvgPoints": 24.4,
-          "projPoints": 22.8
+          "projPoints": 23
         },
         {
           "name": "Jordan Mason",
@@ -1905,7 +1905,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.1,
           "last3AvgPoints": 1.8,
-          "projPoints": 1.8
+          "projPoints": 1.7
         },
         {
           "name": "Matthew Golden",
@@ -2380,7 +2380,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 33.6,
           "last3AvgPoints": 20.3,
-          "projPoints": 15.3
+          "projPoints": 15.5
         },
         {
           "name": "Rachaad White",
@@ -2413,7 +2413,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.9,
           "last3AvgPoints": 17.8,
-          "projPoints": 13.8
+          "projPoints": 13.9
         }
       ],
       "flaggedCount": 0
@@ -2613,7 +2613,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 12,
-          "projPoints": 4.3
+          "projPoints": 4.4
         },
         {
           "name": "Jared Goff",
@@ -2668,7 +2668,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 29.5,
-          "projPoints": 12.6
+          "projPoints": 12.4
         },
         {
           "name": "Rhamondre Stevenson",
@@ -2723,7 +2723,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 24.6,
           "last3AvgPoints": 10.6,
-          "projPoints": 8.5
+          "projPoints": 8.6
         }
       ],
       "flaggedCount": 2
@@ -3709,7 +3709,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 29.4,
           "last3AvgPoints": 17.6,
-          "projPoints": 18.1
+          "projPoints": 18
         },
         {
           "name": "Devin Singletary",
@@ -3920,7 +3920,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18,
           "last3AvgPoints": 13.7,
-          "projPoints": 13.7
+          "projPoints": 13.8
         },
         {
           "name": "Kimani Vidal",
@@ -3953,7 +3953,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.6
+          "projPoints": 2.5
         },
         {
           "name": "Mason Taylor",
@@ -4041,7 +4041,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.6,
           "last3AvgPoints": 19.2,
-          "projPoints": 21.2
+          "projPoints": 21.3
         },
         {
           "name": "Isaiah Likely",
@@ -4130,7 +4130,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 15.5,
-          "projPoints": 9.1
+          "projPoints": 9
         },
         {
           "name": "George Holani",
@@ -4240,7 +4240,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 1.9,
-          "projPoints": 6.6
+          "projPoints": 6.5
         },
         {
           "name": "Deebo Samuel Sr.",
@@ -4251,7 +4251,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.2,
           "last3AvgPoints": 15.6,
-          "projPoints": 10
+          "projPoints": 10.1
         },
         {
           "name": "Ty Johnson",
