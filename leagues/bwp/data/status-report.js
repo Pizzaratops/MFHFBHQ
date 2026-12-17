@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-17T08:03:29.165Z",
+  "generatedAt": "2026-12-17T10:03:25.681Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -911,7 +911,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 4
+          "projPoints": 3.9
         },
         {
           "name": "Breece Hall",
@@ -2181,7 +2181,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 8.2,
-          "projPoints": 12.2
+          "projPoints": 12.1
         },
         {
           "name": "Rico Dowdle",
@@ -4317,7 +4317,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.7,
           "last3AvgPoints": 1.7,
-          "projPoints": 7.6
+          "projPoints": 7.7
         },
         {
           "name": "Malik Willis",
