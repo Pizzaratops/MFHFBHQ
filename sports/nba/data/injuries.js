@@ -1,10 +1,9 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T00:35:00.902Z",
+  "updated": "2026-12-17T00:50:44.694Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
-    "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-15"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -45,7 +44,6 @@ const NBA_INJURIES = {
     "Javonte Green": ["DET","Out","OUT","2026-12-18","Groin",0,"2026-12-15"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jaylen Brown": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-16"],
-    "Jaylen Clark": ["MIN","Out","GTD","2026-12-16","Hamstring",0,"2026-12-15"],
     "Jett Howard": ["DAL","Out","OUT","2026-12-17","Knee",0,"2026-12-16"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2026-12-25","Knee",0,"2026-12-16"],
@@ -64,10 +62,10 @@ const NBA_INJURIES = {
     "Koa Peat": ["PHX","Out","OUT","2026-12-18","Ankle",0,"2026-12-15"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-18","Hamstring",0,"2026-12-10"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
-    "Kyle Kuzma": ["MIL","Day-To-Day","OUT","2026-12-18","Groin",0,"2026-12-16"],
+    "Kyle Kuzma": ["MIL","Out","OUT","2026-12-18","Groin",0,"2026-12-17"],
     "Labaron Philon Jr.": ["PHI","Day-To-Day","GTD","2026-12-17","Illness",0,"2026-12-16"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
-    "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-16","Calf",0,"2026-12-15"],
+    "Luka Doncic": ["LAL","Day-To-Day","","","",0,"2026-12-15"],
     "Luke Kennard": ["PHX","Out","OUT","2026-12-18","Back",0,"2026-12-17"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-18","Personal",0,"2026-12-16"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
