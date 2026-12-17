@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T17:01:10.150Z",
+  "updated": "2026-12-17T18:04:17.277Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
@@ -39,6 +39,7 @@ const NBA_INJURIES = {
     "Isaiah Hartenstein": ["OKC","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
     "Isaiah Joe": ["DET","Day-To-Day","GTD","2026-12-18","Illness",0,"2026-12-17"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
+    "Jabari Walker": ["PHI","Day-To-Day","GTD","2026-12-17","Illness",0,"2026-12-17"],
     "Jaime Jaquez Jr.": ["MIL","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
@@ -68,7 +69,7 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","GTD","2026-12-18","Groin",0,"2026-12-17"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-17","Knee",0,"2026-12-17"],
-    "Labaron Philon Jr.": ["PHI","Day-To-Day","GTD","2026-12-17","Illness",0,"2026-12-16"],
+    "Labaron Philon Jr.": ["PHI","Day-To-Day","GTD","2026-12-17","Illness",0,"2026-12-17"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Luke Kennard": ["PHX","Out","GTD","2026-12-18","Back",0,"2026-12-17"],
     "Luke Kornet": ["SA","Day-To-Day","GTD","2026-12-18","Personal",0,"2026-12-17"],
