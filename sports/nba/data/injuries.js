@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T00:50:44.694Z",
+  "updated": "2026-12-17T01:01:03.792Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -16,7 +16,7 @@ const NBA_INJURIES = {
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2027-01-02","Hand",0,"2026-12-16"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
-    "Cameron Carr": ["LAL","Day-To-Day","GTD","2026-12-16","Illness",0,"2026-12-17"],
+    "Cameron Carr": ["LAL","Out","OUT","2026-12-18","Illness",0,"2026-12-17"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
@@ -65,7 +65,6 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-18","Groin",0,"2026-12-17"],
     "Labaron Philon Jr.": ["PHI","Day-To-Day","GTD","2026-12-17","Illness",0,"2026-12-16"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
-    "Luka Doncic": ["LAL","Day-To-Day","","","",0,"2026-12-15"],
     "Luke Kennard": ["PHX","Out","OUT","2026-12-18","Back",0,"2026-12-17"],
     "Luke Kornet": ["SA","Out","OUT","2026-12-18","Personal",0,"2026-12-16"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
