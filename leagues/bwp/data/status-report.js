@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-17T06:03:31.274Z",
+  "generatedAt": "2026-12-17T08:03:29.165Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -944,7 +944,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 42.1,
           "last3AvgPoints": 24.7,
-          "projPoints": 25.2
+          "projPoints": 25.1
         },
         {
           "name": "Denver Broncos",
@@ -1198,7 +1198,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 42.1,
           "last3AvgPoints": 24.7,
-          "projPoints": 25.2
+          "projPoints": 25.1
         },
         {
           "name": "Sean Tucker",
@@ -1243,7 +1243,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 15.5,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Brevyn Spann-Ford",
@@ -1364,7 +1364,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.7,
           "last3AvgPoints": 8,
-          "projPoints": 4.6
+          "projPoints": 4.5
         },
         {
           "name": "Sam Roush",
@@ -1452,7 +1452,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.7,
           "last3AvgPoints": 6.7,
-          "projPoints": 5.7
+          "projPoints": 5.6
         },
         {
           "name": "George Kittle",
@@ -3709,7 +3709,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 29.4,
           "last3AvgPoints": 17.6,
-          "projPoints": 18.2
+          "projPoints": 18.1
         },
         {
           "name": "Devin Singletary",
@@ -4130,7 +4130,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 15.5,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "George Holani",
