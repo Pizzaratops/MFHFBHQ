@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T18:04:17.277Z",
+  "updated": "2026-12-17T18:20:02.733Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
@@ -68,7 +68,7 @@ const NBA_INJURIES = {
     "Kris Dunn": ["DEN","Day-To-Day","GTD","2026-12-17","Not Injury Related",0,"2026-12-17"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","GTD","2026-12-18","Groin",0,"2026-12-17"],
-    "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-17","Knee",0,"2026-12-17"],
+    "Kyrie Irving": ["DAL","Day-To-Day","OUT","2026-12-17","Knee",0,"2026-12-17"],
     "Labaron Philon Jr.": ["PHI","Day-To-Day","GTD","2026-12-17","Illness",0,"2026-12-17"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Luke Kennard": ["PHX","Out","GTD","2026-12-18","Back",0,"2026-12-17"],
@@ -100,6 +100,7 @@ const NBA_INJURIES = {
     "Spencer Jones": ["DEN","Out","OUT","2026-12-23","Thumb",0,"2026-12-17"],
     "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-18","Elbow",0,"2026-12-17"],
     "Steven Adams": ["HOU","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
+    "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-17","Hamstring",0,"2026-12-17"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-22","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","GTD","2026-12-18","Wrist",0,"2026-12-16"],
