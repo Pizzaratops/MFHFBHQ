@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-17T04:02:47.666Z
+//  Stand: 2026-12-17T05:02:48.778Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -316,7 +316,7 @@ const WC_PLAYER_POOL = [
 ["0623k","Dereon Seabron","(N/A)","SG","SG,G,Flx","FA"],
 ["06v5h","Derik Queen","NOR","C","PF,C,F,Flx","T"],
 ["05wvw","Derrick Alston","(N/A)","SF","SG,G,SF,F,Flx","FA"],
-["048zt","Derrick Jones","LAC","SF","SF,PF,F,Flx","T"],
+["048zt","Derrick Jones","DEN","SF","SF,PF,F,Flx","T"],
 ["04ewt","Derrick White","BOS","SG","PG,SG,G,Flx","T"],
 ["05qt3","Desmond Bane","ORL","SG","SG,G,SF,F,Flx","T"],
 ["03nwm","Devin Booker","PHO","SG","PG,SG,G,SF,F,Flx","T"],
@@ -784,7 +784,7 @@ const WC_PLAYER_POOL = [
 ["06v87","Koby Brea","(N/A)","SG","SG,G,Flx","FA"],
 ["06v5n","Kon Knueppel","CHA","SF","PG,SG,G,SF,F,Flx","T"],
 ["04qt0","Kostas Antetokounmpo","(N/A)","PF","PF,F,Flx","FA"],
-["042n2","Kris Dunn","LAC","PG","PG,SG,G,Flx","T"],
+["042n2","Kris Dunn","DEN","PG","PG,SG,G,Flx","T"],
 ["06ca5","Kris Murray","MEM","SF","SF,F,Flx","T"],
 ["03el5","Kristaps Porzingis","GSW","C","PF,C,F,Flx","T"],
 ["059fx","Ky Bowman","(N/A)","PG","PG,G,Flx","FA"],
