@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T19:16:17.393Z",
+  "updated": "2026-12-17T19:41:34.680Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
@@ -30,7 +30,7 @@ const NBA_INJURIES = {
     "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-18","Knee",0,"2026-12-17"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-16"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
-    "Derrick Jones Jr.": ["DEN","Day-To-Day","GTD","2026-12-17","Not Injury Related",0,"2026-12-17"],
+    "Derrick Jones Jr.": ["DEN","Out","OUT","2026-12-19","Not Injury Related",0,"2026-12-17"],
     "Derrick White": ["BOS","Day-To-Day","GTD","2026-12-18","Rest",0,"2026-12-17"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
@@ -60,12 +60,12 @@ const NBA_INJURIES = {
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-21","Hamstring",0,"2026-12-15"],
     "Karlo Matkovic": ["NO","Out","GTD","2026-12-18","Achilles",0,"2026-12-15"],
-    "Kawhi Leonard": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-15"],
+    "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Kevin McCullar Jr.": ["TOR","Day-To-Day","GTD","2026-12-20","Hamstring",0,"2026-12-17"],
     "Koa Peat": ["PHX","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-21","Hamstring",0,"2026-12-10"],
-    "Kris Dunn": ["DEN","Day-To-Day","GTD","2026-12-17","Not Injury Related",0,"2026-12-17"],
+    "Kris Dunn": ["DEN","Out","OUT","2026-12-19","Not Injury Related",0,"2026-12-17"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","GTD","2026-12-18","Groin",0,"2026-12-17"],
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-19","Knee",0,"2026-12-17"],
@@ -93,7 +93,7 @@ const NBA_INJURIES = {
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
-    "Rui Hachimura": ["DEN","Day-To-Day","GTD","2026-12-17","Not Injury Related",0,"2026-12-17"],
+    "Rui Hachimura": ["DEN","Out","OUT","2026-12-19","Not Injury Related",0,"2026-12-17"],
     "Scottie Barnes": ["TOR","Day-To-Day","GTD","2026-12-18","Knee",0,"2026-12-17"],
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-17","Knee",0,"2026-12-17"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
