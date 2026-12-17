@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T01:23:09.067Z",
+  "updated": "2026-12-17T01:45:23.622Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -99,8 +99,8 @@ const NBA_INJURIES = {
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
+    "Tyrese Haliburton": ["IND","Day-To-Day","GTD","2026-12-16","Undisclosed",0,"2026-12-17"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
-    "Wendell Carter Jr.": ["ORL","Day-To-Day","GTD","2026-12-16","Lower Leg",0,"2026-12-17"],
     "Yang Hansen": ["POR","Out","OUT","2026-12-19","Ankle",0,"2026-12-16"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-18","Toe",0,"2026-12-16"]
   }
