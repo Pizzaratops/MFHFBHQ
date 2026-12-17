@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-17T13:02:53.006Z
+//  Stand: 2026-12-17T14:02:56.387Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -604,7 +604,7 @@ const WC_PLAYER_POOL = [
 ["076ur","Jaylin Sellers","CHI","PG","PG,G,Flx","FA"],
 ["06ps6","Jaylin Williams","(N/A)","F","SF,PF,F,Flx","FA"],
 ["0621x","Jaylin Williams","OKC","PF","PF,C,F,Flx","FA"],
-["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","T"],
+["06mkc","Jaylon Tyson","CLE","SG","SG,G,SF,F,Flx","FA"],
 ["073rx","Jayson Kent","POR","SF","SF,F,Flx","FA"],
 ["03xmv","Jayson Tatum","BOS","PF","SF,PF,F,Flx","T"],
 ["06hi9","Jazian Gortman","(N/A)","PG","PG,G,Flx","FA"],
@@ -658,7 +658,7 @@ const WC_PLAYER_POOL = [
 ["05xok","Jordan Burns","(N/A)","PG","PG,G,Flx","FA"],
 ["03byk","Jordan Clarkson","NYK","SG","SG,G,SF,F,Flx","FA"],
 ["05qzf","Jordan Ford","(N/A)","PG","PG,G,Flx","FA"],
-["05ux3","Jordan Goodwin","PHO","PG","PG,SG,G,Flx","FA"],
+["05ux3","Jordan Goodwin","PHO","PG","PG,SG,G,Flx","T"],
 ["06303","Jordan Hall","(N/A)","SG","PG,SG,G,SF,PF,F,Flx","FA"],
 ["06ca9","Jordan Hawkins","CHI","SG","SG,G,Flx","FA"],
 ["04xhz","Jordan McLaughlin","SAS","PG","PG,G,Flx","FA"],
@@ -988,7 +988,7 @@ const WC_PLAYER_POOL = [
 ["0722p","Norchad Omier","CLE","PF","SF,PF,F,Flx","FA"],
 ["03r7z","Norman Powell","CHI","SG","SG,G,SF,F,Flx","T"],
 ["06eoe","Obadiah Noel","(N/A)","SG","SG,G,Flx","FA"],
-["05qsx","Obi Toppin","IND","PF","PF,C,F,Flx","FA"],
+["05qsx","Obi Toppin","IND","PF","PF,C,F,Flx","T"],
 ["0621d","Ochai Agbaji","(N/A)","SG","SG,G,SF,F,Flx","FA"],
 ["04ewn","OG Anunoby","NYK","PF","SF,PF,F,Flx","T"],
 ["05yab","Olivier Sarr","(N/A)","C","C,Flx","FA"],
@@ -1226,7 +1226,7 @@ const WC_PLAYER_POOL = [
 ["05qtv","Tyrese Haliburton","IND","PG","PG,SG,G,Flx","T"],
 ["0622e","Tyrese Martin","(N/A)","SG","SG,G,Flx","FA"],
 ["05qsq","Tyrese Maxey","PHI","PG","PG,SG,G,Flx","T"],
-["06v8f","Tyrese Proctor","CLE","PG","PG,G,Flx","T"],
+["06v8f","Tyrese Proctor","CLE","PG","PG,G,Flx","FA"],
 ["071oo","Tyrese Samuel","(N/A)","PF","SF,PF,F,Flx","FA"],
 ["07ao9","Tyrone Marshall","(N/A)","SF","SF,F,Flx","FA"],
 ["07aqf","Tyson Degenhart","(N/A)","SF","SF,F,Flx","FA"],
