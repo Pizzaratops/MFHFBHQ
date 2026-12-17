@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T21:07:26.114Z",
+  "updated": "2026-12-17T21:28:49.300Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
@@ -77,7 +77,7 @@ const NBA_INJURIES = {
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","GTD","2026-12-18","Groin",0,"2026-12-15"],
     "Mohamed Diawara": ["NY","Day-To-Day","GTD","2026-12-18","Calf",0,"2026-12-17"],
-    "Moritz Wagner": ["BKN","Out","GTD","2026-12-18","Knee",0,"2026-12-16"],
+    "Moritz Wagner": ["BKN","Out","GTD","2026-12-18","Knee",0,"2026-12-17"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-16"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
@@ -95,7 +95,7 @@ const NBA_INJURIES = {
     "Quinten Post": ["MEM","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Out","OUT","2026-12-19","Not Injury Related",0,"2026-12-17"],
-    "Scottie Barnes": ["TOR","Day-To-Day","GTD","2026-12-18","Knee",0,"2026-12-17"],
+    "Scottie Barnes": ["TOR","Out","OUT","2026-12-20","Knee",0,"2026-12-17"],
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-17","Knee",0,"2026-12-17"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-23","Thumb",0,"2026-12-17"],
