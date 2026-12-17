@@ -61,7 +61,7 @@ const DYNASTY_LIVE = [
   { name: "Brayden Burries", baseRank: 93, liveRank: 85, delta: 8, games: 28, expRank: 218, seasonRank: 151, shift: 0.09, source: "season" },
   { name: "Keegan Murray", baseRank: 97, liveRank: 113, delta: -16, games: 17, expRank: 60, seasonRank: 191, shift: -0.15, source: "season" },
   { name: "Anthony Black", baseRank: 100, liveRank: 92, delta: 8, games: 21, expRank: 135, seasonRank: 89, shift: 0.09, source: "season" },
-  { name: "Ryan Rollins", baseRank: 103, liveRank: 129, delta: -26, games: 26, expRank: 52, seasonRank: 167, shift: -0.23, source: "season" },
+  { name: "Ryan Rollins", baseRank: 103, liveRank: 129, delta: -26, games: 26, expRank: 52, seasonRank: 165, shift: -0.22, source: "season" },
   { name: "Ace Bailey", baseRank: 106, liveRank: 92, delta: 14, games: 28, expRank: 149, seasonRank: 81, shift: 0.15, source: "season" },
   { name: "Khaman Maluach", baseRank: 111, liveRank: 124, delta: -13, games: 26, expRank: 102, seasonRank: 164, shift: -0.11, source: "season" },
   { name: "Payton Pritchard", baseRank: 112, liveRank: 129, delta: -17, games: 25, expRank: 66, seasonRank: 157, shift: -0.14, source: "season" },
