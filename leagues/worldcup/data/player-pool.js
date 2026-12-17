@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-17T06:02:53.887Z
+//  Stand: 2026-12-17T07:02:49.570Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -9,7 +9,7 @@ const WC_PLAYER_POOL = [
 ["0664x","A.J. Reeves","(N/A)","G","PG,SG,G,Flx","FA"],
 ["05uw9","Aamir Simms","(N/A)","PF","PF,F,Flx","FA"],
 ["06q8b","Aaron Estrada","(N/A)","PG","PG,G,Flx","FA"],
-["03al0","Aaron Gordon","(N/A)","PF","PF,C,F,Flx","T"],
+["03al0","Aaron Gordon","LAC","PF","PF,C,F,Flx","T"],
 ["05uuf","Aaron Henry","(N/A)","SF","SF,F,Flx","FA"],
 ["04qs0","Aaron Holiday","(N/A)","PG","PG,G,Flx","FA"],
 ["05qt4","Aaron Nesmith","IND","SF","SF,PF,F,Flx","T"],
@@ -1287,7 +1287,7 @@ const WC_PLAYER_POOL = [
 ["03ams","Zach LaVine","SAC","SG","PG,SG,G,SF,F,Flx","T"],
 ["0723g","Zack Austin","CLE","SG","SG,G,SF,PF,F,Flx","FA"],
 ["05qtz","Zavier Simpson","(N/A)","PG","PG,G,Flx","FA"],
-["05quh","Zeke Nnaji","(N/A)","PF","PF,C,F,Flx","FA"],
+["05quh","Zeke Nnaji","LAC","PF","PF,C,F,Flx","FA"],
 ["04qrt","Zhaire Smith","(N/A)","SG","SG,G,Flx","FA"],
 ["05uik","Ziaire Williams","LAL","SF","SG,G,SF,F,Flx","FA"],
 ["051oh","Zion Williamson","NOR","PF","SF,PF,F,Flx","T"],
