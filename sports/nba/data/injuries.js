@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T21:28:49.300Z",
+  "updated": "2026-12-17T21:58:54.213Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
@@ -24,7 +24,7 @@ const NBA_INJURIES = {
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
     "Collin Gillespie": ["PHX","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
-    "Collin Murray-Boyles": ["TOR","Out","GTD","2026-12-18","Lower Leg",0,"2026-12-16"],
+    "Collin Murray-Boyles": ["TOR","Out","GTD","2026-12-18","Lower Leg",0,"2026-12-17"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-23","Groin",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
@@ -34,6 +34,7 @@ const NBA_INJURIES = {
     "Derrick Jones Jr.": ["DEN","Out","OUT","2026-12-19","Not Injury Related",0,"2026-12-17"],
     "Derrick White": ["BOS","Day-To-Day","GTD","2026-12-18","Rest",0,"2026-12-17"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
+    "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-18","Shoulder",0,"2026-12-17"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
@@ -89,7 +90,7 @@ const NBA_INJURIES = {
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-15"],
     "Paul George": ["BOS","Day-To-Day","GTD","2026-12-18","Knee",0,"2026-12-17"],
-    "Paul Reed": ["DET","Out","GTD","2026-12-18","Ankle",0,"2026-12-15"],
+    "Paul Reed": ["DET","Out","OUT","2026-12-20","Ankle",0,"2026-12-15"],
     "Payton Pritchard": ["BOS","Out","GTD","2026-12-18","Personal",0,"2026-12-17"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
