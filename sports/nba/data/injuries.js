@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T16:52:57.689Z",
+  "updated": "2026-12-17T17:01:10.150Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
@@ -59,7 +59,6 @@ const NBA_INJURIES = {
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-21","Hamstring",0,"2026-12-15"],
     "Karlo Matkovic": ["NO","Out","GTD","2026-12-18","Achilles",0,"2026-12-15"],
-    "Kasparas Jakucionis": ["MIL","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"],
     "Kawhi Leonard": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-15"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Kevin McCullar Jr.": ["TOR","Day-To-Day","GTD","2026-12-20","Hamstring",0,"2026-12-17"],
