@@ -2,7 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-16",
   "games": [
-    "Southern Jaguars @ Oregon Ducks (13:33 - 2nd)",
     "Memphis Tigers 76 @ Texas Longhorns 88 (Final)",
     "Alcorn State Braves 56 @ Miami Hurricanes 119 (Final)",
     "Northern Arizona Lumberjacks 65 @ West Virginia Mountaineers 82 (Final)",
@@ -30,10 +29,11 @@
     "Colorado Christian Cougars 40 @ Denver Pioneers 71 (Final)",
     "Utah Valley Wolverines 53 @ Boise State Broncos 87 (Final)",
     "Long Island University Sharks 57 @ Louisville Cardinals 73 (Final)",
-    "Portland Pilots 68 @ Utah Utes 75 (Final)"
+    "Portland Pilots 68 @ Utah Utes 75 (Final)",
+    "Southern Jaguars 85 @ Oregon Ducks 100 (Final)"
   ],
   "leagueAvg": {
-    "fg": 47.6,
-    "ft": 72.6
+    "fg": 47.5,
+    "ft": 72.9
   }
 }
