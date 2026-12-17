@@ -1,0 +1,168 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-17",
+  "games": [
+    {
+      "id": "401922513",
+      "line": "Illinois State Redbirds @ Murray State Racers (12/17 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 6:00 PM EST",
+      "away": {
+        "abbr": "IlSt",
+        "name": "Illinois State Redbirds",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mur",
+        "name": "Murray State Racers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920927",
+      "line": "Mount St. Mary's Mountaineers @ Nebraska Cornhuskers (12/17 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 7:00 PM EST",
+      "away": {
+        "abbr": "MSM",
+        "name": "Mount St. Mary's Mountaineers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Nebras",
+        "name": "Nebraska Cornhuskers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920813",
+      "line": "Holy Cross Crusaders @ Texas A&M Aggies (12/17 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 7:00 PM EST",
+      "away": {
+        "abbr": "HC",
+        "name": "Holy Cross Crusaders",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TAMU",
+        "name": "Texas A&M Aggies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919026",
+      "line": "Middle Tennessee Blue Raiders @ UAB Blazers (12/17 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 7:30 PM EST",
+      "away": {
+        "abbr": "MTSU",
+        "name": "Middle Tennessee Blue Raiders",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UAB",
+        "name": "UAB Blazers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909691",
+      "line": "Grambling Tigers @ Duke Blue Devils (12/17 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 8:00 PM EST",
+      "away": {
+        "abbr": "GRAM",
+        "name": "Grambling Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Duke",
+        "name": "Duke Blue Devils",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920730",
+      "line": "Bethune-Cookman Wildcats @ Iowa Hawkeyes (12/17 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 9:00 PM EST",
+      "away": {
+        "abbr": "BCU",
+        "name": "Bethune-Cookman Wildcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Iowa",
+        "name": "Iowa Hawkeyes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911528",
+      "line": "Idaho State Bengals @ UC Davis Aggies (12/17 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 9:00 PM EST",
+      "away": {
+        "abbr": "IDST",
+        "name": "Idaho State Bengals",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCDav",
+        "name": "UC Davis Aggies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906812",
+      "line": "Jackson State Tigers @ Oklahoma Sooners (12/17 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 9:00 PM EST",
+      "away": {
+        "abbr": "JKST",
+        "name": "Jackson State Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Okla",
+        "name": "Oklahoma Sooners",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921172",
+      "line": "Cleveland State Vikings @ Oregon State Beavers (12/17 - 9:30 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 9:30 PM EST",
+      "away": {
+        "abbr": "CLE",
+        "name": "Cleveland State Vikings",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OrSt",
+        "name": "Oregon State Beavers",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
