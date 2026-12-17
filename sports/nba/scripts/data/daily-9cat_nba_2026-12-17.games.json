@@ -1,0 +1,60 @@
+{
+  "league": "nba",
+  "date": "2026-12-17",
+  "games": [
+    {
+      "id": "401910130",
+      "line": "Portland Trail Blazers @ Indiana Pacers (12/17 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 7:00 PM EST",
+      "away": {
+        "abbr": "POR",
+        "name": "Portland Trail Blazers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910131",
+      "line": "Dallas Mavericks @ Philadelphia 76ers (12/17 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 7:00 PM EST",
+      "away": {
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910132",
+      "line": "Atlanta Hawks @ Denver Nuggets (12/17 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/17 - 9:00 PM EST",
+      "away": {
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
