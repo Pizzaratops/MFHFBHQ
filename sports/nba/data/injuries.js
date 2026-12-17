@@ -1,8 +1,9 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T15:19:30.242Z",
+  "updated": "2026-12-17T15:45:21.222Z",
   "players": {
+    "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alex Caruso": ["OKC","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -29,6 +30,7 @@ const NBA_INJURIES = {
     "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-18","Knee",0,"2026-12-17"],
     "Dean Wade": ["PHI","Out","GTD","2026-12-17","Hamstring",0,"2026-12-16"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
+    "Derrick Jones Jr.": ["DEN","Day-To-Day","GTD","2026-12-17","Not Injury Related",0,"2026-12-17"],
     "Derrick White": ["BOS","Day-To-Day","GTD","2026-12-18","Rest",0,"2026-12-17"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
@@ -62,6 +64,7 @@ const NBA_INJURIES = {
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-21","Hamstring",0,"2026-12-10"],
+    "Kris Dunn": ["DEN","Day-To-Day","GTD","2026-12-17","Not Injury Related",0,"2026-12-17"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","GTD","2026-12-18","Groin",0,"2026-12-17"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-17","Knee",0,"2026-12-17"],
@@ -78,6 +81,7 @@ const NBA_INJURIES = {
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Nate Ament": ["MIL","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
+    "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
@@ -88,11 +92,13 @@ const NBA_INJURIES = {
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
+    "Rui Hachimura": ["DEN","Day-To-Day","GTD","2026-12-17","Not Injury Related",0,"2026-12-17"],
     "Scottie Barnes": ["TOR","Day-To-Day","GTD","2026-12-18","Knee",0,"2026-12-17"],
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-17","Knee",0,"2026-12-16"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-23","Thumb",0,"2026-12-17"],
     "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-18","Elbow",0,"2026-12-17"],
+    "Steven Adams": ["HOU","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-22","Heel",0,"2026-12-01"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","GTD","2026-12-18","Wrist",0,"2026-12-16"],
@@ -105,6 +111,7 @@ const NBA_INJURIES = {
     "Tyrese Haliburton": ["IND","Day-To-Day","GTD","2026-12-17","Leg",0,"2026-12-17"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Out","OUT","2026-12-19","Ankle",0,"2026-12-16"],
-    "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-18","Toe",0,"2026-12-16"]
+    "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-18","Toe",0,"2026-12-16"],
+    "Zeke Nnaji": ["LAC","Day-To-Day","GTD","2026-12-18","Not Injury Related",0,"2026-12-17"]
   }
 };
