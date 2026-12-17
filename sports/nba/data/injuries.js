@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T03:01:16.339Z",
+  "updated": "2026-12-17T12:46:02.048Z",
   "players": {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alex Caruso": ["OKC","Day-To-Day","GTD","2026-12-16","Ankle",0,"2026-12-17"],
@@ -64,6 +64,7 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-18","Hamstring",0,"2026-12-10"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-18","Groin",0,"2026-12-17"],
+    "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-17","Knee",0,"2026-12-17"],
     "Labaron Philon Jr.": ["PHI","Day-To-Day","GTD","2026-12-17","Illness",0,"2026-12-16"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Luke Kennard": ["PHX","Out","OUT","2026-12-18","Back",0,"2026-12-17"],
