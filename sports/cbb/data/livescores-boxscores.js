@@ -5302,9 +5302,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401925825",
-      line: "Charlotte 49ers @ UIC Flames (12/18 - 12:00 PM EST)",
+      line: "Charlotte 49ers @ UIC Flames (Halftime)",
       completed: false,
-      statusText: "12/18 - 12:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "UNCC", name: "Charlotte 49ers", score: null,
         players: [
