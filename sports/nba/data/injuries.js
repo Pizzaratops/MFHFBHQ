@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T19:42:15.816Z",
+  "updated": "2026-12-18T20:28:47.992Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
     "Aaron Wiggins": ["ATL","Day-To-Day","GTD","2026-12-19","Achilles",0,"2026-12-18"],
@@ -110,7 +110,7 @@ const NBA_INJURIES = {
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyler Herro": ["MIL","Day-To-Day","GTD","2026-12-18","Foot",0,"2026-12-18"],
-    "Tyrese Haliburton": ["IND","Day-To-Day","GTD","2026-12-20","Leg",0,"2026-12-18"],
+    "Tyrese Haliburton": ["IND","Out","OUT","2027-01-02","Leg",0,"2026-12-18"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Wendell Carter Jr.": ["ORL","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-18"],
     "Yang Hansen": ["POR","Out","GTD","2026-12-19","Ankle",0,"2026-12-16"],
