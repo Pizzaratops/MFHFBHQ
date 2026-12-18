@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-18T02:03:28.877Z",
+  "generatedAt": "2026-12-18T04:03:15.233Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -911,7 +911,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 3.9
+          "projPoints": 4
         },
         {
           "name": "Breece Hall",
@@ -1353,7 +1353,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1,
           "last3AvgPoints": 0.6,
-          "projPoints": 2
+          "projPoints": 2.2
         },
         {
           "name": "Makai Lemon",
@@ -1728,7 +1728,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.5,
           "last3AvgPoints": 0.7,
-          "projPoints": 2.1
+          "projPoints": 2.3
         },
         {
           "name": "Drew Allar",
@@ -1761,7 +1761,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.3,
           "last3AvgPoints": 9.1,
-          "projPoints": 6.3
+          "projPoints": 6.4
         },
         {
           "name": "Aaron Jones Sr.",
@@ -2093,7 +2093,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.3,
           "last3AvgPoints": 9.1,
-          "projPoints": 6.1
+          "projPoints": 6
         },
         {
           "name": "Jalen Coker",
@@ -4030,7 +4030,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.3,
           "last3AvgPoints": 9.1,
-          "projPoints": 6.3
+          "projPoints": 6.4
         },
         {
           "name": "Christian McCaffrey",
@@ -4152,7 +4152,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.9,
           "last3AvgPoints": 6.5,
-          "projPoints": 7.4
+          "projPoints": 7.3
         },
         {
           "name": "Jaylin Noel",
@@ -4317,7 +4317,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.7,
           "last3AvgPoints": 1.7,
-          "projPoints": 7.7
+          "projPoints": 7.6
         },
         {
           "name": "Malik Willis",
