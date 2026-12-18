@@ -2980,9 +2980,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910132",
-      line: "Atlanta Hawks @ Denver Nuggets (3:10 - 2nd)",
+      line: "Atlanta Hawks @ Denver Nuggets (9:48 - 4th)",
       completed: false,
-      statusText: "3:10 - 2nd",
+      statusText: "9:48 - 4th",
       away: {
         abbr: "ATL", name: "Atlanta Hawks", score: null,
         players: [

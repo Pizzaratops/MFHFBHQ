@@ -1,9 +1,10 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T00:23:49.769Z",
+  "updated": "2026-12-18T04:01:21.351Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
+    "Aaron Wiggins": ["ATL","Out","OUT","2026-12-19","Achilles",0,"2026-12-18"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-20","Ankle",0,"2026-12-17"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
@@ -23,7 +24,7 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
-    "Coby White": ["CHA","Out","OUT","2026-12-18","Calf",0,"2026-12-17"],
+    "Coby White": ["CHA","Out","OUT","2026-12-19","Calf",0,"2026-12-17"],
     "Collin Gillespie": ["PHX","Out","OUT","2026-12-20","Ankle",0,"2026-12-17"],
     "Collin Murray-Boyles": ["TOR","Out","GTD","2026-12-18","Lower Leg",0,"2026-12-17"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],

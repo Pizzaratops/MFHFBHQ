@@ -9087,7 +9087,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-17": {
-      games: ["Portland Trail Blazers 108 @ Indiana Pacers 100 (Final)","Dallas Mavericks 108 @ Philadelphia 76ers 111 (Final)","Atlanta Hawks @ Denver Nuggets (3:10 - 2nd)"],
+      games: ["Portland Trail Blazers 108 @ Indiana Pacers 100 (Final)","Dallas Mavericks 108 @ Philadelphia 76ers 111 (Final)","Atlanta Hawks @ Denver Nuggets (9:48 - 4th)"],
       leagueAvg: { fg: 46.5, ft: 79.2 },
       players: [
         { rank: 1, name: "Tyrese Maxey", team: "PHI", min: 33, pts: 31, reb: 2, ast: 4, stl: 0, blk: 0, to: 0, tpm: 5, fgPct: 56.3, ftPct: 100, composite: 8.06, zScores: { pts: 2.403, reb: -0.574, ast: 0.468, stl: -0.765, blk: -0.424, tpm: 2.514, fgImpact: 1.074, ftImpact: 2.597, to: 0.76 } },
