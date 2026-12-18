@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T18:46:28.290Z",
+  "updated": "2026-12-18T19:14:18.675Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
     "Aaron Wiggins": ["ATL","Day-To-Day","GTD","2026-12-19","Achilles",0,"2026-12-18"],
@@ -71,7 +71,6 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-21","Hamstring",0,"2026-12-10"],
     "Kris Dunn": ["DEN","Day-To-Day","GTD","2026-12-19","Not Injury Related",0,"2026-12-18"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
-    "Kyle Kuzma": ["MIL","Out","GTD","2026-12-18","Groin",0,"2026-12-17"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-19","Knee",0,"2026-12-18"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-19","Toe",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-18","Calf",0,"2026-12-17"],
@@ -83,7 +82,7 @@ const NBA_INJURIES = {
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-16"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
-    "Nate Ament": ["MIL","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
+    "Nate Ament": ["MIL","Day-To-Day","OUT","2026-12-20","Back",0,"2026-12-17"],
     "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-18","Neck",0,"2026-12-17"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
