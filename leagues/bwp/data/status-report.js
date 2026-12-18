@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-18T08:03:21.618Z",
+  "generatedAt": "2026-12-18T10:03:34.314Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -630,7 +630,7 @@ const STATUS_REPORT_DATA = {
           "name": "Zay Flowers",
           "pos": "WR",
           "nfl": "BAL",
-          "isStarter": false,
+          "isStarter": true,
           "status": "Q",
           "flag": false,
           "lastGamePoints": null,
