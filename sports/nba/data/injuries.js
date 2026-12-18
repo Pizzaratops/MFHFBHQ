@@ -1,10 +1,10 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T20:28:47.992Z",
+  "updated": "2026-12-18T22:23:42.001Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
-    "Aaron Wiggins": ["ATL","Day-To-Day","GTD","2026-12-19","Achilles",0,"2026-12-18"],
+    "Aaron Wiggins": ["ATL","Out","OUT","2026-12-20","Achilles",0,"2026-12-18"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-16"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-20","Ankle",0,"2026-12-17"],
     "Alex Sarr": ["WSH","Day-To-Day","GTD","2026-12-18","Illness",0,"2026-12-18"],
@@ -60,7 +60,7 @@ const NBA_INJURIES = {
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-23","Foot",0,"2026-12-16"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-23","Ankle",0,"2026-12-05"],
-    "Jrue Holiday": ["POR","Out","GTD","2026-12-19","Shoulder",0,"2026-12-17"],
+    "Jrue Holiday": ["POR","Out","GTD","2026-12-19","Shoulder",0,"2026-12-18"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-21","Hamstring",0,"2026-12-15"],
     "Karlo Matkovic": ["NO","Out","OUT","2026-12-26","Achilles",0,"2026-12-17"],
@@ -113,7 +113,7 @@ const NBA_INJURIES = {
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-02","Leg",0,"2026-12-18"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Wendell Carter Jr.": ["ORL","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-18"],
-    "Yang Hansen": ["POR","Out","GTD","2026-12-19","Ankle",0,"2026-12-16"],
+    "Yang Hansen": ["POR","Out","GTD","2026-12-19","Ankle",0,"2026-12-18"],
     "Zeke Nnaji": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"]
   }
 };
