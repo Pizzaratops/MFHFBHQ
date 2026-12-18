@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T23:35:48.379Z",
+  "updated": "2026-12-18T23:50:41.317Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-18"],
     "Aaron Wiggins": ["ATL","Out","OUT","2026-12-20","Achilles",0,"2026-12-18"],
@@ -12,7 +12,7 @@ const NBA_INJURIES = {
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
-    "Baylor Scheierman": ["BOS","Day-To-Day","GTD","2026-12-18","Rest",0,"2026-12-17"],
+    "Baylor Scheierman": ["BOS","Out","OUT","2026-12-20","Rest",0,"2026-12-18"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-26","Foot",0,"2026-12-17"],
@@ -75,7 +75,7 @@ const NBA_INJURIES = {
     "Landry Shamet": ["NY","Out","OUT","2026-12-21","Calf",0,"2026-12-18"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-19","Toe",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-18","Calf",0,"2026-12-17"],
-    "Luke Kennard": ["PHX","Out","GTD","2026-12-18","Back",0,"2026-12-18"],
+    "Luke Kennard": ["PHX","Out","OUT","2026-12-20","Back",0,"2026-12-18"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","OUT","2026-12-21","Groin",0,"2026-12-18"],
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-25","Calf",0,"2026-12-18"],
@@ -90,7 +90,6 @@ const NBA_INJURIES = {
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-15"],
     "Paul Reed": ["DET","Out","OUT","2026-12-20","Ankle",0,"2026-12-18"],
-    "Payton Pritchard": ["BOS","Out","GTD","2026-12-18","Personal",0,"2026-12-17"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
@@ -99,7 +98,6 @@ const NBA_INJURIES = {
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-19","Knee",0,"2026-12-18"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-23","Thumb",0,"2026-12-17"],
-    "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-18","Elbow",0,"2026-12-17"],
     "Steven Adams": ["HOU","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
     "Tarik Biberovic": ["DAL","Out","GTD","2026-12-19","Heel",0,"2026-12-18"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
