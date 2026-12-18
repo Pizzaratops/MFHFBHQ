@@ -3,7 +3,7 @@
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-espn-rosters.js über die
 //  "Daily 9cat Live Scores" GitHub Action. Nicht von Hand editieren.
-//  Zuletzt synchronisiert: 2026-12-18T07:01:46.658Z
+//  Zuletzt synchronisiert: 2026-12-18T08:01:35.918Z
 //
 //  Wird von js/admin.js beim Seitenstart als Basis für ROSTERS geladen
 //  (ersetzt die statischen Rosters aus data/teams-rosters.js), bevor
@@ -34,7 +34,7 @@ const ROSTERS_LIVE = {
 // ist, statt dass ein seit Tagen hängender Sync unbemerkt bleibt, weil
 // alles "grün" aussieht.
 const ROSTERS_LIVE_META = {
-  aktualisiert: "2026-12-18T07:01:46.658Z",
+  aktualisiert: "2026-12-18T08:01:35.918Z",
 };
 
 // W-L-T Bilanzen je Team aus derselben ESPN-Antwort (mTeam).
@@ -45,5 +45,5 @@ const ROSTERS_LIVE_META = {
 // (anfangs plausibel 0-0-0, bis der Spielbetrieb im Oktober beginnt).
 const TEAM_RECORDS_LIVE = {
   season: 2027,
-  records: {"1":"41-30-1","2":"39-32-1","3":"38-34-0","4":"51-18-3","5":"35-37-0","6":"26-45-1","7":"38-34-0","8":"43-27-2","9":"27-45-0","10":"33-38-1","11":"35-36-1","12":"21-51-0"}
+  records: {"1":"41-30-1","2":"39-32-1","3":"38-34-0","4":"52-18-2","5":"35-37-0","6":"26-45-1","7":"38-34-0","8":"43-28-1","9":"27-45-0","10":"33-38-1","11":"35-36-1","12":"21-51-0"}
 };
