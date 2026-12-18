@@ -1,0 +1,19 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-17",
+  "games": [
+    "Grambling Tigers 64 @ Duke Blue Devils 99 (Final)",
+    "Mount St. Mary's Mountaineers 47 @ Nebraska Cornhuskers 105 (Final)",
+    "Holy Cross Crusaders 70 @ Texas A&M Aggies 86 (Final)",
+    "Illinois State Redbirds 69 @ Murray State Racers 95 (Final)",
+    "Middle Tennessee Blue Raiders 83 @ UAB Blazers 70 (Final)",
+    "Bethune-Cookman Wildcats 58 @ Iowa Hawkeyes 66 (Final)",
+    "Idaho State Bengals 58 @ UC Davis Aggies 83 (Final)",
+    "Jackson State Tigers 58 @ Oklahoma Sooners 100 (Final)",
+    "Cleveland State Vikings 76 @ Oregon State Beavers 107 (Final)"
+  ],
+  "leagueAvg": {
+    "fg": 49.7,
+    "ft": 77
+  }
+}
