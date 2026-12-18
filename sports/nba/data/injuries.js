@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T19:14:18.675Z",
+  "updated": "2026-12-18T19:42:15.816Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
     "Aaron Wiggins": ["ATL","Day-To-Day","GTD","2026-12-19","Achilles",0,"2026-12-18"],
@@ -22,6 +22,7 @@ const NBA_INJURIES = {
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2027-01-02","Hand",0,"2026-12-16"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
+    "Caris LeVert": ["MIL","Day-To-Day","GTD","2026-12-18","Knee",0,"2026-12-18"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
@@ -82,7 +83,7 @@ const NBA_INJURIES = {
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-16"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
-    "Nate Ament": ["MIL","Day-To-Day","OUT","2026-12-20","Back",0,"2026-12-17"],
+    "Nate Ament": ["MIL","Out","OUT","2026-12-20","Back",0,"2026-12-18"],
     "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-18","Neck",0,"2026-12-17"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
