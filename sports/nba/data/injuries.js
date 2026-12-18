@@ -1,14 +1,14 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T23:01:11.305Z",
+  "updated": "2026-12-18T23:03:34.977Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-18"],
     "Aaron Wiggins": ["ATL","Out","OUT","2026-12-20","Achilles",0,"2026-12-18"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-16"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-20","Ankle",0,"2026-12-17"],
-    "Alex Sarr": ["WSH","Day-To-Day","","","",0,"2026-12-18"],
     "Andrew Wiggins": ["MIA","Out","OUT","2026-12-20","Personal",0,"2026-12-18"],
+    "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-18"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -72,6 +72,7 @@ const NBA_INJURIES = {
     "Kris Dunn": ["DEN","Day-To-Day","GTD","2026-12-19","Not Injury Related",0,"2026-12-18"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-22","Knee",0,"2026-12-18"],
+    "Landry Shamet": ["NY","Out","OUT","2026-12-21","Calf",0,"2026-12-18"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-19","Toe",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-18","Calf",0,"2026-12-17"],
     "Luke Kennard": ["PHX","Out","GTD","2026-12-18","Back",0,"2026-12-18"],
@@ -104,6 +105,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-21","Wrist",0,"2026-12-18"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
+    "Tobi Lawal": ["DAL","Day-To-Day","GTD","2026-12-19","Ankle",0,"2026-12-18"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
