@@ -1,0 +1,13 @@
+{
+  "league": "nba",
+  "date": "2026-12-17",
+  "games": [
+    "Portland Trail Blazers 108 @ Indiana Pacers 100 (Final)",
+    "Dallas Mavericks 108 @ Philadelphia 76ers 111 (Final)",
+    "Atlanta Hawks @ Denver Nuggets (3:10 - 2nd)"
+  ],
+  "leagueAvg": {
+    "fg": 46.5,
+    "ft": 79.2
+  }
+}
