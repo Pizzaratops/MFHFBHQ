@@ -3,28 +3,10 @@
   "date": "2026-12-17",
   "games": [
     {
-      "id": "401922513",
-      "line": "Illinois State Redbirds @ Murray State Racers (12/17 - 6:00 PM EST)",
-      "completed": false,
-      "statusText": "12/17 - 6:00 PM EST",
-      "away": {
-        "abbr": "IlSt",
-        "name": "Illinois State Redbirds",
-        "score": null,
-        "players": []
-      },
-      "home": {
-        "abbr": "Mur",
-        "name": "Murray State Racers",
-        "score": null,
-        "players": []
-      }
-    },
-    {
       "id": "401920927",
-      "line": "Mount St. Mary's Mountaineers @ Nebraska Cornhuskers (12/17 - 7:00 PM EST)",
+      "line": "Mount St. Mary's Mountaineers @ Nebraska Cornhuskers (4:14 - 1st)",
       "completed": false,
-      "statusText": "12/17 - 7:00 PM EST",
+      "statusText": "4:14 - 1st",
       "away": {
         "abbr": "MSM",
         "name": "Mount St. Mary's Mountaineers",
@@ -40,9 +22,9 @@
     },
     {
       "id": "401920813",
-      "line": "Holy Cross Crusaders @ Texas A&M Aggies (12/17 - 7:00 PM EST)",
+      "line": "Holy Cross Crusaders @ Texas A&M Aggies (3:41 - 1st)",
       "completed": false,
-      "statusText": "12/17 - 7:00 PM EST",
+      "statusText": "3:41 - 1st",
       "away": {
         "abbr": "HC",
         "name": "Holy Cross Crusaders",
@@ -57,10 +39,28 @@
       }
     },
     {
-      "id": "401919026",
-      "line": "Middle Tennessee Blue Raiders @ UAB Blazers (12/17 - 7:30 PM EST)",
+      "id": "401922513",
+      "line": "Illinois State Redbirds @ Murray State Racers (12:23 - 2nd)",
       "completed": false,
-      "statusText": "12/17 - 7:30 PM EST",
+      "statusText": "12:23 - 2nd",
+      "away": {
+        "abbr": "IlSt",
+        "name": "Illinois State Redbirds",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mur",
+        "name": "Murray State Racers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919026",
+      "line": "Middle Tennessee Blue Raiders @ UAB Blazers (18:27 - 1st)",
+      "completed": false,
+      "statusText": "18:27 - 1st",
       "away": {
         "abbr": "MTSU",
         "name": "Middle Tennessee Blue Raiders",
