@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-18T12:21:39.207Z",
+  "generatedAt": "2026-12-18T14:03:35.898Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1143,7 +1143,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.6,
           "last3AvgPoints": 9.1,
-          "projPoints": 13
+          "projPoints": 13.2
         },
         {
           "name": "Josh Jacobs",
@@ -1706,7 +1706,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 4.6,
-          "projPoints": 8.6
+          "projPoints": 8.4
         },
         {
           "name": "Carnell Tate",
@@ -1717,7 +1717,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.2,
           "last3AvgPoints": 25.3,
-          "projPoints": 15.6
+          "projPoints": 15.5
         },
         {
           "name": "Nicholas Singleton",
@@ -1816,7 +1816,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.5,
           "last3AvgPoints": 22.5,
-          "projPoints": 16.1
+          "projPoints": 16
         },
         {
           "name": "Brenton Strange",
@@ -1938,7 +1938,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.2,
           "last3AvgPoints": 25.3,
-          "projPoints": 15.6
+          "projPoints": 15.5
         },
         {
           "name": "Malachi Fields",
@@ -2192,7 +2192,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 2.9,
-          "projPoints": 7.5
+          "projPoints": 7.6
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -4163,7 +4163,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 4.6,
-          "projPoints": 8.6
+          "projPoints": 8.4
         },
         {
           "name": "Jalon Daniels",
