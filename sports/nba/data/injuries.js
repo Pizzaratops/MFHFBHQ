@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T18:20:54.462Z",
+  "updated": "2026-12-18T18:46:28.290Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
     "Aaron Wiggins": ["ATL","Day-To-Day","GTD","2026-12-19","Achilles",0,"2026-12-18"],
@@ -18,7 +18,7 @@ const NBA_INJURIES = {
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-26","Foot",0,"2026-12-17"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Bronny James": ["LAL","Out","OUT","2026-12-19","Illness",0,"2026-12-17"],
-    "Bryce McGowens": ["NO","Day-To-Day","GTD","2026-12-18","Illness",0,"2026-12-17"],
+    "Bryce McGowens": ["NO","Out","OUT","2026-12-20","Illness",0,"2026-12-18"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2027-01-02","Hand",0,"2026-12-16"],
     "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-11-23"],
@@ -49,7 +49,7 @@ const NBA_INJURIES = {
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jamison Battle": ["TOR","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
-    "Javonte Green": ["DET","Out","OUT","2026-12-20","Groin",0,"2026-12-17"],
+    "Javonte Green": ["DET","Out","OUT","2026-12-20","Groin",0,"2026-12-18"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jett Howard": ["DAL","Day-To-Day","GTD","2026-12-19","Knee",0,"2026-12-18"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
