@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-17T23:33:09.372Z",
+  "updated": "2026-12-18T00:23:49.769Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-16"],
@@ -72,7 +72,7 @@ const NBA_INJURIES = {
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-19","Knee",0,"2026-12-17"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-18","Calf",0,"2026-12-17"],
-    "Luke Kennard": ["PHX","Out","OUT","2026-12-20","Back",0,"2026-12-17"],
+    "Luke Kennard": ["PHX","Out","OUT","2026-12-20","Back",0,"2026-12-18"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","GTD","2026-12-18","Groin",0,"2026-12-15"],
     "Mohamed Diawara": ["NY","Day-To-Day","GTD","2026-12-18","Calf",0,"2026-12-17"],
@@ -107,6 +107,7 @@ const NBA_INJURIES = {
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
+    "Tyler Herro": ["MIL","Day-To-Day","GTD","2026-12-18","Foot",0,"2026-12-18"],
     "Tyrese Haliburton": ["IND","Out","OUT","2026-12-20","Leg",0,"2026-12-17"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yang Hansen": ["POR","Out","OUT","2026-12-19","Ankle",0,"2026-12-16"],
