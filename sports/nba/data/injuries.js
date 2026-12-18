@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T22:23:42.001Z",
+  "updated": "2026-12-18T22:41:09.845Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
     "Aaron Wiggins": ["ATL","Out","OUT","2026-12-20","Achilles",0,"2026-12-18"],
@@ -26,14 +26,13 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
-    "Coby White": ["CHA","Out","OUT","2026-12-19","Calf",0,"2026-12-17"],
+    "Coby White": ["CHA","Out","OUT","2026-12-19","Calf",0,"2026-12-18"],
     "Collin Gillespie": ["PHX","Out","OUT","2026-12-20","Ankle",0,"2026-12-17"],
-    "Collin Murray-Boyles": ["TOR","Out","GTD","2026-12-18","Lower Leg",0,"2026-12-17"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-23","Groin",0,"2026-12-15"],
     "Davion Mitchell": ["MIA","Day-To-Day","GTD","2026-12-18","Hamstring",0,"2026-12-18"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
-    "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-18","Knee",0,"2026-12-17"],
+    "De'Anthony Melton": ["GS","Out","OUT","2026-12-20","Knee",0,"2026-12-18"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Derrick Jones Jr.": ["DEN","Day-To-Day","GTD","2026-12-19","Not Injury Related",0,"2026-12-18"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
@@ -49,7 +48,7 @@ const NBA_INJURIES = {
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
-    "Jamison Battle": ["TOR","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
+    "Jamison Battle": ["TOR","Out","OUT","2026-12-20","Back",0,"2026-12-18"],
     "Javonte Green": ["DET","Out","OUT","2026-12-20","Groin",0,"2026-12-18"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jett Howard": ["DAL","Day-To-Day","GTD","2026-12-19","Knee",0,"2026-12-18"],
