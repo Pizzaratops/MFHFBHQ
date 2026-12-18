@@ -1,0 +1,36 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-18",
+  "games": [
+    "Florida Atlantic Owls 50 @ Loyola Chicago Ramblers 72 (Final)",
+    "Charlotte 49ers 67 @ UIC Flames 63 (Final)",
+    "Colorado State Rams @ Nevada Wolf Pack (12/18 - 4:30 PM EST)",
+    "Southern Indiana Screaming Eagles @ Vanderbilt Commodores (12/18 - 5:00 PM EST)",
+    "Missouri Tigers @ Indiana Hoosiers (12/18 - 5:30 PM EST)",
+    "Grand Canyon Lopes @ Florida Gators (12/18 - 6:00 PM EST)",
+    "SIU Edwardsville Cougars @ Valparaiso Beacons (12/18 - 7:00 PM EST)",
+    "Delaware Valley Aggies @ La Salle Explorers (12/18 - 7:00 PM EST)",
+    "Drake Bulldogs @ Davidson Wildcats (12/18 - 7:00 PM EST)",
+    "Campbell Fighting Camels @ East Carolina Pirates (12/18 - 7:00 PM EST)",
+    "William & Mary Tribe @ Richmond Spiders (12/18 - 7:00 PM EST)",
+    "Georgia State Panthers @ Pittsburgh Panthers (12/18 - 7:00 PM EST)",
+    "South Carolina State Bulldogs @ Wichita State Shockers (12/18 - 7:30 PM EST)",
+    "Mississippi Valley State Delta Devils @ Tulane Green Wave (12/18 - 7:30 PM EST)",
+    "High Point Panthers @ LSU Tigers (12/18 - 8:00 PM EST)",
+    "Northern Iowa Panthers @ Southern Illinois Salukis (12/18 - 8:00 PM EST)",
+    "Belmont Bruins @ Bradley Braves (12/18 - 8:00 PM EST)",
+    "Little Rock Trojans @ Kansas State Wildcats (12/18 - 8:00 PM EST)",
+    "Alabama State Hornets @ Air Force Falcons (12/18 - 8:30 PM EST)",
+    "Weber State Wildcats @ UC Santa Barbara Gauchos (12/18 - 9:00 PM EST)",
+    "Pepperdine Waves @ Montana Grizzlies (12/18 - 9:00 PM EST)",
+    "Iowa State Cyclones @ Missouri State Bears (12/18 - 9:30 PM EST)",
+    "New Mexico Lobos @ UC Irvine Anteaters (12/18 - 10:00 PM EST)",
+    "Iona Gaels @ Saint Mary's Gaels (12/18 - 10:00 PM EST)",
+    "San José State Spartans @ Stanford Cardinal (12/18 - 10:00 PM EST)",
+    "Southern Jaguars @ Pacific Tigers (12/18 - 11:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 41.8,
+    "ft": 71.9
+  }
+}
