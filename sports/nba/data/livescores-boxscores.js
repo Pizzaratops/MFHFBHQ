@@ -2906,9 +2906,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910130",
-      line: "Portland Trail Blazers @ Indiana Pacers (12/17 - 7:00 PM EST)",
+      line: "Portland Trail Blazers @ Indiana Pacers (1:46 - 2nd)",
       completed: false,
-      statusText: "12/17 - 7:00 PM EST",
+      statusText: "1:46 - 2nd",
       away: {
         abbr: "POR", name: "Portland Trail Blazers", score: null,
         players: [
@@ -2924,9 +2924,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910131",
-      line: "Dallas Mavericks @ Philadelphia 76ers (12/17 - 7:00 PM EST)",
+      line: "Dallas Mavericks @ Philadelphia 76ers (1:58 - 2nd)",
       completed: false,
-      statusText: "12/17 - 7:00 PM EST",
+      statusText: "1:58 - 2nd",
       away: {
         abbr: "DAL", name: "Dallas Mavericks", score: null,
         players: [
