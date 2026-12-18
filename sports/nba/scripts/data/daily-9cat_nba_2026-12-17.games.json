@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401910130",
-      "line": "Portland Trail Blazers @ Indiana Pacers (1:46 - 2nd)",
+      "line": "Portland Trail Blazers @ Indiana Pacers (11:54 - 4th)",
       "completed": false,
-      "statusText": "1:46 - 2nd",
+      "statusText": "11:54 - 4th",
       "away": {
         "abbr": "POR",
         "name": "Portland Trail Blazers",
@@ -22,9 +22,9 @@
     },
     {
       "id": "401910131",
-      "line": "Dallas Mavericks @ Philadelphia 76ers (1:58 - 2nd)",
+      "line": "Dallas Mavericks @ Philadelphia 76ers (7:56 - 4th)",
       "completed": false,
-      "statusText": "1:58 - 2nd",
+      "statusText": "7:56 - 4th",
       "away": {
         "abbr": "DAL",
         "name": "Dallas Mavericks",
