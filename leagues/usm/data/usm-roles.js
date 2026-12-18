@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-17T20:30:45.821Z",
+ "updated": "2026-12-18T16:29:34.646Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -717,27 +717,45 @@ const USM_ROLES = {
      "fpg": 18.8
     },
     "without": {
-     "g": 4,
-     "min": 29,
-     "fpg": 27.4
+     "g": 5,
+     "min": 28.8,
+     "fpg": 27.2
     }
    }
   ],
-  "Kelly Oubre Jr.": [
+  "Pascal Siakam": [
    {
     "mate": "Quenton Jackson",
     "kind": "out",
     "status": "Out",
     "ret": "2027-03-02",
     "with": {
-     "g": 20,
-     "min": 25.3,
-     "fpg": 17.2
+     "g": 21,
+     "min": 32,
+     "fpg": 27.5
     },
     "without": {
-     "g": 4,
-     "min": 31.5,
-     "fpg": 22.5
+     "g": 5,
+     "min": 28.4,
+     "fpg": 23.2
+    }
+   }
+  ],
+  "Jarace Walker": [
+   {
+    "mate": "Quenton Jackson",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-03-02",
+    "with": {
+     "g": 19,
+     "min": 17.6,
+     "fpg": 10.1
+    },
+    "without": {
+     "g": 3,
+     "min": 6.3,
+     "fpg": 3.2
     }
    }
   ],
@@ -753,9 +771,27 @@ const USM_ROLES = {
      "fpg": 9.9
     },
     "without": {
-     "g": 4,
-     "min": 7.8,
-     "fpg": 6.8
+     "g": 5,
+     "min": 8.2,
+     "fpg": 6
+    }
+   }
+  ],
+  "Braden Smith": [
+   {
+    "mate": "Quenton Jackson",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-03-02",
+    "with": {
+     "g": 13,
+     "min": 17.2,
+     "fpg": 11.2
+    },
+    "without": {
+     "g": 3,
+     "min": 6.3,
+     "fpg": 1.5
     }
    }
   ],
@@ -795,75 +831,21 @@ const USM_ROLES = {
     }
    }
   ],
-  "Jalen Smith": [
+  "Jabari Walker": [
    {
-    "mate": "Norman Powell",
+    "mate": "Jaylen Brown",
     "kind": "back",
     "status": null,
     "ret": null,
     "with": {
-     "g": 20,
-     "min": 25.9,
-     "fpg": 22.9
-    },
-    "without": {
-     "g": 3,
-     "min": 22.7,
-     "fpg": 14.5
-    }
-   }
-  ],
-  "Patrick Williams": [
-   {
-    "mate": "Norman Powell",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 16,
-     "min": 20.3,
-     "fpg": 10.9
-    },
-    "without": {
-     "g": 3,
-     "min": 16,
-     "fpg": 3.8
-    }
-   }
-  ],
-  "Josh Okogie": [
-   {
-    "mate": "Jaren Jackson Jr.",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 23,
-     "min": 17.1,
-     "fpg": 6.7
+     "g": 19,
+     "min": 15.7,
+     "fpg": 11
     },
     "without": {
      "g": 4,
-     "min": 12.5,
-     "fpg": 3.6
-    }
-   }
-  ],
-  "Brice Sensabaugh": [
-   {
-    "mate": "Jaren Jackson Jr.",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 24,
-     "min": 19.7,
-     "fpg": 13.5
-    },
-    "without": {
-     "g": 4,
-     "min": 29,
-     "fpg": 22.9
+     "min": 9.3,
+     "fpg": 4
     }
    }
   ],
@@ -882,6 +864,42 @@ const USM_ROLES = {
      "g": 3,
      "min": 5.3,
      "fpg": 1
+    }
+   }
+  ],
+  "Josh Okogie": [
+   {
+    "mate": "Jaren Jackson Jr.",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 24,
+     "min": 17.1,
+     "fpg": 6.8
+    },
+    "without": {
+     "g": 3,
+     "min": 11,
+     "fpg": 2.5
+    }
+   }
+  ],
+  "Brice Sensabaugh": [
+   {
+    "mate": "Jaren Jackson Jr.",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 25,
+     "min": 20,
+     "fpg": 13.7
+    },
+    "without": {
+     "g": 3,
+     "min": 29.3,
+     "fpg": 24
     }
    }
   ],
