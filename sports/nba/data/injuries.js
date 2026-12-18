@@ -1,12 +1,13 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T17:50:47.265Z",
+  "updated": "2026-12-18T18:01:11.846Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-17"],
     "Aaron Wiggins": ["ATL","Day-To-Day","GTD","2026-12-19","Achilles",0,"2026-12-18"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-16"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-20","Ankle",0,"2026-12-17"],
+    "Alex Sarr": ["WSH","Day-To-Day","GTD","2026-12-18","Illness",0,"2026-12-18"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -14,7 +15,6 @@ const NBA_INJURIES = {
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-26","Foot",0,"2026-12-17"],
-    "Bones Hyland": ["MIN","Day-To-Day","GTD","2026-12-18","Lower Leg",0,"2026-12-17"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Bronny James": ["LAL","Out","OUT","2026-12-19","Illness",0,"2026-12-17"],
     "Bryce McGowens": ["NO","Day-To-Day","GTD","2026-12-18","Illness",0,"2026-12-17"],
@@ -34,7 +34,7 @@ const NBA_INJURIES = {
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-22","Foot",0,"2026-12-07"],
     "Derrick Jones Jr.": ["DEN","Day-To-Day","GTD","2026-12-19","Not Injury Related",0,"2026-12-18"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
-    "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-18","Abdomen",0,"2026-12-17"],
+    "Draymond Green": ["GS","Out","OUT","2026-12-20","Abdomen",0,"2026-12-18"],
     "Egor Demin": ["BKN","Day-To-Day","GTD","2026-12-18","Illness",0,"2026-12-18"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
@@ -54,7 +54,6 @@ const NBA_INJURIES = {
     "Joan Beringer": ["MIN","Out","OUT","2026-12-25","Knee",0,"2026-12-16"],
     "Johnny Furphy": ["IND","Out","GTD","2026-12-20","Knee",0,"2026-12-17"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
-    "Jonathan Kuminga": ["MIN","Day-To-Day","GTD","2026-12-18","Ankle",0,"2026-12-17"],
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-23","Foot",0,"2026-12-16"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-23","Ankle",0,"2026-12-05"],
