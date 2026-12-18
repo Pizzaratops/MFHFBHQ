@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-18T14:03:35.898Z",
+  "generatedAt": "2026-12-18T16:03:37.761Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -630,7 +630,7 @@ const STATUS_REPORT_DATA = {
           "name": "Zay Flowers",
           "pos": "WR",
           "nfl": "BAL",
-          "isStarter": true,
+          "isStarter": false,
           "status": "Q",
           "flag": false,
           "lastGamePoints": null,
@@ -768,7 +768,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2,
           "last3AvgPoints": 1.9,
-          "projPoints": 2.2
+          "projPoints": 3.7
         },
         {
           "name": "Ricky Pearsall",
@@ -801,7 +801,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 13.9,
-          "projPoints": 12.9
+          "projPoints": 24.7
         },
         {
           "name": "Tory Horton",
@@ -1154,7 +1154,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18.1,
           "last3AvgPoints": 14.4,
-          "projPoints": 16.5
+          "projPoints": 16.6
         },
         {
           "name": "Tyler Bass",
@@ -1287,7 +1287,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 13.9,
-          "projPoints": 11.7
+          "projPoints": 23.6
         },
         {
           "name": "Quinn Ewers",
@@ -1419,7 +1419,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 7.7,
-          "projPoints": 0.6
+          "projPoints": 1.1
         },
         {
           "name": "Hunter Henry",
@@ -1562,7 +1562,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 10.7
+          "projPoints": 19.9
         },
         {
           "name": "Kayshon Boutte",
@@ -1827,7 +1827,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 10.8,
-          "projPoints": 8.8
+          "projPoints": 14.2
         },
         {
           "name": "Michael Mayer",
@@ -1883,7 +1883,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2,
           "last3AvgPoints": 1.9,
-          "projPoints": 2.2
+          "projPoints": 3.7
         },
         {
           "name": "Will Reichard",
@@ -2148,7 +2148,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.4,
           "last3AvgPoints": 6.1,
-          "projPoints": 3.8
+          "projPoints": 6.8
         },
         {
           "name": "Darren Waller",
@@ -2214,7 +2214,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 10.7
+          "projPoints": 19.9
         }
       ],
       "flaggedCount": 1
@@ -2963,8 +2963,8 @@ const STATUS_REPORT_DATA = {
           "pos": "QB",
           "nfl": "JAX",
           "isStarter": true,
-          "status": "Q",
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 12.7,
           "last3AvgPoints": 13.7,
           "projPoints": 16.4
@@ -3135,7 +3135,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 6.2
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 1
     },
     {
       "id": "felix-espn-783491558",
@@ -3506,7 +3506,7 @@ const STATUS_REPORT_DATA = {
           "pos": "QB",
           "nfl": "JAX",
           "isStarter": false,
-          "status": "Q",
+          "status": "O",
           "flag": false,
           "lastGamePoints": 7.2,
           "last3AvgPoints": 11.4,
