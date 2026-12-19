@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-19T21:04:19.383Z",
+  "generatedAt": "2026-12-19T22:03:25.626Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -386,7 +386,7 @@ const STATUS_REPORT_DATA = {
           "name": "Quinnen Williams",
           "pos": "?",
           "nfl": "DAL",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 0,
@@ -408,7 +408,7 @@ const STATUS_REPORT_DATA = {
           "name": "Zach Allen",
           "pos": "?",
           "nfl": "DEN",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 5,
@@ -812,7 +812,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.4
+          "projPoints": 2.5
         },
         {
           "name": "Emeka Egbuka",
@@ -944,7 +944,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 42.1,
           "last3AvgPoints": 24.7,
-          "projPoints": 23.7
+          "projPoints": 24
         },
         {
           "name": "Denver Broncos",
@@ -1077,7 +1077,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.4
+          "projPoints": 2.5
         },
         {
           "name": "Emeka Egbuka",
@@ -1209,7 +1209,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 42.1,
           "last3AvgPoints": 24.7,
-          "projPoints": 23.7
+          "projPoints": 24
         },
         {
           "name": "Sean Tucker",
@@ -1254,7 +1254,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 15.5,
-          "projPoints": 10.6
+          "projPoints": 10.8
         },
         {
           "name": "Brevyn Spann-Ford",
@@ -1375,7 +1375,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.7,
           "last3AvgPoints": 8,
-          "projPoints": 4.5
+          "projPoints": 4.6
         },
         {
           "name": "Sam Roush",
@@ -1452,7 +1452,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.7,
           "last3AvgPoints": 6.7,
-          "projPoints": 5.3
+          "projPoints": 5.4
         },
         {
           "name": "George Kittle",
@@ -1673,7 +1673,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.4
+          "projPoints": 2.5
         },
         {
           "name": "Omarion Hampton",
@@ -2369,7 +2369,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 20.7,
-          "projPoints": 19.4
+          "projPoints": 19.5
         },
         {
           "name": "Justin Herbert",
@@ -2413,7 +2413,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.9,
           "last3AvgPoints": 17.8,
-          "projPoints": 14.6
+          "projPoints": 14.7
         }
       ],
       "flaggedCount": 1
@@ -2668,7 +2668,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 29.5,
-          "projPoints": 12.6
+          "projPoints": 12.7
         },
         {
           "name": "Rhamondre Stevenson",
@@ -2741,7 +2741,7 @@ const STATUS_REPORT_DATA = {
           "name": "Cam Skattebo",
           "pos": "RB",
           "nfl": "NYG",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 6.2,
@@ -2917,7 +2917,7 @@ const STATUS_REPORT_DATA = {
           "name": "Raheim Sanders",
           "pos": "RB",
           "nfl": "CLE",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
@@ -3731,7 +3731,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 29.4,
           "last3AvgPoints": 17.6,
-          "projPoints": 16.6
+          "projPoints": 16.8
         },
         {
           "name": "Devin Singletary",
@@ -3975,7 +3975,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.4
+          "projPoints": 2.5
         },
         {
           "name": "Mason Taylor",
@@ -4152,7 +4152,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 15.5,
-          "projPoints": 10.6
+          "projPoints": 10.8
         },
         {
           "name": "Xavier Restrepo",
