@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401909793",
-      "line": "Kansas Jayhawks @ Ohio State Buckeyes (12/19 - 12:00 PM EST)",
+      "line": "Kansas Jayhawks @ Ohio State Buckeyes (7:49 - 1st)",
       "completed": false,
-      "statusText": "12/19 - 12:00 PM EST",
+      "statusText": "7:49 - 1st",
       "away": {
         "abbr": "Kan",
         "name": "Kansas Jayhawks",
@@ -22,9 +22,9 @@
     },
     {
       "id": "401920571",
-      "line": "Seton Hall Pirates @ Georgetown Hoyas (12/19 - 12:00 PM EST)",
+      "line": "Seton Hall Pirates @ Georgetown Hoyas (7:13 - 1st)",
       "completed": false,
-      "statusText": "12/19 - 12:00 PM EST",
+      "statusText": "7:13 - 1st",
       "away": {
         "abbr": "Seton",
         "name": "Seton Hall Pirates",
@@ -40,9 +40,9 @@
     },
     {
       "id": "401911268",
-      "line": "Mercyhurst Lakers @ St. Bonaventure Bonnies (12/19 - 12:00 PM EST)",
+      "line": "Mercyhurst Lakers @ St. Bonaventure Bonnies (2:07 - 1st)",
       "completed": false,
-      "statusText": "12/19 - 12:00 PM EST",
+      "statusText": "2:07 - 1st",
       "away": {
         "abbr": "MERC",
         "name": "Mercyhurst Lakers",
@@ -58,18 +58,18 @@
     },
     {
       "id": "401909540",
-      "line": "Syracuse Orange @ Providence Friars (12/19 - 12:00 PM EST)",
+      "line": "Providence Friars @ Syracuse Orange (6:27 - 1st)",
       "completed": false,
-      "statusText": "12/19 - 12:00 PM EST",
+      "statusText": "6:27 - 1st",
       "away": {
-        "abbr": "Syr",
-        "name": "Syracuse Orange",
+        "abbr": "Prov",
+        "name": "Providence Friars",
         "score": null,
         "players": []
       },
       "home": {
-        "abbr": "Prov",
-        "name": "Providence Friars",
+        "abbr": "Syr",
+        "name": "Syracuse Orange",
         "score": null,
         "players": []
       }
