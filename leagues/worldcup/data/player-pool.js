@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-19T18:03:12.084Z
+//  Stand: 2026-12-19T18:36:42.321Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -1222,7 +1222,7 @@ const WC_PLAYER_POOL = [
 ["06psv","Tyler Polley","(N/A)","SF","SF,F,Flx","FA"],
 ["06mlf","Tyler Smith","(N/A)","PF","PF,F,Flx","FA"],
 ["06moj","Tyrece Radford","(N/A)","PG","PG,G,Flx","FA"],
-["074lu","Tyreke Key","(N/A)","PG","PG,SG,G,Flx","FA"],
+["074lu","Tyreke Key","TOR","PG","PG,SG,G,Flx","FA"],
 ["05qtv","Tyrese Haliburton","IND","PG","PG,SG,G,Flx","T"],
 ["0622e","Tyrese Martin","(N/A)","SG","SG,G,Flx","FA"],
 ["05qsq","Tyrese Maxey","PHI","PG","PG,SG,G,Flx","T"],
