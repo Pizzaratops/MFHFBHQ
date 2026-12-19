@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-19T20:29:37.145Z",
+  "updated": "2026-12-19T21:11:04.178Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-20","Not Injury Related",0,"2026-12-19"],
     "Aaron Wiggins": ["ATL","Out","OUT","2026-12-20","Achilles",0,"2026-12-18"],
@@ -40,7 +40,6 @@ const NBA_INJURIES = {
     "Dillon Brooks": ["PHX","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-19"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-20","Abdomen",0,"2026-12-19"],
-    "Egor Demin": ["BKN","Day-To-Day","GTD","2026-12-20","Illness",0,"2026-12-19"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
