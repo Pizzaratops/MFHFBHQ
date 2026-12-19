@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-19T03:01:27.825Z",
+  "updated": "2026-12-19T04:01:26.142Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-18"],
     "Aaron Wiggins": ["ATL","Out","OUT","2026-12-20","Achilles",0,"2026-12-18"],
@@ -18,7 +18,7 @@ const NBA_INJURIES = {
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-26","Foot",0,"2026-12-17"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
-    "Brandon Ingram": ["LAC","Out","OUT","2026-12-20","Face",0,"2026-12-19"],
+    "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-20","Face",0,"2026-12-19"],
     "Brandon Miller": ["CHA","Day-To-Day","GTD","2026-12-19","Head",0,"2026-12-19"],
     "Bronny James": ["LAL","Out","OUT","2026-12-19","Illness",0,"2026-12-17"],
     "Bryce McGowens": ["NO","Out","OUT","2026-12-20","Illness",0,"2026-12-18"],
