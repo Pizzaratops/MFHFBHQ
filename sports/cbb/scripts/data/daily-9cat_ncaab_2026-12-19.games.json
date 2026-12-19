@@ -1,0 +1,816 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-19",
+  "games": [
+    {
+      "id": "401909793",
+      "line": "Kansas Jayhawks @ Ohio State Buckeyes (12/19 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 12:00 PM EST",
+      "away": {
+        "abbr": "Kan",
+        "name": "Kansas Jayhawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OhSt",
+        "name": "Ohio State Buckeyes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920571",
+      "line": "Seton Hall Pirates @ Georgetown Hoyas (12/19 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 12:00 PM EST",
+      "away": {
+        "abbr": "Seton",
+        "name": "Seton Hall Pirates",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GTown",
+        "name": "Georgetown Hoyas",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911268",
+      "line": "Mercyhurst Lakers @ St. Bonaventure Bonnies (12/19 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 12:00 PM EST",
+      "away": {
+        "abbr": "MERC",
+        "name": "Mercyhurst Lakers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StBon",
+        "name": "St. Bonaventure Bonnies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909540",
+      "line": "Syracuse Orange @ Providence Friars (12/19 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 12:00 PM EST",
+      "away": {
+        "abbr": "Syr",
+        "name": "Syracuse Orange",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Prov",
+        "name": "Providence Friars",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401922516",
+      "line": "Murray State Racers @ Indiana State Sycamores (12/19 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 1:00 PM EST",
+      "away": {
+        "abbr": "Mur",
+        "name": "Murray State Racers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IndSt",
+        "name": "Indiana State Sycamores",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921189",
+      "line": "Monmouth Hawks @ Pennsylvania Quakers (12/19 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 1:00 PM EST",
+      "away": {
+        "abbr": "MONM",
+        "name": "Monmouth Hawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Penn",
+        "name": "Pennsylvania Quakers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920068",
+      "line": "Rhode Island Rams @ Northeastern Huskies (12/19 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 1:00 PM EST",
+      "away": {
+        "abbr": "URI",
+        "name": "Rhode Island Rams",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NE",
+        "name": "Northeastern Huskies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401916301",
+      "line": "South Carolina Gamecocks @ Maryland Terrapins (12/19 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 1:00 PM EST",
+      "away": {
+        "abbr": "SouthCar",
+        "name": "South Carolina Gamecocks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MD",
+        "name": "Maryland Terrapins",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918954",
+      "line": "Eastern Michigan Eagles @ Louisville Cardinals (12/19 - 1:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 1:30 PM EST",
+      "away": {
+        "abbr": "EMU",
+        "name": "Eastern Michigan Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Lou",
+        "name": "Louisville Cardinals",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925861",
+      "line": "Wright State Raiders @ Temple Owls (12/19 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 2:00 PM EST",
+      "away": {
+        "abbr": "WRST",
+        "name": "Wright State Raiders",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tem",
+        "name": "Temple Owls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920200",
+      "line": "Coppin State Eagles @ Saint Joseph's Hawks (12/19 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 2:00 PM EST",
+      "away": {
+        "abbr": "COPP",
+        "name": "Coppin State Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StJos",
+        "name": "Saint Joseph's Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918999",
+      "line": "Kennesaw State Owls @ South Florida Bulls (12/19 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 2:00 PM EST",
+      "away": {
+        "abbr": "KENN",
+        "name": "Kennesaw State Owls",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SoFL",
+        "name": "South Florida Bulls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401929203",
+      "line": "Texas Southern Tigers @ Texas State Bobcats (12/19 - 2:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 2:30 PM EST",
+      "away": {
+        "abbr": "TXSO",
+        "name": "Texas Southern Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TxSt",
+        "name": "Texas State Bobcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917174",
+      "line": "Lafayette Leopards @ Penn State Nittany Lions (12/19 - 2:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 2:30 PM EST",
+      "away": {
+        "abbr": "LAF",
+        "name": "Lafayette Leopards",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "PSU",
+        "name": "Penn State Nittany Lions",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401912714",
+      "line": "North Carolina Tar Heels @ Kentucky Wildcats (12/19 - 2:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 2:30 PM EST",
+      "away": {
+        "abbr": "UNC",
+        "name": "North Carolina Tar Heels",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "KY",
+        "name": "Kentucky Wildcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921102",
+      "line": "Rice Owls @ Denver Pioneers (12/19 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 3:00 PM EST",
+      "away": {
+        "abbr": "Rice",
+        "name": "Rice Owls",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Denv",
+        "name": "Denver Pioneers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920207",
+      "line": "VCU Rams @ Mississippi State Bulldogs (12/19 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 3:00 PM EST",
+      "away": {
+        "abbr": "VCU",
+        "name": "VCU Rams",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MissSt",
+        "name": "Mississippi State Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401902286",
+      "line": "Butler Bulldogs @ Georgia Tech Yellow Jackets (12/19 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 3:00 PM EST",
+      "away": {
+        "abbr": "Butl",
+        "name": "Butler Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GaTec",
+        "name": "Georgia Tech Yellow Jackets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920081",
+      "line": "Towson Tigers @ George Mason Patriots (12/19 - 3:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 3:30 PM EST",
+      "away": {
+        "abbr": "TOW",
+        "name": "Towson Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GMas",
+        "name": "George Mason Patriots",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918975",
+      "line": "SMU Mustangs @ UNLV Rebels (12/19 - 3:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 3:30 PM EST",
+      "away": {
+        "abbr": "SMU",
+        "name": "SMU Mustangs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UNLV",
+        "name": "UNLV Rebels",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909735",
+      "line": "West Virginia Mountaineers @ Wake Forest Demon Deacons (12/19 - 3:45 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 3:45 PM EST",
+      "away": {
+        "abbr": "WVU",
+        "name": "West Virginia Mountaineers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Wake",
+        "name": "Wake Forest Demon Deacons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924748",
+      "line": "St. Joseph's Brooklyn Bears @ Yale Bulldogs (12/19 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 4:00 PM EST",
+      "away": {
+        "abbr": "SJBK",
+        "name": "St. Joseph's Brooklyn Bears",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Yale",
+        "name": "Yale Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920803",
+      "line": "Wisconsin Badgers @ Auburn Tigers (12/19 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 4:00 PM EST",
+      "away": {
+        "abbr": "Wisc",
+        "name": "Wisconsin Badgers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Aub",
+        "name": "Auburn Tigers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924862",
+      "line": "Quinnipiac Bobcats @ UCLA Bruins (12/19 - 4:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 4:30 PM EST",
+      "away": {
+        "abbr": "QUIN",
+        "name": "Quinnipiac Bobcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCLA",
+        "name": "UCLA Bruins",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920883",
+      "line": "Jacksonville Dolphins @ USC Trojans (12/19 - 4:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 4:30 PM EST",
+      "away": {
+        "abbr": "JAX",
+        "name": "Jacksonville Dolphins",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "USC",
+        "name": "USC Trojans",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920407",
+      "line": "Virginia Tech Hokies @ UCF Knights (12/19 - 4:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 4:30 PM EST",
+      "away": {
+        "abbr": "VaTec",
+        "name": "Virginia Tech Hokies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCF",
+        "name": "UCF Knights",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920353",
+      "line": "Sacramento State Hornets @ Fresno State Bulldogs (12/19 - 4:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 4:30 PM EST",
+      "away": {
+        "abbr": "SAC",
+        "name": "Sacramento State Hornets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Fres",
+        "name": "Fresno State Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921675",
+      "line": "Gonzaga Bulldogs @ Michigan State Spartans (12/19 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 5:00 PM EST",
+      "away": {
+        "abbr": "Gonz",
+        "name": "Gonzaga Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MSU",
+        "name": "Michigan State Spartans",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919053",
+      "line": "Holy Cross Crusaders @ TCU Horned Frogs (12/19 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 5:00 PM EST",
+      "away": {
+        "abbr": "HC",
+        "name": "Holy Cross Crusaders",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TCU",
+        "name": "TCU Horned Frogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909768",
+      "line": "Colorado Buffaloes @ Purdue Boilermakers (12/19 - 5:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 5:30 PM EST",
+      "away": {
+        "abbr": "Col",
+        "name": "Colorado Buffaloes",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Pur",
+        "name": "Purdue Boilermakers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911215",
+      "line": "San Francisco Dons @ George Washington Revolutionaries (12/19 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 6:00 PM EST",
+      "away": {
+        "abbr": "USF",
+        "name": "San Francisco Dons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GrgWas",
+        "name": "George Washington Revolutionaries",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911193",
+      "line": "Dayton Flyers @ Liberty Flames (12/19 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 6:00 PM EST",
+      "away": {
+        "abbr": "Dayt",
+        "name": "Dayton Flyers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LIB",
+        "name": "Liberty Flames",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909747",
+      "line": "Arkansas Razorbacks @ Arizona Wildcats (12/19 - 6:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 6:30 PM EST",
+      "away": {
+        "abbr": "Ark",
+        "name": "Arkansas Razorbacks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ariz",
+        "name": "Arizona Wildcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920573",
+      "line": "Xavier Musketeers @ Marquette Golden Eagles (12/19 - 6:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 6:30 PM EST",
+      "away": {
+        "abbr": "Xav",
+        "name": "Xavier Musketeers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Marq",
+        "name": "Marquette Golden Eagles",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918964",
+      "line": "NC State Wolfpack @ Ole Miss Rebels (12/19 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 7:00 PM EST",
+      "away": {
+        "abbr": "NCSU",
+        "name": "NC State Wolfpack",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Miss",
+        "name": "Ole Miss Rebels",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921761",
+      "line": "Sam Houston Bearkats @ Utah Utes (12/19 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 7:00 PM EST",
+      "away": {
+        "abbr": "SHSU",
+        "name": "Sam Houston Bearkats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Utah",
+        "name": "Utah Utes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917579",
+      "line": "Washington State Cougars @ Seattle U Redhawks (12/19 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 7:30 PM EST",
+      "away": {
+        "abbr": "WaSt",
+        "name": "Washington State Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SeatU",
+        "name": "Seattle U Redhawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920572",
+      "line": "Villanova Wildcats @ Creighton Bluejays (12/19 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 8:00 PM EST",
+      "away": {
+        "abbr": "Vill",
+        "name": "Villanova Wildcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Crei",
+        "name": "Creighton Bluejays",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917580",
+      "line": "Wyoming Cowboys @ Portland Pilots (12/19 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 8:00 PM EST",
+      "away": {
+        "abbr": "Wyo",
+        "name": "Wyoming Cowboys",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Portl",
+        "name": "Portland Pilots",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920466",
+      "line": "DePaul Blue Demons @ St. John's Red Storm (12/19 - 8:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 8:30 PM EST",
+      "away": {
+        "abbr": "DeP",
+        "name": "DePaul Blue Demons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StJon",
+        "name": "St. John's Red Storm",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925870",
+      "line": "Utah State Aggies @ Tulsa Golden Hurricane (12/19 - 8:30 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 8:30 PM EST",
+      "away": {
+        "abbr": "UtSt",
+        "name": "Utah State Aggies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tuls",
+        "name": "Tulsa Golden Hurricane",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918081",
+      "line": "Clemson Tigers @ Cincinnati Bearcats (12/19 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 9:00 PM EST",
+      "away": {
+        "abbr": "Clem",
+        "name": "Clemson Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Cin",
+        "name": "Cincinnati Bearcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917581",
+      "line": "Cal State Bakersfield Roadrunners @ Loyola Marymount Lions (12/19 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 9:00 PM EST",
+      "away": {
+        "abbr": "CSUB",
+        "name": "Cal State Bakersfield Roadrunners",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LoyMa",
+        "name": "Loyola Marymount Lions",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921677",
+      "line": "BYU Cougars @ San Diego State Aztecs (12/19 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 10:00 PM EST",
+      "away": {
+        "abbr": "BYU",
+        "name": "BYU Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SDSU",
+        "name": "San Diego State Aztecs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909756",
+      "line": "Baylor Bears @ Washington Huskies (12/19 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 10:00 PM EST",
+      "away": {
+        "abbr": "Baylor",
+        "name": "Baylor Bears",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Wash",
+        "name": "Washington Huskies",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
