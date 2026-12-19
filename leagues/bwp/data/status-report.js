@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-19T11:45:30.037Z",
+  "generatedAt": "2026-12-19T12:03:31.636Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -724,7 +724,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.9,
           "last3AvgPoints": 21.5,
-          "projPoints": 18.7
+          "projPoints": 18.6
         },
         {
           "name": "Jayden Daniels",
@@ -757,7 +757,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.3,
           "last3AvgPoints": 22.3,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Brian Thomas Jr.",
@@ -845,7 +845,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.1,
           "last3AvgPoints": 10,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "David Njoku",
@@ -989,7 +989,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.9,
           "last3AvgPoints": 21.5,
-          "projPoints": 18.7
+          "projPoints": 18.6
         },
         {
           "name": "Jayden Daniels",
@@ -1044,7 +1044,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.3,
           "last3AvgPoints": 22.3,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Tyrone Tracy Jr.",
@@ -1110,7 +1110,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.1,
           "last3AvgPoints": 10,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Omar Cooper Jr.",
@@ -1596,7 +1596,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.9,
           "last3AvgPoints": 21.5,
-          "projPoints": 18.7
+          "projPoints": 18.6
         },
         {
           "name": "Rome Odunze",
@@ -1607,7 +1607,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.3,
           "last3AvgPoints": 22.3,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Troy Franklin",
@@ -1872,7 +1872,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.3,
           "last3AvgPoints": 22.3,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Brian Thomas Jr.",
@@ -2336,7 +2336,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 10.3,
-          "projPoints": 14.2
+          "projPoints": 14.1
         },
         {
           "name": "Mike Gesicki",
@@ -2525,7 +2525,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.3,
           "last3AvgPoints": 22.3,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Jalen Coker",
@@ -2580,7 +2580,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.1,
           "last3AvgPoints": 10,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Denzel Boston",
@@ -4262,7 +4262,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.1,
           "last3AvgPoints": 2.3,
-          "projPoints": 5.1
+          "projPoints": 5
         },
         {
           "name": "Jerry Jeudy",
