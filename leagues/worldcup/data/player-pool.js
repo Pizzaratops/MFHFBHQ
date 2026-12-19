@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-19T20:03:08.776Z
+//  Stand: 2026-12-19T21:03:13.198Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -114,7 +114,7 @@ const WC_PLAYER_POOL = [
 ["04rvz","Billy Preston","(N/A)","PF","SF,PF,F,Flx","FA"],
 ["027oq","Bismack Biyombo","(N/A)","C","C,Flx","FA"],
 ["06mmd","Blake Hinson","(N/A)","SF","SF,F,Flx","FA"],
-["0621o","Blake Wesley","LAC","SG","PG,SG,G,Flx","FA"],
+["0621o","Blake Wesley","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["03nwn","Bobby Portis","MIA","PF","PF,C,F,Flx","T"],
 ["06mlj","Bobi Klintman","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["03e6u","Bogdan Bogdanovic","HOU","SG","SG,G,SF,F,Flx","FA"],
@@ -1222,7 +1222,7 @@ const WC_PLAYER_POOL = [
 ["06psv","Tyler Polley","(N/A)","SF","SF,F,Flx","FA"],
 ["06mlf","Tyler Smith","(N/A)","PF","PF,F,Flx","FA"],
 ["06moj","Tyrece Radford","(N/A)","PG","PG,G,Flx","FA"],
-["074lu","Tyreke Key","TOR","PG","PG,SG,G,Flx","FA"],
+["074lu","Tyreke Key","(N/A)","PG","PG,SG,G,Flx","FA"],
 ["05qtv","Tyrese Haliburton","IND","PG","PG,SG,G,Flx","T"],
 ["0622e","Tyrese Martin","(N/A)","SG","SG,G,Flx","FA"],
 ["05qsq","Tyrese Maxey","PHI","PG","PG,SG,G,Flx","T"],
