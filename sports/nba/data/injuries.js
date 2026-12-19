@@ -1,14 +1,14 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-19T22:57:05.236Z",
+  "updated": "2026-12-19T23:01:13.834Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-20","Not Injury Related",0,"2026-12-19"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-19","Face",0,"2026-12-19"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-16"],
     "Ajay Mitchell": ["OKC","Out","OUT","2027-10-01","Knee",1,"2026-12-19"],
-    "Alex Caruso": ["OKC","Day-To-Day","GTD","2026-12-20","Ankle",0,"2026-12-19"],
+    "Alex Caruso": ["OKC","Out","OUT","2026-12-22","Ankle",0,"2026-12-19"],
     "Andrew Wiggins": ["MIA","Day-To-Day","GTD","2026-12-20","Personal",0,"2026-12-19"],
     "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-20","Back",0,"2026-12-19"],
     "Anthony Edwards": ["MIN","Out","GTD","2026-12-21","Knee",0,"2026-10-29"],
@@ -118,7 +118,6 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
-    "Wendell Carter Jr.": ["ORL","Day-To-Day","GTD","2026-12-19","Ankle",0,"2026-12-19"],
     "Zeke Nnaji": ["LAC","Day-To-Day","GTD","2026-12-20","Not Injury Related",0,"2026-12-19"]
   }
 };
