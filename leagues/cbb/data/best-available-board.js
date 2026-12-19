@@ -1,6 +1,6 @@
 // ============================================================
 //  BEST_AVAILABLE_BOARD — Dizzle CBB, AUTO-GENERIERT von
-//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-19T16:03:34.152Z
+//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-19T17:02:30.764Z
 // ============================================================
 
 const BEST_AVAILABLE_BOARD = [
@@ -2428,5 +2428,6 @@ const BEST_AVAILABLE_BOARD = [
   {"name":"Jeremiah Cherry","nbaTeam":"SDSU","pos":"F","cls":"–","experience":"veteran","nilValue":1,"compositeScore":0.4,"signalsUsed":1,"rosG":17,"rank":2422},
   {"name":"Jason Drake","nbaTeam":"Tem","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":17,"rank":2423},
   {"name":"Jordi Rodriguez","nbaTeam":"UNCC","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":17,"rank":2424},
-  {"name":"Noah Williamson","nbaTeam":"Bama","pos":"C","experience":"veteran","compositeScore":-119,"signalsUsed":0,"gone":true,"rosG":18,"rank":2425}
+  {"name":"Larry Olayinka","nbaTeam":"ECU","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":17,"rank":2425},
+  {"name":"Noah Williamson","nbaTeam":"Bama","pos":"C","experience":"veteran","compositeScore":-119,"signalsUsed":0,"gone":true,"rosG":18,"rank":2426}
 ];
