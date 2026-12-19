@@ -105,5 +105,5 @@ const LEAGUE_INFO = {
  "nflWeek": 15,
  "lastScoredWeek": 14,
  "previousLeagueId": null,
- "syncedAt": "2026-12-19T06:03:49.028Z"
+ "syncedAt": "2026-12-19T18:03:53.059Z"
 };
