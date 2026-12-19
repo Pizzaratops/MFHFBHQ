@@ -1,10 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-19T19:56:04.439Z",
+  "updated": "2026-12-19T20:29:37.145Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-20","Not Injury Related",0,"2026-12-19"],
     "Aaron Wiggins": ["ATL","Out","OUT","2026-12-20","Achilles",0,"2026-12-18"],
+    "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-19","Face",0,"2026-12-19"],
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-16"],
     "Ajay Mitchell": ["OKC","Out","OUT","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Day-To-Day","GTD","2026-12-20","Ankle",0,"2026-12-19"],
@@ -20,7 +21,7 @@ const NBA_INJURIES = {
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-20","Head",0,"2026-12-19"],
     "Brandon Miller": ["CHA","Day-To-Day","GTD","2026-12-19","Head",0,"2026-12-19"],
-    "Bronny James": ["LAL","Out","GTD","2026-12-19","Illness",0,"2026-12-17"],
+    "Bronny James": ["LAL","Out","OUT","2026-12-21","Illness",0,"2026-12-19"],
     "Bryce McGowens": ["NO","Day-To-Day","GTD","2026-12-20","Illness",0,"2026-12-19"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2027-01-02","Hand",0,"2026-12-16"],
@@ -80,6 +81,7 @@ const NBA_INJURIES = {
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-22","Knee",0,"2026-12-18"],
     "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-21","Calf",0,"2026-12-19"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-19","Toe",0,"2026-12-15"],
+    "Luka Doncic": ["LAL","Out","OUT","2026-12-21","Calf",0,"2026-12-19"],
     "Luke Kennard": ["PHX","Out","GTD","2026-12-20","Back",0,"2026-12-19"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-19","Knee",0,"2026-12-19"],
