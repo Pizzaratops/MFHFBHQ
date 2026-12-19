@@ -1,7 +1,7 @@
 // ============================================================
 //  CBB_PLAYER_POOL — Spielerpool der Liga (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, Schule, Position, eligiblePos, Status (T = vergeben, FA = frei)]
-//  Stand: 2026-12-19T14:42:52.457Z
+//  Stand: 2026-12-19T15:01:11.140Z
 // ============================================================
 
 const CBB_PLAYER_POOL = [
