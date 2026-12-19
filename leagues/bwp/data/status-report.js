@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-19T16:50:06.289Z",
+  "generatedAt": "2026-12-19T18:03:28.248Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1993,7 +1993,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.6,
           "last3AvgPoints": 10.5,
-          "projPoints": 14.8
+          "projPoints": 14.7
         },
         {
           "name": "Velus Jones Jr.",
@@ -2690,7 +2690,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 16.1,
-          "projPoints": 15.8
+          "projPoints": 15.9
         },
         {
           "name": "Sean Tucker",
