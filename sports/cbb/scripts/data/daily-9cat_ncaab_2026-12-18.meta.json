@@ -2,9 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-18",
   "games": [
-    "New Mexico Lobos @ UC Irvine Anteaters (2:14 - 2nd)",
-    "San José State Spartans @ Stanford Cardinal (1:39 - 2nd)",
-    "Southern Jaguars @ Pacific Tigers (19:41 - 2nd)",
     "High Point Panthers 74 @ LSU Tigers 113 (Final)",
     "Grand Canyon Lopes 88 @ Florida Gators 92 (Final)",
     "Southern Indiana Screaming Eagles 66 @ Vanderbilt Commodores 93 (Final)",
@@ -27,10 +24,13 @@
     "Weber State Wildcats 79 @ UC Santa Barbara Gauchos 103 (Final)",
     "Pepperdine Waves 71 @ Montana Grizzlies 64 (Final)",
     "Missouri State Bears 55 @ Iowa State Cyclones 69 (Final)",
-    "Iona Gaels 75 @ Saint Mary's Gaels 83 (Final)"
+    "New Mexico Lobos 79 @ UC Irvine Anteaters 88 (Final)",
+    "Iona Gaels 75 @ Saint Mary's Gaels 83 (Final)",
+    "San José State Spartans 55 @ Stanford Cardinal 61 (Final)",
+    "Southern Jaguars 83 @ Pacific Tigers 88 (Final)"
   ],
   "leagueAvg": {
-    "fg": 46.2,
-    "ft": 71.5
+    "fg": 45.4,
+    "ft": 71.3
   }
 }
