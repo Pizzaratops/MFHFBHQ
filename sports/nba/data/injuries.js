@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-18T23:50:41.317Z",
+  "updated": "2026-12-19T00:01:33.578Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-20","Not Injury Related",0,"2026-12-18"],
     "Aaron Wiggins": ["ATL","Out","OUT","2026-12-20","Achilles",0,"2026-12-18"],
@@ -84,7 +84,7 @@ const NBA_INJURIES = {
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Nate Ament": ["MIL","Out","OUT","2026-12-20","Back",0,"2026-12-18"],
-    "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-18","Neck",0,"2026-12-18"],
+    "Noa Essengue": ["CHI","Day-To-Day","OUT","2026-12-19","Neck",0,"2026-12-18"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
@@ -98,7 +98,7 @@ const NBA_INJURIES = {
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-19","Knee",0,"2026-12-18"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-23","Thumb",0,"2026-12-17"],
-    "Steven Adams": ["HOU","Day-To-Day","GTD","2026-12-18","Back",0,"2026-12-17"],
+    "Steven Adams": ["HOU","Day-To-Day","OUT","2026-12-20","Back",0,"2026-12-17"],
     "Tarik Biberovic": ["DAL","Out","GTD","2026-12-19","Heel",0,"2026-12-18"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-21","Wrist",0,"2026-12-18"],
