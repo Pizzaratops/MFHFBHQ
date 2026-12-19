@@ -2901,9 +2901,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910133",
-      line: "Oklahoma City Thunder @ Charlotte Hornets (12/18 - 7:00 PM EST)",
+      line: "Oklahoma City Thunder @ Charlotte Hornets (2:07 - 2nd)",
       completed: false,
-      statusText: "12/18 - 7:00 PM EST",
+      statusText: "2:07 - 2nd",
       away: {
         abbr: "OKC", name: "Oklahoma City Thunder", score: null,
         players: [
@@ -2919,9 +2919,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910135",
-      line: "New York Knicks @ Washington Wizards (12/18 - 7:00 PM EST)",
+      line: "New York Knicks @ Washington Wizards (5:12 - 2nd)",
       completed: false,
-      statusText: "12/18 - 7:00 PM EST",
+      statusText: "5:12 - 2nd",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -2937,9 +2937,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910139",
-      line: "Golden State Warriors @ Toronto Raptors (12/18 - 7:00 PM EST)",
+      line: "Golden State Warriors @ Toronto Raptors (6:05 - 2nd)",
       completed: false,
-      statusText: "12/18 - 7:00 PM EST",
+      statusText: "6:05 - 2nd",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
@@ -2955,9 +2955,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910136",
-      line: "Utah Jazz @ Boston Celtics (12/18 - 7:30 PM EST)",
+      line: "Utah Jazz @ Boston Celtics (3:08 - 1st)",
       completed: false,
-      statusText: "12/18 - 7:30 PM EST",
+      statusText: "3:08 - 1st",
       away: {
         abbr: "UTAH", name: "Utah Jazz", score: null,
         players: [
@@ -2973,9 +2973,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910137",
-      line: "Orlando Magic @ Brooklyn Nets (12/18 - 7:30 PM EST)",
+      line: "Orlando Magic @ Brooklyn Nets (3:39 - 1st)",
       completed: false,
-      statusText: "12/18 - 7:30 PM EST",
+      statusText: "3:39 - 1st",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -2991,9 +2991,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910138",
-      line: "Cleveland Cavaliers @ Detroit Pistons (12/18 - 7:30 PM EST)",
+      line: "Cleveland Cavaliers @ Detroit Pistons (1:58 - 1st)",
       completed: false,
-      statusText: "12/18 - 7:30 PM EST",
+      statusText: "1:58 - 1st",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
