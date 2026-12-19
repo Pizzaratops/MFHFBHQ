@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-19T23:01:13.834Z",
+  "updated": "2026-12-19T23:21:42.071Z",
   "players": {
     "Aaron Gordon": ["LAC","Day-To-Day","GTD","2026-12-20","Not Injury Related",0,"2026-12-19"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -40,6 +40,7 @@ const NBA_INJURIES = {
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-20","Abdomen",0,"2026-12-19"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
+    "Gui Santos": ["GS","Day-To-Day","GTD","2026-12-20","Pelvis",0,"2026-12-19"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Day-To-Day","GTD","2026-12-20","Head",0,"2026-12-19"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
@@ -104,6 +105,7 @@ const NBA_INJURIES = {
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-22","Knee",0,"2026-12-19"],
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-19","Knee",0,"2026-12-19"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
+    "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-20","Elbow",0,"2026-12-19"],
     "Steven Adams": ["HOU","Out","OUT","2026-12-23","Back",0,"2026-12-19"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-22","Heel",0,"2026-12-19"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
