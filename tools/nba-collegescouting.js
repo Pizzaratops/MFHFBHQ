@@ -31,10 +31,10 @@
 (function () {
   const A = { key: ['tthq', 'cbb'] };
   const P_FILE = './sports/cbb/data/college-prospects';
-  const DATA = [P_FILE, '?./sports/nba/data/prospect-board-nba', '?./sports/cbb/data/intl-model', '?./sports/nba/data/intl-stats', '?./sports/nba/data/draft2027', '?teams', '?rosters-live'];
+  const DATA = [P_FILE, '?./sports/nba/data/prospect-board-nba', '?./sports/cbb/data/intl-model', '?./sports/nba/data/intl-stats', '?./sports/nba/data/draft2027', '?./sports/nba/data/mock2027', '?teams', '?rosters-live'];
   const GROUPS = [['all', 'Alle'], ['G', 'Guards'], ['W', 'Wings'], ['B', 'Bigs']];
   const CLS = [['all', 'Alle Klassen'], ['Fr', 'Fr'], ['So', 'So'], ['Jr', 'Jr'], ['Sr', 'Sr']];
-  const SORTS = [['board', 'Draft Range'], ['konsens', 'Konsens-Board'], ['chance', 'Draft-Chance'], ['rec', 'Recruiting'], ['bpm', 'BPM']];
+  const SORTS = [['mock', 'MFHFB Mock-Draft'], ['board', 'Draft Range'], ['konsens', 'Konsens-Board'], ['chance', 'Draft-Chance'], ['rec', 'Recruiting'], ['bpm', 'BPM']];
   const FEAT_LABEL = {
     bpm: 'BPM', obpm: 'Off. BPM', dbpm: 'Def. BPM', usg: 'Usage', ts: 'True Shooting', orbPct: 'Off.-Reb %',
     drbPct: 'Def.-Reb %', astPct: 'Assist %', toPct: 'Ballverlust %', blkPct: 'Block %', stlPct: 'Steal %',
@@ -66,14 +66,17 @@
     const byName = new Map(); C.p.forEach(p => { const k = nk(p.n); if (!byName.has(k)) byName.set(k, p); });
     const board = new Map(); (data.DRAFT_2027 || []).forEach(b => board.set(nk(b.name), b));
     const KB = data.PROSPECT_BOARD_NBA || null;
+    const mock = new Map(); ((data.MFHFB_MOCK_2027 && data.MFHFB_MOCK_2027.players) || []).forEach(m => mock.set(nk(m.name), m));
     const kons = new Map(); ((KB && KB.players) || []).forEach(k => kons.set(nk(k.name), k));
     const owner = new Map();
     const teams = new Map((data.TEAMS || []).map(t => [String(t.id), t]));
     Object.entries(data.ROSTERS_LIVE || {}).forEach(([tid, list]) => (list || []).forEach(pl => owner.set(nk(pl.name), teams.get(String(tid)) || { name: 'Team ' + tid })));
-    IX = { data, C, byId, byName, board, owner, KB, kons };
+    IX = { data, C, byId, byName, board, owner, KB, kons, mock };
     return IX;
   }
   const boardOf = (I, p) => I.board.get(nk(p.n)) || null;      // MFHFB-Fantasy-Board (draft2027.js)
+  const mockOf = (I, p) => I.mock.get(nk(p.n)) || null;          // MFHFB Mock-Draft (mock2027.js)
+  const mockTag = (e, I, m) => (m ? `<span class="cs-board mk" title="${e('MFHFB Mock-Draft: Pick ' + m.pick)}">M${m.pick}</span>` : '');
   const konsOf = (I, p) => I.kons.get(nk(p.n)) || null;        // Konsens-Board (prospect-board-nba.js)
   const SRC_SHORT = { tk: 'Tankathon', espn: 'ESPN', br: 'B/R', fs: 'FanSided', cbs: 'CBS', ndr: 'NBA Draft Room', gt: 'Vecenie/Finkelstein' };
   const fmtD = d => (d ? d.split('-').reverse().join('.') : '');
@@ -256,6 +259,16 @@
       </div>`;
   }
 
+  // ---------- MFHFB Mock-Draft ----------
+  function mockBox(ctx, I, p) {
+    const e = ctx.ui.esc, m = mockOf(I, p), M = I.data.MFHFB_MOCK_2027;
+    if (!m || !M) return '';
+    const k = konsOf(I, p), d = k ? k.rank - m.pick : null;
+    const dl = d == null ? '' : d === 0 ? ' · = Konsens' : d > 0 ? ` · <span class="up">▲ ${d} vs. Konsens #${k.rank}</span>` : ` · <span class="down">▼ ${-d} vs. Konsens #${k.rank}</span>`;
+    return `<div class="card" style="margin-top:14px"><div class="card-head"><h2>🎯 MFHFB Mock-Draft 2027</h2><span class="muted small">Pick #${m.pick} · ${e(M.tiers[m.tier - 1] || '')}${dl}</span></div>
+      <div class="cs-pad">${m.note ? `<p>${e(m.note)}</p>` : ''}<p class="muted">${e(M.method)} Stand ${fmtD(M.asof)}.</p></div></div>`;
+  }
+
   // ---------- Big Board ----------
   function boardBox(ctx, b) {
     const e = ctx.ui.esc;
@@ -273,6 +286,7 @@
     if (ctx.league.key === 'cbb' && st.own !== 'all') L = L.filter(p => (st.own === 'free') === !ownerOf(ctx, I, p));
     const key = {
       board: p => -p.sc, chance: p => -p.dr.p, rec: p => -(p.rec || 0), bpm: p => -((p.s && p.s[9]) || -99),
+      mock: p => { const m = mockOf(I, p), k = konsOf(I, p); return m ? m.pick : 1000 + (k ? k.rank : 500 - p.sc); },
       konsens: p => { const k = konsOf(I, p); return k ? k.rank : 1000 - p.sc; },
     }[st.sort] || (p => -p.sc);
     return L.slice().sort((a, b) => key(a) - key(b));
@@ -292,10 +306,21 @@
     const rows = L.map((p, i) => { const kb = konsOf(I, p), o = ownerOf(ctx, I, p);
       return `<a class="dna-row${String(p.id) === String(st.sel) ? ' active' : ''}" href="${ctx.href('collegescouting', p.id)}">
         <span class="dna-idx">${i + 1}</span>
-        <span class="dna-nm">${e(p.n)} ${konsTag(e, I, kb)} <small>${e(p.t)} · ${e(p.cl)}${o ? ' · ' + e(o.short || o.name) : ''}</small></span>
+        <span class="dna-nm">${e(p.n)} ${konsTag(e, I, kb)} ${mockTag(e, I, mockOf(I, p))} <small>${e(p.t)} · ${e(p.cl)}${o ? ' · ' + e(o.short || o.name) : ''}</small></span>
         <span class="dna-avg">${right(p)}</span></a>`; }).join('');
     const q = nk(st.q);
-    const extra = st.board ? boardOnly(I).filter(k => !q || nk(k.name).includes(q) || nk(k.school).includes(q)).map(k => `<a class="dna-row${st.intl && nk(st.intl) === nk(k.name) ? ' active' : ''}" href="${ctx.href('collegescouting', 'intl:' + encodeURIComponent(k.name))}" title="Kein College-Datensatz in dieser Saison (international oder noch ohne Spiel) → Intl-Modell"><span class="dna-idx">🌍</span><span class="dna-nm">${e(k.name)} ${konsTag(e, I, k)} <small>${e(k.school || '')} · ohne College-Daten</small></span><span class="dna-avg">${isTthq(ctx) ? slotFmt(tthqSlot(curve, k.rank), T) + ' <small>K</small>' : 'K~' + k.rank}</span></a>`).join('') : '';
+    const intlRow = k => `<a class="dna-row${st.intl && nk(st.intl) === nk(k.name) ? ' active' : ''}" href="${ctx.href('collegescouting', 'intl:' + encodeURIComponent(k.name))}" title="Kein College-Datensatz in dieser Saison (international oder noch ohne Spiel) → Intl-Modell"><span class="dna-idx">🌍</span><span class="dna-nm">${e(k.name)} ${konsTag(e, I, k)} ${mockTag(e, I, I.mock.get(nk(k.name)))} <small>${e(k.school || '')} · ohne College-Daten</small></span><span class="dna-avg">${isTthq(ctx) ? slotFmt(tthqSlot(curve, k.rank), T) + ' <small>K</small>' : 'K~' + k.rank}</span></a>`;
+    const intlL = boardOnly(I).filter(k => !q || nk(k.name).includes(q) || nk(k.school).includes(q));
+    if (st.sort === 'mock') {
+      // Mock-Sortierung: Internationale mit Mock-Pick (z. B. Joksimović) stehen mitten in der Liste
+      const mp = x => { const m = I.mock.get(nk(x)); return m ? m.pick : null; };
+      const ent = L.map((p, i) => ({ h: rows.split('</a>')[i] + '</a>', pk: mp(p.n) }));
+      intlL.filter(k => mp(k.name) != null).forEach(k => ent.push({ h: intlRow(k), pk: mp(k.name) }));
+      const top = ent.filter(x => x.pk != null).sort((a, b) => a.pk - b.pk), rest = ent.filter(x => x.pk == null);
+      const restIntl = st.board ? intlL.filter(k => mp(k.name) == null).map(intlRow).join('') : '';
+      return top.map(x => x.h).join('') + rest.map(x => x.h).join('') + restIntl || '<div class="muted" style="padding:12px">Keine Treffer.</div>';
+    }
+    const extra = st.board ? intlL.map(intlRow).join('') : '';
     return rows + extra || '<div class="muted" style="padding:12px">Keine Treffer.</div>';
   }
 
@@ -423,6 +448,7 @@
         <tbody>${line(p.s, sl + (p.min[0] < 700 ? '*' : ''))}${line(p.sp, sp)}</tbody></table></div>
       ${p.min[0] < 700 ? `<div class="muted cs-hint">* laufende Saison, ${p.min[0]} Min. — Per-Game-Werte noch wackelig.</div>` : ''}
       <div data-range>${rangeBox(ctx, I, p)}</div>
+      ${mockBox(ctx, I, p)}
       ${boardBox(ctx, b)}`;
   }
 

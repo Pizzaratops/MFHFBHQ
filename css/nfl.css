@@ -685,3 +685,4 @@ td.rank small.up, td.rank small.down { font-size: 10px; font-weight: 800; margin
   .pk-table .pk-c-line { grid-column: 3; grid-row: 3; text-align: right; font-size: 13px; color: var(--muted); }
   .pk-bar { min-width: 0; }
 }
+.cs-board.mk { background: rgba(214,158,46,.2); color: #b7791f; margin-left: 2px; }
