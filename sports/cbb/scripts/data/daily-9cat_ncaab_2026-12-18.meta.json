@@ -2,18 +2,18 @@
   "league": "ncaab",
   "date": "2026-12-18",
   "games": [
-    "Florida Atlantic Owls 50 @ Loyola Chicago Ramblers 72 (Final)",
+    "Grand Canyon Lopes @ Florida Gators (15:02 - 2nd)",
+    "SIU Edwardsville Cougars @ Valparaiso Beacons (8:28 - 1st)",
+    "Delaware Valley Aggies @ La Salle Explorers (7:39 - 1st)",
+    "Drake Bulldogs @ Davidson Wildcats (7:30 - 1st)",
+    "Campbell Fighting Camels @ East Carolina Pirates (7:36 - 1st)",
+    "William & Mary Tribe @ Richmond Spiders (8:40 - 1st)",
+    "Georgia State Panthers @ Pittsburgh Panthers (7:50 - 1st)",
+    "Southern Indiana Screaming Eagles 66 @ Vanderbilt Commodores 93 (Final)",
+    "Missouri Tigers 57 @ Indiana Hoosiers 92 (Final)",
     "Charlotte 49ers 67 @ UIC Flames 63 (Final)",
-    "Colorado State Rams @ Nevada Wolf Pack (12/18 - 4:30 PM EST)",
-    "Southern Indiana Screaming Eagles @ Vanderbilt Commodores (12/18 - 5:00 PM EST)",
-    "Missouri Tigers @ Indiana Hoosiers (12/18 - 5:30 PM EST)",
-    "Grand Canyon Lopes @ Florida Gators (12/18 - 6:00 PM EST)",
-    "SIU Edwardsville Cougars @ Valparaiso Beacons (12/18 - 7:00 PM EST)",
-    "Delaware Valley Aggies @ La Salle Explorers (12/18 - 7:00 PM EST)",
-    "Drake Bulldogs @ Davidson Wildcats (12/18 - 7:00 PM EST)",
-    "Campbell Fighting Camels @ East Carolina Pirates (12/18 - 7:00 PM EST)",
-    "William & Mary Tribe @ Richmond Spiders (12/18 - 7:00 PM EST)",
-    "Georgia State Panthers @ Pittsburgh Panthers (12/18 - 7:00 PM EST)",
+    "Florida Atlantic Owls 50 @ Loyola Chicago Ramblers 72 (Final)",
+    "Colorado State Rams 83 @ Nevada Wolf Pack 96 (Final)",
     "South Carolina State Bulldogs @ Wichita State Shockers (12/18 - 7:30 PM EST)",
     "Mississippi Valley State Delta Devils @ Tulane Green Wave (12/18 - 7:30 PM EST)",
     "High Point Panthers @ LSU Tigers (12/18 - 8:00 PM EST)",
@@ -30,7 +30,7 @@
     "Southern Jaguars @ Pacific Tigers (12/18 - 11:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 41.8,
-    "ft": 71.9
+    "fg": 47.2,
+    "ft": 71.2
   }
 }
