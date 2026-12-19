@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-19T10:03:28.400Z",
+  "generatedAt": "2026-12-19T11:45:30.037Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -3676,7 +3676,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.4,
           "last3AvgPoints": 10.4,
-          "projPoints": 9.9
+          "projPoints": 10
         },
         {
           "name": "Emmett Johnson",
