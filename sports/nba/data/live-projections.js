@@ -20,7 +20,7 @@
 // ============================================================
 
 const LIVE_PROJECTIONS = {
-  "Luka Dončić": { min:36.3, pts:36.11, reb:6.67, ast:7.8, stl:1.57, blk:0.51, tpm:4.68, tov:4.2, fgm:11.25, fga:25.36, ftm:8.04, fta:9.44, fgPct:44.35, ftPct:85.11, gamesPlayed:23, hasBaseline:true, xStats:true, z:13.04, zFloor:0, zDepth:0, adpVal:0 },
+  "Luka Dončić": { min:36.3, pts:36.11, reb:6.7, ast:7.8, stl:1.57, blk:0.51, tpm:4.68, tov:4.2, fgm:11.25, fga:25.36, ftm:8.04, fta:9.44, fgPct:44.35, ftPct:85.11, gamesPlayed:23, hasBaseline:true, xStats:true, z:13.05, zFloor:0, zDepth:0, adpVal:0 },
   "Giannis Antetokounmpo": { min:32.58, pts:27.81, reb:12.73, ast:5.56, stl:1.1, blk:1.13, tpm:0.54, tov:2.97, fgm:10.5, fga:17.87, ftm:5.7, fta:9.48, fgPct:58.74, ftPct:60.14, gamesPlayed:25, hasBaseline:true, xStats:true, z:6.7, zFloor:0, zDepth:0, adpVal:0 },
   "Shai Gilgeous-Alexander": { min:34.07, pts:30.84, reb:4.21, ast:5.21, stl:0.96, blk:0.87, tpm:2.26, tov:2.28, fgm:10.72, fga:23.34, ftm:6.89, fta:8.14, fgPct:45.92, ftPct:84.57, gamesPlayed:26, hasBaseline:true, xStats:true, z:9.34, zFloor:0, zDepth:0, adpVal:0 },
   "Anthony Edwards": { min:34.26, pts:30.7, reb:5.13, ast:3.56, stl:1.38, blk:0.75, tpm:3.92, tov:3, fgm:10.97, fga:23.08, ftm:5.28, fta:6.56, fgPct:47.55, ftPct:80.4, gamesPlayed:4, hasBaseline:true, xStats:true, z:9.8, zFloor:0, zDepth:0, adpVal:0 },
@@ -39,7 +39,7 @@ const LIVE_PROJECTIONS = {
   "Jamal Murray": { min:35.81, pts:25.67, reb:4.32, ast:5.4, stl:1.05, blk:0.87, tpm:2.88, tov:2.37, fgm:8.17, fga:17.24, ftm:5.49, fta:6.11, fgPct:47.36, ftPct:89.83, gamesPlayed:24, hasBaseline:true, xStats:true, z:11.16, zFloor:0, zDepth:0, adpVal:0 },
   "Paolo Banchero": { min:34.43, pts:23.3, reb:7.67, ast:5.71, stl:0.73, blk:0.46, tpm:1.3, tov:3.23, fgm:7.16, fga:14.8, ftm:6.42, fta:8.5, fgPct:48.41, ftPct:75.49, gamesPlayed:2, hasBaseline:true, xStats:true, z:3.72, zFloor:0, zDepth:0, adpVal:0 },
   "Cooper Flagg": { min:35.79, pts:26.3, reb:7.03, ast:7.63, stl:1.83, blk:0.93, tpm:1.63, tov:3.35, fgm:8.83, fga:18.68, ftm:6.98, fta:7.98, fgPct:47.28, ftPct:87.48, gamesPlayed:25, hasBaseline:true, xStats:true, z:13.17, zFloor:0, zDepth:0, adpVal:0 },
-  "Austin Reaves": { min:36.39, pts:25.63, reb:4.23, ast:5.16, stl:0.93, blk:0.3, tpm:2.53, tov:2.96, fgm:8.23, fga:17.34, ftm:6.19, fta:6.95, fgPct:47.45, ftPct:89.06, gamesPlayed:21, hasBaseline:true, xStats:true, z:8.35, zFloor:0, zDepth:0, adpVal:0 },
+  "Austin Reaves": { min:36.39, pts:25.63, reb:4.2, ast:5.16, stl:0.93, blk:0.3, tpm:2.53, tov:2.96, fgm:8.23, fga:17.34, ftm:6.19, fta:6.95, fgPct:47.45, ftPct:89.06, gamesPlayed:21, hasBaseline:true, xStats:true, z:8.34, zFloor:0, zDepth:0, adpVal:0 },
   "Jaylen Brown": { min:30.92, pts:19.47, reb:5.53, ast:3.18, stl:0.95, blk:0.41, tpm:1.54, tov:2.06, fgm:7.18, fga:15.01, ftm:3.61, fta:4.79, fgPct:47.83, ftPct:75.35, gamesPlayed:17, hasBaseline:true, xStats:true, z:3.24, zFloor:0, zDepth:0, adpVal:0 },
   "Lauri Markkanen": { min:29.84, pts:17.66, reb:6.02, ast:1.74, stl:0.78, blk:0.48, tpm:2.93, tov:1.5, fgm:5.89, fga:13.85, ftm:3.26, fta:3.82, fgPct:42.54, ftPct:85.38, gamesPlayed:13, hasBaseline:true, xStats:true, z:4.34, zFloor:0, zDepth:0, adpVal:0 },
   "Pascal Siakam": { min:31.13, pts:21.79, reb:5.49, ast:3.45, stl:0.92, blk:0.35, tpm:1.77, tov:1.81, fgm:7.98, fga:16.26, ftm:3.62, fta:4.91, fgPct:49.11, ftPct:73.74, gamesPlayed:26, hasBaseline:true, xStats:true, z:4.27, zFloor:0, zDepth:0, adpVal:0 },
