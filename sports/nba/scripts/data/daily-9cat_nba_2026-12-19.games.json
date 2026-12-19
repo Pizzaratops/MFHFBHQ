@@ -1,0 +1,78 @@
+{
+  "league": "nba",
+  "date": "2026-12-19",
+  "games": [
+    {
+      "id": "401910145",
+      "line": "Portland Trail Blazers @ Charlotte Hornets (12/19 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 6:00 PM EST",
+      "away": {
+        "abbr": "POR",
+        "name": "Portland Trail Blazers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910146",
+      "line": "Orlando Magic @ Atlanta Hawks (12/19 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 7:00 PM EST",
+      "away": {
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910147",
+      "line": "Chicago Bulls @ Dallas Mavericks (12/19 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 8:00 PM EST",
+      "away": {
+        "abbr": "CHI",
+        "name": "Chicago Bulls",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910148",
+      "line": "Los Angeles Lakers @ Denver Nuggets (12/19 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/19 - 9:00 PM EST",
+      "away": {
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
