@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-19T16:04:00.870Z
+//  Stand: 2026-12-19T17:03:13.045Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -940,7 +940,7 @@ const WC_PLAYER_POOL = [
 ["063u8","Mouhamadou Gueye","(N/A)","PF","PF,F,Flx","FA"],
 ["06ccz","Mouhamed Gueye","ATL","PF","PF,F,Flx","FA"],
 ["07215","Moussa Cisse","DAL","C","C,Flx","FA"],
-["06226","Moussa Diabate","CHA","C","C,Flx","T"],
+["06226","Moussa Diabate","CHA","C","PF,C,F,Flx","T"],
 ["05qsv","Myles Powell","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["03ad2","Myles Turner","MIL","C","C,Flx","T"],
 ["06z61","Myron Gardner","MIA","SF","SF,F,Flx","FA"],
@@ -1075,7 +1075,7 @@ const WC_PLAYER_POOL = [
 ["02xg9","Rudy Gobert","MIN","C","C,Flx","T"],
 ["051op","Rui Hachimura","DEN","PF","PF,F,Flx","T"],
 ["043un","Ryan Arcidiacono","(N/A)","PG","PG,G,Flx","FA"],
-["076tq","Ryan Conwell","MIA","SG","SG,G,Flx","FA"],
+["076tq","Ryan Conwell","MIA","SG","PG,SG,G,Flx","FA"],
 ["06mkk","Ryan Dunn","PHO","SF","SF,PF,F,Flx","FA"],
 ["06v80","Ryan Kalkbrenner","CHA","C","C,Flx","T"],
 ["06y3q","Ryan Nembhard","DEN","PG","PG,G,Flx","FA"],
