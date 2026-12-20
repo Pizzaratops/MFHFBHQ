@@ -1,14 +1,14 @@
 // US-Manager (basketball.de) — tägliche Übersicht, erzeugt von leagues/usm/scripts/sync-usm.js
 // (GitHub Action usm-sync.yml, täglich 12:30 Berlin nach dem FP-Update von basketball.de). Nicht von Hand bearbeiten.
 const USM_LIVE = {
- "updated": "2026-12-20T16:18:34.685Z",
+ "updated": "2026-12-20T17:41:03.982Z",
  "date": "2026-12-20",
  "gameday": "2026-12-19",
  "team": {
   "name": "Kenora Hoops",
   "manager": "MFHFB",
-  "trades": 1,
-  "budget": 1.67,
+  "trades": 0,
+  "budget": 0.21,
   "value": 103.61
  },
  "me": {
