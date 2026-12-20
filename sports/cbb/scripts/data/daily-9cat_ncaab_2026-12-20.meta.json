@@ -1,0 +1,33 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-20",
+  "games": [
+    "UConn Huskies @ Virginia Cavaliers (Halftime)",
+    "Niagara Purple Eagles @ Duquesne Dukes (0:39 - 2nd)",
+    "Southern Jaguars @ California Golden Bears (Halftime)",
+    "Jackson State Tigers @ Saint Louis Billikens (Halftime)",
+    "Houston Cougars 81 @ Florida State Seminoles 70 (Final)",
+    "Army Black Knights 54 @ Rutgers Scarlet Knights 85 (Final)",
+    "New Haven Chargers 46 @ Boston College Eagles 82 (Final)",
+    "Northwestern Wildcats 71 @ Oklahoma State Cowboys 96 (Final)",
+    "Sacred Heart Pioneers 63 @ Dartmouth Big Green 89 (Final)",
+    "Alcorn State Braves 59 @ Minnesota Golden Gophers 113 (Final)",
+    "Central Connecticut Blue Devils 57 @ Fordham Rams 75 (Final)",
+    "Gardner-Webb Runnin' Bulldogs 50 @ Georgia Bulldogs 71 (Final)",
+    "Fairleigh Dickinson Knights @ Nebraska Cornhuskers (12/20 - 4:00 PM EST)",
+    "Marist Red Foxes @ Tennessee Volunteers (12/20 - 4:00 PM EST)",
+    "Bethune-Cookman Wildcats @ North Texas Mean Green (12/20 - 4:00 PM EST)",
+    "Northern Kentucky Norse @ Harvard Crimson (12/20 - 4:00 PM EST)",
+    "Portland State Vikings @ Oregon Ducks (12/20 - 4:30 PM EST)",
+    "Colorado State Rams @ Florida Atlantic Owls (12/20 - 6:00 PM EST)",
+    "San Diego Toreros @ Arizona State Sun Devils (12/20 - 7:00 PM EST)",
+    "Illinois Fighting Illini @ Missouri Tigers (12/20 - 7:30 PM EST)",
+    "Nevada Wolf Pack @ Loyola Chicago Ramblers (12/20 - 8:30 PM EST)",
+    "Howard Bison @ UTEP Miners (12/20 - 9:00 PM EST)",
+    "UC Irvine Anteaters @ Hawai'i Rainbow Warriors (12/20 - 10:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 49.3,
+    "ft": 70
+  }
+}
