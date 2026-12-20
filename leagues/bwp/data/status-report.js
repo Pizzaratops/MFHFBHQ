@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-20T22:03:47.386Z",
+  "generatedAt": "2026-12-20T23:14:52.117Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -768,7 +768,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 7.7,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Bhayshul Tuten",
@@ -1861,7 +1861,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 7.7,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Corey Kiner",
@@ -2170,7 +2170,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20.2,
           "last3AvgPoints": 15.8,
-          "projPoints": 15.2
+          "projPoints": 15.4
         },
         {
           "name": "Parker Washington",
@@ -2458,7 +2458,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11,
           "last3AvgPoints": 11.3,
-          "projPoints": 6.9
+          "projPoints": 7
         }
       ],
       "flaggedCount": 0
@@ -2591,7 +2591,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.8,
           "last3AvgPoints": 19.3,
-          "projPoints": 15.1
+          "projPoints": 15.4
         },
         {
           "name": "Chris Godwin Jr.",
@@ -3753,7 +3753,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 35.9,
-          "projPoints": 21.7
+          "projPoints": 22
         },
         {
           "name": "De'Von Achane",
@@ -3786,7 +3786,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11,
           "last3AvgPoints": 11.3,
-          "projPoints": 6.9
+          "projPoints": 7
         }
       ],
       "flaggedCount": 0
@@ -4074,7 +4074,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 31.5,
           "last3AvgPoints": 16.3,
-          "projPoints": 12.4
+          "projPoints": 12.6
         },
         {
           "name": "Kenneth Walker III",
@@ -4350,7 +4350,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10,
           "last3AvgPoints": 8.1,
-          "projPoints": 9.8
+          "projPoints": 9.9
         },
         {
           "name": "San Francisco 49ers",
