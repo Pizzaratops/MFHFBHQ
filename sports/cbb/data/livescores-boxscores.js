@@ -5127,9 +5127,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401912237",
-      line: "Army Black Knights @ Rutgers Scarlet Knights (12/20 - 12:00 PM EST)",
+      line: "Army Black Knights @ Rutgers Scarlet Knights (Halftime)",
       completed: false,
-      statusText: "12/20 - 12:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "ARMY", name: "Army Black Knights", score: null,
         players: [
@@ -5145,9 +5145,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909560",
-      line: "New Haven Chargers @ Boston College Eagles (12/20 - 12:00 PM EST)",
+      line: "New Haven Chargers @ Boston College Eagles (1:05 - 1st)",
       completed: false,
-      statusText: "12/20 - 12:00 PM EST",
+      statusText: "1:05 - 1st",
       away: {
         abbr: "NHVN", name: "New Haven Chargers", score: null,
         players: [
