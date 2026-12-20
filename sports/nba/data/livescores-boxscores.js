@@ -3273,9 +3273,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910145",
-      line: "Portland Trail Blazers @ Charlotte Hornets (6:00 - 1st)",
+      line: "Portland Trail Blazers @ Charlotte Hornets (1:52 - 2nd)",
       completed: false,
-      statusText: "6:00 - 1st",
+      statusText: "1:52 - 2nd",
       away: {
         abbr: "POR", name: "Portland Trail Blazers", score: null,
         players: [
