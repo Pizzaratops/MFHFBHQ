@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-20T08:03:34.535Z",
+  "generatedAt": "2026-12-20T10:03:31.835Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -735,7 +735,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.7,
           "last3AvgPoints": 7.7,
-          "projPoints": 18
+          "projPoints": 18.4
         },
         {
           "name": "Brock Bowers",
@@ -911,7 +911,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 3.9
+          "projPoints": 4
         },
         {
           "name": "Breece Hall",
@@ -1000,7 +1000,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.7,
           "last3AvgPoints": 7.7,
-          "projPoints": 18
+          "projPoints": 18.4
         },
         {
           "name": "Bucky Irving",
@@ -1143,7 +1143,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.6,
           "last3AvgPoints": 9.1,
-          "projPoints": 13.4
+          "projPoints": 13.3
         },
         {
           "name": "Jonnu Smith",
@@ -1916,7 +1916,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.4,
           "last3AvgPoints": 18.6,
-          "projPoints": 18.3
+          "projPoints": 18.4
         },
         {
           "name": "Colston Loveland",
@@ -1971,7 +1971,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 7.2,
-          "projPoints": 8.2
+          "projPoints": 8.3
         },
         {
           "name": "Nico Collins",
@@ -2391,7 +2391,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.5,
           "last3AvgPoints": 3.1,
-          "projPoints": 3.8
+          "projPoints": 3.9
         },
         {
           "name": "Chase Brown",
@@ -3687,7 +3687,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.4,
           "last3AvgPoints": 10.4,
-          "projPoints": 10.4
+          "projPoints": 10.5
         },
         {
           "name": "Emmett Johnson",
@@ -3753,7 +3753,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 29.3,
           "last3AvgPoints": 21.6,
-          "projPoints": 21.8
+          "projPoints": 21.9
         },
         {
           "name": "Isaiah Likely",
@@ -3864,7 +3864,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10,
           "last3AvgPoints": 9.5,
-          "projPoints": 6.7
+          "projPoints": 6.6
         },
         {
           "name": "Chicago Bears",
@@ -3920,7 +3920,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.7,
           "last3AvgPoints": 7.7,
-          "projPoints": 18
+          "projPoints": 18.4
         },
         {
           "name": "Blake Corum",
@@ -4085,7 +4085,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.5,
           "last3AvgPoints": 3.1,
-          "projPoints": 3.8
+          "projPoints": 3.9
         },
         {
           "name": "Chris Olave",
@@ -4339,7 +4339,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.7,
           "last3AvgPoints": 1.7,
-          "projPoints": 7.7
+          "projPoints": 7.8
         },
         {
           "name": "Malik Willis",
