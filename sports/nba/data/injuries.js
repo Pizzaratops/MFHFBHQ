@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T18:15:12.534Z",
+  "updated": "2026-12-20T18:47:31.390Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -36,7 +36,7 @@ const NBA_INJURIES = {
     "Dereck Lively II": ["DAL","Out","GTD","2026-12-22","Foot",0,"2026-12-07"],
     "Dillon Brooks": ["PHX","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-19"],
     "Dominick Barlow": ["PHI","Day-To-Day","GTD","2026-12-21","Illness",0,"2026-12-20"],
-    "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-07"],
+    "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-20","Abdomen",0,"2026-12-19"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
@@ -48,7 +48,7 @@ const NBA_INJURIES = {
     "Jabari Walker": ["PHI","Day-To-Day","GTD","2026-12-21","Illness",0,"2026-12-18"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-21","Ankle",0,"2026-12-19"],
     "Jakob Poeltl": ["TOR","Day-To-Day","GTD","2026-12-20","Oblique",0,"2026-12-19"],
-    "Jalen Duren": ["DET","Day-To-Day","GTD","2026-12-20","Hamstring",0,"2026-12-19"],
+    "Jalen Duren": ["DET","Out","OUT","2026-12-22","Hamstring",0,"2026-12-20"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
     "Jalen Smith": ["CHI","Day-To-Day","GTD","2026-12-21","Calf",0,"2026-12-20"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
