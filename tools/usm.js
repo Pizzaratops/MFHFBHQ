@@ -337,6 +337,9 @@
       const dem = tgtF == null || frozen ? 0 : carry + dnew;
       const tgt = tgtF == null ? null : Math.max(0.5, tgtF + dem);
       const now = gp > 0 ? (gp < MIN_GAMES ? sal : targetSal(fit, fpgAct)) : null;
+      // Gehalt, wenn das Update jetzt wäre: echte FP (ohne Projection) + Transfer-Rest. Zwischen Stichtag (So 11:00 UTC)
+      // und So 22:00 ist das genau das Gehalt von heute Abend.
+      const nowSal = gp >= MIN_GAMES && fpgAct > 0 ? Math.max(SAL_MIN, targetSal(fit, fpgAct) + carry) : sal;
       const gap = tgt == null ? 0 : tgt - sal, next = frozen || tgt == null ? sal : tgt;
       const ng = horizon === 'game' ? null : gamesIn(data, abbr, horizon);
       const ev = ng == null ? evg : evg * ng;
@@ -345,7 +348,7 @@
         fpm, src, min, minSet: o.min != null, av, avSet: o.av != null, status, fpg, evg, ng, ev, value: sal > 0 ? ev / sal : 0,
         gp, fpgAct: fpgAct || 0, prevSal: prevSal.has(k) ? prevSal.get(k) : null, firstSal: firstSal.has(k) ? firstSal.get(k) : null,
         fp26: s26 && s26[0] ? s26[2] / s26[0] : null,
-        tgt, tgtF, dem, carry, dnew, gap, frozen, next, eg, fpgN, now, gpSnap,
+        tgt, tgtF, dem, carry, dnew, gap, frozen, next, eg, fpgN, now, nowSal, gpSnap,
       });
     }
     const withG = [...out.values()].filter(p => p.ng != null && p.team !== 'Free Agents');
@@ -390,6 +393,30 @@
       Prüfliste trotzdem: Rolle (Tag), Status, nächstes Spiel (B2B = Schonung möglich, z. B. Barlow). Negative Sprünge nur ab 4 Mio Gehalt oder im eigenen Team – das sind Verkaufskandidaten.</div>
       ${rows.length ? `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Spieler</th><th class="num">Sp.</th><th class="num">FP/G</th><th>Neu bewertet</th><th>Nächstes Spiel</th><th class="num">Gehalt</th><th class="num">erwartet</th><th class="num">Sprung</th><th class="num" title="Sprung minus 1,5 Mio für einen gekauften Trade">netto Kauf-Trade</th></tr></thead><tbody>${body}</tbody></table></div>`
       : '<p class="usm-pad muted">Gerade keine Kandidaten (Sprung ≥ 0,3).</p>'}</section>`;
+  }
+
+
+  // ---------------- Riser & Faller (Gehalt, wenn das Update jetzt wäre) ----------------
+  function pendingUpdate(now = new Date()) {
+    // So nach dem Stichtag (11:00 UTC), aber vor 22:00 Berlin: Gehälter stehen fest, gehen heute Abend live
+    const cut = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 11));
+    const live = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Berlin' })).getHours();
+    return now.getUTCDay() === 0 && now >= cut && live < 22;
+  }
+  function moversCard(pool, mine) {
+    const pend = pendingUpdate();
+    const l = pool.players.filter(p => p.team !== 'Free Agents' && p.gp >= MIN_GAMES && p.fpgAct > 0).map(p => ({ p, d: p.nowSal - p.sal }));
+    const up = l.filter(r => r.d >= 0.2).sort((a, b) => b.d - a.d).slice(0, 15);
+    const dn = l.filter(r => r.d <= -0.2 && (r.p.sal >= 3 || mine.has(r.p.key))).sort((a, b) => a.d - b.d).slice(0, 15);
+    const dc = d => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${f1(d, 2)}</span>`;
+    const tb = rows => rows.length ? `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Spieler</th><th class="num">Sp.</th><th class="num">FP/G</th><th class="num">jetzt</th><th class="num">neu</th><th class="num">Δ</th></tr></thead><tbody>`
+      + rows.map(({ p, d }) => `<tr><td><span class="usm-n">${e(p.short)}</span>${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''} <span class="muted usm-small">${e(p.abbr)} ${e(p.pos)}</span>${p.status ? ` <span class="usm-tag inj">${e(p.status)}</span>` : ''}</td>
+        <td class="num">${p.gp}</td><td class="num">${f1(p.fpgAct)}</td><td class="num">${f1(p.sal, 2)}</td><td class="num">${f1(p.nowSal, 2)}</td><td class="num strong">${dc(d)}</td></tr>`).join('') + '</tbody></table></div>'
+      : '<p class="usm-pad muted">Keine.</p>';
+    return `<section class="card"><div class="card-head"><h2>Riser &amp; Faller ${pend ? '– heute 22:00' : '(wenn jetzt Update wäre)'}</h2></div><div class="usm-pad usm-small muted">
+      ${pend ? '<b>Stichtag vorbei – die FP stehen fest.</b> So ändern sich die Gehälter heute um 22:00. Wer vorher kauft, nimmt den Sprung mit; wer vorher verkauft, entgeht dem Fall.' : 'Gehalt, wenn das Update jetzt wäre (nur echte FP bis gestern). Die Spalte „Neu (So)“ unten rechnet dagegen bis zum nächsten Stichtag mit Projection.'}
+      Formel + Transfer-Rest der Vorwoche; neue Käufe/Verkäufe dieser Woche fehlen (~0,1 Mio je 100 Netto-Transfers). Nur Spieler mit ≥ ${MIN_GAMES} Spielen – darunter siehe Sprung-Radar.</div>
+      <h3 class="usm-pad">Steigen</h3>${tb(up)}<h3 class="usm-pad">Fallen <span class="muted usm-small">(ab 3 Mio oder eigenes Team)</span></h3>${tb(dn)}</section>`;
   }
 
   // ---------------- Optimierer (exakter Knapsack je Position) ----------------
@@ -829,7 +856,7 @@
       const pool = buildPool(data, store);
       const team = S.team(store), mine = new Set(team ? team.keys : []);
       return head('Gehälter', `Aktuell: ${fmtDate(pool.date)} · Gehalts-Updates jeden Sonntag 22:00, erstes am 15.11.2026`)
-        + radarCard(pool, data, mine)
+        + moversCard(pool, mine) + '<div class="usm-mt"></div>' + radarCard(pool, data, mine)
         + `<section class="card usm-mt"><div class="card-head"><h2>Snapshots</h2></div><div class="usm-pad">
           ${pool.snapshots.map(s => `<div class="usm-r"><span class="usm-n">${fmtDate(s.date)}${s.base ? ' <span class="usm-tag est">Basis</span>' : ''}</span><span class="usm-m">${s.players.length} Spieler</span>${s.repo ? ' <span class="usm-tag est">Repo</span>' : ''}${s.base || s.repo ? '' : `<button class="usm-x" data-snapdel="${s.date}" aria-label="Löschen">×</button>`}</div>`).join('')}
           ${pool.snapshots.length < 2 ? '<p class="muted usm-small">Veränderungen gibt es ab dem zweiten Snapshot (Import nach dem Update am 15.11.).</p>' : ''}</div></section>
