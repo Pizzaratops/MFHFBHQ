@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-20T06:03:51.058Z",
+  "generatedAt": "2026-12-20T07:48:44.557Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -801,7 +801,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 13.9,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Tory Horton",
@@ -1298,7 +1298,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 13.9,
-          "projPoints": 12.7
+          "projPoints": 12.6
         },
         {
           "name": "Quinn Ewers",
@@ -1309,7 +1309,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 12.2
+          "projPoints": 12.1
         },
         {
           "name": "Shedeur Sanders",
@@ -1827,7 +1827,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 10.8,
-          "projPoints": 7.8
+          "projPoints": 7.7
         },
         {
           "name": "Michael Mayer",
@@ -1982,7 +1982,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.3,
           "last3AvgPoints": 12,
-          "projPoints": 14.6
+          "projPoints": 14.5
         },
         {
           "name": "Garrett Wilson",
@@ -2469,7 +2469,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5,
           "last3AvgPoints": 4.7,
-          "projPoints": 8
+          "projPoints": 7.9
         },
         {
           "name": "Jacksonville Jaguars",
@@ -2480,7 +2480,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10,
           "last3AvgPoints": 5.3,
-          "projPoints": 6
+          "projPoints": 5.9
         },
         {
           "name": "Minnesota Vikings",
@@ -2859,17 +2859,6 @@ const STATUS_REPORT_DATA = {
           "projPoints": 6.1
         },
         {
-          "name": "Chris Boswell",
-          "pos": "K",
-          "nfl": "PIT",
-          "isStarter": false,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 11,
-          "last3AvgPoints": 9.3,
-          "projPoints": 0
-        },
-        {
           "name": "De'Von Achane",
           "pos": "RB",
           "nfl": "MIA",
@@ -2923,6 +2912,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": null,
           "last3AvgPoints": null,
           "projPoints": 12.4
+        },
+        {
+          "name": "Trey Smack",
+          "pos": "K",
+          "nfl": "GB",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 9.7
         }
       ],
       "flaggedCount": 0
@@ -4218,7 +4218,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15,
           "last3AvgPoints": 11.7,
-          "projPoints": 9.3
+          "projPoints": 9.2
         },
         {
           "name": "Alvin Kamara",
