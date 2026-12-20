@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-20T02:03:48.356Z",
+  "generatedAt": "2026-12-20T04:03:27.941Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -790,7 +790,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 7.7,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Bhayshul Tuten",
@@ -1320,7 +1320,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.7,
           "last3AvgPoints": 18.8,
-          "projPoints": 15.3
+          "projPoints": 15.4
         },
         {
           "name": "Gavin Bartholomew",
@@ -1805,7 +1805,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11,
           "last3AvgPoints": 12,
-          "projPoints": 9.8
+          "projPoints": 9.9
         },
         {
           "name": "Anthony Richardson Sr.",
@@ -1894,7 +1894,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 7.7,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Corey Kiner",
@@ -2203,7 +2203,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20.2,
           "last3AvgPoints": 15.8,
-          "projPoints": 14.8
+          "projPoints": 14.9
         },
         {
           "name": "Parker Washington",
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.9,
           "last3AvgPoints": 15.2,
-          "projPoints": 11.1
+          "projPoints": 11.2
         },
         {
           "name": "Keenan Allen",
@@ -2491,7 +2491,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11,
           "last3AvgPoints": 11.3,
-          "projPoints": 7.9
+          "projPoints": 8
         }
       ],
       "flaggedCount": 0
@@ -2624,7 +2624,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.8,
           "last3AvgPoints": 19.3,
-          "projPoints": 14.5
+          "projPoints": 14.7
         },
         {
           "name": "Chris Godwin Jr.",
@@ -3786,7 +3786,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 35.9,
-          "projPoints": 21.1
+          "projPoints": 21.3
         },
         {
           "name": "De'Von Achane",
@@ -3819,7 +3819,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11,
           "last3AvgPoints": 11.3,
-          "projPoints": 7.9
+          "projPoints": 8
         }
       ],
       "flaggedCount": 0
@@ -4107,7 +4107,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 31.5,
           "last3AvgPoints": 16.3,
-          "projPoints": 12.1
+          "projPoints": 12.2
         },
         {
           "name": "Kenneth Walker III",
@@ -4383,7 +4383,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10,
           "last3AvgPoints": 8.1,
-          "projPoints": 9.7
+          "projPoints": 9.8
         },
         {
           "name": "San Francisco 49ers",
