@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T15:48:00.622Z",
+  "updated": "2026-12-20T16:17:46.164Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -24,7 +24,7 @@ const NBA_INJURIES = {
     "Bryce McGowens": ["NO","Day-To-Day","GTD","2026-12-20","Illness",0,"2026-12-19"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2027-01-02","Hand",0,"2026-12-16"],
-    "Cameron Boozer": ["MEM","Out","GTD","2026-12-20","Ankle",0,"2026-12-19"],
+    "Cameron Boozer": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-12-20"],
     "Caris LeVert": ["MIL","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-19"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
