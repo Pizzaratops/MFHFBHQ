@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T19:16:12.408Z",
+  "updated": "2026-12-20T19:32:06.158Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -9,7 +9,6 @@ const NBA_INJURIES = {
     "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-16"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-22","Ankle",0,"2026-12-19"],
-    "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-20","Back",0,"2026-12-19"],
     "Anthony Edwards": ["MIN","Out","GTD","2026-12-21","Knee",0,"2026-10-29"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -52,7 +51,6 @@ const NBA_INJURIES = {
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
     "Jalen Smith": ["CHI","Day-To-Day","GTD","2026-12-21","Calf",0,"2026-12-20"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
-    "Jamal Shead": ["TOR","Day-To-Day","GTD","2026-12-20","Illness",0,"2026-12-19"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Javonte Green": ["DET","Out","GTD","2026-12-20","Groin",0,"2026-12-19"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
@@ -111,7 +109,7 @@ const NBA_INJURIES = {
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-21","Calf",0,"2026-12-20"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
-    "Tre Johnson": ["WSH","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-19"],
+    "Tre Johnson": ["WSH","Out","OUT","2026-12-22","Knee",0,"2026-12-20"],
     "Trendon Watford": ["NO","Day-To-Day","GTD","2026-12-20","Ankle",0,"2026-12-19"],
     "Trevon Brazile": ["DEN","Day-To-Day","GTD","2026-12-21","Thumb",0,"2026-12-20"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
