@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-20T17:41:08.136Z",
+ "updated": "2026-12-20T19:58:02.203Z",
  "players": {
   "LaMelo Ball": [
    {
@@ -141,22 +141,6 @@ const USM_ROLES = {
      "min": 20.8,
      "fpg": 15.1
     }
-   },
-   {
-    "mate": "Jalen Duren",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 13,
-     "min": 5.9,
-     "fpg": 3.8
-    },
-    "without": {
-     "g": 4,
-     "min": 22,
-     "fpg": 17.5
-    }
    }
   ],
   "Ebuka Okorie": [
@@ -174,22 +158,6 @@ const USM_ROLES = {
      "g": 5,
      "min": 16.2,
      "fpg": 8.6
-    }
-   },
-   {
-    "mate": "Jalen Duren",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 6,
-     "min": 6.7,
-     "fpg": 2.3
-    },
-    "without": {
-     "g": 4,
-     "min": 15.5,
-     "fpg": 10.1
     }
    }
   ],
@@ -1520,24 +1488,6 @@ const USM_ROLES = {
      "g": 3,
      "min": 16.7,
      "fpg": 9.8
-    }
-   }
-  ],
-  "Chaz Lanier": [
-   {
-    "mate": "Jalen Duren",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 12,
-     "min": 10.5,
-     "fpg": 5.6
-    },
-    "without": {
-     "g": 3,
-     "min": 5.7,
-     "fpg": 2
     }
    }
   ],
