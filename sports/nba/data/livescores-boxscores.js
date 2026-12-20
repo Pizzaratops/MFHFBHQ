@@ -3335,9 +3335,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910149",
-      line: "Washington Wizards @ Brooklyn Nets (4:16 - 2nd)",
+      line: "Washington Wizards @ Brooklyn Nets (10:08 - 3rd)",
       completed: false,
-      statusText: "4:16 - 2nd",
+      statusText: "10:08 - 3rd",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -3353,9 +3353,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910150",
-      line: "Houston Rockets @ Toronto Raptors (2:32 - 1st)",
+      line: "Houston Rockets @ Toronto Raptors (3:44 - 2nd)",
       completed: false,
-      statusText: "2:32 - 1st",
+      statusText: "3:44 - 2nd",
       away: {
         abbr: "HOU", name: "Houston Rockets", score: null,
         players: [
@@ -3371,9 +3371,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910151",
-      line: "Phoenix Suns @ Memphis Grizzlies (12/20 - 4:00 PM EST)",
+      line: "Phoenix Suns @ Memphis Grizzlies (2:58 - 1st)",
       completed: false,
-      statusText: "12/20 - 4:00 PM EST",
+      statusText: "2:58 - 1st",
       away: {
         abbr: "PHX", name: "Phoenix Suns", score: null,
         players: [
