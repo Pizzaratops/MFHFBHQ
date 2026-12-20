@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-20T18:03:24.614Z",
+  "generatedAt": "2026-12-20T19:53:11.170Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -155,8 +155,8 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "TEN",
           "isStarter": true,
-          "status": null,
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 23.2,
           "last3AvgPoints": 25.3,
           "projPoints": 16.8
@@ -206,7 +206,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 9.2
         }
       ],
-      "flaggedCount": 1
+      "flaggedCount": 2
     },
     {
       "id": "beyaz-espn-320102468",
@@ -1662,7 +1662,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.9
+          "projPoints": 1.3
         },
         {
           "name": "Germie Bernard",
@@ -1872,7 +1872,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.1,
           "last3AvgPoints": 1.8,
-          "projPoints": 1.3
+          "projPoints": 2
         },
         {
           "name": "Matthew Golden",
@@ -1982,7 +1982,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 28.2,
           "last3AvgPoints": 22.9,
-          "projPoints": 19.2
+          "projPoints": 19.1
         },
         {
           "name": "Tucker Kraft",
@@ -2237,7 +2237,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 2.9
+          "projPoints": 1.3
         },
         {
           "name": "Kyle Monangai",
@@ -2369,7 +2369,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 21,
           "last3AvgPoints": 11.8,
-          "projPoints": 17.1
+          "projPoints": 17.3
         },
         {
           "name": "Zach Charbonnet",
@@ -2646,7 +2646,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.5,
           "last3AvgPoints": 21.7,
-          "projPoints": 12.7
+          "projPoints": 13.4
         },
         {
           "name": "Trey McBride",
@@ -3462,8 +3462,8 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "TEN",
           "isStarter": true,
-          "status": null,
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 23.2,
           "last3AvgPoints": 25.3,
           "projPoints": 16.8
@@ -3590,7 +3590,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 10.8
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 1
     },
     {
       "id": "felix-sleeper-1427770891743268864",
@@ -4295,7 +4295,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.7,
           "last3AvgPoints": 11.7,
-          "projPoints": 10.6
+          "projPoints": 10.5
         },
         {
           "name": "Jahan Dotson",
