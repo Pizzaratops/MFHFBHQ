@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T20:32:59.496Z",
+  "updated": "2026-12-20T20:42:51.793Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -90,7 +90,6 @@ const NBA_INJURIES = {
     "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-21","Pelvis",0,"2026-12-20"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
-    "Olivier-Maxence Prosper": ["MEM","Day-To-Day","GTD","2026-12-20","Head",0,"2026-12-20"],
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-15"],
     "Paul Reed": ["DET","Out","GTD","2026-12-20","Ankle",0,"2026-12-19"],
@@ -115,6 +114,6 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
-    "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-20","Toe",0,"2026-12-20"]
+    "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-21","Toe",0,"2026-12-20"]
   }
 };
