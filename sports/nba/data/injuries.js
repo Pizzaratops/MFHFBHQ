@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T23:23:51.070Z",
+  "updated": "2026-12-20T23:47:15.696Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -88,7 +88,7 @@ const NBA_INJURIES = {
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Nate Ament": ["MIL","Out","OUT","2026-12-21","Back",0,"2026-12-20"],
-    "Neemias Queta": ["BOS","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-19"],
+    "Neemias Queta": ["BOS","Out","OUT","2026-12-23","Knee",0,"2026-12-20"],
     "Nic Claxton": ["CHI","Day-To-Day","GTD","2026-12-21","Groin",0,"2026-12-20"],
     "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-21","Pelvis",0,"2026-12-20"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
@@ -116,6 +116,7 @@ const NBA_INJURIES = {
     "Trevon Brazile": ["DEN","Day-To-Day","GTD","2026-12-21","Thumb",0,"2026-12-20"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
+    "Tyler Herro": ["MIL","Day-To-Day","GTD","2026-12-20","Back",0,"2026-12-20"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-21","Toe",0,"2026-12-20"]
