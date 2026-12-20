@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-20T13:31:53.812Z
+//  Stand: 2026-12-20T14:02:52.789Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -582,7 +582,7 @@ const WC_PLAYER_POOL = [
 ["06304","Javante McCoy","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["05qys","Javin DeLaurier","(N/A)","C","PF,C,F,Flx","FA"],
 ["062k1","Javon Freeman-Liberty","(N/A)","PG","PG,G,Flx","FA"],
-["06v8e","Javon Small","MEM","PG","PG,G,Flx","FA"],
+["06v8e","Javon Small","MEM","PG","PG,G,Flx","T"],
 ["06fzs","Javonte Cooke","(N/A)","SG","SG,G,Flx","FA"],
 ["0558v","Javonte Green","DET","SG","SG,G,SF,F,Flx","FA"],
 ["05wqq","Javonte Smart","(N/A)","PG","PG,G,Flx","FA"],
@@ -658,7 +658,7 @@ const WC_PLAYER_POOL = [
 ["05xok","Jordan Burns","(N/A)","PG","PG,G,Flx","FA"],
 ["03byk","Jordan Clarkson","NYK","SG","SG,G,SF,F,Flx","FA"],
 ["05qzf","Jordan Ford","(N/A)","PG","PG,G,Flx","FA"],
-["05ux3","Jordan Goodwin","PHO","PG","PG,SG,G,Flx","FA"],
+["05ux3","Jordan Goodwin","PHO","PG","PG,SG,G,Flx","T"],
 ["06303","Jordan Hall","(N/A)","SG","PG,SG,G,SF,PF,F,Flx","FA"],
 ["06ca9","Jordan Hawkins","CHI","SG","SG,G,Flx","FA"],
 ["04xhz","Jordan McLaughlin","SAS","PG","PG,G,Flx","FA"],
@@ -741,7 +741,7 @@ const WC_PLAYER_POOL = [
 ["06221","Kennedy Chandler","(N/A)","PG","PG,G,Flx","FA"],
 ["06235","Kenneth Lofton","(N/A)","PF","PF,F,Flx","FA"],
 ["059cn","Kenny Wooten","(N/A)","PF","PF,F,Flx","FA"],
-["04t8w","Kenrich Williams","OKC","PF","PF,F,Flx","FA"],
+["04t8w","Kenrich Williams","OKC","PF","PF,F,Flx","T"],
 ["031lv","Kentavious Caldwell-Pope","PHI","SG","SG,G,SF,F,Flx","FA"],
 ["05qym","Kenyon Martin","(N/A)","SF","SF,F,Flx","FA"],
 ["0623m","Keon Ellis","BKN","SG","PG,SG,G,Flx","FA"],
@@ -1289,7 +1289,7 @@ const WC_PLAYER_POOL = [
 ["05qtz","Zavier Simpson","(N/A)","PG","PG,G,Flx","FA"],
 ["05quh","Zeke Nnaji","LAC","PF","PF,C,F,Flx","FA"],
 ["04qrt","Zhaire Smith","(N/A)","SG","SG,G,Flx","FA"],
-["05uik","Ziaire Williams","LAL","SF","SG,G,SF,F,Flx","T"],
+["05uik","Ziaire Williams","LAL","SF","SG,G,SF,F,Flx","FA"],
 ["051oh","Zion Williamson","NOR","PF","SF,PF,F,Flx","T"],
 ["076td","Zuby Ejiofor","ATL","PF","PF,C,F,Flx","T"],
 ["06mmr","Zyon Pullin","MIN","SG","SG,G,Flx","FA"]
