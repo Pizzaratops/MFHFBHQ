@@ -1,19 +1,19 @@
-// US-Manager — Trade-Plan (Plan-Seite usmplan). Von Claude gepflegt, Stand 13.12.2026.
+// US-Manager — Trade-Plan (Plan-Seite usmplan). Von Claude gepflegt, Stand 20.12.2026.
 const USM_PLAN = {
- "stand": "2026-12-13T13:30:00+01:00",
+ "stand": "2026-12-20T14:30:00+01:00",
  "bis": "03.01.",
- "daten": "Rangliste 13.12. (Spieltag 12.12.), Boxscores bis 12.12., ESPN-Verletzungen 13.12. 05:00, Gehälter laut Formel ab 13.12. 22:00 (Stichtag vorbei, FP fix)",
+ "daten": "Rangliste 19.12. (Spieltag 18.12.), Boxscores bis 19.12., ESPN-Verletzungen 20.12. 04:00, Gehälter laut Formel ab 20.12. 22:00 (Stichtag vorbei, FP fix). Barnes: Knie überstreckt (MRT), Out auch So gegen HOU.",
  "ziel": "Maximale Fantasy-Punkte und Platz 1. Teamwert nur als Mittel. Immer 1 Trade als Reserve für Ausfälle halten (Beyaz, 12.12.).",
  "basis": {
-  "fp": 3235,
-  "rest": 13981,
-  "wert": 106.34
+  "fp": 1952,
+  "rest": 0,
+  "wert": 106.72
  },
  "ergebnis": {
-  "fp": 3274,
-  "rest": 14234,
-  "wert": 107.83,
-  "cash": 0.18
+  "fp": 2073,
+  "rest": 230,
+  "wert": 107.23,
+  "cash": 0.3
  },
  "steps": [
   {
@@ -33,50 +33,75 @@ const USM_PLAN = {
   },
   {
    "date": "2026-12-20",
-   "label": "So 20.12. nach 22:00",
-   "trade": "1 von 2 Trades (1 bleibt Reserve)",
-   "out": "Missi, Yves",
-   "outSal": 3.77,
-   "in": "Queen, Derik",
-   "inSal": 5.26,
-   "cashAfter": 0.18,
-   "wirksam": "Mo 21.12. 22:00",
-   "spiele": "Gleiches Team (NOP), es geht kein Spiel verloren. NOP 3 Spiele bis 27.12.",
-   "warum": "Missi ist Backup (zuletzt 13–20 Min, 6–13 FP) und verliert jede Woche Wert (5,16 → 3,73). Queen ist Starter (15–31 Min, ~18 FP/G Projection). +~250 FP Rest-Saison. Gratis-Trade 13.12. wird gehalten → am 20.12. sind 2 Trades da, einer bleibt Reserve.",
-   "alternativen": "Poeltl (TOR, ~5,48, 19,4 FP/G Projection) wenn das Budget reicht · Hayes (UTA, ~5,07) · sofort heute statt am 20.12.: +~22 FP, aber diese Woche ohne Reserve.",
-   "risiko": "Queens Minuten schwanken (15–31). Am 20.12. Preise und Rolle neu prüfen (Prüfliste)."
+   "label": "So 20.12. vor 22:00 (gehaltener Trade)",
+   "trade": "Reserve-Trade (Gratis-Trade kommt 22:00 als neue Reserve)",
+   "out": "Barnes, Scottie",
+   "outSal": 13.01,
+   "in": "Antetokounmpo, Giannis",
+   "inSal": 14.38,
+   "cashAfter": 0.3,
+   "wirksam": "So 20.12. 22:00",
+   "spiele": "Barnes fehlt sicher bis einschl. So (HOU). Giannis spielt schon Mo 00:00 (MIA) für uns – das ginge mit einem Trade nach 22:00 verloren.",
+   "warum": "Barnes fällt laut Formel 13,01 → ~12,66 (Verletzte werden zusätzlich verkauft), Giannis steigt 14,38 → ~14,54: +0,51 Mio Gesamtwert. Giannis 40,7 FP/G gegen Barnes 34,9; bis 03.01. ~+120 FP (Barnes schon optimistisch ab 22.12. gerechnet), Rest-Saison ~+230 FP.",
+   "alternativen": "Barnes → Flagg (+1,36 Mio, 37,4 FP/G, Dallas erst wieder Mi, nur 6 Spiele bis 03.01.) · Barnes → Tatum (+0,81 Mio, 34,7 FP/G, Cash danach 3,07).",
+   "risiko": "Giannis hatte diese Saison Leiste, Achilles, Zeh (je kurz). MIA Mo/Di Back-to-back. Cash danach nur 0,30."
+  },
+  {
+   "date": "2026-12-27",
+   "label": "So 27.12.",
+   "trade": "Gratis-Trade 20.12. bleibt Reserve",
+   "out": "Beringer oder Missi",
+   "outSal": 3.47,
+   "in": "offen (Prüfliste)",
+   "inSal": 0,
+   "cashAfter": 0.3,
+   "wirksam": "Mo 28.12. 22:00",
+   "spiele": "Beringer Out bis ~25.12. (Knie).",
+   "warum": "Nur tauschen, wenn Beringer länger fehlt oder ein Rückkehrer vor dem 6. Spiel günstig ist. Queen derzeit kein Ziel: zuletzt nur 16–18 Min.",
+   "alternativen": "Lendeborg (fällt 8,04 → ~7,53, zuletzt schwach) als Geldquelle prüfen.",
+   "risiko": "Wenig Cash: Upgrades nur über Verkauf eines fallenden Spielers."
   }
  ],
  "szenarien": [
   {
-   "name": "c) Plan: Missi → Queen am 20.12., 1 Trade Reserve",
-   "fp": 39,
-   "rest": 253,
-   "wert": 1.49,
-   "cash": 0.18,
+   "name": "c) Plan: Barnes → Giannis heute vor 22:00",
+   "fp": 121,
+   "rest": 230,
+   "wert": 0.51,
+   "cash": 0.3,
    "gekauft": 0,
-   "trades": "12.12. Flagg → Barnes (erledigt) · 20.12. Missi → Queen",
-   "urteil": "Sicher: jede Woche ein Trade für Ausfälle offen."
+   "trades": "20.12. Barnes → Giannis · Gratis-Trade bleibt Reserve",
+   "urteil": "Meiste FP; Barnes-Ausfall sofort gelöst, Reserve ab 22:00 wieder da."
   },
   {
-   "name": "a) Missi → Queen schon heute",
-   "fp": 61,
-   "rest": 253,
-   "wert": 1.49,
-   "cash": 0.18,
+   "name": "a) Barnes → Flagg",
+   "fp": 12,
+   "rest": 100,
+   "wert": 1.36,
+   "cash": 1.94,
    "gekauft": 0,
-   "trades": "13.12. Missi → Queen",
-   "urteil": "+~22 FP mehr, aber bis 20.12. nur der Kauf-Trade (1,5) als Reserve – Cash 1,67 reicht genau dafür."
+   "trades": "20.12. Barnes → Flagg",
+   "urteil": "Meiste Geld, aber Dallas spielt erst Mi und hat weniger Spiele."
   },
   {
-   "name": "b) Keine Trades",
+   "name": "b) Barnes → Tatum",
+   "fp": 49,
+   "rest": 0,
+   "wert": 0.81,
+   "cash": 3.07,
+   "gekauft": 0,
+   "trades": "20.12. Barnes → Tatum",
+   "urteil": "Gleich stark wie Barnes, viel Cash für spätere Schritte."
+  },
+  {
+   "name": "d) Keine Trades",
    "fp": 0,
    "rest": 0,
    "wert": 0,
    "cash": 1.67,
    "gekauft": 0,
    "trades": "–",
-   "urteil": "Missi bleibt das schwächste Glied und verliert weiter Wert."
+   "urteil": "Barnes fällt aus und verliert Wert."
   }
  ],
  "road": {
@@ -89,62 +114,57 @@ const USM_PLAN = {
    "meFpg": 20.79,
    "topFpg": 21.11
   },
-  "kern": "Rückstand 547 FP auf Platz 1 (BW_Allstars). Davon ~440 FP aus Volumen (21 Spiele weniger: 332 gegen 353) und ~105 aus Qualität (20,79 gegen 21,11 FP/G). Der jetzige Kader projiziert aber ~22,9 FP/G – pro Spiel bist du ab jetzt besser. Entscheidend ist das Volumen: Bei 86 % Spielen (bisheriges Tempo) gehst du erst im März vorbei, bei 92 % schon Mitte/Ende Januar.",
+  "kern": "Platz 1 ist jetzt SuperTrooper (8.556,5); Rückstand 741 FP (Soll für 20.12. waren ~445 – Ausfälle Doncic, Barnes, Shannon, Beringer, Mitchell). Er hat ~24 Spiele mehr (395 gegen 371) und 21,66 gegen 21,06 FP/G. Mit Giannis projiziert der Kader ~23,0 FP/G. Überholen geht nur mit mehr Spielen: Ausfälle sofort ersetzen.",
   "weg": [
+   {
+    "wann": "So 20.12. vor 22:00",
+    "was": "Barnes → Giannis",
+    "warum": "Verletzten Star gegen den stärksten bezahlbaren F tauschen, +0,51 Mio."
+   },
    {
     "wann": "laufend",
     "was": "Volumen: 1 Trade als Reserve",
-    "warum": "Jeder Ausfall über ~1 Woche sofort ersetzen. 6 Prozentpunkte mehr Spiele (86 → 92 %) bringen ~+800 FP Rest-Saison – mehr als jeder Einzeltausch."
-   },
-   {
-    "wann": "So 20.12.",
-    "was": "Missi → Queen",
-    "warum": "Schwächstes Glied raus, +~250 FP Rest-Saison, gleiches Team."
+    "warum": "Jeder Ausfall über ~1 Woche sofort ersetzen – Spiele sind der größte Hebel."
    },
    {
     "wann": "Ende Dezember / Januar",
-    "was": "Demin und Beringer ersetzen",
-    "warum": "Die beiden schwächsten Plätze (11,5 und 14,9 FP/G). Dafür Geld aus steigenden Werten (Barnes, Randle, Lendeborg, Ware) oder einem fallenden Spieler (Davion Mitchell) holen."
+    "was": "Beringer, Demin, Missi ersetzen",
+    "warum": "Die drei schwächsten Plätze (11–14 FP/G). Geld aus fallenden Spielern (Lendeborg) oder Sprung-Radar."
    },
    {
     "wann": "laufend",
     "was": "Sprung-Radar nutzen",
-    "warum": "Rückkehrer vor dem 6. Spiel kaufen bringt Teamwert, wenn ein Gratis-Trade übrig ist."
-   },
-   {
-    "wann": "~20.01.",
-    "was": "Überholen (Ziel-Szenario)",
-    "warum": "Bei 92 % Volumen und er bei 21,1 FP/G."
+    "warum": "Rückkehrer vor dem 6. Spiel kaufen bringt Teamwert."
    }
   ],
   "soll": [
    {
-    "d": "2026-12-13",
-    "gap": 547
-   },
-   {
     "d": "2026-12-20",
-    "gap": 445
+    "gap": 741
    },
    {
     "d": "2027-01-03",
-    "gap": 245
+    "gap": 600
    },
    {
-    "d": "2027-01-20",
+    "d": "2027-01-17",
+    "gap": 430
+   },
+   {
+    "d": "2027-02-01",
+    "gap": 250
+   },
+   {
+    "d": "2027-02-21",
     "gap": 0
    },
    {
-    "d": "2027-02-15",
-    "gap": -375
-   },
-   {
     "d": "2027-03-15",
-    "gap": -780
+    "gap": -260
    },
    {
     "d": "2027-04-11",
-    "gap": -1170
+    "gap": -560
    }
   ],
   "szenarien": [
@@ -469,11 +489,12 @@ const USM_PLAN = {
   ]
  },
  "beobachten": [
-  "Doncic (GTD): Rückkehr ~14.12.",
-  "Shannon und Beringer (Knie, Out bis ~14.12.): dauert es länger → Reserve-Trade nutzen.",
-  "Murray-Boyles (GTD).",
-  "Queen: Minuten bis 20.12. (Starter oder Bank?).",
-  "Davion Mitchell fällt (8,84 → 8,23): Verkaufskandidat, wenn ein Upgrade Geld braucht."
+  "Barnes (Knie überstreckt): Rückkehr offen; Toronto spielt Mi/Do, dann 27.12.",
+  "Doncic: Pause im Back-to-back Di 22.12. zurück.",
+  "Davion Mitchell (Oberschenkel, GTD).",
+  "Shannon (Handgelenk) und Beringer (Knie, bis ~25.12.).",
+  "Queen: zuletzt nur 16–18 Min – kein Kaufziel mehr.",
+  "Lendeborg fällt 8,04 → ~7,53, zuletzt 6 und 15 Punkte."
  ],
  "regeln": [
   "Trades wirken täglich 22:00; Gratis-Trade und neue Gehälter So 22:00 → Sonntags-Trade wirkt Mo 22:00.",
@@ -482,5 +503,5 @@ const USM_PLAN = {
   "1 Trade (oder ≥ 1,5 Cash) immer als Reserve.",
   "Nach jedem Trade „Trades bestätigen“ und prüfen."
  ],
- "next": "Sonntagscheck 20.12. nach 22:00: Prüfliste für Missi → Queen mit echten Preisen."
+ "next": "Sonntag 20.12.: Barnes → Giannis bis 21:30 eintragen und bestätigen. Danach So 27.12. Prüfliste für Beringer/Missi."
 };
