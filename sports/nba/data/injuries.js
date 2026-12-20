@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T22:01:24.668Z",
+  "updated": "2026-12-20T22:13:58.031Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -44,13 +44,13 @@ const NBA_INJURIES = {
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Day-To-Day","GTD","2026-12-20","Head",0,"2026-12-20"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
-    "Jabari Smith Jr.": ["HOU","Day-To-Day","GTD","2026-12-20","Ankle",0,"2026-12-20"],
+    "Jabari Smith Jr.": ["HOU","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-20"],
     "Jabari Walker": ["PHI","Day-To-Day","GTD","2026-12-21","Illness",0,"2026-12-18"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-21","Ankle",0,"2026-12-19"],
     "Jakob Poeltl": ["TOR","Out","OUT","2026-12-22","Oblique",0,"2026-12-20"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-22","Hamstring",0,"2026-12-20"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
-    "Jalen Smith": ["CHI","Day-To-Day","GTD","2026-12-21","Calf",0,"2026-12-20"],
+    "Jalen Smith": ["CHI","Day-To-Day","OUT","2026-12-23","Calf",0,"2026-12-20"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Javonte Green": ["DET","Out","GTD","2026-12-20","Groin",0,"2026-12-19"],
@@ -72,7 +72,7 @@ const NBA_INJURIES = {
     "Keegan Murray": ["SAC","Out","OUT","2026-12-21","Ankle",0,"2026-12-19"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Out","OUT","2026-12-21","Ankle",0,"2026-12-19"],
-    "Kon Knueppel": ["CHA","Out","GTD","2026-12-21","Hamstring",0,"2026-12-10"],
+    "Kon Knueppel": ["CHA","Out","OUT","2026-12-23","Hamstring",0,"2026-12-20"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-22","Knee",0,"2026-12-20"],
     "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-21","Calf",0,"2026-12-19"],
