@@ -9420,7 +9420,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-20": {
-      games: ["Washington Wizards 102 @ Brooklyn Nets 105 (Final)","Houston Rockets @ Toronto Raptors (3:54 - 4th)","Phoenix Suns @ Memphis Grizzlies (24.2 - 3rd)","Utah Jazz @ Cleveland Cavaliers (12/20 - 6:00 PM EST)","Sacramento Kings @ Miami Heat (12/20 - 6:00 PM EST)","Oklahoma City Thunder @ Atlanta Hawks (12/20 - 7:00 PM EST)","San Antonio Spurs @ New Orleans Pelicans (12/20 - 7:00 PM EST)","Detroit Pistons @ Boston Celtics (12/20 - 8:00 PM EST)","Golden State Warriors @ Milwaukee Bucks (12/20 - 8:00 PM EST)","Indiana Pacers @ LA Clippers (12/20 - 10:00 PM EST)"],
+      games: ["Washington Wizards 102 @ Brooklyn Nets 105 (Final)","Houston Rockets @ Toronto Raptors (3.8 - 4th)","Phoenix Suns @ Memphis Grizzlies (7:32 - 4th)","Utah Jazz @ Cleveland Cavaliers (12/20 - 6:00 PM EST)","Sacramento Kings @ Miami Heat (12/20 - 6:00 PM EST)","Oklahoma City Thunder @ Atlanta Hawks (12/20 - 7:00 PM EST)","San Antonio Spurs @ New Orleans Pelicans (12/20 - 7:00 PM EST)","Detroit Pistons @ Boston Celtics (12/20 - 8:00 PM EST)","Golden State Warriors @ Milwaukee Bucks (12/20 - 8:00 PM EST)","Indiana Pacers @ LA Clippers (12/20 - 10:00 PM EST)"],
       leagueAvg: { fg: 44.7, ft: 70.5 },
       players: [
         { rank: 1, name: "Anthony Davis", team: "WSH", min: 35, pts: 23, reb: 9, ast: 3, stl: 3, blk: 3, to: 1, tpm: 0, fgPct: 53.3, ftPct: 87.5, composite: 11.77, zScores: { pts: 1.757, reb: 1.609, ast: 0.258, stl: 1.791, blk: 3.179, tpm: -0.852, fgImpact: 1.244, ftImpact: 2.359, to: 0.413 } },

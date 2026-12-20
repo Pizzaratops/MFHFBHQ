@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T22:47:25.514Z",
+  "updated": "2026-12-20T23:01:23.554Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -10,12 +10,13 @@ const NBA_INJURIES = {
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-22","Ankle",0,"2026-12-19"],
     "Andrew Wiggins": ["MIA","Out","OUT","2026-12-21","Back",0,"2026-12-20"],
-    "Anthony Edwards": ["MIN","Out","GTD","2026-12-21","Knee",0,"2026-10-29"],
+    "Anthony Edwards": ["MIN","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-26","Foot",0,"2026-12-19"],
+    "Bones Hyland": ["MIN","Day-To-Day","GTD","2026-12-21","Ankle",0,"2026-12-20"],
     "Braden Smith": ["IND","Day-To-Day","GTD","2026-12-20","Shoulder",0,"2026-12-20"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-20","Head",0,"2026-12-20"],
@@ -75,12 +76,12 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-23","Hamstring",0,"2026-12-20"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-22","Knee",0,"2026-12-20"],
-    "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-21","Calf",0,"2026-12-19"],
+    "Landry Shamet": ["NY","Out","OUT","2026-12-23","Calf",0,"2026-12-20"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-21","Toe",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-21","Calf",0,"2026-12-20"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-21","Knee",0,"2026-12-20"],
-    "Miles McBride": ["NY","Out","GTD","2026-12-21","Groin",0,"2026-12-18"],
+    "Miles McBride": ["NY","Out","OUT","2026-12-23","Groin",0,"2026-12-20"],
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-25","Calf",0,"2026-12-18"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-16"],

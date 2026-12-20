@@ -3372,9 +3372,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910150",
-      line: "Houston Rockets @ Toronto Raptors (3:54 - 4th)",
+      line: "Houston Rockets @ Toronto Raptors (3.8 - 4th)",
       completed: false,
-      statusText: "3:54 - 4th",
+      statusText: "3.8 - 4th",
       away: {
         abbr: "HOU", name: "Houston Rockets", score: null,
         players: [
@@ -3390,9 +3390,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910151",
-      line: "Phoenix Suns @ Memphis Grizzlies (24.2 - 3rd)",
+      line: "Phoenix Suns @ Memphis Grizzlies (7:32 - 4th)",
       completed: false,
-      statusText: "24.2 - 3rd",
+      statusText: "7:32 - 4th",
       away: {
         abbr: "PHX", name: "Phoenix Suns", score: null,
         players: [
