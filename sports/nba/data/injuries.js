@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T23:01:23.554Z",
+  "updated": "2026-12-20T23:23:51.070Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -107,7 +107,7 @@ const NBA_INJURIES = {
     "Steven Adams": ["HOU","Out","OUT","2026-12-23","Back",0,"2026-12-19"],
     "Tarik Biberovic": ["DAL","Out","GTD","2026-12-22","Heel",0,"2026-12-19"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
-    "Terrence Shannon Jr.": ["MIN","Out","GTD","2026-12-21","Wrist",0,"2026-12-18"],
+    "Terrence Shannon Jr.": ["MIN","Out","GTD","2026-12-21","Wrist",0,"2026-12-20"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobias Harris": ["SA","Out","OUT","2026-12-21","Calf",0,"2026-12-20"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-22","Ankle",0,"2026-12-07"],
