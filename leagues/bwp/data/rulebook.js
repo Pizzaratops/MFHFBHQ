@@ -8,7 +8,7 @@
 
 const RULEBOOK = {
  "title": "Foodball Regelwerk",
- "updated": "2026-11-29",
+ "updated": "2026-12-19",
  "sections": [
   {
    "title": "1. Liga",
