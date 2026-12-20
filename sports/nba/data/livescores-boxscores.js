@@ -3273,9 +3273,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910145",
-      line: "Portland Trail Blazers @ Charlotte Hornets (1:52 - 2nd)",
+      line: "Portland Trail Blazers @ Charlotte Hornets (8:19 - 4th)",
       completed: false,
-      statusText: "1:52 - 2nd",
+      statusText: "8:19 - 4th",
       away: {
         abbr: "POR", name: "Portland Trail Blazers", score: null,
         players: [
@@ -3291,9 +3291,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910146",
-      line: "Orlando Magic @ Atlanta Hawks (12/19 - 7:00 PM EST)",
+      line: "Orlando Magic @ Atlanta Hawks (2:08 - 2nd)",
       completed: false,
-      statusText: "12/19 - 7:00 PM EST",
+      statusText: "2:08 - 2nd",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
