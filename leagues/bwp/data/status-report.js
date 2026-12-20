@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-20T00:03:32.605Z",
+  "generatedAt": "2026-12-20T00:37:35.493Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -60,7 +60,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 0,
-          "projPoints": 11
+          "projPoints": 0
         },
         {
           "name": "Tucker Kraft",
@@ -630,7 +630,7 @@ const STATUS_REPORT_DATA = {
           "name": "Zay Flowers",
           "pos": "WR",
           "nfl": "BAL",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
@@ -845,7 +845,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.1,
           "last3AvgPoints": 10,
-          "projPoints": 13.7
+          "projPoints": 13.8
         },
         {
           "name": "David Njoku",
@@ -1110,7 +1110,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.1,
           "last3AvgPoints": 10,
-          "projPoints": 13.7
+          "projPoints": 13.8
         },
         {
           "name": "Omar Cooper Jr.",
@@ -2281,7 +2281,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 13.3,
-          "projPoints": 8
+          "projPoints": 8.3
         },
         {
           "name": "Jeremiyah Love",
@@ -2580,7 +2580,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.1,
           "last3AvgPoints": 10,
-          "projPoints": 13.7
+          "projPoints": 13.8
         },
         {
           "name": "Denzel Boston",
@@ -2862,12 +2862,12 @@ const STATUS_REPORT_DATA = {
           "name": "Chris Boswell",
           "pos": "K",
           "nfl": "PIT",
-          "isStarter": true,
+          "isStarter": false,
           "status": "Q",
           "flag": false,
           "lastGamePoints": 11,
           "last3AvgPoints": 9.3,
-          "projPoints": 9.9
+          "projPoints": 0
         },
         {
           "name": "De'Von Achane",
