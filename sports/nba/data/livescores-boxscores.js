@@ -3335,9 +3335,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910149",
-      line: "Washington Wizards @ Brooklyn Nets (8:44 - 1st)",
+      line: "Washington Wizards @ Brooklyn Nets (2:51 - 1st)",
       completed: false,
-      statusText: "8:44 - 1st",
+      statusText: "2:51 - 1st",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
