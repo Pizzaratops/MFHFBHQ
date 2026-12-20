@@ -357,6 +357,8 @@
       injDate: data.NBA_INJURIES && data.NBA_INJURIES.updated };
   }
 
+  // Erklärung als Popup (Tippen/Klick, am Desktop auch Hover)
+  const infoPop = html => `<details class="usm-info"><summary aria-label="Erklärung" title="Erklärung">i</summary><div class="usm-info-pop">${html}</div></details>`;
   // ---------------- Sprung-Radar ----------------
   // Spieler unter 6 Spielen behalten ihr Startgehalt; mit dem 6. Spiel vor dem Stichtag (So ~11:00 UTC) werden sie
   // am Sonntag 22:00 auf den Formelwert gesetzt → Sprung nach oben oder unten (Barlow, Kawhi, Ingram …).
@@ -381,17 +383,20 @@
     const dc = d => `<span class="${d > 0.004 ? 'up' : d < -0.004 ? 'down' : 'muted'}">${d > 0 ? '+' : ''}${f1(d, 2)}</span>`;
     const body = rows.map(({ p, will, est, jump, need, ng }) => {
       const when = will ? `<span class="usm-tag ${jump > 0 ? 'role up' : 'role'}" title="${f1(p.eg, 1)} erwartete Spiele bis zum Stichtag">So ${fmtDate(cut.toISOString().slice(0, 10)).slice(0, 6)}</span>`
-        : `<span class="muted" title="Noch ${need} Spiel${need === 1 ? '' : 'e'} bis zur Neubewertung">noch ${need}</span>`;
+        : `<span class="usm-tag est" title="Noch ${need} Spiel${need === 1 ? '' : 'e'} bis zur Neubewertung">noch ${need}</span>`;
       const game = ng ? `${berlin(ng.d)}${ng.b2b ? ' <span class="usm-tag est" title="Zweites Spiel eines Back-to-backs – Schonung möglich">B2B</span>' : ''}` : '–';
-      return `<tr><td><span class="usm-n">${e(p.short)}</span>${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''} <span class="muted usm-small">${e(p.abbr)} ${e(p.pos)}</span>${p.status ? ` <span class="usm-tag inj">${e(p.status)}</span>` : ''}${roleTag(p)}</td>
-        <td class="num">${p.gp}</td><td class="num">${f1(p.fpgAct)}</td><td>${when}</td><td class="usm-small">${game}</td>
-        <td class="num">${f1(p.sal, 2)}</td><td class="num">${f1(est, 2)}</td><td class="num strong">${dc(jump)}</td><td class="num">${jump > 0 ? dc(jump - 1.5) : '–'}</td></tr>`;
+      return `<tr><td class="usm-mv"><span class="strong">${e(p.short)}</span>${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''}${p.status ? ` <span class="usm-tag inj">${e(p.status)}</span>` : ''}${roleTag(p)}
+          <div class="usm-sub">${e(p.abbr)} ${e(p.pos)} · ${when} · ${game}</div></td>
+        <td class="num" title="${p.gp} Spiele">${f1(p.fpgAct)}</td>
+        <td class="num"><span title="jetzt ${f1(p.sal, 2)} → erwartet ${f1(est, 2)}">${f1(est, 2)}</span><div class="usm-sub">${f1(p.sal, 2)}</div></td>
+        <td class="num strong"><span title="${jump > 0 ? 'Netto mit gekauftem Trade: ' + (jump - 1.5 > 0 ? '+' : '') + f1(jump - 1.5, 2) : 'Verkaufskandidat'}">${dc(jump)}</span></td></tr>`;
     }).join('');
-    return `<section class="card"><div class="card-head"><h2>Sprung-Radar</h2></div><div class="usm-pad usm-small muted">
-      Spieler unter ${MIN_GAMES} Spielen haben noch ihr Startgehalt. Mit dem ${MIN_GAMES}. Spiel vor dem Stichtag (${berlin(cut)}) springt das Gehalt am Sonntag 22:00 auf den Formelwert.
-      Wer vorher kauft (Trade wirkt täglich 22:00, also vor dem Spiel eintragen), nimmt den Sprung mit. <b>Mit Gratis-Trade</b> gehört der ganze Sprung dir, <b>mit gekauftem Trade</b> bleibt Sprung − 1,5.
-      Prüfliste trotzdem: Rolle (Tag), Status, nächstes Spiel (B2B = Schonung möglich, z. B. Barlow). Negative Sprünge nur ab 4 Mio Gehalt oder im eigenen Team – das sind Verkaufskandidaten.</div>
-      ${rows.length ? `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Spieler</th><th class="num">Sp.</th><th class="num">FP/G</th><th>Neu bewertet</th><th>Nächstes Spiel</th><th class="num">Gehalt</th><th class="num">erwartet</th><th class="num">Sprung</th><th class="num" title="Sprung minus 1,5 Mio für einen gekauften Trade">netto Kauf-Trade</th></tr></thead><tbody>${body}</tbody></table></div>`
+    return `<section class="card"><div class="card-head"><h2>Sprung-Radar</h2>${infoPop(`
+      Spieler unter ${MIN_GAMES} Spielen haben noch ihr Startgehalt. Mit dem ${MIN_GAMES}. Spiel vor dem Stichtag (${berlin(cut)}) springt das Gehalt am Sonntag 22:00 auf den Formelwert.<br><br>
+      Wer vorher kauft (Trade wirkt täglich 22:00, also vor dem Spiel eintragen), nimmt den Sprung mit. <b>Mit Gratis-Trade</b> gehört der ganze Sprung dir, <b>mit gekauftem Trade</b> bleibt Sprung − 1,5 (Tooltip auf Δ).<br><br>
+      Prüfliste trotzdem: Rolle (Tag), Status, nächstes Spiel (B2B = Schonung möglich). Negative Sprünge nur ab 4 Mio Gehalt oder im eigenen Team – das sind Verkaufskandidaten.<br><br>
+      Spalten: FP/G (Tooltip: Spiele) · neu = erwartetes Gehalt, darunter aktuelles · Δ = Sprung.`)}</div>
+      ${rows.length ? `<div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Spieler</th><th class="num">FP/G</th><th class="num">neu</th><th class="num">Δ</th></tr></thead><tbody>${body}</tbody></table></div>`
       : '<p class="usm-pad muted">Gerade keine Kandidaten (Sprung ≥ 0,3).</p>'}</section>`;
   }
 
@@ -409,14 +414,17 @@
     const up = l.filter(r => r.d >= 0.2).sort((a, b) => b.d - a.d).slice(0, 15);
     const dn = l.filter(r => r.d <= -0.2 && (r.p.sal >= 3 || mine.has(r.p.key))).sort((a, b) => a.d - b.d).slice(0, 15);
     const dc = d => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${f1(d, 2)}</span>`;
-    const tb = rows => rows.length ? `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Spieler</th><th class="num">Sp.</th><th class="num">FP/G</th><th class="num">jetzt</th><th class="num">neu</th><th class="num">Δ</th></tr></thead><tbody>`
-      + rows.map(({ p, d }) => `<tr><td><span class="usm-n">${e(p.short)}</span>${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''} <span class="muted usm-small">${e(p.abbr)} ${e(p.pos)}</span>${p.status ? ` <span class="usm-tag inj">${e(p.status)}</span>` : ''}</td>
-        <td class="num">${p.gp}</td><td class="num">${f1(p.fpgAct)}</td><td class="num">${f1(p.sal, 2)}</td><td class="num">${f1(p.nowSal, 2)}</td><td class="num strong">${dc(d)}</td></tr>`).join('') + '</tbody></table></div>'
+    const tb = rows => rows.length ? `<div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Spieler</th><th class="num">FP/G</th><th class="num">neu</th><th class="num">Δ</th></tr></thead><tbody>`
+      + rows.map(({ p, d }) => `<tr><td class="usm-mv"><span class="strong">${e(p.short)}</span>${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''}${p.status ? ` <span class="usm-tag inj">${e(p.status)}</span>` : ''}
+          <div class="usm-sub">${e(p.abbr)} ${e(p.pos)} · ${p.gp} Sp.</div></td>
+        <td class="num">${f1(p.fpgAct)}</td><td class="num"><span title="jetzt ${f1(p.sal, 2)} → neu ${f1(p.nowSal, 2)}">${f1(p.nowSal, 2)}</span><div class="usm-sub">${f1(p.sal, 2)}</div></td><td class="num strong">${dc(d)}</td></tr>`).join('') + '</tbody></table></div>'
       : '<p class="usm-pad muted">Keine.</p>';
-    return `<section class="card"><div class="card-head"><h2>Riser &amp; Faller ${pend ? '– heute 22:00' : '(wenn jetzt Update wäre)'}</h2></div><div class="usm-pad usm-small muted">
-      ${pend ? '<b>Stichtag vorbei – die FP stehen fest.</b> So ändern sich die Gehälter heute um 22:00. Wer vorher kauft, nimmt den Sprung mit; wer vorher verkauft, entgeht dem Fall.' : 'Gehalt, wenn das Update jetzt wäre (nur echte FP bis gestern). Die Spalte „Neu (So)“ unten rechnet dagegen bis zum nächsten Stichtag mit Projection.'}
-      Formel + Transfer-Rest der Vorwoche; neue Käufe/Verkäufe dieser Woche fehlen (~0,1 Mio je 100 Netto-Transfers). Nur Spieler mit ≥ ${MIN_GAMES} Spielen – darunter siehe Sprung-Radar.</div>
-      <h3 class="usm-pad">Steigen</h3>${tb(up)}<h3 class="usm-pad">Fallen <span class="muted usm-small">(ab 3 Mio oder eigenes Team)</span></h3>${tb(dn)}</section>`;
+    return `<section class="card"><div class="card-head"><h2>Riser &amp; Faller ${pend ? '· heute 22:00' : '· Update jetzt'}</h2>${infoPop(`
+      ${pend ? '<b>Stichtag vorbei – die FP stehen fest.</b> So ändern sich die Gehälter heute um 22:00. Wer vorher kauft, nimmt den Sprung mit; wer vorher verkauft, entgeht dem Fall.' : 'Gehalt, wenn das Update jetzt wäre (nur echte FP bis gestern). Die Spalte „Neu (So)“ unten rechnet dagegen bis zum nächsten Stichtag mit Projection.'}<br><br>
+      Formel + Transfer-Rest der Vorwoche; neue Käufe/Verkäufe dieser Woche fehlen (~0,1 Mio je 100 Netto-Transfers).<br><br>
+      Nur Spieler mit ≥ ${MIN_GAMES} Spielen – darunter siehe Sprung-Radar. Fallen: ab 3 Mio oder eigenes Team.<br><br>
+      Spalten: neu = Gehalt ab Update, darunter aktuelles · Δ = Änderung.`)}</div>
+      <h3 class="usm-h3">Steigen</h3>${tb(up)}<h3 class="usm-h3">Fallen</h3>${tb(dn)}</section>`;
   }
 
   // ---------------- Optimierer (exakter Knapsack je Position) ----------------
