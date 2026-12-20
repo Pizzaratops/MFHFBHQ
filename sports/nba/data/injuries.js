@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T03:01:25.711Z",
+  "updated": "2026-12-20T14:46:18.979Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -79,7 +79,7 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-22","Knee",0,"2026-12-18"],
     "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-21","Calf",0,"2026-12-19"],
-    "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-19","Toe",0,"2026-12-15"],
+    "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-21","Toe",0,"2026-12-15"],
     "Luka Doncic": ["LAL","Out","OUT","2026-12-21","Calf",0,"2026-12-19"],
     "Luke Kennard": ["PHX","Out","GTD","2026-12-20","Back",0,"2026-12-20"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
