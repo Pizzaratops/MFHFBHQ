@@ -1,0 +1,420 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-20",
+  "games": [
+    {
+      "id": "401912237",
+      "line": "Army Black Knights @ Rutgers Scarlet Knights (12/20 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 12:00 PM EST",
+      "away": {
+        "abbr": "ARMY",
+        "name": "Army Black Knights",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Rut",
+        "name": "Rutgers Scarlet Knights",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909560",
+      "line": "New Haven Chargers @ Boston College Eagles (12/20 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 12:00 PM EST",
+      "away": {
+        "abbr": "NHVN",
+        "name": "New Haven Chargers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "BC",
+        "name": "Boston College Eagles",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909703",
+      "line": "Houston Cougars @ Florida State Seminoles (12/20 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 1:00 PM EST",
+      "away": {
+        "abbr": "Hou",
+        "name": "Houston Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "FSU",
+        "name": "Florida State Seminoles",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919045",
+      "line": "Northwestern Wildcats @ Oklahoma State Cowboys (12/20 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 1:00 PM EST",
+      "away": {
+        "abbr": "NW",
+        "name": "Northwestern Wildcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OkSt",
+        "name": "Oklahoma State Cowboys",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924848",
+      "line": "Niagara Purple Eagles @ Duquesne Dukes (12/20 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 2:00 PM EST",
+      "away": {
+        "abbr": "NIA",
+        "name": "Niagara Purple Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Duques",
+        "name": "Duquesne Dukes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920243",
+      "line": "Sacred Heart Pioneers @ Dartmouth Big Green (12/20 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 2:00 PM EST",
+      "away": {
+        "abbr": "SHU",
+        "name": "Sacred Heart Pioneers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Dart",
+        "name": "Dartmouth Big Green",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401916311",
+      "line": "Alcorn State Braves @ Minnesota Golden Gophers (12/20 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 2:00 PM EST",
+      "away": {
+        "abbr": "ALCN",
+        "name": "Alcorn State Braves",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Minn",
+        "name": "Minnesota Golden Gophers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911207",
+      "line": "Central Connecticut Blue Devils @ Fordham Rams (12/20 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 2:00 PM EST",
+      "away": {
+        "abbr": "CCSU",
+        "name": "Central Connecticut Blue Devils",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ford",
+        "name": "Fordham Rams",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906789",
+      "line": "Gardner-Webb Runnin' Bulldogs @ Georgia Bulldogs (12/20 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 2:00 PM EST",
+      "away": {
+        "abbr": "GWEB",
+        "name": "Gardner-Webb Runnin' Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UGA",
+        "name": "Georgia Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920433",
+      "line": "UConn Huskies @ Virginia Cavaliers (12/20 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 3:00 PM EST",
+      "away": {
+        "abbr": "UConn",
+        "name": "UConn Huskies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UVA",
+        "name": "Virginia Cavaliers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918062",
+      "line": "Southern Jaguars @ California Golden Bears (12/20 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 3:00 PM EST",
+      "away": {
+        "abbr": "SOU",
+        "name": "Southern Jaguars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Cal",
+        "name": "California Golden Bears",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911259",
+      "line": "Jackson State Tigers @ Saint Louis Billikens (12/20 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 3:00 PM EST",
+      "away": {
+        "abbr": "JKST",
+        "name": "Jackson State Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StLou",
+        "name": "Saint Louis Billikens",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919766",
+      "line": "Fairleigh Dickinson Knights @ Nebraska Cornhuskers (12/20 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 4:00 PM EST",
+      "away": {
+        "abbr": "FDU",
+        "name": "Fairleigh Dickinson Knights",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Nebras",
+        "name": "Nebraska Cornhuskers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906858",
+      "line": "Marist Red Foxes @ Tennessee Volunteers (12/20 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 4:00 PM EST",
+      "away": {
+        "abbr": "MRST",
+        "name": "Marist Red Foxes",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tenn",
+        "name": "Tennessee Volunteers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925835",
+      "line": "Bethune-Cookman Wildcats @ North Texas Mean Green (12/20 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 4:00 PM EST",
+      "away": {
+        "abbr": "BCU",
+        "name": "Bethune-Cookman Wildcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "N TX",
+        "name": "North Texas Mean Green",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920360",
+      "line": "Northern Kentucky Norse @ Harvard Crimson (12/20 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 4:00 PM EST",
+      "away": {
+        "abbr": "NKU",
+        "name": "Northern Kentucky Norse",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Harv",
+        "name": "Harvard Crimson",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925920",
+      "line": "Portland State Vikings @ Oregon Ducks (12/20 - 4:30 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 4:30 PM EST",
+      "away": {
+        "abbr": "PRST",
+        "name": "Portland State Vikings",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Oreg",
+        "name": "Oregon Ducks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401923266",
+      "line": "Colorado State Rams @ Florida Atlantic Owls (12/20 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 6:00 PM EST",
+      "away": {
+        "abbr": "ColSt",
+        "name": "Colorado State Rams",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "FAU",
+        "name": "Florida Atlantic Owls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917582",
+      "line": "San Diego Toreros @ Arizona State Sun Devils (12/20 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 7:00 PM EST",
+      "away": {
+        "abbr": "USD",
+        "name": "San Diego Toreros",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "AzSt",
+        "name": "Arizona State Sun Devils",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401913533",
+      "line": "Illinois Fighting Illini @ Missouri Tigers (12/20 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 7:30 PM EST",
+      "away": {
+        "abbr": "Ill",
+        "name": "Illinois Fighting Illini",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mizzou",
+        "name": "Missouri Tigers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911236",
+      "line": "Nevada Wolf Pack @ Loyola Chicago Ramblers (12/20 - 8:30 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 8:30 PM EST",
+      "away": {
+        "abbr": "Nev",
+        "name": "Nevada Wolf Pack",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LoyIL",
+        "name": "Loyola Chicago Ramblers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401930158",
+      "line": "Howard Bison @ UTEP Miners (12/20 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 9:00 PM EST",
+      "away": {
+        "abbr": "HOW",
+        "name": "Howard Bison",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UTEP",
+        "name": "UTEP Miners",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401929008",
+      "line": "UC Irvine Anteaters @ Hawai'i Rainbow Warriors (12/20 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 10:00 PM EST",
+      "away": {
+        "abbr": "UCI",
+        "name": "UC Irvine Anteaters",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "HI",
+        "name": "Hawai'i Rainbow Warriors",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
