@@ -1,0 +1,14 @@
+{
+  "league": "nba",
+  "date": "2026-12-19",
+  "games": [
+    "Portland Trail Blazers 119 @ Charlotte Hornets 108 (Final/OT)",
+    "Orlando Magic @ Atlanta Hawks (10:29 - 4th)",
+    "Chicago Bulls @ Dallas Mavericks (2:41 - 2nd)",
+    "Los Angeles Lakers @ Denver Nuggets (12/19 - 9:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 44.8,
+    "ft": 76.2
+  }
+}
