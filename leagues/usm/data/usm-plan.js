@@ -490,7 +490,7 @@ const USM_PLAN = {
  },
  "beobachten": [
   "Barnes (Knie überstreckt): Rückkehr offen; Toronto spielt Mi/Do, dann 27.12.",
-  "Doncic: Pause im Back-to-back Di 22.12. zurück.",
+  "Doncic: Pause im Back-to-back, wohl Di 22.12. zurück.",
   "Davion Mitchell (Oberschenkel, GTD).",
   "Shannon (Handgelenk) und Beringer (Knie, bis ~25.12.).",
   "Queen: zuletzt nur 16–18 Min – kein Kaufziel mehr.",
