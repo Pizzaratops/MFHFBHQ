@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-20T04:03:27.941Z",
+  "generatedAt": "2026-12-20T06:03:51.058Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1717,7 +1717,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.2,
           "last3AvgPoints": 25.3,
-          "projPoints": 16.2
+          "projPoints": 16
         },
         {
           "name": "Nicholas Singleton",
@@ -1816,7 +1816,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.5,
           "last3AvgPoints": 22.5,
-          "projPoints": 17.7
+          "projPoints": 16.7
         },
         {
           "name": "Brenton Strange",
@@ -1916,7 +1916,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.4,
           "last3AvgPoints": 18.6,
-          "projPoints": 18.4
+          "projPoints": 18.3
         },
         {
           "name": "Colston Loveland",
@@ -1938,7 +1938,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.2,
           "last3AvgPoints": 25.3,
-          "projPoints": 16.2
+          "projPoints": 16
         },
         {
           "name": "Malachi Fields",
@@ -3687,7 +3687,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.4,
           "last3AvgPoints": 10.4,
-          "projPoints": 10.5
+          "projPoints": 10.4
         },
         {
           "name": "Emmett Johnson",
@@ -3753,7 +3753,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 29.3,
           "last3AvgPoints": 21.6,
-          "projPoints": 21.9
+          "projPoints": 21.8
         },
         {
           "name": "Isaiah Likely",
@@ -4163,7 +4163,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.9,
           "last3AvgPoints": 6.5,
-          "projPoints": 7.3
+          "projPoints": 7.2
         },
         {
           "name": "Jaylin Noel",
