@@ -1,0 +1,186 @@
+{
+  "league": "nba",
+  "date": "2026-12-20",
+  "games": [
+    {
+      "id": "401910149",
+      "line": "Washington Wizards @ Brooklyn Nets (12/20 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 3:00 PM EST",
+      "away": {
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910150",
+      "line": "Houston Rockets @ Toronto Raptors (12/20 - 3:30 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 3:30 PM EST",
+      "away": {
+        "abbr": "HOU",
+        "name": "Houston Rockets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TOR",
+        "name": "Toronto Raptors",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910151",
+      "line": "Phoenix Suns @ Memphis Grizzlies (12/20 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 4:00 PM EST",
+      "away": {
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MEM",
+        "name": "Memphis Grizzlies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910152",
+      "line": "Utah Jazz @ Cleveland Cavaliers (12/20 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 6:00 PM EST",
+      "away": {
+        "abbr": "UTAH",
+        "name": "Utah Jazz",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910153",
+      "line": "Sacramento Kings @ Miami Heat (12/20 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 6:00 PM EST",
+      "away": {
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910154",
+      "line": "Oklahoma City Thunder @ Atlanta Hawks (12/20 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 7:00 PM EST",
+      "away": {
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910155",
+      "line": "San Antonio Spurs @ New Orleans Pelicans (12/20 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 7:00 PM EST",
+      "away": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NO",
+        "name": "New Orleans Pelicans",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910156",
+      "line": "Detroit Pistons @ Boston Celtics (12/20 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 8:00 PM EST",
+      "away": {
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910157",
+      "line": "Golden State Warriors @ Milwaukee Bucks (12/20 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 8:00 PM EST",
+      "away": {
+        "abbr": "GS",
+        "name": "Golden State Warriors",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910158",
+      "line": "Indiana Pacers @ LA Clippers (12/20 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/20 - 10:00 PM EST",
+      "away": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LAC",
+        "name": "LA Clippers",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
