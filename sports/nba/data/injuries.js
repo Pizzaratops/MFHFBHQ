@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T19:55:23.894Z",
+  "updated": "2026-12-21T20:01:14.537Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","GTD","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -117,7 +117,7 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyler Herro": ["MIL","Out","OUT","2026-12-23","Back",0,"2026-12-21"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
-    "Victor Wembanyama": ["SA","Out","OUT","2026-12-21","Rest",0,"2026-12-21"],
+    "Victor Wembanyama": ["SA","Out","OUT","2026-12-23","Rest",0,"2026-12-21"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yanic Konan Niederhauser": ["LAC","Out","GTD","2026-12-21","Toe",0,"2026-12-20"]
   }
