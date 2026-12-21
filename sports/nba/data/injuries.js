@@ -1,12 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T15:59:39.332Z",
+  "updated": "2026-12-21T16:48:36.136Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","GTD","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-21","Face",0,"2026-12-21"],
-    "AJ Johnson": ["NO","Day-To-Day","GTD","2026-12-21","Knee",0,"2026-12-16"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Day-To-Day","GTD","2026-12-22","Ankle",0,"2026-12-21"],
     "Andrew Wiggins": ["MIA","Day-To-Day","GTD","2026-12-21","Back",0,"2026-12-21"],
@@ -36,7 +35,7 @@ const NBA_INJURIES = {
     "Dominick Barlow": ["PHI","Day-To-Day","GTD","2026-12-21","Illness",0,"2026-12-20"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-22","Abdomen",0,"2026-12-21"],
-    "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
+    "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
@@ -89,7 +88,7 @@ const NBA_INJURIES = {
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
-    "Paolo Banchero": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-15"],
+    "Paolo Banchero": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","GTD","2026-12-21","Ankle",0,"2026-12-19"],
     "Rayan Rupert": ["PHI","Day-To-Day","GTD","2026-12-21","Personal",0,"2026-12-20"],
