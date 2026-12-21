@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T21:49:29.951Z",
+  "updated": "2026-12-21T21:59:44.641Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -28,7 +28,7 @@ const NBA_INJURIES = {
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darius Garland": ["LAC","Out","OUT","2026-12-23","Rest",0,"2026-12-21"],
     "Darryn Peterson": ["UTAH","Out","GTD","2026-12-23","Groin",0,"2026-12-15"],
-    "Day'Ron Sharpe": ["BKN","Day-To-Day","GTD","2026-12-23","Hip",0,"2026-12-21"],
+    "Day'Ron Sharpe": ["BKN","Out","OUT","2026-12-23","Hip",0,"2026-12-21"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","GTD","2026-12-22","Knee",0,"2026-12-21"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-26","Foot",0,"2026-12-21"],
