@@ -2,7 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-20",
   "games": [
-    "UC Irvine Anteaters @ Hawai'i Rainbow Warriors (2:22 - 2nd)",
     "Illinois Fighting Illini 103 @ Missouri Tigers 91 (Final)",
     "Houston Cougars 81 @ Florida State Seminoles 70 (Final)",
     "UConn Huskies 59 @ Virginia Cavaliers 70 (Final)",
@@ -24,10 +23,11 @@
     "Florida Atlantic Owls 74 @ Colorado State Rams 96 (Final)",
     "San Diego Toreros 59 @ Arizona State Sun Devils 78 (Final)",
     "Nevada Wolf Pack 89 @ Loyola Chicago Ramblers 86 (Final/OT)",
-    "Howard Bison 67 @ UTEP Miners 80 (Final)"
+    "Howard Bison 67 @ UTEP Miners 80 (Final)",
+    "UC Irvine Anteaters 72 @ Hawai'i Rainbow Warriors 70 (Final)"
   ],
   "leagueAvg": {
-    "fg": 47.8,
+    "fg": 47.7,
     "ft": 72.3
   }
 }
