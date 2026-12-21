@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T21:00:02.428Z",
+  "updated": "2026-12-21T21:15:45.477Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-21","Face",0,"2026-12-21"],
@@ -15,7 +15,7 @@ const NBA_INJURIES = {
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-26","Foot",0,"2026-12-19"],
     "Bones Hyland": ["MIN","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
-    "Braden Smith": ["IND","Day-To-Day","GTD","2026-12-21","Shoulder",0,"2026-12-21"],
+    "Braden Smith": ["IND","Out","OUT","2026-12-23","Illness",0,"2026-12-21"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","OUT","2027-01-02","Hand",0,"2026-12-16"],
@@ -104,6 +104,7 @@ const NBA_INJURIES = {
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-22","Knee",0,"2026-12-19"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Steven Adams": ["HOU","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-21"],
+    "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-21","Hamstring",0,"2026-12-21"],
     "Tarik Biberovic": ["DAL","Out","GTD","2026-12-22","Heel",0,"2026-12-19"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","GTD","2026-12-21","Wrist",0,"2026-12-20"],
