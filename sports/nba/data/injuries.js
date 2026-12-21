@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T21:38:14.049Z",
+  "updated": "2026-12-21T21:49:29.951Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -110,7 +110,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","GTD","2026-12-21","Wrist",0,"2026-12-20"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
-    "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-28","Ankle",0,"2026-12-07"],
+    "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-28","Ankle",0,"2026-12-21"],
     "Tre Johnson": ["WSH","Day-To-Day","GTD","2026-12-22","Knee",0,"2026-12-21"],
     "Trendon Watford": ["NO","Day-To-Day","GTD","2026-12-21","Ankle",0,"2026-12-21"],
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-23","Thumb",0,"2026-12-21"],
