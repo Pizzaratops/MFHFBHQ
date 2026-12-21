@@ -53,7 +53,8 @@
       <tbody>${S.map(s => { const t = byId[s.id]; return `<tr class="${s.id === me ? 'mine' : ''}${po && s.rank === po ? ' po-cut' : ''}"><td class="num rank">${s.rank}</td><td>${tLink(ctx, t, s.id === me)}</td>
         <td class="num strong">${s.w}-${s.l}${s.t ? '-' + s.t : ''}</td><td class="num">${s.pct.toFixed(3).replace(/^0/, '')}</td><td class="num">${s.gb ? s.gb.toFixed(1).replace('.0', '') : '–'}</td>
         <td class="num">${s.confRank}.</td><td>${opp(s.id) ? tLink(ctx, opp(s.id)) : '<span class="muted">—</span>'}</td></tr>`; }).join('')}</tbody></table></div>
-      ${po ? `<p class="muted small explain">Gestrichelte Linie = Playoff-Grenze: die besten ${po} Teams der Division kommen weiter, Playoffs ab Woche ${(sch.lastRegular || 0) + 1}. Bei Gleichstand: direkter Vergleich, dann meiste Siege, dann Divisionsbilanz.</p>` : ''}`;
+      ${po ? `<p class="muted small explain">Gestrichelte Linie = Playoff-Grenze: die besten ${po} Teams der Division kommen weiter, Playoffs ab Woche ${(sch.lastRegular || 0) + 1}. Bei Punktgleichheit: direkter Vergleich der punktgleichen Teams, dann meiste gewonnene Kategorien, dann Fantrax-Zufallsreihenfolge (festgelegt eine Stunde nach dem letzten Spiel der Hauptrunde).</p>` : ''}
+      ${keyDates(ctx)}`;
   }
 
   function schedule(ctx) {
@@ -74,6 +75,36 @@
       <div class="cbb-weeks">${P.map(card).join('')}</div>`;
   }
 
+
+  // ---------- Termine & Regeln der World Cup (Season Ticket Bot, #wc-information, 21.12.2026) ----------
+  // US-Daten; der Phase-2-Draft steht dort als Discord-Zeitstempel → in Berliner Zeit 31.01.2027 23:00.
+  const WC_KEY_DATES = [
+    { from: '2027-01-10', to: '2027-01-10', what: 'Letztes Matchup der Hauptrunde endet', note: 'Sonntag, US-Zeit' },
+    { from: '2027-01-11', to: '2027-01-17', what: 'Division-Playoffs, Runde 1', note: 'Top 8 der Division' },
+    { from: '2027-01-18', to: '2027-01-24', what: 'Division-Playoffs, Runde 2' },
+    { from: '2027-01-25', to: '2027-01-31', what: 'Division-Playoffs, Finale', note: 'Sieger 100 US$, Zweiter 20 US$' },
+    { from: '2027-01-31', to: '2027-02-07', what: 'Phase-2-Draft', note: 'Start So 31.01.2027, 23:00 (deutsche Zeit), läuft bis Phase 2 beginnt · 6 Stunden pro Pick · Reihenfolge nach Seed (höchster Seed zuerst) · Queue vor dem Schlafen setzen' },
+    { from: '2027-02-08', to: '2027-02-14', what: 'Phase 2, Runde 1', note: '48 Teams → 24' },
+    { from: '2027-02-15', to: '2027-02-28', what: 'Phase 2, Runde 2', note: '24 Teams → 12' },
+  ];
+  function keyDates(ctx) {
+    const e = ctx.ui.esc;
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    const fmt = d => { const [y, m, dd] = d.split('-'); return `${dd}.${m}.`; };
+    const rows = WC_KEY_DATES.map(k => {
+      const st = today > k.to ? 'done' : today >= k.from ? 'now' : 'next';
+      const badge = st === 'now' ? '<span class="strong">▶ läuft</span>' : st === 'done' ? '<span class="muted">✓ vorbei</span>' : '';
+      return `<tr${st === 'done' ? ' class="muted"' : ''}><td style="white-space:nowrap">${fmt(k.from)}${k.to !== k.from ? '–' + fmt(k.to) : ''}</td><td>${e(k.what)} ${badge}</td><td class="muted small">${e(k.note || '')}</td></tr>`;
+    }).join('');
+    return `<h2 class="group-title">📅 Termine &amp; Regeln</h2>
+      <div class="table-wrap"><table class="table compact"><thead><tr><th title="Termine laut Liga (US-Zeit)">Wann</th><th>Was</th><th>Hinweis</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <ul class="small explain" style="margin-top:.6rem">
+        <li><b>Punktgleich in der Division:</b> 1. direkter Vergleich gegen die anderen punktgleichen Teams · 2. meiste gewonnene Kategorien · 3. Fantrax-Zufallsreihenfolge, festgelegt eine Stunde nach dem letzten Spiel der Hauptrunde.</li>
+        <li><b>Playoff-Matchup unentschieden:</b> der besser gesetzte Seed kommt weiter.</li>
+        <li><b>Preisgeld</b> wird erst ausgezahlt, wenn das ganze Turnier vorbei ist.</li>
+      </ul>
+      <p class="muted small explain">Quelle: Liga-Infos im Discord (#wc-information), Stand 21.12.2026. Fragen → World-Cup-Chat.</p>`;
+  }
 
   // ---------- Draft-Only-Ligen: eine Zeile je Liga mit Beyaz' Platz ----------
   function draftOnly(ctx) {
