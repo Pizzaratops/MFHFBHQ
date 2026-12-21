@@ -2,8 +2,8 @@
   "league": "ncaab",
   "date": "2026-12-20",
   "games": [
-    "Florida Atlantic Owls @ Colorado State Rams (11:31 - 2nd)",
-    "San Diego Toreros @ Arizona State Sun Devils (11:15 - 1st)",
+    "UC Irvine Anteaters @ Hawai'i Rainbow Warriors (2:22 - 2nd)",
+    "Illinois Fighting Illini 103 @ Missouri Tigers 91 (Final)",
     "Houston Cougars 81 @ Florida State Seminoles 70 (Final)",
     "UConn Huskies 59 @ Virginia Cavaliers 70 (Final)",
     "Fairleigh Dickinson Knights 57 @ Nebraska Cornhuskers 99 (Final)",
@@ -21,13 +21,13 @@
     "Bethune-Cookman Wildcats 66 @ North Texas Mean Green 62 (Final)",
     "Northern Kentucky Norse 66 @ Harvard Crimson 58 (Final)",
     "Portland State Vikings 76 @ Oregon Ducks 86 (Final)",
-    "Illinois Fighting Illini @ Missouri Tigers (12/20 - 7:30 PM EST)",
-    "Nevada Wolf Pack @ Loyola Chicago Ramblers (12/20 - 8:30 PM EST)",
-    "Howard Bison @ UTEP Miners (12/20 - 9:00 PM EST)",
-    "UC Irvine Anteaters @ Hawai'i Rainbow Warriors (12/20 - 10:00 PM EST)"
+    "Florida Atlantic Owls 74 @ Colorado State Rams 96 (Final)",
+    "San Diego Toreros 59 @ Arizona State Sun Devils 78 (Final)",
+    "Nevada Wolf Pack 89 @ Loyola Chicago Ramblers 86 (Final/OT)",
+    "Howard Bison 67 @ UTEP Miners 80 (Final)"
   ],
   "leagueAvg": {
-    "fg": 47.4,
-    "ft": 74
+    "fg": 47.8,
+    "ft": 72.3
   }
 }

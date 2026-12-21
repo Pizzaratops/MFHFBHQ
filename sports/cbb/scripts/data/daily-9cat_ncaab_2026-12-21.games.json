@@ -1,0 +1,600 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-21",
+  "games": [
+    {
+      "id": "401921726",
+      "line": "South Carolina Upstate Spartans @ Miami Hurricanes (12/21 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 1:00 PM EST",
+      "away": {
+        "abbr": "UPST",
+        "name": "South Carolina Upstate Spartans",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mia-FL",
+        "name": "Miami Hurricanes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920814",
+      "line": "North Florida Ospreys @ Texas A&M Aggies (12/21 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 2:00 PM EST",
+      "away": {
+        "abbr": "UNF",
+        "name": "North Florida Ospreys",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TAMU",
+        "name": "Texas A&M Aggies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919791",
+      "line": "Le Moyne Dolphins @ Notre Dame Fighting Irish (12/21 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 2:00 PM EST",
+      "away": {
+        "abbr": "LEM",
+        "name": "Le Moyne Dolphins",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ND",
+        "name": "Notre Dame Fighting Irish",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401928628",
+      "line": "UIC Flames @ Missouri State Bears (12/21 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 3:00 PM EST",
+      "away": {
+        "abbr": "UIC",
+        "name": "UIC Flames",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MOST",
+        "name": "Missouri State Bears",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919027",
+      "line": "UNC Asheville Bulldogs @ UAB Blazers (12/21 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 3:00 PM EST",
+      "away": {
+        "abbr": "UNCA",
+        "name": "UNC Asheville Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UAB",
+        "name": "UAB Blazers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911343",
+      "line": "Eastern Kentucky Colonels @ Air Force Falcons (12/21 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 3:00 PM EST",
+      "away": {
+        "abbr": "EKU",
+        "name": "Eastern Kentucky Colonels",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "AF",
+        "name": "Air Force Falcons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909757",
+      "line": "Ozarks (MO) Bobcats @ Baylor Bears (12/21 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 3:00 PM EST",
+      "away": {
+        "abbr": "COFO",
+        "name": "Ozarks (MO) Bobcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Baylor",
+        "name": "Baylor Bears",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401925735",
+      "line": "Detroit Mercy Titans @ Michigan Wolverines (12/21 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 4:00 PM EST",
+      "away": {
+        "abbr": "DETM",
+        "name": "Detroit Mercy Titans",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mich",
+        "name": "Michigan Wolverines",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917677",
+      "line": "Tulsa Golden Hurricane @ San Francisco Dons (12/21 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 4:00 PM EST",
+      "away": {
+        "abbr": "Tuls",
+        "name": "Tulsa Golden Hurricane",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "USF",
+        "name": "San Francisco Dons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921829",
+      "line": "Milwaukee Panthers @ Vanderbilt Commodores (12/21 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 5:00 PM EST",
+      "away": {
+        "abbr": "MILW",
+        "name": "Milwaukee Panthers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Vand",
+        "name": "Vanderbilt Commodores",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917583",
+      "line": "Santa Clara Broncos @ Boise State Broncos (12/21 - 5:30 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 5:30 PM EST",
+      "away": {
+        "abbr": "SCla",
+        "name": "Santa Clara Broncos",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Bois",
+        "name": "Boise State Broncos",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920408",
+      "line": "VMI Keydets @ Virginia Tech Hokies (12/21 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 6:00 PM EST",
+      "away": {
+        "abbr": "VMI",
+        "name": "VMI Keydets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "VaTec",
+        "name": "Virginia Tech Hokies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920347",
+      "line": "California Baptist Lancers @ Purdue Boilermakers (12/21 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 6:00 PM EST",
+      "away": {
+        "abbr": "CBU",
+        "name": "California Baptist Lancers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Pur",
+        "name": "Purdue Boilermakers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909781",
+      "line": "Northern Arizona Lumberjacks @ Iowa State Cyclones (12/21 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 6:00 PM EST",
+      "away": {
+        "abbr": "NAU",
+        "name": "Northern Arizona Lumberjacks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IaSt",
+        "name": "Iowa State Cyclones",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911216",
+      "line": "Utah State Aggies @ George Washington Revolutionaries (12/21 - 6:30 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 6:30 PM EST",
+      "away": {
+        "abbr": "UtSt",
+        "name": "Utah State Aggies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GrgWas",
+        "name": "George Washington Revolutionaries",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909692",
+      "line": "Texas Tech Red Raiders @ Duke Blue Devils (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "TxTch",
+        "name": "Texas Tech Red Raiders",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Duke",
+        "name": "Duke Blue Devils",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906777",
+      "line": "Florida A&M Rattlers @ Florida Gators (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "FAMU",
+        "name": "Florida A&M Rattlers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Fla",
+        "name": "Florida Gators",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921771",
+      "line": "South Carolina State Bulldogs @ West Virginia Mountaineers (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "SCST",
+        "name": "South Carolina State Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "WVU",
+        "name": "West Virginia Mountaineers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924863",
+      "line": "Quinnipiac Bobcats @ Pepperdine Waves (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "QUIN",
+        "name": "Quinnipiac Bobcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Pepp",
+        "name": "Pepperdine Waves",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924725",
+      "line": "Cornell Big Red @ Monmouth Hawks (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "Corn",
+        "name": "Cornell Big Red",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MONM",
+        "name": "Monmouth Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401922518",
+      "line": "Bradley Braves @ Northern Iowa Panthers (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "Brad",
+        "name": "Bradley Braves",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NrthIA",
+        "name": "Northern Iowa Panthers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401919038",
+      "line": "Jacksonville State Gamecocks @ Wichita State Shockers (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "JXST",
+        "name": "Jacksonville State Gamecocks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "WichSt",
+        "name": "Wichita State Shockers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911247",
+      "line": "Lafayette Leopards @ Richmond Spiders (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "LAF",
+        "name": "Lafayette Leopards",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Rich",
+        "name": "Richmond Spiders",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909715",
+      "line": "Cleveland State Vikings @ Pittsburgh Panthers (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "CLE",
+        "name": "Cleveland State Vikings",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Pitt",
+        "name": "Pittsburgh Panthers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906767",
+      "line": "Alabama Crimson Tide @ Iowa Hawkeyes (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "Bama",
+        "name": "Alabama Crimson Tide",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Iowa",
+        "name": "Iowa Hawkeyes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906874",
+      "line": "Prairie View A&M Panthers @ Texas Longhorns (12/21 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 8:00 PM EST",
+      "away": {
+        "abbr": "PV",
+        "name": "Prairie View A&M Panthers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tex",
+        "name": "Texas Longhorns",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401929194",
+      "line": "New Mexico Lobos @ Oregon State Beavers (12/21 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 8:00 PM EST",
+      "away": {
+        "abbr": "NM",
+        "name": "New Mexico Lobos",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OrSt",
+        "name": "Oregon State Beavers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401913103",
+      "line": "The Citadel Bulldogs @ North Carolina Tar Heels (12/21 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 8:00 PM EST",
+      "away": {
+        "abbr": "CIT",
+        "name": "The Citadel Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UNC",
+        "name": "North Carolina Tar Heels",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909805",
+      "line": "Lindenwood Lions @ Kansas State Wildcats (12/21 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 8:00 PM EST",
+      "away": {
+        "abbr": "LIN",
+        "name": "Lindenwood Lions",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "KSU",
+        "name": "Kansas State Wildcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909748",
+      "line": "Northern Illinois Huskies @ Arizona Wildcats (12/21 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 9:00 PM EST",
+      "away": {
+        "abbr": "NIU",
+        "name": "Northern Illinois Huskies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ariz",
+        "name": "Arizona Wildcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401932059",
+      "line": "Kent State Golden Flashes @ UTEP Miners (12/21 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 9:00 PM EST",
+      "away": {
+        "abbr": "KENT",
+        "name": "Kent State Golden Flashes",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UTEP",
+        "name": "UTEP Miners",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401922517",
+      "line": "Belmont Bruins @ Illinois State Redbirds (12/21 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 9:00 PM EST",
+      "away": {
+        "abbr": "Belm",
+        "name": "Belmont Bruins",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IlSt",
+        "name": "Illinois State Redbirds",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918985",
+      "line": "Virginia Lynchburg Dragons @ East Carolina Pirates (Canceled)",
+      "completed": false,
+      "statusText": "Canceled",
+      "away": {
+        "abbr": "VUL",
+        "name": "Virginia Lynchburg Dragons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ECU",
+        "name": "East Carolina Pirates",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
