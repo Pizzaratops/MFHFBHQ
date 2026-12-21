@@ -1,7 +1,7 @@
 // US-Manager (basketball.de) — tägliche Übersicht, erzeugt von leagues/usm/scripts/sync-usm.js
 // (GitHub Action usm-sync.yml, täglich 12:30 Berlin nach dem FP-Update von basketball.de). Nicht von Hand bearbeiten.
 const USM_LIVE = {
- "updated": "2026-12-21T20:26:08.309Z",
+ "updated": "2026-12-21T21:38:27.099Z",
  "date": "2026-12-21",
  "gameday": "2026-12-20",
  "team": {
@@ -220,28 +220,7 @@ const USM_LIVE = {
    "played": 1
   }
  ],
- "sold": [
-  {
-   "name": "Beringer, Joan",
-   "team": "Minnesota Timberwolves",
-   "rookie": 0,
-   "sal": 3.36,
-   "gp": 25,
-   "last": 0.5,
-   "fp": 334.5,
-   "fpg": 13.38
-  },
-  {
-   "name": "Barnes, Scottie",
-   "team": "Toronto Raptors",
-   "rookie": 0,
-   "sal": 12.65,
-   "gp": 20,
-   "last": 17.5,
-   "fp": 707.5,
-   "fpg": 35.38
-  }
- ],
+ "sold": [],
  "top": [
   {
    "rank": 1,
@@ -873,5 +852,5 @@ const USM_HISTORY = [
  {"d":"2026-12-18","g":"2026-12-17","rank":84,"pts":7532.5,"day":0,"dayRank":1037,"n":1279,"top":8261.5,"dayBest":248,"avgDay":30.3,"roster":{"Acuff Jr., Darius":[652.5,25,8.64],"Doncic, Luka":[881,22,14.83],"Burries, Brayden":[487.5,28,4.87],"Shannon Jr., Terrence":[333.5,22,4.27],"Demin, Egor":[213,20,2.06],"Mitchell, Davion":[649,26,8.23],"Lendeborg, Yaxel":[618.5,26,8.04],"Murray-Boyles, Collin":[299,20,4.06],"McDaniels, Jaden":[658.5,27,7.94],"Randle, Julius":[638,26,8.11],"Barnes, Scottie":[707.5,20,13.01],"Missi, Yves":[214,16,3.68],"Sharpe, Day'Ron":[553.5,26,6.46],"Beringer, Joan":[334.5,25,3.66],"Ware, Kel'el":[503.5,28,5.75]},"watch":{"MueckeHGW":[72,7586.5,37],"MagicBallers":[30,7847,29.5],"Hoopies":[17,7958.5,7.5]}},
  {"d":"2026-12-19","g":"2026-12-18","rank":77,"pts":7815,"day":282.5,"dayRank":91,"n":1279,"top":8556.5,"dayBest":390.5,"avgDay":211.3,"roster":{"Acuff Jr., Darius":[678,26,8.64],"Doncic, Luka":[927.5,23,14.83],"Burries, Brayden":[515,29,4.87],"Shannon Jr., Terrence":[333.5,22,4.27],"Demin, Egor":[213,20,2.06],"Mitchell, Davion":[649,26,8.23],"Lendeborg, Yaxel":[626,27,8.04],"Murray-Boyles, Collin":[339.5,21,4.06],"McDaniels, Jaden":[696.5,28,7.94],"Randle, Julius":[662.5,27,8.11],"Barnes, Scottie":[707.5,20,13.01],"Missi, Yves":[231.5,17,3.68],"Sharpe, Day'Ron":[581,27,6.46],"Beringer, Joan":[334.5,25,3.66],"Ware, Kel'el":[531,29,5.75]},"watch":{"MueckeHGW":[67,7852.5,266],"MagicBallers":[32,8092,245],"Hoopies":[13,8236.5,278]}},
  {"d":"2026-12-20","g":"2026-12-19","rank":105,"pts":7815,"day":0,"dayRank":1257,"n":1279,"top":8719,"dayBest":242,"avgDay":82.2,"roster":{"Acuff Jr., Darius":[678,26,8.64],"Doncic, Luka":[927.5,23,14.83],"Burries, Brayden":[515,29,4.87],"Shannon Jr., Terrence":[333.5,22,4.27],"Demin, Egor":[213,20,2.06],"Mitchell, Davion":[649,26,8.23],"Lendeborg, Yaxel":[626,27,8.04],"Murray-Boyles, Collin":[339.5,21,4.06],"McDaniels, Jaden":[696.5,28,7.94],"Randle, Julius":[662.5,27,8.11],"Barnes, Scottie":[707.5,20,13.01],"Missi, Yves":[231.5,17,3.68],"Sharpe, Day'Ron":[581,27,6.46],"Beringer, Joan":[334.5,25,3.66],"Ware, Kel'el":[531,29,5.75]},"watch":{"MueckeHGW":[73,7951.5,99],"MagicBallers":[24,8244,152],"Hoopies":[19,8273,36.5]}},
- {"d":"2026-12-21","g":"2026-12-20","rank":102,"pts":8068.5,"day":253.5,"dayRank":158,"n":1279,"top":8913.5,"dayBest":347.5,"avgDay":194.4,"roster":{"Acuff Jr., Darius":[716.5,27,8.63],"Suggs, Jalen":[332.5,19,5.39],"Doncic, Luka":[927.5,23,14.77],"Burries, Brayden":[527.5,30,5.31],"Shannon Jr., Terrence":[333.5,22,4.24],"Demin, Egor":[241,21,2.32],"Mitchell, Davion":[669.5,27,8.28],"Lendeborg, Yaxel":[660.5,28,7.37],"Murray-Boyles, Collin":[382,22,4.51],"McDaniels, Jaden":[696.5,28,8.25],"Randle, Julius":[684.5,28,8.07],"Flagg, Cooper":[987,26,13.8],"Missi, Yves":[248.5,18,3.64],"Sharpe, Day'Ron":[593.5,28,6.75],"Ware, Kel'el":[556.5,30,5.8]},"moves":[{"out":"Barnes, Scottie","outSal":12.65,"in":"Suggs, Jalen","inSal":5.39},{"out":"Beringer, Joan","outSal":3.36,"in":"Flagg, Cooper","inSal":13.8}],"watch":{"MueckeHGW":[70,8157.5,206],"MagicBallers":[22,8473,229],"Hoopies":[20,8514,241]}}
+ {"d":"2026-12-21","g":"2026-12-20","rank":102,"pts":8068.5,"day":253.5,"dayRank":158,"n":1279,"top":8913.5,"dayBest":347.5,"avgDay":194.4,"roster":{"Acuff Jr., Darius":[716.5,27,8.63],"Suggs, Jalen":[332.5,19,5.39],"Doncic, Luka":[927.5,23,14.77],"Burries, Brayden":[527.5,30,5.31],"Shannon Jr., Terrence":[333.5,22,4.24],"Demin, Egor":[241,21,2.32],"Mitchell, Davion":[669.5,27,8.28],"Lendeborg, Yaxel":[660.5,28,7.37],"Murray-Boyles, Collin":[382,22,4.51],"McDaniels, Jaden":[696.5,28,8.25],"Randle, Julius":[684.5,28,8.07],"Flagg, Cooper":[987,26,13.8],"Missi, Yves":[248.5,18,3.64],"Sharpe, Day'Ron":[593.5,28,6.75],"Ware, Kel'el":[556.5,30,5.8]},"moves":[{"out":"Barnes, Scottie","outSal":13.01,"in":"Suggs, Jalen","inSal":5.39},{"out":"Beringer, Joan","outSal":3.66,"in":"Flagg, Cooper","inSal":13.8}],"watch":{"MueckeHGW":[70,8157.5,206],"MagicBallers":[22,8473,229],"Hoopies":[20,8514,241]}}
 ];
