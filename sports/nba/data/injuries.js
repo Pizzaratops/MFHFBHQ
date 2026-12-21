@@ -1,10 +1,10 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T21:15:45.477Z",
+  "updated": "2026-12-21T21:38:14.049Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
-    "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-21","Face",0,"2026-12-21"],
+    "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Day-To-Day","GTD","2026-12-22","Ankle",0,"2026-12-21"],
     "Andrew Wiggins": ["MIA","Day-To-Day","GTD","2026-12-21","Back",0,"2026-12-21"],
@@ -60,6 +60,7 @@ const NBA_INJURIES = {
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2026-12-25","Knee",0,"2026-12-16"],
     "Joel Embiid": ["PHI","Out","OUT","2026-12-29","Ankle",0,"2026-12-20"],
+    "Johnny Furphy": ["IND","Day-To-Day","GTD","2026-12-21","Knee",0,"2026-12-21"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-23","Foot",0,"2026-12-16"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
@@ -109,7 +110,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","GTD","2026-12-21","Wrist",0,"2026-12-20"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
-    "Trayce Jackson-Davis": ["TOR","Out","GTD","2026-12-22","Ankle",0,"2026-12-07"],
+    "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-28","Ankle",0,"2026-12-07"],
     "Tre Johnson": ["WSH","Day-To-Day","GTD","2026-12-22","Knee",0,"2026-12-21"],
     "Trendon Watford": ["NO","Day-To-Day","GTD","2026-12-21","Ankle",0,"2026-12-21"],
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-23","Thumb",0,"2026-12-21"],
