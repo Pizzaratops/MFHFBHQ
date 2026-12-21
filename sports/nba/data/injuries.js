@@ -1,13 +1,12 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T22:32:19.612Z",
+  "updated": "2026-12-21T22:43:25.995Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Day-To-Day","GTD","2026-12-22","Ankle",0,"2026-12-21"],
-    "Andrew Wiggins": ["MIA","Day-To-Day","GTD","2026-12-21","Back",0,"2026-12-21"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -65,7 +64,7 @@ const NBA_INJURIES = {
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-23","Foot",0,"2026-12-16"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","GTD","2026-12-23","Ankle",0,"2026-12-05"],
-    "Jrue Holiday": ["POR","Day-To-Day","GTD","2026-12-21","Shoulder",0,"2026-12-21"],
+    "Jrue Holiday": ["POR","Day-To-Day","","","",0,"2026-12-21"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
     "Karlo Matkovic": ["NO","Out","OUT","2026-12-26","Achilles",0,"2026-12-19"],
