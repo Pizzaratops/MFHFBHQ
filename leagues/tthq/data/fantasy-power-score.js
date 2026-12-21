@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-21T20:25:28.152Z",
+  "generatedAt": "2026-12-21T21:00:26.233Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 31 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -66,13 +66,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Fighting Illini",
       "owner": "Kong Power",
       "values": {
-        "pts": 432.3,
-        "reb": 159.2,
-        "ast": 103.5,
-        "stl": 27.47,
-        "blk": 18.47,
-        "tpm": 39.8,
-        "to": 54.2,
+        "pts": 433.6,
+        "reb": 158.8,
+        "ast": 103.2,
+        "stl": 27.68,
+        "blk": 18.32,
+        "tpm": 40.2,
+        "to": 54.1,
         "fgPct": 47.9,
         "ftPct": 78.9
       },
