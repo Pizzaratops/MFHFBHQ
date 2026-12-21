@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-21T14:01:52.473Z",
+  "generatedAt": "2026-12-21T14:50:18.260Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 31 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -222,10 +222,10 @@ const FANTASY_POWER_SCORE = {
       "owner": "Patrick & Bennet",
       "values": {
         "pts": 278.4,
-        "reb": 112.8,
+        "reb": 112.7,
         "ast": 58.3,
         "stl": 19.74,
-        "blk": 14.19,
+        "blk": 14.21,
         "tpm": 35.6,
         "to": 34.9,
         "fgPct": 46.8,
@@ -290,8 +290,8 @@ const FANTASY_POWER_SCORE = {
         "pts": 316.9,
         "reb": 147.3,
         "ast": 76.6,
-        "stl": 22.84,
-        "blk": 16.28,
+        "stl": 22.86,
+        "blk": 16.26,
         "tpm": 33.8,
         "to": 42,
         "fgPct": 47.7,
