@@ -2,15 +2,15 @@
   "league": "ncaab",
   "date": "2026-12-21",
   "games": [
-    "North Florida Ospreys @ Texas A&M Aggies (1:23 - 2nd)",
-    "Le Moyne Dolphins @ Notre Dame Fighting Irish (2:50 - 2nd)",
-    "UIC Flames @ Missouri State Bears (Halftime)",
-    "UNC Asheville Bulldogs @ UAB Blazers (18:04 - 2nd)",
-    "Eastern Kentucky Colonels @ Air Force Falcons (Halftime)",
-    "Ozarks (MO) Bobcats @ Baylor Bears (Halftime)",
+    "UIC Flames @ Missouri State Bears (7:18 - 2nd)",
+    "UNC Asheville Bulldogs @ UAB Blazers (3:59 - 2nd)",
+    "Eastern Kentucky Colonels @ Air Force Falcons (11:36 - 2nd)",
+    "Ozarks (MO) Bobcats @ Baylor Bears (7:52 - 2nd)",
+    "Detroit Mercy Titans @ Michigan Wolverines (5:44 - 1st)",
+    "San Francisco Dons @ Tulsa Golden Hurricane (4:59 - 1st)",
     "South Carolina Upstate Spartans 69 @ Miami Hurricanes 97 (Final)",
-    "Detroit Mercy Titans @ Michigan Wolverines (19:11 - 1st)",
-    "San Francisco Dons @ Tulsa Golden Hurricane (12/21 - 4:00 PM EST)",
+    "North Florida Ospreys 73 @ Texas A&M Aggies 95 (Final)",
+    "Le Moyne Dolphins 66 @ Notre Dame Fighting Irish 81 (Final)",
     "Milwaukee Panthers @ Vanderbilt Commodores (12/21 - 5:00 PM EST)",
     "Santa Clara Broncos @ Boise State Broncos (12/21 - 5:30 PM EST)",
     "VMI Keydets @ Virginia Tech Hokies (12/21 - 6:00 PM EST)",
@@ -37,7 +37,7 @@
     "Virginia Lynchburg Dragons @ East Carolina Pirates (Canceled)"
   ],
   "leagueAvg": {
-    "fg": 59.4,
-    "ft": 78.9
+    "fg": 49,
+    "ft": 71.1
   }
 }
