@@ -1,6 +1,6 @@
 // ============================================================
 //  BEST_AVAILABLE_BOARD — Dizzle CBB, AUTO-GENERIERT von
-//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-21T21:39:57.809Z
+//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-21T22:02:30.611Z
 // ============================================================
 
 const BEST_AVAILABLE_BOARD = [
@@ -2427,7 +2427,8 @@ const BEST_AVAILABLE_BOARD = [
   {"name":"Max Lipacis","nbaTeam":"LaSal","pos":"F","cls":"Sr","experience":"veteran","minutesAvg":4.8,"projZ":-6.28,"projMin":4.8,"role":"Tiefe","compositeScore":-2.04,"signalsUsed":1,"rosZ":-7.33,"rosG":17,"rosSit":true,"zAct":-10.15,"gLive":3,"rank":2421},
   {"name":"Will Thengvall","nbaTeam":"Kan","pos":"G","cls":"Jr","experience":"veteran","minutesAvg":2.9,"projZ":-6.91,"projMin":2.9,"role":"Tiefe","compositeScore":-2.18,"signalsUsed":1,"rosZ":-7.56,"rosG":19,"rosSit":true,"zAct":-8.61,"gLive":5,"rank":2422},
   {"name":"Jeremiah Cherry","nbaTeam":"SDSU","pos":"F","cls":"–","experience":"veteran","nilValue":1,"compositeScore":0.4,"signalsUsed":1,"rosG":17,"rank":2423},
-  {"name":"Jason Drake","nbaTeam":"Tem","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":17,"rank":2424},
-  {"name":"Jordi Rodriguez","nbaTeam":"UNCC","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":17,"rank":2425},
-  {"name":"Noah Williamson","nbaTeam":"Bama","pos":"C","experience":"veteran","compositeScore":-119,"signalsUsed":0,"gone":true,"rosG":17,"rank":2426}
+  {"name":"Yohan Traore","nbaTeam":"NW","pos":"F","experience":"veteran","minutesAvg":19.6,"z30":-2.11,"bestCat30":"TO","worstCat30":"STL","lastSeasonRank":2148,"statsWindow":"last-season","compositeScore":-0.7,"signalsUsed":1,"rosG":17,"rank":2424},
+  {"name":"Jason Drake","nbaTeam":"Tem","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":17,"rank":2425},
+  {"name":"Jordi Rodriguez","nbaTeam":"UNCC","pos":"G","experience":"veteran","compositeScore":-99,"signalsUsed":0,"rosG":17,"rank":2426},
+  {"name":"Noah Williamson","nbaTeam":"Bama","pos":"C","experience":"veteran","compositeScore":-119,"signalsUsed":0,"gone":true,"rosG":17,"rank":2427}
 ];
