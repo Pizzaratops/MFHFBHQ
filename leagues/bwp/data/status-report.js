@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-21T00:03:45.207Z",
+  "generatedAt": "2026-12-21T02:03:31.322Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -768,7 +768,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 7.7,
-          "projPoints": 9.2
+          "projPoints": 9.3
         },
         {
           "name": "Bhayshul Tuten",
@@ -1739,7 +1739,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.7,
           "last3AvgPoints": 13.5,
-          "projPoints": 10.6
+          "projPoints": 10.7
         },
         {
           "name": "Kyler Murray",
@@ -1772,7 +1772,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11,
           "last3AvgPoints": 12,
-          "projPoints": 9.8
+          "projPoints": 9.9
         },
         {
           "name": "Anthony Richardson Sr.",
@@ -1861,7 +1861,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 7.7,
-          "projPoints": 9.2
+          "projPoints": 9.3
         },
         {
           "name": "Corey Kiner",
@@ -3095,7 +3095,7 @@ const STATUS_REPORT_DATA = {
           "pos": "?",
           "nfl": "LV",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 2.2,
@@ -3753,7 +3753,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 35.9,
-          "projPoints": 22
+          "projPoints": 21.9
         },
         {
           "name": "De'Von Achane",
