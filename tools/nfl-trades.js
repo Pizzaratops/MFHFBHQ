@@ -116,7 +116,12 @@
     if (!all.length) return ui.empty('Noch keine Trades', 'Es wurde noch nichts getradet.', '📜');
     const seasons = [...new Set(all.map(t => t.season))].sort((a, b) => b - a);
     const sel = seasons.includes(Number(params[0])) ? Number(params[0]) : 'all';
-    const list = sel === 'all' ? all : all.filter(t => t.season === sel);
+    // Team-Filter: #/<liga>/tradehistory/<saison|all>/<team-id>
+    const teamsAll = (data.LEAGUE_TEAMS || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name), 'de'));
+    const selTeam = teamsAll.find(t => t.id === params[1]) || null;
+    const inSeason = sel === 'all' ? all : all.filter(t => t.season === sel);
+    const list = selTeam ? inSeason.filter(t => t.sides.some(s => s.team === selTeam.name)) : inSeason;
+    const hrefH = (y, team) => team ? href('tradehistory', y, team) : (y === 'all' ? href('tradehistory') : href('tradehistory', y));
     const seasonLabel = y => (data.TRADES_HISTORY_SEASONS && data.TRADES_HISTORY_SEASONS[y]) || `Saison ${y}`;
     const tByName = {}; (data.LEAGUE_TEAMS || []).forEach(t => { tByName[t.name] = t; });
     const val = valuer(data);
@@ -124,12 +129,14 @@
 
     const counts = {};
     (data.LEAGUE_TEAMS || []).forEach(t => { counts[t.name] = 0; });
-    list.forEach(t => t.sides.forEach(s => { counts[s.team] = (counts[s.team] || 0) + 1; }));
+    inSeason.forEach(t => t.sides.forEach(s => { counts[s.team] = (counts[s.team] || 0) + 1; }));
     const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
     const max = Math.max(1, ...ranked.map(r => r[1]));
 
     const card = t => {
-      const sides = t.sides.map(s => {
+      // Ausgewähltes Team zuerst
+      const ordered = selTeam ? t.sides.slice().sort((a, b) => (b.team === selTeam.name) - (a.team === selTeam.name)) : t.sides;
+      const sides = ordered.map(s => {
         const assets = s.gives.map(a => ({ text: a, ...val.asset(a, lastUsed) }));
         const known = assets.filter(a => a.value != null);
         return { ...s, assets, total: known.reduce((x, a) => x + a.value, 0), complete: known.length === assets.length };
@@ -148,7 +155,7 @@
       return `<div class="card trade-card">
         <div class="trade-when">${e(when)}${verdict ? ` · ${verdict}` : ''}</div>
         <div class="trade-sides">${sides.map(s => `
-          <div class="trade-side">
+          <div class="trade-side${selTeam && s.team === selTeam.name ? ' trade-side-me' : ''}">
             <div class="trade-team">${e((tByName[s.team] || {}).emoji || '🏈')} ${e(s.team)} <span>gibt</span></div>
             ${s.assets.length ? s.assets.map(a => `<div class="trade-asset"><span>${e(a.text)}</span><span class="muted">${a.value != null ? fmt(a.value) : a.past ? 'eingelöst' : '–'}</span></div>`).join('') : '<div class="trade-asset muted">— nichts —</div>'}
             ${s.assets.length ? `<div class="trade-asset trade-sum"><span>Wert heute</span><span>${fmt(s.total)}${s.complete ? '' : '*'}</span></div>` : ''}
@@ -157,6 +164,33 @@
         ${t.note ? `<div class="trade-note">ℹ️ ${e(t.note)}</div>` : ''}
       </div>`;
     };
+
+    // Bilanz für das ausgewählte Team: alles Bekommene und Abgegebene
+    let bilanz = '';
+    if (selTeam) {
+      const got = [], gave = [];
+      list.forEach(t => {
+        const when = t.current ? (t.date ? new Date(t.date + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) : String(t.season)) : String(t.season);
+        const multi = t.sides.length > 2;
+        t.sides.forEach(s => s.gives.forEach(a => {
+          const row = { text: a, when, from: s.team, multi, ...val.asset(a, lastUsed) };
+          if (s.team === selTeam.name) gave.push(row); else got.push(row);
+        }));
+      });
+      const sum = rows => rows.reduce((x, r) => x + (r.value || 0), 0);
+      const col = (title, rows, other) => `<div class="tb-col"><div class="tb-head">${title} <span class="muted">(${rows.length})</span></div>
+        ${rows.length ? rows.map(r => `<div class="trade-asset"><span>${e(r.text)} <small class="muted">· ${e(r.when)}${other ? ` · ${e((tByName[r.from] || {}).emoji || '')} ${e(r.from)}` : ''}${r.multi && other ? ' ¹' : ''}</small></span><span class="muted">${r.value != null ? fmt(r.value) : r.past ? 'eingelöst' : '–'}</span></div>`).join('') : '<div class="trade-asset muted">— nichts —</div>'}
+        <div class="trade-asset trade-sum"><span>Wert heute</span><span>${fmt(sum(rows))}</span></div></div>`;
+      const net = sum(got) - sum(gave);
+      const hasMulti = got.some(r => r.multi);
+      bilanz = `<div class="card trade-bilanz">
+        <div class="card-head"><h2>${e(selTeam.emoji || '🏈')} ${e(selTeam.name)} · ${list.length} Trade${list.length === 1 ? '' : 's'}${sel === 'all' ? '' : ' ' + sel}</h2></div>
+        <div class="tb-net ${net >= 0 ? 'pos' : 'neg'}">Bilanz heute: ${net >= 0 ? '+' : '−'}${fmt(Math.abs(net))}</div>
+        <div class="tb-cols">${col('📥 Bekommen', got, true)}${col('📤 Abgegeben', gave, false)}</div>
+        ${got.concat(gave).some(r => r.value == null) ? '<div class="small muted">Eingelöste Picks und nicht bewertbare Spieler zählen in der Bilanz mit 0.</div>' : ''}
+        ${hasMulti ? '<div class="small muted">¹ Mehr-Team-Trade: Sleeper zeigt nicht, wer was bekommt; gezählt ist alles, was die anderen Teams abgegeben haben.</div>' : ''}
+      </div>`;
+    }
 
     let chronik = '';
     seasons.filter(y => sel === 'all' || y === sel).forEach(y => {
@@ -171,18 +205,25 @@
         <div class="page-sub">${all.length} Trades<span class="explain"> · „Wert heute“ = aktueller KTC/Dynasty-Daddy-Schnitt der abgegebenen Spieler und Picks (* = nicht alle Assets bewertbar)</span></div>
       </div>
       ${seasons.length > 1 ? `<div class="week-picker">
-        <a class="week-btn done${sel === 'all' ? ' active' : ''}" href="${href('tradehistory')}">Alle</a>
-        ${seasons.map(y => `<a class="week-btn done${sel === y ? ' active' : ''}" href="${href('tradehistory', y)}">${y}</a>`).join('')}
+        <a class="week-btn done${sel === 'all' ? ' active' : ''}" href="${hrefH('all', selTeam && selTeam.id)}">Alle</a>
+        ${seasons.map(y => `<a class="week-btn done${sel === y ? ' active' : ''}" href="${hrefH(y, selTeam && selTeam.id)}">${y}</a>`).join('')}
       </div>` : ''}
+      <div class="th-filter">
+        <select class="tr-select" data-th-team aria-label="Team filtern">
+          <option value="${hrefH(sel)}">🔎 Alle Teams</option>
+          ${teamsAll.map(t => `<option value="${hrefH(sel, t.id)}"${selTeam && selTeam.id === t.id ? ' selected' : ''}>${e(t.emoji || '🏈')} ${e(t.name)} (${counts[t.name] || 0})</option>`).join('')}
+        </select>
+        ${selTeam ? `<a class="th-reset" href="${hrefH(sel)}">✕ Filter aufheben</a>` : ''}
+      </div>
       <div class="trade-layout">
-        <div class="trade-main">${chronik}</div>
+        <div class="trade-main">${bilanz}${chronik || (selTeam ? ui.empty('Keine Trades', `${selTeam.name} hat ${sel === 'all' ? 'noch' : 'in ' + sel} nicht getradet.`, '📜') : '')}</div>
         <aside class="card trade-counter">
           <div class="card-head"><h2>🔥 Trade-Aktivität${sel === 'all' ? '' : ' ' + sel}</h2></div>
-          ${ranked.map(([name, n]) => `<div class="tc-row">
-            <span class="tc-name">${e((tByName[name] || {}).emoji || '🏈')} ${e(name)}</span>
+          ${ranked.map(([name, n]) => { const tm = tByName[name]; const on = selTeam && selTeam.name === name;
+            const inner = `<span class="tc-name">${e((tm || {}).emoji || '🏈')} ${e(name)}</span>
             <span class="tc-bar"><span style="width:${Math.round(n / max * 100)}%"></span></span>
-            <span class="tc-n">${n}</span>
-          </div>`).join('')}
+            <span class="tc-n">${n}</span>`;
+            return tm ? `<a class="tc-row tc-link${on ? ' active' : ''}" href="${on ? hrefH(sel) : hrefH(sel, tm.id)}" title="${on ? 'Filter aufheben' : 'Nur Trades von ' + e(name)}">${inner}</a>` : `<div class="tc-row">${inner}</div>`; }).join('')}
         </aside>
       </div>`;
   }
@@ -353,6 +394,7 @@
   MFHFB.pages.register({ id: 'trade', section: 'trade', label: 'Trade Analyzer', icon: '⚖️', applies: { sport: ['nfl'], format: ['Dynasty'] }, data: DATA, render: analyzerPage, mount: analyzerMount });
   MFHFB.pages.register({
     id: 'tradehistory', section: 'trade', label: 'Trade History', icon: '📜', applies: { sport: ['nfl'] }, data: DATA,
-    title: ({ params }) => params[0] ? `Trade History ${params[0]}` : 'Trade History', render: historyPage,
+    title: ({ params }) => params[0] && params[0] !== 'all' ? `Trade History ${params[0]}` : 'Trade History', render: historyPage,
+    mount: (root) => { const s = root.querySelector('[data-th-team]'); if (s) s.addEventListener('change', () => { location.hash = s.value; }); },
   });
 })();

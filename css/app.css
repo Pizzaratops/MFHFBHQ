@@ -478,6 +478,20 @@ tr.row-sel-3 td:first-child { box-shadow: inset 3px 0 0 var(--sel-3); }
 .tc-bar span { display: block; height: 100%; background: var(--league-accent); border-radius: 99px; }
 .tc-n { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .trade-layout { grid-template-columns: 1fr; } .trade-counter { position: static; } }
+/* Team-Filter */
+.th-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
+.th-filter .tr-select { min-width: 0; max-width: 100%; flex: 0 1 340px; }
+.th-reset { font-size: 13px; color: var(--muted); }
+.tc-link { color: inherit; text-decoration: none; border-radius: 8px; }
+.tc-link:hover { background: var(--surface2); }
+.tc-link.active { background: var(--surface2); outline: 1px solid var(--league-accent); }
+.trade-side-me .trade-team { color: var(--league-accent); }
+.trade-bilanz { padding: 12px 14px; margin-bottom: 14px; border-color: var(--league-accent); }
+.tb-net { font-weight: 800; font-size: 15px; margin: 2px 0 10px; }
+.tb-net.pos { color: #22a55a; } .tb-net.neg { color: #e5484d; }
+.tb-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 6px; }
+.tb-head { font-weight: 800; margin-bottom: 4px; }
+.trade-bilanz .trade-asset small { font-size: 11px; }
 
 /* ---------- Trade Analyzer ---------- */
 .tr-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
