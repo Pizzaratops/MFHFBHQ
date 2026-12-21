@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-20T23:47:15.696Z",
+  "updated": "2026-12-21T00:20:24.867Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -54,7 +54,6 @@ const NBA_INJURIES = {
     "Jalen Smith": ["CHI","Out","OUT","2026-12-23","Calf",0,"2026-12-20"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
-    "Javonte Green": ["DET","Out","GTD","2026-12-20","Groin",0,"2026-12-19"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-22","Back",0,"2026-12-20"],
     "Jett Howard": ["DAL","Out","GTD","2026-12-22","Knee",0,"2026-12-18"],
@@ -95,7 +94,6 @@ const NBA_INJURIES = {
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-15"],
-    "Paul Reed": ["DET","Out","GTD","2026-12-20","Ankle",0,"2026-12-19"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","OUT","2026-12-21","Ankle",0,"2026-12-19"],
     "Rayan Rupert": ["PHI","Day-To-Day","GTD","2026-12-21","Personal",0,"2026-12-20"],
@@ -116,7 +114,7 @@ const NBA_INJURIES = {
     "Trevon Brazile": ["DEN","Day-To-Day","GTD","2026-12-21","Thumb",0,"2026-12-20"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
-    "Tyler Herro": ["MIL","Day-To-Day","GTD","2026-12-20","Back",0,"2026-12-20"],
+    "Tyler Herro": ["MIL","Out","OUT","2026-12-21","Back",0,"2026-12-21"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Yanic Konan Niederhauser": ["LAC","Out","OUT","2026-12-21","Toe",0,"2026-12-20"]
