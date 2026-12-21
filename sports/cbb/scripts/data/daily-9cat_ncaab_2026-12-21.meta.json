@@ -1,0 +1,43 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-21",
+  "games": [
+    "North Florida Ospreys @ Texas A&M Aggies (1:23 - 2nd)",
+    "Le Moyne Dolphins @ Notre Dame Fighting Irish (2:50 - 2nd)",
+    "UIC Flames @ Missouri State Bears (Halftime)",
+    "UNC Asheville Bulldogs @ UAB Blazers (18:04 - 2nd)",
+    "Eastern Kentucky Colonels @ Air Force Falcons (Halftime)",
+    "Ozarks (MO) Bobcats @ Baylor Bears (Halftime)",
+    "South Carolina Upstate Spartans 69 @ Miami Hurricanes 97 (Final)",
+    "Detroit Mercy Titans @ Michigan Wolverines (19:11 - 1st)",
+    "San Francisco Dons @ Tulsa Golden Hurricane (12/21 - 4:00 PM EST)",
+    "Milwaukee Panthers @ Vanderbilt Commodores (12/21 - 5:00 PM EST)",
+    "Santa Clara Broncos @ Boise State Broncos (12/21 - 5:30 PM EST)",
+    "VMI Keydets @ Virginia Tech Hokies (12/21 - 6:00 PM EST)",
+    "California Baptist Lancers @ Purdue Boilermakers (12/21 - 6:00 PM EST)",
+    "Northern Arizona Lumberjacks @ Iowa State Cyclones (12/21 - 6:00 PM EST)",
+    "Utah State Aggies @ George Washington Revolutionaries (12/21 - 6:30 PM EST)",
+    "Texas Tech Red Raiders @ Duke Blue Devils (12/21 - 7:00 PM EST)",
+    "Florida A&M Rattlers @ Florida Gators (12/21 - 7:00 PM EST)",
+    "South Carolina State Bulldogs @ West Virginia Mountaineers (12/21 - 7:00 PM EST)",
+    "Quinnipiac Bobcats @ Pepperdine Waves (12/21 - 7:00 PM EST)",
+    "Cornell Big Red @ Monmouth Hawks (12/21 - 7:00 PM EST)",
+    "Bradley Braves @ Northern Iowa Panthers (12/21 - 7:00 PM EST)",
+    "Jacksonville State Gamecocks @ Wichita State Shockers (12/21 - 7:00 PM EST)",
+    "Lafayette Leopards @ Richmond Spiders (12/21 - 7:00 PM EST)",
+    "Cleveland State Vikings @ Pittsburgh Panthers (12/21 - 7:00 PM EST)",
+    "Alabama Crimson Tide @ Iowa Hawkeyes (12/21 - 7:00 PM EST)",
+    "Prairie View A&M Panthers @ Texas Longhorns (12/21 - 8:00 PM EST)",
+    "New Mexico Lobos @ Oregon State Beavers (12/21 - 8:00 PM EST)",
+    "The Citadel Bulldogs @ North Carolina Tar Heels (12/21 - 8:00 PM EST)",
+    "Lindenwood Lions @ Kansas State Wildcats (12/21 - 8:00 PM EST)",
+    "Northern Illinois Huskies @ Arizona Wildcats (12/21 - 9:00 PM EST)",
+    "Kent State Golden Flashes @ UTEP Miners (12/21 - 9:00 PM EST)",
+    "Belmont Bruins @ Illinois State Redbirds (12/21 - 9:00 PM EST)",
+    "Virginia Lynchburg Dragons @ East Carolina Pirates (Canceled)"
+  ],
+  "leagueAvg": {
+    "fg": 59.4,
+    "ft": 78.9
+  }
+}

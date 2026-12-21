@@ -5263,28 +5263,10 @@ const LIVESCORES_BOXSCORES = {
     "2026-12-21": {
     games: [
       {
-      id: "401921726",
-      line: "South Carolina Upstate Spartans @ Miami Hurricanes (Halftime)",
-      completed: false,
-      statusText: "Halftime",
-      away: {
-        abbr: "UPST", name: "South Carolina Upstate Spartans", score: null,
-        players: [
-
-        ]
-      },
-      home: {
-        abbr: "Mia-FL", name: "Miami Hurricanes", score: null,
-        players: [
-
-        ]
-      }
-    },
-      {
       id: "401920814",
-      line: "North Florida Ospreys @ Texas A&M Aggies (17:51 - 1st)",
+      line: "North Florida Ospreys @ Texas A&M Aggies (1:23 - 2nd)",
       completed: false,
-      statusText: "17:51 - 1st",
+      statusText: "1:23 - 2nd",
       away: {
         abbr: "UNF", name: "North Florida Ospreys", score: null,
         players: [
@@ -5300,9 +5282,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401919791",
-      line: "Le Moyne Dolphins @ Notre Dame Fighting Irish (16:40 - 1st)",
+      line: "Le Moyne Dolphins @ Notre Dame Fighting Irish (2:50 - 2nd)",
       completed: false,
-      statusText: "16:40 - 1st",
+      statusText: "2:50 - 2nd",
       away: {
         abbr: "LEM", name: "Le Moyne Dolphins", score: null,
         players: [
@@ -5318,9 +5300,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401928628",
-      line: "UIC Flames @ Missouri State Bears (12/21 - 3:00 PM EST)",
+      line: "UIC Flames @ Missouri State Bears (Halftime)",
       completed: false,
-      statusText: "12/21 - 3:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "UIC", name: "UIC Flames", score: null,
         players: [
@@ -5336,9 +5318,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401919027",
-      line: "UNC Asheville Bulldogs @ UAB Blazers (12/21 - 3:00 PM EST)",
+      line: "UNC Asheville Bulldogs @ UAB Blazers (18:04 - 2nd)",
       completed: false,
-      statusText: "12/21 - 3:00 PM EST",
+      statusText: "18:04 - 2nd",
       away: {
         abbr: "UNCA", name: "UNC Asheville Bulldogs", score: null,
         players: [
@@ -5354,9 +5336,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401911343",
-      line: "Eastern Kentucky Colonels @ Air Force Falcons (12/21 - 3:00 PM EST)",
+      line: "Eastern Kentucky Colonels @ Air Force Falcons (Halftime)",
       completed: false,
-      statusText: "12/21 - 3:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "EKU", name: "Eastern Kentucky Colonels", score: null,
         players: [
@@ -5372,9 +5354,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909757",
-      line: "Ozarks (MO) Bobcats @ Baylor Bears (12/21 - 3:00 PM EST)",
+      line: "Ozarks (MO) Bobcats @ Baylor Bears (Halftime)",
       completed: false,
-      statusText: "12/21 - 3:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "COFO", name: "Ozarks (MO) Bobcats", score: null,
         players: [
@@ -5389,10 +5371,37 @@ const LIVESCORES_BOXSCORES = {
       }
     },
       {
+      id: "401921726",
+      line: "South Carolina Upstate Spartans 69 @ Miami Hurricanes 97 (Final)",
+      completed: true,
+      statusText: "Final",
+      away: {
+        abbr: "UPST", name: "South Carolina Upstate Spartans", score: 69,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Mia-FL", name: "Miami Hurricanes", score: 97,
+        players: [
+          { name: "Malik Reneau", min: 15, pts: 9, reb: 5, ast: 2, stl: 1, blk: 1, to: 1, tpm: 0, fgm: 4, fga: 7, ftm: 1, fta: 1, composite: 1.86, zScores: { pts: -0.108, reb: 0.53, ast: 0.173, stl: 0.392, blk: 1.528, tpm: -0.75, fgImpact: -0.126, ftImpact: 0.324, to: -0.106 } },
+          { name: "Shelton Henderson", min: 19, pts: 27, reb: 2, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 10, fga: 12, ftm: 7, fta: 8, composite: 3.91, zScores: { pts: 2.669, reb: -0.693, ast: -0.403, stl: -0.588, blk: -0.655, tpm: -0.75, fgImpact: 2.321, ftImpact: 1.052, to: 0.954 } },
+          { name: "Somto Cyril", min: 22, pts: 12, reb: 10, ast: 2, stl: 0, blk: 1, to: 1, tpm: 0, fgm: 4, fga: 6, ftm: 4, fta: 4, composite: 4.83, zScores: { pts: 0.355, reb: 2.57, ast: 0.173, stl: -0.588, blk: 1.528, tpm: -0.75, fgImpact: 0.353, ftImpact: 1.295, to: -0.106 } },
+          { name: "Acaden Lewis", min: 28, pts: 11, reb: 4, ast: 6, stl: 2, blk: 0, to: 1, tpm: 0, fgm: 5, fga: 9, ftm: 1, fta: 2, composite: 1.5, zScores: { pts: 0.201, reb: 0.122, ast: 2.478, stl: 1.373, blk: -0.655, tpm: -0.75, fgImpact: -0.278, ftImpact: -0.89, to: -0.106 } },
+          { name: "Dante Allen", min: 25, pts: 7, reb: 3, ast: 3, stl: 0, blk: 0, to: 3, tpm: 1, fgm: 2, fga: 7, ftm: 2, fta: 2, composite: -4.02, zScores: { pts: -0.417, reb: -0.286, ast: 0.749, stl: -0.588, blk: -0.655, tpm: 0.5, fgImpact: -1.741, ftImpact: 0.648, to: -2.226 } },
+          { name: "DeSean Goode", min: 7, pts: 2, reb: 2, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 1, ftm: 0, fta: 0, composite: -3.57, zScores: { pts: -1.188, reb: -0.693, ast: -0.98, stl: -0.588, blk: -0.655, tpm: -0.75, fgImpact: 0.328, ftImpact: 0, to: 0.954 } },
+          { name: "Caleb Gaskins", min: 27, pts: 9, reb: 5, ast: 2, stl: 0, blk: 0, to: 1, tpm: 1, fgm: 4, fga: 9, ftm: 0, fta: 2, composite: -3.77, zScores: { pts: -0.108, reb: 0.53, ast: 0.173, stl: -0.588, blk: -0.655, tpm: 0.5, fgImpact: -1.085, ftImpact: -2.429, to: -0.106 } },
+          { name: "Egor Ryzhov", min: 14, pts: 4, reb: 2, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 2, fga: 3, ftm: 0, fta: 0, composite: -3.42, zScores: { pts: -0.879, reb: -0.693, ast: -0.98, stl: -0.588, blk: -0.655, tpm: -0.75, fgImpact: 0.177, ftImpact: 0, to: 0.954 } },
+          { name: "Nick Dorn", min: 24, pts: 10, reb: 1, ast: 0, stl: 0, blk: 0, to: 2, tpm: 2, fgm: 4, fga: 7, ftm: 0, fta: 0, composite: -2.82, zScores: { pts: 0.046, reb: -1.101, ast: -0.98, stl: -0.588, blk: -0.655, tpm: 1.75, fgImpact: -0.126, ftImpact: 0, to: -1.166 } },
+          { name: "Brent Bland", min: 18, pts: 6, reb: 3, ast: 1, stl: 3, blk: 1, to: 0, tpm: 2, fgm: 2, fga: 3, ftm: 0, fta: 0, composite: 5.5, zScores: { pts: -0.571, reb: -0.286, ast: -0.403, stl: 2.353, blk: 1.528, tpm: 1.75, fgImpact: 0.177, ftImpact: 0, to: 0.954 } }
+        ]
+      }
+    },
+      {
       id: "401925735",
-      line: "Detroit Mercy Titans @ Michigan Wolverines (12/21 - 4:00 PM EST)",
+      line: "Detroit Mercy Titans @ Michigan Wolverines (19:11 - 1st)",
       completed: false,
-      statusText: "12/21 - 4:00 PM EST",
+      statusText: "19:11 - 1st",
       away: {
         abbr: "DETM", name: "Detroit Mercy Titans", score: null,
         players: [
@@ -5408,17 +5417,17 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401917677",
-      line: "Tulsa Golden Hurricane @ San Francisco Dons (12/21 - 4:00 PM EST)",
+      line: "San Francisco Dons @ Tulsa Golden Hurricane (12/21 - 4:00 PM EST)",
       completed: false,
       statusText: "12/21 - 4:00 PM EST",
       away: {
-        abbr: "Tuls", name: "Tulsa Golden Hurricane", score: null,
+        abbr: "USF", name: "San Francisco Dons", score: null,
         players: [
 
         ]
       },
       home: {
-        abbr: "USF", name: "San Francisco Dons", score: null,
+        abbr: "Tuls", name: "Tulsa Golden Hurricane", score: null,
         players: [
 
         ]
