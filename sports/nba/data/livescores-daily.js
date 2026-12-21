@@ -9420,7 +9420,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-20": {
-      games: ["Washington Wizards 102 @ Brooklyn Nets 105 (Final)","Houston Rockets 106 @ Toronto Raptors 108 (Final)","Phoenix Suns 105 @ Memphis Grizzlies 96 (Final)","Utah Jazz 115 @ Cleveland Cavaliers 119 (Final)","Sacramento Kings 107 @ Miami Heat 119 (Final)","Oklahoma City Thunder 120 @ Atlanta Hawks 110 (Final)","San Antonio Spurs 109 @ New Orleans Pelicans 96 (Final)","Detroit Pistons 115 @ Boston Celtics 118 (Final)","Golden State Warriors 116 @ Milwaukee Bucks 101 (Final)","Indiana Pacers @ LA Clippers (3:10 - 2nd)"],
+      games: ["Washington Wizards 102 @ Brooklyn Nets 105 (Final)","Houston Rockets 106 @ Toronto Raptors 108 (Final)","Phoenix Suns 105 @ Memphis Grizzlies 96 (Final)","Utah Jazz 115 @ Cleveland Cavaliers 119 (Final)","Sacramento Kings 107 @ Miami Heat 119 (Final)","Oklahoma City Thunder 120 @ Atlanta Hawks 110 (Final)","San Antonio Spurs 109 @ New Orleans Pelicans 96 (Final)","Detroit Pistons 115 @ Boston Celtics 118 (Final)","Golden State Warriors 116 @ Milwaukee Bucks 101 (Final)","Indiana Pacers @ LA Clippers (9:45 - 4th)"],
       leagueAvg: { fg: 44, ft: 78.3 },
       players: [
         { rank: 1, name: "Giannis Antetokounmpo", team: "MIA", min: 33, pts: 33, reb: 10, ast: 6, stl: 3, blk: 6, to: 3, tpm: 1, fgPct: 55.6, ftPct: 85.7, composite: 15.63, zScores: { pts: 2.553, reb: 1.718, ast: 1.388, stl: 2.347, blk: 5.811, tpm: -0.19, fgImpact: 1.584, ftImpact: 1.687, to: -1.271 } },

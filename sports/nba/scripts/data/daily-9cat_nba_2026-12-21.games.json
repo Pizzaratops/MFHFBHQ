@@ -1,0 +1,186 @@
+{
+  "league": "nba",
+  "date": "2026-12-21",
+  "games": [
+    {
+      "id": "401910159",
+      "line": "Philadelphia 76ers @ Charlotte Hornets (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910160",
+      "line": "New York Knicks @ Cleveland Cavaliers (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910161",
+      "line": "Sacramento Kings @ Orlando Magic (12/21 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:00 PM EST",
+      "away": {
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910162",
+      "line": "Portland Trail Blazers @ Brooklyn Nets (12/21 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:30 PM EST",
+      "away": {
+        "abbr": "POR",
+        "name": "Portland Trail Blazers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910163",
+      "line": "Chicago Bulls @ Miami Heat (12/21 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 7:30 PM EST",
+      "away": {
+        "abbr": "CHI",
+        "name": "Chicago Bulls",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910164",
+      "line": "Phoenix Suns @ Minnesota Timberwolves (12/21 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 8:00 PM EST",
+      "away": {
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910165",
+      "line": "Memphis Grizzlies @ New Orleans Pelicans (12/21 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 8:00 PM EST",
+      "away": {
+        "abbr": "MEM",
+        "name": "Memphis Grizzlies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NO",
+        "name": "New Orleans Pelicans",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910166",
+      "line": "Milwaukee Bucks @ San Antonio Spurs (12/21 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 8:00 PM EST",
+      "away": {
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910167",
+      "line": "Indiana Pacers @ Los Angeles Lakers (12/21 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 10:00 PM EST",
+      "away": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910168",
+      "line": "Denver Nuggets @ LA Clippers (12/21 - 10:30 PM EST)",
+      "completed": false,
+      "statusText": "12/21 - 10:30 PM EST",
+      "away": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LAC",
+        "name": "LA Clippers",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
