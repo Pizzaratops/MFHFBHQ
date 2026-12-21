@@ -3446,9 +3446,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910152",
-      line: "Utah Jazz @ Cleveland Cavaliers (3:27 - 2nd)",
+      line: "Utah Jazz @ Cleveland Cavaliers (9:33 - 4th)",
       completed: false,
-      statusText: "3:27 - 2nd",
+      statusText: "9:33 - 4th",
       away: {
         abbr: "UTAH", name: "Utah Jazz", score: null,
         players: [
@@ -3464,9 +3464,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910153",
-      line: "Sacramento Kings @ Miami Heat (2:14 - 2nd)",
+      line: "Sacramento Kings @ Miami Heat (8:48 - 4th)",
       completed: false,
-      statusText: "2:14 - 2nd",
+      statusText: "8:48 - 4th",
       away: {
         abbr: "SAC", name: "Sacramento Kings", score: null,
         players: [
@@ -3482,9 +3482,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910154",
-      line: "Oklahoma City Thunder @ Atlanta Hawks (12/20 - 7:00 PM EST)",
+      line: "Oklahoma City Thunder @ Atlanta Hawks (1:26 - 2nd)",
       completed: false,
-      statusText: "12/20 - 7:00 PM EST",
+      statusText: "1:26 - 2nd",
       away: {
         abbr: "OKC", name: "Oklahoma City Thunder", score: null,
         players: [
@@ -3500,9 +3500,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910155",
-      line: "San Antonio Spurs @ New Orleans Pelicans (12/20 - 7:00 PM EST)",
+      line: "San Antonio Spurs @ New Orleans Pelicans (4:46 - 2nd)",
       completed: false,
-      statusText: "12/20 - 7:00 PM EST",
+      statusText: "4:46 - 2nd",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [

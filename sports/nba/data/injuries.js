@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T00:20:24.867Z",
+  "updated": "2026-12-21T01:01:17.704Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","OUT","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -32,7 +32,7 @@ const NBA_INJURIES = {
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-23","Groin",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
-    "De'Anthony Melton": ["GS","Day-To-Day","GTD","2026-12-20","Knee",0,"2026-12-19"],
+    "De'Anthony Melton": ["GS","Out","OUT","2026-12-22","Knee",0,"2026-12-21"],
     "Dereck Lively II": ["DAL","Out","GTD","2026-12-22","Foot",0,"2026-12-07"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-21","Knee",0,"2026-12-20"],
     "Dominick Barlow": ["PHI","Day-To-Day","GTD","2026-12-21","Illness",0,"2026-12-20"],
@@ -41,7 +41,6 @@ const NBA_INJURIES = {
     "Franz Wagner": ["ORL","Out","OUT","2026-12-23","Ankle",0,"2026-12-13"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
-    "Gui Santos": ["GS","Day-To-Day","GTD","2026-12-20","Pelvis",0,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Day-To-Day","GTD","2026-12-20","Head",0,"2026-12-20"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
@@ -101,7 +100,6 @@ const NBA_INJURIES = {
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-22","Knee",0,"2026-12-19"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
-    "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-20","Elbow",0,"2026-12-19"],
     "Steven Adams": ["HOU","Out","OUT","2026-12-23","Back",0,"2026-12-19"],
     "Tarik Biberovic": ["DAL","Out","GTD","2026-12-22","Heel",0,"2026-12-19"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
