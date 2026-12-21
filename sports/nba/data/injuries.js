@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T17:10:04.957Z",
+  "updated": "2026-12-21T17:48:26.751Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","GTD","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -70,7 +70,7 @@ const NBA_INJURIES = {
     "Koa Peat": ["PHX","Out","GTD","2026-12-21","Ankle",0,"2026-12-19"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-29","Hamstring",0,"2026-12-20"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
-    "Kyrie Irving": ["DAL","Day-To-Day","GTD","2026-12-22","Knee",0,"2026-12-20"],
+    "Kyrie Irving": ["DAL","Out","OUT","2026-12-26","Knee",0,"2026-12-21"],
     "Landry Shamet": ["NY","Out","OUT","2026-12-23","Calf",0,"2026-12-20"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-21","Toe",0,"2026-12-15"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
@@ -89,6 +89,7 @@ const NBA_INJURIES = {
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
+    "Peyton Watson": ["CLE","Day-To-Day","GTD","2026-12-21","Back",0,"2026-12-21"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","GTD","2026-12-21","Ankle",0,"2026-12-19"],
     "Rayan Rupert": ["PHI","Day-To-Day","GTD","2026-12-21","Personal",0,"2026-12-20"],
