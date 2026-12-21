@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-21T17:03:01.899Z
+//  Stand: 2026-12-21T18:03:09.731Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -757,7 +757,7 @@ const WC_PLAYER_POOL = [
 ["04qrw","Kevin Huerter","DET","SG","SG,G,SF,F,Flx","T"],
 ["049kh","Kevin Knox","(N/A)","SF","SF,F,Flx","FA"],
 ["005kd","Kevin Love","(N/A)","PF","PF,C,F,Flx","FA"],
-["06mm2","Kevin McCullar","TOR","SF","SF,F,Flx","FA"],
+["06mm2","Kevin McCullar","(N/A)","SF","SF,F,Flx","FA"],
 ["051pa","Kevin Porter","ORL","SG","PG,SG,G,Flx","T"],
 ["05qzd","Kevon Harris","(N/A)","SG","SG,G,Flx","FA"],
 ["03ad7","Kevon Looney","LAL","C","C,Flx","FA"],
