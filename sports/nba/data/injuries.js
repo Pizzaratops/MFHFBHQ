@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T18:52:17.945Z",
+  "updated": "2026-12-21T19:22:11.617Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","GTD","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -43,6 +43,7 @@ const NBA_INJURIES = {
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Day-To-Day","GTD","2026-12-21","Illness",0,"2026-12-21"],
+    "Isaiah Stewart": ["MEM","Day-To-Day","GTD","2026-12-21","Knee",0,"2026-12-21"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jabari Smith Jr.": ["HOU","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-20"],
     "Jaime Jaquez Jr.": ["MIL","Out","GTD","2026-12-21","Ankle",0,"2026-12-19"],
@@ -66,7 +67,7 @@ const NBA_INJURIES = {
     "Josh Green": ["UTAH","Out","GTD","2026-12-23","Ankle",0,"2026-12-05"],
     "Jrue Holiday": ["POR","Day-To-Day","GTD","2026-12-21","Shoulder",0,"2026-12-21"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
-    "Karim Lopez": ["MEM","Out","GTD","2026-12-21","Hamstring",0,"2026-12-19"],
+    "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
     "Karlo Matkovic": ["NO","Out","OUT","2026-12-26","Achilles",0,"2026-12-19"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
@@ -97,7 +98,7 @@ const NBA_INJURIES = {
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
     "Peyton Watson": ["CLE","Day-To-Day","GTD","2026-12-21","Back",0,"2026-12-21"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
-    "Quinten Post": ["MEM","Out","GTD","2026-12-21","Ankle",0,"2026-12-19"],
+    "Quinten Post": ["MEM","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
     "Rayan Rupert": ["PHI","Out","OUT","2026-12-23","Personal",0,"2026-12-21"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
