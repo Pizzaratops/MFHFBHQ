@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T23:12:44.679Z",
+  "updated": "2026-12-21T23:31:01.587Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -47,7 +47,7 @@ const NBA_INJURIES = {
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
     "Jakob Poeltl": ["TOR","Day-To-Day","GTD","2026-12-22","Oblique",0,"2026-12-21"],
     "Jalen Brunson": ["NY","Out","OUT","2026-12-23","Wrist",0,"2026-12-21"],
-    "Jalen Duren": ["DET","Day-To-Day","OUT","2026-12-23","Hamstring",0,"2026-12-21"],
+    "Jalen Duren": ["DET","Out","OUT","2026-12-23","Hamstring",0,"2026-12-21"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
     "Jalen Smith": ["CHI","Out","OUT","2026-12-23","Calf",0,"2026-12-20"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
@@ -91,7 +91,7 @@ const NBA_INJURIES = {
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
-    "Peyton Watson": ["CLE","Day-To-Day","GTD","2026-12-21","Back",0,"2026-12-21"],
+    "Peyton Watson": ["CLE","Out","OUT","2026-12-23","Back",0,"2026-12-21"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
     "Rayan Rupert": ["PHI","Out","OUT","2026-12-23","Personal",0,"2026-12-21"],
