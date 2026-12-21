@@ -3446,9 +3446,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910152",
-      line: "Utah Jazz @ Cleveland Cavaliers (10:22 - 2nd)",
+      line: "Utah Jazz @ Cleveland Cavaliers (3:27 - 2nd)",
       completed: false,
-      statusText: "10:22 - 2nd",
+      statusText: "3:27 - 2nd",
       away: {
         abbr: "UTAH", name: "Utah Jazz", score: null,
         players: [
@@ -3464,9 +3464,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910153",
-      line: "Sacramento Kings @ Miami Heat (6:37 - 2nd)",
+      line: "Sacramento Kings @ Miami Heat (2:14 - 2nd)",
       completed: false,
-      statusText: "6:37 - 2nd",
+      statusText: "2:14 - 2nd",
       away: {
         abbr: "SAC", name: "Sacramento Kings", score: null,
         players: [

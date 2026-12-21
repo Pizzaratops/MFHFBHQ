@@ -9420,7 +9420,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-20": {
-      games: ["Washington Wizards 102 @ Brooklyn Nets 105 (Final)","Houston Rockets 106 @ Toronto Raptors 108 (Final)","Phoenix Suns 105 @ Memphis Grizzlies 96 (Final)","Utah Jazz @ Cleveland Cavaliers (10:22 - 2nd)","Sacramento Kings @ Miami Heat (6:37 - 2nd)","Oklahoma City Thunder @ Atlanta Hawks (12/20 - 7:00 PM EST)","San Antonio Spurs @ New Orleans Pelicans (12/20 - 7:00 PM EST)","Detroit Pistons @ Boston Celtics (12/20 - 8:00 PM EST)","Golden State Warriors @ Milwaukee Bucks (12/20 - 8:00 PM EST)","Indiana Pacers @ LA Clippers (12/20 - 10:00 PM EST)"],
+      games: ["Washington Wizards 102 @ Brooklyn Nets 105 (Final)","Houston Rockets 106 @ Toronto Raptors 108 (Final)","Phoenix Suns 105 @ Memphis Grizzlies 96 (Final)","Utah Jazz @ Cleveland Cavaliers (3:27 - 2nd)","Sacramento Kings @ Miami Heat (2:14 - 2nd)","Oklahoma City Thunder @ Atlanta Hawks (12/20 - 7:00 PM EST)","San Antonio Spurs @ New Orleans Pelicans (12/20 - 7:00 PM EST)","Detroit Pistons @ Boston Celtics (12/20 - 8:00 PM EST)","Golden State Warriors @ Milwaukee Bucks (12/20 - 8:00 PM EST)","Indiana Pacers @ LA Clippers (12/20 - 10:00 PM EST)"],
       leagueAvg: { fg: 43.2, ft: 78.9 },
       players: [
         { rank: 1, name: "Collin Murray-Boyles", team: "TOR", min: 31, pts: 20, reb: 8, ast: 6, stl: 3, blk: 5, to: 2, tpm: 0, fgPct: 46.7, ftPct: 85.7, composite: 11.33, zScores: { pts: 1.248, reb: 1.296, ast: 1.711, stl: 2.083, blk: 4.598, tpm: -0.763, fgImpact: 0.509, ftImpact: 0.999, to: -0.357 } },
