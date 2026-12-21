@@ -870,11 +870,15 @@
         + `<section class="card usm-mt"><div class="card-head"><h2>Snapshots</h2></div><div class="usm-pad">
           ${pool.snapshots.map(s => `<div class="usm-r"><span class="usm-n">${fmtDate(s.date)}${s.base ? ' <span class="usm-tag est">Basis</span>' : ''}</span><span class="usm-m">${s.players.length} Spieler</span>${s.repo ? ' <span class="usm-tag est">Repo</span>' : ''}${s.base || s.repo ? '' : `<button class="usm-x" data-snapdel="${s.date}" aria-label="Löschen">×</button>`}</div>`).join('')}
           ${pool.snapshots.length < 2 ? '<p class="muted usm-small">Veränderungen gibt es ab dem zweiten Snapshot (Import nach dem Update am 15.11.).</p>' : ''}</div></section>
-        <section class="card usm-mt"><div class="usm-pad"><div class="usm-filters">
+        <section class="card usm-mt"><div class="card-head"><h2>Alle Spieler</h2>${infoPop(`
+          <b>Gehalt</b> = aktuell, darunter die Änderung zur Vorwoche (Tooltip: Vorwoche, Start und Δ seit Start).<br><br>
+          <b>Neu</b> = erwartetes Gehalt beim nächsten Update (Sonntag 22:00): Formel + Transfer-Rest der Vorwoche. Nach dem Stichtag (So 12:00) rechnet die Spalte schon bis zum folgenden Sonntag inkl. Projection – für heute Abend gilt dann „Riser &amp; Faller“ oben.<br><br>
+          Darunter Δ neu; * = am nächsten Update noch unter ${MIN_GAMES} Spielen, Gehalt bleibt vorerst. Pfeil/Tooltip am Wert = Zuschlag/Abschlag (Transfer-Rest, Ausfall).<br><br>
+          Unter dem Namen: Team, Position, Spiele, projizierte FP/G. Transfers dieser Woche fehlen (~0,1 Mio je 100 Netto-Transfers).`)}</div><div class="usm-pad"><div class="usm-filters">
           <input type="search" class="usm-input" id="usmSalQ" placeholder="Spieler suchen…">
           <label class="usm-small"><input type="checkbox" id="usmSalMine"> nur mein Team</label>
           <select class="usm-input usm-sel" id="usmSalSort"><option value="d1">Δ letzte Woche ↓</option><option value="d1a">Δ letzte Woche ↑</option><option value="d0">Δ seit Start ↓</option><option value="gap">Δ Ziel ↓ (steigt eher)</option><option value="gapa">Δ Ziel ↑ (fällt eher)</option><option value="sal">Gehalt</option></select>
-        </div></div><div class="usm-tbl"><table class="table compact usm-table" id="usmSalTbl"></table></div></section>`;
+        </div></div><div class="usm-tbl"><table class="table compact usm-table usm-fit" id="usmSalTbl"></table></div></section>`;
     },
     mount(root, ctx) {
       const st = ctx.store, pool = buildPool(ctx.data, st), team = S.team(st), mine = new Set(team ? team.keys : []);
@@ -886,10 +890,16 @@
         let l = pool.players.filter(p => p.team !== 'Free Agents' && (!$('usmSalMine').checked || mine.has(p.key)) && (!q || p.short.toLowerCase().includes(q)));
         const gz = p => p.tgt == null ? -99 : p.gap, gza = p => p.tgt == null ? 99 : p.gap;
         l.sort((a, b) => s === 'd1' ? d1(b) - d1(a) : s === 'd1a' ? d1(a) - d1(b) : s === 'd0' ? d0(b) - d0(a) : s === 'gap' ? gz(b) - gz(a) : s === 'gapa' ? gza(a) - gza(b) : b.sal - a.sal);
-        $('usmSalTbl').innerHTML = `<thead><tr><th>Spieler</th><th>Team</th><th>Pos</th><th class="num">Gehalt</th><th class="num">Vorwoche</th><th class="num">Δ Woche</th><th class="num">Start</th><th class="num">Δ Start</th><th class="num">GP</th><th class="num">FP/G real</th><th class="num" title="Erwartetes Gehalt ab Sonntag 22:00: Formel + Transfer-Rest der Vorwoche">Neu (So)</th><th class="num">Δ neu</th><th class="num">FP/G proj</th></tr></thead><tbody>`
-          + l.slice(0, 200).map(p => `<tr><td class="strong usm-name">${e(p.short)}${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''}${roleTag(p)}</td><td>${p.abbr}</td><td>${p.pos}</td>
-            <td class="num">${f1(p.sal, 2)}</td><td class="num">${f1(p.prevSal, 2)}</td><td class="num">${dc(d1(p))}</td><td class="num">${f1(p.firstSal, 2)}</td><td class="num">${dc(d0(p))}</td>
-            <td class="num">${p.gp || '–'}</td><td class="num">${p.fpgAct ? f1(p.fpgAct) : '–'}</td><td class="num"${demTip(p)}>${p.tgt == null ? '–' : f1(p.tgt, 2) + demArrow(p)}</td><td class="num">${p.tgt == null ? '–' : p.frozen ? `<span class="muted" title="Am nächsten Update noch unter ${MIN_GAMES} Spielen: Gehalt bleibt vorerst">${p.gap > 0 ? '+' : ''}${f1(p.gap, 2)}*</span>` : dc(p.gap)}</td><td class="num">${f1(p.fpg)}</td></tr>`).join('') + '</tbody>';
+        $('usmSalTbl').innerHTML = `<thead><tr><th>Spieler</th><th class="num">FP/G</th><th class="num">Gehalt</th><th class="num" title="Erwartetes Gehalt ab Sonntag 22:00: Formel + Transfer-Rest der Vorwoche">Neu</th></tr></thead><tbody>`
+          + l.slice(0, 200).map(p => {
+            const tip = `Vorwoche ${p.prevSal != null ? f1(p.prevSal, 2) : '–'} · Start ${p.firstSal != null ? f1(p.firstSal, 2) : '–'} (Δ ${d0(p) > 0 ? '+' : ''}${f1(d0(p), 2)})`;
+            const gapc = p.tgt == null ? '' : p.frozen ? `<span class="muted" title="Am nächsten Update noch unter ${MIN_GAMES} Spielen: Gehalt bleibt vorerst">${p.gap > 0 ? '+' : ''}${f1(p.gap, 2)}*</span>` : dc(p.gap);
+            return `<tr><td class="usm-mv"><span class="strong">${e(p.short)}</span>${mine.has(p.key) ? ' <span class="usm-tag r">Team</span>' : ''}${p.status ? ` <span class="usm-tag inj">${e(p.status)}</span>` : ''}${roleTag(p)}
+              <div class="usm-sub">${e(p.abbr)} ${e(p.pos)} · ${p.gp || 0} Sp. · proj ${f1(p.fpg)}</div></td>
+            <td class="num">${p.fpgAct ? f1(p.fpgAct) : '–'}</td>
+            <td class="num"><span title="${tip}">${f1(p.sal, 2)}</span><div class="usm-sub">${dc(d1(p))}</div></td>
+            <td class="num"${demTip(p)}>${p.tgt == null ? '–' : f1(p.tgt, 2) + demArrow(p)}<div class="usm-sub">${gapc}</div></td></tr>`;
+          }).join('') + '</tbody>';
       }
       // Solange es noch kein Gehalts-Update gab (alle Δ = 0), nach Δ Ziel sortieren statt nach einer Spalte voller Nullen
       if (!pool.players.some(p => Math.abs(d1(p)) > 0.004)) $('usmSalSort').value = 'gap';
