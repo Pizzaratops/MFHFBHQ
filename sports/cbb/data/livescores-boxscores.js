@@ -5264,9 +5264,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401921726",
-      line: "South Carolina Upstate Spartans @ Miami Hurricanes (12/21 - 1:00 PM EST)",
+      line: "South Carolina Upstate Spartans @ Miami Hurricanes (Halftime)",
       completed: false,
-      statusText: "12/21 - 1:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "UPST", name: "South Carolina Upstate Spartans", score: null,
         players: [
@@ -5282,9 +5282,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401920814",
-      line: "North Florida Ospreys @ Texas A&M Aggies (12/21 - 2:00 PM EST)",
+      line: "North Florida Ospreys @ Texas A&M Aggies (17:51 - 1st)",
       completed: false,
-      statusText: "12/21 - 2:00 PM EST",
+      statusText: "17:51 - 1st",
       away: {
         abbr: "UNF", name: "North Florida Ospreys", score: null,
         players: [
@@ -5300,9 +5300,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401919791",
-      line: "Le Moyne Dolphins @ Notre Dame Fighting Irish (12/21 - 2:00 PM EST)",
+      line: "Le Moyne Dolphins @ Notre Dame Fighting Irish (16:40 - 1st)",
       completed: false,
-      statusText: "12/21 - 2:00 PM EST",
+      statusText: "16:40 - 1st",
       away: {
         abbr: "LEM", name: "Le Moyne Dolphins", score: null,
         players: [
