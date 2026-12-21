@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T17:48:26.751Z",
+  "updated": "2026-12-21T18:01:12.120Z",
   "players": {
     "Aaron Gordon": ["LAC","Out","GTD","2026-12-21","Not Injury Related",0,"2026-12-20"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -65,7 +65,7 @@ const NBA_INJURIES = {
     "Karim Lopez": ["MEM","Out","GTD","2026-12-21","Hamstring",0,"2026-12-19"],
     "Karlo Matkovic": ["NO","Out","OUT","2026-12-26","Achilles",0,"2026-12-19"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
-    "Keegan Murray": ["SAC","Day-To-Day","GTD","2026-12-21","Ankle",0,"2026-12-21"],
+    "Keegan Murray": ["SAC","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Out","GTD","2026-12-21","Ankle",0,"2026-12-19"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-29","Hamstring",0,"2026-12-20"],
@@ -92,7 +92,7 @@ const NBA_INJURIES = {
     "Peyton Watson": ["CLE","Day-To-Day","GTD","2026-12-21","Back",0,"2026-12-21"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","GTD","2026-12-21","Ankle",0,"2026-12-19"],
-    "Rayan Rupert": ["PHI","Day-To-Day","GTD","2026-12-21","Personal",0,"2026-12-20"],
+    "Rayan Rupert": ["PHI","Out","OUT","2026-12-23","Personal",0,"2026-12-21"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-22","Knee",0,"2026-12-19"],
