@@ -204,6 +204,7 @@
   function showNew(kind, k) {
     document.querySelectorAll('[data-newplay], [data-newcov]').forEach(b => b.classList.toggle('on', (b.dataset.newplay || b.dataset.newcov) === k));
     $('#cNewTxt').innerHTML = kind === 'play' ? `${OPLAYS[k].icon} <b>${OPLAYS[k].name} gegen ${DCALLS[OPLAYS[k].show].name}:</b> ${FM.whyOf(k, OPLAYS[k].show).replace(/^(Screen|Draw) gegen [^:]+: /, '')}` : `${DCALLS[k].icon} <b>So erkennst du ${DCALLS[k].name}:</b> ${lookOf(k).desc} ${lookOf(k).tip}`;
+    $('#cNewTxt').innerHTML += ` <a class="c-more" href="index.html#/${(kind === 'play' ? OPLAYS : DCALLS)[k].node}" target="_blank" rel="noopener">📖 Mehr dazu im Lernbereich</a>`;
     R.demo = kind === 'play' ? playDemoOf(k) : { look: k }; playDemo(R.demo);
     if ($('#cDemo').getBoundingClientRect().bottom < 60) $('#cDemo').scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
@@ -315,6 +316,7 @@
       const best = bestOf(ro), df = x => x.nDef === 0 ? 'kein freier Verteidiger' : x.nDef === 1 ? 'ein freier Verteidiger' : `${x.nDef} freie Verteidiger`;
       if (!pick) return `Zu lange gezögert! Die beste Gap war ${best.name} (${df(best)}).`;
       if (pick.open >= 0.9) return `Gute Gap: ${pick.name} (${df(pick)}).`;
+      if (pick.nDef === best.nDef && best.aim > pick.aim + 0.4) return `${best.name} war besser: ${(ro.leads || []).length ? 'Dorthin gehen deine Lead Blocker' : 'Dorthin blocken deine Leute, siehe RUN-Pfeil'}.`;
       return pick.nDef === best.nDef ? `${best.name} war freier: Vor ${pick.name} standen die Verteidiger näher.` : `${best.name} war freier (${df(best)}). In ${pick.name} ${pick.nDef === 1 ? 'stand' : 'standen'} ${df(pick)}.`;
     }
     nameOpts(ro); const best = bestOf(ro);

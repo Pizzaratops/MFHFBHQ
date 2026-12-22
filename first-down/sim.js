@@ -89,7 +89,7 @@
   if (PB) { Object.assign(OPLAYS, PB.plays); Object.assign(DCALLS, PB.defs); }
   const baseOf = o => (OPLAYS[o] && OPLAYS[o].base) || o;
   const diagOf = o => OPLAYS[o].diagram || FD_NODES[OPLAYS[o].node].diagram;
-  const FORM_TXT = { gun11: 'Shotgun mit 3 WR (11 Personnel)', i21: 'I-Formation mit Fullback (21 Personnel)', trips: 'Trips rechts: 3 WR auf einer Seite', bunch: 'Bunch rechts: 3 WR eng zusammen', h13: '13 Personnel: 3 Tight Ends', p20: '20 Personnel: 2 Running Backs' };
+  const FORM_TXT = { gun11: 'Shotgun mit 3 WR (11 Personnel)', i21: 'I-Formation mit Fullback (21 Personnel)', trips: 'Trips rechts: 3 Receiver auf einer Seite', bunch: 'Bunch rechts: 3 WR eng zusammen', h13: '13 Personnel: 3 Tight Ends', p20: '20 Personnel: 2 Running Backs' };
   const formOf = o => diagOf(o).off;
   // Ergebnis-Modell für neue Plays/Calls aus den bestehenden ableiten
   function extendModel(M, AIR) {
@@ -224,7 +224,7 @@
   // dec: {type:'run'|'fumble', yards} | {type:'sack'|'int'|'inc'} | {type:'comp', yac}
   function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   // Welche Receiver stehen beim Read zur Wahl?
-  const READS = { quick: ['X', 'SL', 'Z', 'TE'], mid: ['X', 'SL', 'Z', 'TE'], deep: ['X', 'SL', 'Z'], pa: ['X', 'SL', 'Z', 'HB'], stick: ['SL2', 'SL', 'X'], screen: null }; // Stick: Der Go von Z zieht nur die Tiefe leer
+  const READS = { quick: ['X', 'SL', 'Z', 'TE'], mid: ['X', 'SL', 'Z', 'TE'], deep: ['X', 'SL', 'Z'], pa: ['X', 'SL', 'Z', 'HB'], stick: ['TE', 'SL', 'X'], screen: null }; // Stick: Der Go von Z zieht nur die Tiefe leer
   function readIds(oKey) {
     const dg = diagOf(oKey), offF = FD_OFF[dg.off];
     if (OPLAYS[oKey].kind !== 'pass') return null;
@@ -244,7 +244,8 @@
       // Man Coverage: Ein Receiver aus der Auswahl gewinnt sein Duell, jedes Mal ein anderer (manchmal zwei)
       const ids = readIds(oKey) || [], cands = Object.keys(pk.specs).filter(k => pk.specs[k].follow && ids.indexOf(pk.specs[k].follow) >= 0);
       const beat = k => { pk.specs[k] = Object.assign({}, pk.specs[k], { beat: (baseOf(oKey) === 'quick' ? 2.3 : 2.7) + r() * 1.3 }); }; // Vorsprung in Yards; bei kurzen Routen ist weniger Zeit dafür
-      const next = () => beat(cands.splice(Math.floor(r() * cands.length), 1)[0]);
+      // Beim Mesh gewinnen zuerst die beiden Crosser: Ihre Verteidiger stehen sich im Weg
+      const next = () => { const cr = oKey === 'mesh' ? cands.filter(k => ['TE', 'SL2'].indexOf(pk.specs[k].follow) >= 0) : [], from = cr.length ? cr : cands, k = from[Math.floor(r() * from.length)]; cands.splice(cands.indexOf(k), 1); beat(k); };
       // Zwei Gewinner: immer beim Mesh (die Crosser laufen sich gegenseitig frei) und bei 8 in der Box gegen tiefe Pässe
       // und Play-Action, meistens bei tiefen Routen gegen Press, oft ohne Hilfe von hinten (Blitz, Cover 0)
       const deepShot = isFake || (O.air || 0) >= 18 || oKey === 'deep';
@@ -331,6 +332,31 @@
 
   // ---------- Read: Wer ist frei? Welche Lücke? ----------
   const LANE_NAMES = { L: 'Links', M: 'Mitte', R: 'Rechts' };
+  // Der gezeichnete Weg des HB ab dem Handoff bis 2 Yards hinter der Line. Der letzte Punkt liegt in der Lücke, für die der Run gedacht ist
+  function runPlan(hb, th) {
+    const pts = [];
+    for (const s of hb.tr.segs) {
+      if (s.t1 <= th) continue;
+      if (s.b[1] >= 2) { pts.push([s.a[0] + (s.b[0] - s.a[0]) * clamp((2 - s.a[1]) / ((s.b[1] - s.a[1]) || 1), 0, 1), 2]); return pts; }
+      pts.push(s.b);
+    }
+    return pts.length ? pts : [hb.tr.last];
+  }
+  // Vorblocker (Fullback, ziehender Guard, zweiter Back beim Toss): Jeder nimmt den freien Verteidiger, der seinem
+  // Ziel am nächsten ist. Der zählt dann nicht mehr als frei. Ergebnis: [[Blocker, Verteidiger], …]
+  function leadPairs(S, th, held) {
+    const { A, dg, defPre } = S, pairs = [], taken = {};
+    A.filter(a => { const sp = a.side === 'off' && dg.paths && dg.paths[a.id]; return sp && sp.block && (a.lab === 'FB' || (a.lab === 'G' && Math.abs(a.tr.last[0] - a.start[0]) > 4)); })
+      .sort((a, b) => (b.lab === 'FB') - (a.lab === 'FB')) // zuerst der FB (blockt den Edge nach außen), dann der ziehende Guard (geht durch die Lücke auf den Linebacker)
+      .forEach(b => {
+      const way = b.lab === 'G' ? [b.tr.last] : b.tr.segs.map(q => q.b); let hit = null, bd = b.lab === 'G' ? 5 : 6;
+      A.forEach(a => { if (a.side !== 'def' || taken[a.id] || held(a)) return; const q = defPre(a, th), dd = Math.min(...way.map(p => dist(q, p))); if (dd < bd) { bd = dd; hit = a; } });
+      if (hit) { taken[hit.id] = 1; pairs.push([b.id, hit.id]); }
+    });
+    return pairs;
+  }
+  // Wer hängt im Moment t schon an einem Blocker der Line?
+  const heldAt = (S, t) => { const ol = S.A.filter(a => isBlocker(a, S.dg) && Math.abs(a.tr.last[0] - a.start[0]) <= 4).map(a => S.sPos(a, t)); return a => { const q = S.defPre(a, t); return ol.some(o => Math.abs(q[0] - o[0]) < 1.3 && q[1] < o[1] + 0.9 && q[1] > o[1] - 3); }; };
   function readOptions(oKey, dKey, seed) {
     const S = setup(oKey, dKey, seed);
     const { O, dg, A, byId, sPos, defPre, hand, pass } = S;
@@ -340,23 +366,27 @@
       const th = hand ? hand[2] : 0.7;
       const P = sPos(byId[hand ? hand[1] : 'HB'], th);
       // Läufe nach außen (Toss, Outside Zone): Die drei Lücken rücken mit
-      const out = byId[hand ? hand[1] : 'HB'].tr.last[0] - P[0], cx = clamp(P[0] + 1 + clamp((out - 5) * 0.8, 0, 3), 8, 45);
+      // und liegen so, dass der gezeichnete Weg durch eine Lücke geht statt über ihren Rand
+      const hb = byId[hand ? hand[1] : 'HB'], aimX = runPlan(hb, th).slice(-1)[0][0];
+      const out = hb.tr.last[0] - P[0]; let cx = clamp(P[0] + 1 + clamp((out - 5) * 0.8, 0, 3), 8, 45);
+      const off = [-5, 0, 5].map(q => aimX - cx - q).reduce((a, b) => Math.abs(b) < Math.abs(a) ? b : a); cx += clamp(off, -1.2, 1.2);
       // Seit 09.12.2026: Bewertet wird, was man im Standbild sieht. Zuerst zählt, wie viele
       // Verteidiger in der Lücke stehen (das zeigt die Gap-Anzeige), danach wie nah die übrigen sind.
-      const ol = A.filter(a => isBlocker(a, dg)).map(a => sPos(a, th));
-      const held = a => { const q = defPre(a, th); return ol.some(o => Math.abs(q[0] - o[0]) < 1.3 && q[1] < o[1] + 0.9 && q[1] > o[1] - 3); };
+      const held = heldAt(S, th), leads = leadPairs(S, th, held), out2 = {}; leads.forEach(([b, d]) => { out2[d] = b; });
+      // aim: Wie gut passt die Lücke zum gezeichneten Weg? Zählt nur, wenn die Lücken sonst gleich gut sind
       const lanes = [['L', cx - 5], ['M', cx], ['R', cx + 5]].map(([id, x]) => {
         let crowd = 0;
-        defs.forEach(a => { const q = defPre(a, th + 0.15); crowd += Math.exp(-((q[0] - x) ** 2 + (q[1] - 1.5) ** 2) / 10); });
+        defs.forEach(a => { if (out2[a.id]) return; const q = defPre(a, th + 0.15); crowd += Math.exp(-((q[0] - x) ** 2 + (q[1] - 1.5) ** 2) / 10); });
         const inLane = defs.filter(a => { const q = defPre(a, th); return Math.abs(q[0] - x) < 2.5 && q[1] > -1.5 && q[1] < 5.6; });
         // Wer schon am Blocker hängt, ist „zu“ (wird nicht gezählt); gezählt werden die freien Verteidiger
-        const defIds = inLane.filter(a => !held(a)).map(a => a.id), heldIds = inLane.filter(held).map(a => a.id);
-        return { id, name: LANE_NAMES[id], x, crowd, defIds, heldIds, nDef: defIds.length };
+        const defIds = inLane.filter(a => !held(a) && !out2[a.id]).map(a => a.id), heldIds = inLane.filter(a => held(a) || out2[a.id]).map(a => a.id);
+        return { id, name: LANE_NAMES[id], x, crowd, defIds, heldIds, nDef: defIds.length, aim: Math.max(0, 1 - Math.abs(aimX - x) / 5) };
       });
-      const sc = l => 1 / (0.3 + l.nDef + 0.06 * l.crowd);
+      const sc = l => 1 / (0.3 + l.nDef + 0.06 * l.crowd - 0.1 * l.aim);
       const mx = Math.max(...lanes.map(sc));
-      lanes.forEach(l => { l.open = sc(l) / mx; l.clear = 1 / (1 + 0.8 * l.nDef); });
-      return { kind: 'run', tDec: th, opts: lanes, best: lanes.reduce((b, l) => l.open > b.open ? l : b).id };
+      // clear bestimmt die Yards: freie Verteidiger in der Lücke zählen am meisten, dazu etwas, ob die eigenen Blocker dort sind
+      lanes.forEach(l => { l.open = sc(l) / mx; l.clear = (0.85 + 0.15 * l.aim) / (1 + 0.8 * l.nDef); });
+      return { kind: 'run', tDec: th, opts: lanes, leads, best: lanes.reduce((b, l) => l.open > b.open ? l : b).id };
     }
     const tp = pass.t;
     const Pq = sPos(byId.QB, tp);
@@ -382,7 +412,7 @@
 
   function buildSim(oKey, dKey, dec, yl, opts) {
     opts = opts || {};
-    const { O, dg, A, byId, sPos, defPre, pk, hand, pass } = setup(oKey, dKey, opts.seed);
+    const S = setup(oKey, dKey, opts.seed), { O, dg, A, byId, sPos, defPre, pk, hand, pass } = S;
     // Geplante Wege der Angreifer (ohne Line und QB) für die Routen-Anzeige
     const routes = [], fake = (dg.ball || []).some(b => b[0] === 'fake');
     A.forEach(a => {
@@ -401,7 +431,7 @@
     const toGoal = 100 - yl;
     const R = { yards: 0, label: '', td: false, turnover: false, safety: false, type: dec.type, labelAt: 0, pc: dec.pc, why: dec.why, routes, play: O.name, tRoutes: pass ? pass.t + 0.6 : hand ? hand[2] + 1.2 : 2 };
 
-    let cM = null, tCM = 0;
+    let way = null; // Weg des Ballträgers: [[Punkt, Zeit], …]
     let carrier = null, cS = null, cE = null, tC0 = 0, tC1 = 0, tReact = 1e9, noTackle = false;
     let sacker = null, tSack = 0, Q = null, picker = null, tf = 0, tp = 0, C = null, Pq = null, endT = 0, fumbleRec = null;
 
@@ -416,11 +446,14 @@
       const endD = R.td ? toGoal + 3 : y;
       const last = carrier.tr.last;
       let ex = clamp(P[0] + (last[0] - P[0]) * 0.8 + (Math.random() - 0.5) * 3, 3, 50);
-      if (opts.lane != null) { ex = clamp(opts.lane + (Math.random() - 0.5) * 2.5, 3, 50); if (endD > 1.2) cM = [opts.lane, 1]; }
+      // Geht der Run in die Lücke, für die er gezeichnet ist, folgt er dem Pfeil. Sonst direkt durch die Mitte der gewählten Lücke
+      const plan = runPlan(carrier, th), aimed = opts.lane != null && Math.abs(plan[plan.length - 1][0] - opts.lane) < 2.5;
+      let mid = [];
+      if (opts.lane != null) { const x = aimed ? plan[plan.length - 1][0] : opts.lane; ex = clamp(x + (Math.random() - 0.5) * 2.5, 3, 50); if (endD > 2) mid = aimed ? plan : [[opts.lane, 1]]; else if (endD > -1 && aimed) mid = plan.filter(p => p[1] < endD - 1); }
       cS = P; cE = [ex, endD]; tC0 = th;
-      tCM = cM ? th + dist(cS, cM) / 6.3 : 0;
-      tC1 = (cM ? tCM + dist(cM, cE) / 6.3 : th + dist(cS, cE) / 6.3);
-      tC1 = Math.max(tC1, th + 0.7);
+      let tw = th; way = [[cS, th]]; const v = aimed ? 6.8 : 6.3;
+      mid.concat([cE]).forEach(p => { tw += dist(way[way.length - 1][0], p) / v; way.push([p, tw]); });
+      tC1 = tw; if (tC1 < th + 0.7) { const f = 0.7 / Math.max(0.01, tC1 - th); way.forEach(q => { q[1] = th + (q[1] - th) * f; }); tC1 = th + 0.7; }
       tReact = th + 0.25; noTackle = R.td;
       R.yards = y;
       if (dec.type === 'fumble') { R.turnover = true; R.label = 'FUMBLE!'; }
@@ -464,34 +497,56 @@
     if (C) A.forEach(a => { if (a.side === 'def' && breaksOnBall(a)) onBall[a.id] = dist(defPre(a, tp + BREAK_T), C) - breakV(a) * (tf - tp - BREAK_T) < dist(defPre(a, tf), C); });
     const posAt = (a, t) => onBall[a.id] && t > tp + BREAK_T ? chase(defPre(a, tp + BREAK_T), C, breakV(a), 1.0, t - tp - BREAK_T) : defPre(a, t);
 
+    // Vorblocker (wie in readOptions) halten ihren Verteidiger, außer der Run wird an der Line gestoppt
+    const th0 = hand ? hand[2] : 0.7, leadOf = {}, manOf = {}, sideOf = {};
+    if (O.kind === 'run' && dec.yards >= 2) leadPairs(S, th0, heldAt(S, th0)).forEach(([b, d]) => {
+      leadOf[d] = b; manOf[b] = d;
+      const q = defPre(byId[d], th0), k = way.findIndex(p => p[0][1] >= q[1]), i = k < 1 ? (k < 0 ? way.length - 1 : 1) : k, p0 = way[i - 1][0], p1 = way[i][0];
+      const x = p0[0] + (p1[0] - p0[0]) * clamp((q[1] - p0[1]) / ((p1[1] - p0[1]) || 1), 0, 1); sideOf[d] = q[0] >= x ? 1 : -1; // weg vom Laufweg
+    });
+
     // Niemand sprintet mit 25 Yards/s zum Tackle: Der Lauf dauert mindestens so lange, wie der nächste Verteidiger braucht
     if (carrier && !noTackle) {
-      const near = Math.min(...A.filter(a => a.side === 'def').map(a => dist(posAt(a, tReact), cE)));
+      const near = Math.min(...A.filter(a => a.side === 'def' && !leadOf[a.id]).map(a => dist(posAt(a, tReact), cE)));
       const add = clamp(tReact + near / 8.5 - tC1, 0, 1.2);
-      if (cM) tCM += add * (tCM - tC0) / (tC1 - tC0);
+      if (way) way.forEach(q => { q[1] = tC0 + (q[1] - tC0) * (tC1 - tC0 + add) / (tC1 - tC0); });
       tC1 += add; endT += add; R.labelAt += add;
     }
 
     // ---------- Frames ----------
     const dt = 1 / 30, frames = [];
     const blockers = A.filter(a => isBlocker(a, dg));
-    let prev = null, tackler = null, tackS = null, pickS = null, pickE = null, sackS = null;
+    let prev = null, tackler = null, tackS = null, pickS = null, pickE = null, sackS = null, wrOf = null, wrMan = {};
     const nT = Math.ceil((endT + 0.6) / dt);
     for (let i = 0; i <= nT; i++) {
       const t = i * dt, P = {};
       // Offense
       A.forEach(a => {
         if (a.side !== 'off') return;
-        if (carrier && a === carrier && t >= tC0) P[a.id] = cM ? (t < tCM ? lerp(cS, cM, clamp((t - tC0) / (tCM - tC0), 0, 1)) : lerp(cM, cE, clamp((t - tCM) / (tC1 - tCM), 0, 1))) : lerp(cS, cE, clamp((t - tC0) / (tC1 - tC0), 0, 1));
+        if (carrier && a === carrier && t >= tC0) {
+          let k = 1; while (way && k < way.length - 1 && t > way[k][1]) k++;
+          const [p0, t0] = way ? way[k - 1] : [cS, tC0], [p1, t1] = way ? way[k] : [cE, tC1];
+          P[a.id] = lerp(p0, p1, clamp((t - t0) / (t1 - t0 || 1), 0, 1));
+        }
         else if (Q && a.id === 'QB' && t >= tSack) P[a.id] = Q;
         else if (picker && t > tf + 0.35 && prev) P[a.id] = chase(prev[a.id], prev[picker.id], SPEED[a.lab] * 0.8, 1.0, dt);
+        else if (manOf[a.id] && prev && t > th0 && (t > a.tr.end || dist(prev[a.id], prev[manOf[a.id]]) < 4)) P[a.id] = chase(prev[a.id], prev[manOf[a.id]], (dg.paths[a.id].speed || SPEED[a.lab]), 1.1, dt); // auf den eigenen Mann zu
         else P[a.id] = sPos(a, t);
       });
-      // Defense
+      // Bei Runs blocken die Receiver den nächsten Verteidiger: Sie bleiben zwischen ihm und dem Ball
       const cPos = carrier && t >= tC0 ? P[carrier.id] : null;
+      if (O.kind === 'run' && prev && t >= tReact) {
+        if (!wrOf) {
+          wrOf = {}; const near = [];
+          A.filter(b => b.lab === 'WR' && dg.paths[b.id] && dg.paths[b.id].block).forEach(b => A.forEach(a => { if (a.side === 'def' && !leadOf[a.id]) { const d = dist(prev[a.id], prev[b.id]); if (d < 3.5) near.push([d, b.id, a.id]); } }));
+          near.sort((m, n) => m[0] - n[0]).forEach(([, b, a]) => { if (!wrMan[b] && !wrOf[a]) { wrMan[b] = a; wrOf[a] = b; } });
+        }
+        Object.keys(wrMan).forEach(b => { const q = prev[wrMan[b]]; if (tackler && tackler.id === wrMan[b]) return; const d = dist(q, cPos) || 1; P[b] = chase(prev[b], [q[0] + (cPos[0] - q[0]) / d * 1.1, q[1] + (cPos[1] - q[1]) / d * 1.1], SPEED.WR * 0.7, 0, dt); });
+      }
+      // Defense
       if (carrier && !tackler && !noTackle && t >= tReact) {
         let best = null, bd = 1e9;
-        A.forEach(a => { if (a.side === 'def') { const d = dist(prev ? prev[a.id] : a.start, cE); if (d < bd) { bd = d; best = a; } } });
+        A.forEach(a => { if (a.side === 'def' && !leadOf[a.id]) { const d = dist(prev ? prev[a.id] : a.start, cE); if (d < bd) { bd = d; best = a; } } });
         tackler = best; tackS = prev ? prev[best.id] : best.start;
       }
       A.forEach(a => {
@@ -505,8 +560,12 @@
         } else if (tackler && a === tackler) {
           const tgt = [cE[0] + 0.3, cE[1] + 0.7];
           P[a.id] = lerp(tackS, tgt, clamp((t - tReact) / (tC1 - tReact), 0, 1));
+        } else if (leadOf[a.id] && prev && t > th0 && dist(prev[a.id], P[leadOf[a.id]]) < 4) {
+          // Hängt am Vorblocker: läuft auf ihn auf (wer schon an der Line steht, bleibt fast stehen) und wird dann zur Seite geschoben
+          const q = P[leadOf[a.id]], s = sideOf[a.id], o = prev[a.id];
+          P[a.id] = dist(o, q) < 1.5 ? [o[0] + s * 1.3 * dt, o[1] + 0.2 * dt] : chase(o, [q[0] + s, q[1] + 0.7], a.start[1] < 2 ? 1.8 : SPEED[a.lab] * 0.7, 0.2, dt);
         } else if (t >= tReact && prev && cPos) {
-          P[a.id] = chase(prev[a.id], cPos, SPEED[a.lab] * 0.9, 1.3, dt);
+          P[a.id] = chase(prev[a.id], cPos, SPEED[a.lab] * (wrOf && wrOf[a.id] ? 0.25 : 0.9), 1.3, dt);
         } else if (onBall[a.id] && t >= tp + BREAK_T && t < tf + 0.2 && prev) {
           P[a.id] = chase(prev[a.id], C, breakV(a), 1.0, dt);
         } else if (dec.type === 'inc' && t >= tf - 0.2 && prev) {
@@ -813,8 +872,10 @@
           const y0 = sy(o.x - 2.5), y1 = sy(o.x + 2.5), col = ctx.gapHint ? GAP_COL(o) : '#ffffff';
           g.globalAlpha = 0.3; g.fillStyle = col; g.fillRect(x0, y0, x1 - x0, y1 - y0);
           g.globalAlpha = 0.9; for (let x = x0; x < x1; x += 4) { g.fillRect(x, y0, 2, 1); g.fillRect(x, y1 - 1, 2, 1); }
-          g.globalAlpha = 1; (o.defIds || []).forEach(id => { ringIds[id] = 1; });
+          g.globalAlpha = 1; (o.defIds || []).forEach(id => { ringIds[id] = '#ff3b3b'; });
         });
+        // Gelb: Diesen Verteidiger nimmt gleich der Vorblocker, er zählt nicht mit
+        (ctx.gaps.leads || []).forEach(([b, d]) => { ringIds[d] = '#ffd84d'; dots(g, [sx(yl + fr.P[b][1]), sy(fr.P[b][0]) - 6], [sx(yl + fr.P[d][1]), sy(fr.P[d][0]) - 6]); });
       }
       // Spieler
       const prev = sim.frames[Math.max(0, fi - 2)];
@@ -826,7 +887,7 @@
         const x = sx(yl + p[1]), y = sy(p[0]);
         if (x < -12 || x > PW + 12) return;
         g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x - 6, y - 1, 12, 2); g.fillRect(x - 4, y - 2, 8, 4);
-        if (ringIds[a.id]) { g.fillStyle = '#ff3b3b'; g.fillRect(x - 7, y - 3, 14, 1); g.fillRect(x - 7, y + 2, 14, 1); g.fillRect(x - 8, y - 2, 1, 4); g.fillRect(x + 7, y - 2, 1, 4); }
+        if (ringIds[a.id]) { g.fillStyle = ringIds[a.id]; g.fillRect(x - 7, y - 3, 14, 1); g.fillRect(x - 7, y + 2, 14, 1); g.fillRect(x - 8, y - 2, 1, 4); g.fillRect(x + 7, y - 2, 1, 4); }
         const hasBall = fr.ball.held === a.id && fi > 7;
         g.drawImage(spriteCanvas(a.side === 'off' ? ctx.offTeam : ctx.defTeam, a.side, frame, facing < 0, hasBall), x - 7, y - 22);
       });
@@ -936,6 +997,8 @@
       y++; if (e < 0) e += 2 * y + 1; else { x--; e += 2 * (y - x) + 1; }
     }
   }
+  // Gepunktete Linie vom Vorblocker zu seinem Verteidiger
+  function dots(g, a, b) { const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3)); g.fillStyle = '#ffd84d'; for (let i = 1; i < n; i++) g.fillRect(Math.round(a[0] + (b[0] - a[0]) * i / n), Math.round(a[1] + (b[1] - a[1]) * i / n), 2, 1); }
   const GAP_COL = o => o.open >= 0.9 ? '#2ee66b' : o.open >= 0.55 ? '#ffd84d' : '#ff4d4d';
   const ease = s => s * s * (3 - 2 * s);
   // Kamera-Gewicht im Read-Moment (nur von der Spielzeit abhängig, dadurch auch im Standbild korrekt).
@@ -1064,7 +1127,9 @@
     function gapRings(ctx, fr, a, big) {
       if (a < 0.5) return;
       const r = big ? 8 : 6;
-      ctx.gaps.opts.forEach(o => (o.defIds || []).forEach(id => { const p = fr.P[id]; if (p) { pixCircle(g, X(p[0]), Y(p[1]), r, '#1a0505'); pixCircle(g, X(p[0]), Y(p[1]), r - 1, '#ff3b3b'); } }));
+      const ring = (id, col) => { const p = fr.P[id]; if (p) { pixCircle(g, X(p[0]), Y(p[1]), r, '#1a0505'); pixCircle(g, X(p[0]), Y(p[1]), r - 1, col); } };
+      ctx.gaps.opts.forEach(o => (o.defIds || []).forEach(id => ring(id, '#ff3b3b')));
+      (ctx.gaps.leads || []).forEach(([b, d]) => { dots(g, [X(fr.P[b][0]), Y(fr.P[b][1])], [X(fr.P[d][0]), Y(fr.P[d][1])]); ring(d, '#ffd84d'); }); // gelb: den nimmt gleich der Vorblocker
     }
     function draw(sim, fi, ctx) {
       fit();
@@ -1213,14 +1278,15 @@
         const col = ctx.gapHint ? GAP_COL(o) : '#ffffff', x0 = o.x - 2.4, x1 = o.x + 2.4;
         g.globalAlpha = 0.28; quad([[x0, -0.6], [x1, -0.6], [x1, 5.6], [x0, 5.6]], col);
         g.globalAlpha = 0.9; line(x0, -0.6, x0, 5.6, col); line(x1, -0.6, x1, 5.6, col); line(x0, 5.6, x1, 5.6, col); g.globalAlpha = 1;
-        (o.defIds || []).forEach(id => { ringIds[id] = 1; });
+        (o.defIds || []).forEach(id => { ringIds[id] = '#ff3b3b'; });
       });
+      if (ctx.gaps) (ctx.gaps.leads || []).forEach(([b, d]) => { ringIds[d] = '#ffd84d'; const p = P(fr.P[b][0], fr.P[b][1], 0.6), q = P(fr.P[d][0], fr.P[d][1], 0.6); if (p && q) dots(g, p, q); });
       // Spieler (hinten zuerst)
       const prev = sim.frames[Math.max(0, fi - 2)];
       const list = sim.actors.map(a => ({ a, p: fr.P[a.id] })).sort((m, n) => n.p[1] - m.p[1]);
       list.forEach(({ a, p }) => {
         const s = P(p[0], p[1], 0); if (!s || s[2] < 1.2) return;
-        if (ringIds[a.id]) { g.strokeStyle = '#ff3b3b'; g.lineWidth = 2; g.beginPath(); g.ellipse(s[0], s[1], s[2] * 1.05, s[2] * 0.34, 0, 0, Math.PI * 2); g.stroke(); }
+        if (ringIds[a.id]) { g.strokeStyle = ringIds[a.id]; g.lineWidth = 2; g.beginPath(); g.ellipse(s[0], s[1], s[2] * 1.05, s[2] * 0.34, 0, 0, Math.PI * 2); g.stroke(); }
         const sh = 2.2 * s[2], sw = sh * 14 / 22; if (s[0] < -sw || s[0] > W + sw) return;
         const q = prev.P[a.id], moving = Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.04, frame = moving ? 1 + (Math.floor(fi / 4) % 2) : 0;
         const sp = spriteCanvas(a.side === 'off' ? ctx.offTeam : ctx.defTeam, a.side, frame, p[0] < q[0] - 0.03, fr.ball.held === a.id && fi > 7);
@@ -1257,5 +1323,6 @@
     return Object.assign({}, s, { frames: [s.frames[0]], routes: null, play: null });
   }
 
-  window.FDSIM = { OPLAYS, DCALLS, buildSim, staticSim, readOptions, PixelView, TopView, EgoView, extendModel, formOf, FORM_TXT, baseOf, PB };
+  // defense, diagOf, freeY: auch für die Skizzen im Lernbereich (app.js)
+  window.FDSIM = { OPLAYS, DCALLS, buildSim, staticSim, readOptions, defense, diagOf, freeY, PixelView, TopView, EgoView, extendModel, formOf, FORM_TXT, baseOf, PB };
 })();

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fd.css?v=20261222b">
+<link rel="stylesheet" href="fd.css?v=20261222c">
 <script>
   try { var t = localStorage.getItem('mfhfb:theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
@@ -46,7 +46,6 @@
     <section class="fd-board">
       <div class="fd-board-wrap">
         <svg id="field" viewBox="0 0 53.3 36" role="img" aria-label="Footballfeld mit Spielern als Kreise"></svg>
-        <div class="fd-caption" id="caption" aria-live="polite"></div>
         <div class="fd-controls" id="controls">
           <button class="fd-btn" type="button" id="restartBtn" title="Von vorne abspielen">↺</button>
           <button class="fd-btn fd-play" type="button" id="playBtn" title="Abspielen / Pause (Leertaste)">▶</button>
@@ -58,6 +57,8 @@
           </div>
           <button class="fd-btn fd-toggle on" type="button" id="linesBtn" title="Laufwege ein-/ausblenden">Linien</button>
         </div>
+        <div class="fd-vs" id="vs" hidden></div>
+        <div class="fd-caption" id="caption" aria-live="polite"></div>
       </div>
       <ul class="fd-legend">
         <li><svg viewBox="-1.2 -1.2 2.4 2.4"><circle r="1" class="lg-off"/></svg> Offense</li>
@@ -87,15 +88,38 @@
   <a href="https://africa.espn.com/nfl/story/_/id/46954766/chicago-bears-caleb-williams-fewer-sacks" target="_blank" rel="noopener">ESPN</a>,
   <a href="https://www.rotoballer.com/?p=1994638" target="_blank" rel="noopener">RotoBaller</a>,
   <a href="https://chicago.suntimes.com/bears/2026/10/23/bears-lose-te-cole-kmet-for-the-season-with-knee-injury" target="_blank" rel="noopener">Chicago Sun-Times (Kmet)</a>
-  und der Thanksgiving-Vorschau von Jon Gruden (als „laut Jon Gruden" markiert).</p>
+  und der Thanksgiving-Vorschau von Jon Gruden (als „laut Jon Gruden“ markiert).</p>
+  <details class="fd-src"><summary>Quellen zu „Aus der NFL“ bei Passkonzepten und Coverages (Stand Dezember 2026)</summary>
+  <p>Coverages: <a href="https://www.nfl.com/_amp/the-coverage-that-turned-the-seahawks-into-super-bowl-winners-and-is-taking-the-nfl-by-storm" target="_blank" rel="noopener">NFL.com (Cover 4)</a>,
+  <a href="https://www.matchquarters.com/p/fangio-cover-9-eagles-two-high-disguise" target="_blank" rel="noopener">MatchQuarters (Cover 3, Disguise)</a>,
+  <a href="https://fftoday.com/articles/orth/25_cover_beaters.html" target="_blank" rel="noopener">FFToday (Cover 3)</a>,
+  <a href="https://www.pff.com/news/nfl-highest-graded-quarterback-against-every-coverage-scheme" target="_blank" rel="noopener">PFF (Cover 0)</a>,
+  <a href="https://theanalyst.com/articles/nfl-blitz-rate-minnesota-vikings-brian-flores" target="_blank" rel="noopener">The Analyst (Vikings)</a>,
+  <a href="https://nfl.com/100/originals/100-greatest/game-changers-60" target="_blank" rel="noopener">NFL.com (Dick LeBeau)</a>,
+  <a href="https://en.wikipedia.org/wiki/Zone_blitz" target="_blank" rel="noopener">Wikipedia (Zone Blitz)</a>,
+  <a href="https://en.wikipedia.org/wiki/Legion_of_Boom_(Seattle_Seahawks)" target="_blank" rel="noopener">Wikipedia (Legion of Boom)</a>,
+  <a href="https://en.wikipedia.org/wiki/Seattle_Cover_3_defense" target="_blank" rel="noopener">Wikipedia (Seattle Cover 3)</a></p>
+  <p>Plays: <a href="https://weeklyspiral.com/2021/02/01/stick-concept" target="_blank" rel="noopener">Weekly Spiral (Stick)</a>,
+  <a href="https://scoutingacademy.com/itp-glossary-mesh-concept/" target="_blank" rel="noopener">Scouting Academy (Mesh)</a>,
+  <a href="https://steelersdepot.com/2015/12/steelers-film-room-smash-concept" target="_blank" rel="noopener">Steelers Depot (Smash)</a>,
+  <a href="https://www.footballnationusa.com/post/flood-concept-football-three-level-stretch" target="_blank" rel="noopener">Football Nation (Flood)</a>,
+  <a href="https://youthfootballonline.com/4-verticals-passing-concept" target="_blank" rel="noopener">Youth Football Online (Four Verts)</a>,
+  <a href="https://www.matchquarters.com/p/return-box-safety-jaquan-brisker-bears" target="_blank" rel="noopener">MatchQuarters (schwere Formationen)</a>,
+  <a href="https://en.wikipedia.org/wiki/Draw_play" target="_blank" rel="noopener">Wikipedia (Draw)</a>,
+  <a href="https://firstdown.playbooktech.com/coaches-community/49ers-creative-toss-crack-sweep-vs-rams" target="_blank" rel="noopener">FirstDown PlayBook (Toss der 49ers)</a></p>
+  </details>
   <p class="fd-footnav"><a class="fd-btn" href="../">← MFHFB HQ</a> <button class="fd-btn" type="button" data-theme-btn>🌓 Hell/Dunkel</button></p>
 </footer>
 
 <div class="fd-tip" id="tip" role="tooltip" hidden></div>
 <div class="fd-toast" id="toast" hidden></div>
 
-<script src="theme.js?v=20261222b"></script>
-<script src="tree.js?v=20261222b"></script>
-<script src="app.js?v=20261222b"></script>
+<script src="theme.js?v=20261222c"></script>
+<script src="tree.js?v=20261222c"></script>
+<script src="playbook.js?v=20261222c"></script>
+<script src="sim.js?v=20261222c"></script>
+<script src="model.js?v=20261222c"></script>
+<script src="lernen.js?v=20261222c"></script>
+<script src="app.js?v=20261222c"></script>
 </body>
 </html>

@@ -5,25 +5,27 @@
 // ---------- Formationen ----------
 const FD_OL = { LT: [22.65, -0.9, 'T'], LG: [24.65, -0.9, 'G'], C: [26.65, -0.8, 'C'], RG: [28.65, -0.9, 'G'], RT: [30.65, -0.9, 'T'] };
 Object.assign(FD_OFF, {
-  // 11 Personnel, Trips rechts: drei WR auf der rechten Seite
+  // Immer genau elf Mann, davon mindestens sieben an der Line (d ≥ −1), sonst wäre die Formation verboten.
+  // Prüfen: node sports/nfl/scripts/check-first-down.js
+  // 11 Personnel, Trips rechts: TE und zwei WR auf der rechten Seite, X allein links
   trips: Object.assign({}, FD_OL, {
-    TE: [20.6, -1.0, 'TE'], QB: [26.65, -5, 'QB'], HB: [28.8, -5, 'HB'],
-    X: [4.5, -0.8, 'WR'], SL: [35.5, -1.5, 'WR'], SL2: [41.5, -1.5, 'WR'], Z: [48, -0.8, 'WR'],
+    TE: [35.5, -1.5, 'TE'], QB: [26.65, -5, 'QB'], HB: [28.8, -5, 'HB'],
+    X: [4.5, -0.8, 'WR'], SL: [41.5, -1.5, 'WR'], Z: [48, -0.8, 'WR'],
   }),
-  // 11 Personnel, Bunch rechts: drei WR eng im Dreieck
+  // 11 Personnel, Bunch rechts: drei WR eng im Dreieck, der TE links an der Line
   bunch: Object.assign({}, FD_OL, {
     TE: [20.6, -1.0, 'TE'], QB: [26.65, -5, 'QB'], HB: [24.6, -5, 'HB'],
-    X: [4.5, -0.8, 'WR'], Z: [40.5, -0.8, 'WR'], SL: [42.2, -2.3, 'WR'], SL2: [38.8, -2.3, 'WR'],
+    Z: [40.5, -0.8, 'WR'], SL: [42.2, -2.3, 'WR'], SL2: [38.8, -2.3, 'WR'],
   }),
   // 13 Personnel: 1 RB, 3 TE, 1 WR, QB unter dem Center
   h13: Object.assign({}, FD_OL, {
     TE: [32.8, -1.0, 'TE'], TE2: [20.5, -1.0, 'TE'], TE3: [35.2, -2.3, 'TE'], QB: [26.65, -1.6, 'QB'], HB: [26.65, -6.5, 'HB'],
-    X: [6, -0.8, 'WR'],
+    X: [6, -1.6, 'WR'],
   }),
   // 20 Personnel: 2 RB nebeneinander in der Shotgun, 3 WR, kein TE
   p20: Object.assign({}, FD_OL, {
     QB: [26.65, -5, 'QB'], HB: [24.3, -5.2, 'HB'], H: [29.0, -5.2, 'FB'],
-    X: [4.5, -0.8, 'WR'], SL: [13, -1.5, 'WR'], Z: [47.5, -1.5, 'WR'],
+    X: [4.5, -0.8, 'WR'], SL: [13, -1.5, 'WR'], Z: [47.5, -0.8, 'WR'],
   }),
 });
 
@@ -38,7 +40,7 @@ const OL_PA = { LT: blk([[0.9, 0.8]]), LG: blk([[0.9, 0.9]]), C: blk([[0.8, 0.9]
 const FD_PLAYBOOK = {
   plays: {
     verts: {
-      kind: 'pass', show: 'c3', fit: 'stark gegen Cover 3 und Cover 0', name: 'Four Verts', short: 'Vier Receiver laufen tief · 11 Personnel', icon: '🚀', node: 'o-pass-deep', base: 'deep', air: 20,
+      kind: 'pass', show: 'c3', fit: 'stark gegen Cover 3 und Cover 0', name: 'Four Verts', short: 'Vier Receiver laufen tief · 11 Personnel', icon: '🚀', node: 'o-pass-verts', base: 'deep', air: 20,
       vs: { press: 0.10, c0: 0.14, man: 0.05, box: 0.05, blitz: 0.04, c3: 0.05, c2: -0.06, c4: -0.10 },
       diagram: {
         off: 'gun11', paths: Object.assign({}, OL_PRO, {
@@ -49,7 +51,7 @@ const FD_PLAYBOOK = {
       },
     },
     smash: {
-      kind: 'pass', show: 'c2', fit: 'stark gegen Cover 2', name: 'Smash', short: 'Hitch kurz + Corner dahinter · 11 Personnel', icon: '🎯', node: 'o-pass-mid', base: 'mid', air: 10,
+      kind: 'pass', show: 'c2', fit: 'stark gegen Cover 2', name: 'Smash', short: 'Hitch kurz + Corner dahinter · 11 Personnel', icon: '🎯', node: 'o-pass-smash', base: 'mid', air: 10,
       vs: { c2: 0.10, c4: 0.04, c3: 0.02, man: -0.04, press: -0.06 },
       diagram: {
         off: 'gun11', paths: Object.assign({}, OL_PRO, {
@@ -60,41 +62,41 @@ const FD_PLAYBOOK = {
       },
     },
     mesh: {
-      kind: 'pass', show: 'man', fit: 'stark gegen Man und Press', name: 'Mesh aus Bunch', short: 'Zwei Crosser kreuzen sich · Bunch rechts', icon: '✖️', node: 'o-pass-quick', base: 'mid', air: 6,
+      kind: 'pass', show: 'man', fit: 'stark gegen Man und Press', name: 'Mesh aus Bunch', short: 'Zwei Crosser kreuzen sich · Bunch rechts', icon: '✖️', node: 'o-pass-mesh', base: 'mid', air: 6,
       vs: { man: 0.09, press: 0.11, blitz: 0.05, c0: 0.06, c2: -0.02, fire: -0.03 },
       diagram: {
         off: 'bunch', paths: Object.assign({}, OL_PRO, {
           QB: { path: [[0, -2.2]] }, HB: blk([[1.4, 0.6]]),
           Z: { path: [[0, 10], [5, 16]] }, SL: { path: [[4, 1.8], [9, 2.8]] }, SL2: { path: [[-2, 5.5], [-20, 7]] },
-          TE: { path: [[2, 3.6], [18, 4.6]] }, X: { path: [[0, 11], [11, 11]] },
+          TE: { path: [[2, 3.6], [18, 4.6]] },
         }),
         ball: [['pass', 'SL2', 2.0, 0.6]],
       },
     },
     flood: {
-      kind: 'pass', show: 'c3', fit: 'stark gegen Cover 3 und Cover 2', name: 'Flood aus Trips', short: 'Drei Etagen auf einer Seite · Trips rechts', icon: '🌊', node: 'o-pass-mid', base: 'mid', air: 13,
+      kind: 'pass', show: 'c3', fit: 'stark gegen Cover 3 und Cover 2', name: 'Flood aus Trips', short: 'Drei Etagen auf einer Seite · Trips rechts', icon: '🌊', node: 'o-pass-flood', base: 'mid', air: 13,
       vs: { c3: 0.09, fire: 0.06, c4: 0.03, man: -0.03, press: -0.04 },
       diagram: {
         off: 'trips', paths: Object.assign({}, OL_PRO, {
-          QB: { path: [[0, -2.8]] }, HB: blk([[-1.4, 0.6]]), TE: blk([[0, -1.2]]),
-          Z: { path: [[0, 24]] }, SL2: { path: [[0, 10], [6, 14]] }, SL: { path: [[3, 1.8], [9, 4]] }, X: { path: [[0, 12], [11, 12]] },
+          QB: { path: [[0, -2.8]] }, HB: blk([[-1.4, 0.6]]),
+          Z: { path: [[0, 24]] }, SL: { path: [[0, 10], [6, 14]] }, TE: { path: [[3, 1.8], [9, 4]] }, X: { path: [[0, 12], [11, 12]] },
         }),
-        ball: [['pass', 'SL2', 2.3, 0.8]],
+        ball: [['pass', 'SL', 2.3, 0.8]],
       },
     },
     stick: {
-      kind: 'pass', show: 'c3', fit: 'schnell weg: gegen Blitz und tiefe Zonen', name: 'Stick aus Trips', short: 'Schneller Hitch + Flat · Trips rechts', icon: '📍', node: 'o-pass-quick', base: 'quick', air: 6,
+      kind: 'pass', show: 'c3', fit: 'schnell weg: gegen Blitz und tiefe Zonen', name: 'Stick aus Trips', short: 'Schneller Hitch + Flat · Trips rechts', icon: '📍', node: 'o-pass-stick', base: 'quick', air: 6,
       vs: { c3: 0.06, c2: 0.03, c4: 0.04, box: 0.02, press: -0.05 },
       diagram: {
         off: 'trips', paths: Object.assign({}, OL_PRO, {
-          QB: { path: [[0, -1.5]] }, HB: blk([[-1.4, 0.6]]), TE: blk([[0, -1.2]]),
-          Z: { path: [[0, 22]] }, SL: { path: [[0, 7.5], [1.2, 6.8]] }, SL2: { path: [[2, 2], [7, 4]] }, X: { path: [[0.8, 3], [7, 8]] },
+          QB: { path: [[0, -1.5]] }, HB: blk([[-1.4, 0.6]]),
+          Z: { path: [[0, 22]] }, TE: { path: [[0, 7.5], [1.2, 6.8]] }, SL: { path: [[2, 2], [7, 4]] }, X: { path: [[0.8, 3], [7, 8]] },
         }),
-        ball: [['pass', 'SL', 1.4, 0.45]],
+        ball: [['pass', 'TE', 1.4, 0.45]],
       },
     },
     pa13: {
-      kind: 'pass', show: 'box', fit: 'stark gegen 8 in der Box', name: 'Play-Action Shot (13)', short: 'Run-Fake, tiefer Post · 3 TE', icon: '🎭', node: 'o-pass-pa', base: 'pa', air: 18,
+      kind: 'pass', show: 'box', fit: 'stark gegen 8 in der Box', name: 'Play-Action Shot (13)', short: 'Run-Fake, tiefer Post · 3 TE', icon: '🎭', node: 'o-pass-pa13', base: 'pa', air: 18,
       vs: { box: 0.08, c0: 0.08, press: 0.05, man: 0.03, c2: -0.05, c4: -0.06 },
       diagram: {
         off: 'h13', paths: Object.assign({}, OL_PA, {
@@ -117,8 +119,8 @@ const FD_PLAYBOOK = {
       },
     },
     toss20: {
-      kind: 'run', show: 'man', fit: 'stark gegen Man und Press', name: 'Toss (20)', short: 'Ball schnell nach außen, 2. RB blockt vorneweg', icon: '🌪️', node: 'o-run-oz', base: 'oz',
-      vs: { box: 0.6, man: 1.1, press: 1.2, c3: 0.2, c2: -0.2, fire: -0.4 },
+      kind: 'run', show: 'man', fit: 'stark gegen Man und Press', name: 'Toss (20)', short: 'Ball schnell nach außen, 2. RB blockt vorneweg', icon: '🌪️', node: 'o-run-toss', base: 'oz',
+      vs: { box: 0.6, man: 0.4, press: 0.5, c3: 0.2, c2: -0.2, fire: -0.4 },
       diagram: {
         off: 'p20', paths: Object.assign({}, OL_RUN_R(2.6, 0.6), {
           QB: { path: [[0.5, -0.3]] }, H: { block: true, delay: 0.1, path: [[4.5, 2], [11, 5]] }, HB: { delay: 0.15, path: [[4.5, 0], [12.5, 3], [14, 10]] },
@@ -128,7 +130,7 @@ const FD_PLAYBOOK = {
       },
     },
     draw: {
-      kind: 'run', show: 'blitz', fit: 'stark gegen den Blitz', name: 'Draw', short: 'Pass-Fake, dann doch ein Run · 11 Personnel', icon: '🪤', node: 'o-run-iz', base: 'iz',
+      kind: 'run', show: 'blitz', fit: 'stark gegen den Blitz', name: 'Draw', short: 'Pass-Fake, dann doch ein Run · 11 Personnel', icon: '🪤', node: 'o-run-draw', base: 'iz',
       vs: { blitz: 1.6, c0: 2.2, fire: 1.2, c2: 0.4, c4: 0.3, box: -0.6 },
       diagram: {
         off: 'gun11', paths: {
@@ -143,18 +145,18 @@ const FD_PLAYBOOK = {
   },
   // Defense-Calls: base = Mischung bestehender Calls fürs Ergebnis-Modell
   defs: {
-    c3: { name: 'Cover 3', short: '1 Safety tief, 3 Mann teilen hinten das Feld', icon: '🔺', node: 'd-zone', mix: { box: 0.45, c2: 0.55 } },
-    c4: { name: 'Cover 4 (Quarters)', short: '4 Mann tief, kaum etwas geht lang', icon: '🧊', node: 'd-zone', mix: { c2: 0.8, box: 0.2 } },
-    press: { name: 'Press Man', short: 'CBs direkt am Receiver, 1 Safety tief', icon: '🤜', node: 'd-man', mix: { man: 1 } },
-    c0: { name: 'Cover 0 Blitz', short: '6 Rusher, keiner bleibt tief!', icon: '💣', node: 'd-blitz', mix: { blitz: 0.8, man: 0.2 } },
-    fire: { name: 'Fire Zone', short: 'Zone-Blitz: 5 Rusher, dahinter Zone Coverage', icon: '🔥', node: 'd-blitz', mix: { blitz: 0.5, c2: 0.5 } },
+    c3: { name: 'Cover 3', short: '1 Safety tief, 3 Mann teilen hinten das Feld', icon: '🔺', node: 'd-c3', mix: { box: 0.45, c2: 0.55 } },
+    c4: { name: 'Cover 4 (Quarters)', short: '4 Mann tief, kaum etwas geht lang', icon: '🧊', node: 'd-c4', mix: { c2: 0.8, box: 0.2 } },
+    press: { name: 'Press Man', short: 'CBs direkt am Receiver, 1 Safety tief', icon: '🤜', node: 'd-press', mix: { man: 1 } },
+    c0: { name: 'Cover 0 Blitz', short: '6 Rusher, keiner bleibt tief!', icon: '💣', node: 'd-c0', mix: { blitz: 0.8, man: 0.2 } },
+    fire: { name: 'Fire Zone', short: 'Zone-Blitz: 5 Rusher, dahinter Zone Coverage', icon: '🔥', node: 'd-fire', mix: { blitz: 0.5, c2: 0.5 } },
   },
   // Wie die neuen Defense-Calls die Grund-Plays zusätzlich verändern (nach dem Mischen)
   defMods: {
     press: { quick: { c: -0.05 }, mid: { c: -0.02 }, deep: { c: 0.08, bp: 0.05 }, pa: { c: 0.03, sack: 0.05 } },
     c0: { quick: { c: 0.02, yac: 1.5 }, deep: { c: 0.12, bp: 0.10, yac: 11, sack: 0.02 }, mid: { sack: 0.05 }, pa: { sack: 0.04, c: 0.04 }, screen: { yac: 2 }, run: { sd: 1, bp: 0.04 } },
     fire: { quick: { c: -0.07, int: 0.01 }, screen: { c: -0.05 }, deep: { c: -0.05 } },
-    c3: { deep: { c: -0.04 } },
+    c3: { deep: { c: -0.04 }, run: { m: -0.25 } },
     c4: { deep: { c: -0.08 }, run: { m: 0.3 } },
   },
   // Was die Defense vor dem Snap zeigt („Du siehst …“ in Karriere und NFL-Woche)
@@ -174,7 +176,7 @@ const FD_PLAYBOOK = {
   why: {
     box: {
       run: 'Gegen 8 in der Box hat der Run kaum Platz: ein Verteidiger mehr, als es Blocker gibt.', draw: 'Der Pass-Fake hilft wenig, wenn trotzdem acht Mann vorne stehen.',
-      pass: 'Nur ein Safety tief: Hinter der Box ist Platz für Pässe.', quick: 'Der kurze Pass ist sicher, aber hinter der Box wäre noch mehr Platz.', stick: 'Die Box wartet auf den Run, da kommt der schnelle Pass an die Seite gerade recht.',
+      pass: 'Nur ein Safety tief: Hinter der Box ist Platz für Pässe.', quick: 'Der kurze Pass ist sicher, aber hinter der Box wäre noch mehr Platz.', stick: 'Die Box wartet auf den Run, da kommt der schnelle Pass an die Seite gerade recht.', mesh: 'Vorne stehen acht Mann, genau dort, wo sich die Crosser kreuzen. Weiter hinten wäre mehr Platz.',
       deep: 'Nur ein Safety tief: Genau dafür ist der tiefe Ball da.', pa: 'Die Box beißt auf den Run-Fake an, dahinter ist Platz.', screen: 'Der Screen kommt am ersten Mann vorbei, aber vorne stehen noch genug andere.',
     },
     c2: {
@@ -185,8 +187,8 @@ const FD_PLAYBOOK = {
     },
     man: {
       run: 'Die Verteidiger schauen auf ihre Receiver: Platz für den Run.', draw: 'Die Verteidiger laufen mit ihren Receivern weg: Platz für den Draw.',
-      pass: 'Man Coverage: Wer sein Duell gewinnt, ist frei.', quick: 'Gegen Man Coverage muss der Receiver sein Duell gewinnen: Slants sind dafür gemacht.', mesh: 'Mesh ist für Man Coverage gemacht: Die Crosser laufen sich gegenseitig frei.', smash: 'Die Corner-Route läuft vom Verteidiger weg und wird gegen Man oft frei.', flood: 'Flood ist eigentlich für Zonen gedacht. In Man Coverage hilft nur, wenn einer sein Duell gewinnt.',
-      deep: 'Eins gegen eins in der Tiefe, aber ein Safety hilft hinten: hopp oder top.', verts: 'Vier Duelle in der Tiefe, aber ein Safety hilft: Einer muss klar gewinnen.', pa: 'In Man Coverage kleben die Verteidiger an ihren Receivern, nicht am Run.', screen: 'Der Verteidiger des HB läuft einfach mit: Der Screen bringt wenig.',
+      pass: 'Man Coverage: Wer sein Duell gewinnt, ist frei.', quick: 'Gegen Man Coverage muss der Receiver sein Duell gewinnen: Slants sind dafür gemacht.', stick: 'Kurze Routen mit schnellem Richtungswechsel: Einer schüttelt seinen Verteidiger ab.', mesh: 'Mesh ist für Man Coverage gemacht: Die Crosser laufen sich gegenseitig frei.', smash: 'Die Corner-Route läuft vom Verteidiger weg und wird gegen Man oft frei.', flood: 'Flood ist eigentlich für Zonen gedacht. Gegen Man reicht es, wenn einer der vier sein Duell gewinnt.',
+      deep: 'Eins gegen eins in der Tiefe, aber ein Safety hilft hinten: hopp oder top.', verts: 'Vier Duelle in der Tiefe, aber ein Safety hilft: Einer muss klar gewinnen.', pa: 'Der Fake hilft gegen Man wenig, aber die Route quer über das Feld schüttelt ihren Verteidiger oft ab.', screen: 'Der Verteidiger des HB läuft einfach mit: Der Screen bringt wenig.',
     },
     blitz: {
       run: 'Blitzer stehen in den Lücken: hopp oder top.', draw: 'Draw gegen Blitz: Die Rusher laufen am HB vorbei, dahinter ist Platz.',
@@ -205,17 +207,17 @@ const FD_PLAYBOOK = {
     },
     press: {
       run: 'Die Cornerbacks sind mit den Receivern beschäftigt: Platz für den Run.',
-      pass: 'Press Man: Die Routen werden am Anfang gestört, danach muss einer sein Duell gewinnen.', quick: 'Press Man stört kurze Routen. Wer trotzdem vorbeikommt, ist sofort frei.', stick: 'Kurze Route mit Richtungswechsel: Einer schüttelt seinen Verteidiger ab.', mesh: 'Bunch gegen Press: An die drei engen Receiver kommt niemand richtig heran, und die Crosser laufen sich frei.', smash: 'Der kurze Hitch wird vom Press erdrückt.', flood: 'Flood ist eigentlich für Zonen gedacht. In Man Coverage hilft nur, wenn einer sein Duell gewinnt.',
-      deep: 'Wer den Press schlägt, läuft dem Cornerback davon: Tiefe Routen sind die Antwort.', pa: 'In Man Coverage kleben die Verteidiger an ihren Receivern, nicht am Run.', pa13: 'Schlägt der Receiver seinen Cornerback, steht tief nur noch ein Safety.', screen: 'Der Verteidiger des HB läuft einfach mit: Der Screen bringt wenig.',
+      pass: 'Press Man: Die Routen werden am Anfang gestört, danach muss einer sein Duell gewinnen.', quick: 'Press Man stört kurze Routen. Wer trotzdem vorbeikommt, ist sofort frei.', stick: 'Press Man stört die Routen am Anfang, und Stick lebt vom schnellen Timing.', mesh: 'Bunch gegen Press: An die drei engen Receiver kommt niemand richtig heran, und die Crosser laufen sich frei.', smash: 'Der kurze Hitch wird vom Press erdrückt.', flood: 'Flood ist eigentlich für Zonen gedacht. Gegen Man reicht es, wenn einer der vier sein Duell gewinnt.',
+      deep: 'Wer den Press schlägt, läuft dem Cornerback davon: Tiefe Routen sind die Antwort.', pa: 'Die Verteidiger kleben an ihren Receivern, nicht am Run, und der Press kostet zusätzlich Zeit.', pa13: 'Schlägt der Receiver seinen Cornerback, steht tief nur noch ein Safety.', screen: 'Der Verteidiger des HB läuft einfach mit: Der Screen bringt wenig.',
     },
     c0: {
       run: 'Alle stürmen in die Lücken: entweder gar nichts oder ein langer Run.', draw: 'Draw gegen Cover 0: Ist der HB durch die erste Reihe, steht hinten niemand mehr.',
-      pass: 'Sechs Rusher: Für Routen, die lange brauchen, fehlt die Zeit.', quick: 'Cover 0: Der Ball ist sofort raus, und hinten hilft niemand.', stick: 'Schnell raus und kein Safety dahinter: Stick passt.', mesh: 'Die Crosser kommen frei, aber der Ball muss vorher raus sein.',
+      pass: 'Sechs Rusher: Für Routen, die lange brauchen, fehlt die Zeit.', quick: 'Cover 0: Der Ball ist sofort raus, und hinten hilft niemand.', stick: 'Schnell raus und kein Safety dahinter: Stick passt.', mesh: 'Die Crosser kommen frei, und hinten hilft niemand. Der Ball muss nur raus sein, bevor der Blitz da ist.',
       deep: 'Kein Safety tief: Gewinnt ein Receiver sein Duell, ist es ein Touchdown.', pa: 'Der Fake kostet Zeit, und sechs Rusher sind schneller.', screen: 'Screen gegen Cover 0: Alle rennen am Ball vorbei.',
     },
     fire: {
       run: 'Blitzer stehen in den Lücken, dahinter ist aber Platz.', toss20: 'Außen kommt schon der Blitzer: Der Toss läuft ihm in die Arme.', draw: 'Draw gegen Fire Zone: Die Blitzer laufen am HB vorbei.',
-      pass: 'Fire Zone: Nur drei Mann decken kurz, dazwischen sind Lücken.', quick: 'Fire Zone: Auf den schnellen Slant wartet ein Verteidiger. Frei sind die kurzen Routen außen.', stick: 'Der Hitch läuft in eine Falle, die Flat ist offen.', smash: 'Die Cornerbacks stehen tief: Der Hitch davor ist frei.', mid: 'Hält die Line, kommen die Routen hinter den drei kurzen Verteidigern frei.', flood: 'Drei kurze Zonen für das ganze Feld: Auf der Flood-Seite ist einer frei.', mesh: 'Drei Mann decken kurz und stehen in der Mitte: Die Crosser müssen die Lücken dazwischen finden.',
+      pass: 'Fire Zone: Nur drei Mann decken kurz, dazwischen sind Lücken.', quick: 'Fire Zone: Auf den schnellen Slant wartet ein Verteidiger. Frei sind die kurzen Routen außen.', stick: 'Der Hitch läuft in eine Falle, die Flat ist offen.', smash: 'Die Cornerbacks stehen tief: Mal ist der Hitch davor frei, mal die Corner-Route des Tight Ends.', mid: 'Hält die Line, kommen die Routen hinter den drei kurzen Verteidigern frei.', flood: 'Drei kurze Zonen für das ganze Feld: Auf der Flood-Seite ist einer frei.', mesh: 'Drei Mann decken kurz und stehen genau in der Mitte: Da bleibt für die Crosser wenig Platz.',
       deep: 'Drei Mann tief: Lange Bälle sind schwer, und der Druck kommt schnell.', verts: 'Vier tiefe Routen gegen drei tiefe Verteidiger, aber der Druck kommt schnell.', pa: 'Die kurzen Zonen beißen auf den Fake an, aber der Druck kommt schnell.', pa13: 'Drei Mann tief und schneller Druck: Der Shot kommt selten an.', screen: 'Der Defensive End, der sich fallen lässt, steht genau im Screen.',
     },
   },

@@ -126,7 +126,7 @@
         const pts = ro.opts.map((x, i) => { const [fx, fy] = R[view].project(run ? [x.x, R[view].laneD || 1.5] : frame.P[x.id], ctx, run); return { x: fx * W, y: fy * H, w: btns[i].offsetWidth || 48, h: btns[i].offsetHeight || 48 }; });
         spread(pts, W, H, 3, fix).forEach((p, i) => { btns[i].style.left = p.x + 'px'; btns[i].style.top = p.y + 'px'; });
       };
-      const hint = document.createElement('div'); hint.className = 'c-ovl-hint'; hint.textContent = r.hint; V.ovl.appendChild(hint);
+      const hint = document.createElement('div'); hint.className = 'c-ovl-hint'; hint.innerHTML = esc(r.hint) + leadNote(ro); V.ovl.appendChild(hint);
       if (r.tip) {
         const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'c-ovl-tip'; tb.textContent = r.tip;
         tb.addEventListener('click', e => {
@@ -156,7 +156,7 @@
       const dec = run ? { type: 'run', yards: Math.max(2, Math.round(runMean(p.o, p.d, p.st, best))) } : { type: 'comp', yac: MODEL[p.o][p.d].yac * yacF(best.open) };
       const sim = buildSim(p.o, p.d, dec, p.st.yl, Object.assign({ seed: p.seed }, run ? { lane: best.x } : { target: best.id }));
       V.cancel();
-      V.ovl.innerHTML = `<div class="c-ovl-hint">${esc(p.hint)}</div>`; V.ovl.hidden = false; playing(true); AU('snap');
+      V.ovl.innerHTML = `<div class="c-ovl-hint">${esc(p.hint)}${leadNote(p.ro)}</div>`; V.ovl.hidden = false; playing(true); AU('snap');
       if (run) { p.ctx.gaps = p.ro; p.ctx.gapHint = true; p.ctx.readT = p.ro.tDec; p.ctx.readRun = true; }
       const end = () => { if (V.replaying !== end) return; V.replaying = null; p.ctx.gaps = null; p.ctx.gapHint = false; V.cancel(); if (p.onEnd) p.onEnd(); };
       V.replaying = end;
@@ -166,6 +166,8 @@
     return V;
   }
 
+  // Gelber Kreis im Read: Den nimmt gleich ein Vorblocker
+  const leadNote = ro => ro.kind === 'run' && (ro.leads || []).length ? '<small>Gelb: Den nimmt der Lead Blocker</small>' : '';
   // Während des Spielzugs: am Handy das Panel ausblenden, Feld ins Bild holen
   function playing(on) {
     document.body.classList.toggle('fd-playing', on);

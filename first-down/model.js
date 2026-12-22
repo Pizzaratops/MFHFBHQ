@@ -24,10 +24,10 @@
   // Lauf: m = Ø Yards, sd = Streuung, bp = Chance auf Big Play.
   // Pass: c = Completion ohne Read (NFL-Woche, Screen), yac = Yards nach dem Fang, sack/int = Wahrscheinlichkeit, bp = Big Play.
   const MODEL = {
-    iz: { box: { m: 1.4, sd: 2.2, bp: 0.01 }, c2: { m: 4.6, sd: 3.2, bp: 0.04 }, man: { m: 4.0, sd: 3, bp: 0.03 }, blitz: { m: 2.6, sd: 4.2, bp: 0.07 } },
+    iz: { box: { m: 1.8, sd: 2.2, bp: 0.01 }, c2: { m: 4.6, sd: 3.2, bp: 0.04 }, man: { m: 4.0, sd: 3, bp: 0.03 }, blitz: { m: 2.6, sd: 4.2, bp: 0.07 } },
     oz: { box: { m: 1.2, sd: 3, bp: 0.015 }, c2: { m: 4.2, sd: 4.2, bp: 0.05 }, man: { m: 4.0, sd: 3.8, bp: 0.04 }, blitz: { m: 1.9, sd: 4.8, bp: 0.08 } },
-    power: { box: { m: 2.4, sd: 2, bp: 0.01 }, c2: { m: 4.1, sd: 2.6, bp: 0.03 }, man: { m: 3.8, sd: 2.5, bp: 0.03 }, blitz: { m: 2.5, sd: 3.3, bp: 0.05 } },
-    iso: { box: { m: 2.2, sd: 1.8, bp: 0.005 }, c2: { m: 3.8, sd: 2.3, bp: 0.02 }, man: { m: 3.6, sd: 2.3, bp: 0.02 }, blitz: { m: 2.3, sd: 3, bp: 0.04 } },
+    power: { box: { m: 1.8, sd: 2, bp: 0.01 }, c2: { m: 4.1, sd: 2.6, bp: 0.03 }, man: { m: 3.8, sd: 2.5, bp: 0.03 }, blitz: { m: 2.5, sd: 3.3, bp: 0.05 } },
+    iso: { box: { m: 1.7, sd: 1.8, bp: 0.005 }, c2: { m: 3.8, sd: 2.3, bp: 0.02 }, man: { m: 3.6, sd: 2.3, bp: 0.02 }, blitz: { m: 2.3, sd: 3, bp: 0.04 } },
     quick: { box: { c: 0.74, yac: 2.5, sd: 2.5, sack: 0.02, int: 0.015, bp: 0.03 }, c2: { c: 0.62, yac: 1.2, sd: 2, sack: 0.03, int: 0.025, bp: 0.01 }, man: { c: 0.60, yac: 2, sd: 2.5, sack: 0.03, int: 0.025, bp: 0.03 }, blitz: { c: 0.72, yac: 4, sd: 4, sack: 0.06, int: 0.02, bp: 0.08 } },
     mid: { box: { c: 0.60, yac: 2.5, sd: 3, sack: 0.06, int: 0.025, bp: 0.03 }, c2: { c: 0.60, yac: 2.5, sd: 3, sack: 0.06, int: 0.025, bp: 0.03 }, man: { c: 0.48, yac: 2.5, sd: 3, sack: 0.09, int: 0.035, bp: 0.03 }, blitz: { c: 0.40, yac: 3.5, sd: 4, sack: 0.24, int: 0.04, bp: 0.06 } },
     deep: { box: { c: 0.44, yac: 3, sd: 5, sack: 0.08, int: 0.04, bp: 0.15 }, c2: { c: 0.22, yac: 1.5, sd: 3, sack: 0.08, int: 0.07, bp: 0.04 }, man: { c: 0.34, yac: 3, sd: 5, sack: 0.12, int: 0.05, bp: 0.10 }, blitz: { c: 0.38, yac: 5, sd: 7, sack: 0.27, int: 0.05, bp: 0.20 } },

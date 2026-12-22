@@ -6,6 +6,7 @@
 //  [dx, dd] oder [dx, dd, Pause in s]. block:true = T-Strich am Ende.
 //  {Begriff} im Text = Glossar-Tooltip (FD_GLOSSARY).
 //  Beispiele: Stand vor Bears @ Lions, 26.11.2026 (Week 12).
+//  Weitere Seiten (Passkonzepte, Coverages, Formationen) stehen in lernen.js.
 // ============================================================
 
 const FD_STAND = 'Stand vor Bears @ Lions, Thanksgiving 26.11.2026';
@@ -85,7 +86,7 @@ const FD_GLOSSARY = {
   'QB': 'Quarterback: Spielmacher. Bekommt den Ball bei jedem Snap, wirft oder übergibt.',
   'Offensive Line': 'Die fünf Blocker vorne: Left Tackle, Left Guard, Center, Right Guard, Right Tackle. Sie dürfen keine Vorwärtspässe fangen.',
   'HB': 'Halfback (auch Running Back, RB): der Hauptläufer. Bekommt den Ball übergeben, blockt bei Pässen oder läuft selbst kurze Routen.',
-  'FB': 'Fullback: kräftiger Back vor dem HB. Läuft selten selbst, sondern räumt dem HB als Vorblocker den Weg frei.',
+  'FB': 'Fullback: kräftiger Back vor dem HB. Läuft selten selbst, sondern räumt dem HB als Lead Blocker den Weg frei.',
   'TE': 'Tight End: halb Blocker, halb Passempfänger. Steht direkt neben der Offensive Line.',
   'WR': 'Wide Receiver: Passempfänger außen. Schnell, läuft Routen, blockt bei Läufen nur kurz.',
   'Slot': 'Der Raum zwischen Offensive Line und äußerem WR. Ein Slot-Receiver steht dort, oft gegen den Nickelback.',
@@ -93,6 +94,7 @@ const FD_GLOSSARY = {
   'Gap': 'Die Lücke zwischen zwei Blockern. A-Gap: neben dem Center, B-Gap: zwischen Guard und Tackle, C-Gap: außerhalb des Tackles.',
   'Zone-Block': 'Blocker sichern eine Richtung bzw. einen Bereich statt eines festen Gegners. Alle bewegen sich gemeinsam.',
   'Pull': 'Ein Guard verlässt seinen Platz, läuft hinter der Line zur anderen Seite und blockt dort vorneweg.',
+  'Lead Blocker': 'Vorblocker: Er läuft vor dem Ballträger durch die Lücke und räumt den ersten freien Verteidiger weg. Meistens der FB oder ein Guard, der pullt.',
   'Route': 'Der vorher festgelegte Laufweg eines Passempfängers.',
   'Dropback': 'Der QB geht nach dem Snap ein paar Schritte zurück, um zu werfen. Je tiefer der Pass, desto länger der Dropback.',
   'Pocket': 'Der Schutzraum, den die Offensive Line um den werfenden QB bildet.',
@@ -113,7 +115,7 @@ const FD_GLOSSARY = {
   'Sack': 'Der QB wird mit dem Ball hinter der Line of Scrimmage zu Boden gebracht. Raumverlust.',
   'DE': 'Defensive End: Verteidiger außen an der Line. Jagt den QB (Edge Rusher).',
   'DT': 'Defensive Tackle: Verteidiger innen an der Line, gegen Center und Guards. Stopft Läufe, drückt von innen auf den QB.',
-  'Edge': 'Die Außenseite der Line. „Edge Rusher" sind die Pass Rusher, die von dort kommen.',
+  'Edge': 'Die Außenseite der Line. „Edge Rusher“ sind die Pass Rusher, die von dort kommen.',
   'Pass Rusher': 'Verteidiger, die beim Pass den QB angreifen.',
   'LB': 'Linebacker: zweite Reihe der Defense. Stoppt Läufe und deckt kurze Pässe in der Mitte.',
   'CB': 'Cornerback: deckt die äußeren Receiver.',
@@ -123,6 +125,10 @@ const FD_GLOSSARY = {
   'Box': 'Der Bereich direkt vor der Offensive Line. Je mehr Verteidiger in der Box stehen, desto schwerer wird ein Lauf.',
   '2-High': 'Zwei Safeties stehen tief. Schützt gut gegen lange Pässe, lässt aber weniger Leute für den Lauf.',
   '1-High': 'Nur ein Safety steht tief, der zweite rückt nach vorne. Stärker gegen den Lauf, riskanter gegen tiefe Pässe.',
+  'Coverage': 'Wie die Defense die Receiver deckt: Man oder Zone, und wie viele Verteidiger tief stehen.',
+  'Cover 1': 'Man Coverage mit einem Safety tief als Absicherung.',
+  'Hook': 'Kurze Zone in der Mitte, etwa 8–10 Yards tief, meist für die Linebacker.',
+  'Curl/Flat': 'Kurze Zone außen: erst den Bereich der Curls decken, dann raus in die Flat.',
   'Man Coverage': 'Jeder Verteidiger hat einen festen Gegenspieler und folgt ihm überallhin.',
   'Zone Coverage': 'Jeder Verteidiger bewacht einen Bereich und deckt, wer hineinläuft.',
   'Cover 2': 'Zonendeckung mit zwei tiefen Safeties, die sich die Tiefe teilen. Die Cornerbacks bleiben kurz außen.',
@@ -145,6 +151,8 @@ const FD_GLOSSARY = {
   'Disguise': 'Die Defense zeigt vor dem Snap eine andere Coverage, als sie danach spielt.',
   'Draw': 'Run, der wie ein Pass beginnt: Der QB geht zurück und gibt den Ball dann doch dem HB. Stark gegen den Blitz.',
   'Toss': 'Run nach außen: Der QB wirft dem HB den Ball kurz zu, statt ihn zu übergeben.',
+  'Passkonzept': 'Zwei bis vier Routen, die zusammen einen bestimmten Verteidiger in Not bringen: Deckt er die eine, ist die andere frei.',
+  'High-Low': 'Zwei Routen in verschiedener Tiefe gegen denselben Verteidiger: Deckt er die kurze, ist die tiefe frei, und umgekehrt.',
   'Four Verts': 'Passkonzept: Vier Receiver laufen gleichzeitig tief. Stark gegen Cover 3 und Cover 0.',
   'Mesh': 'Passkonzept: Zwei Receiver kreuzen flach dicht aneinander vorbei, ihre Verteidiger stehen sich im Weg. Stark gegen Man Coverage.',
   'Smash': 'Passkonzept: außen ein kurzer Hitch, dahinter eine Corner-Route. Der Cornerback kann nur eine davon decken. Stark gegen Cover 2.',
@@ -173,11 +181,13 @@ const FD_NODES = {
     text: 'Die Offense hat den Ball an der eigenen 25-Yard-Linie. {1st & 10} heißt: Sie hat vier {Down|Versuche}, um 10 {Yard|Yards} zu schaffen. In der Skizze ist die blaue Linie die {Line of Scrimmage}, die gelbe die {First-Down-Linie}.',
     why: 'Vor jedem Spielzug sagt der {Play Caller} ein Play an. Die erste und wichtigste Frage: laufen oder werfen?',
     example: 'Bei den Bears ist Head Coach Ben Johnson das Gehirn der Offense. Er war vorher {Coordinator|Offensive Coordinator} in Detroit. Die Lions kennen seine Spielzüge, er kennt ihre.',
-    diagram: { off: 'gun11', def: 'nickel', caption: 'Vor dem Snap: Orange = Offense (11 Personnel), Navy = Defense (Nickel). Klick auf „Wer steht da?" für die Positionen.' },
+    diagram: { off: 'gun11', def: 'nickel', caption: 'Vor dem Snap: Orange = Offense (11 Personnel), Navy = Defense (Nickel). Klick auf „Wer steht da?“ für die Positionen.' },
     choices: [
       { to: 'o-run', label: 'Run', sub: 'Laufen: sicher, kleiner Gewinn' },
       { to: 'o-pass', label: 'Pass', sub: 'Werfen: mehr Raum, mehr Risiko' },
       { to: 'o-positions', label: 'Wer steht da?', sub: 'Die Positionen kurz erklärt', ghost: true },
+      { to: 'o-forms', label: 'Formationen', sub: '11, 13, 20, 21 Personnel, Trips, Bunch', ghost: true },
+      { to: 'matrix', label: 'Was schlägt was?', sub: 'Alle Plays gegen alle Coverages', ghost: true },
     ],
     see: 'd-start',
   },
@@ -189,13 +199,13 @@ const FD_NODES = {
       '<b>{QB}</b>: bekommt jeden Ball, entscheidet in Sekunden.',
       '<b>{Offensive Line}</b> (T, G, C, G, T): fünf Blocker. Dürfen keine Pässe fangen.',
       '<b>{HB}</b>: Läufer. Bei Pässen blockt er oder läuft eine kurze Route.',
-      '<b>{FB}</b>: Vorblocker für den HB. Heute selten, steht nur in manchen Formationen.',
+      '<b>{FB}</b>: {Lead Blocker} für den HB. Heute selten, steht nur in manchen Formationen.',
       '<b>{TE}</b>: kann blocken wie ein Lineman und fangen wie ein Receiver.',
       '<b>{WR}</b>: schnelle Passempfänger, außen und im {Slot}.',
     ],
     example: 'Bei den Bears ist Colston Loveland seit Cole Kmets Saisonaus der einzige etablierte {TE}. Bei Detroit spielt Amon-Ra St. Brown die meisten Snaps im {Slot}. Jahmyr Gibbs ist {HB} und gleichzeitig Passziel aus dem Backfield.',
     diagram: { off: 'gun11', def: null, focusAll: true, caption: 'Shotgun mit 11 Personnel: 1 HB, 1 TE, 3 WR. Fahr mit der Maus über die Spieler.' },
-    choices: [{ to: 'o-start', label: 'Zurück zur Entscheidung', sub: 'Run oder Pass?' }],
+    choices: [{ to: 'o-forms', label: 'Formationen', sub: 'Wer steht wo?' }, { to: 'o-start', label: 'Zurück zur Entscheidung', sub: 'Run oder Pass?' }],
   },
 
   'o-run': {
@@ -211,6 +221,8 @@ const FD_NODES = {
       { to: 'o-run-oz', label: 'Outside Zone', sub: 'Alle laufen zur Seite, HB nach außen' },
       { to: 'o-run-power', label: 'Power', sub: 'Ein Guard zieht rüber und blockt vorneweg' },
       { to: 'o-run-iso', label: 'Iso mit Fullback', sub: 'Der FB räumt den Linebacker weg' },
+      { to: 'o-run-draw', label: 'Draw', sub: 'Pass-Fake, dann doch ein Run' },
+      { to: 'o-run-toss', label: 'Toss', sub: 'Ball schnell nach außen' },
     ],
     see: 'd-box',
   },
@@ -224,7 +236,7 @@ const FD_NODES = {
     example: 'Genau hier wird es interessant, wenn Detroit läuft: Die Bears haben mit Jeffery Simmons seit der Trade Deadline einen {DT}, der innen allein Spielzüge zerstört. Ihre Run-Defense gilt trotzdem als ihr wackligster Teil.',
     result: 'Typisch: 3–5 Yards → 2nd & 5 bis 7.',
     diagram: D_INSIDE_ZONE,
-    choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run"' }, { to: 'o-pass-pa', label: 'Nächster Schritt: Play-Action', sub: 'Läuft der Lauf, wirkt der Fake' }],
+    choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run“' }, { to: 'o-pass-pa', label: 'Nächster Schritt: Play-Action', sub: 'Läuft der Lauf, wirkt der Fake' }],
     see: 'd-box',
   },
 
@@ -251,13 +263,13 @@ const FD_NODES = {
       ball: [['hand', 'HB', 0.66]],
       caption: 'Alle laufen nach rechts. Der HB rennt mit und biegt außen am TE vorbei nach vorne ab.',
     },
-    choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run"' }],
+    choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run“' }],
     see: 'd-box',
   },
 
   'o-run-power': {
     side: 'off', title: 'Power', kicker: 'Run · Gap-Block mit Pull',
-    text: 'Hier blockt jeder einen festen Gegner. Auf der Laufseite blocken die Linemen schräg nach innen. Der linke Guard verlässt seinen Platz ({Pull}), läuft hinter der Line rüber und blockt als Vorblocker den {LB}. Der {FB} räumt den Verteidiger außen ({DE}) weg.',
+    text: 'Hier blockt jeder einen festen Gegner. Auf der Laufseite blocken die Linemen schräg nach innen. Der linke Guard verlässt seinen Platz ({Pull}), läuft hinter der Line rüber und blockt als {Lead Blocker} den {LB}. Der {FB} räumt den Verteidiger außen ({DE}) weg.',
     who: 'Blocken: Laufseite schräg nach innen, Guard zieht rüber, FB auf den DE. Der {HB} läuft hinter dem Guard her.',
     why: 'An der Lücke stehen plötzlich mehr Blocker als Verteidiger. Gut für kurze Distanzen und kräftige Läufer.',
     risk: 'Braucht Zeit. Kommt ein Verteidiger durch die Lücke, die der Guard verlassen hat, ist der Lauf tot.',
@@ -266,7 +278,7 @@ const FD_NODES = {
     diagram: {
       off: 'i21', def: 'base43',
       paths: {
-        LT: { block: true, path: [[0.6, 1.0]] }, LG: { block: true, path: [[0.3, -1.1], [6.6, -1.0], [7.0, 4.0]] },
+        LT: { block: true, path: [[0.6, 1.0]] }, LG: { block: true, speed: 5.6, path: [[0.3, -1.1], [6.6, -1.0], [7.0, 4.0]] },
         C: { block: true, path: [[-0.9, 1.1]] }, RG: { block: true, path: [[-1.0, 1.2]] }, RT: { block: true, path: [[-1.0, 1.2]] },
         TE: { block: true, path: [[-1.4, 1.6]] },
         FB: { block: true, delay: 0.1, path: [[6.9, 5.0]] },
@@ -281,14 +293,14 @@ const FD_NODES = {
       ball: [['hand', 'HB', 0.9]],
       caption: 'Der linke Guard (G) zieht hinter der Line nach rechts, der FB nimmt den DE. Der HB folgt dem Guard durch die Lücke.',
     },
-    choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run"' }],
+    choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run“' }],
     see: 'd-box',
   },
 
   'o-run-iso': {
-    side: 'off', title: 'Iso mit Fullback', kicker: 'Run · FB als Vorblocker',
-    text: 'Die Linemen blocken ihren direkten Gegner. Genau einer bleibt frei: der {LB} in der Mitte. Den „isoliert" der {FB} und rennt ihn um. Der {HB} läuft direkt hinter dem FB durch dieselbe Lücke.',
-    who: 'HB oder FB? Der {HB} ist der Läufer mit Tempo und Ballgefühl. Der {FB} ist der Vorblocker, ein Lineman mit Anlauf. Er trägt den Ball fast nie.',
+    side: 'off', title: 'Iso mit Fullback', kicker: 'Run · FB als Lead Blocker',
+    text: 'Die Linemen blocken ihren direkten Gegner. Genau einer bleibt frei: der {LB} in der Mitte. Den „isoliert“ der {FB} und rennt ihn um. Der {HB} läuft direkt hinter dem FB durch dieselbe Lücke.',
+    who: 'HB oder FB? Der {HB} ist der Läufer mit Tempo und Ballgefühl. Der {FB} ist der {Lead Blocker}, ein Lineman mit Anlauf. Er trägt den Ball fast nie.',
     why: 'Direkt, kraftvoll, schnell an der Line. Der HB hat einen Bodyguard vor sich.',
     risk: 'Braucht einen echten FB auf dem Feld. Das verrät der Defense früh: Jetzt wird wahrscheinlich gelaufen.',
     result: 'Typisch: 2–4 Yards, selten groß, selten negativ.',
@@ -309,7 +321,7 @@ const FD_NODES = {
       ball: [['hand', 'HB', 0.82]],
       caption: 'Der FB rennt durch die Lücke links neben dem Center und blockt den Linebacker. Der HB folgt ihm.',
     },
-    choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run"' }],
+    choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run“' }],
     see: 'd-box',
   },
 
@@ -339,6 +351,7 @@ const FD_NODES = {
       { to: 'o-pass-deep', label: 'Deep Pass', sub: '20+ Yards, Big Play oder nichts' },
       { to: 'o-pass-screen', label: 'Screen', sub: 'Kurz zum HB, Blocker davor' },
       { to: 'o-pass-pa', label: 'Play-Action', sub: 'Run-Fake, dann werfen' },
+      { to: 'o-concepts', label: 'Passkonzepte', sub: 'Stick, Mesh, Smash, Flood, Four Verts' },
     ],
     see: 'd-coverage',
   },
@@ -365,7 +378,7 @@ const FD_NODES = {
       ball: [['pass', 'X', 1.25, 0.45]],
       caption: 'Drei Schritte, Wurf. Der äußere WR läuft einen Slant schräg nach innen, vor den Cornerback.',
     },
-    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass"' }],
+    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass“' }],
     see: 'd-blitz',
   },
 
@@ -391,7 +404,7 @@ const FD_NODES = {
       ball: [['pass', 'X', 2.45, 0.55]],
       caption: 'Der äußere WR läuft 12 Yards gerade, dann quer nach innen (Dig). Er fängt hinter den Linebackern, vor den Safeties.',
     },
-    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass"' }],
+    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass“' }],
     see: 'd-zone',
   },
 
@@ -416,7 +429,7 @@ const FD_NODES = {
       ball: [['pass', 'Z', 2.75, 0.95]],
       caption: 'TE und HB bleiben zum Blocken. Der rechte WR läuft einen Post Richtung Mitte, über den Safety hinweg.',
     },
-    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass"' }],
+    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass“' }],
     see: 'd-box',
   },
 
@@ -446,7 +459,7 @@ const FD_NODES = {
       ball: [['pass', 'HB', 1.95, 0.4]],
       caption: 'Die Verteidiger dürfen durch. Drei Linemen laufen nach rechts und blocken vor dem HB, der den kurzen Pass fängt.',
     },
-    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass"' }],
+    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass“' }],
     see: 'd-four',
   },
 
@@ -474,7 +487,7 @@ const FD_NODES = {
       ball: [['fake', 'HB', 0.65], ['pass', 'Z', 2.75, 0.7]],
       caption: 'Fake zum HB, die Linebacker steigen nach vorne ein. Hinter ihnen kreuzt der rechte WR quer übers Feld.',
     },
-    choices: [{ to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass"' }],
+    choices: [{ to: 'o-pass-pa13', label: 'Play-Action Shot', sub: 'Tief werfen aus 13 Personnel' }, { to: 'o-pass', label: 'Andere Passart', sub: 'Zurück zu „Pass“' }],
     see: 'd-box',
   },
 
@@ -490,6 +503,7 @@ const FD_NODES = {
       { to: 'd-coverage', label: 'Pass Defense', sub: 'Man oder Zone?' },
       { to: 'd-pressure', label: 'QB unter Druck setzen', sub: 'Mit vier oder mit Blitz?' },
       { to: 'd-positions', label: 'Wer steht da?', sub: 'Die Positionen kurz erklärt', ghost: true },
+      { to: 'matrix', label: 'Was schlägt was?', sub: 'Alle Plays gegen alle Coverages', ghost: true },
     ],
     see: 'o-start',
   },
@@ -533,20 +547,25 @@ const FD_NODES = {
 
   'd-coverage': {
     side: 'def', title: 'Pass Defense', kicker: 'Coverage',
-    text: 'Zwei Grundideen: Entweder bekommt jeder Verteidiger einen festen Gegenspieler ({Man Coverage}), oder jeder bewacht einen Bereich ({Zone Coverage}).',
+    text: 'Zwei Grundideen: Entweder bekommt jeder Verteidiger einen festen Gegenspieler ({Man Coverage}), oder jeder bewacht einen Bereich ({Zone Coverage}). Dazu kommt die Frage, wie viele Verteidiger tief stehen. Das verrät der Name: Bei {Cover 0} ist es keiner, bei {Cover 3} sind es drei.',
+    table: 'cover',
     why: 'Die Wahl hängt vom Gegner ab: Welche Receiver sind schneller als meine Verteidiger? Was kann der QB besonders gut?',
     example: 'Detroit hat seine Defense seit Week 5 umgebaut: Bei Blitzes spielen die Lions jetzt in 63,1 % der Fälle Man Coverage statt 38,5 %. Seitdem kassieren sie viel weniger Punkte.',
-    diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Gleiche Aufstellung, zwei Möglichkeiten. Wähle unten.' },
+    diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Dieselben elf Verteidiger, viele Möglichkeiten. Wähle unten.' },
     choices: [
-      { to: 'd-man', label: 'Man Coverage', sub: 'Jeder hat seinen Receiver' },
-      { to: 'd-zone', label: 'Zone (Cover 2)', sub: 'Jeder hat seine Zone' },
+      { to: 'd-man', label: 'Man Coverage', sub: 'Jeder hat seinen Receiver (Cover 1)' },
+      { to: 'd-press', label: 'Press Man', sub: 'Eng an der Line, Receiver stören' },
+      { to: 'd-zone', label: 'Zone: Cover 2', sub: 'Zwei tief, fünf kurz' },
+      { to: 'd-c3', label: 'Zone: Cover 3', sub: 'Drei tief, vier kurz' },
+      { to: 'd-c4', label: 'Zone: Cover 4', sub: 'Vier tief, drei kurz' },
+      { to: 'd-disguise', label: 'Disguise', sub: 'Vor dem Snap anders aussehen' },
     ],
     see: 'o-pass',
   },
 
   'd-man': {
     side: 'def', title: 'Man Coverage', kicker: 'Coverage · Man',
-    text: 'Jeder Verteidiger folgt seinem Receiver überallhin, wie im Basketball bei Man-to-Man. Oft bleibt ein {S|Safety} tief als Absicherung.',
+    text: 'Jeder Verteidiger folgt seinem Receiver überallhin, wie im Basketball bei Man-to-Man. Meistens bleibt ein {S|Safety} tief als Absicherung, das heißt dann {Cover 1}.',
     why: 'Die ersten, schnellen Optionen des QB sind zu. Er muss den Ball länger halten, und in der Zeit soll der {Pass Rusher|Pass Rush} ihn erwischen.',
     risk: 'Ist ein Receiver schneller als sein Verteidiger, ist er frei. Und hält der QB lange genug durch, findet er irgendwann eine Lücke.',
     example: 'Detroits Prinzip: erst decken, dann Druck. Damit das aufgeht, muss am Ende jemand den QB erreichen. Genau dieser Spieler fehlt: Hutchinson ist für die Saison raus, DJ Wonnum (7 Sacks) ist fraglich. Und Caleb Williams ist ein QB, der Spielzüge so lange verlängert wie kaum ein anderer.',
@@ -565,7 +584,7 @@ const FD_NODES = {
       ball: [['pass', 'Z', 2.4, 0.5]],
       caption: 'Jeder Verteidiger klebt an seinem Receiver. Ein Safety bleibt tief in der Mitte als Absicherung.',
     },
-    choices: [{ to: 'd-coverage', label: 'Andere Coverage', sub: 'Zurück zu „Pass Defense"' }],
+    choices: [{ to: 'd-coverage', label: 'Andere Coverage', sub: 'Zurück zu „Pass Defense“' }],
     see: 'o-pass-quick',
   },
 
@@ -591,7 +610,7 @@ const FD_NODES = {
       ball: [['pass', 'X', 2.45, 0.55]],
       caption: 'Jeder läuft in seine Zone (schattiert). Der Dig des linken WR landet genau in der Lücke zwischen Hook und Safety.',
     },
-    choices: [{ to: 'd-coverage', label: 'Andere Coverage', sub: 'Zurück zu „Pass Defense"' }],
+    choices: [{ to: 'd-coverage', label: 'Andere Coverage', sub: 'Zurück zu „Pass Defense“' }],
     see: 'o-pass-mid',
   },
 
@@ -604,6 +623,8 @@ const FD_NODES = {
     choices: [
       { to: 'd-four', label: 'Four-Man Rush', sub: 'Vier jagen, sieben decken' },
       { to: 'd-blitz', label: 'Blitz', sub: 'Sechs jagen, nur fünf decken' },
+      { to: 'd-c0', label: 'Cover 0 Blitz', sub: 'Sechs jagen, keiner steht tief' },
+      { to: 'd-fire', label: 'Fire Zone', sub: 'Fünf jagen, dahinter Zone' },
     ],
     see: 'o-pass',
   },
@@ -631,7 +652,7 @@ const FD_NODES = {
       sack: { by: 'DT1', at: 2.35 },
       caption: 'Nur vier greifen an, sieben decken. Der linke DT gewinnt innen sein Duell gegen den Guard: Sack.',
     },
-    choices: [{ to: 'd-pressure', label: 'Andere Idee', sub: 'Zurück zu „Pass Rush"' }],
+    choices: [{ to: 'd-pressure', label: 'Andere Idee', sub: 'Zurück zu „Pass Rush“' }],
     see: 'o-pass-screen',
   },
 
@@ -657,7 +678,7 @@ const FD_NODES = {
       ball: [['pass', 'SL', 1.05, 0.4]],
       caption: 'Linebacker und Nickelback kommen mit. Der Slot-WR ist dadurch frei: schneller Slant, Ball nach einer Sekunde weg.',
     },
-    choices: [{ to: 'd-pressure', label: 'Andere Idee', sub: 'Zurück zu „Pass Rush"' }],
+    choices: [{ to: 'd-pressure', label: 'Andere Idee', sub: 'Zurück zu „Pass Rush“' }],
     see: 'o-pass-quick',
   },
 };

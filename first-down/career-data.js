@@ -95,7 +95,7 @@ const CAREER_WEEKS = [
     goal: 'Play-Action gegen eine Box, die auf den Run wartet, und Power-Runs bei kurzer Distanz.',
     lesson: [
       { t: 'Play-Action', x: 'Der QB macht einen Handoff-Fake. Die Linebacker machen einen Schritt nach vorne, und hinter ihnen wird es frei. Das klappt am besten, wenn die Defense den Run fürchtet, also gegen 8 in der Box.', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 5 } }, more: 'o-pass-pa' },
-      { t: 'Power und Iso', x: 'Bei 3rd & 1 brauchst du Power: Beim {Pull} zieht ein Guard auf die andere Seite und blockt vorneweg, beim Iso räumt der {FB} den Linebacker weg.', demo: { o: 'power', d: 'man', lane: 'best', dec: { type: 'run', yards: 4 } }, more: 'o-run-power' },
+      { t: 'Power und Iso', x: 'Bei 3rd & 1 brauchst du Power: Beim {Pull} zieht ein Guard auf die andere Seite und blockt vorneweg, beim Iso räumt der {FB} den Linebacker weg. Lauf dorthin, wo die {Lead Blocker} hingehen. Wen sie gleich umräumen, siehst du im Standbild gelb. Der zählt nicht mit.', demo: { o: 'power', d: 'man', lane: 'best', dec: { type: 'run', yards: 4 } }, more: 'o-run-power' },
     ],
     tip: 'Merksatz: Die Box beißt an, dahinter ist Platz. Kurze Distanz = Power.',
     drills: [{ type: 'call', look: 'box' }, { type: 'read', o: 'pa', d: 'box' }, { type: 'call', look: 'c2', st: { down: 3, toGo: 1 } }],

@@ -1,5 +1,5 @@
 // ============================================================
-//  FIRST DOWN — NFL-Woche + Quiz „Was jetzt?" (26.11.2026)
+//  FIRST DOWN — NFL-Woche + Quiz „Was jetzt?“ (26.11.2026)
 // ============================================================
 //  Idee nach Four Verts (Football-Play-Calling). Du callst Offense
 //  oder Defense in einem echten Spiel dieser Woche, die CPU antwortet
@@ -394,13 +394,13 @@
       why: 'Bei Third-and-long reicht der Defense ein Tackle vor der gelben Linie. Zone Coverage mit Safeties tief verhindert den großen Gewinn. Danach muss die Offense punten.' },
     { q: 'Wer darf keinen Vorwärtspass fangen?', opts: ['Der Tight End', 'Der Center', 'Der Halfback'], a: 1,
       why: 'Die fünf Offensive Linemen sind keine erlaubten Passempfänger. TE, HB, FB und WR dürfen fangen.' },
-    { q: 'Was heißt „11 Personnel"?', opts: ['1 Running Back, 1 Tight End, also 3 Wide Receiver', '11 Spieler auf dem Feld', '1 Wide Receiver und 1 Tight End'], a: 0,
+    { q: 'Was heißt „11 Personnel“?', opts: ['1 Running Back, 1 Tight End, also 3 Wide Receiver', '11 Spieler auf dem Feld', '1 Wide Receiver und 1 Tight End'], a: 0,
       why: 'Erste Ziffer = Running Backs, zweite = Tight Ends. Der Rest der fünf Ballträger-Positionen sind Wide Receiver.' },
     { q: 'Was passiert nach einem Incomplete-Pass?', opts: ['Der Ball liegt da, wo er auf den Boden fiel', 'Der Ball geht zurück an die alte Stelle, ein Down ist verbraucht', 'Die Defense bekommt den Ball'], a: 1,
       why: 'Kein Raumgewinn, aber ein Versuch weniger. Außerdem stoppt die Uhr.' },
     { q: 'Ein Guard verlässt seinen Platz, läuft hinter der Line zur anderen Seite und blockt dort vorneweg. Wie heißt das?', opts: ['Pull (typisch für Power)', 'Blitz', 'Screen'], a: 0,
-      why: 'Beim Power-Lauf „pullt" der Guard und steht an der Lücke als Extra-Blocker.' },
-    { q: 'Bears @ Lions (Thanksgiving 2026): Warum ist Detroits Plan „erst eng decken, dann Druck" gegen Caleb Williams riskant?', opts: ['Williams kann nicht tief werfen', 'Hutchinson fehlt als Finisher, und Williams verlängert Spielzüge wie kaum ein anderer', 'Detroit hat keine Cornerbacks'], a: 1,
+      why: 'Beim Power-Lauf „pullt“ der Guard und steht an der Lücke als Extra-Blocker.' },
+    { q: 'Bears @ Lions (Thanksgiving 2026): Warum ist Detroits Plan „erst eng decken, dann Druck“ gegen Caleb Williams riskant?', opts: ['Williams kann nicht tief werfen', 'Hutchinson fehlt als Finisher, und Williams verlängert Spielzüge wie kaum ein anderer', 'Detroit hat keine Cornerbacks'], a: 1,
       why: 'Die Coverage nimmt die ersten Optionen weg, der Druck soll spät kommen. Ohne Hutchinson (und vielleicht ohne Wonnum) fehlt der Spieler, der den QB am Ende erreicht. Williams hält den Ball im Schnitt 3,27 Sekunden.' },
     { q: 'Bears @ Lions (Thanksgiving 2026): Was ermöglicht Jeffery Simmons der Bears-Defense?', opts: ['Mehr Blitzes', 'Druck schon mit vier Rushern, sieben bleiben in der Deckung', 'Er deckt den Slot'], a: 1,
       why: 'In seinen ersten zwei Spielen kamen 5 von 7 Sacks mit vier oder weniger Rushern. Die Blitz-Rate fiel von 38 % auf 19 %.' },

@@ -93,7 +93,30 @@ h1, h4, .fd-brand b, .fd-btn, .fd-choice b, .fd-kicker, .fd-side a { font-family
 .ball { fill: var(--ball); stroke: #fff; stroke-width: .08; }
 .burst circle { fill: rgba(232, 74, 12, .85); }
 .burst text { fill: #fff; font: 800 1.3px 'Barlow Condensed', sans-serif; text-anchor: middle; }
-.fd-caption { padding: 10px 14px 4px; font-size: 14.5px; color: var(--ink); min-height: 2.4em; }
+.fd-caption { padding: 2px 14px 14px; font-size: 14.5px; color: var(--ink); min-height: 2.4em; }
+.fd-caption:first-child, .fd-controls[hidden] + .fd-vs[hidden] + .fd-caption { padding-top: 12px; }
+/* Ergebnis, Routen-Namen und größere Figuren am Handy */
+.zones.soft .zone { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .25); }
+.zones.soft .zone-t { fill: rgba(255, 255, 255, .55); }
+.rname rect { fill: rgba(10, 14, 30, .78); }
+.rname text { fill: #ffe680; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: .02em; text-anchor: middle; }
+.fnote rect { fill: #15803d; stroke: #fff; stroke-width: .14; }
+.fnote.bad rect { fill: #b91c1c; }
+.fnote text { fill: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-anchor: middle; }
+#field.sm .pl text { font-size: 1.16px; }
+#field.sm .zone-t { font-size: 1.3px; }
+#field.sm .linelab { font-size: 1.25px; }
+/* Leiste unter dem Feld: Play gegen andere Coverages */
+.fd-vs { padding: 0 14px 10px; }
+.fd-vs h4 { margin: 0 0 6px; font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.fd-vs p { margin: 7px 0 0; font-size: 12.5px; color: var(--muted); }
+.fd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fd-chip { height: 34px; padding: 0 10px; border-radius: 17px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); font: 700 16px 'Barlow Condensed', sans-serif; cursor: pointer; white-space: nowrap; }
+.fd-chip i { margin-right: 5px; font-style: normal; font-size: 12px; }
+.fd-chip:hover { border-color: var(--ink); }
+.fd-chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+:root[data-theme="dark"] .fd-chip.on { background: var(--orange); border-color: var(--orange); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fd-chip.on { background: var(--orange); border-color: var(--orange); } }
 .fd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 14px 12px; }
 .fd-btn { height: 34px; min-width: 38px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 17px; font-weight: 700; cursor: pointer; }
 .fd-btn:hover { border-color: var(--orange); }
@@ -113,6 +136,33 @@ h1, h4, .fd-brand b, .fd-btn, .fd-choice b, .fd-kicker, .fd-side a { font-family
 .lg-pass { fill: none; stroke: #d4a017; stroke-width: .3; stroke-dasharray: .4 .4; }
 .lg-line { display: inline-block; width: 20px; height: 4px; border-radius: 2px; }
 .lg-line.los { background: var(--los); } .lg-line.fdl { background: var(--fdl); }
+
+/* Coverages im Überblick */
+.fd-cov { width: 100%; margin: 4px 0 14px; border-collapse: collapse; font-size: 15px; }
+.fd-cov th, .fd-cov td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: center; }
+.fd-cov thead th { font-size: 12.5px; font-weight: 600; color: var(--muted); vertical-align: bottom; }
+.fd-cov tbody th { text-align: left; }
+.fd-cov td { font: 700 19px 'Barlow Condensed', sans-serif; }
+.fd-cov td.deep { color: var(--orange); font-size: 23px; }
+
+/* Spickzettel „Was schlägt was?“: Karte über die volle Breite, ohne Feld */
+body.fd-wide .fd-board { display: none; }
+body.fd-wide .fd-grid { grid-template-columns: minmax(0, 860px); justify-content: center; }
+.fd-mx { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+.fd-mx tr > th:first-child { width: 27%; text-align: left; font: 700 17px 'Barlow Condensed', sans-serif; }
+.fd-mx thead th { height: 84px; vertical-align: bottom; padding: 0 0 6px; }
+.fd-mx thead span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 16px 'Barlow Condensed', sans-serif; white-space: nowrap; }
+.fd-mx a { text-decoration: none; } .fd-mx th a:hover { color: var(--orange); }
+.fd-mx tr.grp th { padding: 10px 0 2px; font: 700 14px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.fd-mx td { padding: 0; }
+.fd-mx td a { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: 6px; font-weight: 800; font-size: 15px; }
+.fd-mx td a.ok { background: rgba(22, 163, 74, .2); color: #15803d; }
+.fd-mx td a.no { background: rgba(220, 38, 38, .1); color: #b91c1c; }
+.fd-mx td a:hover { outline: 2px solid var(--orange); }
+.fd-mxnote { margin: 12px 0 4px; font-size: 13.5px; color: var(--muted); } .fd-mxnote .ok { color: #15803d; } .fd-mxnote .no { color: #b91c1c; }
+:root[data-theme="dark"] .fd-mx td a.ok, :root[data-theme="dark"] .fd-mxnote .ok { color: #4ade80; } :root[data-theme="dark"] .fd-mx td a.no, :root[data-theme="dark"] .fd-mxnote .no { color: #f87171; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fd-mx td a.ok, :root:not([data-theme="light"]) .fd-mxnote .ok { color: #4ade80; } :root:not([data-theme="light"]) .fd-mx td a.no, :root:not([data-theme="light"]) .fd-mxnote .no { color: #f87171; } }
+@media (max-width: 460px) { body.fd-wide .fd-card { padding: 16px 10px; } .fd-mx tr > th:first-child { width: 29%; font-size: 15.5px; } .fd-mx td a { height: 34px; } }
 
 /* Karte */
 .fd-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 20px; box-shadow: var(--shadow); }
@@ -159,6 +209,9 @@ body[data-side="def"] .fd-choice.fwd b::after { color: #3b82f6; }
 .fd-gloss dd { margin: 0; color: var(--muted); font-size: 14px; }
 
 .fd-foot { max-width: 1380px; margin: 0 auto; padding: 8px 16px 28px; font-size: 12.5px; color: var(--muted); }
+.fd-src { margin: 0 0 12px; }
+.fd-src summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.fd-src p { margin: 4px 0; }
 .fd-footnav { display: flex; flex-wrap: wrap; gap: 8px; }
 .fd-footnav .fd-btn { display: inline-flex; align-items: center; font: 700 15px 'Barlow Condensed', sans-serif; text-decoration: none; }
 .fd-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: var(--navy); color: #fff; font-size: 14px; z-index: 70; max-width: 90vw; overflow-wrap: anywhere; }
@@ -326,7 +379,8 @@ body.kids .g-label small { font-family: 'Fredoka', sans-serif; }
 .c-log { margin-top: 12px; max-height: 40vh; }
 .c-fb { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
 .c-ovl { position: absolute; inset: 0; background: rgba(0, 0, 0, .25); }
-.c-ovl-hint { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); padding: 6px 10px; background: rgba(0, 0, 0, .8); color: #fff; font: 400 clamp(8px, 1.6vw, 12px) 'Press Start 2P', monospace; white-space: nowrap; border: 2px solid #fff; animation: blink 1s steps(2) infinite; }
+.c-ovl-hint small { display: block; margin-top: 3px; color: #ffd84d; font: 600 11.5px/1.2 'DM Sans', sans-serif; }
+.c-ovl-hint { text-align: center; position: absolute; left: 50%; top: 6px; transform: translateX(-50%); padding: 6px 10px; background: rgba(0, 0, 0, .8); color: #fff; font: 400 clamp(8px, 1.6vw, 12px) 'Press Start 2P', monospace; white-space: nowrap; border: 2px solid #fff; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { border-color: #ffd84d; } }
 .c-pick { position: absolute; transform: translate(-50%, -50%); width: clamp(38px, 6vw, 56px); height: clamp(38px, 6vw, 56px); border-radius: 50%; border: 4px solid #fff; background: rgba(0, 0, 0, .35); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(0, 0, 0, .4); animation: pulse 1s ease-in-out infinite; }
 .c-pick span { font: 400 clamp(7px, 1.3vw, 10px) 'Press Start 2P', monospace; text-shadow: 1px 1px 0 #000; }
