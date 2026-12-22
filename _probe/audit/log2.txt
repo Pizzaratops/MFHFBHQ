@@ -1,7 +1,99 @@
-Liga {"16":715} · Standard {"16":715,"17":715,"18":715} · Liga mit scoringPeriodId=17 {"17":715}
-Pos 1: 84 Spieler, Ø Abweichung 0.000, max 0.00 
-Pos 2: 165 Spieler, Ø Abweichung 0.000, max 0.00 
-Pos 3: 250 Spieler, Ø Abweichung 0.000, max 0.00 
-Pos 4: 138 Spieler, Ø Abweichung 0.000, max 0.00 
-Pos 5: 46 Spieler, Ø Abweichung 0.000, max 0.00 
-Pos 16: 32 Spieler, Ø Abweichung 0.000, max 0.00 
+$ node scripts/sync-espn-rosters.js
+/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/rosters-live.js aktualisiert: 202 Spieler über 12 Teams.
+
+$ node scripts/sync-espn-weekly-scores.js
+/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/weekly-scores.js aktualisiert: 78 Matchup-Eintragungen verarbeitet.
+/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/schedule.js aktualisiert: 96 Matchups über 16 Wochen.
+
+$ node scripts/sync-espn-player-stats.js
+Woche 3: 201 Spieler-Einträge aus dem Boxscore.
+Woche 4: 201 Spieler-Einträge aus dem Boxscore.
+Woche 5: 203 Spieler-Einträge aus dem Boxscore.
+Woche 6: 203 Spieler-Einträge aus dem Boxscore.
+Woche 7: 203 Spieler-Einträge aus dem Boxscore.
+Woche 8: 201 Spieler-Einträge aus dem Boxscore.
+Woche 9: 202 Spieler-Einträge aus dem Boxscore.
+Woche 10: 202 Spieler-Einträge aus dem Boxscore.
+Woche 11: 203 Spieler-Einträge aus dem Boxscore.
+Woche 12: 202 Spieler-Einträge aus dem Boxscore.
+Woche 13: 203 Spieler-Einträge aus dem Boxscore.
+Woche 14: 202 Spieler-Einträge aus dem Boxscore.
+Woche 15: 202 Spieler-Einträge aus dem Boxscore.
+/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/player-stats.js aktualisiert: 310 Spieler mit mind. 1 gespielter Woche.
+
+$ node sports/nfl/scripts/sync-projections.js bwp (Exit 2)
+bwp: 706 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16.
+⚠️ ESPN W17: nur 0 Spieler
+⚠️ ESPN W18: nur 0 Spieler
+
+$ node scripts/sync-max-pf.js bwp
+✅ bwp: Max PF für Wochen 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 (ESPN mBoxscore (Starter + Bank, ohne IR))
+
+$ node sports/nfl/scripts/snapshot-matchups.js bwp (Exit 1)
+node:internal/modules/cjs/loader:1210
+  throw err;
+  ^
+
+Error: Cannot find module '/home/runner/work/MFHFBHQ/MFHFBHQ/sports/nfl/scripts/snapshot-matchups.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
+    at Module._load (node:internal/modules/cjs/loader:1038:27)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
+    at node:internal/main/run_main_module:28:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v20.20.2
+
+$ node sports/nfl/scripts/snapshot-matchups.js bwp --force (Exit 1)
+node:internal/modules/cjs/loader:1210
+  throw err;
+  ^
+
+Error: Cannot find module '/home/runner/work/MFHFBHQ/MFHFBHQ/sports/nfl/scripts/snapshot-matchups.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
+    at Module._load (node:internal/modules/cjs/loader:1038:27)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
+    at node:internal/main/run_main_module:28:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v20.20.2
+
+$ node scripts/sync-sleeper.js
+Liga "Dynasty of Pretend Experts (real)" (2026), Status post_season, NFL-Woche 16
+Lade players/nfl (~5MB) ...
+✅ Sleeper Sync: 14 Teams, 327 Kaderspieler, 15 gewertete Wochen, 38 Trades.
+Geaendert: data/rosters-live.js, data/league-info.js
+
+$ node sports/nfl/scripts/sync-projections.js dope
+dope: 973 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16/17/18.
+
+$ node sports/nfl/scripts/snapshot-matchups.js dope --force (Exit 1)
+node:internal/modules/cjs/loader:1210
+  throw err;
+  ^
+
+Error: Cannot find module '/home/runner/work/MFHFBHQ/MFHFBHQ/sports/nfl/scripts/snapshot-matchups.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
+    at Module._load (node:internal/modules/cjs/loader:1038:27)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
+    at node:internal/main/run_main_module:28:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v20.20.2
+
+$ git diff --stat -- leagues
+ leagues/bwp/data/max-pf.js        |  4 ++--
+ leagues/bwp/data/player-stats.js  |  4 ++--
+ leagues/bwp/data/projections.js   | 13 +++++++++----
+ leagues/bwp/data/rosters-live.js  |  2 +-
+ leagues/bwp/data/schedule.js      |  2 +-
+ leagues/bwp/data/weekly-scores.js |  2 +-
+ leagues/dope/data/league-info.js  |  2 +-
+ leagues/dope/data/projections.js  | 16 +++++++++-------
+ leagues/dope/data/rosters-live.js | 10 +++++-----
+ 9 files changed, 31 insertions(+), 24 deletions(-)
