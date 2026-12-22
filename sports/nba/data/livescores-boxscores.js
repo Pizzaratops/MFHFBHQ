@@ -3434,9 +3434,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910159",
-      line: "Philadelphia 76ers @ Charlotte Hornets (3:58 - 1st)",
+      line: "Philadelphia 76ers @ Charlotte Hornets (4:43 - 2nd)",
       completed: false,
-      statusText: "3:58 - 1st",
+      statusText: "4:43 - 2nd",
       away: {
         abbr: "PHI", name: "Philadelphia 76ers", score: null,
         players: [
@@ -3452,9 +3452,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910160",
-      line: "New York Knicks @ Cleveland Cavaliers (4:46 - 1st)",
+      line: "New York Knicks @ Cleveland Cavaliers (5:06 - 2nd)",
       completed: false,
-      statusText: "4:46 - 1st",
+      statusText: "5:06 - 2nd",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -3470,9 +3470,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910161",
-      line: "Sacramento Kings @ Orlando Magic (3:12 - 1st)",
+      line: "Sacramento Kings @ Orlando Magic (5:04 - 2nd)",
       completed: false,
-      statusText: "3:12 - 1st",
+      statusText: "5:04 - 2nd",
       away: {
         abbr: "SAC", name: "Sacramento Kings", score: null,
         players: [
@@ -3488,9 +3488,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910162",
-      line: "Portland Trail Blazers @ Brooklyn Nets (12/21 - 7:30 PM EST)",
+      line: "Portland Trail Blazers @ Brooklyn Nets (3:04 - 1st)",
       completed: false,
-      statusText: "12/21 - 7:30 PM EST",
+      statusText: "3:04 - 1st",
       away: {
         abbr: "POR", name: "Portland Trail Blazers", score: null,
         players: [
@@ -3506,9 +3506,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910163",
-      line: "Chicago Bulls @ Miami Heat (12/21 - 7:30 PM EST)",
+      line: "Chicago Bulls @ Miami Heat (2:56 - 1st)",
       completed: false,
-      statusText: "12/21 - 7:30 PM EST",
+      statusText: "2:56 - 1st",
       away: {
         abbr: "CHI", name: "Chicago Bulls", score: null,
         players: [
