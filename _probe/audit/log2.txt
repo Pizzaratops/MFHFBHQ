@@ -1,54 +1,32 @@
-$ node scripts/sync-espn-rosters.js
-/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/rosters-live.js aktualisiert: 202 Spieler über 12 Teams.
-
-$ node scripts/sync-espn-weekly-scores.js
-/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/weekly-scores.js aktualisiert: 78 Matchup-Eintragungen verarbeitet.
-/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/schedule.js aktualisiert: 96 Matchups über 16 Wochen.
-
-$ node scripts/sync-espn-player-stats.js
-715 Spieler geschrieben (Saison 2026).
-
-$ node sports/nfl/scripts/sync-projections.js bwp
-bwp: 797 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16/17/18.
-
-$ node scripts/sync-max-pf.js bwp
-✅ bwp: Max PF für Wochen 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 (ESPN mBoxscore (Starter + Bank, ohne IR))
-
-$ node sports/nfl/scripts/snapshot-matchups.js bwp
-Woche 16: Snapshot-Fenster 2026-12-23T09:00:00.000Z bis 2026-12-25T01:15:00.000Z, jetzt nichts zu tun.
-
-$ node sports/nfl/scripts/snapshot-matchups.js bwp --force
-bwp Woche 16: 12 neue Team-Snapshots (12/12).
-
-$ node scripts/sync-sleeper.js
-Liga "Dynasty of Pretend Experts (real)" (2026), Status post_season, NFL-Woche 16
-Lade players/nfl (~5MB) ...
-✅ Sleeper Sync: 14 Teams, 327 Kaderspieler, 15 gewertete Wochen, 38 Trades.
-Geaendert: data/teams.js, data/rosters-live.js, data/weekly-scores.js, data/schedule.js, data/position-points.js, data/draft.js, data/trades.js, data/player-stats.js, data/league-info.js
-
-$ node sports/nfl/scripts/sync-projections.js dope
-dope: 805 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16/17/18.
-
-$ node sports/nfl/scripts/snapshot-matchups.js dope --force
-dope Woche 16: 8 neue Team-Snapshots (8/8).
-
-$ git diff --stat -- leagues
- leagues/bwp/data/matchup-snapshots.js  | 764 ++++++++++++++++++++++++++++++++-
- leagues/bwp/data/max-pf.js             |   4 +-
- leagues/bwp/data/player-stats.js       |  14 +-
- leagues/bwp/data/projections.js        |  13 +-
- leagues/bwp/data/rosters-live.js       |  24 +-
- leagues/bwp/data/schedule.js           |   2 +-
- leagues/bwp/data/weekly-scores.js      |   2 +-
- leagues/dope/data/draft.js             |   2 +-
- leagues/dope/data/league-info.js       |   4 +-
- leagues/dope/data/matchup-snapshots.js | 612 +++++++++++++++++++++++++-
- leagues/dope/data/player-stats.js      |   4 +-
- leagues/dope/data/position-points.js   |   2 +-
- leagues/dope/data/projections.js       |  16 +-
- leagues/dope/data/rosters-live.js      |  12 +-
- leagues/dope/data/schedule.js          |  48 ++-
- leagues/dope/data/teams.js             |   2 +-
- leagues/dope/data/trades.js            |   2 +-
- leagues/dope/data/weekly-scores.js     |   2 +-
- 18 files changed, 1452 insertions(+), 77 deletions(-)
+Typen {"DRAFT":73,"ADD":107,"TRADE":22}
+Status {"activatedDate":1775671904833,"createdAsLeagueType":3,"creationInfo":{"clientAddress":null,"platform":"cinco_8734","source":"{A2309081-2E64-489A-9141-81AAA2393BC1}"},"currentLeagueType":0,"currentMatchupPeriod":16,"finalScoringPeriod":17,"firstScoringPeriod":3,"isActive":true,"isExpired":false,"isFull":true,"isPlayoffMatchupEdited":false,"isToBeDeleted":false,"isViewable":false,"isWaiverOrderEdited":false,"lastUpdateInfo":{"clientAddress":null,"platform":"lm-processor","source":"NightlyLeagueUpdateTaskProcessor"},"latestScoringPeriod":16,"previousSeasons":[2019,2020,2021,2022,2023,2024,2025],"standingsUpdateDate":1797927198097,"teamsJoined":12,"transactionScoringPeriod":16,"waiverLastExecutionDate":1797927198058,"waiverProcessStatus":{"2026-09-25T07:16:44.534+00:00":4,"2026-09-30T07:41:09.416+00:00":5,"2026-10-01T07:06:05.653+00:00":1,"2026-10-03T07:05:57.342+00:00":1,"2026-10-04T07:34:28.261+00:00":1,"2026-10-07T07:11:33.566+00:00":5,"2026-10-14T07:14:30.895+00:00":4,"2026-10-21T07:30:26.420+00:00":4,"2026-10-28T07:12:31.671+00:00":9,"2026-10-30T08:09:13.426+00:00":1,"2026-10-31T07:05:57.143+00:00":2,"2026-11-04T08:07:07.934+00:00":5,"2026-11-11T08:43:22.229+00:00":4,"2026-11-12T08:35:57.763+00:00":1,"2026-11-18T08:41:19.655+00:00":8,"2026-11-19T08:21:01.309+00:00":2,"2026-11-20T08:48:29.471+00:00":1,"2026-11-25T08:16:47.832+00:00":5,"2026-11-27T08:57:01.153+00:00":1,"2026-12-02T08:28:41.257+00:00":2,"2026-12-09T08:53:33.867+00:00":6,"2026-12-10T09:15:52.825+00:00":1,"2026-12-11T08:56:25.494+00:00":2,"2026-12-16T08:56:42.292+00:00":3}}
+2026-10-07T18:05:25.967Z 2 Jalen Coker
+2026-10-07T18:05:25.967Z 6 Bhayshul Tuten
+2026-11-17T20:22:01.848Z 5 George Pickens
+2026-11-19T19:58:01.426Z 5 D'Andre Swift
+2026-11-19T19:58:01.426Z 5 Justin Jefferson
+2026-11-19T19:58:01.426Z 9 De'Von Achane
+2026-11-19T19:58:01.426Z 9 Brock Bowers
+2026-11-20T16:21:53.071Z 1 Matthew Golden
+2026-11-20T16:21:53.071Z 1 Drake Maye
+2026-11-20T16:21:53.071Z 12 Ollie Gordon II
+2026-11-20T16:21:53.071Z 12 Caleb Williams
+2026-11-24T08:03:03.925Z 1 Brian Thomas Jr.
+2026-11-24T08:03:03.925Z 8 David Montgomery
+2026-11-25T08:35:01.342Z 2 Deebo Samuel Sr.
+2026-11-25T08:35:01.342Z 2 Alvin Kamara
+2026-11-25T08:35:01.342Z 7 Davante Adams
+2026-12-01T08:06:19.094Z 1 Rome Odunze
+2026-12-01T08:06:19.094Z 2 Josh Cameron
+2026-12-01T08:06:19.094Z 2 Chris Rodriguez Jr.
+2026-12-06T11:51:02.595Z 1 Carnell Tate
+2026-12-06T11:51:02.595Z 4 Germie Bernard
+2026-12-06T11:51:02.595Z 4 Jacory Croskey-Merritt
+2027 Liga HTTP 404
+Saison 2026 200 {"abbrev":"FFL 2026","active":true,"display":true,"displayOrder":0,"endDate":1837580400000,"gameId":1,"id":2026,"name":"Fantasy Football 2026","startDate":1774422000000}
+Draft {"completeDate":1790185460002,"drafted":true,"inProgress":false,"picks":192,"bsp":[{"autoDraftTypeId":0,"bidAmount":0,"id":1,"keeper":true,"lineupSlotId":20,"nominatingTeamId":0,"overallPickNumber":1,"playerId":4372016,"reservedForKeeper":true,"roundId":1,"roundPickNumber":1,"teamId":10,"tradeLocked":false},{"autoDraftTypeId":0,"bidAmount":0,"id":2,"keeper":true,"lineupSlotId":20,"nominatingTeamId":0,"overallPickNumber":2,"playerId":16800,"reservedForKeeper":true,"roundId":1,"roundPickNumber":2,"teamId":2,"tradeLocked":false},{"autoDraftTypeId":0,"bidAmount":0,"id":3,"keeper":true,"lineupSlotId":23,"nominatingTeamId":0,"overallPickNumber":3,"playerId":4248528,"reservedForKeeper":true,"roundId":1,"roundPickNumber":3,"teamId":11,"tradeLocked":false}]}
+DraftSettings {"auctionBudget":200,"availableDate":1790181900000,"date":1790181900000,"isTradingEnabled":false,"keeperCount":10,"keeperCountFuture":10,"keeperDeadlineDate":1787864400000,"keeperDeadlineFutureDate":1819738800000,"keeperOrderType":"MANUAL","leagueSubType":"NONE","orderType":"MANUAL","pickOrder":[10,2,11,8,4,13,5,7,12,6,9,1],"timePerSelection":90,"type":"OFFLINE"}
+TradeSettings {"allowOutOfUniverse":false,"deadlineDate":1796814000000,"max":-1,"revisionHours":24,"vetoVotesRequired":8}
+ScheduleSettings {"consolationLadderDisabled":false,"divisions":[{"id":0,"name":"East","size":12}],"matchupPeriodCount":14,"matchupPeriodLength":1,"matchupPeriods":{"1":[1],"2":[2],"3":[3],"4":[4],"5":[5],"6":[6],"7":[7],"8":[8],"9":[9],"10":[10],"11":[11],"12":[12],"13":[13],"14":[14],"15":[15],"16":[16],"17":[17]},"periodTypeId":1,"playoffMatchupPeriodLength":1,"playoffReseed":false,"playoffSeedingRule":"H2H_RECORD","playoffSeedingRuleBy":0,"playoffTeamCount":8,"proSeasonType":"REGULAR","variablePlayoffMatchupPeriodLength":false}
+Slots {"0":1,"1":0,"2":2,"3":0,"4":2,"5":0,"6":1,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":1,"17":1,"18":0,"19":0,"20":7,"21":1,"22":0,"23":1,"24":0}
+Sleeper 2027 Ligen []
