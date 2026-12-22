@@ -257,10 +257,18 @@ async function run() {
   let id = process.env.SLEEPER_LEAGUE_ID || cfg.SLEEPER_LEAGUE_ID;
   const players = await loadPlayers();
   const out = { syncedAt: new Date().toISOString(), league: id, source: 'Sleeper', managers: {}, seasons: {}, missing: [], current: {} };
+  // Frühere Sleeper-Ligen, die nicht über previous_league_id verknüpft sind
+  // (DOPE 2025: 1217065444419043328, von Beyaz am 22.12.2026 genannt)
+  const EXTRA = ['1217065444419043328'].concat(String(process.env.EXTRA_LEAGUES || '').split(',').filter(Boolean));
+  const queue = [id, ...EXTRA]; const seen = new Set();
   let first = true;
-  while (id) {
+  while (queue.length) {
+    id = queue.shift();
+    if (!id || seen.has(id)) continue; seen.add(id);
     const r = await season(id, players, hub);
+    if (out.seasons[r.y]) { console.log(`${r.y} doppelt, übersprungen`); continue; }
     out.seasons[r.y] = r.S;
+    if (r.prev) queue.unshift(r.prev);
     Object.assign(out.managers, r.managers, out.managers);
     if (first) {
       // Aktuelle Zuordnung Manager → Hub-Team (über Sleeper user_id)
@@ -270,9 +278,8 @@ async function run() {
       });
       first = false;
     }
-    id = r.prev;
   }
-  const ys = Object.keys(out.seasons);
+  const ys = Object.keys(out.seasons).sort();
   const header = `// ============================================================\n//  HISTORY_ARCHIVE — automatisch aus Sleeper (scripts/sync-sleeper-archive.js)\n//  DOPE-Saisons ${ys[0]}–${ys[ys.length - 1]}. Nicht von Hand editieren.\n//  games: [Woche, Team A, Team B, Pkt A, Pkt B, Playoff-Tier, Sieger]\n//  draft: [Pick, Runde, Team, Spieler, Keeper]\n//  weeks[w][team]: [Punkte, Optimal, Optimal-nach-Projektion (echte Pkt), Projektion eigene Aufstellung, Gegner, Bank]\n//  teams: w/l/t = nur Head-to-Head, mw/ml = Median-Spiel\n// ============================================================\n`;
   fs.writeFileSync(OUT, header + 'const HISTORY_ARCHIVE = ' + JSON.stringify(out) + ';\n');
   console.log('geschrieben', OUT, Math.round(fs.statSync(OUT).size / 1024) + ' KB');
