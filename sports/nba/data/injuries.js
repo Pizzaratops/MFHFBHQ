@@ -1,10 +1,10 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T16:05:41.518Z",
+  "updated": "2026-12-22T16:39:39.742Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
-    "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
+    "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-22"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Al Horford": ["GS","Day-To-Day","GTD","2026-12-22","Back",0,"2026-12-22"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
@@ -25,7 +25,7 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
     "Collin Gillespie": ["PHX","Out","GTD","2026-12-23","Ankle",0,"2026-12-21"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
-    "Darius Garland": ["LAC","Out","OUT","2026-12-23","Rest",0,"2026-12-21"],
+    "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-23","Rest",0,"2026-12-22"],
     "Darryn Peterson": ["UTAH","Out","GTD","2026-12-23","Groin",0,"2026-12-15"],
     "Day'Ron Sharpe": ["BKN","Day-To-Day","GTD","2026-12-23","Hip",0,"2026-12-22"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
@@ -40,7 +40,7 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
-    "Isaiah Jackson": ["LAC","Out","GTD","2026-12-23","Illness",0,"2026-12-21"],
+    "Isaiah Jackson": ["LAC","Day-To-Day","GTD","2026-12-23","Illness",0,"2026-12-22"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Ja Morant": ["POR","Day-To-Day","GTD","2026-12-23","Nose",0,"2026-12-22"],
     "Jabari Smith Jr.": ["HOU","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-20"],
@@ -76,6 +76,7 @@ const NBA_INJURIES = {
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-26","Knee",0,"2026-12-21"],
     "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-23","Calf",0,"2026-12-22"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
+    "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-27","Lower Leg",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Mikel Brown Jr.": ["BKN","Day-To-Day","GTD","2026-12-23","Rest",0,"2026-12-22"],
     "Miles McBride": ["NY","Out","GTD","2026-12-23","Groin",0,"2026-12-20"],
