@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T00:01:15.701Z",
+  "updated": "2026-12-22T00:25:48.820Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -35,7 +35,6 @@ const NBA_INJURIES = {
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-23","Knee",0,"2026-12-21"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
     "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-22","Abdomen",0,"2026-12-21"],
-    "Egor Demin": ["BKN","Day-To-Day","GTD","2026-12-21","Hip",0,"2026-12-21"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
@@ -78,7 +77,6 @@ const NBA_INJURIES = {
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-21","Toe",0,"2026-12-15"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-21","Knee",0,"2026-12-21"],
-    "Michael Porter Jr.": ["NO","Day-To-Day","GTD","2026-12-21","Illness",0,"2026-12-21"],
     "Mikel Brown Jr.": ["BKN","Out","OUT","2026-12-23","Rest",0,"2026-12-21"],
     "Miles McBride": ["NY","Out","OUT","2026-12-23","Groin",0,"2026-12-20"],
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-25","Calf",0,"2026-12-18"],
@@ -106,7 +104,6 @@ const NBA_INJURIES = {
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-28","Ankle",0,"2026-12-21"],
     "Tre Johnson": ["WSH","Day-To-Day","GTD","2026-12-22","Knee",0,"2026-12-21"],
-    "Trendon Watford": ["NO","Day-To-Day","GTD","2026-12-21","Ankle",0,"2026-12-21"],
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-23","Thumb",0,"2026-12-21"],
     "Trey Murphy III": ["BKN","Out","OUT","2026-12-23","Rest",0,"2026-12-21"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
