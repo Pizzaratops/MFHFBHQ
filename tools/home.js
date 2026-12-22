@@ -118,15 +118,18 @@ function nqRumble(ctx, team, weekly, season, weeks, st) {
 
 function nqRanking(ctx, team, weekly, season, weeks, st) {
   const { ui, data } = ctx, e = ui.esc;
+  // Nur die Hauptrunde: Playoff-Wochen stehen auch in WEEKLY_SCORES, zählen hier aber nirgends mit (22.12.2026)
+  const regEnd = ui.regEnd(ctx.league, data);
+  weeks = weeks.filter(w => w <= regEnd);
   const last = weeks[weeks.length - 1];
   const MX = data.MAX_PF && data.MAX_PF.season == season ? data.MAX_PF : null;
   const tabs = `<div class="seg" role="group">${[['table', 'Tabelle'], ['allplay', 'All-Play'], ['totals', 'Totals']].concat(MX ? [['maxpf', 'MaxPF']] : []).map(([k, l]) => `<button type="button" class="seg-btn${st.rank === k ? ' active' : ''}" data-nqrank="${k}"${k === 'maxpf' ? ' title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Für die Draft-Reihenfolge laut Regelwerk, nicht für Tabelle und Playoffs."' : ''}>${l}</button>`).join('')}</div>`;
-  const stand = ui.standings(weekly, season, Math.min(last, ui.regEnd(ctx.league, data)), (ctx.league.playoffs || {}).tiebreak);
+  const stand = ui.standings(weekly, season, last, (ctx.league.playoffs || {}).tiebreak);
   const T = {};
   stand.forEach(r => { T[r.teamId] = { id: r.teamId, rec: ui.record(r), pf: r.pf, pa: r.pa, wins: r.wins, aw: 0, al: 0, hw: 0, g: 0, max: -Infinity, min: Infinity }; });
   weeks.forEach(w => { const L = (weekly[season] || {})[w] || []; L.forEach(x => { const t = T[x.teamId]; if (!t) return; t.g++; t.max = Math.max(t.max, x.points); t.min = Math.min(t.min, x.points); if (x.points > x.opponentPoints) t.hw++; L.forEach(o => { if (o.teamId === x.teamId) return; if (x.points > o.points) t.aw++; else if (x.points < o.points) t.al++; }); }); });
   const PPs = data.POSITION_POINTS && data.POSITION_POINTS[season];
-  if (PPs) Object.values(PPs).forEach(wk => Object.entries(wk).forEach(([id, p]) => { const t = T[id]; if (!t) return; NQ_POS.forEach(([k]) => { t[k] = (t[k] || 0) + (p[k] || 0); }); }));
+  if (PPs) Object.entries(PPs).filter(([w]) => +w <= regEnd).map(x => x[1]).forEach(wk => Object.entries(wk).forEach(([id, p]) => { const t = T[id]; if (!t) return; NQ_POS.forEach(([k]) => { t[k] = (t[k] || 0) + (p[k] || 0); }); }));
   const list = Object.values(T).map(t => ({ ...t, ppw: t.g ? t.pf / t.g : 0, apPct: (t.aw + t.al) ? t.aw / (t.aw + t.al) : 0, luck: t.hw - ((t.aw + t.al) ? t.aw / (t.aw + t.al) : 0) * t.g }));
   const cell = (t, k) => `<td><span class="team-emoji">${e(team(t.id).emoji || '')}</span> ${e(team(t.id).name)}</td>`;
   if (st.rank === 'table') return `<section class="qk-sec"><div class="qk-head"><h2>📈 Ranking</h2>${tabs}</div><div class="table-wrap"><table class="table compact"><thead><tr><th class="num">#</th><th>Team</th><th class="num">Bilanz</th><th class="num">PF</th><th class="num">PA</th></tr></thead><tbody>
@@ -177,7 +180,7 @@ MFHFB.pages.register({
   label: 'Übersicht',
   icon: '🏠',
   applies: { scoring: ['points'] },
-  data: ['teams', 'weekly-scores', '?draft', '?sport:matchup-advantage', '?rosters-live', '?player-stats', '?position-points', '?schedule', '?max-pf'],
+  data: ['teams', 'weekly-scores', '?draft', '?sport:matchup-advantage', '?rosters-live', '?player-stats', '?position-points', '?schedule', '?max-pf', '?league-info'],
   mount(root, ctx) {
     const els = [...root.querySelectorAll('[data-cd]')];
     if (els.length) {

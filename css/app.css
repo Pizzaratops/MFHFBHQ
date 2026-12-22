@@ -316,33 +316,13 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 /* ---------- Bump-Chart ---------- */
 .bump-card { position: relative; padding: 10px 6px 8px; margin-bottom: 8px; overflow: visible; }
 .bump-wrap { width: 100%; overflow: hidden; }
-/* Vollbild (2.12.2026: statt 📸 im normalen Modus; 📸 erst im Vollbild) */
-.bump-full-btn {
-  position: absolute; bottom: 8px; right: 8px; z-index: 4; display: inline-flex; align-items: center; gap: 3px;
-  padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-  font: 700 11.5px 'DM Sans', sans-serif; cursor: pointer;
-}
-.bump-full-btn:hover { color: var(--text); border-color: var(--muted); }
-.bump-card:not(.is-full) > .share-btn { display: none; }
-.bump-rotate { display: none; }
-.bump-full-modes { display: none; }
-.bump-card.is-full .bump-full-modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 120px 6px 0; }
-.bump-card.is-full .bump-full-modes .seg-btn { font-size: 12px; padding: 4px 10px; }
-.bump-card.is-full .hot-run { font-size: 13px; padding: 5px 10px; margin-bottom: 6px; }
-.bump-card.is-full .fx-legend { font-size: 11px; }
-.bump-card.is-full .bump-hint { display: none; }
+/* Vollbild: gemeinsames Vollbild aus core/share.js; Umschalter ziehen in die Leiste (data-fs-tools) */
+.fs-tools { display: none; }
+.fs-on .bump-hint { display: none; }
+.fs-on .bump-wrap { overflow: visible; }
+.fs-on .hot-run { padding: 5px 10px; margin-bottom: 6px; }
 .bump-wrap.no-anim * { animation: none !important; }
 .bump-wrap.no-anim .fx-trail-glow, .bump-wrap.no-anim .fx-hot-draw { stroke-dashoffset: 0; }
-.bump-card.is-full {
-  position: fixed; inset: 0; z-index: 1000; margin: 0; border-radius: 0; border: 0;
-  overflow: auto; padding: 14px 14px 52px; background: var(--bg, var(--surface));
-}
-.bump-card.is-full .bump-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
-.bump-card.is-full > .bump-full-btn { top: 10px; bottom: auto; right: 10px; position: fixed; }
-.bump-card.is-full > .share-btn { position: fixed; bottom: 10px; right: 10px; opacity: 1; padding: 5px 12px; font-size: 12px; }
-.bump-card.is-full > .share-btn span { display: inline; }
-body.bump-full-open { overflow: hidden; }
-@media (orientation: portrait) and (max-width: 760px) { .bump-card.is-full .bump-rotate { display: block; color: var(--muted); font-size: 12px; margin: 6px 4px 0; } }
 .bump { display: block; }
 .bump-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 4; }
 .bump-week { fill: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .06em; }
@@ -610,25 +590,69 @@ tr.row-sel-3 td:first-child { box-shadow: inset 3px 0 0 var(--sel-3); }
 [data-share]:hover > .share-btn, .share-btn:focus-visible { opacity: 1; }
 .share-btn:disabled { cursor: wait; }
 @media (max-width: 760px) { .share-btn { opacity: .85; } .share-btn span { display: none; } }
-/* Vollbild für alle teilbaren Bereiche/Tabellen (core/share.js, 2.12.2026) */
+/* Vollbild für alle teilbaren Bereiche/Tabellen (core/share.js, neu 22.12.2026) */
 .fs-btn {
   position: absolute; bottom: 8px; right: 8px; z-index: 4; display: inline-flex; align-items: center; gap: 3px;
   padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
   font: 700 11.5px 'DM Sans', sans-serif; cursor: pointer; opacity: .7;
 }
 .fs-btn:hover, [data-share]:hover > .fs-btn { opacity: 1; color: var(--text); }
-.has-fs:not(.fs-full) > .share-btn { display: none; }
-.fs-host { position: relative; padding-bottom: 34px; }
-.fs-host > .fs-btn { bottom: 2px; }
-.fs-full {
-  position: fixed !important; inset: 0; z-index: 1000; margin: 0 !important; border-radius: 0 !important; border: 0 !important;
-  width: auto !important; max-width: none !important; max-height: none !important; overflow: auto;
-  padding: 52px 14px 60px !important; background: var(--bg, var(--surface)) !important;
+.fs-host { position: relative; padding-bottom: 32px; margin-bottom: 14px; }
+.fs-host > .table-wrap { margin-bottom: 4px; } /* Knopf gehört sichtbar zu seiner Tabelle */
+.fs-host > .fs-btn { bottom: 1px; }
+/* Bühne: das Einzige, was im Vollbild scrollt. Der Bereich darin (.fs-on) wird per zoom eingepasst. */
+:root { --fsb: 46px; }
+@media (max-height: 480px) { :root { --fsb: 40px; } }
+.fs-stage {
+  --fs-bg: var(--bg, var(--surface));
+  position: fixed; top: calc(var(--fsb) + env(safe-area-inset-top, 0px)); left: 0; right: 0; bottom: 0; z-index: 1000;
+  max-width: none !important; margin: 0 !important; overflow: auto; overscroll-behavior: contain; outline: none; background: var(--fs-bg);
+  padding: 8px max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
 }
-.fs-full > .fs-btn { position: fixed; top: 10px; right: 10px; bottom: auto; opacity: 1; }
-.fs-full > .share-btn { position: fixed; bottom: 10px; right: 10px; opacity: 1; padding: 5px 12px; font-size: 12px; }
-.fs-full > .share-btn span, .fs-full > .fs-btn span { display: inline; }
-.fs-full .table-wrap { max-height: none; }
+.fs-stage.flat { --fs-bg: var(--surface); }
+.fs-on {
+  position: relative !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important;
+  margin: 0 !important; padding: 0 !important; overflow: visible !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important;
+}
+.fs-on > .fs-btn, .fs-on > .share-btn { display: none; }
+.fs-on .table-wrap, .fs-on .fs-free { overflow: visible !important; max-height: none !important; }
+.fs-on.fs-host > .table-wrap { border: 0; border-radius: 0; box-shadow: none; margin: 0; background: transparent; }
+.fs-on .fs-stick > thead th { position: sticky; top: 0; z-index: 5; background: var(--fs-bg); box-shadow: inset 0 -1px 0 var(--border); }
+.fs-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: calc(var(--fsb) + env(safe-area-inset-top, 0px));
+  display: flex; align-items: center; gap: 6px; background: var(--surface2); border-bottom: 1px solid var(--border);
+  padding: env(safe-area-inset-top, 0px) max(8px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px));
+}
+.fs-bar[hidden], .fs-bar [hidden] { display: none; }
+.fs-name { flex: 1 1 auto; min-width: 0; font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fs-extra { display: none; }
+.fs-bar.has-extra .fs-name { flex: 0 1 auto; }
+.fs-bar.has-extra .fs-extra { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-left: 6px; }
+.fs-extra::-webkit-scrollbar { display: none; }
+.fs-extra > * { flex-shrink: 0; flex-wrap: nowrap; }
+.fs-extra .seg-btn { font-size: 12px; padding: 4px 9px; white-space: nowrap; }
+.fs-bar > button {
+  flex-shrink: 0; height: 32px; min-width: 36px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: 700 13px 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap;
+}
+.fs-bar > button:hover { border-color: var(--league-accent, var(--muted)); }
+.fs-bar > button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 900px) { .fs-bar.has-extra .fs-name { display: none; } .fs-bar.has-extra .fs-extra { margin-left: 0; } }
+@media (max-width: 560px) { .fs-bar > button { padding: 0 8px; } .fs-bar > button span { display: none; } }
+.fs-toast {
+  position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 1102; max-width: calc(100vw - 28px);
+  display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+  font: 700 13px 'DM Sans', sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.fs-toast img { height: 64px; max-width: 130px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border); }
+/* Hochkant gestelltes Board (data-fs-flip): Runden im Kopf, Teams als Zeilen */
+.table.draft.fs-flipped .round-col { position: sticky; top: 0; left: auto; width: auto; text-align: left; border-right: 0; padding: 6px 8px; }
+.table.draft.fs-flipped tbody th { position: sticky; left: 0; z-index: 1; background: var(--fs-bg, var(--surface)); vertical-align: middle; padding: 4px 10px 4px 4px; }
+.table.draft.fs-flipped tbody th, .table.draft.fs-flipped tbody td { border-top: 1px solid var(--border); }
+.fs-flipped .draft-head { max-width: 190px; }
+.fs-flipped .dcell { min-height: 0; min-width: 112px; }
+.fs-flipped .dcell .dname, .fs-flipped .dcell small { max-width: 190px; }
 body.fs-open { overflow: hidden; }
 
 /* ---------- Info-Tooltip (ⓘ): Erklärtexte erst beim Hovern / Antippen ---------- */
@@ -637,7 +661,7 @@ body.fs-open { overflow: hidden; }
 .info-tip .tip-i { font-style: normal; font-size: .62em; font-weight: 600; opacity: .5; vertical-align: .25em; margin-left: .35em; letter-spacing: 0; }
 .info-tip:hover .tip-i, .info-tip:focus .tip-i { opacity: 1; color: var(--league-accent); }
 .tip-float {
-  position: fixed; z-index: 1000; width: max-content; white-space: pre-line;
+  position: fixed; z-index: 1100; width: max-content; white-space: pre-line;
   font: 500 12.5px/1.5 'DM Sans', sans-serif; color: var(--text); text-align: left;
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
   box-shadow: 0 8px 24px rgba(0,0,0,.28); pointer-events: none;
@@ -833,7 +857,19 @@ tr.ah-ref td { border-top: 2px dashed var(--border); font-style: italic; }
 .po-seeds { margin: 0; padding-left: 22px; columns: 2; }
 @media (max-width: 640px) { .po-seeds { columns: 1; } }
 /* Draft-Reihenfolge (tools/nfl-draft.js) */
+.do-title { flex-wrap: wrap; row-gap: 6px; }
+.group-title .rule-tip {
+  padding: 3px 11px; border: 1px solid var(--border); border-radius: 99px; background: var(--surface); color: var(--text);
+  font: 700 12px/1.5 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0; white-space: nowrap;
+}
+.group-title .rule-tip:hover, .group-title .rule-tip:focus { border-color: var(--league-accent); color: var(--league-accent); }
 .do-table td, .do-table th { vertical-align: middle; }
-.do-table .dcell { white-space: nowrap; }
+.do-table.compact td { padding: 5px 7px; }
+.do-table .team-owner { white-space: nowrap; }
+.do-table .dcell { white-space: nowrap; min-width: 112px; min-height: 0; padding: 4px 9px 5px; gap: 0; }
+.do-st { font-weight: 700; } .do-st.in { color: #2e9d62; } .do-st.open { color: #c8a020; }
+.do-table .dcell .dname { max-width: none; }
+.do-table tbody tr:last-child th { border-bottom: 0; }
+/* Grenze Nicht-Playoff-/Playoff-Teams, nur in der Original-Reihenfolge */
+.do-table:not(:has(th[data-sort-dir])) tr.do-cut > * { border-top: 2px solid color-mix(in srgb, var(--muted) 55%, transparent); }
 .do-table tr.do-champ td, .do-table tr.do-champ th { background: color-mix(in srgb, var(--league-accent, var(--brand)) 10%, transparent); }
-.do-table .dcell { min-width: 120px; }

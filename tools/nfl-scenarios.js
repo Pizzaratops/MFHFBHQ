@@ -243,7 +243,7 @@
       <div class="page-head"><h1>🏆 Playoffs ${e(season)}</h1>
         <div class="page-sub">Setzliste nach Woche ${regEnd} · Top ${nT} · ${R.map(rd => `${rd.name} W${rd.w}`).join(' · ')}</div></div>
       ${diffHtml}
-      <section class="card po-card" data-share="Playoffs ${e(season)}"><div class="po-bracket">${cols}${champHtml}</div>${thirdHtml}</section>
+      <section class="card po-card" data-share="Playoffs ${e(season)}" data-fs-fit="all"><div class="po-bracket">${cols}${champHtml}</div>${thirdHtml}</section>
       ${missing ? `<p class="explain">„Punkte fehlen“: Die Plattform hat für das Team in dieser Woche kein Spiel geführt. Die Punkte lassen sich in <code>${e(league.dataBase || '')}playoff-scores.js</code> von Hand eintragen.</p>` : ''}
       <details class="card sc-card"><summary class="sc-sum"><span class="sc-team">Setzliste</span><span class="muted">Stand nach Woche ${regEnd}</span></summary><div class="sc-body"><ol class="po-seeds">${seeds.map(x => `<li><b>${e(team(x.id).name)}</b> <span class="muted">${x.rec}</span></li>`).join('')}</ol>${out ? `<p class="muted">Nicht dabei: ${out}</p>` : ''}</div></details>
       <p class="explain">Gesetzt wird nach der Abschlusstabelle der Hauptrunde${po.tiebreak === 'h2h' ? ' (Gleichstand: direkter Vergleich, dann Punkte)' : ''}. Kein Neusetzen: Die Sieger rücken im Baum weiter. Bei Punktgleichheit gewinnt das besser gesetzte Team. Ein Spiel gilt als entschieden, wenn alle NFL-Spiele der Woche beendet sind.</p>`;

@@ -186,9 +186,9 @@ MFHFB.charts = (function () {
       svg.querySelectorAll('.bump-line, .fx').forEach(g => g.classList.toggle('hot', !!hit && g.dataset.team === hit.dataset.team));
       if (hit && hit.dataset.tip && tip) {
         tip.textContent = hit.dataset.tip;
-        const r = wrap.getBoundingClientRect(), p = hit.getBoundingClientRect();
-        tip.style.left = Math.min(r.width - 10, Math.max(10, p.left - r.left + p.width / 2)) + 'px';
-        tip.style.top = (p.top - r.top - 8) + 'px';
+        const r = wrap.getBoundingClientRect(), p = hit.getBoundingClientRect(), k = r.width / (wrap.offsetWidth || r.width) || 1; // k = Zoom im Vollbild
+        tip.style.left = Math.min(r.width / k - 10, Math.max(10, (p.left - r.left + p.width / 2) / k)) + 'px';
+        tip.style.top = ((p.top - r.top) / k - 8) + 'px';
         tip.hidden = false;
       } else if (tip) tip.hidden = true;
     });
@@ -200,12 +200,14 @@ MFHFB.charts = (function () {
     wrap.addEventListener('click', ev => { const hit = ev.target.closest('[data-team]'); if (hit && onPick) onPick(hit.dataset.team); });
   }
 
-  // Zeichnet in echter Containerbreite und bei Größenänderung neu
+  // Zeichnet in echter Containerbreite und bei Größenänderung neu. wrap._draw(breite?)
+  //  nutzt das Vollbild (core/share.js) zum Einpassen; dort ist es allein zuständig.
   function responsive(wrap, draw) {
-    const run = () => { if (wrap.isConnected) wrap.innerHTML = draw(Math.max(320, wrap.clientWidth)); };
+    const run = w => { if (wrap.isConnected) wrap.innerHTML = draw(Math.max(320, Math.round(typeof w === 'number' ? w : wrap.clientWidth))); };
     run();
+    wrap._draw = run;
     let t;
-    const onResize = () => { if (!wrap.isConnected) { window.removeEventListener('resize', onResize); return; } clearTimeout(t); t = setTimeout(run, 120); };
+    const onResize = () => { if (!wrap.isConnected) { window.removeEventListener('resize', onResize); return; } if (wrap.closest('.fs-on')) return; clearTimeout(t); t = setTimeout(run, 120); };
     window.addEventListener('resize', onResize);
     return run;
   }

@@ -22,20 +22,12 @@
 (function () {
   const MAX_SEL = 3;
   const SEL_CLASSES = ['sel-1', 'sel-2', 'sel-3'];
-  // Vollbild bleibt beim Umschalten der Ansicht (Neu-Rendern) bestehen
-  let FULL = false;
-  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
-  const closeFull = () => { const c = document.querySelector('.bump-card.is-full'); if (c && c._setFull) c._setFull(false); else FULL = false; };
-  const onFs = () => { if (!fsEl() && FULL) closeFull(); };
-  document.addEventListener('fullscreenchange', onFs);
-  document.addEventListener('webkitfullscreenchange', onFs);
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && FULL) closeFull(); });
-  // Seite verlassen → Vollbild zu
-  window.addEventListener('hashchange', () => { if (FULL && !location.hash.includes('rolling')) { FULL = false; document.body.classList.remove('bump-full-open'); if (fsEl()) { try { Promise.resolve((document.exitFullscreen || document.webkitExitFullscreen).call(document)).catch(() => {}); } catch (e) { /* egal */ } } } });
-
   function ranksByWeek(ctx, mode) {
     const { data, ui } = ctx;
-    const { season, weeks } = ui.seasonWeeks(data.WEEKLY_SCORES);
+    // Nur die Hauptrunde: In den Playoff-Wochen haben nicht mehr alle Teams ein Spiel
+    //  (22.12.2026: DOPE-Seite stürzte ab, weil in W15 zwei Teams fehlten).
+    const regEnd = ui.regEnd(ctx.league, data);
+    const sw = ui.seasonWeeks(data.WEEKLY_SCORES), season = sw.season, weeks = sw.weeks.filter(w => w <= regEnd);
     const tb = (ctx.league.playoffs || {}).tiebreak;
     const byTeam = {};
     if (mode === 'week' || mode === 'roll3') {
@@ -61,8 +53,7 @@
       });
       return { season, weeks, byTeam };
     }
-    const regEnd = ui.regEnd(ctx.league, data);
-    weeks.filter(w => w <= regEnd).forEach(w => {
+    weeks.forEach(w => {
       let list = ui.standings(data.WEEKLY_SCORES, season, w, tb);
       if (mode === 'points') list = list.slice().sort((a, b) => b.pf - a.pf);
       list.forEach((r, i) => { (byTeam[r.teamId] = byTeam[r.teamId] || {})[w] = { ...r, rank: i + 1 }; });
@@ -167,11 +158,12 @@
     const avg = id => { const r = model.weeks.map(w => model.byTeam[id][w]).filter(Boolean).map(c => c.rank); return r.reduce((a, b) => a + b, 0) / (r.length || 1); };
     const rows = teams.filter(t => model.byTeam[t.id]).sort((a, b) => weekMode
       ? avg(a.id) - avg(b.id)
-      : (model.byTeam[a.id][lastW] || {}).rank - (model.byTeam[b.id][lastW] || {}).rank);
+      : ((model.byTeam[a.id][lastW] || {}).rank || 99) - ((model.byTeam[b.id][lastW] || {}).rank || 99));
     const jx = jumps(ctx, model, set.mode);
     const hot = jx.hot;
     const sub = { roll3: 'Rang nach dem Punkteschnitt der letzten 3 Wochen (Formkurve) – nach jeder Woche', standings: 'Tabellenplatz nach jeder Woche (Siege, Tiebreak: Punkte)', points: 'Rang nach kumulierten Punkten nach jeder Woche', week: 'Rang nach den Punkten der jeweiligen Woche · Tabelle nach Ø-Wochenrang sortiert', maxpf: 'Rang nach dem MaxPF (bestmögliche Aufstellung) der jeweiligen Woche · Tabelle nach Ø-Wochenrang sortiert · Draft-Reihenfolge nach MaxPF ab Draft 2028' };
 
+    const modeName = { roll3: 'Ø 3 Wochen', week: 'Punkte der Woche', points: 'Punkte kumuliert', standings: 'Tabelle (W-L)', maxpf: 'MaxPF' }[set.mode] || '';
     const seg = [['roll3', 'Rolling Ø 3 Wochen'], ['week', 'Punkte der Woche'], ['points', 'Punkte kumuliert'], ['standings', 'Tabelle (W-L)']].concat(ctx.data.MAX_PF ? [['maxpf', 'MaxPF']] : []).map(([v, l]) =>
       `<button type="button" class="seg-btn${set.mode === v ? ' active' : ''}" data-mode="${v}" aria-pressed="${set.mode === v}"${v === 'maxpf' ? ' title="MaxPF = Punkte der bestmöglichen Aufstellung jeder Woche (Starter + Bank). Rang nach dem MaxPF der jeweiligen Woche. Zählt ab Draft 2028 für die Draft-Reihenfolge, nicht für Tabelle und Playoffs."' : ''}>${l}</button>`).join('');
 
@@ -185,9 +177,8 @@
         ${teams.map(t => { const k = sel.indexOf(t.id); return `<button type="button" class="pick${k > -1 ? ' on ' + SEL_CLASSES[k] : ''}" data-pick="${e(t.id)}" aria-pressed="${k > -1}" title="${e(t.name)}">${e(t.emoji || '🏈')}<span>${e(t.name)}</span></button>`; }).join('')}
         ${sel.length ? '<button type="button" class="pick clear" data-clear>✕ Auswahl leeren</button>' : ''}
       </div>
-      <div class="card bump-card" data-share-width="1400">
-        <button type="button" class="bump-full-btn no-share" data-full title="Vollbild – danach 📸 für ein sauberes Bild">⛶<span> Vollbild</span></button>
-        <div class="bump-full-modes no-share"><div class="seg" role="group">${seg}</div><div class="seg" role="group"><button type="button" class="seg-btn anim-btn${set.anim ? ' active' : ''}" data-anim aria-pressed="${set.anim}" title="Animationen der Raketen, Fallschirme und Glutspur an/aus">${set.anim ? '✨ Animation an' : '⏸ Animation aus'}</button></div></div>
+      <div class="card bump-card" data-share="Rolling Rankings · ${e(modeName)}" data-share-width="1400">
+        <div class="fs-tools no-share" data-fs-tools><div class="seg" role="group">${seg}</div><button type="button" class="seg-btn anim-btn${set.anim ? ' active' : ''}" data-anim aria-pressed="${set.anim}" title="Animationen an/aus" aria-label="Animationen an/aus">${set.anim ? '✨' : '⏸'}</button></div>
         ${hot ? `<button type="button" class="hot-run" data-pick="${e(hot.id)}" title="Team hervorheben">
           <span class="hr-fire" aria-hidden="true">🔥</span>
           <span><b>Heißester Lauf:</b> ${e(team(hot.id).emoji || '')} <b>${e(team(hot.id).name)}</b> klettert ${hot.weeks === 1 ? 'in einer Woche' : `seit W${hot.since} ${hot.weeks} Wochen in Folge`} von Platz ${hot.from} auf ${hot.to}
@@ -195,7 +186,6 @@
         <div class="bump-wrap${set.anim ? '' : ' no-anim'}" data-bump>${chartSvg(ctx, model, sel, 900, jx.fx)}</div>
         <div class="bump-tip" hidden></div>
         ${jx.fx.length ? '<div class="fx-legend"><span>🚀 großer Sprung nach oben</span><span>🪂 Absturz</span><span>🔥 Glutspur + XL-🚀 = heißester Lauf</span></div>' : ''}
-        <div class="bump-rotate no-share">📱 Handy quer drehen für die ganze Ansicht – oder seitlich wischen.</div>
         <div class="bump-hint explain">${sel.length ? '' : 'Tipp: bis zu drei Teams oben antippen, um ihren Verlauf hervorzuheben. '}Hovern zeigt Details.</div>
       </div>
       <h2 class="group-title">Als Tabelle</h2>
@@ -211,8 +201,8 @@
               <td class="num strong">${ui.num(avg(t.id), 1)}</td>
             </tr>`;
             }
-            const cur = model.byTeam[t.id][lastW].rank, prev = prevW && model.byTeam[t.id][prevW] ? model.byTeam[t.id][prevW].rank : null;
-            const mv = prev ? prev - cur : 0;
+            const cur = (model.byTeam[t.id][lastW] || {}).rank, prev = prevW && model.byTeam[t.id][prevW] ? model.byTeam[t.id][prevW].rank : null;
+            const mv = prev && cur ? prev - cur : 0;
             return `<tr${k > -1 ? ` class="row-${SEL_CLASSES[k]}"` : ''}>
               <td><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span class="team-name">${e(t.name)}</span></span></td>
               ${model.weeks.map(w => { const c = model.byTeam[t.id][w]; return `<td class="num${w === lastW ? ' strong' : ''}"${c && c.from != null ? ` title="Ø ${e(ui.num(c.pts, 1))} Pkt"` : ''}>${c ? c.rank : '–'}</td>`; }).join('')}
@@ -229,7 +219,7 @@
     label: 'Rolling Rankings',
     icon: '📊',
     applies: { scoring: ['points'] },
-    data: ['teams', 'weekly-scores', '?max-pf'],
+    data: ['teams', 'weekly-scores', '?max-pf', '?league-info'], // league-info: Playoff-Start (Sleeper)
     render,
     mount(root, ctx) {
       const set = settings(ctx);
@@ -252,57 +242,10 @@
       const sel = set.sel.filter(id => model.byTeam[id]).slice(0, MAX_SEL);
       const fx = jumps(ctx, model, set.mode).fx;
       const card = wrap.closest('.bump-card');
-      // Normal: in Containerbreite. Vollbild: in ≥1000 px zeichnen und dann auf den
-      //  Bildschirm einpassen (Breite und Höhe, nicht kleiner als 70 %, sonst scrollen).
-      const fit = () => {
-        const svg = wrap.querySelector('svg'); if (!svg) return;
-        const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
-        const below = [...card.querySelectorAll('.fx-legend, .bump-rotate')].reduce((h, x) => h + x.offsetHeight, 0);
-        const availH = window.innerHeight - wrap.getBoundingClientRect().top + card.scrollTop - below - 24;
-        const k = Math.max(0.7, Math.min(1, wrap.clientWidth / W, availH / H));
-        svg.style.width = Math.round(W * k) + 'px'; svg.style.height = Math.round(H * k) + 'px'; svg.style.margin = '0 auto';
-      };
-      const paint = () => {
-        if (!wrap.isConnected) return;
-        const full = card.classList.contains('is-full'), w = Math.max(320, wrap.clientWidth);
-        wrap.innerHTML = chartSvg(ctx, model, sel, full ? Math.max(1000, w) : w, fx);
-        if (full) fit();
-      };
-      paint();
-      let rt;
-      const onResize = () => { if (!wrap.isConnected) { window.removeEventListener('resize', onResize); return; } clearTimeout(rt); rt = setTimeout(paint, 120); };
-      window.addEventListener('resize', onResize);
+      // Zeichnet in Containerbreite, bei Größenänderung und beim Einpassen im Vollbild neu (core/share.js)
+      const paint = MFHFB.charts.responsive(wrap, w => chartSvg(ctx, model, sel, w, fx));
       // Bild-Export: immer in 1400 px Breite neu zeichnen, egal wie schmal der Bildschirm ist
       card._sharePrep = () => { wrap.classList.add('no-anim'); wrap.innerHTML = chartSvg(ctx, model, sel, 1360, fx); return () => { if (set.anim) wrap.classList.remove('no-anim'); paint(); }; };
-      card._shareClone = clone => clone.classList.remove('is-full');
-      // Vollbild: ganze Seite im Fullscreen (bleibt beim Umschalten der Ansicht erhalten,
-      //  + Querformat, wo erlaubt), die Karte als Overlay darüber (auch iPhone ohne Fullscreen-API)
-      const fullBtn = card.querySelector('[data-full]');
-      const setFull = on => {
-        FULL = on;
-        card.classList.toggle('is-full', on);
-        document.body.classList.toggle('bump-full-open', on);
-        fullBtn.innerHTML = on ? '✕<span> Schließen</span>' : '⛶<span> Vollbild</span>';
-        fullBtn.title = on ? 'Vollbild schließen' : 'Vollbild – danach 📸 für ein sauberes Bild';
-        requestAnimationFrame(paint);
-      };
-      card._setFull = setFull;
-      fullBtn.addEventListener('click', async ev => {
-        ev.preventDefault(); ev.stopPropagation();
-        if (card.classList.contains('is-full')) {
-          setFull(false);
-          if (fsEl()) { try { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* egal */ } }
-          return;
-        }
-        setFull(true);
-        const de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen;
-        if (req && !fsEl()) {
-          try { await req.call(de); if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape').catch(() => {}); }
-          catch (e) { /* kein Fullscreen erlaubt → Overlay bleibt */ }
-        }
-        setTimeout(paint, 250);
-      });
-      if (FULL) setFull(true);
       // Hover: Team hervorheben + Tooltip; Klick: Team (ab)wählen
       MFHFB.charts.bumpInteract(wrap, root.querySelector('.bump-tip'), id => {
         const btn = root.querySelector(`[data-pick="${CSS.escape(id)}"]`);

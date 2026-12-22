@@ -134,7 +134,7 @@
         <span><i class="sw traded"></i> Getradeter Pick</span>
         ${league.keepers ? '<span><i class="sw keeper"></i> Keeper</span>' : ''}
       </div>
-      <div class="table-wrap draft-wrap"><table class="table draft"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+      <div class="table-wrap draft-wrap"><table class="table draft"${d.rounds <= 6 ? ' data-fs-flip="Team"' : ''}><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
   }
 
   // ---------- Keeper-Übersicht ----------
@@ -214,7 +214,7 @@
     const list = rev.map(id => {
       const p = rank[id] <= nP;
       const mp = maxpf ? ` · Max PF ${fmt(maxpf[id] || 0)}` : '';
-      return { id, fixed: !p || !!champ, why: id === champ ? '🏆 Champion' + mp : `Platz ${rank[id]} · ${p ? 'Playoffs' : 'keine Playoffs'}${mp}` };
+      return { id, playoffs: p, champ: id === champ, fixed: !p || !!champ, why: `${id === champ ? '🏆 Champion' : 'Platz ' + rank[id]}${mp}` };
     });
     // Gleicher Max PF (DOPE: Regel noch offen, Regelwerk Abschnitt 9)
     const ties = [];
@@ -231,7 +231,26 @@
     const tByName = byName(teams);
     const owner = {};
     (d.future[year] || []).forEach(p => { owner[`${p.from}|${p.round}`] = p.owner; });
-    const n = O.list.length;
+    const n = O.list.length, nNon = n - O.nP;
+    // Regeln und Status erklären sich per Hover bzw. Antippen (.info-tip, core/pages.js)
+    const tip = lines => `tabindex="0" data-tip="${e(lines.join('\n'))}"`;
+    const RULES = O.rule === 'maxpf-champ-last' ? [
+      `• Picks 1–${nNon}: Teams ohne Playoffs, niedrigster Max PF zuerst. Diese Picks stehen fest.`,
+      `• Picks ${nNon + 1}–${n - 1}: Playoff-Teams ohne den Champion, ebenfalls niedrigster Max PF zuerst.`,
+      `• Pick ${n}: der Champion, in jeder Runde als Letzter. Alle Playoff-Teams hinter ihm rücken einen Platz vor.`,
+      '• Max PF = bestmögliche Aufstellung jeder Woche, über die Regular Season summiert (wie bei Sleeper unter Standings → Details).',
+      '• Der Draft ist linear: jede Runde in derselben Reihenfolge.',
+      '• Sanktionen aus der Tanking-Regel sind hier nicht eingerechnet.',
+    ] : [
+      '• Umgekehrte Abschlusstabelle der Regular Season: Der Letzte pickt zuerst.',
+      `• Picks 1–${nNon}: Teams ohne Playoffs. Diese Picks stehen fest.`,
+      `• Pick ${n}: der Champion, in jeder Runde als Letzter. Alle Teams hinter ihm rücken einen Platz vor.`,
+      '• Der Draft ist linear: jede Runde in derselben Reihenfolge.',
+    ];
+    const status = x => !O.done ? tip(['Noch offen: Die Hauptrunde läuft noch.'])
+      : x.champ ? tip(['Steht fest: Der Champion pickt in jeder Runde als Letzter.'])
+      : x.fixed ? tip([x.playoffs ? 'Steht fest: Der Champion ist entschieden.' : 'Steht fest: An den Picks der Teams ohne Playoffs ändert sich nichts mehr.'])
+      : tip([`Noch offen: Der Champion rutscht auf den letzten Spot (Pick ${n}), alle Playoff-Teams hinter ihm rücken einen Platz vor.`]);
     const rows = O.list.map((x, i) => {
       const t = tById[x.id] || { name: x.id, emoji: '' };
       const cells = rounds.map((r, ri) => {
@@ -241,17 +260,15 @@
           ? `<td><div class="dcell traded"><small class="muted">${pick}</small> <span class="dname">${e((tByName[o] || {}).emoji || '')} ${e(o)}</span></div></td>`
           : `<td><div class="dcell open"><small class="muted">${pick}</small> <span class="dname">Own</span></div></td>`;
       }).join('');
-      return `<tr${x.why.startsWith('🏆') ? ' class="do-champ"' : ''}><th class="num">${i + 1}</th><td><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span class="team-name">${e(t.name)}</span></span><div class="small muted">${e(x.why)}</div></td><td>${x.fixed ? '<span class="sc-badge in">fix</span>' : '<span class="sc-badge open">vorläufig</span>'}</td>${cells}</tr>`;
+      const fix = O.done && x.fixed;
+      const cls = [x.champ && 'do-champ', i === nNon && 'do-cut'].filter(Boolean).join(' ');
+      return `<tr${cls ? ` class="${cls}"` : ''}><th class="num">${i + 1}</th><td data-sort-value="${e(t.name)}"><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span><span class="team-name">${e(t.name)}</span><span class="team-owner"><span class="do-st info-tip ${fix ? 'in' : 'open'}" ${status(x)}>${fix ? 'fix' : 'vorläufig'}</span> · ${e(x.why)}</span></span></span></td>${cells}</tr>`;
     }).join('');
-    const nNon = n - O.nP;
+    const ties = O.ties.length ? `<div class="card po-warn">⚠️ <b>Gleicher Max PF:</b> ${O.ties.map(([a, b]) => e((tById[a] || {}).name || a) + ' / ' + e((tById[b] || {}).name || b)).join(', ')}. Die Regel dafür ist noch offen (Regelwerk Abschnitt 9).</div>` : '';
     return `
-      <h2 class="group-title">Draft-Reihenfolge ${year} <span>${!O.done ? 'Hauptrunde läuft noch' : O.rule === 'maxpf-champ-last' ? 'nach Max PF der Regular Season (bis Woche ' + O.regEnd + ')' : 'umgekehrte Tabelle nach Woche ' + O.regEnd}</span></h2>
-      ${O.rule === 'maxpf-champ-last'
-        ? `<div class="card po-warn"><b>Achtung:</b> Champion rutscht auf den letzten Spot, alle Playoff-Teams hinter ihm rücken nach. Non-Playoffteams sind fest.
-        <div class="small muted" style="margin-top:6px">Teams ohne Playoffs picken zuerst, aufsteigend nach Max PF (niedrigster Max PF = 1.01). Danach die Playoff-Teams außer dem Champion, ebenfalls aufsteigend nach Max PF (Picks ${nNon + 1}–${n - 1}). Der Champion pickt in jeder Runde als Letzter (Pick ${n}). Max PF = bestmögliche Aufstellung jeder Woche, über die Regular Season summiert (wie bei Sleeper unter Standings → Details). Der Draft ist linear. Sanktionen aus der Tanking-Regel sind hier nicht eingerechnet.</div>${O.ties.length ? `<div class="small" style="margin-top:6px">⚠️ Gleicher Max PF: ${O.ties.map(([a, b]) => e((tById[a] || {}).name || a) + ' / ' + e((tById[b] || {}).name || b)).join(', ')} – Regel noch offen (Regelwerk Abschnitt 9).</div>` : ''}</div>`
-        : `<div class="card po-warn"><b>Achtung:</b> Champion rutscht auf den letzten Spot, alle anderen rücken nach. Non-Playoffteams sind allerdings fest.
-        <div class="small muted" style="margin-top:6px">Umgekehrte Abschlusstabelle der Regular Season: Der Letzte pickt zuerst. Steht der Champion fest, rutscht er auf Pick ${n} (in jeder Runde), alle Teams hinter ihm rücken einen Platz nach vorne. Picks 1–${nNon} (Teams ohne Playoffs) ändern sich dadurch nicht. Der Draft ist linear.</div></div>`}
-      <div class="table-wrap draft-wrap" data-share="Draft-Reihenfolge ${year}"><table class="table compact do-table"><thead><tr><th class="num">#</th><th>Team</th><th></th>${rounds.map(r => `<th>${e(r)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      <h2 class="group-title do-title">Draft-Reihenfolge ${year} <span class="info-tip rule-tip no-share" role="note" aria-label="Regeln zur Draft-Reihenfolge" ${tip(RULES)}>ⓘ Regeln</span><span>${!O.done ? 'Hauptrunde läuft noch' : O.rule === 'maxpf-champ-last' ? 'nach Max PF bis Woche ' + O.regEnd : 'umgekehrte Tabelle nach Woche ' + O.regEnd}</span></h2>
+      ${ties}
+      <div class="table-wrap" data-share="Draft-Reihenfolge ${year}"><table class="table compact do-table"><thead><tr><th class="num">#</th><th>Team</th>${rounds.map(r => `<th>${e(r)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
   // ---------- Future Draft Boards ----------
@@ -299,7 +316,7 @@
         ${years.map(y => `<a role="tab" class="week-btn done${y === year ? ' active' : ''}" aria-selected="${y === year}" href="${href('futurepicks', y)}">${y}</a>`).join('')}
       </div>
       ${draftOrderHtml(ctx, d, year, rounds)}
-      <div class="table-wrap draft-wrap"><table class="table draft compact-board"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+      <div class="table-wrap draft-wrap" data-share="Future Picks ${year}"><table class="table draft compact-board"${rounds.length <= 6 ? ' data-fs-flip="Team"' : ''}><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
   }
 
   const DATA = ['teams', 'draft', 'trades'];

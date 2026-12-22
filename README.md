@@ -18,7 +18,7 @@ core/data.js          Daten-Loader (const-Datendateien per fetch, ohne Globals; 
 core/pages.js         Seiten-Registry (applies / when / data) + UI-Helfer
 core/charts.js        SVG-Radar, Bump-Chart, Modal
 core/espn.js          ESPN-Abruf im Browser über den eigenen Cloudflare-Worker (+ Fallback-Proxies)
-core/share.js         „📸 Teilen“: Bereiche mit data-share (+ Standard-Karten) als PNG teilen/speichern
+core/share.js         Vollbild (Bühne + Leiste, passt sich ein) und „📸 Bild“: Bereiche mit data-share (+ alle Tabellen) als PNG teilen/speichern
 vendor/               html2canvas 1.4.1 (MIT), nur beim Teilen nachgeladen
 sports/nfl/           NFL-weit: Teams, Matchup-Engine, Matchup Advantage, Fantasy Units … + scripts/ + data/
 sports/nba/           NBA-weit: nba.js (Kategorien, Score-Modi, Namen) + scripts/ + data/  (siehe README dort)
