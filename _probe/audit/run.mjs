@@ -1,11 +1,8 @@
-import fs from 'fs'; import zlib from 'zlib';
-const D = '_probe/audit/', log = []; const S = 2026;
-const f = { players: { limit: 1000, sortPercOwned: { sortPriority: 1, sortAsc: false }, filterStatsForTopScoringPeriodIds: { value: 1, additionalValue: [16, 17, 18].map(w => `11${S}${w}`) } } };
-const ck = { Cookie: `espn_s2=${process.env.ESPN_S2}; SWID=${process.env.SWID}` }; const B = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${S}/segments/0`;
-const g = async u => { const r = await fetch(u, { headers: { accept: 'application/json', ...ck, 'x-fantasy-filter': JSON.stringify(f) } }); const j = await r.json(); const m = new Map(); (j.players || []).forEach(x => { const p = x.player || x; (p.stats || []).filter(s => s.statSourceId === 1 && s.statSplitTypeId === 1 && s.seasonId === S).forEach(s => m.set(p.fullName + '|' + p.defaultPositionId + '|' + s.scoringPeriodId, s.appliedTotal)); }); return m; };
-const a = await g(`${B}/leagues/91260355?view=kona_player_info&scoringPeriodId=16`), b = await g(`${B}/leaguedefaults/3?view=kona_player_info&scoringPeriodId=16`), c = await g(`${B}/leagues/91260355?view=kona_player_info&scoringPeriodId=17`);
-const per = m => [...m.keys()].reduce((o, k) => { const w = k.split('|')[2]; o[w] = (o[w] || 0) + 1; return o; }, {});
-log.push('Liga ' + JSON.stringify(per(a)) + ' · Standard ' + JSON.stringify(per(b)) + ' · Liga mit scoringPeriodId=17 ' + JSON.stringify(per(c)));
-const diff = {}; a.forEach((v, k) => { if (!b.has(k)) return; const pos = k.split('|')[1]; diff[pos] = diff[pos] || { n: 0, d: 0, max: 0, ex: '' }; const x = Math.abs(v - b.get(k)); diff[pos].n++; diff[pos].d += x; if (x > diff[pos].max) { diff[pos].max = x; diff[pos].ex = `${k} Liga ${v.toFixed(2)} Standard ${b.get(k).toFixed(2)}`; } });
-Object.entries(diff).forEach(([p, x]) => log.push(`Pos ${p}: ${x.n} Spieler, Ø Abweichung ${(x.d / x.n).toFixed(3)}, max ${x.max.toFixed(2)} ${x.ex}`));
+import fs from 'fs'; import { execSync } from 'child_process';
+const D = '_probe/audit/', log = [];
+const run = (c, cwd) => { try { const o = execSync(c + ' 2>&1', { maxBuffer: 1e8, cwd, env: process.env }).toString(); log.push('$ ' + c + '\n' + o); } catch (e) { log.push(`$ ${c} (Exit ${e.status})\n` + (e.stdout || '')); } };
+for (const s of ['sync-espn-rosters', 'sync-espn-weekly-scores', 'sync-espn-player-stats']) run(`node scripts/${s}.js`, 'leagues/bwp');
+run('node sports/nfl/scripts/sync-projections.js bwp'); run('node scripts/sync-max-pf.js bwp'); run('node sports/nfl/scripts/snapshot-matchups.js bwp'); run('node sports/nfl/scripts/snapshot-matchups.js bwp --force');
+run('node scripts/sync-sleeper.js', 'leagues/dope'); run('node sports/nfl/scripts/sync-projections.js dope'); run('node sports/nfl/scripts/snapshot-matchups.js dope --force');
+run('git diff --stat -- leagues'); execSync(`tar czf ${D}data.tgz leagues/bwp/data leagues/dope/data`); execSync('git checkout -- leagues');
 fs.writeFileSync(D + 'log2.txt', log.join('\n')); console.log(log.join('\n'));
