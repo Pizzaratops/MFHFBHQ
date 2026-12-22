@@ -308,6 +308,7 @@ body[data-side="def"] .fd-choice.fwd b::after { color: #3b82f6; }
 .sb-team i { position: absolute; bottom: -8px; left: 10px; font-style: normal; font-size: 8px; background: var(--orange); padding: 2px 4px; border-radius: 3px; }
 .sb-mid { display: flex; flex-direction: column; justify-content: center; align-items: center; background: #000; border-radius: 6px; font-size: 13px; color: #7dff8a; text-align: center; padding: 6px; }
 .sb-mid small { font-size: 9px; color: #bbb; margin-top: 6px; line-height: 1.5; }
+.sb-mid .sep { font-style: normal; }
 @media (max-width: 560px) { .g-score { grid-template-columns: 1fr 1fr; } .sb-mid { grid-column: 1 / -1; } .sb-team b { font-size: 18px; } }
 
 .g-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
@@ -605,3 +606,33 @@ canvas[hidden] + canvas.fd-hud { display: none; }
 .fd-mini .m-man { stroke: #fff; stroke-width: .6; stroke-dasharray: 1 .8; }
 .fd-mini .m-ring { stroke: #fff; stroke-width: .4; opacity: .8; }
 .fd-mini .m-blitz { stroke: #ff5a5a; stroke-width: 1.1; }
+
+/* Handy hochkant (Karriere, NFL-Woche, Kids): Anzeigetafel in einer Zeile und Feld kleben oben, Calls direkt darunter.
+   Ein ganzer Spielzug geht ohne Scrollen, beim Snap springt nichts. Eingerastet wird mit FDVIEW.dock() */
+@media (max-width: 700px) and (orientation: portrait) {
+  body:has(.c-play:not([hidden])) .fd-top { position: relative; }
+  .c-play .c-score { position: sticky; top: 0; z-index: 8; grid-template-columns: minmax(0, .82fr) minmax(0, .82fr) minmax(0, 1.36fr); gap: 3px; margin: 0; padding: 3px; border-width: 2px; border-radius: 9px; box-shadow: 0 0 0 5px var(--bg); }
+  .c-play .sb-mid { grid-column: auto; padding: 4px 3px; font-size: 11px; }
+  .c-play .sb-mid small { margin-top: 4px; font-size: 7.5px; line-height: 1.4; }
+  .c-play .sb-mid .sep { display: block; height: 0; overflow: hidden; }
+  .c-play .sb-team { padding: 5px 6px 5px 5px; gap: 3px; border-left-width: 4px; font-size: 9.5px; }
+  .c-play .sb-team b { font-size: 16px; }
+  .c-play .sb-team i { top: 2px; bottom: auto; left: 4px; padding: 1px 2px; font-size: 6px; }
+  .c-play .sb-team.poss::after { top: 1px; right: 2px; font-size: 9px; }
+  .c-play .c-grid { display: flex; flex-direction: column; align-items: stretch; gap: 9px; }
+  .c-play .c-grid > div:first-child, .c-play .c-viewer { display: contents; }
+  .c-play .c-screen { order: 1; position: sticky; top: 0; z-index: 7; width: 100%; margin: 0; box-shadow: 0 0 0 6px var(--bg); }
+  .c-play .c-score + .c-grid { margin-top: 5px; }
+  .c-play .c-score + .c-grid .c-screen { top: calc(var(--sb, 47px) + 5px); }
+  .c-play .c-grid > div:last-child, body.fd-playing .c-play .c-grid > div:last-child { display: block; order: 2; }
+  .c-play .c-score + .c-grid > div:last-child { min-height: calc(100vh - 290px); } /* genug Höhe, damit die Seite eingerastet bleibt, auch wenn das Panel kurz ist */
+  .c-play .g-ctrl { order: 3; margin: 0; }
+  .c-play .k-score .sb-team b { font-size: 17px; } .c-play .k-score .sb-team span { font-size: 12.5px; line-height: 1.1; }
+  .c-play .g-panel { padding: 10px 12px; }
+  .c-play .g-look { position: relative; padding: 9px 12px; margin-bottom: 9px; }
+  .c-play .g-look small { line-height: 2.6; }
+  .c-play .g-tipbtn { position: absolute; top: 6px; right: 7px; margin: 0; } /* neben „Du siehst“, spart eine Zeile */
+  .c-play .g-panel.sub .g-look b { padding-right: 72px; }
+  .c-play .g-look b { font-size: 22px; }
+  .c-play .g-panel.sub .g-look span, .c-play .g-panel.sub .g-look small, .c-play .g-panel.sub .g-why, .c-play .g-panel.sub .c-fb { display: none; }
+}

@@ -66,6 +66,7 @@
   function make(root, o) {
     o = o || {};
     if (cur) cur.cancel();
+    anchor(root);
     const q = s => root.querySelector(s), pixC = q('.c-pix'), topC = q('.c-top'), egoC = q('.c-ego');
     const R = { pixel: PixelView(pixC), top: TopView(topC), ego: EgoView(egoC) };
     const V = cur = { root, ovl: q('.c-ovl'), eyes: q('.c-eyes'), label: q('.g-label'), timer: q('.c-timer'), raf: 0, last: null, read: null };
@@ -174,9 +175,28 @@
 
   // Gelber Kreis im Read: Den nimmt gleich ein Vorblocker
   const leadNote = ro => ro.kind === 'run' && (ro.leads || []).length ? '<small>Gelb: Den nimmt der Lead Blocker</small>' : '';
-  // Während des Spielzugs: am Handy das Panel ausblenden, Feld ins Bild holen
+  // ---------- Handy hochkant: Anzeigetafel und Feld kleben oben (fd.css), das Panel liegt direkt darunter ----------
+  const phone = () => !!(window.matchMedia && window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches);
+  function anchor(root) { // Merkpunkt über der Anzeigetafel: Klebende Kästen verraten ihren eigentlichen Platz nicht
+    const top = root.closest('.c-play') && (root.closest('.c-play').querySelector('.c-score') || root.closest('.c-grid')); if (!top || (top.previousElementSibling && top.previousElementSibling.classList.contains('c-dock'))) return;
+    const a = document.createElement('div'); a.className = 'c-dock'; top.parentNode.insertBefore(a, top);
+  }
+  // Seite dort einrasten: nach jedem Spielzug und in jedem Untermenü beginnt das Panel genau unter dem Feld
+  function dock() {
+    if (!cur || !phone()) return;
+    requestAnimationFrame(() => {
+      const play = cur && cur.root.closest('.c-play'), a = play && play.querySelector('.c-dock'); if (!a || !a.getClientRects().length && !play.offsetParent) return;
+      const sb = play.querySelector('.c-score'); if (!sb) return; // Drills: Frage und Feld passen auch so
+      play.style.setProperty('--sb', sb.offsetHeight + 'px'); // so viel Platz braucht die Anzeigetafel über dem Feld
+      const fs = document.fullscreenElement || document.webkitFullscreenElement || (document.body.classList.contains('pseudo-fs') && play.closest('.fd-fsroot')), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const y = Math.round(a.getBoundingClientRect().top + (fs ? fs.scrollTop - fs.getBoundingClientRect().top : window.scrollY)), at = fs ? fs.scrollTop : window.scrollY;
+      if (Math.abs(at - y) > 3) (fs || window).scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+  // Während des Spielzugs: am Tablet das Panel ausblenden und das Feld ins Bild holen, am Handy steht es schon dort
   function playing(on) {
     document.body.classList.toggle('fd-playing', on);
+    if (phone()) { if (on) dock(); return; }
     const sc = on && cur && cur.root.querySelector('.c-screen');
     if (sc && !document.fullscreenElement) { const r = sc.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   }
@@ -194,9 +214,9 @@
       if (req) Promise.resolve(req.call(el)).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => { B.add('pseudo-fs'); redrawSoon(50); });
       else B.add('pseudo-fs');
     }
-    redrawSoon(200);
+    redrawSoon(200); setTimeout(dock, 260);
   }
-  document.addEventListener('fullscreenchange', () => redrawSoon(150));
+  document.addEventListener('fullscreenchange', () => { redrawSoon(150); setTimeout(dock, 220); });
   let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = redrawSoon(120); }); // Drehen, Fenster ziehen
 
   document.addEventListener('click', e => {
@@ -207,5 +227,5 @@
     else fullscreen();
   });
 
-  window.FDVIEW = { html, make, playing, spread, get view() { return view; }, get cur() { return cur; } };
+  window.FDVIEW = { html, make, playing, dock, spread, get view() { return view; }, get cur() { return cur; } };
 })();

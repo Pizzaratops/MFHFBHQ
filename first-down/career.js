@@ -348,7 +348,7 @@
     const G = R.G, opp = oppTeam(R.week), me = myTeam(), st = G.st;
     const offIsMe = st && st.off === 'me';
     $('#cScore').innerHTML = [['me', me, G.us], ['op', opp, G.them]].map(([k, t, sc]) => `<div class="sb-team${st && st.off === k ? ' poss' : ''}${k === 'me' ? ' you' : ''}" style="--tc:${t.jersey}"><span>${t.emoji} ${esc(k === 'me' ? me.abbr : t.abbr)}</span><b>${sc}</b>${k === 'me' ? '<i>DU</i>' : ''}</div>`).join('') +
-      `<div class="sb-mid">${G.phase === 'end' ? 'FINAL' : st ? `${ordinal(st.down)} &amp; ${st.toGo}<small>BALL ${st.yl === 50 ? '50' : st.yl < 50 ? (offIsMe ? me.abbr : opp.abbr) + ' ' + st.yl : (offIsMe ? opp.abbr : me.abbr) + ' ' + (100 - st.yl)} · ${driveName()}</small>` : ''}</div>`;
+      `<div class="sb-mid">${G.phase === 'end' ? 'FINAL' : st ? `${ordinal(st.down)} &amp; ${st.toGo}<small>BALL ${st.yl === 50 ? '50' : st.yl < 50 ? (offIsMe ? me.abbr : opp.abbr) + ' ' + st.yl : (offIsMe ? opp.abbr : me.abbr) + ' ' + (100 - st.yl)}<i class="sep"> · </i>${driveName()}</small>` : ''}</div>`;
     $('#cLog').innerHTML = G.log.slice(0, 40).map(l => `<li class="${l.head ? 'head' : ''}">${l.t}</li>`).join('');
     panel();
   }
@@ -416,7 +416,8 @@
   }
   // Bild vor dem Snap: gleicher Seed wie im Spielzug, also stehen alle dort, wo sie gleich loslaufen
   function showPre() { const pd = R.G.pending; if (pd) R.V.still(pd.look ? staticSim('iz', pd.look, pd.seed) : staticSim(pd.o, 'c2', pd.seed), ctxOf()); }
-  function panel() {
+  function panel() { fillPanel(); const p = $('#cPanel'); if (p) p.classList.toggle('sub', !!R.G.sub); FV.dock(); }
+  function fillPanel() {
     const G = R.G, p = $('#cPanel'), st = G.st;
     const last = G.fb ? `<div class="c-fb">${G.fb}</div>` : '';
     if (G.phase === 'end') {

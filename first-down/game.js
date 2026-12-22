@@ -229,14 +229,15 @@
     $('#setup').hidden = true; el.hidden = false;
     const st = G.st;
     $('#gScore').innerHTML = G.teams.map(k => `<div class="sb-team${st && st.offTeam === k ? ' poss' : ''}${G.user === k ? ' you' : ''}" style="--tc:${TEAMS[k].jersey}"><span>${TEAMS[k].emoji} ${k}</span><b>${G.score[k]}</b>${G.user === k ? '<i>DU</i>' : ''}</div>`).join('') +
-      `<div class="sb-mid">${G.phase === 'end' ? 'FINAL' : `${ordinal(st.down) || '4TH'} &amp; ${st.toGo}<small>BALL ${esc(spotShort(st))} · ${driveName().toUpperCase()}</small>`}</div>`;
+      `<div class="sb-mid">${G.phase === 'end' ? 'FINAL' : `${ordinal(st.down) || '4TH'} &amp; ${st.toGo}<small>BALL ${esc(spotShort(st))}<i class="sep"> · </i>${driveName().toUpperCase()}</small>`}</div>`;
     renderPanel();
     $('#gLog').innerHTML = G.log.slice(0, 30).map(l => l.head ? `<li class="head">${l.text}</li>` : `<li>${l.text}</li>`).join('');
   }
   function renderCalls() {
     $('#gPanel').innerHTML = `<div class="g-reveal"><div><small>${TEAMS[G.st.offTeam].name} Offense</small><b>${OPLAYS[G.last.o].icon} ${OPLAYS[G.last.o].name}</b></div><span>vs</span><div><small>${TEAMS[G.st.defTeam].name} Defense</small><b>${DCALLS[G.last.d].icon} ${DCALLS[G.last.d].name}</b></div></div><p class="muted">Snap …</p>`;
   }
-  function renderPanel() {
+  function renderPanel() { fillPanel(); $('#gPanel').classList.toggle('sub', !!(G && G.sub)); FV.dock(); }
+  function fillPanel() {
     const p = $('#gPanel'), st = G.st;
     if (G.phase === 'end') {
       const u = G.score[G.user], c = G.score[G.cpu];
@@ -272,7 +273,7 @@
           </div>${replayBtn}`;
       } else {
         const c = cpuFourth(st);
-        if (c === 'go') { G.goForIt = true; renderPanel(); return; }
+        if (c === 'go') { G.goForIt = true; fillPanel(); return; }
         fourth(c); return;
       }
       return;

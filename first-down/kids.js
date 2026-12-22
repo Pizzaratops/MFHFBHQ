@@ -199,12 +199,13 @@
     }
     const st = G.st;
     $('#kScore').innerHTML = `<div class="sb-team you" style="--tc:${myTeam().jersey}"><span>⭐ ${esc(K.name)}</span><b>${G.pts}</b></div><div class="sb-team" style="--tc:${opp.jersey}"><span>${opp.emoji} ${esc(opp.name)}</span><b>🛡️</b></div>
-      <div class="sb-mid">${G.phase === 'end' ? 'ENDE' : `${st.down}. VERSUCH · NOCH ${st.toGo}<small>ANGRIFF ${G.drive}/3 · ZIEL ${100 - st.yl} YARDS</small>`}</div>`;
+      <div class="sb-mid">${G.phase === 'end' ? 'ENDE' : `${st.down}. VERSUCH<i class="sep"> · </i>NOCH ${st.toGo}<small>ANGRIFF ${G.drive}/3<i class="sep"> · </i>ZIEL ${100 - st.yl} YARDS</small>`}</div>`;
     panel();
   }
   const kidPlay = o => { for (const k in KIDS_CALLS) if (KIDS_CALLS[k].sub[o]) return KIDS_CALLS[k].label.replace(/^\S+\s/, '') + ': ' + KIDS_CALLS[k].sub[o].split(':')[0]; return OPLAYS[o].name; };
   const ctxNow = o => ({ yl: R.G.st.yl, toGo: R.G.st.toGo, offTeam: myTeam(), defTeam: KIDS_TEAMS[KIDS_LEVELS[R.n - 1].opp], kids: true, playName: o ? kidPlay(o) : null });
-  function panel() {
+  function panel() { fillPanel(); const p = $('#kPanel'); if (p) p.classList.toggle('sub', !!R.G.sub); FV.dock(); }
+  function fillPanel() {
     const G = R.G, p = $('#kPanel'), l = KIDS_LEVELS[R.n - 1];
     if (G.phase === 'pat') { p.innerHTML = `${G.fb}${bruno('TOUCHDOWN! 🎉 Das sind 6 Punkte! Jetzt darfst du noch mal: Extra Point (kicken) oder 2-Point Conversion (noch mal von ganz nah)?', 'wow')}<div class="g-cats k-cats"><button class="g-cat k-cat" data-kpat="kick"><b>🦶 Extra Point (Kick)</b><span>1 Punkt · klappt fast immer</span></button><button class="g-cat k-cat" data-kpat="two"><b>💪 2-Point Conversion (noch mal von der 2)</b><span>2 Punkte · klappt ungefähr jedes zweite Mal</span></button></div>`; return; }
     if (G.phase === 'over') { p.innerHTML = `${G.fb}${bruno(G.overMsg, 'wow')}<button class="k-big" data-act="knextdrive">${G.drive < 3 ? 'Nächster Angriff →' : 'Zum Ergebnis 🏆'}</button>`; return; }
