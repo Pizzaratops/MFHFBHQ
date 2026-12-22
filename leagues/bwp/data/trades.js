@@ -82,10 +82,10 @@ const TRADES = [
   {
     date: "2026-11-16",
     teamA: "The Bear Witch Project",
-    teamAGives: ["George Pickens", "2027 1st (spätester von BWP)", "2027 1st (zweitspätester von BWP)"],
+    teamAGives: ["George Pickens", "2027 1st (via Beastmode)", "2027 1st (via Team Beermode)"],
     teamB: "Lion Cereals",
     teamBGives: ["Germie Bernard", "2027 1st"],
-    note: "BWP gibt die beiden spätesten seiner 2027er 1sts ab (eigener, Beastmode, Team Beermode, Burrowhead Dancers). Welche das sind, steht erst mit der Draft-Reihenfolge fest; Stand 16.11. die von Beastmode und Team Beermode.",
+    note: "Vereinbart waren die beiden spätesten 2027er 1sts von BWP. Seit dem Ende der Hauptrunde steht fest: Das sind die von Beastmode und Team Beermode.",
   },
   {
     date: "2026-11-19",
@@ -118,9 +118,9 @@ const TRADED_PICKS_2026 = [
 const FUTURE_PICKS = {
   2027: [
     // 16.11.2026: BWP gibt seine beiden SPÄTESTEN 2027er 1sts an Lion Cereals
-    // (aus: eigener, Beastmode, Team Beermode, Burrowhead). VORLÄUFIG eingetragen
-    // sind Beastmode + Team Beermode (Stand 16.11. klar die spätesten). Nach
-    // Saisonende gegen die echte Draft-Reihenfolge prüfen und ggf. umtragen.
+    // (aus: eigener, Beastmode, Team Beermode, Burrowhead). Geprüft 22.12.2026:
+    // eigener 1.01 und Burrowhead 1.03 stehen fest, Beermode (1.09/1.10/1.12)
+    // und Beastmode (1.11/1.12) sind sicher die spätesten.
     { round: "1st", from: "Beastmode",     owner: "Lion Cereals" },
     { round: "2nd", from: "Beastmode",     owner: "The Bear Witch Project" },
     { round: "3rd", from: "Beastmode",     owner: "The Lamartrix" },
