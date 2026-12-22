@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T17:39:15.420Z",
+  "updated": "2026-12-22T19:01:13.265Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-22"],
@@ -26,7 +26,7 @@ const NBA_INJURIES = {
     "Collin Gillespie": ["PHX","Out","GTD","2026-12-23","Ankle",0,"2026-12-21"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-23","Rest",0,"2026-12-22"],
-    "Darryn Peterson": ["UTAH","Out","GTD","2026-12-23","Groin",0,"2026-12-15"],
+    "Darryn Peterson": ["UTAH","Out","OUT","2026-12-26","Groin",0,"2026-12-15"],
     "Day'Ron Sharpe": ["BKN","Day-To-Day","GTD","2026-12-23","Hip",0,"2026-12-22"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","GTD","2026-12-22","Knee",0,"2026-12-22"],
@@ -60,9 +60,9 @@ const NBA_INJURIES = {
     "Joan Beringer": ["MIN","Out","OUT","2026-12-25","Knee",0,"2026-12-16"],
     "Joel Embiid": ["PHI","Out","OUT","2026-12-29","Ankle",0,"2026-12-20"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
-    "Jordan Clarkson": ["NY","Out","GTD","2026-12-23","Foot",0,"2026-12-16"],
+    "Jordan Clarkson": ["NY","Out","OUT","2026-12-25","Foot",0,"2026-12-16"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
-    "Josh Green": ["UTAH","Out","GTD","2026-12-23","Ankle",0,"2026-12-05"],
+    "Josh Green": ["UTAH","Out","OUT","2026-12-26","Ankle",0,"2026-12-22"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
     "Karlo Matkovic": ["NO","Out","OUT","2026-12-26","Achilles",0,"2026-12-19"],
