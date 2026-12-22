@@ -1,10 +1,7 @@
-$ node leagues/bwp/scripts/sync-espn-player-stats.js
-715 Spieler geschrieben (Saison 2026).
-
-$ node sports/nfl/scripts/sync-projections.js bwp (Exit 2)
-bwp: 791 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16.
-⚠️ ESPN W17: nur 0 Spieler
-⚠️ ESPN W18: nur 0 Spieler
-
-$ node sports/nfl/scripts/sync-projections.js dope
-dope: 973 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16/17/18.
+Liga {"16":715} · Standard {"16":715,"17":715,"18":715} · Liga mit scoringPeriodId=17 {"17":715}
+Pos 1: 84 Spieler, Ø Abweichung 0.000, max 0.00 
+Pos 2: 165 Spieler, Ø Abweichung 0.000, max 0.00 
+Pos 3: 250 Spieler, Ø Abweichung 0.000, max 0.00 
+Pos 4: 138 Spieler, Ø Abweichung 0.000, max 0.00 
+Pos 5: 46 Spieler, Ø Abweichung 0.000, max 0.00 
+Pos 16: 32 Spieler, Ø Abweichung 0.000, max 0.00 
