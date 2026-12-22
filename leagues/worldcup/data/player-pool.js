@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-22T13:02:56.841Z
+//  Stand: 2026-12-22T14:03:01.231Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -426,7 +426,7 @@ const WC_PLAYER_POOL = [
 ["06cdh","GG Jackson","MEM","PF","SF,PF,F,Flx","FA"],
 ["031m2","Giannis Antetokounmpo","MIA","PF","PF,C,F,Flx","T"],
 ["05xo5","Giorgi Bezhanishvili","(N/A)","PF","PF,F,Flx","FA"],
-["051oy","Goga Bitadze","ORL","C","C,Flx","T"],
+["051oy","Goga Bitadze","ORL","C","C,Flx","WW"],
 ["048zq","Gracin Bakumanya","(N/A)","C","C,Flx","FA"],
 ["06cc2","Gradey Dick","LAC","SG","SG,G,SF,F,Flx","FA"],
 ["07ag3","Graham Ike","GSW","F","SF,PF,C,F,Flx","FA"],
@@ -582,7 +582,7 @@ const WC_PLAYER_POOL = [
 ["06304","Javante McCoy","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["05qys","Javin DeLaurier","(N/A)","C","PF,C,F,Flx","FA"],
 ["062k1","Javon Freeman-Liberty","(N/A)","PG","PG,G,Flx","FA"],
-["06v8e","Javon Small","MEM","PG","PG,G,Flx","T"],
+["06v8e","Javon Small","MEM","PG","PG,G,Flx","FA"],
 ["06fzs","Javonte Cooke","(N/A)","SG","SG,G,Flx","FA"],
 ["0558v","Javonte Green","DET","SG","SG,G,SF,F,Flx","FA"],
 ["05wqq","Javonte Smart","(N/A)","PG","PG,G,Flx","FA"],
