@@ -1,11 +1,12 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T00:58:29.427Z",
+  "updated": "2026-12-22T01:51:16.024Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
+    "Al Horford": ["GS","Day-To-Day","GTD","2026-12-22","Back",0,"2026-12-22"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -28,13 +29,14 @@ const NBA_INJURIES = {
     "Darryn Peterson": ["UTAH","Out","GTD","2026-12-23","Groin",0,"2026-12-15"],
     "Day'Ron Sharpe": ["BKN","Out","OUT","2026-12-23","Hip",0,"2026-12-21"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
-    "De'Anthony Melton": ["GS","Out","GTD","2026-12-22","Knee",0,"2026-12-21"],
+    "De'Anthony Melton": ["GS","Out","GTD","2026-12-22","Knee",0,"2026-12-22"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-26","Foot",0,"2026-12-21"],
     "Devin Vassell": ["SA","Out","OUT","2026-12-23","Hip",0,"2026-12-21"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-23","Knee",0,"2026-12-21"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
-    "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-22","Abdomen",0,"2026-12-21"],
+    "Draymond Green": ["GS","Day-To-Day","GTD","2026-12-22","Abdomen",0,"2026-12-22"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
+    "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-22","Ankle",0,"2026-12-22"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],

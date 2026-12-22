@@ -3434,9 +3434,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910159",
-      line: "Philadelphia 76ers @ Charlotte Hornets (Halftime)",
+      line: "Philadelphia 76ers @ Charlotte Hornets (14.7 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "14.7 - 3rd",
       away: {
         abbr: "PHI", name: "Philadelphia 76ers", score: null,
         players: [
@@ -3452,9 +3452,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910160",
-      line: "New York Knicks @ Cleveland Cavaliers (Halftime)",
+      line: "New York Knicks @ Cleveland Cavaliers (End of 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "End of 3rd",
       away: {
         abbr: "NY", name: "New York Knicks", score: null,
         players: [
@@ -3470,9 +3470,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910161",
-      line: "Sacramento Kings @ Orlando Magic (Halftime)",
+      line: "Sacramento Kings @ Orlando Magic (3:27 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "3:27 - 3rd",
       away: {
         abbr: "SAC", name: "Sacramento Kings", score: null,
         players: [
@@ -3488,9 +3488,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910162",
-      line: "Portland Trail Blazers @ Brooklyn Nets (9:42 - 2nd)",
+      line: "Portland Trail Blazers @ Brooklyn Nets (Halftime)",
       completed: false,
-      statusText: "9:42 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "POR", name: "Portland Trail Blazers", score: null,
         players: [
@@ -3506,9 +3506,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910163",
-      line: "Chicago Bulls @ Miami Heat (8:16 - 2nd)",
+      line: "Chicago Bulls @ Miami Heat (Halftime)",
       completed: false,
-      statusText: "8:16 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "CHI", name: "Chicago Bulls", score: null,
         players: [
@@ -3524,9 +3524,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910164",
-      line: "Phoenix Suns @ Minnesota Timberwolves (7:58 - 1st)",
+      line: "Phoenix Suns @ Minnesota Timberwolves (6:59 - 2nd)",
       completed: false,
-      statusText: "7:58 - 1st",
+      statusText: "6:59 - 2nd",
       away: {
         abbr: "PHX", name: "Phoenix Suns", score: null,
         players: [
@@ -3542,9 +3542,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910165",
-      line: "Memphis Grizzlies @ New Orleans Pelicans (7:53 - 1st)",
+      line: "Memphis Grizzlies @ New Orleans Pelicans (7:19 - 2nd)",
       completed: false,
-      statusText: "7:53 - 1st",
+      statusText: "7:19 - 2nd",
       away: {
         abbr: "MEM", name: "Memphis Grizzlies", score: null,
         players: [
@@ -3560,9 +3560,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910166",
-      line: "Milwaukee Bucks @ San Antonio Spurs (8:16 - 1st)",
+      line: "Milwaukee Bucks @ San Antonio Spurs (6:28 - 2nd)",
       completed: false,
-      statusText: "8:16 - 1st",
+      statusText: "6:28 - 2nd",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [
