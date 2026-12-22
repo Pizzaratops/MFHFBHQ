@@ -1,13 +1,12 @@
 // ============================================================
 //  STATUS_REPORT_DATA — automatisch von ESPN & Sleeper synchronisiert
 // ============================================================
-//  AUTO-GENERIERT von scripts/sync-status-report.js über die GitHub
-//  Action ".github/workflows/sync-status-report.yml". Nicht von Hand
-//  editieren -- Änderungen werden beim nächsten Sync überschrieben.
+//  AUTO-GENERIERT von leagues/bwp/scripts/sync-status-report.js
+//  (Workflow bwp-live.yml, alle 2 Stunden). Nicht von Hand ändern.
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-22T22:03:50.336Z",
+  "generatedAt": "2026-12-22T22:18:36.873Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -3278,136 +3277,16 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-espn-1340233816",
       "platform": "espn",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "I Broke My Back",
       "emoji": "🦴",
       "teamName": "Team Beermode",
-      "record": "93-50-0",
-      "players": [
-        {
-          "name": "Bijan Robinson",
-          "pos": "RB",
-          "nfl": "ATL",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Javonte Williams",
-          "pos": "RB",
-          "nfl": "DAL",
-          "isStarter": false,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Sam LaPorta",
-          "pos": "TE",
-          "nfl": "DET",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Tee Higgins",
-          "pos": "WR",
-          "nfl": "CIN",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Justin Jefferson",
-          "pos": "WR",
-          "nfl": "MIN",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Malik Nabers",
-          "pos": "WR",
-          "nfl": "NYG",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Jonathan Taylor",
-          "pos": "RB",
-          "nfl": "IND",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Bhayshul Tuten",
-          "pos": "RB",
-          "nfl": "JAX",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Zach Charbonnet",
-          "pos": "RB",
-          "nfl": "SEA",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "C.J. Stroud",
-          "pos": "QB",
-          "nfl": "HOU",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Tyler Warren",
-          "pos": "TE",
-          "nfl": "IND",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        }
-      ],
+      "record": "93-54-0",
+      "players": [],
       "flaggedCount": 0,
-      "stale": true
+      "out": 14,
+      "rank": 5
     },
     {
       "id": "felix-espn-519920608",
