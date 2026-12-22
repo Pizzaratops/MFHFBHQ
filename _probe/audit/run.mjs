@@ -1,7 +1,11 @@
-// Probe 2 (22.12.2026): neue Sync-Skripte echt laufen lassen, Rohantworten für lokale Tests sichern
-import fs from 'fs'; import zlib from 'zlib'; import { execSync } from 'child_process';
-const D = '_probe/audit/'; const gz = (n, s) => fs.writeFileSync(D + n + '.gz', zlib.gzipSync(s, { level: 9 })); const log = [];
-const run = c => { try { const o = execSync(c + ' 2>&1', { maxBuffer: 1e8 }).toString(); log.push('$ ' + c + '\n' + o); } catch (e) { log.push(`$ ${c} (Exit ${e.status})\n` + (e.stdout || '')); } };
-run('node leagues/bwp/scripts/sync-espn-player-stats.js'); run('node sports/nfl/scripts/sync-projections.js bwp'); run('node sports/nfl/scripts/sync-projections.js dope');
-for (const f of ['leagues/bwp/data/player-stats.js', 'leagues/bwp/data/projections.js', 'leagues/dope/data/projections.js']) gz(f.replace(/\//g, '_'), fs.readFileSync(f));
+import fs from 'fs'; import zlib from 'zlib';
+const D = '_probe/audit/', log = []; const S = 2026;
+const f = { players: { limit: 1000, sortPercOwned: { sortPriority: 1, sortAsc: false }, filterStatsForTopScoringPeriodIds: { value: 1, additionalValue: [16, 17, 18].map(w => `11${S}${w}`) } } };
+const ck = { Cookie: `espn_s2=${process.env.ESPN_S2}; SWID=${process.env.SWID}` }; const B = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${S}/segments/0`;
+const g = async u => { const r = await fetch(u, { headers: { accept: 'application/json', ...ck, 'x-fantasy-filter': JSON.stringify(f) } }); const j = await r.json(); const m = new Map(); (j.players || []).forEach(x => { const p = x.player || x; (p.stats || []).filter(s => s.statSourceId === 1 && s.statSplitTypeId === 1 && s.seasonId === S).forEach(s => m.set(p.fullName + '|' + p.defaultPositionId + '|' + s.scoringPeriodId, s.appliedTotal)); }); return m; };
+const a = await g(`${B}/leagues/91260355?view=kona_player_info&scoringPeriodId=16`), b = await g(`${B}/leaguedefaults/3?view=kona_player_info&scoringPeriodId=16`), c = await g(`${B}/leagues/91260355?view=kona_player_info&scoringPeriodId=17`);
+const per = m => [...m.keys()].reduce((o, k) => { const w = k.split('|')[2]; o[w] = (o[w] || 0) + 1; return o; }, {});
+log.push('Liga ' + JSON.stringify(per(a)) + ' · Standard ' + JSON.stringify(per(b)) + ' · Liga mit scoringPeriodId=17 ' + JSON.stringify(per(c)));
+const diff = {}; a.forEach((v, k) => { if (!b.has(k)) return; const pos = k.split('|')[1]; diff[pos] = diff[pos] || { n: 0, d: 0, max: 0, ex: '' }; const x = Math.abs(v - b.get(k)); diff[pos].n++; diff[pos].d += x; if (x > diff[pos].max) { diff[pos].max = x; diff[pos].ex = `${k} Liga ${v.toFixed(2)} Standard ${b.get(k).toFixed(2)}`; } });
+Object.entries(diff).forEach(([p, x]) => log.push(`Pos ${p}: ${x.n} Spieler, Ø Abweichung ${(x.d / x.n).toFixed(3)}, max ${x.max.toFixed(2)} ${x.ex}`));
 fs.writeFileSync(D + 'log2.txt', log.join('\n')); console.log(log.join('\n'));
