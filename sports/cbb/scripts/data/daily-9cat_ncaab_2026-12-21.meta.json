@@ -2,15 +2,12 @@
   "league": "ncaab",
   "date": "2026-12-21",
   "games": [
-    "Prairie View A&M Panthers @ Texas Longhorns (5:36 - 2nd)",
-    "Northern Illinois Huskies @ Arizona Wildcats (5:17 - 1st)",
-    "New Mexico Lobos @ Oregon State Beavers (6:42 - 2nd)",
-    "The Citadel Bulldogs @ North Carolina Tar Heels (9:30 - 2nd)",
-    "Lindenwood Lions @ Kansas State Wildcats (6:48 - 2nd)",
-    "Belmont Bruins @ Illinois State Redbirds (3:47 - 1st)",
+    "Kent State Golden Flashes @ UTEP Miners (2:13 - 2nd)",
+    "Prairie View A&M Panthers 55 @ Texas Longhorns 117 (Final)",
     "Duke Blue Devils 68 @ Texas Tech Red Raiders 48 (Final)",
     "Milwaukee Panthers 62 @ Vanderbilt Commodores 93 (Final)",
     "Florida A&M Rattlers 48 @ Florida Gators 109 (Final)",
+    "Northern Illinois Huskies 60 @ Arizona Wildcats 91 (Final)",
     "George Washington Revolutionaries 78 @ Utah State Aggies 66 (Final)",
     "South Carolina Upstate Spartans 69 @ Miami Hurricanes 97 (Final)",
     "South Carolina State Bulldogs 64 @ West Virginia Mountaineers 89 (Final)",
@@ -33,11 +30,14 @@
     "Lafayette Leopards 76 @ Richmond Spiders 100 (Final)",
     "Cleveland State Vikings 49 @ Pittsburgh Panthers 92 (Final)",
     "Alabama Crimson Tide 69 @ Iowa Hawkeyes 76 (Final)",
-    "Kent State Golden Flashes @ UTEP Miners (12/21 - 9:30 PM EST)",
+    "New Mexico Lobos 83 @ Oregon State Beavers 79 (Final)",
+    "The Citadel Bulldogs 54 @ North Carolina Tar Heels 85 (Final)",
+    "Lindenwood Lions 62 @ Kansas State Wildcats 89 (Final)",
+    "Belmont Bruins 67 @ Illinois State Redbirds 75 (Final)",
     "Virginia Lynchburg Dragons @ East Carolina Pirates (Canceled)"
   ],
   "leagueAvg": {
-    "fg": 47.2,
-    "ft": 71.1
+    "fg": 48.1,
+    "ft": 71.5
   }
 }
