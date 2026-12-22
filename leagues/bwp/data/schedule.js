@@ -4,7 +4,7 @@
 //  AUTO-GENERIERT von scripts/sync-espn-weekly-scores.js (selbe ESPN-
 //  Antwort wie WEEKLY_SCORES, hier aber ungefiltert -- auch Wochen ohne
 //  Punkte, fuer den Matchup-Planer).
-//  Zuletzt synchronisiert: 2026-12-22T01:58:25.285Z
+//  Zuletzt synchronisiert: 2026-12-22T08:04:22.047Z
 // ============================================================
 
 const SCHEDULE = {
@@ -396,6 +396,32 @@ const SCHEDULE = {
    },
    {
     "home": "lion-cereals",
+    "away": "bear-witch-project"
+   }
+  ],
+  "16": [
+   {
+    "home": "beastmode",
+    "away": "angry-ducks"
+   },
+   {
+    "home": "team-beermode",
+    "away": "running-bisons"
+   },
+   {
+    "home": "charged-up",
+    "away": "the-lamartrix"
+   },
+   {
+    "home": "fred-bulls",
+    "away": "vice-city-crackheads"
+   },
+   {
+    "home": "london-nopunts",
+    "away": "lion-cereals"
+   },
+   {
+    "home": "burrowhead-dancers",
     "away": "bear-witch-project"
    }
   ]
