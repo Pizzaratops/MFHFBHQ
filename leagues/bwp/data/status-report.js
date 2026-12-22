@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-22T10:03:30.364Z",
+  "generatedAt": "2026-12-22T12:03:32.235Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2270,7 +2270,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 13.3,
-          "projPoints": 12
+          "projPoints": 12.1
         },
         {
           "name": "Keenan Allen",
@@ -2635,7 +2635,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.9,
           "last3AvgPoints": 18,
-          "projPoints": 13.5
+          "projPoints": 13.4
         },
         {
           "name": "Rhamondre Stevenson",
