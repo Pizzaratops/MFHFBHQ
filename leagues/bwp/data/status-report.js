@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-22T21:19:46.807Z",
+  "generatedAt": "2026-12-22T22:03:50.336Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -478,7 +478,7 @@ const STATUS_REPORT_DATA = {
           "name": "Chase Brown",
           "pos": "RB",
           "nfl": "CIN",
-          "isStarter": true,
+          "isStarter": false,
           "status": "Q",
           "flag": false,
           "lastGamePoints": 21,
@@ -522,7 +522,7 @@ const STATUS_REPORT_DATA = {
           "name": "Josh Cameron",
           "pos": "WR",
           "nfl": "JAX",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 9.9,
@@ -729,7 +729,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.6
+          "projPoints": 18.4
         },
         {
           "name": "Rome Odunze",
@@ -905,7 +905,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.9,
           "last3AvgPoints": 7.3,
-          "projPoints": 11.3
+          "projPoints": 11.2
         },
         {
           "name": "Evan Hull",
@@ -1017,7 +1017,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.6
+          "projPoints": 18.4
         },
         {
           "name": "Rome Odunze",
@@ -1182,7 +1182,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.9,
           "last3AvgPoints": 7.3,
-          "projPoints": 11.3
+          "projPoints": 11.2
         },
         {
           "name": "Jaxon Smith-Njigba",
@@ -1481,7 +1481,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.8,
           "last3AvgPoints": 4.8,
-          "projPoints": 7.2
+          "projPoints": 7
         }
       ],
       "flaggedCount": 1
@@ -1969,7 +1969,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.7,
           "last3AvgPoints": 13.7,
-          "projPoints": 14.1
+          "projPoints": 14
         },
         {
           "name": "Velus Jones Jr.",
@@ -2593,7 +2593,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 15.3,
-          "projPoints": 6
+          "projPoints": 6.1
         },
         {
           "name": "Jared Goff",
@@ -2604,7 +2604,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 18.1
+          "projPoints": 18.2
         },
         {
           "name": "Chris Godwin Jr.",
@@ -2659,7 +2659,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.4,
           "last3AvgPoints": 13.2,
-          "projPoints": 15.1
+          "projPoints": 15.2
         },
         {
           "name": "Trey McBride",
@@ -3905,7 +3905,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.6
+          "projPoints": 18.4
         },
         {
           "name": "Cam Skattebo",
@@ -4059,7 +4059,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.5,
           "last3AvgPoints": 8.4,
-          "projPoints": 8.1
+          "projPoints": 8.2
         },
         {
           "name": "Minnesota Vikings",
@@ -4382,7 +4382,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 1.7,
-          "projPoints": 3.5
+          "projPoints": 3.4
         }
       ],
       "flaggedCount": 2
