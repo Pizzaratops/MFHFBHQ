@@ -193,8 +193,10 @@
   function historyTabs(ctx, st) {
     const AR = MFHFB.nflArchive && ctx.data.HISTORY_ARCHIVE ? MFHFB.nflArchive : null;
     if (!AR) return { tabs: [], tab: 'overview', AR: null };
-    const tabs = [{ id: 'overview', label: '🏛️ Übersicht' }].concat(AR.TABS);
-    const tab = tabs.some(t => t.id === st.tab) ? st.tab : 'overview';
+    // Ohne manuelle Historie (DOPE) gibt es keine Übersicht: direkt die Archiv-Reiter
+    const hasManual = (ctx.data.LEAGUE_HISTORY || []).length || (ctx.data.SEASON_HISTORY_STANDINGS || []).length;
+    const tabs = (hasManual ? [{ id: 'overview', label: '🏛️ Übersicht' }] : []).concat(AR.TABS);
+    const tab = tabs.some(t => t.id === st.tab) ? st.tab : tabs[0].id;
     return { tabs, tab, AR };
   }
 
@@ -209,7 +211,7 @@
       const tab = T.AR.TABS.find(t => t.id === T.tab);
       const ys = am.years;
       return `<div class="page-head"><h1 class="page-title display">🏛️ League History</h1>
-        <div class="page-sub">ESPN-Archiv ${ys[0]}–${ys[ys.length - 1]}${am.liveY ? ` (${am.liveY} läuft)` : ''} · ${Object.keys(am.mgr).length} Manager</div></div>
+        <div class="page-sub">${e(T.AR.model(ctx).A.source || 'ESPN')}-Archiv ${ys[0]}–${ys[ys.length - 1]}${am.liveY ? ` (${am.liveY} läuft)` : ''} · ${Object.keys(am.mgr).length} Manager</div></div>
         ${tabBar}<div class="ah-body">${tab.fn(ctx, am, st0)}</div>`;
     }
     const m = historyModel(ctx);

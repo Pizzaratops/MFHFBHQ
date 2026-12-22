@@ -37,7 +37,7 @@ MFHFB.nflArchive = (function () {
         games.push({ y, w: g[0], a: own[g[1]], b: own[g[2]], pa: g[3], pb: g[4], kind, tA: g[1], tB: g[2] });
       });
       S.teams.forEach(t => {
-        const row = { y, m: t.owner, team: t.id, name: t.name, w: t.w, l: t.l, t: t.t, pf: t.pf, pa: t.pa, seed: t.seed, final: t.final, n: S.teams.length, po: S.settings.playoffTeams, live: false };
+        const row = { y, m: t.owner, team: t.id, name: t.name, w: t.w, l: t.l, t: t.t, pf: t.pf, pa: t.pa, seed: t.seed, final: t.final, n: S.teams.length, po: S.settings.playoffTeams, live: false, poLive: !!S.live };
         seasonRows.push(row); M(t.owner).seasons.push(row);
       });
     });
@@ -150,10 +150,10 @@ MFHFB.nflArchive = (function () {
     const ys = m.years.filter(y => y !== m.liveY);
     const fs = Object.values(m.mgr).filter(f => f.seasons.some(s => !s.live)).sort((a, b) => (b.active - a.active) || a.label.localeCompare(b.label));
     return `<h2 class="group-title">🗓️ Endplatzierung je Saison</h2>
-      <div class="page-sub explain" style="margin:-4px 0 10px">Endplatz nach den Playoffs (ESPN). Tooltip: Hauptrunden-Platz, Bilanz und Teamname im jeweiligen Jahr.</div>
+      <div class="page-sub explain" style="margin:-4px 0 10px">Endplatz nach den Playoffs (${e(m.A.source || 'ESPN')}; ⏳ = Playoffs laufen noch). Tooltip: Hauptrunden-Platz, Bilanz und Teamname im jeweiligen Jahr.</div>
       <div class="table-wrap"><table class="table compact ah-grid">
         <thead><tr><th>Manager</th>${ys.map(y => `<th class="num">${y}</th>`).join('')}</tr></thead>
-        <tbody>${fs.map(f => `<tr><td>${fCell(ui, f)}</td>${ys.map(y => { const s = f.seasons.find(x => x.y === y); if (!s) return '<td class="num muted">–</td>'; const c = s.final === 1 ? 'ah-gold' : s.final === 2 ? 'ah-silver' : s.final === 3 ? 'ah-bronze' : s.seed === s.n ? 'ah-spoon' : ''; return `<td class="num ${c}" data-sort-value="${s.final || 99}" title="${e(s.name)} · Hauptrunde Platz ${s.seed} · ${s.w}-${s.l}${s.t ? '-' + s.t : ''}">${s.final === 1 ? '🏆' : s.final || '?'}</td>`; }).join('')}</tr>`).join('')}</tbody>
+        <tbody>${fs.map(f => `<tr><td>${fCell(ui, f)}</td>${ys.map(y => { const s = f.seasons.find(x => x.y === y); if (!s) return '<td class="num muted">–</td>'; const c = s.final === 1 ? 'ah-gold' : s.final === 2 ? 'ah-silver' : s.final === 3 ? 'ah-bronze' : s.seed === s.n ? 'ah-spoon' : ''; return `<td class="num ${c}" data-sort-value="${s.final || 99}" title="${e(s.name)} · Hauptrunde Platz ${s.seed} · ${s.w}-${s.l}${s.t ? '-' + s.t : ''}${s.poLive ? ' · Playoffs laufen' : ''}">${s.final === 1 ? '🏆' : s.final || (s.poLive ? '⏳' : '?')}</td>`; }).join('')}</tr>`).join('')}</tbody>
       </table></div>`;
   }
 
@@ -396,7 +396,7 @@ MFHFB.nflArchive = (function () {
     const benches = ev('benches').sort((a, b) => (b.x[3] - b.x[5]) - (a.x[3] - a.x[5])).slice(0, 10);
     const lab = (id, y) => `${e(m.mgr[id].emoji)} ${e(m.mgr[id].names[y] || m.mgr[id].label)}`;
     return `
-      <div class="page-sub explain" style="margin-bottom:10px">Aus den ESPN-Wochenaufstellungen ${Object.keys(A.seasons)[0]}–${Object.keys(A.seasons).pop()} (Hauptrunde und Playoffs, ohne Platzierungsspiele). <b>Effizienz</b> = Punkte ÷ bestmögliche Aufstellung. <b>Vs. Projektion</b> = eigene Punkte minus die Punkte, die die ESPN-Projektions-Bestaufstellung geholt hätte: positiv heißt, die eigenen Entscheidungen waren besser als stur nach Projektion.</div>
+      <div class="page-sub explain" style="margin-bottom:10px">Aus den ${e(A.source || 'ESPN')}-Wochenaufstellungen ${Object.keys(A.seasons)[0]}–${Object.keys(A.seasons).pop()} (Hauptrunde und Playoffs, ohne Platzierungsspiele). <b>Effizienz</b> = Punkte ÷ bestmögliche Aufstellung. <b>Vs. Projektion</b> = eigene Punkte minus die Punkte, die die ${e(A.source || 'ESPN')}-Projektions-Bestaufstellung geholt hätte: positiv heißt, die eigenen Entscheidungen waren besser als stur nach Projektion.</div>
       <div class="table-wrap"><table class="table compact">
         <thead><tr><th>Manager</th><th class="num">Wochen</th><th class="num">Effizienz</th><th class="num" title="Ø Punkte pro Woche auf der Bank verschenkt">Ø liegen gelassen</th><th class="num" title="Wochen mit perfekter Aufstellung">Perfekt</th><th class="num" title="Ø pro Woche gegenüber der Projektions-Bestaufstellung">Vs. Projektion</th><th class="num" title="Niederlagen, die mit der besten Aufstellung Siege gewesen wären">Durch Aufstellung verloren</th><th class="num" title="Siege, obwohl der Gegner mit seiner besten Aufstellung gewonnen hätte">Glück gehabt</th></tr></thead>
         <tbody>${rows.map(x => `<tr><td>${fCell(ui, x.f)}</td><td class="num">${x.n}</td>
@@ -560,7 +560,7 @@ MFHFB.nflArchive = (function () {
     const mostTraded = Object.values(playerTrades).sort((a, b) => b.n - a.n).filter(x => x.n > 1).slice(0, 6);
     const note = haveWk ? '' : '<div class="note">Die Punkte nach dem Wechsel erscheinen, sobald der Archiv-Sync die Wochenpunkte aller bewegten Spieler geladen hat.</div>';
     return `${note}
-      <div class="page-sub explain" style="margin-bottom:10px">Gezählt werden die Punkte, die ein Spieler <b>ab der Woche nach dem Wechsel</b> holte, solange er beim neuen Team blieb (egal ob Startelf oder Bank). <b>Trade-Netto</b> = Punkte der erhaltenen minus der abgegebenen Spieler. Draft-Picks in Trades zählen nicht. ESPN liefert Transaktionen ${ys[0]}–${ys[ys.length - 1]}.</div>
+      <div class="page-sub explain" style="margin-bottom:10px">Gezählt werden die Punkte, die ein Spieler <b>ab der Woche nach dem Wechsel</b> holte, solange er beim neuen Team blieb (egal ob Startelf oder Bank). <b>Trade-Netto</b> = Punkte der erhaltenen minus der abgegebenen Spieler. Draft-Picks in Trades zählen nicht. ${e(A.source || 'ESPN')} liefert Transaktionen ${ys[0]}–${ys[ys.length - 1]}.</div>
       <div class="table-wrap"><table class="table compact"><thead><tr><th>Manager</th><th class="num">Trades</th><th class="num" title="Trades, bei denen man mehr Punkte bekommen als abgegeben hat">Gewonnen</th><th class="num">Trade-Netto</th><th class="num">Adds</th><th class="num" title="Punkte aller aufgenommenen Spieler nach der Aufnahme">Punkte aus Adds</th><th class="num">Ø je Add</th><th class="num">Drops</th></tr></thead>
       <tbody>${rows.map(r => `<tr><td>${fCell(ui, r.f)}</td><td class="num">${r.trades}</td><td class="num">${r.trades ? `${r.tWin} <small class="muted">(${pct(r.tWin / r.trades)})</small>` : '–'}</td><td class="num ${r.tNet >= 0 ? 'up' : 'down'}" data-sort-value="${r.tNet}">${r.trades ? (r.tNet >= 0 ? '+' : '') + fmt(r.tNet, 0) : '–'}</td><td class="num">${r.adds}</td><td class="num" data-sort-value="${r.addPts}">${fmt(r.addPts, 0)}</td><td class="num" data-sort-value="${r.adds ? r.addPts / r.adds : 0}">${r.adds ? fmt(r.addPts / r.adds) : '–'}</td><td class="num">${r.drops}</td></tr>`).join('')}</tbody></table></div>
       <h2 class="group-title">⚖️ Die einseitigsten Trades</h2>
@@ -597,7 +597,7 @@ MFHFB.nflArchive = (function () {
   // ---------- Erklärungen für Spaltenköpfe und Listen (Tooltip) ----------
   const GLOSSARY = {
     '#': 'Platz in dieser Tabelle',
-    'manager': 'Manager über alle Teamnamen hinweg (ESPN-Konto)',
+    'manager': 'Manager über alle Teamnamen hinweg (ESPN- bzw. Sleeper-Konto)',
     'franchise': 'Franchise über alle Teamnamen hinweg (umbenannte Teams zusammengeführt)',
     'team': 'Teamname in dieser Saison',
     'jahr': 'Saison',
@@ -658,9 +658,9 @@ MFHFB.nflArchive = (function () {
     'effizienz': 'Erzielte Punkte ÷ Punkte der bestmöglichen Aufstellung. 100 % = immer perfekt aufgestellt',
     'ø liegen gelassen': 'Ø Punkte pro Woche, die auf der Bank verschenkt wurden',
     'perfekt': 'Wochen mit perfekter Aufstellung',
-    'vs. projektion': 'Ø pro Woche gegenüber der Aufstellung, die ESPN-Projektionen empfohlen hätten. Plus = besser als ESPN',
+    'vs. projektion': 'Ø pro Woche gegenüber der Aufstellung, die die Projektionen der Plattform (ESPN bzw. Sleeper) empfohlen hätten. Plus = besser als die Projektion',
     'durch aufstellung verloren': 'Niederlagen, die mit der besten Aufstellung gewonnen worden wären',
-    'glück gehabt': 'Siege, obwohl die ESPN-Projektions-Aufstellung verloren hätte',
+    'glück gehabt': 'Siege, obwohl die Projektions-Aufstellung der Plattform verloren hätte',
     'trades': 'Anzahl Trades',
     'gewonnen': 'Trades, bei denen man danach mehr Punkte bekommen als abgegeben hat',
     'trade-netto': 'Punkte der erhaltenen minus der abgegebenen Spieler nach dem Trade (solange sie beim neuen Team blieben)',
@@ -686,7 +686,7 @@ MFHFB.nflArchive = (function () {
     'größte steals': 'Picks, die viel mehr Punkte brachten als die gleiche Position in derselben Runde im Schnitt',
     'größte busts': 'Picks, die viel weniger Punkte brachten als die gleiche Position in derselben Runde im Schnitt',
     'teuerste aufstellungs-niederlagen': 'Niederlagen mit dem größten Abstand zwischen bester und tatsächlicher Aufstellung',
-    'lucky starts': 'Starter, die mindestens 15 Punkte über ihrer ESPN-Projektion lagen',
+    'lucky starts': 'Starter, die mindestens 15 Punkte über ihrer Projektion (ESPN bzw. Sleeper) lagen',
     'bitterste bankentscheidungen': 'Bankspieler, die mindestens 15 Punkte mehr holten als der schwächste mögliche Starter',
     'beste waiver-pickups': 'Aufgenommene Spieler mit den meisten Punkten danach (solange im Kader)',
     'häufigste trade-partner': 'Manager-Paare mit den meisten gemeinsamen Trades',
