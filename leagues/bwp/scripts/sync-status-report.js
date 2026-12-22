@@ -285,6 +285,16 @@ async function fetchEspnLeague(person, leagueCfg, cfg, actionStatuses) {
   if (!myTeam) throw new Error(`Team von "${person.label}" nicht gefunden (SWID-Match) -- espn_s2/SWID prüfen (Account eingeloggt bei fantasy.espn.com? Ist "${person.label}" wirklich Mitglied dieser Liga?).`);
 
   const entries = myTeam.roster?.entries || [];
+  // Guillotine-Ligen: Wer ausscheidet, verliert seinen Kader. Das ist ein Ergebnis, kein Fehler.
+  if (!entries.length && (myTeam.eliminated || (myTeam.roster && teams.some(t => (t.roster?.entries || []).length)))) {
+    const o = myTeam.record?.overall || {};
+    return {
+      id: `${person.id}-espn-${leagueCfg.id}`, platform: 'espn', season: leagueCfg.season, owner: person.label,
+      leagueName: leagueCfg.name, emoji: leagueCfg.emoji || '🏈', teamName: (myTeam.name || '').trim(),
+      record: `${o.wins || 0}-${o.losses || 0}-${o.ties || 0}`, players: [], flaggedCount: 0,
+      out: myTeam.eliminationMatchupPeriod || true, rank: myTeam.rankCalculatedFinal || myTeam.playoffSeed || null,
+    };
+  }
   const players = entries.map(e => mapEspnPlayer(e, cfg, actionStatuses)).filter(Boolean);
   if (!players.length) throw new Error('Kein Kader in ESPN-Antwort für dieses Team -- sieht nach Teilantwort aus.');
 
@@ -557,7 +567,7 @@ async function main() {
       try {
         const league = await fetchEspnLeague(person, leagueCfg, cfgSandbox, actionStatuses);
         leagues.push(league);
-        console.log(`✓ ESPN "${leagueCfg.name}" (${person.label}): ${league.teamName}, ${league.players.length} Spieler, ${league.flaggedCount} geflaggt.`);
+        console.log(`✓ ESPN "${leagueCfg.name}" (${person.label}): ${league.out ? 'ausgeschieden' : `${league.players.length} Spieler, ${league.flaggedCount} geflaggt`}.`);
       } catch (err) {
         console.warn(`⚠️  ESPN-Liga "${leagueCfg.name}" (${leagueCfg.id}, ${person.label}) fehlgeschlagen: ${err.message}`);
         if (previousById[id]) {
@@ -601,9 +611,8 @@ async function main() {
   const out = `// ============================================================
 //  STATUS_REPORT_DATA — automatisch von ESPN & Sleeper synchronisiert
 // ============================================================
-//  AUTO-GENERIERT von scripts/sync-status-report.js über die GitHub
-//  Action ".github/workflows/sync-status-report.yml". Nicht von Hand
-//  editieren -- Änderungen werden beim nächsten Sync überschrieben.
+//  AUTO-GENERIERT von leagues/bwp/scripts/sync-status-report.js
+//  (Workflow bwp-live.yml, alle 2 Stunden). Nicht von Hand ändern.
 // ============================================================
 
 const STATUS_REPORT_DATA = ${JSON.stringify(payload, null, 2)};

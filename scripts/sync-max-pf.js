@@ -134,6 +134,7 @@ async function sleeper(teams) {
   // eingefrorene Wochen (z. B. Foodball W1/W2 nach ESPN-Draft-Reset) aus frozen-weeks-<season>.js
   const frozen = fs.existsSync(path.join(dir, `frozen-weeks-${SEASON}.js`)) ? loadConst(path.join(dir, `frozen-weeks-${SEASON}.js`), `FROZEN_WEEKS_${SEASON}`) : null;
   const weeks = Object.assign({}, old && old.season === SEASON ? old.weeks : {}, res.weeks, (frozen && frozen.maxPf) || {});
+  Object.keys(weeks).forEach(w => { if (!Object.values(weeks[w]).some(x => x.max > 0)) delete weeks[w]; }); // angesetzt, aber noch nicht gespielt
   const out = { season: SEASON, updated: new Date().toISOString(), source: res.source, weeks };
   fs.writeFileSync(path.join(dir, 'max-pf.js'), `// ============================================================
 //  MAX_PF — Max PF (optimale Aufstellung) je Team und Woche

@@ -89,7 +89,7 @@
 
   function ownerView(ctx, D, owner) {
     const e = ctx.ui.esc;
-    const leagues = D.leagues.filter(l => l.owner === owner);
+    const leagues = D.leagues.filter(l => l.owner === owner).sort((a, b) => !!a.out - !!b.out);
     const collapsed = new Set(ctx.store.getJSON('sr-collapsed', []));
     const wk = D.MA ? MFHFB.nfl.ma.upcomingWeek(D.MA) : null;
     const badge = p => (D.MA && p.nfl && ['QB', 'RB', 'WR', 'TE'].includes(p.pos) ? MFHFB.nfl.ma.badgeFor(D.MA, p.pos, p.nfl, wk) : '');
@@ -102,6 +102,7 @@
 
     const section = l => {
       const ps = sortPlayers(l), closed = collapsed.has(l.id);
+      if (l.out) return `<div class="card sr-league sr-out"><span class="sr-lemoji">${e(l.emoji || '🏈')}</span><span class="sr-lhead"><b>${e(l.leagueName)}</b><small>${e(l.teamName || '')} · ausgeschieden${typeof l.out === 'number' ? ` in Woche ${l.out}` : ''}${l.rank ? ` · Platz ${l.rank}` : ''}</small></span></div>`;
       return `<details class="card sr-league" id="sr-${e(l.id)}" data-lid="${e(l.id)}"${closed ? '' : ' open'}>
         <summary><span class="sr-lemoji">${e(l.emoji || '🏈')}</span><span class="sr-lhead"><b>${e(l.leagueName)}</b><small>${e(l.teamName || '')}${l.record ? ' · ' + e(l.record) : ''}${l.stale ? ' · ⚠️ veraltet' : ''}</small></span>${l.flaggedCount ? `<span class="sr-flagpill">⚡ ${l.flaggedCount}</span>` : ''}</summary>
         ${ps.length ? `<div class="table-wrap sr-tw"><table class="table compact sr-table"><thead><tr><th>Spieler</th><th class="num">Last</th><th class="num">L3</th><th class="num">Proj</th><th>Status</th></tr></thead><tbody>
