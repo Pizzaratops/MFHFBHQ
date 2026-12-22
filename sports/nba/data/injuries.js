@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T02:04:25.062Z",
+  "updated": "2026-12-22T02:20:32.855Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -42,6 +42,7 @@ const NBA_INJURIES = {
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Out","OUT","2026-12-23","Illness",0,"2026-12-21"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
+    "Ja Morant": ["POR","Day-To-Day","GTD","2026-12-21","Nose",0,"2026-12-22"],
     "Jabari Smith Jr.": ["HOU","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-20"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
     "Jakob Poeltl": ["TOR","Day-To-Day","GTD","2026-12-22","Oblique",0,"2026-12-21"],
@@ -94,6 +95,7 @@ const NBA_INJURIES = {
     "Quinten Post": ["MEM","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
     "Rayan Rupert": ["PHI","Out","OUT","2026-12-23","Personal",0,"2026-12-21"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
+    "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-21","Knee",0,"2026-12-22"],
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
     "Sergio de Larrea": ["DAL","Out","GTD","2026-12-22","Knee",0,"2026-12-22"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],

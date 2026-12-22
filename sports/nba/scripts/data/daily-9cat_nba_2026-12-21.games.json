@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401910159",
-      "line": "Philadelphia 76ers @ Charlotte Hornets (10:02 - 4th)",
+      "line": "Philadelphia 76ers @ Charlotte Hornets (3:27 - 4th)",
       "completed": false,
-      "statusText": "10:02 - 4th",
+      "statusText": "3:27 - 4th",
       "away": {
         "abbr": "PHI",
         "name": "Philadelphia 76ers",
@@ -22,9 +22,9 @@
     },
     {
       "id": "401910160",
-      "line": "New York Knicks @ Cleveland Cavaliers (6:36 - 4th)",
+      "line": "New York Knicks @ Cleveland Cavaliers (14.8 - 4th)",
       "completed": false,
-      "statusText": "6:36 - 4th",
+      "statusText": "14.8 - 4th",
       "away": {
         "abbr": "NY",
         "name": "New York Knicks",
@@ -40,9 +40,9 @@
     },
     {
       "id": "401910161",
-      "line": "Sacramento Kings @ Orlando Magic (End of 3rd)",
+      "line": "Sacramento Kings @ Orlando Magic (4:40 - 4th)",
       "completed": false,
-      "statusText": "End of 3rd",
+      "statusText": "4:40 - 4th",
       "away": {
         "abbr": "SAC",
         "name": "Sacramento Kings",
@@ -58,9 +58,9 @@
     },
     {
       "id": "401910162",
-      "line": "Portland Trail Blazers @ Brooklyn Nets (11:06 - 3rd)",
+      "line": "Portland Trail Blazers @ Brooklyn Nets (3:42 - 3rd)",
       "completed": false,
-      "statusText": "11:06 - 3rd",
+      "statusText": "3:42 - 3rd",
       "away": {
         "abbr": "POR",
         "name": "Portland Trail Blazers",
@@ -76,9 +76,9 @@
     },
     {
       "id": "401910163",
-      "line": "Chicago Bulls @ Miami Heat (8:45 - 3rd)",
+      "line": "Chicago Bulls @ Miami Heat (2:23 - 3rd)",
       "completed": false,
-      "statusText": "8:45 - 3rd",
+      "statusText": "2:23 - 3rd",
       "away": {
         "abbr": "CHI",
         "name": "Chicago Bulls",
@@ -94,9 +94,9 @@
     },
     {
       "id": "401910164",
-      "line": "Phoenix Suns @ Minnesota Timberwolves (1:37 - 2nd)",
+      "line": "Phoenix Suns @ Minnesota Timberwolves (Halftime)",
       "completed": false,
-      "statusText": "1:37 - 2nd",
+      "statusText": "Halftime",
       "away": {
         "abbr": "PHX",
         "name": "Phoenix Suns",
@@ -112,9 +112,9 @@
     },
     {
       "id": "401910165",
-      "line": "Memphis Grizzlies @ New Orleans Pelicans (59.2 - 2nd)",
+      "line": "Memphis Grizzlies @ New Orleans Pelicans (Halftime)",
       "completed": false,
-      "statusText": "59.2 - 2nd",
+      "statusText": "Halftime",
       "away": {
         "abbr": "MEM",
         "name": "Memphis Grizzlies",
@@ -130,9 +130,9 @@
     },
     {
       "id": "401910166",
-      "line": "Milwaukee Bucks @ San Antonio Spurs (Halftime)",
+      "line": "Milwaukee Bucks @ San Antonio Spurs (10:04 - 3rd)",
       "completed": false,
-      "statusText": "Halftime",
+      "statusText": "10:04 - 3rd",
       "away": {
         "abbr": "MIL",
         "name": "Milwaukee Bucks",
