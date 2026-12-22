@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T08:01:20.841Z",
+  "updated": "2026-12-22T14:56:04.661Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -75,7 +75,7 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-23","Groin",0,"2026-12-21"],
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-26","Knee",0,"2026-12-21"],
     "Landry Shamet": ["NY","Out","OUT","2026-12-23","Calf",0,"2026-12-20"],
-    "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-21","Toe",0,"2026-12-15"],
+    "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Mikel Brown Jr.": ["BKN","Out","OUT","2026-12-23","Rest",0,"2026-12-21"],
     "Miles McBride": ["NY","Out","OUT","2026-12-23","Groin",0,"2026-12-20"],
