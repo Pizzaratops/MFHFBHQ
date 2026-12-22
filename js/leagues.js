@@ -213,6 +213,7 @@ const LEAGUES = [
     // Draft-Reihenfolge (Regelwerk Abschnitt 4, 15.12.2026): umgekehrte Regular-Season-Tabelle, Champion ans Ende.
     // Andere Ligen zeigen unter Future Picks keine Reihenfolge, bis ihre Regel hier hinterlegt ist.
     draftOrder: 'reverse-champ-last',
+    draftOrderFrom: { 2028: 'maxpf-champ-last' }, // ab dem Draft 2028 nach Max PF (Regelwerk Abschnitt 4)
     // Liga-Beiträge: unbezahlt in der laufenden Saison = "muss zahlen";
     // Zukunftsjahre ebenso, sobald das Team an einem Pick-Trade dieses Jahres beteiligt ist
     dues: { currentOwes: true, tradedPicksOwe: true },
@@ -251,8 +252,6 @@ const LEAGUES = [
     // Draft-Reihenfolge (Future Picks): Max PF der Regular Season, Champion zuletzt (Regeln Part I 12.09.2026, Regelwerk Abschnitt 4)
     draftOrder: 'maxpf-champ-last',
     rookieDraft: { teams: 14, rounds: 4 }, // für 📈 Draft Range (College Scouting)
-    // Zusätzliche Countdowns auf der Übersicht (aus LEAGUE_COUNTDOWNS, js/league-config.js)
-    countdowns: [{ label: '🏆 Playoffs (Woche 15)', iso: '2026-12-18T02:15:00+01:00' }],
     legacyStoragePrefix: 'dpe',
     notes: {
       dues: '2026 ist von allen bezahlt.',

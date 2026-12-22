@@ -289,7 +289,7 @@
       : `Projektion je Slot · Lineup: <b>${set.lineup === 'optimal' ? 'Optimal' : 'Aktuell'}</b> · Datenmodus: <b>${MODES.find(m => m[0] === set.mode)[1]}</b>${captured ? ' · 📸 Snapshot gerade lokal gesichert' : hSnap ? ` · Snapshot vom ${fmtDate(hSnap.capturedAt)} (${sourceLabel(hSnap)})` : ''}`;
 
     return `${back}
-      <div data-share="Matchup Woche ${week}: ${e(home.name)} vs ${e(away.name)}">
+      <div class="mdt-share" data-share="Matchup Woche ${week}: ${e(home.name)} vs ${e(away.name)}">
       <div class="mdt-head">
         <div class="mdt-team${played && hTot > aTot ? ' win' : ''}"><div class="mdt-team-name">${e(home.emoji || '')} ${e(home.name)}</div><div class="mdt-total display">${ui.num(hTot)}</div>${wp ? `<div class="mdt-pct">${Math.round(wp.winA * 100)}%</div>` : ''}</div>
         <div class="mdt-mid"><div class="mdt-week">Woche ${week}${round ? `<br>${e(round)}` : ''}</div><div class="mdt-vs">vs</div></div>

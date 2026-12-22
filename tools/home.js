@@ -27,6 +27,10 @@ function countdownTargets(data, league) {
   if (d.date) out.push({ label: `📋 Draft Day${d.season ? ' ' + d.season : ''}`, at: new Date(d.date) });
   const MA = data.MATCHUP_ADVANTAGE;
   if (MA && MA.schedule) {
+    // Playoff-Start = erster Kickoff der Playoff-Woche (nur solange er in der laufenden Saison bevorsteht)
+    const po = league && MFHFB.playoffs ? MFHFB.playoffs.poOf(league, data) : {};
+    const first = ((po.weekStart && MA.schedule[po.weekStart]) || []).filter(g => g.day).map(g => easternToDate(g.day, g.time)).sort((a, b) => a - b)[0];
+    if (first) out.push({ label: `🏆 Playoffs (Woche ${po.weekStart})`, at: first });
     const next = Object.keys(MA.schedule).map(Number).sort((a, b) => a - b)
       .flatMap(w => MA.schedule[w].filter(g => g.homeScore == null && g.day).map(g => ({ w, g, at: easternToDate(g.day, g.time) })))
       .filter(x => x.at > new Date()).sort((a, b) => a.at - b.at)[0];
@@ -93,7 +97,7 @@ function nqMatchups(ctx, team, weekly, season, last) {
   const card = g => { const a = team(g.a), b = team(g.b); return `<a class="qk-m" href="${href('matchups', last)}">
       <span class="qk-mt${g.ap > g.bp ? ' lead' : ''}">${e(a.emoji || '')} ${e(a.name)}</span><span class="qk-ms"><b>${ui.num(g.ap)} – ${ui.num(g.bp)}</b></span><span class="qk-mt r${g.bp > g.ap ? ' lead' : ''}">${e(b.name)} ${e(b.emoji || '')}</span></a>`; };
   return `<section class="qk-sec"><div class="qk-head"><h2>⚔️ Woche ${last}</h2><a class="small" href="${href('matchups', last)}">Details →</a></div><div class="qk-matchups">${games.map(card).join('')}</div>
-    ${next.length ? `<div class="qk-head" style="margin-top:12px"><h2>🔜 Woche ${last + 1}</h2><a class="small" href="${href('matchups', last + 1)}">Details →</a></div>${eng ? '<div class="page-sub explain">Projektion der aktuellen Aufstellungen, alle 2 Stunden neu (Mittel aus Sleeper und ESPN).</div>' : ''}<div class="qk-matchups">${next.map(preview).join('')}</div>` : ''}</section>`;
+    ${next.length ? `<div class="qk-head" style="margin-top:12px"><h2>${eng ? ui.tip(`🔜 Woche ${last + 1}`, 'Projektion der aktuellen Aufstellungen: Mittel aus Sleeper und ESPN, gemischt mit der Erwartung pro Spiel. Wer ausfällt, zählt 0. Alle 2 Stunden neu.') : `🔜 Woche ${last + 1}`}</h2><a class="small" href="${href('matchups', last + 1)}">Details →</a></div><div class="qk-matchups">${next.map(preview).join('')}</div>` : ''}</section>`;
 }
 
 function nqRumble(ctx, team, weekly, season, weeks, st) {

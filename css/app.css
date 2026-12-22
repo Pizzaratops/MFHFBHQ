@@ -210,15 +210,30 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 
 /* Roster: feste Spaltenbreiten, damit Starter/Bank/IR-Tabellen bündig sind */
 .table.roster { table-layout: fixed; }
-.table.roster th:nth-child(1), .table.roster td:nth-child(1) { width: 72px; }
-.table.roster th:nth-child(3), .table.roster td:nth-child(3) { width: 80px; }
-.table.roster th:nth-child(4), .table.roster td:nth-child(4) { width: 90px; }
-.table.roster th.ma-col, .table.roster td.ma-col { width: 128px; }
-.table.roster th.ma-col ~ th, .table.roster td.ma-col ~ td { width: 90px; }
+.table.roster .pos-col { width: 72px; }
+.table.roster .val-col { width: 84px; }
+.table.roster .proj-col { width: 96px; }
+.table.roster .nfl-col { width: 90px; }
+.table.roster .ma-col { width: 128px; }
+.table.roster .st-col { width: 90px; }
 .ma-col .ma-boost { margin-left: 0; }
 .ma-inline { display: none; }
 .ma-inline .ma-boost { margin-left: 0; }
-@media (max-width: 600px) { .table.roster th:nth-child(1), .table.roster td:nth-child(1) { width: 56px; } .table.roster th:nth-child(3), .table.roster td:nth-child(3) { width: 56px; } .table.roster .ma-col { display: none; } .ma-inline { display: block; margin-top: 2px; } }
+.st-inline { display: none; margin-left: 5px; }
+.w-short { display: none; } /* kurze Beschriftung am Handy, Gegenstück zu .w-long */
+@media (max-width: 600px) {
+  .table.roster .pos-col { width: 52px; }
+  .table.roster .val-col { width: 62px; }
+  .table.roster .proj-col { width: 54px; }
+  .table.roster .val-col, .table.roster .proj-col { padding-left: 4px; padding-right: 8px; }
+  .table.roster .ma-col, .table.roster .nfl-col, .table.roster .st-col { display: none; }
+  .ma-inline { display: block; margin-top: 2px; }
+  .st-inline { display: inline-block; }
+  .w-long { display: none; }
+  .w-short { display: inline; }
+  .pl-table th, .pl-table td { padding-left: 6px; padding-right: 6px; }
+  .pl-table .team-cell > span:last-child { display: none; } /* Liga-Team nur als Emoji, sonst liegen die Zahlen außerhalb */
+}
 .table.roster td:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Median-Spiel (Sleeper league_average_match) */
@@ -239,6 +254,7 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 .mdt-actions .seg-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .mdt-actions .seg-btn:hover { border-color: var(--league-accent); }
 
+.games[data-share], .mdt-share { padding-bottom: 34px; } /* Platz für den Vollbild-Knopf */
 .mu-card {
   display: flex; flex-direction: column; text-decoration: none; background: var(--surface);
   border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden;
@@ -256,6 +272,7 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 .mu-pcts b { font-variant-numeric: tabular-nums; }
 .mu-pcts b.lead { color: var(--text); }
 .mu-pcts span { font-size: 12px; text-align: center; }
+.trade-auto { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; }
 .mu-round { display: block; padding: 8px 14px 0; font-size: 12px; font-weight: 800; color: var(--league-accent); }
 .mu-hint { font-size: 12px; font-weight: 700; color: var(--league-accent); padding: 8px 14px 10px; text-align: right; }
 

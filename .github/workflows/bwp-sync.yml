@@ -1,11 +1,13 @@
-name: BWP Sync (Scores, Power Score, Projections, Stats)
+name: BWP Sync (Scores, Power Score, Stats, Projektionen)
 
 # Bear Witch Project (ESPN 91260355) -- in EINEM Lauf, in der richtigen
 # Reihenfolge (vorher vier Workflows mit Zeitversatz):
 #   1. sync-espn-weekly-scores.js     -> weekly-scores.js + schedule.js
 #   2. sync-fantasy-position-score.js -> fantasy-power-score.js (braucht 1)
-#   3. sync-espn-projections.js       -> projections.js
-#   4. sync-espn-player-stats.js      -> player-stats.js (braucht 1)
+#   3. sync-espn-player-stats.js      -> player-stats.js
+#   4. sports/nfl/scripts/sync-projections.js bwp -> projections.js (braucht 3;
+#      läuft zusätzlich alle 2 Stunden in bwp-live.yml)
+#   5. scripts/sync-max-pf.js bwp      -> max-pf.js
 # W1/W2 bleiben eingefroren (data/frozen-weeks-2026.js, ESPN-Reset 23.09.).
 # 09:00 und 21:00 Berlin (je Sommer-/Winterzeit-Cron) + manuell startbar.
 # Secrets: ESPN_S2, SWID.

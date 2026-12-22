@@ -47,7 +47,8 @@ MFHFB.nflArchive = (function () {
     if (liveY) {
       const seen = new Set();
       const st = {};
-      Object.entries(W[liveY]).forEach(([w, list]) => list.forEach(r => {
+      const regEnd = ui.regEnd(ctx.league, data); // Playoff-Wochen stehen auch in WEEKLY_SCORES
+      Object.entries(W[liveY]).filter(([w]) => +w <= regEnd).forEach(([w, list]) => list.forEach(r => {
         const a = curByTeam[r.teamId], b = curByTeam[r.opponentId];
         if (!a) return;
         const s = st[a] || (st[a] = { w: 0, l: 0, t: 0, pf: 0, pa: 0 });

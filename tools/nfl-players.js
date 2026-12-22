@@ -56,7 +56,7 @@
       <td class="num rank">${i + 1}</td>
       <td class="strong">${e(p.name)} <small class="muted">${e(p.team || '')}</small></td>
       <td><span class="pos pos-${e(p.pos)}">${e(p.pos)}</span></td>
-      <td>${p.owner ? `<a class="team-cell" href="${href('teams', p.owner.id)}"><span class="team-emoji">${e(p.owner.emoji || '')}</span><span>${e(p.owner.name)}</span></a>` : '<span class="avail">verfügbar</span>'}</td>
+      <td>${p.owner ? `<a class="team-cell" href="${href('teams', p.owner.id)}" title="${e(p.owner.name)}"><span class="team-emoji">${e(p.owner.emoji || '')}</span><span>${e(p.owner.name)}</span></a>` : '<span class="avail">frei</span>'}</td>
       ${mode === 'proj'
         ? `${wk ? `<td class="num strong">${p.week ? ui.num(p.week) : `<span class="muted">${p.out ? 'fällt aus' : '–'}</span>`}</td>` : ''}<td class="num${wk ? '' : ' strong'}">${p.live != null ? ui.num(p.live) : '—'}</td><td class="num">${p.avg != null ? ui.num(p.avg) : '—'}</td><td class="num muted">${p.pre != null ? ui.num(p.pre) : '—'}</td>`
         : `<td class="num strong">${ui.num(p.avg)}</td><td class="num">${ui.num(p.total)}</td><td class="num muted">${p.games}</td>`}
@@ -183,8 +183,8 @@
       const st = state(ctx);
       const wk = projWeek(ctx);
       const heads = mode === 'proj'
-        ? `${wk ? `<th class="num">Woche ${wk}</th>` : ''}<th class="num">Proj./Spiel</th><th class="num">Ø Ist</th><th class="num">Vor Saison</th>`
-        : '<th class="num">Ø Punkte</th><th class="num">Gesamt</th><th class="num">Spiele</th>';
+        ? `${wk ? `<th class="num"><span class="w-long">Woche ${wk}</span><span class="w-short">W${wk}</span></th>` : ''}<th class="num">Proj.<span class="w-long">/Spiel</span><span class="w-short"> Ø</span></th><th class="num">Ø Ist</th><th class="num">Vor Saison</th>`
+        : '<th class="num">Ø<span class="w-long"> Punkte</span></th><th class="num">Gesamt</th><th class="num">Spiele</th>';
       return `
         <div class="page-head">
           <h1 class="page-title display">📊 Spieler</h1>
@@ -201,8 +201,8 @@
           ${hasStats ? `<button type="button" class="seg-btn${st.nc ? ' active' : ''}" data-nc>📸 Best-of Card</button>` : ''}
         </div>
         ${hasStats && st.nc ? `<div data-nchost>${ncCard(ctx, st)}</div>` : ''}
-        <div class="table-wrap"><table class="table compact">
-          <thead><tr><th class="num">#</th><th>Spieler</th><th>Pos</th><th>Liga-Team</th>${heads}<th class="num">vs. Proj.</th></tr></thead>
+        <div class="table-wrap"><table class="table compact pl-table">
+          <thead><tr><th class="num">#</th><th>Spieler</th><th>Pos</th><th><span class="w-long">Liga-</span>Team</th>${heads}<th class="num">vs. Proj.</th></tr></thead>
           <tbody data-body>${body(ctx, mode, st)}</tbody>
         </table></div>`;
     },

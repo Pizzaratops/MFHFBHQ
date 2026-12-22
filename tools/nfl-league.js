@@ -139,7 +139,13 @@
     if (!data.LEAGUE_DUES_PAID || !data.DUES_YEARS) return ui.empty('Noch keine Beitragsdaten', 'data/league-dues.js anlegen (LEAGUE_DUES_PAID mit { team, year }-Einträgen) — die Tabelle hier befüllt sich dann automatisch.', '💰');
     const teams = data.LEAGUE_TEAMS || [];
     const future = MFHFB.draft ? MFHFB.draft.normalize(data).future : (data.FUTURE_PICKS || {});
-    const years = data.DUES_YEARS;
+    // Jahre wandern mit der Saison mit: laufendes Beitragsjahr + 3. Vergangene Jahre bleiben nur stehen,
+    // solange noch jemand offen ist.
+    const cur = Math.max(data.CURRENT_DUES_YEAR, Number((data.TEAM_RECORDS_LIVE || {}).season) || 0);
+    data.CURRENT_DUES_YEAR = cur;
+    const paidAll = y => teams.every(t => (data.LEAGUE_DUES_PAID || []).some(p => [t.name, t.id].includes(p.team) && p.year === y));
+    const from = data.DUES_YEARS[0], to = Math.max(cur + 3, data.DUES_YEARS[data.DUES_YEARS.length - 1]);
+    const years = Array.from({ length: to - from + 1 }, (_, i) => from + i).filter(y => y >= cur || !paidAll(y));
     const st = {}; teams.forEach(t => { st[t.id] = {}; years.forEach(y => { st[t.id][y] = duesStatus(ctx, t, y, data, future); }); });
     const badge = s => s === 'paid' ? '<span class="dues dues-paid" title="Bezahlt">✅<span> Bezahlt</span></span>'
       : s === 'owes' ? '<span class="dues dues-owes" title="Muss zahlen">⚠️<span> Muss zahlen</span></span>'
@@ -165,11 +171,30 @@
   // ---------- League History ----------
   const histState = ctx => ({ sel: [], ...ctx.store.getJSON('history', {}) });
 
+  // Abgeschlossene Saisons, die nicht von Hand eingetragen sind (seit 22.12.2026): Meister, Vize und
+  // Dritter aus dem Turnierbaum, Platzierungen aus der Tabelle der Hauptrunde (WEEKLY_SCORES).
+  function autoSeasons(ctx) {
+    const { data, ui, league } = ctx;
+    const po = MFHFB.playoffs ? MFHFB.playoffs.poOf(league, data) : {};
+    if (!po.weekStart || !po.teams) return [];
+    const team = ui.teamIndex(data.LEAGUE_TEAMS), name = x => (x ? team(x.id).name : '');
+    return Object.keys(data.WEEKLY_SCORES || {}).map(Number).map(year => {
+      const B = MFHFB.playoffs.compute(data, ui, year, po, po.weekStart - 1);
+      if (!B || !B.champ) return null;
+      const f = B.R[B.R.length - 1].games[0];
+      return { year, champion: name(B.champ), runnerUp: name(f.a === B.champ ? f.b : f.a), thirdPlace: name(B.third && B.third.winner), notes: '',
+        standings: B.stand.map((r, i) => ({ team: team(r.teamId).name, rank: i + 1, record: `${r.wins}-${r.losses}-${r.ties}` })) };
+    }).filter(Boolean);
+  }
+
   function historyModel(ctx) {
     const { data } = ctx;
+    const auto = autoSeasons(ctx);
     const aliases = data.TEAM_NAME_ALIASES || {};
     const canon = n => (aliases[n] ? aliases[n].canonical : n);
-    const S = (data.SEASON_HISTORY_STANDINGS || []).slice().sort((a, b) => a.year - b.year);
+    const S = (data.SEASON_HISTORY_STANDINGS || []).slice();
+    auto.forEach(a => { if (!S.some(s => s.year === a.year)) S.push({ year: a.year, standings: a.standings }); });
+    S.sort((a, b) => a.year - b.year);
     const years = S.map(s => s.year);
     const byName = {}; (data.LEAGUE_TEAMS || []).forEach(t => { byName[t.name] = t; });
     const fr = {};
@@ -183,7 +208,9 @@
       return { ...f, avg: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null, seasons: v.length };
     });
     // Titel je Franchise aus LEAGUE_HISTORY
-    const hist = (data.LEAGUE_HISTORY || []).slice().sort((a, b) => b.year - a.year);
+    const hist = (data.LEAGUE_HISTORY || []).slice();
+    auto.forEach(a => { if (!hist.some(h => h.year === a.year)) hist.push(a); });
+    hist.sort((a, b) => b.year - a.year);
     const titles = {};
     hist.forEach(h => { if (h.champion) { const c = canon(h.champion); (titles[c] = titles[c] || []).push({ year: h.year, as: h.champion !== c ? h.champion : null }); } });
     return { years, list, hist, titles, canon };
@@ -194,7 +221,7 @@
     const AR = MFHFB.nflArchive && ctx.data.HISTORY_ARCHIVE ? MFHFB.nflArchive : null;
     if (!AR) return { tabs: [], tab: 'overview', AR: null };
     // Ohne manuelle Historie (DOPE) gibt es keine Übersicht: direkt die Archiv-Reiter
-    const hasManual = (ctx.data.LEAGUE_HISTORY || []).length || (ctx.data.SEASON_HISTORY_STANDINGS || []).length;
+    const hasManual = (ctx.data.LEAGUE_HISTORY || []).length || (ctx.data.SEASON_HISTORY_STANDINGS || []).length || autoSeasons(ctx).length;
     const tabs = (hasManual ? [{ id: 'overview', label: '🏛️ Übersicht' }] : []).concat(AR.TABS);
     const tab = tabs.some(t => t.id === st.tab) ? st.tab : tabs[0].id;
     return { tabs, tab, AR };
@@ -297,10 +324,10 @@
   });
   MFHFB.pages.register({
     id: 'dues', section: 'league', label: 'Liga-Beiträge', icon: '💰', applies: { sport: ['nfl'] },
-    data: ['teams', '?league-dues', '?draft', '?trades'], render: dues,
+    data: ['teams', '?league-dues', '?draft', '?trades', '?rosters-live'], render: dues,
   });
   MFHFB.pages.register({
     id: 'leaguehistory', section: 'league', label: 'League History', icon: '🏛️', applies: { sport: ['nfl'] },
-    data: ['teams', '?league-history', '?season-history-standings', '?history-archive', '?weekly-scores'], render: history, mount: mountHistory,
+    data: ['teams', '?league-history', '?season-history-standings', '?history-archive', '?weekly-scores', '?schedule', '?league-info', '?playoff-scores', '?sport:matchup-advantage'], render: history, mount: mountHistory,
   });
 })();

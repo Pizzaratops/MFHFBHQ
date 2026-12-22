@@ -52,19 +52,23 @@
 // js/app.js identisch mitgeaendert werden, sonst greift das Passwort nicht.
 // ============================================================
 
+// Saison automatisch (seit 22.12.2026): ab August die neue. Ligen, die es dann nicht mehr
+// gibt (nicht verlängert), fallen aus der Übersicht, siehe scripts/sync-status-report.js.
+const NFL_SEASON = new Date().getUTCFullYear() - (new Date().getUTCMonth() < 7 ? 1 : 0);
+
 const STATUS_REPORT_PEOPLE = [
   {
     id: "beyaz",
     label: "Bear Down",
     credentialKey: null, // -> nutzt die bestehenden Secrets ESPN_S2 / SWID
     espnLeagues: [
-      { id: 91260355,   season: 2026, name: "Foodball",               emoji: "🐻" },
-      { id: 320102468,  season: 2026, name: "Blood, Sweat and Bears", emoji: "🩸" },
-      { id: 783491558,  season: 2026, name: "Wild Hunt",              emoji: "🏹" },
-      { id: 1340233816, season: 2026, name: "I Broke My Back",        emoji: "🦴" },
+      { id: 91260355,   season: NFL_SEASON, name: "Foodball",               emoji: "🐻" },
+      { id: 320102468,  season: NFL_SEASON, name: "Blood, Sweat and Bears", emoji: "🩸" },
+      { id: 783491558,  season: NFL_SEASON, name: "Wild Hunt",              emoji: "🏹" },
+      { id: 1340233816, season: NFL_SEASON, name: "I Broke My Back",        emoji: "🦴" },
     ],
     sleeperUsername: "Milchreis",
-    sleeperSeason: "2026",
+    sleeperSeason: String(NFL_SEASON),
   },
 
   // Felix (TeamBeermode) -- im Hub aktiv seit 30.09.2026 (Secrets
@@ -80,15 +84,15 @@ const STATUS_REPORT_PEOPLE = [
       // Gemeinsame Ligen mit dir -- werden mit DEINEN Cookies abgerufen
       // (kein credentialKey hier = Standard-Secrets ESPN_S2/SWID), aber
       // Felix' Team wird über SWID_FELIX (s.o.) darin gefunden.
-      { id: 91260355,   season: 2026, name: "Foodball",               emoji: "🐻" },
-      { id: 320102468,  season: 2026, name: "Blood, Sweat and Bears", emoji: "🩸" },
-      { id: 783491558,  season: 2026, name: "Wild Hunt",              emoji: "🏹" },
-      { id: 1340233816, season: 2026, name: "I Broke My Back",        emoji: "🦴" },
+      { id: 91260355,   season: NFL_SEASON, name: "Foodball",               emoji: "🐻" },
+      { id: 320102468,  season: NFL_SEASON, name: "Blood, Sweat and Bears", emoji: "🩸" },
+      { id: 783491558,  season: NFL_SEASON, name: "Wild Hunt",              emoji: "🏹" },
+      { id: 1340233816, season: NFL_SEASON, name: "I Broke My Back",        emoji: "🦴" },
       // Seine eigene Liga -- braucht seine vollen Cookies zum Abrufen.
-      { id: 519920608,  season: 2026, name: "Felix' Liga",            emoji: "🏈", credentialKey: "FELIX" },
+      { id: 519920608,  season: NFL_SEASON, name: "Felix' Liga",            emoji: "🏈", credentialKey: "FELIX" },
     ],
     sleeperUsername: "TeamBeermode",
-    sleeperSeason: "2026",
+    sleeperSeason: String(NFL_SEASON),
   },
 
   // Weitere Freunde hier nach demselben Muster ergänzen.

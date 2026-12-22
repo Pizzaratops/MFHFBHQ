@@ -10,14 +10,23 @@
 //  Workflow "BWP Archiv-Sync". Secrets ESPN_S2 + SWID (private Liga).
 //  Saisons < 2019 liefert ESPN nur über /leagueHistory – wird versucht.
 //  Keine externen Dependencies.
+//
+//  Seit 22.12.2026 selbstständig: Ohne FIRST_SEASON/LAST_SEASON schaut das Skript
+//  nur, ob eine abgeschlossene Saison fehlt (ESPN hat dann für jedes Team einen
+//  Endplatz), und ergänzt sie. Vorhandene Saisons bleiben, wie sie sind.
+//  Saison 2026: W1/W2 kennt ESPN seit dem Draft-Reset nicht, sie kommen aus
+//  data/frozen-weeks-2026.js, Setzplätze und Bilanz aus der Tabelle des Hubs.
 // ============================================================
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
 const LEAGUE = 91260355;
-const FIRST = Number(process.env.FIRST_SEASON || 2018);
-const LAST = Number(process.env.LAST_SEASON || 2025);
+const DATA = path.join(__dirname, '..', 'data');
+const evalFile = (file, name) => (fs.existsSync(file) ? new Function(`${fs.readFileSync(file, 'utf8')};return ${name};`)() : null);
+const CUR = evalFile(path.join(__dirname, '..', 'js', 'espn-sync.js'), 'ESPN_SEASON');
+const HUB_ID = evalFile(path.join(__dirname, '..', 'js', 'espn-sync.js'), 'ESPN_TO_TEAM_ID_OVERRIDE'); // ESPN-Team-ID → Hub-Team
+const RANGE = process.env.FIRST_SEASON || process.env.LAST_SEASON ? [Number(process.env.FIRST_SEASON || 2018), Number(process.env.LAST_SEASON || CUR)] : null;
 const OUT = path.join(__dirname, '..', 'data', 'history-archive.js');
 const COOKIE = process.env.ESPN_S2 ? `espn_s2=${process.env.ESPN_S2}; SWID=${process.env.SWID}` : '';
 const BASE = 'https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl';
@@ -59,10 +68,35 @@ function bestLineup(players, slotCounts, key) {
   return pick;
 }
 
+// Saison 2026: Wochen vor dem Draft-Reset ergänzen, Bilanz und Setzplätze aus der Hub-Tabelle
+function applyFrozen(S, y) {
+  const F = evalFile(path.join(DATA, `frozen-weeks-${y}.js`), `FROZEN_WEEKS_${y}`);
+  if (!F) return;
+  const espnId = Object.fromEntries(Object.entries(HUB_ID).map(([e, h]) => [h, Number(e)]));
+  const pts = (w, id) => (F.scores[w].find(x => x.teamId === id) || {}).points || 0;
+  const extra = F.weeks.flatMap(w => F.schedule[w].map(m => { const a = pts(w, m.home), b = pts(w, m.away); return [Number(w), espnId[m.home], espnId[m.away], a, b, 'NONE', a > b ? 'HOME' : a < b ? 'AWAY' : 'TIE']; }));
+  S.games = extra.concat(S.games.filter(g => !F.weeks.map(Number).includes(g[0])));
+  // Tabelle mit derselben Funktion wie die Seite (core/pages.js), Tiebreak direkter Vergleich
+  const M = {}, any = new Proxy(() => any, { get: () => any }); // Browser-Objekte, die das Skript beim Laden anfasst
+  new Function('window', 'MFHFB', 'document', fs.readFileSync(path.join(DATA, '..', '..', '..', 'core', 'pages.js'), 'utf8'))(new Proxy({ MFHFB: M }, { get: (t, k) => (k in t ? t[k] : any) }), M, any);
+  M.ui.standings(evalFile(path.join(DATA, 'weekly-scores.js'), 'WEEKLY_SCORES'), y, S.settings.regWeeks, 'h2h').forEach((r, i) => {
+    const t = S.teams.find(t => t.id === espnId[r.teamId]);
+    if (t) Object.assign(t, { seed: i + 1, w: r.wins, l: r.losses, t: r.ties, pf: r2(r.pf), pa: r2(r.pa) });
+  });
+}
+
 async function run() {
-  const out = { syncedAt: new Date().toISOString(), league: LEAGUE, managers: {}, seasons: {}, missing: [] };
+  const old = evalFile(OUT, 'HISTORY_ARCHIVE') || { managers: {}, seasons: {}, missing: [] };
+  let years = RANGE ? Array.from({ length: RANGE[1] - RANGE[0] + 1 }, (_, i) => RANGE[0] + i) : [CUR - 1, CUR].filter(y => !old.seasons[y]);
+  if (!RANGE) {
+    const ready = [];
+    for (const y of years) { const d = await season(y, 'view=mTeam&view=mStatus'); const T = (d && d.teams) || []; if (T.length && T.every(t => t.rankCalculatedFinal > 0)) ready.push(y); else console.log(`Saison ${y}: noch nicht abgeschlossen.`); }
+    years = ready;
+    if (!years.length) { console.log('Nichts zu archivieren.'); return; }
+  }
+  const out = { syncedAt: new Date().toISOString(), league: LEAGUE, managers: { ...old.managers }, seasons: { ...old.seasons }, missing: (old.missing || []).filter(y => !years.includes(y)) };
   const playerNames = {};
-  for (let y = FIRST; y <= LAST; y++) {
+  for (const y of years) {
     const d = await season(y, 'view=mSettings&view=mTeam&view=mRoster&view=mMatchupScore&view=mDraftDetail&view=mStandings&view=mNav');
     if (!d || !d.teams) { console.log(y, 'nicht verfügbar'); out.missing.push(y); continue; }
     console.log(y, 'Teams', d.teams.length);
@@ -172,21 +206,22 @@ async function run() {
     S.events.starts.forEach(e => need.add(e[2])); S.events.benches.forEach(e => { need.add(e[2]); need.add(e[4]); });
     S.tx.forEach(x => x[4].forEach(i => need.add(i[0])));
     need.forEach(id => { if (playerNames[id]) S.players[id] = playerNames[id]; });
+    applyFrozen(S, y);
     console.log(y, 'Wochen', Object.keys(S.weeks).length, 'Draft', S.draft.length, 'Saisonwerte', Object.keys(S.season).length, 'Tx', S.tx.length);
   }
   // Aktuelle Zuordnung Manager → Hub-Team (aus der laufenden Saison)
-  const cur = await season(2026, 'view=mTeam');
+  const cur = await season(CUR, 'view=mTeam');
   const teamsSrc = fs.readFileSync(path.join(__dirname, '..', 'data', 'teams.js'), 'utf8');
   const sb = {}; vm.createContext(sb); vm.runInContext(teamsSrc + '\nthis.T = LEAGUE_TEAMS;', sb);
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   out.current = {};
   ((cur && cur.teams) || []).forEach(t => {
-    const hub = sb.T.find(h => norm(h.name) === norm(t.name || ((t.location || '') + (t.nickname || ''))));
+    const hub = sb.T.find(h => h.id === HUB_ID[t.id]) || sb.T.find(h => norm(h.name) === norm(t.name || ((t.location || '') + (t.nickname || ''))));
     (t.owners || []).forEach(o => { out.current[o] = hub ? hub.id : null; });
   });
   ((cur && cur.members) || []).forEach(m => { out.managers[m.id] = { first: (m.firstName || '').trim(), last: (m.lastName || '').trim().slice(0, 1) }; });
 
-  const header = `// ============================================================\n//  HISTORY_ARCHIVE — automatisch aus ESPN (scripts/sync-espn-archive.js)\n//  Abgeschlossene Foodball-Saisons ${FIRST}–${LAST}. Nicht von Hand editieren.\n//  games: [Woche, Heim-Team, Gast-Team, Heim-Pkt, Gast-Pkt, Playoff-Tier, Sieger]\n//  draft: [Pick, Runde, Team, Spieler, Keeper]\n//  weeks[w][team]: [Punkte, Optimal, Optimal-nach-Projektion (echte Pkt), Projektion eigene Aufstellung, Gegner, Bank]\n// ============================================================\n`;
+  const header = `// ============================================================\n//  HISTORY_ARCHIVE — automatisch aus ESPN (scripts/sync-espn-archive.js)\n//  Abgeschlossene Foodball-Saisons ${Object.keys(out.seasons)[0]}–${Object.keys(out.seasons).pop()}. Nicht von Hand editieren.\n//  games: [Woche, Heim-Team, Gast-Team, Heim-Pkt, Gast-Pkt, Playoff-Tier, Sieger]\n//  draft: [Pick, Runde, Team, Spieler, Keeper]\n//  weeks[w][team]: [Punkte, Optimal, Optimal-nach-Projektion (echte Pkt), Projektion eigene Aufstellung, Gegner, Bank]\n// ============================================================\n`;
   fs.writeFileSync(OUT, header + 'const HISTORY_ARCHIVE = ' + JSON.stringify(out) + ';\n');
   console.log('geschrieben', OUT, Math.round(fs.statSync(OUT).size / 1024) + ' KB', 'fehlend', out.missing);
 }

@@ -304,6 +304,8 @@
         el.nativeMain.innerHTML = html;
         if (page.mount) page.mount(el.nativeMain, ctx);
         MFHFB.ui.explainify(el.nativeMain); // class="explain" → Tooltip an der Überschrift
+        // Wochen-/Jahresleisten: gewählter Eintrag sichtbar (W16 stand am Handy außerhalb)
+        el.nativeMain.querySelectorAll('.week-picker').forEach(p => { const a = p.querySelector('.active'); if (a && p.scrollWidth > p.clientWidth) p.scrollLeft = a.offsetLeft - p.offsetLeft - (p.clientWidth - a.offsetWidth) / 2; });
         const t = page.title ? page.title(ctx) : page.label;
         document.title = `${t} · ${l.short} · MFHFB HQ`;
         if (MFHFB.share) MFHFB.share.decorate(el.nativeMain, l);

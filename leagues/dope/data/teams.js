@@ -2,7 +2,7 @@
 //  LEAGUE_TEAMS — Teams der Liga
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-sleeper.js (GitHub Action
-//  ".github/workflows/sync-sleeper.yml"). Nicht von Hand editieren --
+//  ".github/workflows/dope-sync.yml"). Nicht von Hand editieren --
 //  Aenderungen werden beim naechsten Sync ueberschrieben.
 //  id = Sleeper-Username (stabil, auch wenn der Teamname sich aendert).
 //  emoji/owner duerfen HIER von Hand angepasst werden -- der Sync

@@ -9,7 +9,8 @@
 //  Laeuft direkt gegen den ESPN "reads"-Endpoint (kein CORS-Problem in
 //  Node/GitHub Actions, anders als im Browser).
 //
-//  Output: data/rosters-live.js -> ROSTERS_LIVE, wird von js/app.js
+//  Output: data/trades-auto.js (neu erkannte Trades, lib/trades-auto.js) und
+//  data/rosters-live.js -> ROSTERS_LIVE, wird von js/app.js
 //  beim Laden der Team-Seite als Basis genutzt (ersetzt/ergaenzt die
 //  reinen Keeper-Daten aus data/draft2026.js).
 //
@@ -28,6 +29,7 @@ const https = require('https');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'rosters-live.js');
 const { loadFrozenWeeks, frozenRecord } = require('./lib/frozen-weeks');
+const { updateAutoTrades } = require('./lib/trades-auto');
 
 function loadModuleSandbox(files) {
   // WICHTIG: vm.runInContext haengt "const"/"let"-Deklarationen NICHT als
@@ -169,8 +171,15 @@ async function main() {
   // ein halb neu eingetragener Draft (normal ~195 Spieler) soll den letzten
   // vollstaendigen Stand nicht ueberschreiben.
   if (totalPlayers < 150) {
+    // Offseason: Nach dem Keeper Lock bleiben nur die Keeper (12 × 10) bis zum Draft. Kein Fehler, alter Stand bleibt.
+    const month = new Date().getUTCMonth() + 1;
+    if (month >= 2 && month <= 9 && totalPlayers < 130) { console.log(`Nur ${totalPlayers} Spieler (Offseason, vor dem Draft): rosters-live.js bleibt.`); return; }
     throw new Error(`Nur ${totalPlayers} Spieler in ESPN-Antwort gefunden — sieht nach Teil-/Fehlantwort aus, breche ab ohne zu schreiben.`);
   }
+
+  // Neue Trades erkennen, solange rosters-live.js noch den alten Stand hat
+  const trades = updateAutoTrades({ espnTeams, week: data.scoringPeriodId, idOf: t => cfg.ESPN_TO_TEAM_ID_OVERRIDE[t.id] || byNormName[normalizeName(t.name || `${t.location || ''} ${t.nickname || ''}`)] });
+  trades.forEach(t => console.log(`🔁 Neuer Trade ${t.date}: ${t.sides.map(s => `${s.team} gibt ${s.gives.join(', ') || 'nichts'}`).join(' · ')}`));
 
   const now = new Date().toISOString();
   const rosterLines = Object.keys(rosters).sort().map(tid => {

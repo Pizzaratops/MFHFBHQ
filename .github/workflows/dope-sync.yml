@@ -1,10 +1,11 @@
 name: DOPE Sync (Sleeper)
 
-# Dynasty of Pretend Experts (Sleeper 1312799736218017792) -- ALLES
-# Liga-Spezifische aus der öffentlichen Sleeper-API (Teams, Kader, Scores,
-# Spielplan, Rookie Draft, Trades, Picks, Stats, Projektionen, Settings,
-# Positions-Punkte) nach leagues/dope/data/, danach Fantasy Power Score.
-# Scripts unverändert aus Dynasty-Of-Pretend-Experts. Keine Secrets nötig.
+# Dynasty of Pretend Experts (Sleeper) -- ALLES Liga-Spezifische aus der
+# öffentlichen Sleeper-API (Teams, Kader, Scores, Spielplan inkl. Playoffs,
+# Rookie Draft, Trades, Picks, Stats, Settings, Positions-Punkte) nach
+# leagues/dope/data/, danach Live-Projektionen (Sleeper + ESPN), Matchup-
+# Snapshots (nur Mi 10 Uhr bis Kickoff), Fantasy Power Score und Max PF.
+# Keine Secrets nötig.
 # Alle 2 Stunden (Minute 15) + manuell startbar.
 
 on:
@@ -47,6 +48,12 @@ jobs:
           path: /tmp/sleeper-players-slim.json
           key: sleeper-players-slim-${{ steps.cachekey.outputs.date }}
 
+      # sucht die neue Sleeper-Liga („Renew“) und stellt die Liga-ID um
+      - name: Saisonwechsel prüfen
+        id: roll
+        continue-on-error: true
+        run: node ../../sports/nfl/scripts/roll-season.js dope
+
       - name: Sleeper Sync
         env:
           SLEEPER_PLAYERS_CACHE_PATH: /tmp/sleeper-players-slim.json
@@ -74,7 +81,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ data/max-pf.js
+          git add data/ js/league-config.js
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -91,7 +98,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure'
+        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure'
         run: |
-          echo "::error::Live-Projektionen oder Snapshots: eine Quelle fehlte oder der Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden gespeichert."
+          echo "::error::Saisonwechsel, Live-Projektionen oder Snapshots: ein Schritt ist fehlgeschlagen oder eine Quelle fehlte (siehe oben). Die übrigen Daten wurden gespeichert."
           exit 1

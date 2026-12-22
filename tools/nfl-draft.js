@@ -25,6 +25,11 @@
     const season = d.DRAFT_SEASON || (suffixed('DRAFT_RESULTS') || suffixed('DRAFT_ORDER') || {}).year ||
       (suffixedTeams ? Number(suffixedTeams.slice(6, 10)) : null);
     const results = d.DRAFT_RESULTS || (suffixed('DRAFT_RESULTS') || {}).value || {};
+    const traded = d.TRADED_PICKS_CURRENT || (suffixed('TRADED_PICKS') || {}).value || [];
+    // Vor dem Draft gehören die Picks dieses Jahres noch zu den handelbaren (DOPE: neue Sleeper-Liga ab
+    // Februar, ihr Draft läuft erst im Sommer). Sleeper führt sie getrennt in TRADED_PICKS_CURRENT.
+    const future = { ...(d.FUTURE_PICKS || {}) };
+    if (season && !Object.keys(results).length && !future[season]) future[season] = traded.map(p => ({ ...p, round: typeof p.round === 'number' ? ROUND_LABELS[p.round - 1] : p.round }));
     return {
       season,
       rounds: d.TOTAL_DRAFT_ROUNDS || 0,
@@ -34,8 +39,8 @@
       teams: d.DRAFT_TEAMS || (suffixedTeams ? d[suffixedTeams] : []) || [],
       results,
       hasResults: Object.keys(results).length > 0,
-      traded: d.TRADED_PICKS_CURRENT || (suffixed('TRADED_PICKS') || {}).value || [],
-      future: d.FUTURE_PICKS || {},
+      traded,
+      future,
       maxKeepers: d.MAX_KEEPERS || null,
       keeperLock: d.KEEPER_LOCK_DATE || null,
     };
@@ -67,8 +72,11 @@
     if (!d.rounds) return ui.empty('Keine Draft-Daten', 'Für diese Liga liegen noch keine Draft-Daten vor.', '📋');
     const tByName = byName(data.LEAGUE_TEAMS);
     const draftByName = {}; d.teams.forEach(t => { draftByName[t.team] = t; });
-    let cols = (d.order.length ? d.order : d.teams.map(t => t.team)).filter(n => draftByName[n] || tByName[n]);
-    const hasOrder = d.order.length > 0 && cols.length === (d.teams.length || cols.length);
+    // Reihenfolge der Plattform, sonst die berechnete nach Regelwerk (sobald sie feststeht)
+    const O = !d.order.length && !d.hasResults && nextDraftOrder(ctx), auto = O && O.done && O.champ && O.next === d.season ? O.list.map(x => (data.LEAGUE_TEAMS.find(t => t.id === x.id) || {}).name).filter(Boolean) : [];
+    const order = d.order.length ? d.order : auto;
+    let cols = (order.length ? order : d.teams.map(t => t.team)).filter(n => draftByName[n] || tByName[n]);
+    const hasOrder = order.length > 0 && cols.length === (d.teams.length || cols.length);
     if (!cols.length) cols = (data.LEAGUE_TEAMS || []).map(t => t.name);
     const keepers = {}; d.teams.forEach(t => { keepers[t.team] = new Set((t.keepers || []).map(p => p.name)); });
     const n = cols.length;
@@ -188,10 +196,12 @@
   }
   function nextDraftOrder(ctx) {
     const { data, ui, league } = ctx;
-    const rule = league.draftOrder;
-    if (!ORDER_RULES.includes(rule) || !data.WEEKLY_SCORES || !MFHFB.playoffs) return null;
+    if (!data.WEEKLY_SCORES || !MFHFB.playoffs) return null;
     const { season, weeks } = ui.seasonWeeks(data.WEEKLY_SCORES);
     if (!season || !weeks.length) return null;
+    // Regel je Draft-Jahr: draftOrderFrom { jahr: regel } gilt ab diesem Draft, sonst draftOrder
+    const rule = Object.entries(league.draftOrderFrom || {}).filter(([y]) => Number(season) + 1 >= Number(y)).map(x => x[1]).pop() || league.draftOrder;
+    if (!ORDER_RULES.includes(rule)) return null;
     const po = MFHFB.playoffs.poOf(league, data);
     if (!po.teams || !po.weekStart) return null;
     const regEnd = Math.min(po.weekStart - 1, weeks[weeks.length - 1]);
@@ -205,7 +215,7 @@
     const ids = stand.map(r => r.teamId);
     let maxpf = null;
     if (rule === 'maxpf-champ-last') {
-      const W = ((data.MAX_PF || {}).weeks) || {};
+      const W = data.MAX_PF && String(data.MAX_PF.season) === String(season) ? data.MAX_PF.weeks || {} : {};
       maxpf = {};
       Object.keys(W).filter(w => +w <= regEnd).forEach(w => Object.entries(W[w]).forEach(([id, x]) => { maxpf[id] = (maxpf[id] || 0) + (x.max || 0); }));
       if (!Object.keys(maxpf).length) return null;
@@ -375,7 +385,7 @@
 
   const DATA = ['teams', 'draft', 'trades'];
   const DATA_FUT = DATA.concat(MFHFB.draft.SLOT_DATA);
-  MFHFB.pages.register({ id: 'draftboard', section: 'draft', label: 'Draft Board', icon: '📋', applies: { sport: ['nfl'] }, data: DATA, render: draftboard });
+  MFHFB.pages.register({ id: 'draftboard', section: 'draft', label: 'Draft Board', icon: '📋', applies: { sport: ['nfl'] }, data: DATA_FUT, render: draftboard });
   MFHFB.pages.register({ id: 'keepers', section: 'draft', label: 'Keeper', icon: '🔒', applies: { sport: ['nfl'], keepers: [true] }, data: DATA, render: keepersPage });
   MFHFB.pages.register({
     id: 'futurepicks', section: 'draft', label: 'Future Picks', icon: '🔮', applies: { sport: ['nfl'] }, data: DATA_FUT,

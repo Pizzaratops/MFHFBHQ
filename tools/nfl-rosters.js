@@ -166,15 +166,15 @@
         <h2 class="group-title">${g.label} <span>${g.rows.length}</span></h2>
         <div class="table-wrap">
           <table class="table roster">
-            <thead><tr><th class="pos-col">Pos</th><th>Spieler</th>${val ? '<th class="num val-col" title="Dynasty-Wert (Quellen-Mix, siehe Trade Analyzer)">Wert</th>' : ''}${PR.week ? `<th class="num" title="Projektion für Woche ${PR.week}, Mittel aus Sleeper und ESPN mit eurem Scoring. – = kein Einsatz erwartet.">Proj. W${PR.week}</th>` : ''}<th class="nfl-col">NFL</th>${data.MATCHUP_ADVANTAGE ? `<th class="ma-col" title="Gegner-Rang bei zugelassenen Fantasy-Punkten an diese Position (Details: NFL → Matchup Advantage)">Matchup W${MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)}</th>` : ''}<th>Status</th></tr></thead>
+            <thead><tr><th class="pos-col">Pos</th><th>Spieler</th>${val ? '<th class="num val-col" title="Dynasty-Wert (Quellen-Mix, siehe Trade Analyzer)">Wert</th>' : ''}${PR.week ? `<th class="num proj-col" title="Projektion für Woche ${PR.week}, Mittel aus Sleeper und ESPN mit eurem Scoring. – = kein Einsatz erwartet."><span class="w-long">Proj. </span>W${PR.week}</th>` : ''}<th class="nfl-col">NFL</th>${data.MATCHUP_ADVANTAGE ? `<th class="ma-col" title="Gegner-Rang bei zugelassenen Fantasy-Punkten an diese Position (Details: NFL → Matchup Advantage)">Matchup W${MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)}</th>` : ''}<th class="st-col">Status</th></tr></thead>
             <tbody>${g.rows.map(p => `<tr>
               <td class="pos-col"><span class="pos pos-${e(String(p.pos).replace(/[^A-Z]/gi, ''))}">${e(p.pos)}</span></td>
-              <td class="strong">${e(p.name)}${p.nfl ? `<div class="ma-inline"><small class="muted">${e(p.nfl)}</small>${data.MATCHUP_ADVANTAGE ? ' ' + MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, p.nfl, MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)) : ''}</div>` : ''}</td>
+              <td class="strong">${e(p.name)}${p.status ? `<span class="status-tag st-inline">${e(p.status)}</span>` : ''}${p.nfl ? `<div class="ma-inline"><small class="muted">${e(p.nfl)}</small>${data.MATCHUP_ADVANTAGE ? ' ' + MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, p.nfl, MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)) : ''}</div>` : ''}</td>
               ${val ? `<td class="num val-col">${(() => { const v = val.player(p.name); return v ? fmtV(v.avg) : '<span class="muted">–</span>'; })()}</td>` : ''}
-              ${PR.week ? `<td class="num">${projCell(p)}</td>` : ''}
+              ${PR.week ? `<td class="num proj-col">${projCell(p)}</td>` : ''}
               <td class="nfl-col">${p.nfl ? `<a class="nfl-team" href="${href('nflteams', MFHFB.nfl.teams.canon(p.nfl))}" style="--tc:${MFHFB.nfl.teams.color(p.nfl)}"><b>${e(p.nfl)}</b></a>` : ''}</td>
               ${data.MATCHUP_ADVANTAGE ? `<td class="ma-col">${p.nfl ? MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, p.nfl, MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)) : ''}</td>` : ''}
-              <td>${p.status ? `<span class="status-tag">${e(p.status)}</span>` : ''}</td>
+              <td class="st-col">${p.status ? `<span class="status-tag">${e(p.status)}</span>` : ''}</td>
             </tr>`).join('')}</tbody>
           </table>
         </div>`).join('')}
