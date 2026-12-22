@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T20:48:44.033Z",
+  "updated": "2026-12-22T21:00:16.225Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-22"],
@@ -78,6 +78,7 @@ const NBA_INJURIES = {
     "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-23","Calf",0,"2026-12-22"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-27","Lower Leg",0,"2026-12-22"],
+    "Marcus Smart": ["HOU","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Mikel Brown Jr.": ["BKN","Day-To-Day","GTD","2026-12-23","Rest",0,"2026-12-22"],
     "Miles McBride": ["NY","Out","GTD","2026-12-23","Groin",0,"2026-12-20"],
@@ -104,6 +105,7 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Stephen Curry": ["GS","Out","OUT","2026-12-23","Elbow",0,"2026-12-22"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-23","Hamstring",0,"2026-12-22"],
+    "Tari Eason": ["HOU","Day-To-Day","GTD","2026-12-23","Toe",0,"2026-12-22"],
     "Tarik Biberovic": ["DAL","Out","OUT","2026-12-23","Heel",0,"2026-12-22"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
