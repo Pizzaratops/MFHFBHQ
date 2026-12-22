@@ -199,7 +199,7 @@
     }
     const st = G.st;
     $('#kScore').innerHTML = `<div class="sb-team you" style="--tc:${myTeam().jersey}"><span>⭐ ${esc(K.name)}</span><b>${G.pts}</b></div><div class="sb-team" style="--tc:${opp.jersey}"><span>${opp.emoji} ${esc(opp.name)}</span><b>🛡️</b></div>
-      <div class="sb-mid">${G.phase === 'end' ? 'ENDE' : `${st.down}. VERSUCH<i class="sep"> · </i>NOCH ${st.toGo}<small>ANGRIFF ${G.drive}/3<i class="sep"> · </i>ZIEL ${100 - st.yl} YARDS</small>`}</div>`;
+      <div class="sb-mid">${G.phase === 'end' ? 'ENDE' : `<span>${st.down}. VERSUCH<i class="sep"> · </i>NOCH ${st.toGo}</span><small>ANGRIFF ${G.drive}/3<i class="sep"> · </i>ZIEL ${100 - st.yl} YARDS</small>`}</div>`;
     panel();
   }
   const kidPlay = o => { for (const k in KIDS_CALLS) if (KIDS_CALLS[k].sub[o]) return KIDS_CALLS[k].label.replace(/^\S+\s/, '') + ': ' + KIDS_CALLS[k].sub[o].split(':')[0]; return OPLAYS[o].name; };
