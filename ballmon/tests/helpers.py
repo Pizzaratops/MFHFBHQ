@@ -28,22 +28,28 @@ def make_save(**kw):
     return d
 
 
-# Klickt Dialoge weiter, wählt immer die erste Option und spielt Calls.
-# tactic: Pre-Snap-Read nutzen. Sonst zufällige Calls.
+# Klickt Dialoge weiter, wählt immer die erste Option und spielt die Kämpfe.
+# tactic: liest die Haltung, passt die Aufstellung an und folgt ab Neonis der Tafel. Sonst zufällige Züge.
 AUTO = r"""
-(opt)=>{window.__auto&&clearInterval(window.__auto);window.__log=window.__log||[];let last='';
+(opt)=>{const b=__bm,K=b.K30,X=K.regeln,r=Math.random,$=id=>document.getElementById(id);window.__auto&&clearInterval(window.__auto);window.__log=window.__log||[];let last='';
+K.tempo=opt.tempo||0;
 const key=k=>dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));
-const $=id=>document.getElementById(id);
-window.__auto=setInterval(()=>{for(let n=0;n<6;n++){
+K.auto=opt.hand?null:(G,p)=>{const ich=G.hat==='me',n=X.bisLinie(G),M=X.zuege(G,'me',G.stufe===0||ich?'a':'d'),geht=z=>!z.sp||G.me.en>=(z.kost||1);
+  if(window.__wild&&G.wild){const w=window.__wild(G);if(w)return w}
+  if(!opt.tactic){const Z=M.filter(geht);return{m:Z[Math.floor(r()*Z.length)]}}
+  if(G.stufe===0){const k=p.sicht===1?X.LOSES[p.k]:r()<.3?X.mutig(p.haltung):X.sicher(p.haltung);return{m:M.find(z=>z.k===k&&!z.sp)}}
+  if(G.stufe>=6&&!G.dunkel){const W=M.filter(geht).map(m=>({m}));if(ich)W.push({kick:true});const e=X.empfehlung(G,p,W);G.form.me=e.form;return e.w}
+  if(ich&&G.stufe>=2&&G.versuch===4){const q=X.kickChance(G,'me'),rueck=G.pkt.foe-G.pkt.me;if(!(X.letzteChance(G)&&rueck>3)&&(n>=3&&q>.35||q>.7))return{kick:true}}
+  if(X.hatForm(G)){G.form.me=ich?(p.form==='N'?'I':'S'):(p.form==='S'||p.winkt?'N':'B')}else if(!ich)G.deckt.me=p.winkt;
+  if(ich&&X.kannWerfen(G,'me')){const frei=p.form?p.form==='B':!p.schaut;if(frei&&n>2&&r()<.5)return{m:M.find(z=>z.k==='W'&&!z.sp)}}
+  const k=p.sicht===0?X.DREI[Math.floor(r()*3)]:r()<.3?X.mutig(p.haltung):X.sicher(p.haltung),sp=M.filter(z=>z.k===k&&z.sp&&geht(z));return{m:sp.length&&r()<.5?sp[0]:M.find(z=>z.k===k&&!z.sp)}};
+const klick=()=>{for(let n=0;n<6;n++){
   if($('nameBox').classList.contains('on')){$('nameIn').value='Test';$('nameForm').requestSubmit();return}
-  if($('menu').classList.contains('on')){
-    const bs=[...document.querySelectorAll('#menu button:not(:disabled)')],by=r=>bs.find(b=>r.test(b.textContent)),t=$('tbText').textContent;
-    const off=/^Angriff/.test(t),nickel=/Nickel/.test(t),shot=/Shotgun/.test(t);let want;
-    if(off){const run=nickel||Math.random()<.45;want=by(/Power-Lauf|Kurzer Pass/)?(run?/Power-Lauf|Kurzer Pass/:/Sprint|Kurzer Pass/):(Math.random()<.3&&by(/Spezial/))?/Spezial/:run?/^Lauf/:/^Pass/}
-    else want=by(/^Tackle/)?(shot?/^Lesen/:/^Tackle/):(Math.random()<.3&&by(/Spezial/))?/Spezial/:/^Deckung/;
-    const b=opt.tactic&&by(want)||bs.filter(b=>!/Coach|Playbook|Zurück|Antreiben/.test(b.textContent))[Math.floor(Math.random()*bs.length)]||bs[0];b.click();return}
-  if($('ch').classList.contains('on')||$('tb').classList.contains('on')){const t=$('tbText').textContent;if(t!==last){last=t;window.__log.push(($('tbName').hidden?'':$('tbName').textContent+': ')+t)}key('Enter');}
-}},opt.ms||15)}
+  if(K.siegelZu){window.__log.push('KARTE: '+$('ksName').textContent+' / '+$('ksText').textContent);K.siegelZu();return}
+  if($('teamOv').classList.contains('on')){const q=[...document.querySelectorAll('#teamList button:not(:disabled)')];(q[0]||document.body).click();return}
+  if(K.menue){const L=K.menue.liste.filter(x=>!x.aus&&!x.leise&&!x.zurueck),l=L[opt.zufall?Math.floor(r()*L.length):0]||K.menue.liste.find(x=>!x.aus);window.__log.push('['+K.menue.liste.map(x=>x.t).join('|')+'] '+l.t);K.menue.nimm(l);return}
+  if($('ch').classList.contains('on')||b.dlg){const t=b.dlg?b.dlg.full:$('tbText').textContent;if(t!==last){last=t;window.__log.push(($('tbName').hidden?'':$('tbName').textContent+': ')+t)}key('Enter')}
+}};window.__auto=setInterval(klick,opt.ms||12)}
 """
 
 
@@ -70,8 +76,8 @@ class Game:
     def start(self):
         self.page.click('#titleGo')
 
-    def auto(self, tactic=True):
-        self.js(AUTO, dict(tactic=tactic))
+    def auto(self, tactic=True, **o):
+        self.js(AUTO, dict(tactic=tactic, **o))
 
     def wait(self, cond, ms=90000):
         self.page.wait_for_function(cond, timeout=ms)
@@ -80,7 +86,7 @@ class Game:
         """Warten, bis eine Weile weder Dialog noch Kampf läuft."""
         self.js('window.__q=performance.now()')
         self.wait('''(m=>{const o=i=>document.getElementById(i).classList.contains('on');
-          if(o('tb')||o('ch')||o('menu')||__bm.mode!=='map')window.__q=performance.now();return performance.now()-window.__q>m})(%d)''' % ms, timeout)
+          if(o('tb')||o('ch')||__bm.K30.menue||__bm.K30.siegelZu||__bm.mode!=='map')window.__q=performance.now();return performance.now()-window.__q>m})(%d)''' % ms, timeout)
 
     def saved(self):
         return json.loads(self.js('k=>localStorage.getItem(k)', KEY))

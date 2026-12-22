@@ -95,6 +95,74 @@ def t_routen_trainer(pw, url):
         eq(g.errors, [], eid); g.close()
 
 
+def offen(pw, url, **kw):
+    """Spiel mit eigenem Stand auf der Karte öffnen."""
+    g = Game(pw, url, make_save(**kw)); g.start(); g.wait('__bm.mode==="map"'); return g
+
+
+def t_wild(pw, url):
+    """Wilde Ballmons: Kapsel mitten im Spiel, volles Team geht in die Box, Winken beendet, ohne Kapsel geht es auch."""
+    g = offen(pw, url, kap=60, party=[mon(0, 12, 70)]); g.auto()
+    g.js("async()=>{window.__wild=G=>G.zug>1?{kapsel:true}:null;for(let i=0;i<40&&__bm.P.party.length<2;i++)await __bm.K30.wild({sid:8,lvl:4})}")
+    p = g.js('__bm.P.party')
+    eq(len(p), 2, 'Team nach dem Fang'); eq(p[1]['mv'], dict(R=0, S=0, P=0), 'Anfangszüge')
+    assert 40 <= p[1]['bind'] <= 70, p[1]
+    g.js("async()=>{__bm.P.party=[0,1,2,5,7,9].map(s=>({sid:s,lvl:12,xp:0,hp:null,bind:70}));for(let i=0;i<40&&!__bm.F.box.length;i++)await __bm.K30.wild({sid:8,lvl:4})}")
+    eq(g.js('[__bm.P.party.length,__bm.F.box.length]'), [6, 1], 'volles Team')
+    k = g.js('__bm.F.kap'); g.js("async()=>{window.__wild=G=>({winken:true});await __bm.K30.wild({sid:8,lvl:4})}"); eq(g.js('__bm.F.kap'), k, 'Winken kostet keine Kapsel')
+    g.js("async()=>{window.__wild=null;__bm.F.kap=0;for(let i=0;i<12;i++)await __bm.K30.wild({sid:8,lvl:4})}")
+    assert g.js('__bm.P.party.every(m=>m.hp==null||m.hp>=1)'), 'nach dem Spielen fällt niemand aus'
+    eq(g.js('__bm.mode'), 'map'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_lernen_und_entwickeln(pw, url):
+    """Vier Züge: Neues ersetzt Altes. Wer ablehnt, wird nicht noch einmal gefragt. Entwicklungen und Burnout laufen durch."""
+    g = offen(pw, url, party=[dict(mon(0, 5, 70), mv=dict(R=0, S=0, P=0))]); g.auto(tempo=.01)
+    g.js("async()=>{for(let i=0;i<60&&__bm.P.party[0].lvl<41;i++)await __bm.K30.erfahrung([__bm.P.party[0]],2000)}")
+    m = g.js('__bm.P.party[0]'); eq([m['mv'][k] for k in 'RSP'], [2, 2, 2], 'gelernte Züge'); assert m['sid'] != 0, 'keine Entwicklung'
+    L = g.log(); assert 'FINTE' in L and '1, 2 und ... zack!' in L and 'Signature Play' in L, L[-900:]
+    g.js("async()=>{__bm.P.party=[{sid:1,lvl:5,xp:0,hp:null,bind:20,mv:{R:0,S:0,P:0}}];clearInterval(window.__auto)}"); g.auto()
+    g.js("""async()=>{const K=__bm.K30,h=setInterval(()=>{if(K.menue)K.menue.nimm(K.menue.liste[K.menue.liste.length-1])},3);for(let i=0;i<60&&__bm.P.party[0].lvl<20;i++)await K.erfahrung([__bm.P.party[0]],600);clearInterval(h)}""")
+    eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_alter_spielstand(pw, url):
+    """Stand aus v29 ohne neue Felder: Züge nach Level, Regeln nach Siegeln, Speichern und Laden ohne Verlust."""
+    g = offen(pw, url, siegel=5, party=[mon(0, 26, 85), mon(1, 13), mon(2, 5)], map='messis', x=11, y=9)
+    eq(g.js('__bm.P.party.map(m=>__bm.K30.raenge(m))'), [dict(R=1, S=1, P=2), dict(R=1, S=0, P=1), dict(R=0, S=0, P=0)], 'Ränge'); eq(g.js('__bm.F.regel'), 5, 'Regeln')
+    g.page.keyboard.press('t'); g.wait('document.getElementById("teamOv").classList.contains("on")')
+    t = g.page.inner_text('#teamList'); assert 'Play Action' in t and 'Purzelbaum' in t, t
+    g.page.keyboard.press('x'); g.page.click('#pbBtn'); t = g.page.inner_text('#kbuch'); assert '5 von 8 Regeln' in t and 'Die Uhr' in t and 'Tafel' not in t, t
+    eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_heist(pw, url):
+    """Wachen und Magnus Thorne spielen ohne Strom: keine Uhr, keine Tafel."""
+    g = offen(pw, url, siegel=6, ne=1, party=[mon(i, 60, 90) for i in range(6)]); g.auto()
+    for t in ('guard1', 'guard2', 'guard3', 'thorne'):
+        r = g.js("""async t=>{const b=__bm;let uhr=0,tafel=0;const h=setInterval(()=>{const G=b.K30.G;if(G){if(G.uhr!=null)uhr++;if(b.K30.B.tafel)tafel++}},1);const r=await b.K30.kampf(Object.assign({},b.CHAMPS[t]||b.TRAINERS[t]));clearInterval(h);b.P.party.forEach(m=>m.hp=null);return[r,uhr,tafel]}""", t)
+        assert r[0] in (1, -1) and r[1:] == [0, 0], (t, r)
+    eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_teamwechsel(pw, url):
+    """Von Hand: Team öffnen, wechseln, weiterspielen. Wer schon steht, ist gesperrt, die Puste stimmt."""
+    g = offen(pw, url, siegel=3, party=[mon(i, 30, 90) for i in range(4)]); g.js("()=>{__bm.K30.tempo=0;window.__p=__bm.K30.kampf(Object.assign({},__bm.CHAMPS.marlo)).then(r=>window.__r=r)}")
+    weiter = "async()=>{const K=__bm.K30;for(let i=0;i<900;i++){if(K.menue&&K.menue.liste.some(l=>l.w))return 1;if(K.menue)K.menue.nimm(K.menue.liste[0]);else if(__bm.dlg||__bm.ch)dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await new Promise(r=>setTimeout(r,5))}}"
+    eq(g.js(weiter), 1, 'Menü'); g.page.get_by_role('button', name='Team', exact=False).filter(has_text='wechseln').click()
+    b = g.page.locator('#teamList button'); eq([b.nth(i).is_disabled() for i in range(4)], [True, True, False, False], 'gesperrt')
+    b.nth(3).click(); eq(g.js(weiter), 1, 'Menü danach'); eq(g.js('__bm.K30.G.me.mons.map(m=>m.sid)'), [3, 0], 'auf dem Feld')
+    eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_tasten(pw, url):
+    """Ein ganzer Kampf nur mit Pfeiltasten, A und B."""
+    g = offen(pw, url, siegel=6, party=[mon(i, 34, 90) for i in range(6)]); g.js("()=>{__bm.K30.tempo=0;window.__n=0;window.__p=__bm.K30.kampf(Object.assign({},__bm.TRAINERS.hank)).then(r=>window.__r=r)}")
+    g.js("""async()=>{const K=__bm.K30,k=x=>dispatchEvent(new KeyboardEvent('keydown',{key:x,bubbles:true})),R=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+      for(let i=0;i<60000&&window.__r===undefined;i++){if(document.getElementById('teamOv').classList.contains('on')){k('x');await 0}else if(K.menue&&!__bm.ch){for(let j=0;j<3;j++)k(R[Math.floor(Math.random()*4)]);k('Enter');window.__n++}else k('Enter');await new Promise(r=>setTimeout(r,1))}}""")
+    assert g.js('window.__r') in (1, 0, -1), 'Kampf hängt'; assert g.js('window.__n') > 10; eq(g.errors, [], 'Fehler'); g.close()
+
+
 RICH = dict(name='Bäyaz ★', siegel=7, rec=[7, 3], kap=12, tr=dict(hilde=1, zahra=1), zd=1, we=1, hf=1, hs=1, ne=1,
             party=[mon(i, 34, 88) for i in range(6)], box=[mon(i, 20) for i in range(6, 30)], map='messis', x=11, y=9)
 
