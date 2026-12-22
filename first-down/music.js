@@ -130,6 +130,7 @@
     if (bar === 15 && e >= 4) { snare(t, 0.35); snare(t + E8 / 2, 0.4); }
   }
   function tick() {
+    if (nextT < ac.currentTime - 0.3) nextT = ac.currentTime + 0.05; // nach einer Pause nicht alle verpassten Noten auf einmal nachholen
     while (nextT < ac.currentTime + 0.15) {
       if (nextT >= duckUntil) scheduleStep(step, nextT);
       nextT += E8; step = (step + 1) % TOTAL;
@@ -137,7 +138,7 @@
   }
   function startMusic() {
     if (!on || !ctx()) return;
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state !== 'running') ac.resume();
     if (playing) return;
     playing = true; step = 0; nextT = ac.currentTime + 0.08;
     timer = setInterval(tick, 25);
@@ -180,7 +181,7 @@
     win() { duck(3.2); const t0 = ac.currentTime + 0.02; [['E4', 'G4', 'B4'], ['C4', 'E4', 'G4'], ['D4', 'F#4', 'A4'], ['E4', 'G#4', 'B4']].forEach((c, i) => brass(c, t0 + i * 0.35, i === 3 ? 1.6 : 0.3, 0.09)); seq([['G5', 2], ['A5', 2], ['B5', 2], ['E6', 8]], 0.175, leadN, t0); },
     lose() { duck(2.4); seq([['B4', 3], ['A4', 3], ['G4', 3], ['E4', 8]], 0.15, brassN); },
   };
-  function fx(name) { if (!on || !ctx()) return; if (ac.state === 'suspended') ac.resume(); try { FX[name] && FX[name](); } catch (e) {} }
+  function fx(name) { if (!on || !ctx()) return; if (ac.state !== 'running' && !document.hidden) ac.resume(); try { FX[name] && FX[name](); } catch (e) {} }
 
   function setOn(v) {
     on = v;
@@ -192,6 +193,8 @@
     document.querySelectorAll('[data-sound]').forEach(b => { b.textContent = on ? '🔊' : '🔇'; b.title = on ? 'Musik & Sound aus' : 'Musik & Sound an'; b.setAttribute('aria-pressed', String(on)); });
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-sound]')) setOn(!on); });
+  // Anderer Tab oder Handy gesperrt: Pause, danach geht es an derselben Stelle weiter
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (on) ac.resume(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
 
   // Vorschau als WAV (Test/Download): rendert den Song offline

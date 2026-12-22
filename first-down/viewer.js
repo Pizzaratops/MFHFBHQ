@@ -1,0 +1,203 @@
+// ============================================================
+//  FIRST DOWN — Viewer für Karriere, NFL-Woche und Kids (22.12.2026)
+// ============================================================
+//  Stand vorher dreimal im Code (career.js, kids.js, game.js):
+//   - html(): Feld mit den drei Ansichten und der Knopfleiste
+//   - make(): Abspielen, Standbild, Read-Overlay, Replay des besten Reads
+//   - Ansicht (8-bit, Ego, von oben), Tempo und Vollbild für alle Seiten
+//  Lädt nach sim.js und model.js.
+// ============================================================
+(function () {
+  'use strict';
+  const { buildSim, PixelView, TopView, EgoView } = window.FDSIM;
+  const { MODEL, clamp, bestOf, runMean, yacF } = window.FDMODEL;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const AU = n => window.FDAUDIO && window.FDAUDIO.fx(n);
+
+  // ---------- Ansicht und Tempo (gemerkt für alle Seiten) ----------
+  // Auf dem Handy startet die Draufsicht (klarer: Links ist links), sonst die 8-bit-Ansicht
+  const KEY = 'mfhfb:fd-view', VIEWS = ['pixel', 'ego', 'top'];
+  const narrow = () => !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+  let view = null, speed = 1, cur = null;
+  try { view = localStorage.getItem(KEY); if (!view) { const s = JSON.parse(localStorage.getItem('mfhfb:fd-career') || 'null'); if (s && s.viewSet) view = s.view; } } catch (e) {}
+  if (VIEWS.indexOf(view) < 0) view = narrow() ? 'top' : 'pixel';
+
+  // Emoji vorn in einen eigenen Kasten: fällt am Handy weg, damit die Leiste in eine Zeile passt
+  const icon = s => String(s).replace(/^(\S+) /, '<span class="em">$1 </span>');
+
+  // o: { id, names: [8-bit, Ego, von oben], speed: true|false, fs: Beschriftung }
+  function html(o) {
+    o = o || {}; const nm = o.names || ['👾 8-bit', '🎮 Ego', '🗺️ Von oben'];
+    return `<div class="c-viewer"${o.id ? ` id="${o.id}"` : ''}>
+      <div class="g-screen c-screen">
+        <canvas class="pix c-pix"></canvas><canvas class="c-top" hidden></canvas><canvas class="pix c-ego" hidden></canvas>
+        <div class="c-ovl" hidden></div>
+        <div class="c-timer" hidden><i></i></div>
+        <div class="g-label" role="status" hidden></div>
+      </div>
+      <div class="g-ctrl">
+        <div class="fd-seg" role="group" aria-label="Ansicht">${VIEWS.map((v, i) => `<button type="button" data-fdview="${v}">${icon(nm[i])}</button>`).join('')}</div>
+        ${o.speed === false ? '' : `<div class="fd-seg" role="group" aria-label="Tempo">${[[0.5, '½×', 'Halbe Geschwindigkeit'], [1, '1×', 'Normale Geschwindigkeit']].map(([s, t, h]) => `<button type="button" data-fdspeed="${s}" title="${h}">${t}</button>`).join('')}</div>`}
+        <button class="fd-btn" type="button" data-fdfs title="Vollbild">${o.fs || '⛶ Vollbild'}</button>
+      </div></div>`;
+  }
+
+  // Knöpfe auseinanderschieben, bis sich keine zwei mehr überdecken (Mittelpunkt x/y, Breite w, Höhe h).
+  // fix: Kästen, die stehen bleiben (Hinweis oben, Tipp-Knopf unten rechts)
+  function spread(b, W, H, gap, fix) {
+    const all = b.concat(fix || []), nb = b.length;
+    for (let n = 0; n < 80; n++) {
+      let moved = false;
+      for (let i = 0; i < nb; i++) for (let j = i + 1; j < all.length; j++) {
+        const p = all[i], q = all[j], still = j >= nb, dx = q.x - p.x, dy = q.y - p.y, ox = (p.w + q.w) / 2 + gap - Math.abs(dx), oy = (p.h + q.h) / 2 + gap - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        const k = still ? 1 : 0.5;
+        if (ox < oy) { const s = (dx < 0 ? -1 : 1) * ox; p.x -= s * k; if (!still) q.x += s * k; } else { const s = (dy < 0 ? -1 : 1) * oy; p.y -= s * k; if (!still) q.y += s * k; }
+      }
+      b.forEach(p => { p.x = clamp(p.x, p.w / 2 + 2, W - p.w / 2 - 2); p.y = clamp(p.y, p.h / 2 + 2, H - p.h / 2 - 2); });
+      if (!moved) break;
+    }
+    return b;
+  }
+
+  // o: { pace: Tempo-Faktor, lead: Sekunden Standbild vor dem Snap, label: sim => 'Text' oder 'Text|zweite Zeile' }
+  function make(root, o) {
+    o = o || {};
+    if (cur) cur.cancel();
+    const q = s => root.querySelector(s), pixC = q('.c-pix'), topC = q('.c-top'), egoC = q('.c-ego');
+    const R = { pixel: PixelView(pixC), top: TopView(topC), ego: EgoView(egoC) };
+    const V = cur = { root, ovl: q('.c-ovl'), label: q('.g-label'), timer: q('.c-timer'), raf: 0, last: null, read: null };
+    V.view = () => R[view];
+    V.sync = () => {
+      pixC.hidden = view !== 'pixel'; topC.hidden = view !== 'top'; egoC.hidden = view !== 'ego';
+      root.querySelectorAll('[data-fdview]').forEach(b => { b.classList.toggle('on', b.dataset.fdview === view); b.setAttribute('aria-pressed', String(b.dataset.fdview === view)); });
+      root.querySelectorAll('[data-fdspeed]').forEach(b => b.classList.toggle('on', +b.dataset.fdspeed === speed));
+    };
+    V.draw = (sim, fi, ctx) => { V.last = { sim, fi, ctx }; R[view].draw(sim, fi, ctx); };
+    V.redraw = () => { if (V.last) V.draw(V.last.sim, V.last.fi, V.last.ctx); if (V.read) V.read.place(); };
+    V.still = (sim, ctx) => { V.stop(); V.label.hidden = true; Object.keys(R).forEach(k => R[k].reset()); V.draw(sim, 0, ctx); }; // Bild vor dem Snap
+    V.stop = () => { cancelAnimationFrame(V.raf); V.raf = 0; };
+    // Alles anhalten (Seite wechseln, neuer Spielzug): Animation, offener Read, Overlays
+    V.cancel = () => { V.stop(); if (V.read) V.read.close(); V.replaying = null; V.ovl.hidden = true; V.ovl.innerHTML = ''; V.timer.hidden = true; playing(false); };
+
+    // Ab Bild `from` abspielen, bei Spielzeit stopT anhalten (Read), am Ende done(letztes Bild)
+    V.play = (sim, ctx, from, stopT, done) => {
+      if (stopT != null) { ctx.readT = stopT; ctx.readRun = sim.type === 'run'; } // Kamera im Read-Moment: siehe readZoom in sim.js; ctx.focus = Receiver zur Auswahl
+      V.stop();
+      if (!from) { Object.keys(R).forEach(k => R[k].reset()); V.label.hidden = true; }
+      let fi = from || 0, last = 0, acc = !from && sim.routes && ctx.routes !== false ? -(o.lead || 1.1) : 0, labeled = !!from && sim.frames[fi].t >= sim.labelAt;
+      const step = ts => {
+        if (!last) last = ts;
+        acc += Math.min((ts - last) / 1000, 0.25) * speed * (o.pace || 1); last = ts; // nach einem Tab-Wechsel nicht vorspringen
+        while (acc >= sim.dt && fi < sim.frames.length - 1) { if (stopT != null && sim.frames[fi + 1].t > stopT) break; fi++; acc -= sim.dt; }
+        V.draw(sim, fi, ctx);
+        if (!labeled && sim.label && sim.frames[fi].t >= sim.labelAt) { labeled = true; showLabel(sim); }
+        if (fi >= sim.frames.length - 1 || (stopT != null && sim.frames[fi + 1].t > stopT)) { V.raf = 0; if (done) done(fi); return; }
+        V.raf = requestAnimationFrame(step);
+      };
+      V.raf = requestAnimationFrame(step);
+    };
+    function showLabel(sim) {
+      const [big, small] = String(o.label ? o.label(sim) : sim.label).split('|');
+      V.label.textContent = big; V.label.hidden = false;
+      if (small) { const s = document.createElement('small'); s.textContent = small; V.label.appendChild(s); }
+      V.label.className = 'g-label' + (sim.td ? ' td' : sim.turnover || sim.type === 'sack' || sim.safety ? ' bad' : '');
+      AU(sim.td ? 'touchdown' : sim.turnover || sim.safety ? 'turnover' : sim.type === 'sack' ? 'sack' : sim.type === 'inc' ? 'incomplete' : 'tackle');
+    }
+
+    // ---------- Read: Bild steht, eine Option antippen ----------
+    // r: { hint, button: x => HTML, tip: Text des Tipp-Knopfs oder null, onTip(knopf), time: Sekunden oder null }
+    V.ask = (ro, ctx, frame, r, onPick) => {
+      const run = ro.kind === 'run';
+      V.ovl.innerHTML = ''; V.ovl.hidden = false;
+      const btns = ro.opts.map(x => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'c-pick' + (run ? ' lane' : ''); b.dataset.oid = x.id; b.innerHTML = r.button(x);
+        b.addEventListener('click', e => { e.stopPropagation(); finish(x); });
+        V.ovl.appendChild(b); return b;
+      });
+      // Gap-Anzeige: Lücken und die freien Verteidiger darin einblenden (Farben erst mit Tipp)
+      if (run) { ctx.gaps = ro; ctx.gapHint = false; if (V.last) V.draw(V.last.sim, V.last.fi, ctx); }
+      const place = () => {
+        V.ovl.dataset.view = view; // Tipp-Knopf: von der Seite gesehen unten links (rechts laufen die Receiver)
+        const W = V.ovl.clientWidth || 640, H = V.ovl.clientHeight || 400, box = V.ovl.getBoundingClientRect();
+        const fix = [...V.ovl.querySelectorAll('.c-ovl-hint, .c-ovl-tip')].map(e => { const q = e.getBoundingClientRect(); return { x: q.left - box.left + q.width / 2, y: q.top - box.top + q.height / 2, w: q.width, h: q.height }; });
+        const pts = ro.opts.map((x, i) => { const [fx, fy] = R[view].project(run ? [x.x, R[view].laneD || 1.5] : frame.P[x.id], ctx, run); return { x: fx * W, y: fy * H, w: btns[i].offsetWidth || 48, h: btns[i].offsetHeight || 48 }; });
+        spread(pts, W, H, 3, fix).forEach((p, i) => { btns[i].style.left = p.x + 'px'; btns[i].style.top = p.y + 'px'; });
+      };
+      const hint = document.createElement('div'); hint.className = 'c-ovl-hint'; hint.textContent = r.hint; V.ovl.appendChild(hint);
+      if (r.tip) {
+        const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'c-ovl-tip'; tb.textContent = r.tip;
+        tb.addEventListener('click', e => {
+          e.stopPropagation(); tb.remove();
+          const best = bestOf(ro).id;
+          btns.forEach((b, i) => { if (b.dataset.oid === best) { b.classList.add('best'); if (r.onTip) r.onTip(b); } if (run) b.classList.add(ro.opts[i].open >= 0.9 ? 'open' : ro.opts[i].open >= 0.55 ? 'mid' : 'shut'); });
+          if (run) ctx.gapHint = true;
+          V.redraw();
+        });
+        V.ovl.appendChild(tb);
+      }
+      let iv = 0, open = true;
+      const close = () => { if (!open) return false; open = false; clearInterval(iv); V.read = null; ctx.gaps = null; ctx.gapHint = false; V.ovl.hidden = true; V.ovl.innerHTML = ''; V.timer.hidden = true; return true; };
+      const finish = x => { if (close()) { AU('click'); onPick(x); } };
+      if (r.time) {
+        let left = r.time; const bar = V.timer.querySelector('i'); V.timer.hidden = false; bar.style.width = '100%';
+        iv = setInterval(() => { if (document.hidden) return; left -= 0.1; bar.style.width = clamp(left / r.time * 100, 0, 100) + '%'; if (left <= 0) finish(null); }, 100);
+      }
+      V.read = { place, close };
+      place();
+    };
+
+    // ---------- Denselben Snap mit dem besten Read zeigen (ändert nichts am Spielstand) ----------
+    // p: { o, d, ro, st, seed, ctx, hint: Text, onEnd }
+    V.replay = p => {
+      const best = bestOf(p.ro), run = p.ro.kind === 'run';
+      const dec = run ? { type: 'run', yards: Math.max(2, Math.round(runMean(p.o, p.d, p.st, best))) } : { type: 'comp', yac: MODEL[p.o][p.d].yac * yacF(best.open) };
+      const sim = buildSim(p.o, p.d, dec, p.st.yl, Object.assign({ seed: p.seed }, run ? { lane: best.x } : { target: best.id }));
+      V.cancel();
+      V.ovl.innerHTML = `<div class="c-ovl-hint">${esc(p.hint)}</div>`; V.ovl.hidden = false; playing(true); AU('snap');
+      if (run) { p.ctx.gaps = p.ro; p.ctx.gapHint = true; p.ctx.readT = p.ro.tDec; p.ctx.readRun = true; }
+      const end = () => { if (V.replaying !== end) return; V.replaying = null; p.ctx.gaps = null; p.ctx.gapHint = false; V.cancel(); if (p.onEnd) p.onEnd(); };
+      V.replaying = end;
+      V.play(sim, p.ctx, 0, null, end);
+    };
+    V.sync();
+    return V;
+  }
+
+  // Während des Spielzugs: am Handy das Panel ausblenden, Feld ins Bild holen
+  function playing(on) {
+    document.body.classList.toggle('fd-playing', on);
+    const sc = on && cur && cur.root.querySelector('.c-screen');
+    if (sc && !document.fullscreenElement) { const r = sc.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+
+  // ---------- Vollbild ----------
+  // iPhones können kein Element-Vollbild: dann füllt die Seite per CSS den Bildschirm (pseudo-fs)
+  const redrawSoon = ms => setTimeout(() => { if (cur && document.body.contains(cur.root)) cur.redraw(); }, ms);
+  function fullscreen() {
+    const el = document.querySelector('.fd-fsroot'), B = document.body.classList;
+    if (document.fullscreenElement || document.webkitFullscreenElement || B.contains('pseudo-fs')) {
+      if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+      B.remove('pseudo-fs');
+    } else {
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) Promise.resolve(req.call(el)).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => { B.add('pseudo-fs'); redrawSoon(50); });
+      else B.add('pseudo-fs');
+    }
+    redrawSoon(200);
+  }
+  document.addEventListener('fullscreenchange', () => redrawSoon(150));
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = redrawSoon(120); }); // Drehen, Fenster ziehen
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-fdview], [data-fdspeed], [data-fdfs]');
+    if (!t) return;
+    if (t.dataset.fdview) { view = t.dataset.fdview; try { localStorage.setItem(KEY, view); } catch (er) {} if (cur) { cur.sync(); cur.redraw(); } }
+    else if (t.dataset.fdspeed) { speed = +t.dataset.fdspeed; if (cur) cur.sync(); }
+    else fullscreen();
+  });
+
+  window.FDVIEW = { html, make, playing, spread, get view() { return view; }, get cur() { return cur; } };
+})();

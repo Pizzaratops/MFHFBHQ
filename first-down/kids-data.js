@@ -26,22 +26,35 @@ const KIDS_CALLS = {
 };
 const KIDS_LOOKS = {
   box: { t: 'Vorne stehen GANZ viele Verteidiger in der Box (dem Bereich direkt vor deinen Blockern) 😬', tip: 'Vorne ist alles voll. Hinten ist Platz: Pass (werfen)!' },
-  c2: { t: 'Hinten passen zwei Safeties auf (die Aufpasser ganz hinten) 👀', tip: 'Deep (super weit) ist schwer. Vorne ist Platz: Run (laufen) oder Quick Pass (ganz kurz werfen)!' },
-  man: { t: 'Man Coverage: Jeder Receiver (Fänger) hat einen Verteidiger wie einen Schatten bei sich 👥', tip: 'Schau genau: Einer schüttelt seinen Schatten ab!' },
+  c2: { t: 'Hinten passen zwei Safeties auf (die Aufpasser ganz hinten) 👀', tip: 'Deep (super weit) ist schwer. Vorne ist Platz: Run (laufen)!' },
+  man: { t: 'Man Coverage: Jeder Receiver (Fänger) hat einen Verteidiger wie einen Schatten bei sich 👥', tip: 'Schau genau: Einer schüttelt seinen Schatten ab! Ein Run (laufen) klappt auch gut.' },
   blitz: { t: 'Blitz: Die Verteidiger wollen alle auf den QB losstürmen! 🐝', tip: 'Schnell sein! Quick Pass (ganz kurz werfen) oder Screen (Ball hinter die Mauer).' },
 };
+// Warum hat dein Call gepasst (oder nicht)? Für jedes Play, passend zu Brunos Tipp und zur Simulation
 const KIDS_WHY = {
-  box: { run: 'Vorne war alles voll, da kommt man schwer durch.', pass: 'Vorne waren alle, hinten war Platz zum Fangen!', trick: 'Die Verteidiger sind auf das Trick Play (den Trick) reingefallen!' },
-  c2: { run: 'Vorne waren nur wenige, perfekt zum Laufen!', pass: 'Hinten haben zwei aufgepasst. Kurz klappt besser als weit.', trick: 'Die Safeties (Aufpasser hinten) haben den Trick durchschaut.' },
-  man: { run: 'Alle haben auf ihren Receiver (Fänger) geschaut, also Platz für den Run (zum Laufen)!', pass: 'Wer seinen Schatten abschüttelt, ist frei!', trick: 'Die Schatten in der Man Coverage haben gut aufgepasst.' },
-  blitz: { run: 'Viele kamen nach vorne. Mal klappt es, mal nicht.', pass: 'Der Ball musste schnell weg. Kurz ist super, weit wird knapp!', trick: 'Screen: Die Blitzer (die Stürmer) sind am Ball vorbeigerannt!' },
+  box: {
+    run: 'Vorne war alles voll, da kommt man schwer durch.', quick: 'Vorne waren alle, da ist Werfen richtig! Weiter hinten war sogar noch mehr Platz.', mid: 'Vorne waren alle, hinten war Platz zum Fangen!',
+    deep: 'Hinten stand nur ein Aufpasser: Da lohnt sich der weite Wurf!', pa: 'Die Verteidiger vorne fallen auf den Trick rein, und hinten ist Platz!', screen: 'Vorne standen so viele, da kam auch die Mauer kaum durch.',
+  },
+  c2: {
+    run: 'Vorne waren nur wenige, perfekt zum Laufen!', quick: 'Ganz kurz passt gleich jemand auf. Da kommst du nur ein kleines Stück voran.', mid: 'Zwischen den vorderen und den hinteren Verteidigern ist eine große Lücke. Genau da wirfst du hin!',
+    deep: 'Hinten haben zwei aufgepasst. Super weit klappt da nur selten.', pa: 'Die zwei Aufpasser sind hinten geblieben, aber davor war Platz.', screen: 'Alle haben auf den Ball geschaut und waren sofort da.',
+  },
+  man: {
+    run: 'Alle haben auf ihren Receiver (Fänger) geschaut, also Platz für den Run (zum Laufen)!', quick: 'Einer schüttelt seinen Schatten ab, und der Ball ist ganz schnell da!', mid: 'Wer seinen Schatten abschüttelt, ist frei!',
+    deep: 'Weit werfen ist hier schwer: Der Schatten läuft mit, und hinten hilft noch ein Aufpasser.', pa: 'Die Schatten schauen nur auf ihren Receiver (Fänger), auf den Trick fällt kaum einer rein. Frei wird, wer seinen Schatten abschüttelt.', screen: 'Der Schatten vom Läufer läuft einfach mit.',
+  },
+  blitz: {
+    run: 'Viele kamen nach vorne. Mal klappt es, mal nicht.', quick: 'Super Idee! Kurz und schnell: Dann ist der Ball weg, bevor die Stürmer da sind.', mid: 'Der QB hatte nur wenig Zeit. Ganz kurz ist beim Blitz am besten.',
+    deep: 'Ein weiter Wurf braucht Zeit, und die gibt es beim Blitz nicht.', pa: 'Für den Trick braucht man Zeit, und die gibt es beim Blitz nicht.', screen: 'Beim Screen rennen die Blitzer (die Stürmer) einfach am Ball vorbei!',
+  },
 };
 
 // Lernkarten „Football in 5 Minuten“ (Bruno erzählt)
 const KIDS_LEARN = [
   { t: 'Das Ziel 🏁', x: 'Zwei Teams spielen auf einem langen Rasen. Jedes Team will den Ball ganz nach hinten in die bunte Zone tragen, die Endzone. Das ist ein Touchdown und bringt 6 Punkte. Danach gibt es meistens noch 1 Punkt mit einem Kick.', demo: { o: 'iz', d: 'c2', dec: { type: 'run', yards: 75 }, yl: 30 } },
   { t: 'Vier Versuche 🔢', x: 'Dein Team hat 4 Versuche. Schaffst du dabei 10 Yards nach vorne (ein Yard ist ungefähr ein großer Schritt), bekommst du wieder 4 neue Versuche. Die gelbe Linie zeigt dir, wo die 10 Yards geschafft sind.', demo: { o: 'iz', d: 'c2', dec: { type: 'run', yards: 11 } } },
-  { t: 'Wer ist wer? 🧢', x: 'Der Quarterback (QB) ist der Chef: Er bekommt den Ball und wirft oder gibt ihn ab. Der Running Back (HB) ist der Läufer. Die Wide Receiver (WR) sind die Fänger. Vorne stehen fünf starke Blocker, die den Weg frei machen.', demo: null, pic: 'positions' },
+  { t: 'Wer ist wer? 🧢', x: 'Der Quarterback (QB) ist der Chef: Er bekommt den Ball und wirft oder gibt ihn ab. Der Running Back (HB) ist der Läufer. Die Wide Receiver (WR) sind die Fänger. Vorne stehen fünf starke Blocker, die den Weg frei machen.', names: { QB: ['QB (Chef)', 'r'], HB: ['HB (Läufer)', 'l'], X: ['WR (Fänger)'], Z: ['WR (Fänger)'], C: ['5 Blocker'] } },
   { t: 'Run (Laufen) 🏃', x: 'Beim Run gibt der QB den Ball dem Running Back (dem Läufer). Der rennt durch eine Lücke. Am besten dorthin, wo kein freier Verteidiger steht! Die freien bekommen einen roten Kreis. Wer schon von einem Blocker festgehalten wird, zählt nicht.', demo: { o: 'iz', d: 'c2', lane: 'best', dec: { type: 'run', yards: 6 } } },
   { t: 'Pass (Werfen) 🎯', x: 'Beim Pass laufen die Receiver (Fänger) ihre Routen (ihre festen Laufwege). Der QB sucht den, der am meisten Platz hat, und wirft ihm den Ball zu. Fängt er ihn, geht es weiter nach vorne!', demo: { o: 'quick', d: 'c2', target: 'best', dec: { type: 'comp', yac: 4 } } },
   { t: 'Die Verteidigung 🛡️', x: 'Die anderen wollen das verhindern. Sie halten den Läufer fest (das heißt Tackle) oder fangen den Ball selbst. Das ist eine Interception, dann haben sie den Ball!', demo: { o: 'mid', d: 'man', target: 'best', dec: { type: 'int' } } },

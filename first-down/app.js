@@ -196,7 +196,6 @@
     gLines.style.display = showLines ? '' : 'none';
 
     const gPl = el('g', { class: 'players' }, svg);
-    const focusAll = dg.focusAll, focusDef = dg.focusDef;
     scene.players.forEach(p => {
       const g = el('g', { class: 'pl ' + p.side + (dg.offFaint && p.side === 'off' ? ' faint' : '') }, gPl);
       el('circle', { r: 0.82 }, g);
@@ -243,7 +242,7 @@
 
   function frame(ts) {
     if (!playing) return;
-    const dt = last ? (ts - last) / 1000 : 0; last = ts;
+    const dt = last ? Math.min((ts - last) / 1000, 0.25) : 0; last = ts; // nach einem Tab-Wechsel nicht vorspringen
     tNow += dt * speed;
     if (tNow >= scene.end) { tNow = scene.end; drawAt(tNow); stop(); return; }
     drawAt(tNow);
@@ -295,7 +294,7 @@
         <a class="fd-choice${c.ghost ? ' ghost' : ''}${parent[c.to] === id ? ' fwd' : ''}" href="#/${c.to}"><b>${esc(c.label)}</b><span>${esc(c.sub || '')}</span></a>`).join('')}
       </div>
       ${n.see ? `<a class="fd-see" href="#/${n.see}">${seeLab}</a>` : ''}
-      ${id === 'o-start' || id === 'd-start' ? '<div><a class="fd-cta" href="karriere.html">🏆 Karriere starten</a><a class="fd-cta" href="spiel.html#/spiel">🎮 Schnelles Spiel</a><a class="fd-cta" href="spiel.html#/quiz">❓ Quiz</a></div>' : ''}`;
+      ${id === 'o-start' || id === 'd-start' ? '<div><a class="fd-cta" href="karriere.html">🏆 Karriere starten</a><a class="fd-cta" href="spiel.html#/spiel">🎮 NFL-Woche</a><a class="fd-cta" href="spiel.html#/quiz">❔ Quiz</a></div>' : ''}`;
     renderDiagram(n.diagram || { off: 'gun11', def: 'nickel' });
     if (window.innerWidth < 900) window.scrollTo({ top: 0 });
   }
@@ -341,18 +340,12 @@
     if (cur && cur.side === want) return;
     location.hash = '#/' + (cur && cur.see ? cur.see : (want === 'off' ? 'o-start' : 'd-start'));
   }));
-  $('#themeBtn').addEventListener('click', () => {
-    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    const nx = cur === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', nx);
-    try { localStorage.setItem('mfhfb:theme', nx); } catch (err) {}
-  });
   $('#copyBtn').addEventListener('click', () => {
     const url = location.href;
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link kopiert'), () => toast(url));
   });
   function toast(t) { const n = $('#toast'); n.textContent = t; n.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { n.hidden = true; }, 1800); }
-  document.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); playing ? stop() : play(); } });
+  document.addEventListener('keydown', e => { if (e.code === 'Space' && !/^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(document.activeElement.tagName)) { e.preventDefault(); playing ? stop() : play(); } });
 
   window.addEventListener('hashchange', route);
   renderGlossary();

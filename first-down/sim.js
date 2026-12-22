@@ -1,12 +1,14 @@
 // ============================================================
-//  FIRST DOWN — Spiel-Simulation + Renderer (26.11.2026)
+//  FIRST DOWN — Spiel-Simulation + Renderer (26.11.2026, neu geordnet 22.12.2026)
 // ============================================================
-//  buildSim(): Offense-Play (aus tree.js) gegen Defense-Call,
-//  Ausgang vorher gewürfelt (game.js), hier in Bewegung übersetzt.
-//  Ergebnis: Frames (alle 1/30 s) mit Positionen + Ball.
-//  Zwei Renderer: 8-bit-Seitenansicht (Canvas 256×160, NES-Look,
-//  selbst gezeichnete Pixel-Spieler) und Taktik-Ansicht von oben.
-//  Koordinaten wie tree.js: x = Yards von links, d = Yards vor LOS.
+//  Aufstellung und Laufwege: Offense aus tree.js/playbook.js, Defense aus defense().
+//  readOptions(): Wer ist im Moment des Wurfs wie frei, wie voll ist jede Lücke?
+//  buildSim(): Ausgang vorher gewürfelt (model.js), hier in Bewegung übersetzt.
+//    Gleicher seed = gleicher Spielzug wie in readOptions().
+//    Ergebnis: Frames (alle 1/30 s) mit Positionen + Ball.
+//  Drei Renderer: PixelView (8-bit, von der Seite), EgoView (Blick des QB),
+//  TopView (von oben). Alle Figuren sind selbst gezeichnet.
+//  Koordinaten wie tree.js: x = Yards von links, d = Yards vor (+)/hinter (−) der LOS.
 // ============================================================
 (function () {
   'use strict';
@@ -14,6 +16,8 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  // Flugzeit eines Passes: kurze Pässe rund 0,5 s, 40 Yards rund 1,7 s
+  const flight = (a, b) => { const L = dist(a, b); return Math.max(0.35, L / (18 + 0.14 * L)); };
 
   function track(start, spec, role) {
     const sp = (spec && spec.speed) || SPEED[role] || 5;
@@ -28,20 +32,32 @@
     });
     return { start, segs, end: t, last: cur };
   }
+  // Route nach dem letzten Knick geradeaus verlängern (außer Hitch/Comeback und an der Seitenlinie)
+  function runOn(tr) {
+    const last = tr.segs[tr.segs.length - 1];
+    if (!last || last.a === last.b || last.b[1] - last.a[1] < -0.3) return;
+    const L = dist(last.a, last.b), v = L / (last.t1 - last.t0), u = [(last.b[0] - last.a[0]) / L, (last.b[1] - last.a[1]) / L];
+    let len = v * (u[1] > 0.8 && last.b[1] > 15 ? 1.7 : 1.3); if (u[0]) len = Math.min(len, u[0] > 0 ? (51.6 - last.b[0]) / u[0] : (1.7 - last.b[0]) / u[0]);
+    if (len < 0.5) return;
+    const e = [last.b[0] + u[0] * len, last.b[1] + u[1] * len];
+    tr.segs.push({ t0: tr.end, t1: tr.end + len / v, a: last.b, b: e }); tr.end += len / v; tr.last = e;
+  }
   // Routen-Namen aus der Form des Wegs (für die Anzeige im Feld)
   // Kids: englischer Routenname + kindgerechte deutsche Beschreibung (seit 29.11.2026)
-  const ROUTE_KIDS = { SLANT: 'SLANT (SCHRAEG)', OUT: 'OUT (RAUS)', IN: 'IN (REIN)', DIG: 'DIG (REIN)', DRAG: 'DRAG (QUER)', POST: 'POST (TIEF)', CORNER: 'CORNER (ECKE)', GO: 'GO (GANZ WEIT)', SEAM: 'SEAM (GANZ WEIT)', HITCH: 'HITCH (STOPP)', COMEBACK: 'COMEBACK (STOPP)', FLAT: 'FLAT (ZUR SEITE)', WHEEL: 'WHEEL (BOGEN)', RUN: 'RUN (LAUFEN)', 'LEAD-BLOCK': 'LEAD-BLOCK (VORAUS BLOCKEN)' };
+  const ROUTE_KIDS = { SLANT: 'SLANT (SCHRÄG)', OUT: 'OUT (RAUS)', IN: 'IN (REIN)', DIG: 'DIG (REIN)', DRAG: 'DRAG (QUER)', POST: 'POST (TIEF)', CORNER: 'CORNER (ECKE)', GO: 'GO (GANZ WEIT)', SEAM: 'SEAM (GANZ WEIT)', HITCH: 'HITCH (STOPP)', COMEBACK: 'COMEBACK (STOPP)', FLAT: 'FLAT (ZUR SEITE)', WHEEL: 'WHEEL (BOGEN)', CROSSER: 'CROSSER (QUER)', SCREEN: 'SCREEN (KURZ)', RUN: 'RUN (LAUFEN)', 'RUN-FAKE': 'RUN-FAKE (SO TUN ALS OB)', 'LEAD-BLOCK': 'LEAD-BLOCK (VORAUS BLOCKEN)' };
   function routeName(start, path, lab) {
     if (!path || !path.length) return null;
     const pts = [[0, 0]].concat(path.map(w => [w[0], w[1]]));
     const end = pts[pts.length - 1], D = Math.max(...pts.map(q => q[1]));
     const a = pts[pts.length - 2], dx = end[0] - a[0], dd = end[1] - a[1];
     const inward = Math.sign(26.65 - start[0]) * dx > 0;
-    if (D <= 2 && Math.abs(end[0]) > 2) return 'FLAT';
+    if (Math.abs(end[0]) > 2 && (D <= 2 || (!inward && start[1] + end[1] <= 3.2))) return 'FLAT';
+    // Bis auf die andere Seite des Felds: flach ist es ein Drag, tiefer ein Crosser
+    if (inward && (start[0] + end[0] - 26.65) * Math.sign(26.65 - start[0]) >= 6) return D < 9 ? 'DRAG' : 'CROSSER';
     if (dd < -0.3) return D > 10 ? 'COMEBACK' : 'HITCH';
     if (Math.abs(dd) < 0.6 * Math.abs(dx)) return inward ? (D < 4 ? 'DRAG' : D < 9 ? 'IN' : 'DIG') : 'OUT';
     if (Math.abs(dx) > 0.35 * Math.abs(dd)) return inward ? (D < 10 ? 'SLANT' : 'POST') : (D > 8 ? 'CORNER' : 'OUT');
-    return D > 10 ? (lab === 'TE' || Math.abs(start[0] - 26.65) < 16 ? 'SEAM' : 'GO') : 'HITCH';
+    return D > 7.5 ? (lab === 'TE' || Math.abs(start[0] - 26.65) < 16 ? 'SEAM' : 'GO') : 'HITCH';
   }
   function tpos(tr, t) {
     if (!tr || !tr.segs.length || t <= tr.segs[0].t0) return tr ? tr.start : [0, 0];
@@ -50,16 +66,17 @@
   }
 
   // ---------- Playbooks ----------
+  // show = Coverage für die Vorführung in der Karriere, fit = wogegen das Play gut ist
   const OPLAYS = {
     iz: { node: 'o-run-iz', kind: 'run', name: 'Inside Zone', short: 'Lauf durch die Mitte', icon: '🏃' },
-    oz: { node: 'o-run-oz', kind: 'run', name: 'Outside Zone', short: 'Lauf nach außen', icon: '🏃' },
-    power: { node: 'o-run-power', kind: 'run', name: 'Power', short: 'Guard zieht rüber, stark bei kurzen Distanzen', icon: '💪' },
-    iso: { node: 'o-run-iso', kind: 'run', name: 'Iso mit FB', short: 'Fullback räumt vorneweg', icon: '💪' },
+    oz: { node: 'o-run-oz', kind: 'run', name: 'Outside Zone', short: 'Lauf nach außen', icon: '🏃', show: 'c2', fit: 'stark gegen Cover 2 und Cover 4' },
+    power: { node: 'o-run-power', kind: 'run', name: 'Power', short: 'Guard zieht rüber, stark bei kurzen Distanzen', icon: '💪', show: 'man', fit: 'für kurze Distanzen' },
+    iso: { node: 'o-run-iso', kind: 'run', name: 'Iso mit FB', short: 'Fullback räumt vorneweg', icon: '💪', show: 'man', fit: 'für kurze Distanzen' },
     quick: { node: 'o-pass-quick', kind: 'pass', name: 'Quick Pass', short: 'Slant, Ball nach 1 Sekunde weg', icon: '🎯' },
-    mid: { node: 'o-pass-mid', kind: 'pass', name: 'Intermediate Pass', short: 'Dig hinter die Linebacker', icon: '🎯' },
-    deep: { node: 'o-pass-deep', kind: 'pass', name: 'Deep Pass', short: 'Post über den Safety, Big Play oder nichts', icon: '🚀' },
-    screen: { node: 'o-pass-screen', kind: 'pass', name: 'Screen', short: 'Kurz zum HB, Blocker davor', icon: '🧱' },
-    pa: { node: 'o-pass-pa', kind: 'pass', name: 'Play-Action', short: 'Run-Fake, dann werfen', icon: '🎭' },
+    mid: { node: 'o-pass-mid', kind: 'pass', name: 'Intermediate Pass', short: 'Dig hinter die Linebacker', icon: '🎯', show: 'c2', fit: 'stark gegen Cover 2 und Cover 3' },
+    deep: { node: 'o-pass-deep', kind: 'pass', name: 'Deep Pass', short: 'Post über den Safety, Big Play oder nichts', icon: '🚀', show: 'box', fit: 'stark gegen 8 in der Box', tp: 2.35 },
+    screen: { node: 'o-pass-screen', kind: 'pass', name: 'Screen', short: 'Kurz zum HB, Blocker davor', icon: '🧱', show: 'blitz', fit: 'stark gegen den Blitz' },
+    pa: { node: 'o-pass-pa', kind: 'pass', name: 'Play-Action', short: 'Run-Fake, dann werfen', icon: '🎭', show: 'box', fit: 'stark gegen 8 in der Box', tp: 2.45 },
   };
   const DCALLS = {
     box: { name: '8 in der Box', short: 'Run stoppen, nur 1 Safety tief', icon: '🧱', node: 'd-box' },
@@ -70,7 +87,6 @@
   // Erweitertes Playbook (playbook.js) übernehmen
   const PB = typeof FD_PLAYBOOK !== 'undefined' ? FD_PLAYBOOK : null;
   if (PB) { Object.assign(OPLAYS, PB.plays); Object.assign(DCALLS, PB.defs); }
-  const BASE_D = ['box', 'c2', 'man', 'blitz'];
   const baseOf = o => (OPLAYS[o] && OPLAYS[o].base) || o;
   const diagOf = o => OPLAYS[o].diagram || FD_NODES[OPLAYS[o].node].diagram;
   const FORM_TXT = { gun11: 'Shotgun mit 3 WR (11 Personnel)', i21: 'I-Formation mit Fullback (21 Personnel)', trips: 'Trips rechts: 3 WR auf einer Seite', bunch: 'Bunch rechts: 3 WR eng zusammen', h13: '13 Personnel: 3 Tight Ends', p20: '20 Personnel: 2 Running Backs' };
@@ -78,7 +94,6 @@
   // Ergebnis-Modell für neue Plays/Calls aus den bestehenden ableiten
   function extendModel(M, AIR) {
     if (!PB) return M;
-    const kindKey = o => OPLAYS[o].kind === 'run' ? 'run' : baseOf(o);
     const mixRow = (row, mix) => { const out = {}; Object.keys(mix).forEach(b => { const r = row[b]; Object.keys(r).forEach(f => { out[f] = (out[f] || 0) + r[f] * mix[b]; }); }); return out; };
     Object.keys(PB.defs).forEach(d => Object.keys(M).forEach(o => {
       if (!OPLAYS[o] || M[o][d]) return;
@@ -98,180 +113,224 @@
     return M;
   }
 
-  // ---------- Formationsunabhängige Defense (für neue Formationen und Calls) ----------
-  function genericDefense(dKey, offF) {
-    const C0 = 26.65, ids = Object.keys(offF);
-    const recv = ids.filter(id => ['WR', 'TE'].indexOf(offF[id][2]) >= 0).map(id => ({ id, x: offF[id][0], d: offF[id][1], lab: offF[id][2] }));
-    const backs = ids.filter(id => ['HB', 'FB'].indexOf(offF[id][2]) >= 0).map(id => ({ id, x: offF[id][0], d: offF[id][1], lab: offF[id][2] }));
-    const nWR = recv.filter(r => r.lab === 'WR').length, nickel = nWR >= 3;
-    const left = recv.filter(r => r.x < C0), right = recv.filter(r => r.x >= C0);
-    const strongR = right.length >= left.length, sx = strongR ? 1 : -1;
-    const outerL = left.length ? left.reduce((m, r) => r.x < m.x ? r : m) : null, outerR = right.length ? right.reduce((m, r) => r.x > m.x ? r : m) : null;
-    const tes = recv.filter(r => r.lab === 'TE' && Math.abs(r.x - C0) < 10);
-    const F = {
-      LE: [Math.min(20.9, ...tes.filter(t => t.x < C0).map(t => t.x - 1.3)), 1.3, 'DE'], DT1: [25.65, 1.3, 'DT'], DT2: [29.65, 1.3, 'DT'],
-      RE: [Math.max(34.6, ...tes.filter(t => t.x >= C0).map(t => t.x + 1.3)), 1.3, 'DE'],
-    };
-    const cush = { press: 1.0, c0: 1.2, man: 2.0, blitz: 2.0, box: 3.5, c2: 4.5, c3: 7, c4: 7, fire: 6.5 }[dKey] || 5;
-    const cbX = r => r ? (r.lab === 'TE' ? r.x + Math.sign(r.x - C0) * 3 : r.x) : null;
+  // ---------- Defense: Aufstellung und Aufgaben ----------
+  // Eine Logik für alle Formationen und Calls (neu geschrieben 22.12.2026).
+  // r = Zufall aus dem Seed (null = Grundaufstellung). Derselbe Seed ergibt im Bild
+  // vor dem Snap und im Spielzug dieselbe Aufstellung.
+  //  - Blitzer stehen vor dem Snap sichtbar an der Line, „8 in der Box“ sind auch acht.
+  //  - specs: path (fester Weg, z. B. Rusher) | follow (Man) | zone (Bereich)
+  const MANS = ['man', 'press', 'blitz', 'c0', 'box'];
+  const CUSH = { press: 1.0, c0: 1.2, man: 2.2, blitz: 2.2, box: 3.2, c2: 4.5, c3: 7, c4: 7, fire: 6.5 };
+  const MID = 26.65, GAP_L = 23.65, GAP_R = 27.65; // GAP_*: offene Lücken zwischen den Linemen (Blitzwege)
+  function defense(dKey, offF, r, isFake) {
+    const J = k => r ? (r() - 0.5) * 2 * k : 0, either = (a, b) => r && r() < 0.5 ? b : a;
+    const ids = Object.keys(offF), P = id => ({ id, x: offF[id][0], d: offF[id][1], lab: offF[id][2] });
+    const recv = ids.filter(id => ['WR', 'TE'].indexOf(offF[id][2]) >= 0).map(P);
+    const backs = ids.filter(id => ['HB', 'FB'].indexOf(offF[id][2]) >= 0).map(P);
+    const nickel = recv.filter(q => q.lab === 'WR').length >= 3;
+    const left = recv.filter(q => q.x < MID), right = recv.filter(q => q.x >= MID);
+    const outerL = left.length ? left.reduce((m, q) => q.x < m.x ? q : m) : null, outerR = right.length ? right.reduce((m, q) => q.x > m.x ? q : m) : null;
+    // Slot-Receiver für den Nickelback (der äußerste innen) und die Seite des Strong Safety
+    const slot = recv.filter(q => q.lab === 'WR' && q !== outerL && q !== outerR).sort((m, n) => Math.abs(n.x - MID) - Math.abs(m.x - MID))[0] || null;
+    const ns = slot && slot.x < MID ? -1 : 1;
+    const rest = recv.filter(q => q !== outerL && q !== outerR && q !== slot);
+    const nr = rest.filter(q => q.x >= MID).length + (rest.some(q => q.lab === 'WR' && q.x >= MID) ? 0.5 : 0), nl = rest.filter(q => q.x < MID).length + (rest.some(q => q.lab === 'WR' && q.x < MID) ? 0.5 : 0);
+    const ss = nr === nl ? (rest.length ? 1 : -ns) : nr > nl ? 1 : -1;
+
+    const LEx = Math.min(20.9, ...recv.filter(q => q.lab === 'TE' && q.x < MID).map(q => q.x - 1.3));
+    const REx = Math.max(34.6, ...recv.filter(q => q.lab === 'TE' && q.x >= MID).map(q => q.x + 1.3));
+    const edge = side => side > 0 ? REx + 1.7 : LEx - 1.7;
+    const F = { LE: [LEx, 1.3, 'DE'], DT1: [25.65, 1.3, 'DT'], DT2: [29.65, 1.3, 'DT'], RE: [REx, 1.3, 'DE'] };
+    const cush = CUSH[dKey] || 5, cbX = q => q.lab === 'TE' ? q.x + Math.sign(q.x - MID) * 3 : q.x;
     F.CB1 = [outerL ? cbX(outerL) : 8, cush, 'CB']; F.CB2 = [outerR ? cbX(outerR) : 45.3, cush, 'CB'];
-    const slots = recv.filter(r => r !== outerL && r !== outerR && r.lab === 'WR');
-    const slotS = slots.filter(r => (r.x >= C0) === strongR).sort((a, b) => Math.abs(b.x - C0) - Math.abs(a.x - C0))[0] || slots[0];
-    if (nickel) { F.NB = [slotS ? slotS.x : C0 + sx * 12, ['press', 'c0', 'man', 'blitz'].indexOf(dKey) >= 0 ? 1.8 : 4.5, 'NB']; F.LB1 = [24.0, 5, 'LB']; F.LB2 = [29.6, 5, 'LB']; }
-    else { F.LB1 = [23.6, 5, 'LB']; F.LB2 = [27.6, 5.5, 'LB']; F.LB3 = [32.8, 4.6, 'LB']; }
-    const oneHigh = ['man', 'press', 'box', 'c3', 'blitz', 'fire'].indexOf(dKey) >= 0;
-    if (dKey === 'c0') { F.FS = [C0 - sx * 3, 7, 'S']; F.SS = [C0 + sx * 7, 6, 'S']; }
-    else if (oneHigh) { F.FS = [C0, 13.5, 'S']; F.SS = [C0 + sx * 8, dKey === 'box' ? 5.5 : 7.5, 'S']; }
-    else { F.FS = [18, 13, 'S']; F.SS = [35.3, 13, 'S']; }
+    const lbs = nickel ? ['LB1', 'LB2'] : ['LB1', 'LB2', 'LB3'];
+    if (nickel) { F.NB = [slot.x - ns * 0.6, MANS.indexOf(dKey) >= 0 ? Math.min(2.2, cush + 0.4) : 4.8, 'NB']; F.LB1 = [24.0 + J(1.1), 4.8, 'LB']; F.LB2 = [29.6 + J(1.1), 4.8, 'LB']; }
+    else { F.LB1 = [23.2 + J(0.9), 4.8, 'LB']; F.LB2 = [27.6 + J(0.9), 5.2, 'LB']; F.LB3 = [32.4 + J(0.9), 4.8, 'LB']; }
+    if (dKey === 'c0') { F.FS = [MID - ss * 4, 7, 'S']; F.SS = [MID + ss * 7.5, 6.5, 'S']; }
+    else if (dKey === 'c2' || dKey === 'c4') { F.FS = [18 + J(1), 13, 'S']; F.SS = [35.3 + J(1), 13, 'S']; }
+    else { F.FS = [MID + J(1.5), 13.5, 'S']; F.SS = [MID + ss * 8 + J(0.6), 7.5, 'S']; }
+
     const specs = { LE: { path: [[0.36, -1.2], [1.2, -2.2]] }, DT1: { path: [[0.09, -1.2], [0.3, -2.2]] }, DT2: { path: [[-0.09, -1.2], [-0.3, -2.2]] }, RE: { path: [[-0.36, -1.2], [-1.2, -2.2]] } };
-    const to = (id, x, d) => ({ path: [[x - F[id][0], d - F[id][1]]] });
-    const zone = (x, d) => { const deep = d >= 12; return { zone: [x, d, deep ? (dKey === 'c2' ? 13 : dKey === 'c4' ? 7.5 : 9.5) : 7, deep, deep ? (dKey === 'c2' ? 15.5 : dKey === 'c4' ? 9 : 11) : 0] }; };
-    const rush = (id, delay) => ({ delay: delay || 0.05, path: [[(C0 - F[id][0]) * 0.5, -F[id][1] - 1.5], [(C0 - F[id][0]) * 0.8, -F[id][1] - 3.5]] });
-    const fol = (rid, tight) => tight ? { follow: rid, off: [0, 0.5], lag: 0.15, press: true } : { follow: rid, off: [0, 0.8], lag: 0.28 };
-    let sacker = 'DT1';
-    const man = ['man', 'press', 'blitz', 'c0', 'box'].indexOf(dKey) >= 0;
-    if (man) {
-      const tight = dKey === 'press' || dKey === 'c0';
-      const rushers = dKey === 'blitz' ? [nickel ? 'NB' : 'LB3', 'LB1'] : dKey === 'c0' ? ['LB1', 'LB2'] : [];
-      rushers.forEach((id, k) => { specs[id] = rush(id, 0.05 + k * 0.05); }); if (rushers.length) sacker = rushers[rushers.length - 1];
-      if (outerL) specs.CB1 = fol(outerL.id, tight); else specs.CB1 = to('CB1', 10, 14);
-      if (outerR) specs.CB2 = fol(outerR.id, tight); else specs.CB2 = to('CB2', 43, 14);
-      const deep = dKey === 'c0' ? [] : ['FS'];
-      deep.forEach(id => { specs[id] = zone(C0, 16); specs[id].zone[2] = 18; });
-      if (dKey === 'box') { specs.SS = { path: [[0, -1.2]] }; }
-      // Box: Run stoppen – nur die DBs decken, Linebacker attackieren die Lücken (TE/HB bleiben eher frei)
-      const covers = (dKey === 'box' ? ['NB'] : ['NB', 'SS', 'LB3', 'LB2', 'LB1', 'FS']).filter(id => F[id] && !specs[id]);
-      const todo = recv.filter(r => r !== outerL && r !== outerR).concat(backs.filter(b => dKey !== 'box'));
-      todo.forEach(r => {
-        if (!covers.length) return;
-        let bi = 0, bd = 1e9; covers.forEach((id, k) => { const dd = Math.hypot(F[id][0] - r.x, F[id][1] - r.d); if (dd < bd) { bd = dd; bi = k; } });
-        const id = covers.splice(bi, 1)[0];
-        specs[id] = r.lab === 'HB' || r.lab === 'FB' ? { follow: r.id, off: [0, 3], lag: 0.2 } : fol(r.id, tight && id === 'NB');
+    const rush = (id, delay) => ({ rush: true, delay: delay || 0.05, path: [[(MID - F[id][0]) * 0.45, -F[id][1] - 1.5], [(MID - F[id][0]) * 0.8, -F[id][1] - 3.6]] });
+    const zone = (x, d) => { const deep = d >= 12; return { zone: [x + J(deep ? 1.6 : 2.0), d + J(deep ? 1.2 : 1.1), deep ? (dKey === 'c2' ? 13 : dKey === 'c4' ? 7.5 : 9.5) : 6.5, deep, deep ? (dKey === 'c2' ? 14.5 : dKey === 'c4' ? 9 : 11) : 0] }; };
+    let sacker = 'DT1', drop = null;
+
+    // --- Wer blitzt? Die Blitzer rücken vor dem Snap an die Line. ---
+    const walk = (id, x, d) => { F[id] = [x, d, F[id][2]]; specs[id] = rush(id, 0.04 + J(0.02)); sacker = id; };
+    const gap = id => walk(id, id === 'LB1' ? GAP_L : id === 'LB2' ? GAP_R : 31.8, 1.9);
+    if (dKey === 'blitz') {
+      const v = r ? Math.floor(r() * 3) : 0;
+      if (v === 1) { gap('LB1'); gap('LB2'); }
+      else if (v === 2) { gap(ss > 0 ? 'LB2' : 'LB1'); walk('SS', edge(ss), 2.0); }
+      else if (nickel) { gap(ns < 0 ? 'LB1' : 'LB2'); walk('NB', edge(ns), 2.0); }
+      else { gap('LB1'); walk('LB3', edge(1), 2.0); }
+    } else if (dKey === 'c0') { gap('LB1'); gap('LB2'); }
+    else if (dKey === 'fire') {
+      if (nickel) { gap(ns < 0 ? 'LB1' : 'LB2'); walk('NB', edge(ns), 2.0); drop = ns < 0 ? 'RE' : 'LE'; }
+      else { gap('LB1'); walk('LB3', edge(1), 2.0); drop = 'LE'; }
+    }
+
+    if (MANS.indexOf(dKey) >= 0) {
+      const press = dKey === 'press' || dKey === 'c0';
+      const fol = q => ['HB', 'FB'].indexOf(q.lab) >= 0 ? { follow: q.id, off: [0, 3], lag: 0.2 } : { follow: q.id, off: [0, press ? 0.5 : 0.8], lag: press ? 0.2 : 0.26, press };
+      if (outerL) specs.CB1 = fol(outerL); if (outerR) specs.CB2 = fol(outerR);
+      if (dKey !== 'c0') { specs.FS = zone(MID, 16); specs.FS.zone[2] = 18; }
+      if (dKey === 'box') {
+        // Acht Mann nach vorne: Nickelback und Strong Safety stellen beide Enden der Box zu
+        if (nickel) { F.NB = [edge(ns), 3.2, 'NB']; F.SS = [edge(-ns), 3.6, 'S']; } else F.SS = [edge(ss) + J(0.4), 3.8, 'S'];
+      }
+      // Rest nach Entfernung zuteilen (immer das nächste Paar zuerst). Box: nur der Nickelback deckt, Linebacker und Safety greifen an.
+      const free = (dKey === 'box' ? ['NB'] : ['NB', 'SS', 'LB3', 'LB2', 'LB1', 'FS']).filter(id => F[id] && !specs[id]);
+      const todo = recv.filter(q => q !== outerL && q !== outerR).concat(dKey === 'box' ? [] : backs);
+      while (free.length && todo.length) {
+        let bi = 0, bj = 0, bd = 1e9;
+        free.forEach((id, i) => todo.forEach((q, j) => { const dd = Math.hypot(F[id][0] - q.x, F[id][1] - q.d) + (['HB', 'FB'].indexOf(q.lab) >= 0 ? 6 : 0) + (id.indexOf('LB') === 0 && q.lab === 'WR' ? 6 : 0); if (dd < bd) { bd = dd; bi = i; bj = j; } }));
+        specs[free[bi]] = fol(todo[bj]); free.splice(bi, 1); todo.splice(bj, 1);
+      }
+      if (dKey === 'box') todo.forEach(q => { // Linebacker und Safety erwarten den Run und merken spät, dass jemand frei ist
+        const id = lbs.concat('SS').filter(k => !specs[k]).sort((m, n) => Math.abs(F[m][0] - q.x) - Math.abs(F[n][0] - q.x))[0];
+        if (id) specs[id] = { follow: q.id, off: [0, 0.8], lag: 0.6 + J(0.25), late: 0.55 };
       });
-      covers.forEach(id => { specs[id] = id === 'FS' ? zone(C0, 15) : dKey === 'box' ? { path: [[0, -1.2]] } : zone(F[id][0], 6); });
+      free.forEach(id => { specs[id] = id === 'FS' ? zone(MID, 15) : zone(F[id][0], 6.5); });
       ['LB1', 'LB2', 'LB3', 'SS'].forEach(id => { if (F[id] && !specs[id]) specs[id] = { path: [[0, -1.2]] }; });
     } else {
-      // Zone Coverage: Zonen sind feste Punkte auf dem Feld
-      const Z = {
-        c2: { CB1: [9, 4], CB2: [44.3, 4], FS: [14, 17], SS: [39.3, 17], NB: [C0 + sx * 12, 6], LB1: [21, 7], LB2: [32, 7], LB3: [C0, 8] },
-        c3: { CB1: [7, 17], CB2: [46.3, 17], FS: [C0, 19], SS: [C0 + sx * 13, 6], NB: [C0 - sx * 13, 6], LB1: [22, 7], LB2: [31, 7], LB3: [C0 - sx * 12, 6] },
-        c4: { CB1: [8, 15], CB2: [45.3, 15], FS: [20, 15], SS: [33.3, 15], NB: [C0 + sx * 15, 5], LB1: [22.5, 6.5], LB2: [30.8, 6.5], LB3: [C0 - sx * 14, 5] },
-        fire: { CB1: [7, 17], CB2: [46.3, 17], FS: [C0, 19], SS: [C0 + sx * 11, 6.5], LB2: [C0 - sx * 11, 6.5], LB3: [C0 - sx * 4, 7], RE: [C0 + sx * 3, 6] },
-      }[dKey] || {};
-      if (dKey === 'fire') { const r1 = nickel ? 'NB' : 'LB1'; specs[r1] = rush(r1, 0.05); specs.LB1 = rush('LB1', 0.1); sacker = 'LB1'; }
-      Object.keys(Z).forEach(id => { if (F[id] && !specs[id] || id === 'RE') specs[id] = zone(Z[id][0], Z[id][1]); });
-      ['NB', 'LB1', 'LB2', 'LB3', 'SS', 'FS'].forEach(id => { if (F[id] && !specs[id]) specs[id] = { path: [[0, 3]] }; });
+      // Zone Coverage: feste Punkte auf dem Feld. Nickelback und Linebacker bleiben auf ihrer Seite.
+      const lbN = ns < 0 ? 'LB1' : 'LB2', lbO = ns < 0 ? 'LB2' : 'LB1';
+      const Z = { FS: null, SS: null };
+      if (dKey === 'c2') {
+        Object.assign(Z, { CB1: [7.5, 4.5], CB2: [45.8, 4.5], FS: [isFake ? 11.5 : either(15, 8.5), 17], SS: [isFake ? 41.8 : either(38.3, 44.8), 17] }); // jeder Safety entscheidet sich: Seitenlinie oder Mitte (gegen Play-Action bleibt er dazwischen)
+        if (nickel) { Z.NB = [MID + ns * 9.5, 7.5]; Z[lbN] = [MID + ns * 1.2, 10.5]; Z[lbO] = [MID - ns * 9, 7.5]; } else Object.assign(Z, { LB1: [17.6, 7.5], LB2: [MID, 10.5], LB3: [35.7, 7.5] });
+      } else if (dKey === 'c3') {
+        const s3 = nickel ? -ns : ss;
+        F.SS = [MID + s3 * 8 + J(0.6), 7.5, 'S'];
+        Object.assign(Z, { CB1: [8, 17], CB2: [45.3, 17], FS: [MID + either(-6, 6), 18.5], SS: [MID + s3 * either(18.5, 12), 6] });
+        if (nickel) Object.assign(Z, { NB: [MID + ns * either(18.5, 12), 6], LB1: [21.6, either(7.5, 10.5)], LB2: [31.7, either(7.5, 10.5)] }); else Object.assign(Z, { [s3 > 0 ? 'LB1' : 'LB3']: [MID - s3 * 14, 6], LB2: [MID - s3 * 4.5, 7.5], [s3 > 0 ? 'LB3' : 'LB1']: [MID + s3 * 5, 7.5] });
+      } else if (dKey === 'c4') {
+        Object.assign(Z, { CB1: [7.5, 15.5], CB2: [45.8, 15.5], FS: [20, 14.5], SS: [33.3, 14.5] });
+        if (nickel) { Z.NB = [MID + ns * either(17.5, 11), 6]; Z[lbN] = [MID + ns * 2, 7]; Z[lbO] = [MID - ns * 9.5, either(6.5, 10)]; } else Object.assign(Z, { LB1: [MID - 9, 6.5], LB2: [MID, 7], LB3: [MID + 9, 6.5] }); // die Flats bleiben offen
+      } else { // Fire Zone: 5 Rusher, ein Defensive End lässt sich fallen, dahinter 3 tief, 3 kurz
+        const f = nickel ? ns : 1; // Seite, von der der Druck kommt
+        F.SS = [MID + f * 8 + J(0.6), 7.5, 'S']; // der Strong Safety ersetzt den Blitzer: genau dort wartet er auf den schnellen Slant
+        Object.assign(Z, { CB1: [8, 17], CB2: [45.3, 17], FS: [MID + either(-6, 6), 18], SS: [MID + f * 11, 6.5] }, nickel ? { [lbO]: [MID - f * 11, 6.5] } : { LB2: [MID + 1, 7] });
+        specs[drop] = zone(MID - f * (nickel ? 2 : 9), 6);
+      }
+      Object.keys(Z).forEach(id => { if (Z[id] && F[id] && !specs[id]) specs[id] = zone(Z[id][0], Z[id][1]); });
+      if (dKey === 'c2') { if (Z.FS[0] < 10) specs.FS.zone[4] = 11.5; if (Z.SS[0] > 43) specs.SS.zone[4] = 11.5; }
     }
-    return { defF: F, specs, starts: {}, sacker };
-  }
-
-
-  // ---------- Defense-Pakete ----------
-  function defPackage(dKey, form, offIds) {
-    const has = id => offIds.indexOf(id) >= 0;
-    const fol = (id, off, lag) => has(id) ? { follow: id, off: off || [0, 1.2], lag: lag == null ? 0.25 : lag } : { path: [[0, 2]] };
-    const specs = { LE: RUSH(1.2), DT1: RUSH(0.3), DT2: RUSH(-0.3), RE: RUSH(-1.2) };
-    const starts = {};
-    let sacker = 'DT1';
-    const n = form === 'nickel';
-    if (dKey === 'box') {
-      starts.SS = n ? [31.5, 6.5] : [31, 6]; starts.FS = [26.65, 14.5];
-      Object.assign(specs, { CB1: fol('X'), CB2: fol('Z'), SS: { path: [[0, -1.2]] }, FS: { path: [[0, 2]] }, LB1: { path: [[0.6, -1.2]] }, LB2: { path: [[-0.4, -1.2]] } });
-      if (n) specs.NB = fol('SL', [0, 1.2]); else specs.LB3 = { path: [[-0.5, -1.2]] };
-    } else if (dKey === 'c2') {
-      Object.assign(specs, { CB1: { path: [[3.5, -2]] }, CB2: { path: [[-3.5, -2]] }, FS: { path: [[-5, 6]] }, SS: { path: [[4, 6]] } });
-      if (n) Object.assign(specs, { NB: { path: [[5, 4]] }, LB1: { path: [[-1.5, 4]] }, LB2: { path: [[4, 4]] } });
-      else Object.assign(specs, { LB1: { path: [[-3, 4]] }, LB2: { path: [[0, 5]] }, LB3: { path: [[2, 4]] }, FS: { path: [[-7, 6]] }, SS: { path: [[6, 7]] } });
-    } else if (dKey === 'man') {
-      starts.CB1 = [4.5, 2]; starts.CB2 = [47.5, 2]; if (n) starts.NB = [13, 2];
-      Object.assign(specs, { CB1: fol('X'), CB2: fol('Z'), FS: { path: [[n ? 8.65 : 6.65, 3]] }, LB2: fol('HB', [0, 3.2], 0.2), LB1: { path: [[0, 2.5]] } });
-      if (n) Object.assign(specs, { NB: fol('SL', [0, 1.1]), SS: fol('TE', [0.4, 1.1], 0.4) });
-      else Object.assign(specs, { LB3: fol('TE', [0.4, 1.1], 0.4), SS: fol('FB', [0, 2.5], 0.3) });
-    } else if (dKey === 'blitz') {
-      sacker = 'LB1';
-      Object.assign(specs, { CB1: fol('X'), CB2: fol('Z'), FS: { path: [[n ? 8.65 : 6.65, 1]] }, LB1: { path: [[0.8, -3], [1.4, -4.6]] }, LB2: fol('TE', [0, 1.2], 0.3) });
-      if (n) Object.assign(specs, { NB: { delay: 0.05, path: [[6, -3], [9.5, -4.2]] }, SS: fol('HB', [0, 3.5], 0.3) });
-      else Object.assign(specs, { LB3: { path: [[-1.5, -3], [-3.5, -4.4]] }, SS: fol('FB', [0, 2.5], 0.3) });
-      if (n) { starts.NB = [17, 2.6]; starts.LB1 = [25.0, 2.8]; } else { starts.LB1 = [24.2, 2.8]; starts.LB3 = [32.5, 2.6]; }
-    }
-    return { specs, starts, sacker };
+    return { F, specs, sacker };
   }
 
   // ---------- Simulation ----------
   // dec: {type:'run'|'fumble', yards} | {type:'sack'|'int'|'inc'} | {type:'comp', yac}
   function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  // Welche Receiver stehen beim Read zur Wahl?
+  const READS = { quick: ['X', 'SL', 'Z', 'TE'], mid: ['X', 'SL', 'Z', 'TE'], deep: ['X', 'SL', 'Z'], pa: ['X', 'SL', 'Z', 'HB'], stick: ['SL2', 'SL', 'X'], screen: null }; // Stick: Der Go von Z zieht nur die Tiefe leer
+  function readIds(oKey) {
+    const dg = diagOf(oKey), offF = FD_OFF[dg.off];
+    if (OPLAYS[oKey].kind !== 'pass') return null;
+    const list = READS[oKey] !== undefined ? READS[oKey] : Object.keys(dg.paths || {}).filter(id => offF[id] && ['WR', 'TE', 'HB', 'FB'].indexOf(offF[id][2]) >= 0);
+    return list && list.filter(id => offF[id] && dg.paths && dg.paths[id] && !dg.paths[id].block);
+  }
+  // Höchsttempo der Verteidiger (Yards/s). Alles, was reagiert (Man, Zone, Verfolgung), läuft
+  // Schritt für Schritt und nie schneller – vorher sprangen Verteidiger quer übers Feld.
+  // Sekunden, die ein Linebacker nach dem Run-Fake braucht, bis er merkt: Es ist ein Pass
+  const BITE = { box: 0.8, c3: 0.45, man: 0.2, press: 0.25, c2: 0.1, c4: 0.15, fire: 0.1 };
+  const VMAX = { DE: 4.8, DT: 4.2, LB: 5.9, CB: 7.1, NB: 7.0, S: 7.0 };
   function setup(oKey, dKey, seed) {
-    const O = OPLAYS[oKey];
-    const dg = diagOf(oKey);
-    const offF = FD_OFF[dg.off];
-    const formD = dg.off === 'i21' ? 'base43' : 'nickel';
-    const generic = true; // eine Defense-Logik für alle Formationen (alte defPackage nur noch als Referenz)
-    const GD = generic ? genericDefense(dKey, offF) : null;
-    const defF = generic ? GD.defF : FD_DEF[formD];
-    const pk = generic ? GD : defPackage(dKey, formD, Object.keys(offF));
-    if (seed != null) {
-      const r = mulberry(seed);
-      const follows = Object.keys(pk.specs).filter(k => pk.specs[k].follow);
-      if (follows.length) {
-        const win = follows[Math.floor(r() * follows.length)];
-        follows.forEach(k => { const sp = pk.specs[k]; pk.specs[k] = Object.assign({}, sp, { lag: sp.lag + (k === win ? 0.5 : r() * 0.15), off: k === win ? [sp.off[0] * 2 + (r() - 0.5) * 2, sp.off[1] + 1.2] : sp.off }); });
-      }
-      Object.keys(pk.specs).forEach(k => {
-        const sp = pk.specs[k];
-        if (sp.follow || !sp.path || !sp.path.length) return;
-        const last = sp.path[sp.path.length - 1];
-        if (last[1] < 0) return; // Rusher
-        const path = sp.path.slice(0, -1).concat([[last[0] + (r() - 0.5) * 3.5, last[1] + (r() - 0.5) * 2.5]]);
-        pk.specs[k] = Object.assign({}, sp, { path });
-      });
+    const O = OPLAYS[oKey], dg = diagOf(oKey), offF = FD_OFF[dg.off];
+    const r = seed != null ? mulberry(seed) : null, isMan = MANS.indexOf(dKey) >= 0;
+    const isFake = (dg.ball || []).some(b => b[0] === 'fake'), pk = defense(dKey, offF, r, isFake), defF = pk.F;
+    if (r) {
+      // Man Coverage: Ein Receiver aus der Auswahl gewinnt sein Duell, jedes Mal ein anderer (manchmal zwei)
+      const ids = readIds(oKey) || [], cands = Object.keys(pk.specs).filter(k => pk.specs[k].follow && ids.indexOf(pk.specs[k].follow) >= 0);
+      const beat = k => { pk.specs[k] = Object.assign({}, pk.specs[k], { beat: (baseOf(oKey) === 'quick' ? 2.3 : 2.7) + r() * 1.3 }); }; // Vorsprung in Yards; bei kurzen Routen ist weniger Zeit dafür
+      const next = () => beat(cands.splice(Math.floor(r() * cands.length), 1)[0]);
+      // Zwei Gewinner: immer beim Mesh (die Crosser laufen sich gegenseitig frei) und bei 8 in der Box gegen tiefe Pässe
+      // und Play-Action, meistens bei tiefen Routen gegen Press, oft ohne Hilfe von hinten (Blitz, Cover 0)
+      const deepShot = isFake || (O.air || 0) >= 18 || oKey === 'deep';
+      if (cands.length) next();
+      if (cands.length && r() < (oKey === 'mesh' || (dKey === 'box' && deepShot) ? 1 : dKey === 'press' && deepShot ? 0.9 : dKey === 'c0' || dKey === 'blitz' ? 0.5 : 0.18)) next();
     }
     const A = [], byId = {};
     Object.keys(offF).forEach(id => {
-      const [x, d, lab] = offF[id];
-      const a = { id, side: 'off', lab, start: [x, d], tr: track([x, d], dg.paths && dg.paths[id], lab) };
+      const [x, d, lab] = offF[id], spec = dg.paths && dg.paths[id];
+      const a = { id, side: 'off', lab, start: [x, d], tr: track([x, d], spec, lab) };
+      a.routeEnd = a.tr.end;
+      // Gegen Man läuft der Receiver nach dem Knick weiter weg, gegen Zone setzt er sich in die Lücke
+      if (isMan && (lab === 'WR' || lab === 'TE') && spec && !spec.block) runOn(a.tr);
       A.push(a); byId[id] = a;
     });
     Object.keys(defF).forEach(id => {
-      const [x, d, lab] = defF[id];
-      const start = pk.starts[id] || [x, d];
-      const spec = pk.specs[id] || null;
+      const [x, d, lab] = defF[id], start = [x, d], spec = pk.specs[id] || null;
       const a = { id, side: 'def', lab, start, spec, tr: spec && (spec.follow || spec.zone) ? null : track(start, spec, lab) };
+      a.greedy = lab === 'LB' ? 1 : r && r() < 0.5 ? 1.7 : 0.5; // ein Safety beißt mal voll an, mal kaum
       A.push(a); byId[id] = a;
     });
     const sPos = (a, t) => a.tr ? tpos(a.tr, t) : a.start;
-    const recvA = A.filter(a => a.side === 'off' && a.tr && ['WR', 'TE', 'HB', 'FB'].indexOf(a.lab) >= 0);
+    const recvA = A.filter(a => a.side === 'off' && a.tr && ['WR', 'TE', 'HB', 'FB'].indexOf(a.lab) >= 0 && !(dg.paths && dg.paths[a.id] && dg.paths[a.id].block));
+    // Play-Action: Linebacker und Safeties machen erst einen Schritt nach vorne (je mehr die Defense den Run erwartet, desto länger)
+    const fake = (dg.ball || []).find(b => b[0] === 'fake');
+    // (wer in Man einen Receiver deckt, schaut auf ihn und nicht auf den Run)
+    const biteOf = a => !fake || a.lab === 'CB' || (isMan && a.lab === 'NB') ? 0 : (BITE[dKey] || 0) * a.greedy;
+    // Wohin will der Verteidiger zum Zeitpunkt t?
+    const want = (a, t) => {
+      const sp = a.spec, bite = biteOf(a);
+      if (bite && t < fake[2] + bite) return [a.start[0], a.start[1] - (t > 0.25 ? 2.2 : 0)];
+      if (sp.late && t < sp.late) return [a.start[0], a.start[1] - 1.2];
+      if (sp.follow) {
+        const tg = byId[sp.follow], q = sPos(tg, Math.max(0, t - sp.lag));
+        let x = q[0] + sp.off[0], d = q[1] + sp.off[1];
+        if (sp.beat) {
+          // Verlorenes Duell: Er läuft hinterher; bei Hitch/Comeback läuft er zu weit
+          const p1 = sPos(tg, t), p0 = sPos(tg, Math.max(0, t - 0.2)), v = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), g = sp.beat * (sp.press ? clamp((t - 1.0) / 1.1, 0, 1) : clamp((t - 0.4) / 0.7, 0, 1));
+          if (v > 0.35) { x -= (p1[0] - p0[0]) / v * g; d -= (p1[1] - p0[1]) / v * g; } else d += g;
+          if (sp.press && t > 1.3) d -= (t - 1.3) * 1.5; // Press verloren: Der Receiver zieht tief davon
+        }
+        return [x, d];
+      }
+      // Zone Coverage: zum Zonenpunkt fallen, Receiver in der Zone aufnehmen
+      const [zx, zd, rx, deep, minD] = sp.zone, tr = Math.max(0, t - 0.3); let best = null, bd = 0, bk = 1e9;
+      recvA.forEach(o => {
+        const q = sPos(o, tr), inZ = Math.abs(q[0] - zx) < rx && (deep ? q[1] > minD : q[1] > -2 && q[1] < zd + 3);
+        if (!inZ) return; const dx = Math.abs(q[0] - zx), key = deep && dKey !== 'c2' ? dx - q[1] * 0.7 : dx + Math.abs(q[1] - zd) * 0.5; if (key < bk) { bk = key; bd = dx + (deep ? 0 : Math.abs(q[1] - zd) * 0.5); best = q; }
+      });
+      // Cover 2: Ist niemand in der Flat, sinkt der Cornerback mit dem Receiver nach hinten (genau das verhindern Smash und Flood)
+      if (!best) return dKey === 'c2' && a.lab === 'CB' ? [zx, zd + clamp((t - 0.9) * 5, 0, 7)] : [zx, zd];
+      const tgt = deep ? [best[0], Math.max(best[1] + (dKey === 'c4' && a.lab === 'S' ? 1.2 : 2.2), zd * 0.7)] : [best[0], Math.min(best[1] + 0.9, zd + 1.2)];
+      // Cover 4: Die vier tiefen Verteidiger laufen mit jedem mit, der tief geht (fast wie in Man)
+      const cling = deep && dKey === 'c4' ? clamp(1.35 - bd / (rx * 2), 0, 0.97) : clamp(1.15 - bd / (rx * 1.6), 0, 0.85);
+      return lerp([zx, zd], tgt, cling * clamp((t - 0.35) / 0.7, 0, 1));
+    };
+    const H = 1 / 30;
     const defPre = (a, t) => {
       if (a.tr) return tpos(a.tr, t);
-      if (a.spec.zone) {
-        // Zone Coverage mit Übergabe: zum Zonenpunkt fallen, Receiver in der Zone aufnehmen
-        const [zx, zd, rx, deep, minD] = a.spec.zone, Z = [zx, zd];
-        const base = lerp(a.start, Z, clamp(t / Math.max(0.6, dist(a.start, Z) / 6.5), 0, 1));
-        const tr = Math.max(0, t - 0.35); let best = null, bd = 1e9;
-        recvA.forEach(r => {
-          const q = tpos(r.tr, tr);
-          const inZ = Math.abs(q[0] - zx) < rx && (deep ? q[1] > (minD != null ? minD : zd - 9) : q[1] > -1 && q[1] < zd + 7);
-          if (!inZ) return; const dd = Math.abs(q[0] - zx) + Math.abs(q[1] - zd) * 0.5; if (dd < bd) { bd = dd; best = q; }
-        });
-        if (!best) return base;
-        const tgt = deep ? [best[0], Math.max(best[1] + 2.2, zd * 0.7)] : [best[0], best[1] + 0.9];
-        const w = clamp(1.15 - bd / (rx * 1.6), 0, 0.88) * clamp((t - 0.35) / 0.7, 0, 1);
-        return lerp(base, tgt, w);
+      if (!a.mo) a.mo = [a.start];
+      const k = Math.max(0, t) / H, n = Math.ceil(k - 1e-6);
+      while (a.mo.length <= n) {
+        const i = a.mo.length, ti = i * H, p = a.mo[i - 1], q = want(a, ti), dd = dist(p, q), step = VMAX[a.lab] * Math.min(1, 0.35 + ti / 0.5) * H;
+        a.mo.push(dd <= step ? q : [p[0] + (q[0] - p[0]) / dd * step, p[1] + (q[1] - p[1]) / dd * step]);
       }
-      const tg = byId[a.spec.follow];
-      const tp = sPos(tg, Math.max(0, t - a.spec.lag));
-      // Press: eng dran, aber bei tiefen Routen fällt der CB zurück
-      const trail = a.spec.press ? Math.max(0, t - 1.0) * 1.6 : 0;
-      return lerp(a.start, [tp[0] + a.spec.off[0], tp[1] + a.spec.off[1] - trail], clamp(t / (a.spec.press ? 0.3 : 0.6), 0, 1));
+      const f = Math.floor(k + 1e-6);
+      return f >= n ? a.mo[n] : lerp(a.mo[f], a.mo[n], k - f);
     };
     const ball = dg.ball || [];
     const hand = ball.find(b => b[0] === 'hand');
-    const pass = ball.find(b => b[0] === 'pass');
-    return { O, dg, A, byId, sPos, defPre, pk, hand, pass, defF };
+    const pb = ball.find(b => b[0] === 'pass'), pass = pb ? { to: pb[1], t: O.tp || pb[2] } : null; // Ziel und Zeitpunkt des Wurfs
+    return { O, dg, A, byId, sPos, defPre, pk, hand, pass };
+  }
+
+  // Zone-Verteidiger sehen den QB: 0,5 s nach dem Wurf brechen sie auf den Ball. Je länger er fliegt, desto
+  // mehr Raum schließen sie (deshalb sind lange Bälle gegen tiefe Safeties so schwer). In Man bleibt jeder an seinem Mann.
+  const BREAK_T = 0.5, breakV = a => VMAX[a.lab] * 0.45;
+  const breaksOnBall = a => !!(a.spec && a.spec.zone);
+  function atCatch(a, defPre, tp, f, C) {
+    const stay = Math.max(0, dist(defPre(a, tp + f), C) - (a.spec && a.spec.follow ? 0.2 * f : 0.3)); // läuft einfach weiter mit
+    if (!breaksOnBall(a)) return stay;
+    return Math.min(stay, Math.max(0, dist(defPre(a, tp + Math.min(BREAK_T, f)), C) - breakV(a) * Math.max(0, f - BREAK_T)));
   }
 
   // ---------- Read: Wer ist frei? Welche Lücke? ----------
   const LANE_NAMES = { L: 'Links', M: 'Mitte', R: 'Rechts' };
-  const READS = { quick: ['X', 'SL', 'Z', 'TE'], mid: ['X', 'SL', 'Z', 'TE'], deep: ['X', 'SL', 'Z'], pa: ['X', 'SL', 'Z', 'HB'], screen: null };
   function readOptions(oKey, dKey, seed) {
     const S = setup(oKey, dKey, seed);
     const { O, dg, A, byId, sPos, defPre, hand, pass } = S;
@@ -280,10 +339,11 @@
     if (O.kind === 'run') {
       const th = hand ? hand[2] : 0.7;
       const P = sPos(byId[hand ? hand[1] : 'HB'], th);
-      const cx = clamp(P[0] + 1, 8, 45);
+      // Läufe nach außen (Toss, Outside Zone): Die drei Lücken rücken mit
+      const out = byId[hand ? hand[1] : 'HB'].tr.last[0] - P[0], cx = clamp(P[0] + 1 + clamp((out - 5) * 0.8, 0, 3), 8, 45);
       // Seit 09.12.2026: Bewertet wird, was man im Standbild sieht. Zuerst zählt, wie viele
       // Verteidiger in der Lücke stehen (das zeigt die Gap-Anzeige), danach wie nah die übrigen sind.
-      const ol = A.filter(a => a.side === 'off' && ['T', 'G', 'C'].indexOf(a.lab) >= 0).map(a => sPos(a, th));
+      const ol = A.filter(a => isBlocker(a, dg)).map(a => sPos(a, th));
       const held = a => { const q = defPre(a, th); return ol.some(o => Math.abs(q[0] - o[0]) < 1.3 && q[1] < o[1] + 0.9 && q[1] > o[1] - 3); };
       const lanes = [['L', cx - 5], ['M', cx], ['R', cx + 5]].map(([id, x]) => {
         let crowd = 0;
@@ -295,49 +355,51 @@
       });
       const sc = l => 1 / (0.3 + l.nDef + 0.06 * l.crowd);
       const mx = Math.max(...lanes.map(sc));
-      lanes.forEach(l => { l.open = sc(l) / mx; });
+      lanes.forEach(l => { l.open = sc(l) / mx; l.clear = 1 / (1 + 0.8 * l.nDef); });
       return { kind: 'run', tDec: th, opts: lanes, best: lanes.reduce((b, l) => l.open > b.open ? l : b).id };
     }
-    const tp = pass[2];
+    const tp = pass.t;
     const Pq = sPos(byId.QB, tp);
-    const list = READS[oKey] !== undefined ? READS[oKey] : (O.kind === 'pass' ? Object.keys(dg.paths || {}).filter(id => byId[id] && ['WR', 'TE', 'HB', 'FB'].indexOf(byId[id].lab) >= 0) : null);
-    if (!list) return null;
-    const recv = list.filter(id => byId[id] && dg.paths && dg.paths[id] && !dg.paths[id].block);
+    const recv = readIds(oKey);
+    if (!recv) return null;
     const opts = recv.map(id => {
       const a = byId[id];
       let f = 0.5, C = sPos(a, tp + f);
-      for (let k = 0; k < 2; k++) { f = Math.max(0.35, dist(Pq, C) / 20); C = sPos(a, tp + f); }
+      for (let k = 0; k < 3; k++) { f = flight(Pq, C); C = sPos(a, tp + f); }
+      // Wie nah kommt der nächste Verteidiger, bis der Ball da ist?
       let sep = 99;
-      // Während der Ball fliegt, laufen Verteidiger zum Fangpunkt: Zone-Verteidiger sehen den QB und brechen schneller auf den Ball
-      defs.forEach(dd => { if (rusher(dd)) return; const brk = dd.spec && dd.spec.zone ? (dd.spec.zone[3] ? 2.4 : 1.5) * f : dd.spec && dd.spec.follow ? 0.2 * f : 0.8 * f; sep = Math.min(sep, Math.max(0, dist(defPre(dd, tp + f), C) - brk)); });
-      return { id, lab: a.lab, C, flight: f, sep, depth: C[1] };
+      defs.forEach(dd => { if (!rusher(dd)) sep = Math.min(sep, atCatch(dd, defPre, tp, f, C)); });
+      return { id, lab: a.lab, at: sPos(a, tp), C, flight: f, sep, depth: C[1] }; // at: Position beim Read, C: Fangpunkt
     });
-    opts.forEach(o => { o.open = clamp((o.sep - 0.5) / 4.2, 0.05, 1); });
+    opts.forEach(o => { o.open = clamp((o.sep - 0.3) / 3.2, 0.05, 1); });
     const mx = Math.max(...opts.map(o => o.open));
     opts.forEach(o => { o.rel = o.open / mx; });
     return { kind: 'pass', tDec: tp, opts, best: opts.reduce((b, o) => o.open > b.open ? o : b).id };
   }
 
+  // Wer hält Verteidiger auf? Die fünf Linemen und ein blockender Tight End
+  const isBlocker = (a, dg) => a.side === 'off' && (['T', 'G', 'C'].indexOf(a.lab) >= 0 || (a.lab === 'TE' && !!(dg.paths && dg.paths[a.id] && dg.paths[a.id].block)));
+
   function buildSim(oKey, dKey, dec, yl, opts) {
     opts = opts || {};
     const { O, dg, A, byId, sPos, defPre, pk, hand, pass } = setup(oKey, dKey, opts.seed);
     // Geplante Wege der Angreifer (ohne Line und QB) für die Routen-Anzeige
-    const routes = [];
+    const routes = [], fake = (dg.ball || []).some(b => b[0] === 'fake');
     A.forEach(a => {
       if (a.side !== 'off' || !a.tr || !a.tr.segs.length) return;
       const spec = dg.paths && dg.paths[a.id];
       if (['T', 'G', 'C', 'QB'].indexOf(a.lab) >= 0) return;
       const isRun = O.kind === 'run';
-      let name = spec && spec.block ? (a.lab === 'FB' ? 'LEAD-BLOCK' : null) : (isRun && (a.lab === 'HB')) ? 'RUN' : routeName(a.start, spec && spec.path, a.lab);
+      let name = spec && spec.block ? (a.lab === 'FB' ? 'LEAD-BLOCK' : null) : a.lab === 'HB' && isRun ? 'RUN' : a.lab === 'HB' && fake ? 'RUN-FAKE' : oKey === 'screen' && a.id === pass.to ? 'SCREEN' : routeName(a.start, spec && spec.path, a.lab);
       if (isRun && a.lab !== 'HB' && a.lab !== 'FB') return;
       if (!name && spec && spec.block) return;
-      const tEnd = Math.min(a.tr.end, 4.5), pts = [];
+      const tEnd = Math.min(a.routeEnd, 4.5), pts = [];
       for (let t = 0; t <= tEnd + 1e-6; t += 0.08) pts.push(tpos(a.tr, t));
       pts.push(tpos(a.tr, tEnd));
       routes.push({ id: a.id, name, pts });
     });
     const toGoal = 100 - yl;
-    const R = { yards: 0, label: '', td: false, turnover: false, safety: false, type: dec.type, labelAt: 0, pc: dec.pc, why: dec.why, routes, play: O.name, tRoutes: pass ? pass[2] + 0.6 : hand ? hand[2] + 1.2 : 2 };
+    const R = { yards: 0, label: '', td: false, turnover: false, safety: false, type: dec.type, labelAt: 0, pc: dec.pc, why: dec.why, routes, play: O.name, tRoutes: pass ? pass.t + 0.6 : hand ? hand[2] + 1.2 : 2 };
 
     let cM = null, tCM = 0;
     let carrier = null, cS = null, cE = null, tC0 = 0, tC1 = 0, tReact = 1e9, noTackle = false;
@@ -348,6 +410,7 @@
       carrier = byId[hand ? hand[1] : 'HB'];
       const P = sPos(carrier, th);
       let y = dec.yards;
+      if (dec.type === 'fumble') y = clamp(y, 1 - yl, toGoal - 1); // Ball ist weg, bevor es Punkte gibt
       if (y >= toGoal) { y = toGoal; R.td = true; }
       if (yl + y <= 0) { R.safety = true; }
       const endD = R.td ? toGoal + 3 : y;
@@ -364,13 +427,10 @@
       else R.label = R.td ? 'TOUCHDOWN!' : R.safety ? 'SAFETY!' : yardLabel(y);
       R.labelAt = tC1; endT = tC1 + (dec.type === 'fumble' ? 1.2 : 0.9);
     } else {
-      tp = pass[2]; tf = pass[2] + pass[3];
-      const target = byId[opts.target || pass[1]];
-      if (opts.target) {
-        const q0 = sPos(byId.QB, tp); let f = 0.5, c0 = sPos(target, tp + f);
-        for (let k = 0; k < 2; k++) { f = Math.max(0.35, dist(q0, c0) / 20); c0 = sPos(target, tp + f); }
-        tf = tp + f;
-      }
+      tp = pass.t;
+      const target = byId[opts.target || pass.to], q0 = sPos(byId.QB, tp); let f = 0.5, c0 = sPos(target, tp + f);
+      for (let k = 0; k < 3; k++) { f = flight(q0, c0); c0 = sPos(target, tp + f); }
+      tf = tp + f;
       if (dec.type === 'sack') {
         sacker = byId[pk.sacker] || byId.DT1;
         tSack = tp + 0.15;
@@ -382,7 +442,7 @@
         Pq = sPos(byId.QB, tp);
         C = sPos(target, tf);
         if (dec.type === 'comp') {
-          let total = Math.round(C[1] + dec.yac);
+          let total = Math.max(1 - yl, Math.round(C[1] + dec.yac)); // gefangen heißt: raus aus der eigenen Endzone
           if (total >= toGoal) { total = toGoal; R.td = true; }
           const endD = R.td ? toGoal + 3 : Math.max(total, C[1]);
           carrier = target; cS = C;
@@ -393,15 +453,28 @@
           R.label = dec.label || 'INCOMPLETE'; R.labelAt = tf + 0.2; endT = tf + 1.3;
         } else if (dec.type === 'int') {
           let best = null, bd = 1e9;
-          A.forEach(a => { if (a.side === 'def') { const d = dist(defPre(a, tf), C); if (d < bd) { bd = d; best = a; } } });
+          A.forEach(a => { if (a.side === 'def') { const d = atCatch(a, defPre, tp, tf - tp, C); if (d < bd) { bd = d; best = a; } } });
           picker = best; R.turnover = true; R.label = 'INTERCEPTION!'; R.labelAt = tf + 0.2; endT = tf + 1.8;
         }
       }
     }
 
+    // Wer in Zone Coverage schneller am Fangpunkt ist, wenn er auf den Ball geht statt weiterzulaufen (gleiche Rechnung wie beim Read)
+    const onBall = {};
+    if (C) A.forEach(a => { if (a.side === 'def' && breaksOnBall(a)) onBall[a.id] = dist(defPre(a, tp + BREAK_T), C) - breakV(a) * (tf - tp - BREAK_T) < dist(defPre(a, tf), C); });
+    const posAt = (a, t) => onBall[a.id] && t > tp + BREAK_T ? chase(defPre(a, tp + BREAK_T), C, breakV(a), 1.0, t - tp - BREAK_T) : defPre(a, t);
+
+    // Niemand sprintet mit 25 Yards/s zum Tackle: Der Lauf dauert mindestens so lange, wie der nächste Verteidiger braucht
+    if (carrier && !noTackle) {
+      const near = Math.min(...A.filter(a => a.side === 'def').map(a => dist(posAt(a, tReact), cE)));
+      const add = clamp(tReact + near / 8.5 - tC1, 0, 1.2);
+      if (cM) tCM += add * (tCM - tC0) / (tC1 - tC0);
+      tC1 += add; endT += add; R.labelAt += add;
+    }
+
     // ---------- Frames ----------
     const dt = 1 / 30, frames = [];
-    const blockers = A.filter(a => a.side === 'off' && ['T', 'G', 'C'].indexOf(a.lab) >= 0);
+    const blockers = A.filter(a => isBlocker(a, dg));
     let prev = null, tackler = null, tackS = null, pickS = null, pickE = null, sackS = null;
     const nT = Math.ceil((endT + 0.6) / dt);
     for (let i = 0; i <= nT; i++) {
@@ -434,15 +507,18 @@
           P[a.id] = lerp(tackS, tgt, clamp((t - tReact) / (tC1 - tReact), 0, 1));
         } else if (t >= tReact && prev && cPos) {
           P[a.id] = chase(prev[a.id], cPos, SPEED[a.lab] * 0.9, 1.3, dt);
+        } else if (onBall[a.id] && t >= tp + BREAK_T && t < tf + 0.2 && prev) {
+          P[a.id] = chase(prev[a.id], C, breakV(a), 1.0, dt);
         } else if (dec.type === 'inc' && t >= tf - 0.2 && prev) {
           P[a.id] = chase(prev[a.id], C, SPEED[a.lab] * 0.7, 1.0, dt);
         } else {
           let p = defPre(a, t);
-          // Verteidiger bleiben am Blocker hängen statt durch ihn hindurchzulaufen
-          // (sonst stünde die D-Line in der Draufsicht hinter der O-Line)
-          for (const b of blockers) {
-            const q = P[b.id];
-            if (Math.abs(p[0] - q[0]) < 1.3 && p[1] < q[1] + 0.9 && p[1] > q[1] - 3) { p = [p[0], q[1] + 0.9]; }
+          // Durch einen Blocker läuft niemand hindurch: Wer davor steht, bleibt an ihm hängen
+          if (prev) {
+            const o = prev[a.id];
+            for (const b of blockers) { const q = P[b.id]; if (Math.abs(p[0] - q[0]) < 1.3 && p[1] < q[1] + 0.9 && o[1] > q[1] + 0.4) p = [p[0], q[1] + 0.9]; }
+            const dd = dist(o, p), mx = VMAX[a.lab] * 1.25 * dt;
+            if (dd > mx) p = [o[0] + (p[0] - o[0]) / dd * mx, o[1] + (p[1] - o[1]) / dd * mx];
           }
           P[a.id] = p;
         }
@@ -473,7 +549,7 @@
       prev = P;
     }
     const actors = A.map(a => ({ id: a.id, side: a.side, lab: a.lab }));
-    R.tDec = O.kind === 'run' ? (hand ? hand[2] : 0.7) : (pass ? pass[2] : 0);
+    R.tDec = O.kind === 'run' ? (hand ? hand[2] : 0.7) : (pass ? pass.t : 0);
     return Object.assign(R, { frames, actors, dt, end: frames[frames.length - 1].t, ballHolderEnd: frames[frames.length - 1].ball.held });
   }
   function chase(from, to, sp, stopAt, dt) {
@@ -564,7 +640,7 @@
   }
   const spriteCache = {};
   function spriteCanvas(team, side, frame, flip, ball) {
-    const key = [team.jersey, team.trim, team.helmet, side, frame, flip, ball].join('|');
+    const key = [team.jersey, team.trim, team.helmet, team.stripe, team.pants, side, frame, flip, ball].join('|');
     if (spriteCache[key]) return spriteCache[key];
     const off = side === 'off';
     const J = off ? team.jersey : '#f1f1f1', T = off ? team.trim : team.jersey;
@@ -638,6 +714,19 @@
     for (let x = 0; x < W; x += 64) { g.fillStyle = x % 128 ? '#e84a0c' : '#13294b'; g.fillRect(x + 2, by + 1, 60, 4); g.fillStyle = 'rgba(255,255,255,.55)'; for (let k = 8; k < 56; k += 6) g.fillRect(x + k, by + 2, 3, 2); }
     return cv;
   }
+  // Schilder nicht übereinander: Jedes rutscht nach oben oder unten, bis es frei steht. list = schon gesetzte Kästen
+  function freeY(x, y, w, h, list, lo, hi) {
+    let dir = 0;
+    for (let n = 0; n < 12; n++) {
+      const q = list.find(b => x < b.x + b.w && b.x < x + w && y < b.y + b.h && b.y < y + h);
+      if (!q) break;
+      if (!dir) dir = y + h / 2 < q.y + q.h / 2 ? -1 : 1;
+      if (dir < 0 && q.y - h - 1 < lo) dir = 1; else if (dir > 0 && q.y + q.h + 1 + h > hi) dir = -1;
+      y = dir < 0 ? q.y - h - 1 : q.y + q.h + 1;
+    }
+    list.push({ x, y, w, h });
+    return y;
+  }
   function routeAlpha(sim, t) {
     if (!sim.routes || sim.tRoutes == null) return 0;
     return t <= sim.tRoutes ? 0.9 : Math.max(0, 0.9 - (t - sim.tRoutes) * 1.8);
@@ -655,7 +744,7 @@
       h.font = `${fs}px "Press Start 2P", monospace`; h.textBaseline = 'middle';
       const tw = h.measureText(txt).width, pad = fs * 0.45, bw = tw + pad * 2, bh = fs + pad * 1.6;
       let bx = opt.align === 'left' ? x * HK : x * HK - bw / 2; bx = clamp(bx, 4, hud.width - bw - 4);
-      const by = clamp(y * HK - bh / 2, 4, hud.height - bh - 4);
+      let by = clamp(y * HK - bh / 2, 4, hud.height - bh - 4); if (opt.free) by = freeY(bx, by, bw, bh, opt.free, 4, hud.height - 4);
       h.fillStyle = opt.bg || 'rgba(10,14,30,.82)'; h.fillRect(bx, by, bw, bh);
       if (opt.bar) { h.fillStyle = opt.bar; h.fillRect(bx, by, fs * 0.3, bh); }
       h.fillStyle = opt.color || '#fff'; h.textAlign = 'left'; h.fillText(txt, bx + pad + (opt.bar ? fs * 0.2 : 0), by + bh / 2 + fs * 0.06);
@@ -678,7 +767,7 @@
       const span = Math.max(14, mx - mn + 7);
       let lst = clamp((FB - FT - 26) / span, 2.4, LS);
       // Read-Moment beim Run: auf die Line zoomen (wie in der Draufsicht)
-      const zr = readZoom(ctx, fr.t);
+      const zr = readZoom(ctx, fr.t, true);
       if (zr > 0) lst += (LS - lst) * zr;
       lsc += (lst - lsc) * (fi === 0 || zr > 0 ? 1 : 0.12);
       const half = (FB - FT) / 2 / lsc;
@@ -778,12 +867,13 @@
         h.globalAlpha = ra;
         const pn = ctx.playName || sim.play;
         if (pn) tag(pn.toUpperCase(), 4, FT + 9, { size: 6, align: 'left', bar: '#ffd84d' });
-        hudTags.forEach(([txt, x, y]) => tag(txt, x, y, { size: 4.5, color: '#ffe680' }));
+        const free = []; hudTags.forEach(([txt, x, y]) => tag(txt, x, y, { size: 4.5, color: '#ffe680', free }));
         h.globalAlpha = 1;
       }
     }
-    const project = (p, ctx) => [sx(ctx.yl + p[1]) / PW, (sy(p[0]) - 10) / PH];
-    return { draw, project, reset: () => { cam = 30; camX = 26.65; lsc = LS; } };
+    // laneD: Knöpfe für die Gaps stehen rechts neben den Bändern, damit man die Verteidiger darin sieht
+    const project = (p, ctx, lane) => [sx(ctx.yl + p[1]) / PW, (sy(p[0]) - (lane ? 0 : 10)) / PH];
+    return { draw, project, laneD: 10, reset: () => { cam = 30; camX = 26.65; lsc = LS; } };
   }
 
   // ============================================================
@@ -821,7 +911,7 @@
   ];
   const tdCache = {};
   function tdSprite(team, side, big) {
-    const key = [team.jersey, team.helmet, team.stripe, side, big].join('|');
+    const key = [team.jersey, team.trim, team.helmet, team.stripe, side, big].join('|');
     if (tdCache[key]) return tdCache[key];
     const off = side === 'off', J = off ? team.jersey : '#f1f1f1';
     const pal = {
@@ -848,9 +938,11 @@
   }
   const GAP_COL = o => o.open >= 0.9 ? '#2ee66b' : o.open >= 0.55 ? '#ffd84d' : '#ff4d4d';
   const ease = s => s * s * (3 - 2 * s);
-  // Zoom-Gewicht im Read-Moment eines Runs (nur von der Spielzeit abhängig, dadurch auch im Standbild korrekt)
-  function readZoom(ctx, t) {
-    if (ctx.readT == null || !ctx.readRun) return 0;
+  // Kamera-Gewicht im Read-Moment (nur von der Spielzeit abhängig, dadurch auch im Standbild korrekt).
+  // run = true: Zoom auf die Line. run = false: Beim Pass rückt die Draufsicht so weit vor, dass alle
+  // Receiver zur Auswahl im Bild sind (vorher standen sie bei tiefen Routen oben außerhalb).
+  function readZoom(ctx, t, run) {
+    if (ctx.readT == null || !!ctx.readRun !== run) return 0;
     const r = ctx.readT;
     if (t < r - 0.8) return 0;
     if (t < r) return ease((t - r + 0.8) / 0.8);
@@ -889,6 +981,13 @@
       const vis = w * H0 / W0;
       return { x, d: b[1] + vis * 0.16, w };
     }
+    // Ausschnitt für den Pass-Read: alle Receiver zur Auswahl (ctx.focus) mit etwas Rand, oben Platz für den Hinweis
+    function focusView(sim, ctx) {
+      const f = sim.frames[Math.min(sim.frames.length - 1, Math.round(ctx.readT / sim.dt))], p = ctx.focus.map(id => f.P[id]).filter(Boolean);
+      const x0 = Math.min(...p.map(q => q[0])) - 5, x1 = Math.max(...p.map(q => q[0])) + 5, d0 = Math.min(0, ...p.map(q => q[1])) - 4, d1 = Math.max(...p.map(q => q[1])) + 6;
+      const w = clamp(Math.max(x1 - x0, (d1 - d0) * W0 / H0), 34, 60), vis = w * H0 / W0;
+      return { x: w >= 57 ? 26.65 : clamp((x0 + x1) / 2, w / 2 - 2, 53.3 - w / 2 + 2), d: d1 - vis / 2, w };
+    }
     // Text in voller Auflösung (scharf), Koordinaten in Gerätepixeln
     function tag(txt, x, y, o) {
       o = o || {};
@@ -897,7 +996,7 @@
       const tw = out.measureText(txt).width, pad = fs * 0.4, bw = tw + pad * 2 + (o.bar ? fs * 0.3 : 0), bh = fs * 1.35;
       let bx = o.align === 'left' ? x : o.align === 'right' ? x - bw : x - bw / 2;
       bx = clamp(bx, 3 * dpr, dw - bw - 3 * dpr);
-      const by = clamp(y - bh / 2, 3 * dpr, dh - bh - 3 * dpr);
+      let by = clamp(y - bh / 2, 3 * dpr, dh - bh - 3 * dpr); if (o.free) by = freeY(bx, by, bw, bh, o.free, 3 * dpr, dh - 3 * dpr);
       out.fillStyle = o.bg || 'rgba(10,14,30,.8)'; out.fillRect(bx, by, bw, bh);
       if (o.bar) { out.fillStyle = o.bar; out.fillRect(bx, by, fs * 0.3, bh); }
       out.fillStyle = o.color || '#fff'; out.textAlign = 'left';
@@ -974,8 +1073,11 @@
       const tg = camTarget(sim, fr);
       if (!cam || fi === 0) cam = Object.assign({}, tg);
       else { const f = 0.12; cam.x += (tg.x - cam.x) * f; cam.d += (tg.d - cam.d) * f; cam.w += (tg.w - cam.w) * f; }
-      const z = readZoom(ctx, t);
-      if (z > 0) {
+      const z = readZoom(ctx, t, true), zp = z > 0 ? 0 : readZoom(ctx, t, false);
+      if (zp > 0 && ctx.focus) {
+        const zt = focusView(sim, ctx);
+        view = { x: cam.x + (zt.x - cam.x) * zp, d: cam.d + (zt.d - cam.d) * zp, w: cam.w + (zt.w - cam.w) * zp };
+      } else if (z > 0) {
         const fR = sim.frames[Math.min(sim.frames.length - 1, Math.round(ctx.readT / sim.dt))];
         const zx = ctx.gaps ? ctx.gaps.opts[1].x : clamp(fR.ball.p[0] + 1, 8, 45);
         const zt = { x: zx, d: 3.4, w: 22 };
@@ -1013,16 +1115,20 @@
       out.imageSmoothingEnabled = false;
       out.drawImage(lo, ox, oy, W0 * k, H0 * k);
       // Schrift (scharf)
-      // Laufrichtung unten links (oben ist Platz für Hinweise und Play-Namen)
+      // Positionsnamen unter den Spielern (Kids: „Wer ist wer?“)
+      // { id: [Text, Seite] }, Seite: l = links daneben, r = rechts daneben, sonst darunter
+      if (ctx.names) Object.keys(ctx.names).forEach(id => { const p = fr.P[id], [txt, side] = ctx.names[id]; if (p) tag(txt, DX(p[0]) + (side === 'l' ? -11 : side === 'r' ? 11 : 0) * dpr, DY(p[1]) + (side ? 0 : 15) * dpr, { color: '#ffe680', align: side === 'l' ? 'right' : side === 'r' ? 'left' : null }); });
+      // Laufrichtung unten links (oben ist Platz für Hinweise und Routen)
       tag(ctx.kids ? '▲ HIER LANG ANGREIFEN' : '▲ ANGRIFFSRICHTUNG', 6 * dpr, dh - 15 * dpr, { align: 'left', bar: ctx.offTeam.jersey, size: 0.9 });
       if (ra > 0 && ctx.routes !== false && !ctx.gaps) {
         out.globalAlpha = ra;
         const pn = ctx.playName || sim.play;
-        if (pn) tag(pn.toUpperCase(), dw - 6 * dpr, 15 * dpr, { align: 'right', color: '#ffd84d', size: 0.95 });
+        if (pn && t < sim.tRoutes - 0.75) tag(pn.toUpperCase(), dw - 6 * dpr, dh - 15 * dpr, { align: 'right', color: '#ffd84d', size: 0.95 }); // unten: oben enden die Routen, beim Read steht hier der Tipp-Knopf
+        const free = [];
         if (sim.routes && t < sim.tRoutes - 0.75) sim.routes.forEach(rt => {
           if (!rt.name) return;
           const e = rt.pts[rt.pts.length - 1];
-          tag(ctx.kids ? (ROUTE_KIDS[rt.name] || rt.name) : rt.name, DX(e[0]), DY(e[1]) - 9 * dpr * (big ? 1.3 : 1), { color: '#ffe680', size: 0.85 });
+          tag(ctx.kids ? (ROUTE_KIDS[rt.name] || rt.name) : rt.name, DX(e[0]), DY(e[1]) - 9 * dpr * (big ? 1.3 : 1), { color: '#ffe680', size: 0.85, free });
         });
         out.globalAlpha = 1;
       }
@@ -1067,7 +1173,7 @@
       // Kamera: beim QB bis zum Wurf/Handoff, danach hinter dem Ball
       const qb = fr.P.QB || [26.65, -5];
       const holder = fr.ball.held ? fr.P[fr.ball.held] : null;
-      let tx, td, th, look = null;
+      let tx, td, th;
       if (fr.ball.held === 'QB' || (!fr.ball.held && !fr.ball.air && t < 0.4) || fi <= 7) { tx = qb[0]; td = qb[1] - 3.4; th = 3.9; }
       else if (holder) { tx = holder[0]; td = holder[1] - 7; th = 4.4; }
       else { tx = fr.ball.p[0]; td = fr.ball.p[1] - 7.5; th = 4.6; }
@@ -1076,7 +1182,7 @@
       // Brennweite so, dass die Receiver (vor dem Wurf) ins Bild passen
       let need = 0.7;
       if (th === 3.9) sim.actors.forEach(a => { if (a.side !== 'off' || ['T', 'G', 'C', 'QB'].indexOf(a.lab) >= 0) return; const q = fr.P[a.id], dz = Math.max(4, q[1] - cd); need = Math.max(need, Math.abs(q[0] - cx) / dz); });
-      const fT = clamp((W / 2 - 18) / need, 105, 230); F += (fT - F) * k;
+      const fT = clamp((W / 2 - 18) / need, 105 - 37 * readZoom(ctx, t, false), 230); F += (fT - F) * k; // beim Pass-Read weiter aufziehen, damit niemand außerhalb steht
       // Himmel + Tribüne
       g.fillStyle = '#0c1024'; g.fillRect(0, 0, W, HOR);
       const sc = ((cx * 6) % 512 + 512) % 512;
@@ -1101,11 +1207,20 @@
         sim.routes.forEach(rt => rt.pts.forEach((q, i) => { if (i % 2) return; const s = P(q[0], q[1], 0); if (s && s[0] > -5 && s[0] < W + 5) g.fillRect(Math.round(s[0]) - 1, Math.round(s[1]) - 1, Math.max(1, Math.round(s[2] * 0.25)), Math.max(1, Math.round(s[2] * 0.12))); }));
         g.globalAlpha = 1;
       }
+      // Gap-Anzeige: drei Felder auf dem Boden vor der Line, freie Verteidiger darin bekommen einen roten Ring
+      const ringIds = {};
+      if (ctx.gaps && ctx.gaps.kind === 'run') ctx.gaps.opts.forEach(o => {
+        const col = ctx.gapHint ? GAP_COL(o) : '#ffffff', x0 = o.x - 2.4, x1 = o.x + 2.4;
+        g.globalAlpha = 0.28; quad([[x0, -0.6], [x1, -0.6], [x1, 5.6], [x0, 5.6]], col);
+        g.globalAlpha = 0.9; line(x0, -0.6, x0, 5.6, col); line(x1, -0.6, x1, 5.6, col); line(x0, 5.6, x1, 5.6, col); g.globalAlpha = 1;
+        (o.defIds || []).forEach(id => { ringIds[id] = 1; });
+      });
       // Spieler (hinten zuerst)
       const prev = sim.frames[Math.max(0, fi - 2)];
       const list = sim.actors.map(a => ({ a, p: fr.P[a.id] })).sort((m, n) => n.p[1] - m.p[1]);
       list.forEach(({ a, p }) => {
         const s = P(p[0], p[1], 0); if (!s || s[2] < 1.2) return;
+        if (ringIds[a.id]) { g.strokeStyle = '#ff3b3b'; g.lineWidth = 2; g.beginPath(); g.ellipse(s[0], s[1], s[2] * 1.05, s[2] * 0.34, 0, 0, Math.PI * 2); g.stroke(); }
         const sh = 2.2 * s[2], sw = sh * 14 / 22; if (s[0] < -sw || s[0] > W + sw) return;
         const q = prev.P[a.id], moving = Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.04, frame = moving ? 1 + (Math.floor(fi / 4) % 2) : 0;
         const sp = spriteCanvas(a.side === 'off' ? ctx.offTeam : ctx.defTeam, a.side, frame, p[0] < q[0] - 0.03, fr.ball.held === a.id && fi > 7);
@@ -1120,23 +1235,25 @@
       SO.present();
       // HUD
       h.clearRect(0, 0, hud.width, hud.height);
-      h.font = `${14}px "Press Start 2P", monospace`; h.textBaseline = 'middle';
-      const lab = (txt, x, y, bg, col) => { const tw = h.measureText(txt).width; h.fillStyle = bg; h.fillRect(x, y - 13, tw + 16, 26); h.fillStyle = col; h.fillText(txt, x + 8, y + 1); };
-      lab(ctx.kids ? 'HIER LANG ANGREIFEN ▲' : 'ANGRIFFSRICHTUNG ▲ (NACH VORNE)', 10, 22, 'rgba(10,14,30,.8)', '#fff');
+      const big = SO.small() ? 1.8 : 1; // auf dem Handy größer
+      h.font = `${14 * big}px "Press Start 2P", monospace`; h.textBaseline = 'middle';
+      const lab = (txt, x, y, bg, col) => { const tw = h.measureText(txt).width; h.fillStyle = bg; h.fillRect(x, y - 13 * big, tw + 16, 26 * big); h.fillStyle = col; h.fillText(txt, x + 8, y + 1); };
+      lab(ctx.kids ? 'HIER LANG ANGREIFEN ▲' : 'ANGRIFFSRICHTUNG ▲', 10, 9 + 13 * big, 'rgba(10,14,30,.8)', '#fff');
       const pn = ctx.playName || sim.play;
-      if (pn && ra > 0 && ctx.routes !== false) { h.globalAlpha = ra; lab(pn.toUpperCase(), 10, 56, 'rgba(10,14,30,.85)', '#ffd84d'); h.globalAlpha = 1; }
+      if (pn && ra > 0 && ctx.routes !== false) { h.globalAlpha = ra; lab(pn.toUpperCase(), 10, 17 + 39 * big, 'rgba(10,14,30,.85)', '#ffd84d'); h.globalAlpha = 1; }
       if (ra > 0 && sim.routes && ctx.routes !== false && fr.t < sim.tRoutes - 0.75) {
-        h.font = `${11}px "Press Start 2P", monospace`;
-        sim.routes.forEach(rt => { if (!rt.name) return; const e = rt.pts[rt.pts.length - 1], s = P(e[0], e[1], 0); if (!s || s[0] < 0 || s[0] > W) return; const txt = ctx.kids ? (ROUTE_KIDS[rt.name] || rt.name) : rt.name; const tw = h.measureText(txt).width; const x = clamp(s[0] * HK - tw / 2 - 6, 4, hud.width - tw - 16), y = clamp(s[1] * HK - 14, 70, hud.height - 20); h.globalAlpha = ra; h.fillStyle = 'rgba(10,14,30,.8)'; h.fillRect(x, y - 11, tw + 12, 22); h.fillStyle = '#ffe680'; h.fillText(txt, x + 6, y + 1); h.globalAlpha = 1; });
+        h.font = `${11 * big}px "Press Start 2P", monospace`; const free = [];
+        sim.routes.forEach(rt => { if (!rt.name) return; const e = rt.pts[rt.pts.length - 1], s = P(e[0], e[1], 0); if (!s || s[0] < 0 || s[0] > W) return; const txt = ctx.kids ? (ROUTE_KIDS[rt.name] || rt.name) : rt.name; const tw = h.measureText(txt).width; const x = clamp(s[0] * HK - tw / 2 - 6, 4, hud.width - tw - 16), y = freeY(x, clamp(s[1] * HK - 14, 70 * big, hud.height - 20) - 11 * big, tw + 12, 22 * big, free, 59 * big, hud.height - 4) + 11 * big; h.globalAlpha = ra; h.fillStyle = 'rgba(10,14,30,.8)'; h.fillRect(x, y - 11 * big, tw + 12, 22 * big); h.fillStyle = '#ffe680'; h.fillText(txt, x + 6, y + 1); h.globalAlpha = 1; });
       }
     }
-    const project = p => { const s = P(p[0], p[1], 1.0) || [W / 2, H - 10]; return [s[0] / W, s[1] / H]; };
+    // Knöpfe für die Gaps schweben über den Köpfen der Line
+    const project = (p, ctx, lane) => { const s = (lane ? P(p[0], 4, 4.6) : P(p[0], p[1], 1.0)) || [W / 2, H - 10]; return [s[0] / W, s[1] / H]; };
     return { draw, project, reset: () => { init = true; } };
   }
 
   // Statische Szene (für Quiz-Bilder): Aufstellung ohne Bewegung
-  function staticSim(oKey, dKey) {
-    const s = buildSim(oKey, dKey, OPLAYS[oKey].kind === 'run' ? { type: 'run', yards: 3 } : { type: 'inc' }, 25);
+  function staticSim(oKey, dKey, seed) {
+    const s = buildSim(oKey, dKey, OPLAYS[oKey].kind === 'run' ? { type: 'run', yards: 3 } : { type: 'inc' }, 25, { seed });
     return Object.assign({}, s, { frames: [s.frames[0]], routes: null, play: null });
   }
 

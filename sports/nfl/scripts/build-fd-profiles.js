@@ -73,7 +73,9 @@ const mean = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
 const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
 
 (async () => {
-  const [pbpBuf, ftnBuf, gamesBuf, teamsBuf] = await Promise.all(['pbp', 'ftn', 'games', 'teams'].map(load));
+  // Von März bis Anfang September gibt es für die neue Saison noch keine Daten: alte Datei behalten, nicht als Fehler melden
+  const pbpBuf = await load('pbp').catch(e => { if (/HTTP 404/.test(e.message)) { console.log(`Noch keine Play-by-Play-Daten für ${SEASON}: Datei bleibt unverändert.`); process.exit(0); } throw e; });
+  const [ftnBuf, gamesBuf, teamsBuf] = await Promise.all([load('ftn').catch(e => { console.warn('FTN fehlt:', e.message); return Buffer.from(''); }), load('games'), load('teams')]);
   const pbp = readCsv(zlib.gunzipSync(pbpBuf).toString('utf8'), ['game_id', 'play_id', 'season_type', 'week', 'game_date', 'posteam', 'defteam', 'down', 'ydstogo', 'play_type', 'pass', 'rush', 'sack', 'interception', 'epa', 'success', 'wp', 'shotgun', 'air_yards', 'run_location', 'run_gap', 'two_point_attempt', 'qb_spike', 'qb_kneel']);
   let ftnRows = [];
   try { ftnRows = readCsv(ftnBuf.toString('utf8'), ['nflverse_game_id', 'nflverse_play_id', 'week', 'is_play_action', 'is_screen_pass', 'n_pass_rushers', 'n_defense_box']); } catch (e) { console.warn('FTN fehlt:', e.message); }
@@ -87,7 +89,7 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
   const L = { epaRun: [], epaPass: [], sacks: 0, dropbacks: 0, ints: 0, att: 0, runs: 0, plays: 0, pass: 0, blitz: 0, ftnDb: 0, box8: 0, ftnPlays: 0, pa: 0, screen: 0, ftnAtt: 0 };
   let asof = '';
   for (const p of pbp) {
-    if (p.season_type !== 'REG') continue;
+    if (p.season_type !== 'REG' && p.season_type !== 'POST') continue;
     const isPass = p.pass === '1', isRun = p.rush === '1' && !isPass;
     if (!isPass && !isRun) continue;
     if (p.two_point_attempt === '1' || p.qb_spike === '1' || p.qb_kneel === '1') continue;
@@ -163,14 +165,19 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
   R('oRunEpa', t => t.off.epaRun, true); R('oPassEpa', t => t.off.epaPass, true); R('passRate', t => t.off.passRate.normal, true); R('pa', t => t.off.pa, true); R('screen', t => t.off.screen, true); R('deep', t => t.off.depth.deep, true);
   R('oSack', t => t.off.sackRate, false); R('dRunEpa', t => t.def.epaRun, false); R('dPassEpa', t => t.def.epaPass, false); R('dSack', t => t.def.sackRate, true); R('blitz', t => t.def.blitz, true); R('box8', t => t.def.box8, true);
 
-  // Aktuelle Woche = früheste Woche mit noch nicht gespielten Spielen
-  const reg = games.filter(g => g.game_type === 'REG');
-  const open = reg.filter(g => g.away_score === '' || g.away_score === 'NA').map(g => +g.week);
-  const week = open.length ? Math.min(...open) : Math.max(...reg.map(g => +g.week));
-  const wk = reg.filter(g => +g.week === week).map(g => ({ id: g.game_id, day: g.gameday, time: g.gametime, away: g.away_team, home: g.home_team, as: num(g.away_score), hs: num(g.home_score), stadium: g.stadium, roof: g.roof }));
-  const data = { season: SEASON, week, asof, built: new Date().toISOString(), league: lg, ftnWeek: ftnRows.reduce((m, r) => Math.max(m, +r.week || 0), 0), teams: out, games: wk,
+  // Aktuelle Woche = früheste Woche mit noch nicht gespielten Spielen, seit 22.12.2026 auch in den Playoffs
+  const ROUND = { WC: 'Wild Card Round', DIV: 'Divisional Round', CON: 'Conference Championships', SB: 'Super Bowl' };
+  const all = games.filter(g => (g.game_type === 'REG' || ROUND[g.game_type]) && T[g.away_team] && T[g.home_team]); // ohne Platzhalter wie „TBD“
+  const open = all.filter(g => g.away_score === '' || g.away_score === 'NA').map(g => +g.week);
+  const week = open.length ? Math.min(...open) : Math.max(...all.map(g => +g.week));
+  const wkGames = all.filter(g => +g.week === week), round = (wkGames[0] && ROUND[wkGames[0].game_type]) || null;
+  const wk = wkGames.map(g => ({ id: g.game_id, day: g.gameday, time: g.gametime, away: g.away_team, home: g.home_team, as: num(g.away_score), hs: num(g.home_score), stadium: g.stadium, roof: g.roof }));
+  const data = { season: SEASON, week, round, asof, built: new Date().toISOString(), league: lg, ftnWeek: ftnRows.reduce((m, r) => Math.max(m, +r.week || 0), 0), teams: out, games: wk,
     source: 'nflverse play-by-play + schedules (nflverse), FTN Data via nflverse (CC-BY-SA 4.0)' };
+  // Nur schreiben, wenn sich außer dem Zeitstempel etwas geändert hat (der Job läuft mehrmals am Tag)
+  const core = t => t.replace(/"built":"[^"]*",/, ''), body = JSON.stringify(data);
+  if (fs.existsSync(OUT) && core(fs.readFileSync(OUT, 'utf8')).includes(core(body))) { console.log(`Keine neuen Daten (${round || 'Woche ' + week}, Stand ${asof}).`); return; }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, `// Automatisch erzeugt von sports/nfl/scripts/build-fd-profiles.js — nicht von Hand ändern.\n// Quellen: ${data.source}\nconst FD_NFL = ${JSON.stringify(data)};\nif (typeof module !== 'undefined') module.exports = FD_NFL;\n`);
-  console.log(`FD-Profile ${SEASON}: ${Object.keys(out).length} Teams, Woche ${week} (${wk.length} Spiele), Stand ${asof}, FTN-Plays ${ftnRows.length}`);
+  fs.writeFileSync(OUT, `// Automatisch erzeugt von sports/nfl/scripts/build-fd-profiles.js — nicht von Hand ändern.\n// Quellen: ${data.source}\nconst FD_NFL = ${body};\nif (typeof module !== 'undefined') module.exports = FD_NFL;\n`);
+  console.log(`FD-Profile ${SEASON}: ${Object.keys(out).length} Teams, ${round || 'Woche ' + week} (${wk.length} Spiele), Stand ${asof}, FTN-Plays ${ftnRows.length}`);
 })().catch(e => { console.error(e); process.exit(1); });
