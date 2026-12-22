@@ -7,7 +7,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-22T20:04:23.208Z",
+  "generatedAt": "2026-12-22T20:39:43.041Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1121,7 +1121,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 11,
-          "projPoints": 14.2
+          "projPoints": 14
         },
         {
           "name": "Jonnu Smith",
@@ -1927,7 +1927,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 7.5
+          "projPoints": 7.4
         },
         {
           "name": "Antonio Williams",
@@ -2259,7 +2259,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 7.5
+          "projPoints": 7.4
         },
         {
           "name": "KC Concepcion Jr.",
@@ -2657,7 +2657,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.1,
           "last3AvgPoints": 13.3,
-          "projPoints": 16.5
+          "projPoints": 16.4
         },
         {
           "name": "Sean Tucker",
