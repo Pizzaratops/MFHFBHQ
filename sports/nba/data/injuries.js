@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T21:00:16.225Z",
+  "updated": "2026-12-22T21:25:12.482Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-22"],
@@ -88,7 +88,7 @@ const NBA_INJURIES = {
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Naji Marshall": ["DAL","Day-To-Day","GTD","2026-12-22","Shoulder",0,"2026-12-22"],
-    "Neemias Queta": ["BOS","Day-To-Day","GTD","2026-12-23","Knee",0,"2026-12-21"],
+    "Neemias Queta": ["BOS","Day-To-Day","GTD","2026-12-23","Knee",0,"2026-12-22"],
     "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-23","Hip",0,"2026-12-22"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
