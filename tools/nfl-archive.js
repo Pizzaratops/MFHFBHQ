@@ -123,7 +123,7 @@ MFHFB.nflArchive = (function () {
     }).filter(r => r.g).sort((a, b) => ((b.g >= 26) - (a.g >= 26)) || b.pct - a.pct);
     const yrs = m.years;
     return `
-      <div class="page-sub explain" style="margin-bottom:10px">Alle Hauptrunden-Spiele ${yrs[0]}–${yrs[yrs.length - 1]}${m.liveY ? ` (${m.liveY} läuft)` : ''}, je Manager über alle Teamnamen hinweg. Playoffs separat. Manager mit weniger als zwei Saisons stehen unten. <b>Glück</b> = echte Siege minus erwartete Siege (All-Play: jede Woche gegen alle).</div>
+      <div class="page-sub explain" style="margin-bottom:10px">Alle Hauptrunden-Spiele ${yrs[0]}–${yrs[yrs.length - 1]}${m.liveY ? ` (${m.liveY} läuft)` : ''}, je Manager über alle Teamnamen hinweg. Playoffs separat.${Object.values(m.A.seasons).some(S => S.settings.median) ? ' <b>Nur Head-to-Head, ohne Median-Spiel</b> (Sleeper zählt beides, deshalb weicht die Bilanz von der Tabelle ab).' : ''} Manager mit weniger als zwei Saisons stehen unten. <b>Glück</b> = echte Siege minus erwartete Siege (All-Play: jede Woche gegen alle).</div>
       <div class="table-wrap"><table class="table compact ah-table">
         <thead><tr><th>#</th><th>Manager</th><th class="num" title="Saisons">S</th><th class="num">W-L-T</th><th class="num">Sieg-%</th><th class="num">Ø PF</th><th class="num">Ø PA</th><th class="num" title="All-Play-Siegquote">All-Play</th><th class="num" title="Siege minus erwartete Siege">Glück</th><th class="num" title="Playoff-Teilnahmen">PO</th><th class="num" title="Playoff-Bilanz">PO W-L</th><th class="num" title="Finals">Finals</th><th class="num">🏆</th><th class="num" title="Letzter nach der Hauptrunde">🥄</th></tr></thead>
         <tbody>${rows.map((r, i) => `<tr>

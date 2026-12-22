@@ -114,6 +114,7 @@ async function season(leagueId, players, teamsHub) {
 
   // ---- Matchups, Wochen-Aufstellungen ----
   const wkPts = {}; // pid -> {w: pts} aus Matchups
+  const pickNames = {}; // pick:<jahr>-<runde>-<roster> -> Anzeigename
   const h2h = {}; rosters.forEach(r => { h2h[r.roster_id] = { w: 0, l: 0, t: 0 }; });
   const bracketKind = (w, a, b) => {
     const r = w - pws + 1;
@@ -169,12 +170,19 @@ async function season(leagueId, players, teamsHub) {
     });
     // Transaktionen dieser Woche
     const txs = await getJson(`${API}/league/${leagueId}/transactions/${w}`).catch(() => []);
-    (txs || []).filter(x => x.status === 'complete').forEach(x => {
+    (txs || []).filter(x => x.status === 'complete' && x.type !== 'commissioner').forEach(x => {
       const adds = x.adds || {}, drops = x.drops || {};
       let type, items;
       if (x.type === 'trade') {
         type = 'TRADE_ACCEPT';
         items = Object.entries(adds).map(([pid, to]) => [pid, 'TRADE', drops[pid] || 0, to]);
+        // Picks als eigene Items (Wert 0), damit Pick-Trades mitzählen
+        (x.draft_picks || []).forEach(dp => {
+          const id = `pick:${dp.season}-${dp.round}-${dp.roster_id}`;
+          const via = dp.roster_id !== dp.previous_owner_id ? ` (via ${teamName[dp.roster_id] || dp.roster_id})` : '';
+          pickNames[id] = `${dp.season} ${core.ROUND_LABELS ? (core.ROUND_LABELS[dp.round - 1] || dp.round + '.') : dp.round + '.'}${via}`;
+          items.push([id, 'TRADE', dp.previous_owner_id || 0, dp.owner_id]);
+        });
       } else {
         type = x.type === 'waiver' ? 'WAIVER' : x.type === 'free_agent' ? 'FREEAGENT' : String(x.type || '').toUpperCase();
         items = Object.entries(adds).map(([pid, to]) => [pid, 'ADD', 0, to]).concat(Object.entries(drops).map(([pid, from]) => [pid, 'DROP', from, 0]));
@@ -206,7 +214,9 @@ async function season(leagueId, players, teamsHub) {
   });
 
   // ---- Draft (Hauptdraft der Saison) ----
-  const main = drafts.find(d => d.draft_id === league.draft_id) || drafts[0];
+  // Größter abgeschlossener Draft (DOPE 2026: Startup über 20 Runden statt Rookie Draft)
+  const size = d => ((d.settings || {}).rounds || 0) * ((d.settings || {}).teams || 0);
+  const main = drafts.filter(d => d.status === 'complete').sort((a, b) => size(b) - size(a))[0] || drafts.find(d => d.draft_id === league.draft_id) || drafts[0];
   if (main) {
     const picks = await getJson(`${API}/draft/${main.draft_id}/picks`).catch(() => []);
     S.draft = (picks || []).map(p => [p.pick_no, p.round, p.roster_id, p.player_id, p.is_keeper ? 1 : 0]);
@@ -215,7 +225,7 @@ async function season(leagueId, players, teamsHub) {
 
   // ---- Saisonpunkte: gedraftete + per Trade/Waiver bewegte Spieler ----
   const ids = new Set(S.draft.map(p => p[3]));
-  S.tx.forEach(x => x[4].forEach(i => ids.add(i[0])));
+  S.tx.forEach(x => x[4].forEach(i => { if (!String(i[0]).startsWith('pick:')) ids.add(i[0]); }));
   ids.forEach(pid => {
     const wkly = {};
     for (let w = 1; w <= lastLeg; w++) {
@@ -231,6 +241,7 @@ async function season(leagueId, players, teamsHub) {
   const need = new Set(ids);
   S.events.starts.forEach(e => need.add(e[2])); S.events.benches.forEach(e => { need.add(e[2]); need.add(e[4]); });
   need.forEach(id => { const p = P(id); S.players[id] = [p.name, p.posId, p.team]; });
+  Object.entries(pickNames).forEach(([id, n]) => { S.players[id] = [n, 0, '']; });
 
   console.log(`${y}: Spiele ${S.games.length}, Wochen ${Object.keys(S.weeks).length}, Draft ${S.draft.length}, Tx ${S.tx.length}, live ${S.live}`);
   return { y, S, managers, rosters, prev: league.previous_league_id && league.previous_league_id !== '0' ? league.previous_league_id : null };
