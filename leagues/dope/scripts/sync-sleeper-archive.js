@@ -216,11 +216,15 @@ async function season(leagueId, players, teamsHub) {
   // ---- Draft (Hauptdraft der Saison) ----
   // Größter abgeschlossener Draft (DOPE 2026: Startup über 20 Runden statt Rookie Draft)
   const size = d => ((d.settings || {}).rounds || 0) * ((d.settings || {}).teams || 0);
-  const main = drafts.filter(d => d.status === 'complete').sort((a, b) => size(b) - size(a))[0] || drafts.find(d => d.draft_id === league.draft_id) || drafts[0];
-  if (main) {
-    const picks = await getJson(`${API}/draft/${main.draft_id}/picks`).catch(() => []);
-    S.draft = (picks || []).map(p => [p.pick_no, p.round, p.roster_id, p.player_id, p.is_keeper ? 1 : 0]);
-    S.draftType = main.type || '';
+  drafts.forEach(d => console.log(`  Draft ${d.draft_id}: ${d.type} ${d.status} ${(d.settings || {}).rounds}x${(d.settings || {}).teams} season ${d.season}`));
+  const cands = drafts.filter(d => d.status === 'complete').sort((a, b) => size(b) - size(a));
+  for (const d of cands) {
+    const picks = await getJson(`${API}/draft/${d.draft_id}/picks`).catch(() => []);
+    console.log(`  Draft ${d.draft_id}: ${(picks || []).length} Picks`);
+    if (!(picks || []).length) continue;
+    S.draft = picks.map(p => [p.pick_no, p.round, p.roster_id, p.player_id, p.is_keeper ? 1 : 0]);
+    S.draftType = d.type || '';
+    break;
   }
 
   // ---- Saisonpunkte: gedraftete + per Trade/Waiver bewegte Spieler ----
