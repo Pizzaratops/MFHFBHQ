@@ -1,5 +1,11 @@
-import fs from 'fs'; import zlib from 'zlib'; import { createRequire } from 'module'; const require = createRequire(import.meta.url);
-const D = '_probe/audit/', log = []; const sf = require('../../leagues/dope/scripts/lib/sleeper-fetch.js');
-const raw = await sf.fetchRaw({ leagueId: '1312799736218017792', withStats: true, log: m => log.push(m), loadPlayers: async () => sf.slimPlayers(await sf.getJson(`${sf.API}/players/nfl`)) });
-fs.writeFileSync(D + 'raw.json.gz', zlib.gzipSync(JSON.stringify(raw), { level: 9 })); log.push('raw ' + Math.round(fs.statSync(D + 'raw.json.gz').size / 1024) + ' KB', JSON.stringify(raw.winnersBracket.slice(0, 6)));
+import fs from 'fs';
+const D = '_probe/audit/', log = []; const ck = { accept: 'application/json', Cookie: `espn_s2=${process.env.ESPN_S2}; SWID=${process.env.SWID}` };
+const B = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/91260355`;
+const d = await (await fetch(B + '?view=mDraftDetail&view=mSettings&view=mTeam&view=mRoster', { headers: ck })).json();
+const ids = d.draftDetail.picks.map(p => p.playerId);
+const k = await fetch(B + '?view=kona_player_info', { headers: { ...ck, 'x-fantasy-filter': JSON.stringify({ players: { filterIds: { value: ids }, limit: 400 } }) } }); const kj = await k.json();
+log.push('filterIds HTTP ' + k.status + ' Spieler ' + (kj.players || []).length + ' von ' + new Set(ids).size);
+const pl = Object.fromEntries((kj.players || []).map(x => [x.id, [x.player.fullName, x.player.defaultPositionId, x.player.proTeamId]]));
+fs.writeFileSync(D + 'draft26.json', JSON.stringify({ detail: d.draftDetail, draftSettings: d.settings.draftSettings, rosterSettings: d.settings.rosterSettings, teams: d.teams.map(t => ({ id: t.id, name: t.name, ds: t.draftStrategy })), players: pl }));
+log.push(JSON.stringify(d.teams.map(t => [t.id, t.draftStrategy])).slice(0, 1500));
 fs.writeFileSync(D + 'log2.txt', log.join('\n')); console.log(log.join('\n'));
