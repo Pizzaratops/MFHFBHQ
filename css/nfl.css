@@ -448,9 +448,7 @@ td.rank small.up, td.rank small.down { font-size: 10px; font-weight: 800; margin
 .ro-pick.via { background: var(--surface2); border-color: var(--border); }
 .ro-pick small { font-weight: 600; color: var(--muted); }
 .ro-gone { font-size: 12px; }
-@media (max-width: 600px) { .table.roster th.val-col, .table.roster td.val-col { width: 52px; } .table.roster th:nth-child(4), .table.roster td:nth-child(4) { width: 50px; } }
 @media (max-width: 600px) {
-  .table.roster .nfl-col { display: none; }
   .stat-row.ro-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .stat-row.ro-stats .stat:first-child { grid-column: auto; }
   .ro-stats .stat { padding: 8px 10px; }

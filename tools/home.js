@@ -27,6 +27,10 @@ function countdownTargets(data, league) {
   if (d.date) out.push({ label: `📋 Draft Day${d.season ? ' ' + d.season : ''}`, at: new Date(d.date) });
   const MA = data.MATCHUP_ADVANTAGE;
   if (MA && MA.schedule) {
+    // Playoff-Start = erster Kickoff der Playoff-Woche (nur solange er in der laufenden Saison bevorsteht)
+    const po = league && MFHFB.playoffs ? MFHFB.playoffs.poOf(league, data) : {};
+    const first = ((po.weekStart && MA.schedule[po.weekStart]) || []).filter(g => g.day).map(g => easternToDate(g.day, g.time)).sort((a, b) => a - b)[0];
+    if (first) out.push({ label: `🏆 Playoffs (Woche ${po.weekStart})`, at: first });
     const next = Object.keys(MA.schedule).map(Number).sort((a, b) => a - b)
       .flatMap(w => MA.schedule[w].filter(g => g.homeScore == null && g.day).map(g => ({ w, g, at: easternToDate(g.day, g.time) })))
       .filter(x => x.at > new Date()).sort((a, b) => a.at - b.at)[0];
@@ -70,10 +74,11 @@ MFHFB.ui.mountCountdowns = root => {
 //  Countdowns · ⚔️ Matchups der aktuellen Woche (+ Vorschau nächste Woche) ·
 //  👑 Royal Rumble (ein Team gegen die ganze Liga je Woche, mit Positions-
 //  Punkten, wo vorhanden) · 📈 Ranking (Tabelle / All-Play / Totals, sortierbar) ·
-//  rechts 🏅 beste Spieler (Saison / letzte Woche / letzte 3, alle oder Waiver,
-//  nach Position).
+//  rechts 🏅 beste Spieler (Saison / letzte Woche / letzte 3 / Projektion der
+//  kommenden Woche, alle oder Waiver, nach Position).
+//  Vorschau seit 22.12.2026 mit Projektion und Playoff-Runde (weekGames).
 //  Daten: WEEKLY_SCORES, SCHEDULE, ROSTERS_LIVE, PLAYER_SEASON_STATS,
-//  POSITION_POINTS (nur DOPE).
+//  PLAYER_PROJECTIONS, POSITION_POINTS (nur DOPE).
 // ============================================================
 const NQ_POS = [['qbPts', 'QB'], ['rbPts', 'RB'], ['wrPts', 'WR'], ['tePts', 'TE'], ['kPts', 'K'], ['defPts', 'DEF']];
 const nqKey = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[.'’]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
@@ -82,11 +87,17 @@ function nqState(ctx) { return { rr: ctx.league.myTeam || null, rrWeek: null, ra
 function nqMatchups(ctx, team, weekly, season, last) {
   const { ui, href, data } = ctx, e = ui.esc;
   const games = ui.pairs((weekly[season] || {})[last]);
-  const next = data.SCHEDULE && data.SCHEDULE[season] && data.SCHEDULE[season][last + 1];
+  const next = data.SCHEDULE ? MFHFB.playoffs.weekGames(ctx.league, data, season, last + 1) : [];
+  const eng = next.length && data.PLAYER_PROJECTIONS ? MFHFB.nflMatchupEngine.create({ projections: data.PLAYER_PROJECTIONS, stats: data.PLAYER_SEASON_STATS, rosters: data.ROSTERS_LIVE, slots: ctx.league.lineupSlots || (data.LEAGUE_INFO && data.LEAGUE_INFO.rosterPositions) || null }) : null;
+  const preview = m => {
+    const h = team(m.home), a = team(m.away), P = t => (eng ? eng.teamWeekProjection(t, 'mix', 'current', last + 1).mean : null), hp = P(h), ap = P(a);
+    return `<a class="qk-m" href="${href('matchups', last + 1, m.home, m.away)}"><span class="qk-mt${hp > ap ? ' lead' : ''}">${e(h.emoji || '')} ${e(h.name)}</span>
+      <span class="qk-ms muted">${eng ? `<b>${ui.num(hp)} – ${ui.num(ap)}</b>` : '–'}${m.label ? `<small>🏆 ${e(m.label)}</small>` : ''}</span><span class="qk-mt r${ap > hp ? ' lead' : ''}">${e(a.name)} ${e(a.emoji || '')}</span></a>`;
+  };
   const card = g => { const a = team(g.a), b = team(g.b); return `<a class="qk-m" href="${href('matchups', last)}">
       <span class="qk-mt${g.ap > g.bp ? ' lead' : ''}">${e(a.emoji || '')} ${e(a.name)}</span><span class="qk-ms"><b>${ui.num(g.ap)} – ${ui.num(g.bp)}</b></span><span class="qk-mt r${g.bp > g.ap ? ' lead' : ''}">${e(b.name)} ${e(b.emoji || '')}</span></a>`; };
   return `<section class="qk-sec"><div class="qk-head"><h2>⚔️ Woche ${last}</h2><a class="small" href="${href('matchups', last)}">Details →</a></div><div class="qk-matchups">${games.map(card).join('')}</div>
-    ${next && next.length ? `<div class="qk-head" style="margin-top:12px"><h2>🔜 Woche ${last + 1}</h2></div><div class="qk-matchups">${next.map(m => { const a = team(m.away), h = team(m.home); return `<div class="qk-m"><span class="qk-mt">${e(a.emoji || '')} ${e(a.name)}</span><span class="qk-ms muted">@</span><span class="qk-mt r">${e(h.name)} ${e(h.emoji || '')}</span></div>`; }).join('')}</div>` : ''}</section>`;
+    ${next.length ? `<div class="qk-head" style="margin-top:12px"><h2>${eng ? ui.tip(`🔜 Woche ${last + 1}`, 'Projektion der aktuellen Aufstellungen: Mittel aus Sleeper und ESPN, gemischt mit der Erwartung pro Spiel. Wer ausfällt, zählt 0. Alle 2 Stunden neu.') : `🔜 Woche ${last + 1}`}</h2><a class="small" href="${href('matchups', last + 1)}">Details →</a></div><div class="qk-matchups">${next.map(preview).join('')}</div>` : ''}</section>`;
 }
 
 function nqRumble(ctx, team, weekly, season, weeks, st) {
@@ -158,20 +169,23 @@ function nqRanking(ctx, team, weekly, season, weeks, st) {
 function nqBest(ctx, weeks, st) {
   const { ui, data, href } = ctx, e = ui.esc;
   const S = data.PLAYER_SEASON_STATS;
+  const PR = MFHFB.nflMatchupEngine.projections(data.PLAYER_PROJECTIONS);
+  if (st.best === 'proj' && !PR.week) st = { ...st, best: 'season' };
   const owner = new Map(); Object.entries(data.ROSTERS_LIVE || {}).forEach(([tid, list]) => (list || []).forEach(p => owner.set(nqKey(p.name), tid)));
   const team = ui.teamIndex(data.LEAGUE_TEAMS);
-  const ctrl = `<div class="qk-bctl"><div class="seg" role="group">${[['season', 'Saison Ø'], ['last', 'Letzte Woche'], ['last3', 'Letzte 3']].map(([k, l]) => `<button type="button" class="seg-btn${st.best === k ? ' active' : ''}" data-nqbest="${k}">${l}</button>`).join('')}</div>
+  const ctrl = `<div class="qk-bctl"><div class="seg" role="group">${[['season', 'Saison Ø'], ['last', 'Letzte Woche'], ['last3', 'Letzte 3']].concat(PR.week ? [['proj', `Proj. W${PR.week}`]] : []).map(([k, l]) => `<button type="button" class="seg-btn${st.best === k ? ' active' : ''}" data-nqbest="${k}">${l}</button>`).join('')}</div>
     <div class="seg" role="group">${[['all', 'Alle'], ['free', 'Waiver']].map(([k, l]) => `<button type="button" class="seg-btn${st.bestOwn === k ? ' active' : ''}" data-nqown="${k}">${l}</button>`).join('')}</div>
     <div class="seg" role="group">${['', 'QB', 'RB', 'WR', 'TE'].map(p => `<button type="button" class="seg-btn${st.pos === p ? ' active' : ''}" data-nqpos="${p}">${p || 'Alle'}</button>`).join('')}</div></div>`;
   if (!S || !S.players || !S.players.length) return `<aside class="qk-best-col"><h2>🏅 Beste Spieler</h2>${ctrl}<div class="card qk-empty">Noch keine Spielerpunkte.</div></aside>`;
   const lastW = Math.max(...S.players.flatMap(p => Object.keys(p.weeklyPoints || {}).map(Number)));
   const val = p => { const wp = p.weeklyPoints || {}; if (st.best === 'last') return wp[lastW] != null ? wp[lastW] : null; if (st.best === 'last3') { const v = [lastW, lastW - 1, lastW - 2].map(w => wp[w]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; } return p.avgPoints; };
-  const list = S.players.filter(p => (!st.pos || p.pos === st.pos) && (st.bestOwn !== 'free' || !owner.has(nqKey(p.name))) && (st.best !== 'season' || p.gamesPlayed >= 2)).map(p => ({ p, v: val(p) })).filter(x => x.v != null).sort((a, b) => b.v - a.v).slice(0, 60);
+  const list = st.best === 'proj' ? PR.list.filter(p => (!st.pos || p.pos === st.pos) && (st.bestOwn !== 'free' || !owner.has(nqKey(p.name)))).map(p => ({ p, v: PR.inWeek(p, PR.week) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 60)
+    : S.players.filter(p => (!st.pos || p.pos === st.pos) && (st.bestOwn !== 'free' || !owner.has(nqKey(p.name))) && (st.best !== 'season' || p.gamesPlayed >= 2)).map(p => ({ p, v: val(p) })).filter(x => x.v != null).sort((a, b) => b.v - a.v).slice(0, 60);
   return `<aside class="qk-best-col"><h2>🏅 Beste Spieler</h2>${ctrl}
-    <p class="small muted">${st.best === 'last' ? 'Woche ' + lastW : st.best === 'last3' ? 'Ø Wochen ' + (lastW - 2) + '–' + lastW : 'Ø pro Spiel, Saison'} · Punkte mit eurem Scoring</p>
-    <ol class="qk-best">${list.map((x, i) => { const tid = owner.get(nqKey(x.p.name)); const t = tid ? team(tid) : null; return `<li><span class="qk-rk">${i + 1}</span><span class="qk-pn"><b>${e(x.p.name)}</b><small>${e(x.p.pos)} · ${e(x.p.team || '')} · ${x.p.gamesPlayed} Sp.</small></span>
+    <p class="small muted">${st.best === 'proj' ? `Projektion für Woche ${PR.week}` : st.best === 'last' ? 'Woche ' + lastW : st.best === 'last3' ? 'Ø Wochen ' + (lastW - 2) + '–' + lastW : 'Ø pro Spiel, Saison'} · Punkte mit eurem Scoring</p>
+    <ol class="qk-best">${list.map((x, i) => { const tid = owner.get(nqKey(x.p.name)); const t = tid ? team(tid) : null; return `<li><span class="qk-rk">${i + 1}</span><span class="qk-pn"><b>${e(x.p.name)}</b><small>${e(x.p.pos)} · ${e(x.p.team || '')}${x.p.gamesPlayed ? ` · ${x.p.gamesPlayed} Sp.` : ''}</small></span>
       ${t ? `<span class="pi-own" title="${e(t.name)}">${e(t.emoji || '')}</span>` : '<span class="nba-tag fa">frei</span>'}<span class="qk-sc up">${ui.num(x.v)}</span></li>`; }).join('')}</ol>
-    <a class="small" href="${href('players')}">Alle Spieler →</a></aside>`;
+    <a class="small" href="${st.best === 'proj' ? href('players', 'proj') : href('players')}">Alle Spieler →</a></aside>`;
 }
 
 MFHFB.pages.register({
@@ -180,7 +194,7 @@ MFHFB.pages.register({
   label: 'Übersicht',
   icon: '🏠',
   applies: { scoring: ['points'] },
-  data: ['teams', 'weekly-scores', '?draft', '?sport:matchup-advantage', '?rosters-live', '?player-stats', '?position-points', '?schedule', '?max-pf', '?league-info'],
+  data: ['teams', 'weekly-scores', '?draft', '?sport:matchup-advantage', '?rosters-live', '?player-stats', '?position-points', '?schedule', '?max-pf', '?league-info', '?projections', '?playoff-scores'],
   mount(root, ctx) {
     const els = [...root.querySelectorAll('[data-cd]')];
     if (els.length) {

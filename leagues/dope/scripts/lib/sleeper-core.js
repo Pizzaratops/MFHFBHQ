@@ -173,6 +173,29 @@
     return Object.keys(byId).sort((a, b) => a - b).map(k => byId[k]).filter(p => p.length === 2);
   }
 
+  // Paarungen einer Playoff-Woche. Sleeper trägt matchup_id und Sieger erst ein, wenn die Vorwoche
+  // abgeschlossen ist (Dienstag/Mittwoch). Bis dahin: Turnierbaum + Punkte der Vorrunde, bei
+  // Gleichstand das besser gesetzte Team. Nur der Baum der Playoff-Teams, die Paarungen der
+  // übrigen kommen mit der matchup_id.
+  function playoffPairs(raw, week, regularWeeks) {
+    const rank = {}; // Tabelle der Hauptrunde: Siege, dann Punkte
+    (raw.rosters || []).slice().sort((a, b) => (b.settings.wins - a.settings.wins) || ((b.settings.fpts || 0) + (b.settings.fpts_decimal || 0) / 100) - ((a.settings.fpts || 0) + (a.settings.fpts_decimal || 0) / 100))
+      .forEach((r, i) => { rank[r.roster_id] = i; });
+    const last = lastCompletedWeek(raw), done = {}, out = [];
+    (raw.winnersBracket || []).slice().sort((a, b) => a.r - b.r || a.m - b.m).forEach(g => {
+      const side = (t, from) => t || (from && (done[from.w || from.l] || {})[from.w ? 'w' : 'l']) || null;
+      const a = side(g.t1, g.t1_from), b = side(g.t2, g.t2_from), w = regularWeeks + g.r;
+      if (!a || !b) return;
+      if (w === week) out.push([a, b]);
+      if (g.w && g.l) { done[g.m] = { w: g.w, l: g.l }; return; }
+      const list = (raw.matchupsByWeek || {})[w] || [], pts = id => { const m = list.find(x => x.roster_id === id); return m ? m.points : null; };
+      if (w > last || pts(a) == null || pts(b) == null) return;
+      const aWins = pts(a) !== pts(b) ? pts(a) > pts(b) : rank[a] < rank[b];
+      done[g.m] = aWins ? { w: a, l: b } : { w: b, l: a };
+    });
+    return out;
+  }
+
   function buildScoresAndSchedule(raw, teams, season, canon) {
     const byRoster = {};
     teams.forEach(t => { byRoster[t.rosterId] = t.id; });
@@ -185,9 +208,12 @@
     Object.keys(raw.matchupsByWeek || {}).map(Number).sort((a, b) => a - b).forEach(week => {
       const list = raw.matchupsByWeek[week] || [];
       const pairs = pairMatchups(list);
-      if (week <= regularWeeks && pairs.length) {
-        schedule[week] = pairs.map(([a, b]) => ({ home: byRoster[a.roster_id], away: byRoster[b.roster_id] }));
+      const planned = pairs.map(([a, b]) => [a.roster_id, b.roster_id]);
+      if (week > regularWeeks) {
+        const has = new Set(planned.flat());
+        playoffPairs(raw, week, regularWeeks).forEach(p => { if (!has.has(p[0]) && !has.has(p[1])) planned.push(p); });
       }
+      if (planned.length) schedule[week] = planned.map(([a, b]) => ({ home: byRoster[a], away: byRoster[b] }));
       if (week > lastWeek) return;
 
       const pts = list.map(m => m.points || 0).sort((a, b) => a - b);
@@ -367,7 +393,7 @@
     return trades;
   }
 
-  // ---------------- Player Stats / Projections ----------------
+  // ---------------- Player Stats ----------------
   function buildPlayerStats(raw, season, lastWeek, canon) {
     const scoring = raw.league.scoring_settings || {};
     const byPlayer = {};
@@ -375,7 +401,9 @@
       if (week > lastWeek) return;
       (raw.statsByWeek[week] || []).forEach(row => {
         const st = row.stats || {};
-        if (!st.gp && !st.gms_active && !st.off_snp && row.player && row.player.position !== 'DEF') return;
+        // Nur echte Einsätze zählen als Spiel. gms_active steht auch bei Verletzten auf 1
+        // (bis 22.12.2026 mitgezählt: Puka Nacua 12 statt 7 Spiele, Ø 14,5 statt 24,8).
+        if (!st.gp && !st.off_snp && row.player && row.player.position !== 'DEF') return;
         const d = describePlayer(row.player_id, row.player, canon);
         if (d.pos === '?') return;
         const pts = round1(scorePoints(st, scoring));
@@ -389,20 +417,6 @@
       const total = vals.reduce((a, b) => a + b, 0);
       return { ...p, gamesPlayed: vals.length, totalPoints: round1(total), avgPoints: vals.length ? round1(total / vals.length) : 0 };
     }).filter(p => p.gamesPlayed > 0).sort((a, b) => b.totalPoints - a.totalPoints);
-    return { season: Number(season), updated: new Date().toISOString(), players };
-  }
-
-  function buildProjections(raw, season, canon) {
-    const scoring = raw.league.scoring_settings || {};
-    const seen = new Set();
-    const players = (raw.seasonProjections || []).map(row => {
-      const d = describePlayer(row.player_id, row.player, canon);
-      if (d.pos === '?' || seen.has(d.name)) return null;
-      seen.add(d.name);
-      const pts = round1(scorePoints(row.stats, scoring));
-      if (!(pts > 0)) return null;
-      return { name: d.name, team: d.nfl, pos: d.pos, projectedPoints: pts };
-    }).filter(Boolean).sort((a, b) => b.projectedPoints - a.projectedPoints);
     return { season: Number(season), updated: new Date().toISOString(), players };
   }
 
@@ -451,13 +465,12 @@
       leagueInfo: buildLeagueInfo(raw, sc.lastWeek),
     };
     if (raw.statsByWeek) out.playerStats = buildPlayerStats(raw, season, sc.lastWeek, canon);
-    if (raw.seasonProjections) out.projections = buildProjections(raw, season, canon);
     return out;
   }
 
   const api = {
     buildAll, buildTeams, buildRosters, buildScoresAndSchedule, buildDraft, buildFuturePicks,
-    buildTrades, buildPlayerStats, buildProjections, buildLeagueInfo,
+    buildTrades, buildPlayerStats, buildLeagueInfo,
     describePlayer, scorePoints, nameKey, slugify, ROUND_LABELS,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

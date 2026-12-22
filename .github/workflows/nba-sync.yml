@@ -176,7 +176,6 @@ jobs:
           if [ "$BD" = 1 ] && bh 11; then go tthq-hashtag.yml; fi
           if [ "$BD" = 2 ] && bh 07; then go nfl-sync.yml; fi            # Dienstag früh nach Monday Night
           if [ "$BD" = 2 ] && bh 08; then go nfl-trade-values.yml; fi
-          if [ "$BD" = 3 ] && bh 10; then go bwp-snapshot.yml; go dope-snapshot.yml; fi
           if { [ "$BD" = 1 ] || [ "$BD" = 2 ] || [ "$BD" = 5 ]; } && bh 09; then go nfl32.yml; fi
 
   gate:

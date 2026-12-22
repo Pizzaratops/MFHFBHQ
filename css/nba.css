@@ -1303,6 +1303,9 @@ tr.cbb-cut td { border-bottom: 2px dashed var(--league-accent); }
 .qk-mt.r { border-left: 0; border-right: 4px solid var(--tc); padding: 0 7px 0 0; text-align: right; }
 .qk-mt.lead { color: #2e9d62; }
 .qk-ms b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.qk-ms { text-align: center; }
+.qk-ms.muted b { font-size: 15px; }
+.qk-ms small { display: block; font-size: 11px; white-space: nowrap; }
 .qk-rr td, .qk-rr th, .qk-tot td, .qk-tot th { white-space: nowrap; }
 .qk-c small { display: block; font-size: 10px; opacity: .75; }
 .qk-c.win { background: rgba(46,157,98,.28); } .qk-c.loss { background: rgba(217,83,79,.28); }

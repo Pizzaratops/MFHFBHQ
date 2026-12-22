@@ -44,7 +44,7 @@ function loadModuleSandbox(files) {
 
 function loadConfig() {
   const sandbox = loadModuleSandbox([path.join(ROOT, 'js', 'espn-sync.js')]);
-  return { ESPN_LEAGUE_ID: sandbox.ESPN_LEAGUE_ID, ESPN_SEASON: sandbox.ESPN_SEASON };
+  return { ESPN_LEAGUE_ID: sandbox.ESPN_LEAGUE_ID, ESPN_SEASON: sandbox.ESPN_SEASON, ids: sandbox.ESPN_TO_TEAM_ID_OVERRIDE || {} };
 }
 
 function httpsGetJson(url, headers) {
@@ -93,14 +93,13 @@ async function main() {
   const data = await httpsGetJson(url, headers);
   const schedule = data.schedule || [];
 
-  // ESPN-Team-ID -> unsere Team-ID (data/teams.js), gleicher Namensabgleich
-  // wie in scripts/sync-espn-rosters.js.
+  // ESPN-Team-ID -> unsere Team-ID (fest in js/espn-sync.js, sonst per Name)
   const byNormName = {};
   leagueTeams.forEach(t => { byNormName[normalizeName(t.name)] = t.id; });
   const espnIdToOurId = {};
   (data.teams || []).forEach(et => {
     const espnName = (et.name || `${et.location || ''} ${et.nickname || ''}`).trim();
-    const ourId = byNormName[normalizeName(espnName)];
+    const ourId = cfg.ids[et.id] || byNormName[normalizeName(espnName)];
     if (ourId) espnIdToOurId[et.id] = ourId;
   });
 

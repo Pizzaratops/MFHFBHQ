@@ -2,7 +2,7 @@
 //  POSITION_POINTS — Starter-Punkte nach echter Position
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-sleeper.js (GitHub Action
-//  ".github/workflows/sync-sleeper.yml"). Nicht von Hand editieren --
+//  ".github/workflows/dope-sync.yml"). Nicht von Hand editieren --
 //  Aenderungen werden beim naechsten Sync ueberschrieben.
 //  POSITION_POINTS[season][week][teamId] = { qbPts, rbPts, wrPts, tePts, kPts, defPts }
 //  Quelle fuer scripts/sync-fantasy-position-score.js.

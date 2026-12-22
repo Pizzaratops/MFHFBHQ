@@ -2,7 +2,7 @@
 //  LEAGUE_INFO — Liga-Settings aus Sleeper
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-sleeper.js (GitHub Action
-//  ".github/workflows/sync-sleeper.yml"). Nicht von Hand editieren --
+//  ".github/workflows/dope-sync.yml"). Nicht von Hand editieren --
 //  Aenderungen werden beim naechsten Sync ueberschrieben.
 // ============================================================
 
@@ -105,5 +105,5 @@ const LEAGUE_INFO = {
  "nflWeek": 16,
  "lastScoredWeek": 15,
  "previousLeagueId": null,
- "syncedAt": "2026-12-22T20:04:45.553Z"
+ "syncedAt": "2026-12-22T20:29:30.221Z"
 };

@@ -13,8 +13,9 @@
 //  Karten-Design, ohne Tier-Labels.)
 //
 //  Umschalter (pro Liga gemerkt):
-//   - Saison:  Wert = Saisonprojektion mit Liga-Scoring (PLAYER_PROJECTIONS,
-//              ESPN bzw. Sleeper) — wer ist JETZT stark?
+//   - Saison:  Wert = Erwartung pro Spiel ab jetzt mit Liga-Scoring
+//              (PLAYER_PROJECTIONS.live, alle 2 Stunden neu; wer für den Rest der
+//              Saison ausfällt, zählt 0) — wer ist JETZT stark?
 //   - Dynasty: Wert = Trade-Wert (TRADE_VALUES, Mix aus mehreren Quellen,
 //              wöchentlich) + Picks (PICK_VALUES) — wer ist langfristig stark?
 //
@@ -48,7 +49,8 @@
   function valueMaps(data) {
     const dyn = new Map(), age = new Map(), season = new Map();
     (data.TRADE_VALUES || []).forEach(p => { dyn.set(normKey(p.name), p.avg || 0); if (p.age) age.set(normKey(p.name), p.age); });
-    ((data.PLAYER_PROJECTIONS && data.PLAYER_PROJECTIONS.players) || []).forEach(p => season.set(normKey(p.name), p.projectedPoints || 0));
+    const PR = MFHFB.nflMatchupEngine.projections(data.PLAYER_PROJECTIONS);
+    PR.list.forEach(p => season.set(normKey(p.name), PR.rest(p) || 0));
     return { dyn, age, season };
   }
 
@@ -122,7 +124,7 @@
 
   // Farbe je Rang: grün (1) → gelb → rot (N)
   const hueOf = (r, N) => Math.round(120 * (1 - (N > 1 ? (r - 1) / (N - 1) : 0)));
-  const fmt = v => Math.round(v).toLocaleString('de-DE');
+  const fmt = v => (v < 100 ? v.toFixed(1).replace('.', ',') : Math.round(v).toLocaleString('de-DE')); // Punkte pro Spiel bzw. Trade-Wert
 
   // Needs = unteres Drittel; Stärken = obere Hälfte
   const needsOf = (R, N, id) => POS.filter(P => R[P].get(id) > N - Math.ceil(N / 3)).sort((a, b) => R[b].get(id) - R[a].get(id));
@@ -196,7 +198,7 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">🩺 Kader-Check</h1>
-        <div class="page-sub">Wo steht jedes Team — und welche Positionen fehlen?<span class="explain"> ${dyn ? 'Dynasty: Trade-Werte (Quellen-Mix, siehe Trade Analyzer); Overall = alle Spieler + Picks zur Hälfte.' : 'Saison: Projektion mit dem Liga-Scoring.'} Balken = Positionsstärke im Vergleich zum Ligabesten, Zahl = Rang. Starter voll, FLEX-Kandidaten halb, Tiefe wenig; K/DST zählen nicht. Needs = Position im unteren Drittel.</span></div>
+        <div class="page-sub">Wo steht jedes Team — und welche Positionen fehlen?<span class="explain"> ${dyn ? 'Dynasty: Trade-Werte (Quellen-Mix, siehe Trade Analyzer); Overall = alle Spieler + Picks zur Hälfte.' : 'Saison: Erwartung pro Spiel ab jetzt mit eurem Scoring. Wer für den Rest der Saison ausfällt, zählt 0.'} Balken = Positionsstärke im Vergleich zum Ligabesten, Zahl = Rang. Starter voll, FLEX-Kandidaten halb, Tiefe wenig; K/DST zählen nicht. Needs = Position im unteren Drittel.</span></div>
       </div>
       <div class="controls kc-controls">
         <div class="seg" role="group" aria-label="Bewertung">
@@ -236,7 +238,7 @@
       </div>`).join('') : '<p class="muted small">Keine klare Lücke, die ein anderes Team füllen könnte.</p>';
     return `<div class="dna-modal-box kc-box">
       <div class="dna-modal-head">
-        <div><div class="kc-box-t">${e(t.emoji || '🏈')} ${e(t.name)}</div><div class="muted small">${e(t.owner || '')}${x.pct == null ? '' : ' · ' + ctx.ui.record(x.rec)} · ${dyn ? 'Dynasty-Werte' : 'Saisonprojektion'} · ★ = in der besten Aufstellung</div></div>
+        <div><div class="kc-box-t">${e(t.emoji || '🏈')} ${e(t.name)}</div><div class="muted small">${e(t.owner || '')}${x.pct == null ? '' : ' · ' + ctx.ui.record(x.rec)} · ${dyn ? 'Dynasty-Werte' : 'Punkte pro Spiel'} · ★ = in der besten Aufstellung</div></div>
         <button type="button" class="dna-modal-x" data-kcclose aria-label="Schließen">✕</button>
       </div>
       <h3 class="kc-box-sub first">🤝 Passende Trade-Partner</h3>

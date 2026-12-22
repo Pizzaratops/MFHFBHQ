@@ -6,7 +6,7 @@
 //
 //  Oeffentliche API, kein Login noetig:
 //   https://api.sleeper.app/v1/...      (dokumentiert)
-//   https://api.sleeper.com/stats|projections/...  (undokumentiert, aber
+//   https://api.sleeper.com/stats/...  (undokumentiert, aber
 //     genau das, was die Sleeper-App selbst nutzt -- kann sich aendern)
 // ============================================================
 
@@ -33,7 +33,7 @@
 
   function posQuery() { return POSITIONS.map(p => `position[]=${p}`).join('&'); }
 
-  // opts: { leagueId, loadPlayers: async () => playersMap, withStats, withProjections, log }
+  // opts: { leagueId, loadPlayers: async () => playersMap, withStats, log }
   async function fetchRaw(opts) {
     const log = opts.log || (() => {});
     const L = opts.leagueId;
@@ -55,6 +55,8 @@
     const matchupsByWeek = {};
     weeks.forEach((w, i) => { if ((matchupLists[i] || []).length) matchupsByWeek[w] = matchupLists[i]; });
 
+    const [winnersBracket, losersBracket] = await Promise.all(['winners_bracket', 'losers_bracket'].map(b => getJson(`${API}/league/${L}/${b}`).catch(() => [])));
+
     const txLists = await Promise.all([0, ...weeks].map(w => getJson(`${API}/league/${L}/transactions/${w}`).catch(() => [])));
     const transactions = [].concat(...txLists);
 
@@ -72,7 +74,7 @@
 
     const players = opts.loadPlayers ? await opts.loadPlayers() : {};
 
-    const raw = { state, league, users, rosters, tradedPicks, drafts, draftPicks, matchupsByWeek, transactions, players };
+    const raw = { state, league, users, rosters, tradedPicks, drafts, draftPicks, matchupsByWeek, winnersBracket, losersBracket, transactions, players };
 
     if (opts.withStats) {
       const last = (league.settings && league.settings.last_scored_leg) || 0;
@@ -80,9 +82,6 @@
       for (let w = 1; w <= last; w++) {
         raw.statsByWeek[w] = await getJson(`${API2}/stats/nfl/${season}/${w}?season_type=regular&${posQuery()}`).catch(e => { log(`⚠️ Stats Woche ${w}: ${e.message}`); return []; });
       }
-    }
-    if (opts.withProjections) {
-      raw.seasonProjections = await getJson(`${API2}/projections/nfl/${season}?season_type=regular&${posQuery()}&order_by=pts_ppr`).catch(e => { log(`⚠️ Projections: ${e.message}`); return []; });
     }
     return raw;
   }

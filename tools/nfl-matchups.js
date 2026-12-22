@@ -8,6 +8,9 @@
 //  - Gespielte Wochen: Ergebnisse (+ Median-Ergebnis bei Ligen mit
 //    Median-Spiel). Noch offene Wochen: Win% aus der Matchup-Engine
 //    (sports/nfl/matchup-engine.js) mit Lineup- und Datenmodus-Umschalter.
+//    Basis sind die Wochenprojektionen (Sleeper + ESPN, alle 2 Stunden neu).
+//  - Playoffs: Paarungen und Rundennamen aus dem Turnierbaum
+//    (MFHFB.playoffs.weekGames), dazu die übrigen Spiele der Plattform.
 //  - Snapshots: Vorab-Projektion je Team und Woche, damit nach dem Spiel
 //    "Proj. vs. Ist" verglichen werden kann. Priorität wie bisher:
 //    manuell gesichert > Server (MATCHUP_SNAPSHOTS, GitHub Action) >
@@ -21,7 +24,7 @@
 (function () {
   const MODES = [['proj', 'Projektionen'], ['hist', 'Historisch'], ['mix', 'Mix']];
   const LINEUPS = [['current', 'Aktuelles Lineup'], ['optimal', 'Optimal-Lineup']];
-  const MODE_LONG = { proj: 'reine Projektionen', hist: 'historische Wochenwerte', mix: 'Mix (lernt über die Saison dazu)' };
+  const MODE_LONG = { proj: 'Projektion genau dieser Woche, Mittel aus Sleeper und ESPN', hist: 'Schnitt der bisherigen Spiele', mix: '70 % Projektion dieser Woche, 30 % Erwartung pro Spiel ab jetzt' };
   const engines = new WeakMap();
 
   function engineFor(ctx) {
@@ -92,7 +95,7 @@
         const hs = snaps.load(week, m.home), as = snaps.load(week, m.away);
         [hs, as].forEach(s => (s ? s.starters : []).forEach(p => {
           if (!p.name || p.mean == null) return;
-          const act = eng.actualWeekPoints(p.name, week);
+          const act = eng.actualWeekPoints(p.name, week, p.pos);
           if (act != null) errs.push(Math.abs(act - p.mean));
         }));
         if (hs && as && scores[m.home] != null && scores[m.away] != null) {
@@ -105,10 +108,16 @@
     return { calls, hits, pct: calls ? Math.round(hits / calls * 100) : null, err: errs.length ? errs.reduce((a, b) => a + b, 0) / errs.length : null, players: errs.length };
   }
 
+  const gamesOf = (ctx, season, week) => MFHFB.playoffs.weekGames(ctx.league, ctx.data, season, week);
+
   function seasonInfo(ctx) {
     const sched = ctx.data.SCHEDULE || {};
     const season = Object.keys(sched).sort().pop() || ctx.ui.seasonWeeks(ctx.data.WEEKLY_SCORES).season;
-    const weeks = season ? Object.keys(sched[season] || {}).map(Number).sort((a, b) => a - b) : [];
+    const known = season ? Object.keys(sched[season] || {}).map(Number) : [];
+    // Playoff-Runden auch dann zeigen, wenn die Plattform sie noch nicht angelegt hat
+    const next = Math.max(0, ...known) + 1;
+    if (known.length && gamesOf(ctx, season, next).length) known.push(next);
+    const weeks = known.sort((a, b) => a - b);
     const scoredWeeks = weeks.filter(w => ((((ctx.data.WEEKLY_SCORES || {})[season]) || {})[w] || []).length);
     const current = weeks.find(w => !scoredWeeks.includes(w)) || weeks[weeks.length - 1];
     return { season, weeks, scoredWeeks, current };
@@ -149,16 +158,17 @@
       </div>`;
     };
 
-    const cards = ((data.SCHEDULE[season] || {})[week] || []).map(m => {
+    const cards = gamesOf(ctx, season, week).map(m => {
       const hs = scores[m.home], as = scores[m.away];
       let proj = '';
       if (project) {
-        const wp = eng.matchupWinPct(team(m.home), team(m.away), set.mode, set.lineup);
+        const wp = eng.matchupWinPct(team(m.home), team(m.away), set.mode, set.lineup, week);
         const hp = Math.round(wp.winA * 100), ap = 100 - hp;
         proj = `<div class="mu-bar" role="img" aria-label="Siegchance ${hp} zu ${ap} Prozent"><span style="width:${hp}%"></span></div>
           <div class="mu-pcts"><b class="${hp >= ap ? 'lead' : ''}">${hp}%</b><span>${ui.num(wp.a.mean)} vs ${ui.num(wp.b.mean)} proj.</span><b class="${ap > hp ? 'lead' : ''}">${ap}%</b></div>`;
       }
       return `<a class="mu-card" href="${href('matchups', week, m.home, m.away)}">
+        ${m.label ? `<span class="mu-round">🏆 ${e(m.label)}</span>` : ''}
         ${side(m.home, played ? hs : null, played && hs > as)}
         ${side(m.away, played ? as : null, played && as > hs)}
         ${proj}
@@ -169,7 +179,7 @@
     const banner = played
       ? `Ergebnisse für Woche ${week}.`
       : project
-        ? `Woche ${week} noch nicht gespielt<span class="explain"> — Win% aus der Projektion der ${eng.starterCount} Starter (${set.lineup === 'optimal' ? 'Optimal-Lineup' : 'aktuelles Lineup'}, Datenmodus: ${MODE_LONG[set.mode]}).</span>`
+        ? `Woche ${week} noch nicht gespielt<span class="explain"> — Win% aus der Projektion der ${eng.starterCount} Starter (${set.lineup === 'optimal' ? 'Optimal-Lineup' : 'aktuelles Lineup'}, Datenmodus: ${MODE_LONG[set.mode]}). Wer ausfällt oder Bye hat, zählt 0. Alles wird alle 2 Stunden aktualisiert.</span>`
         : `Woche ${week} noch nicht gespielt — Projektionsdaten fehlen, daher nur Paarungen.`;
 
     return `
@@ -213,8 +223,8 @@
     (((data.WEEKLY_SCORES || {})[season] || {})[week] || []).forEach(x => { scores[x.teamId] = x.points; });
     const played = Object.keys(scores).length > 0;
 
-    const hp = eng.teamWeekProjection(home, set.mode, set.lineup);
-    const ap = eng.teamWeekProjection(away, set.mode, set.lineup);
+    const hp = eng.teamWeekProjection(home, set.mode, set.lineup, week);
+    const ap = eng.teamWeekProjection(away, set.mode, set.lineup, week);
     let captured = false;
     if (!played) {
       captured = snaps.save(week, homeId, hp, set.lineup, set.mode, false) | snaps.save(week, awayId, ap, set.lineup, set.mode, false);
@@ -238,7 +248,7 @@
     const value = p => {
       if (!p) return -1;
       if (!played) return p.mean;
-      const a = eng.actualWeekPoints(p.name, week);
+      const a = eng.actualWeekPoints(p.name, week, p.pos);
       return a == null ? -1 : a;
     };
 
@@ -248,9 +258,9 @@
       const meta = `${e(p.pos || '')}${nfl ? ' · ' + e(nfl) : ''}${nfl && data.MATCHUP_ADVANTAGE ? MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, nfl, week) : ''}`;
       let val;
       if (!played) {
-        val = `<div class="mdt-val">${ui.num(p.mean)} <small>proj.</small></div>`;
+        val = `<div class="mdt-val">${ui.num(p.mean)} <small>${p.mean ? 'proj.' : 'kein Einsatz'}</small></div>`;
       } else {
-        const act = eng.actualWeekPoints(p.name, week);
+        const act = eng.actualWeekPoints(p.name, week, p.pos);
         const pm = p.snapMean != null ? p.snapMean : snapMean[p.name];
         if (act == null) val = `<div class="mdt-val">— <small>kein Wert</small></div>`;
         else if (pm == null) val = `<div class="mdt-val">${ui.num(act)} <small>Punkte</small></div>`;
@@ -270,7 +280,8 @@
       rows.push(`<div class="mdt-row">${cell(h && h.player, 'r')}<div class="mdt-slot ${hv > av ? 'edge-l' : av > hv ? 'edge-r' : ''}">${e((h || a).slot)}</div>${cell(a && a.player, 'l')}</div>`);
     }
 
-    const wp = played ? null : eng.matchupWinPct(home, away, set.mode, set.lineup);
+    const wp = played ? null : eng.matchupWinPct(home, away, set.mode, set.lineup, week);
+    const round = (gamesOf(ctx, season, week).find(m => m.label && [m.home, m.away].includes(homeId) && [m.home, m.away].includes(awayId)) || {}).label;
     const hTot = played ? scores[homeId] : hp.mean, aTot = played ? scores[awayId] : ap.mean;
     const ref = hSnap || aSnap;
     const sub = played
@@ -278,10 +289,10 @@
       : `Projektion je Slot · Lineup: <b>${set.lineup === 'optimal' ? 'Optimal' : 'Aktuell'}</b> · Datenmodus: <b>${MODES.find(m => m[0] === set.mode)[1]}</b>${captured ? ' · 📸 Snapshot gerade lokal gesichert' : hSnap ? ` · Snapshot vom ${fmtDate(hSnap.capturedAt)} (${sourceLabel(hSnap)})` : ''}`;
 
     return `${back}
-      <div data-share="Matchup Woche ${week}: ${e(home.name)} vs ${e(away.name)}">
+      <div class="mdt-share" data-share="Matchup Woche ${week}: ${e(home.name)} vs ${e(away.name)}">
       <div class="mdt-head">
         <div class="mdt-team${played && hTot > aTot ? ' win' : ''}"><div class="mdt-team-name">${e(home.emoji || '')} ${e(home.name)}</div><div class="mdt-total display">${ui.num(hTot)}</div>${wp ? `<div class="mdt-pct">${Math.round(wp.winA * 100)}%</div>` : ''}</div>
-        <div class="mdt-mid"><div class="mdt-week">Woche ${week}</div><div class="mdt-vs">vs</div></div>
+        <div class="mdt-mid"><div class="mdt-week">Woche ${week}${round ? `<br>${e(round)}` : ''}</div><div class="mdt-vs">vs</div></div>
         <div class="mdt-team${played && aTot > hTot ? ' win' : ''}"><div class="mdt-team-name">${e(away.emoji || '')} ${e(away.name)}</div><div class="mdt-total display">${ui.num(aTot)}</div>${wp ? `<div class="mdt-pct">${Math.round(wp.winB * 100)}%</div>` : ''}</div>
       </div>
       <div class="page-sub mdt-sub">${sub}</div>
@@ -297,7 +308,7 @@
     label: 'Matchups',
     icon: '⚔️',
     applies: { sport: ['nfl'], scoring: ['points'] },
-    data: ['teams', 'weekly-scores', 'schedule', 'rosters-live', '?projections', '?player-stats', '?matchup-snapshots', '?league-info', '?position-points', '?fantasy-power-score', '?sport:matchup-advantage'],
+    data: ['teams', 'weekly-scores', 'schedule', 'rosters-live', '?projections', '?player-stats', '?matchup-snapshots', '?league-info', '?playoff-scores', '?position-points', '?fantasy-power-score', '?sport:matchup-advantage'],
     title: ({ params, data, ui }) => {
       if (params[2]) { const t = ui.teamIndex(data.LEAGUE_TEAMS); return `${t(params[1]).name} vs ${t(params[2]).name}`; }
       return params[0] ? `Matchups Woche ${params[0]}` : 'Matchups';
@@ -314,8 +325,8 @@
         const [week, homeId, awayId] = [Number(ctx.params[0]), ctx.params[1], ctx.params[2]];
         const eng = engineFor(ctx), set = settings(ctx), team = ctx.ui.teamIndex(ctx.data.LEAGUE_TEAMS);
         const snaps = snapshots(ctx, season);
-        snaps.save(week, homeId, eng.teamWeekProjection(team(homeId), set.mode, set.lineup), set.lineup, set.mode, true);
-        snaps.save(week, awayId, eng.teamWeekProjection(team(awayId), set.mode, set.lineup), set.lineup, set.mode, true);
+        snaps.save(week, homeId, eng.teamWeekProjection(team(homeId), set.mode, set.lineup, week), set.lineup, set.mode, true);
+        snaps.save(week, awayId, eng.teamWeekProjection(team(awayId), set.mode, set.lineup, week), set.lineup, set.mode, true);
         ctx.refresh();
       });
     },

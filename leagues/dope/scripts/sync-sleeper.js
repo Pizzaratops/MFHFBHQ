@@ -8,12 +8,11 @@
 //    data/teams.js          LEAGUE_TEAMS (Emoji/Owner-Name bleiben erhalten)
 //    data/rosters-live.js   ROSTERS_LIVE + TEAM_RECORDS_LIVE
 //    data/weekly-scores.js  WEEKLY_SCORES (inkl. Median-Spiel)
-//    data/schedule.js       SCHEDULE (kompletter Spielplan)
+//    data/schedule.js       SCHEDULE (kompletter Spielplan inkl. Playoffs)
 //    data/position-points.js POSITION_POINTS (fuer Fantasy Power Score)
 //    data/draft.js          Rookie Draft (Ergebnisse bzw. Order + getradete Picks)
 //    data/trades.js         TRADES + FUTURE_PICKS (automatisch aus Sleeper!)
 //    data/player-stats.js   PLAYER_SEASON_STATS (mit Liga-Scoring berechnet)
-//    data/projections.js    PLAYER_PROJECTIONS (mit Liga-Scoring berechnet)
 //    data/league-info.js    LEAGUE_INFO (Settings, Scoring, Roster-Slots)
 //
 //  Dateien werden nur geschrieben, wenn sich ihr Inhalt wirklich
@@ -55,7 +54,7 @@ function header(title, lines) {
 //  ${title}
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-sleeper.js (GitHub Action
-//  ".github/workflows/sync-sleeper.yml"). Nicht von Hand editieren --
+//  ".github/workflows/dope-sync.yml"). Nicht von Hand editieren --
 //  Aenderungen werden beim naechsten Sync ueberschrieben.${lines ? '\n' + lines.map(l => '//  ' + l).join('\n') : ''}
 // ============================================================
 
@@ -103,7 +102,7 @@ async function main() {
     raw = JSON.parse(fs.readFileSync(process.env.SLEEPER_FIXTURE, 'utf8'));
     console.log(`Fixture geladen: ${process.env.SLEEPER_FIXTURE}`);
   } else {
-    raw = await sfetch.fetchRaw({ leagueId, loadPlayers, withStats: true, withProjections: true, log: m => console.log(m) });
+    raw = await sfetch.fetchRaw({ leagueId, loadPlayers, withStats: true, log: m => console.log(m) });
   }
 
   const out = core.buildAll(raw, { existingTeams: existing.LEAGUE_TEAMS || [], canonNames });
@@ -137,7 +136,7 @@ async function main() {
     'Ergebnis im Zusatzspiel gegen den Liga-Median (league_average_match).',
   ]) + `const WEEKLY_SCORES = ${J(scores)};\n`);
 
-  writeIfChanged(D('schedule.js'), header('SCHEDULE — kompletter Regular-Season-Spielplan') +
+  writeIfChanged(D('schedule.js'), header('SCHEDULE — kompletter Spielplan inkl. Playoffs') +
     `const SCHEDULE = ${J(out.schedule)};\n`);
 
   const oldPP = loadModuleSandbox([D('position-points.js')]).POSITION_POINTS || {};
@@ -176,18 +175,11 @@ const TRADED_PICKS_CURRENT = ${J(dr.tradedPicks)};
 const FUTURE_PICKS = ${J(out.futurePicks)};
 `);
 
-  // ---- player-stats.js / projections.js (nur wenn Daten da) ----
+  // ---- player-stats.js (nur wenn Daten da); projections.js kommt aus sports/nfl/scripts/sync-projections.js ----
   if (out.playerStats && out.playerStats.players.length) {
     const ps = { ...out.playerStats }; delete ps.updated;
     writeIfChanged(D('player-stats.js'), header('PLAYER_SEASON_STATS — echte Wochenpunkte (Liga-Scoring)') +
       `const PLAYER_SEASON_STATS = ${JSON.stringify(ps)};\n`);
-  }
-  if (out.projections && out.projections.players.length > 50) {
-    const pr = { ...out.projections }; delete pr.updated;
-    writeIfChanged(D('projections.js'), header('PLAYER_PROJECTIONS — Saisonprojektionen (Liga-Scoring)', [
-      'Quelle: Sleeper/Rotowire-Projektionen, mit den echten Scoring-Settings',
-      'der Liga neu berechnet.',
-    ]) + `const PLAYER_PROJECTIONS = ${JSON.stringify(pr)};\n`);
   }
 
   // ---- league-info.js (Zeitstempel nur bei echten Aenderungen) ----

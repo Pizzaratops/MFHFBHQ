@@ -1,10 +1,11 @@
 name: DOPE Sync (Sleeper)
 
-# Dynasty of Pretend Experts (Sleeper 1312799736218017792) -- ALLES
-# Liga-Spezifische aus der öffentlichen Sleeper-API (Teams, Kader, Scores,
-# Spielplan, Rookie Draft, Trades, Picks, Stats, Projektionen, Settings,
-# Positions-Punkte) nach leagues/dope/data/, danach Fantasy Power Score.
-# Scripts unverändert aus Dynasty-Of-Pretend-Experts. Keine Secrets nötig.
+# Dynasty of Pretend Experts (Sleeper) -- ALLES Liga-Spezifische aus der
+# öffentlichen Sleeper-API (Teams, Kader, Scores, Spielplan inkl. Playoffs,
+# Rookie Draft, Trades, Picks, Stats, Settings, Positions-Punkte) nach
+# leagues/dope/data/, danach Live-Projektionen (Sleeper + ESPN), Matchup-
+# Snapshots (nur Mi 10 Uhr bis Kickoff), Fantasy Power Score und Max PF.
+# Keine Secrets nötig.
 # Alle 2 Stunden (Minute 15) + manuell startbar.
 
 on:
@@ -52,6 +53,17 @@ jobs:
           SLEEPER_PLAYERS_CACHE_PATH: /tmp/sleeper-players-slim.json
         run: node scripts/sync-sleeper.js
 
+      - name: Live-Projektionen
+        id: proj
+        continue-on-error: true
+        run: node ../../sports/nfl/scripts/sync-projections.js dope
+
+      # schreibt nur Mittwoch 10 Uhr bis zum ersten Kickoff der Woche
+      - name: Matchup-Snapshots
+        id: snap
+        continue-on-error: true
+        run: node ../../sports/nfl/scripts/snapshot-matchups.js dope
+
       - name: Fantasy Power Score
         run: node scripts/sync-fantasy-position-score.js
 
@@ -77,4 +89,10 @@ jobs:
             sleep $((RANDOM % 8 + 3))
           done
           echo "Push nach 8 Versuchen weiterhin fehlgeschlagen -- bitte Workflow-Log prüfen."
+          exit 1
+
+      - name: Fehlgeschlagene Schritte melden
+        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure'
+        run: |
+          echo "::error::Live-Projektionen oder Snapshots: eine Quelle fehlte oder der Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden gespeichert."
           exit 1

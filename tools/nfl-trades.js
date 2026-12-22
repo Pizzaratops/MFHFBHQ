@@ -18,7 +18,8 @@
 //  (z. B. WR25), Proj = Positionsrang in der Saisonprojektion der Liga
 //  (Liga-Scoring, ESPN bzw. Sleeper) — damit „WR25 gegen RB25“ sichtbar ist.
 //
-//  Historie: aktuelle Saison aus TRADES (inkl. Multi-Team-Trades), ältere
+//  Historie: aktuelle Saison aus TRADES (inkl. Multi-Team-Trades), bei Foodball
+//  dazu TRADES_AUTO (automatisch aus den ESPN-Kadern, seit 22.12.2026), ältere
 //  Saisons optional aus TRADES_HISTORY (DOPE) — Variante aus DOPE
 //  übernommen, gilt jetzt für beide Ligen.
 // ============================================================
@@ -106,7 +107,7 @@
 
   const fmt = n => Math.round(n).toLocaleString('de-DE');
 
-  // ---------- Positionsränge (Dyn = Trade-Wert, Proj = Saisonprojektion der Liga) ----------
+  // ---------- Positionsränge (Dyn = Trade-Wert, Proj = Erwartung pro Spiel ab jetzt im Liga-Scoring) ----------
   const posOf = x => { const p = String(x || '').split('/')[0].toUpperCase(); return p === 'D/ST' || p === 'DEF' ? 'DST' : p; };
   function ranker(data) {
     const dyn = new Map(), proj = new Map(), seen = {};
@@ -114,14 +115,15 @@
       const pos = posOf(p.pos); seen[pos] = (seen[pos] || 0) + 1;
       dyn.set(normKey(p.name), pos + (p.posRank || seen[pos]));
     });
-    const pp = ((data.PLAYER_PROJECTIONS && data.PLAYER_PROJECTIONS.players) || []).filter(p => p.projectedPoints > 0).sort((a, b) => b.projectedPoints - a.projectedPoints);
+    const PR = MFHFB.nflMatchupEngine.projections(data.PLAYER_PROJECTIONS);
+    const pp = PR.list.map(p => ({ p, v: PR.perGame(p) || 0 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
     const pc = {};
-    pp.forEach(p => { const pos = posOf(p.pos); pc[pos] = (pc[pos] || 0) + 1; proj.set(normKey(p.name), { rk: pos + pc[pos], pts: p.projectedPoints }); });
+    pp.forEach(({ p, v }) => { const pos = posOf(p.pos); pc[pos] = (pc[pos] || 0) + 1; proj.set(normKey(p.name), { rk: pos + pc[pos], pts: v, out: p.out }); });
     const of = name => { const k = normKey(name); return { dyn: dyn.get(k) || null, proj: proj.get(k) || null }; };
     // HTML-Badge: „WR25 · Proj WR18“
     const tag = name => {
       const r = of(name); if (!r.dyn && !r.proj) return '';
-      const t = `Dyn = Positionsrang nach Trade-Wert${r.proj ? ` · Proj = Positionsrang Saisonprojektion (${Math.round(r.proj.pts)} Pkt.)` : ''}`;
+      const t = `Dyn = Positionsrang nach Trade-Wert${r.proj ? ` · Proj = Positionsrang nach Punkten pro Spiel ab jetzt (${r.proj.pts.toFixed(1).replace('.', ',')})${r.proj.out ? ', fällt diese Saison aus' : ''}` : ''}`;
       return `<span class="tr-rk" title="${t}">${r.dyn ? `<b>${r.dyn}</b>` : ''}${r.dyn && r.proj ? ' · ' : ''}${r.proj ? `Proj ${r.proj.rk}` : ''}</span>`;
     };
     return { of, tag, hasProj: proj.size > 0 };
@@ -131,13 +133,24 @@
   // ---------- Trade History ----------
   function allTrades(data, season) {
     const teams = data.LEAGUE_TEAMS || [];
+    const nameOf = id => (teams.find(x => x.id === id) || {}).name || id;
+    // Sleeper: TRADES gehört zur Saison der Liga. ESPN: nach Datum, ab März zählt die neue Saison.
+    const seasonOf = t => (data.LEAGUE_INFO ? data.LEAGUE_INFO.season : t.date ? Number(t.date.slice(0, 4)) - (Number(t.date.slice(5, 7)) < 3 ? 1 : 0) : season);
     const out = (data.TRADES || []).map(t => ({
-      season, date: t.date, week: t.week, current: true, note: t.note,
+      season: seasonOf(t), date: t.date, week: t.week, current: true, note: t.note,
       sides: t.multi ? t.multi.map(m => ({ team: m.team, gives: m.gives || [] }))
         : [{ team: t.teamA, gives: t.teamAGives || [] }, { team: t.teamB, gives: t.teamBGives || [] }],
-    })).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    }));
+    // Automatisch erkannte Trades (Foodball, data/trades-auto.js), außer sie stehen schon im Hand-Ledger
+    const manual = out.slice(), days = (a, b) => Math.abs(new Date(a) - new Date(b)) / 864e5;
+    (data.TRADES_AUTO || []).forEach(t => {
+      const sides = t.sides.map(s => ({ team: nameOf(s.team), gives: s.gives }));
+      const same = m => m.date && days(m.date, t.date) <= 10 && sides.every(s => m.sides.some(x => x.team === s.team))
+        && sides.some(s => s.gives.some(g => m.sides.some(x => x.team === s.team && x.gives.some(y => normKey(y) === normKey(g)))));
+      if (!manual.some(same)) out.push({ season: seasonOf(t), date: t.date, week: t.week, current: true, auto: true, note: sides.some(s => !s.gives.length) ? 'Für eine Seite kennt ESPN keinen Gegenwert. Künftige Picks führt ESPN nicht, sie müssen von Hand nachgetragen werden.' : undefined, sides });
+    });
+    out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     const hist = data.TRADES_HISTORY || [];
-    const nameOf = id => (teams.find(x => x.id === id) || {}).name || id;
     const bySeason = {};
     hist.forEach(t => { (bySeason[t.season] = bySeason[t.season] || []).push(t); });
     Object.keys(bySeason).map(Number).sort((a, b) => b - a).forEach(s => {
@@ -198,7 +211,7 @@
       const when = t.current ? `${t.date ? new Date(t.date + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' }) : ''}${t.week != null ? ` · Woche ${t.week}` : ''}`
         : `${seasonLabel(t.season)} · Trade ${t.nr} von ${t.total}`;
       return `<div class="card trade-card">
-        <div class="trade-when">${e(when)}${verdict ? ` · ${verdict}` : ''}</div>
+        <div class="trade-when">${e(when)}${t.auto ? ' <span class="trade-auto" title="Automatisch aus den ESPN-Kadern erkannt">auto</span>' : ''}${verdict ? ` · ${verdict}` : ''}</div>
         <div class="trade-sides">${sides.map(s => `
           <div class="trade-side${selTeam && s.team === selTeam.name ? ' trade-side-me' : ''}">
             <div class="trade-team">${e((tByName[s.team] || {}).emoji || '🏈')} ${e(s.team)} <span>gibt</span></div>
@@ -332,14 +345,11 @@
     </div>`;
   }
 
-  function projTotal(data, team, remove, add) {
-    const proj = new Map(((data.PLAYER_PROJECTIONS && data.PLAYER_PROJECTIONS.players) || []).map(p => [p.name, p.projectedPoints]));
-    const skip = p => ['K', 'DST', 'D/ST'].includes(String(p.pos || '').split('/')[0].toUpperCase());
-    const rm = new Set(remove);
-    let total = 0;
-    ((data.ROSTERS_LIVE || {})[team.id] || []).forEach(p => { if (!skip(p) && !rm.has(p.name) && proj.has(p.name)) total += proj.get(p.name); });
-    add.forEach(n => { if (proj.has(n)) total += proj.get(n); });
-    return total;
+  // Punkte pro Woche mit der besten Aufstellung (Erwartung pro Spiel ab jetzt, ohne K und D/ST)
+  function lineupPoints(eng, data, team, remove, add) {
+    const rm = new Set(remove.map(normKey));
+    return eng.bestLineupPoints(((data.ROSTERS_LIVE || {})[team.id] || []).filter(p => !rm.has(normKey(p.name)))
+      .concat(add.map(n => { const p = eng.proj.get(n); return { name: n, pos: p ? p.pos : '' }; })), ['K', 'DST']);
   }
 
   function analyzerPage(ctx) {
@@ -408,22 +418,21 @@
     let impact = '';
     const A = byName(st.teamA), B = byName(st.teamB);
     if (A && B && data.PLAYER_PROJECTIONS) {
+      const eng = MFHFB.nflMatchupEngine.create({ projections: data.PLAYER_PROJECTIONS, slots: league.lineupSlots || (data.LEAGUE_INFO && data.LEAGUE_INFO.rosterPositions) || null });
       const pA = st.A.filter(a => a.kind === 'player').map(a => a.name), pB = st.B.filter(a => a.kind === 'player').map(a => a.name);
-      const base = teams.map(t => ({ name: t.name, total: projTotal(data, t, [], []) }));
+      const base = teams.map(t => ({ name: t.name, total: lineupPoints(eng, data, t, [], []) }));
       const rank = (list, n) => list.slice().sort((a, b) => b.total - a.total).findIndex(x => x.name === n) + 1;
-      const nA = projTotal(data, A, pA, pB), nB = projTotal(data, B, pB, pA);
+      const nA = lineupPoints(eng, data, A, pA, pB), nB = lineupPoints(eng, data, B, pB, pA);
       const after = base.map(t => t.name === A.name ? { ...t, total: nA } : t.name === B.name ? { ...t, total: nB } : t);
       const row = (t, now) => {
         const was = base.find(x => x.name === t.name).total, diff = now - was;
         const r0 = rank(base, t.name), r1 = rank(after, t.name), rd = r0 - r1;
         return `<div class="tr-impact-row"><b>${e(t.emoji || '')} ${e(t.name)}</b>
-          <span>${ui.num(was)} → ${ui.num(now)} Pkt. proj. <span class="${diff >= 0 ? 'up' : 'down'}">${ui.signed(diff)}</span></span>
+          <span>${ui.num(was)} → ${ui.num(now)} Punkte <span class="${Math.abs(diff) < 0.05 ? 'muted' : diff > 0 ? 'up' : 'down'}">${ui.signed(diff)}</span></span>
           <span>Rang #${r0} → #${r1} ${rd > 0 ? `<span class="up">▲ ${rd}</span>` : rd < 0 ? `<span class="down">▼ ${-rd}</span>` : '<span class="muted">–</span>'}</span></div>`;
       };
-      const picks = [...st.A, ...st.B].filter(a => a.kind === 'pick').length;
-      impact = `<h2 class="group-title">📈 Geschätzte Team-Auswirkung <span>proj. Saisonpunkte des Kaders, ohne K/DST</span></h2>
-        <div class="card tr-impact">${row(A, nA)}${row(B, nB)}</div>
-        ${picks ? `<div class="page-sub">${picks} Pick(s) fließen hier nicht ein (keine Punkteprojektion für Picks).</div>` : ''}`;
+      impact = `<h2 class="group-title">${ui.tip('📈 Beste Aufstellung pro Woche', 'Punkte pro Woche mit der besten Aufstellung vor und nach dem Trade, ohne K und D/ST. Grundlage ist die Erwartung pro Spiel ab jetzt (Seite Spieler → Projektion). Wer für den Rest der Saison ausfällt, zählt 0. Picks und Taxi Squad fließen nicht ein.')}</h2>
+        <div class="card tr-impact">${row(A, nA)}${row(B, nB)}</div>`;
     } else if (!A || !B) {
       impact = '<div class="page-sub" style="margin-top:12px">Team A und Team B wählen, um die geschätzte Punkte- und Rang-Auswirkung zu sehen.</div>';
     }
@@ -433,7 +442,7 @@
         <h1 class="page-title display">⚖️ Trade Analyzer</h1>
         <div class="page-sub explain">Werte = Mix aus ${val.sources.length} Quellen${data.TRADE_VALUES_META ? ` (Stand ${new Date(data.TRADE_VALUES_META.updated).toLocaleDateString('de-DE')}, wöchentlich)` : ''}: ${full.join(', ')}${part.length ? ` zählen voll, ${part.join(', ')} zusammen wie eine` : ''}. Alle liegen auf einer Skala, der wertvollste Spieler bei rund 10.000.</div>
         <div class="page-sub explain">Die Skala ist an echten Dynasty-Trades geeicht: Mehrere mittlere Spieler ergeben zusammen nicht automatisch einen Star.</div>
-        <div class="page-sub explain"><b>WR25</b> = Positionsrang nach Trade-Wert${rk.hasProj ? ', Proj = Positionsrang in der Saisonprojektion (Liga-Scoring)' : ''}.</div>
+        <div class="page-sub explain"><b>WR25</b> = Positionsrang nach Trade-Wert${rk.hasProj ? ', Proj = Positionsrang nach Punkten pro Spiel ab jetzt (Liga-Scoring, alle 2 Stunden neu)' : ''}.</div>
         <div class="page-sub explain">${slots ? `Picks ${slots.year} zählen nach ihrem Platz, z. B. 1.08.${slots.open ? ' Sind noch mehrere Plätze möglich (1.10/11), zählt der Schnitt daraus.' : ''} Spätere Picks zählen als Mitte ihrer Runde.` : 'Picks zählen als Mitte ihrer Runde.'}${teams.length > 12 ? ` Die Quellen rechnen mit 12 Teams: Ein 1.13 aus dieser ${teams.length}er-Liga ist dort ein 2.01.` : ''}</div>
       </div>
       <div class="tr-share" data-share="Trade"${tA || tB ? ' data-share-width="520"' : ''}>
@@ -493,7 +502,7 @@
     });
   }
 
-  const DATA = ['teams', 'rosters-live', 'sport:trade-values', 'trades', '?trades-history', 'draft', '?projections', ...MFHFB.draft.SLOT_DATA];
+  const DATA = ['teams', 'rosters-live', 'sport:trade-values', 'trades', '?trades-auto', '?trades-history', 'draft', '?projections', ...MFHFB.draft.SLOT_DATA];
   MFHFB.pages.register({ id: 'trade', section: 'trade', label: 'Trade Analyzer', icon: '⚖️', applies: { sport: ['nfl'], format: ['Dynasty'] }, data: DATA, render: analyzerPage, mount: analyzerMount });
   MFHFB.pages.register({
     id: 'tradehistory', section: 'trade', label: 'Trade History', icon: '📜', applies: { sport: ['nfl'] }, data: DATA,

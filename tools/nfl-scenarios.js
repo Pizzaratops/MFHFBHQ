@@ -200,10 +200,27 @@
       }
     }
     const champ = R[rounds - 1].games[0].winner;
-    return { stand, nT, seeds, R, third, champ, rounds, sched };
+    return { stand, nT, seeds, R, third, champ, rounds, sched, regFinal: hasPts(regEnd) && isFinal(regEnd) };
   }
-  // Für andere Seiten (Draft-Reihenfolge): Bracket ohne HTML
-  MFHFB.playoffs = { compute: computeBracket, poOf: (league, data) => Object.assign({ teams: ((data.LEAGUE_INFO || {}).settings || {}).playoffTeams, weekStart: ((data.LEAGUE_INFO || {}).settings || {}).playoffWeekStart }, league.playoffs || {}) };
+  // Für andere Seiten (Draft-Reihenfolge, Matchups, Startseite): Bracket ohne HTML
+  const poOf = (league, data) => Object.assign({ teams: ((data.LEAGUE_INFO || {}).settings || {}).playoffTeams, weekStart: ((data.LEAGUE_INFO || {}).settings || {}).playoffWeekStart }, league.playoffs || {});
+  // Alle Spiele einer Woche: [{ home, away, label }]. In den Playoffs gilt der Turnierbaum (mit
+  // Rundenname, zuerst), dazu die übrigen Paarungen der Plattform ohne Teams aus dem Turnierbaum.
+  // Steht die nächste Runde fest, die Plattform hat sie aber noch nicht angelegt, geht es trotzdem.
+  function weekGames(league, data, season, week) {
+    const plat = (((data.SCHEDULE || {})[season]) || {})[week] || [];
+    const po = poOf(league, data);
+    if (!po.weekStart || !po.teams || week < po.weekStart) return plat;
+    const B = computeBracket(data, MFHFB.ui, season, po, po.weekStart - 1);
+    const rd = B && B.regFinal && B.R.find(r => r.w === week); // vor dem Ende der Hauptrunde steht die Setzliste nicht fest
+    if (!rd) return plat;
+    const own = rd.games.filter(g => g.a && g.b).map(g => ({ a: g.a.id, b: g.b.id, label: rd.name }));
+    if (B.third && B.third.week === week && B.third.a && B.third.b) own.push({ a: B.third.a.id, b: B.third.b.id, label: 'Spiel um Platz 3' });
+    const inBracket = new Set(own.flatMap(g => [g.a, g.b]));
+    return own.map(g => (plat.some(m => m.home === g.b && m.away === g.a) ? { home: g.b, away: g.a, label: g.label } : { home: g.a, away: g.b, label: g.label }))
+      .concat(plat.filter(m => !inBracket.has(m.home) && !inBracket.has(m.away)));
+  }
+  MFHFB.playoffs = { compute: computeBracket, poOf, weekGames };
   function renderBracket(ctx, season, po, regEnd) {
     const { data, ui, league } = ctx, e = ui.esc;
     const team = ui.teamIndex(data.LEAGUE_TEAMS);

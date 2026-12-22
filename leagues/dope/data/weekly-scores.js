@@ -2,7 +2,7 @@
 //  WEEKLY_SCORES — woechentliche Matchup-Punkte
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-sleeper.js (GitHub Action
-//  ".github/workflows/sync-sleeper.yml"). Nicht von Hand editieren --
+//  ".github/workflows/dope-sync.yml"). Nicht von Hand editieren --
 //  Aenderungen werden beim naechsten Sync ueberschrieben.
 //  Nur abgeschlossene Wochen (Sleeper last_scored_leg). medianResult =
 //  Ergebnis im Zusatzspiel gegen den Liga-Median (league_average_match).

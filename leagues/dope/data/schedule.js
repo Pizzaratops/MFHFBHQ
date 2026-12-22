@@ -1,8 +1,8 @@
 // ============================================================
-//  SCHEDULE — kompletter Regular-Season-Spielplan
+//  SCHEDULE — kompletter Spielplan inkl. Playoffs
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-sleeper.js (GitHub Action
-//  ".github/workflows/sync-sleeper.yml"). Nicht von Hand editieren --
+//  ".github/workflows/dope-sync.yml"). Nicht von Hand editieren --
 //  Aenderungen werden beim naechsten Sync ueberschrieben.
 // ============================================================
 
@@ -426,6 +426,50 @@ const SCHEDULE = {
    {
     "home": "r4xon",
     "away": "americagrizlies"
+   }
+  ],
+  "15": [
+   {
+    "home": "r4xon",
+    "away": "unicornsruegen"
+   },
+   {
+    "home": "milchreis",
+    "away": "dseinn"
+   },
+   {
+    "home": "dickvanhurik",
+    "away": "danfre"
+   },
+   {
+    "home": "bomba12",
+    "away": "giantmarv"
+   },
+   {
+    "home": "teambeermode",
+    "away": "americagrizlies"
+   },
+   {
+    "home": "svennyg",
+    "away": "angryducks"
+   }
+  ],
+  "16": [
+   {
+    "home": "r4xon",
+    "away": "milchreis"
+   },
+   {
+    "home": "dickvanhurik",
+    "away": "giantmarv"
+   },
+   {
+    "home": "unicornsruegen",
+    "away": "dseinn"
+   },
+   {
+    "home": "danfre",
+    "away": "bomba12"
    }
   ]
  }

@@ -66,8 +66,9 @@ async function espn(teams) {
   const lg = await getJson(`${base}?view=mTeam&view=mSettings&view=mStatus`, H);
   const BENCH = new Set([20, 21, 24, 25]);
   const slots = Object.entries(lg.settings.rosterSettings.lineupSlotCounts).filter(([s, n]) => n > 0 && !BENCH.has(+s)).map(([s, n]) => [+s, n]);
+  const fixed = loadConst(path.join(ROOT, 'leagues', 'bwp', 'js', 'espn-sync.js'), 'ESPN_TO_TEAM_ID_OVERRIDE') || {}; // ESPN-Team-ID → unsere ID
   const byName = {}; teams.forEach(t => { byName[norm(t.name)] = t.id; });
-  const idOf = {}; lg.teams.forEach(t => { idOf[t.id] = byName[norm(t.name || `${t.location} ${t.nickname}`)] || String(t.id); });
+  const idOf = {}; lg.teams.forEach(t => { idOf[t.id] = fixed[t.id] || byName[norm(t.name || `${t.location} ${t.nickname}`)] || String(t.id); });
   const cur = lg.status.currentMatchupPeriod;
   const weeks = {};
   for (let w = 1; w <= cur; w++) {

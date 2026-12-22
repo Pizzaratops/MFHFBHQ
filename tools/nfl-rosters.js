@@ -10,7 +10,7 @@
   const POS_ORDER = ['QB', 'RB', 'WR', 'TE', 'FLEX', 'K', 'D/ST', 'DEF', 'DST'];
   const posRank = p => { const i = POS_ORDER.indexOf(p); return i < 0 ? 99 : i; };
   const byPos = (a, b) => (posRank(a.pos) - posRank(b.pos)) || String(a.name).localeCompare(String(b.name));
-  const isIR = p => !p.isStarter && String(p.status || '').toUpperCase() === 'IR';
+  const isIR = p => !p.isStarter && (p.slot === 'IR' || String(p.status || '').toUpperCase() === 'IR');
 
   function overview(ctx) {
     const { data, href, ui } = ctx;
@@ -54,7 +54,10 @@
     if (!F || !F.weeks || !Object.keys(F.weeks).length) return '';
     const st = fpsState(ctx);
     const team = ui.teamIndex(data.LEAGUE_TEAMS);
-    const weeks = Object.keys(F.weeks).map(Number).sort((a, b) => a - b);
+    // Kumulativ zählt nur die Hauptrunde (wie Tabelle und Ranking), Einzelwochen gibt es alle
+    const regEnd = ui.regEnd(ctx.league, data);
+    const weeks = Object.keys(F.weeks).map(Number).filter(w => st.mode === 'weekly' || w <= regEnd).sort((a, b) => a - b);
+    if (!weeks.length) return '';
     const week = weeks.includes(Number(st.week)) ? Number(st.week) : weeks[weeks.length - 1];
     const list = st.mode === 'weekly' ? F.weeks[week].weekly : F.weeks[week].cumulative;
     const n = list.length || (data.LEAGUE_TEAMS || []).length || 12;
@@ -146,6 +149,8 @@
 
     const teams = data.LEAGUE_TEAMS || [];
     const val = MFHFB.trade && data.TRADE_VALUES ? MFHFB.trade.valuer(data, MFHFB.draft.pickSlots(ctx)) : null;
+    const PR = MFHFB.nflMatchupEngine.projections(data.PLAYER_PROJECTIONS); // Projektion dieser Woche
+    const projCell = p => { const x = PR.get(p.name, p.pos), v = PR.inWeek(x, PR.week); return v ? ui.num(v) : `<span class="muted"${x && x.out ? ' title="fällt für den Rest der Saison aus"' : ''}>–</span>`; };
     return `
       <div class="page-head">
         <a class="back" href="${href('teams')}">← Alle Teams</a>
@@ -161,14 +166,15 @@
         <h2 class="group-title">${g.label} <span>${g.rows.length}</span></h2>
         <div class="table-wrap">
           <table class="table roster">
-            <thead><tr><th class="pos-col">Pos</th><th>Spieler</th>${val ? '<th class="num val-col" title="Dynasty-Wert (Quellen-Mix, siehe Trade Analyzer)">Wert</th>' : ''}<th class="nfl-col">NFL</th>${data.MATCHUP_ADVANTAGE ? `<th class="ma-col" title="Gegner-Rang bei zugelassenen Fantasy-Punkten an diese Position (Details: NFL → Matchup Advantage)">Matchup W${MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)}</th>` : ''}<th>Status</th></tr></thead>
+            <thead><tr><th class="pos-col">Pos</th><th>Spieler</th>${val ? '<th class="num val-col" title="Dynasty-Wert (Quellen-Mix, siehe Trade Analyzer)">Wert</th>' : ''}${PR.week ? `<th class="num proj-col" title="Projektion für Woche ${PR.week}, Mittel aus Sleeper und ESPN mit eurem Scoring. – = kein Einsatz erwartet."><span class="w-long">Proj. </span>W${PR.week}</th>` : ''}<th class="nfl-col">NFL</th>${data.MATCHUP_ADVANTAGE ? `<th class="ma-col" title="Gegner-Rang bei zugelassenen Fantasy-Punkten an diese Position (Details: NFL → Matchup Advantage)">Matchup W${MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)}</th>` : ''}<th class="st-col">Status</th></tr></thead>
             <tbody>${g.rows.map(p => `<tr>
               <td class="pos-col"><span class="pos pos-${e(String(p.pos).replace(/[^A-Z]/gi, ''))}">${e(p.pos)}</span></td>
-              <td class="strong">${e(p.name)}${p.nfl ? `<div class="ma-inline"><small class="muted">${e(p.nfl)}</small>${data.MATCHUP_ADVANTAGE ? ' ' + MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, p.nfl, MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)) : ''}</div>` : ''}</td>
+              <td class="strong">${e(p.name)}${p.status ? `<span class="status-tag st-inline">${e(p.status)}</span>` : ''}${p.nfl ? `<div class="ma-inline"><small class="muted">${e(p.nfl)}</small>${data.MATCHUP_ADVANTAGE ? ' ' + MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, p.nfl, MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)) : ''}</div>` : ''}</td>
               ${val ? `<td class="num val-col">${(() => { const v = val.player(p.name); return v ? fmtV(v.avg) : '<span class="muted">–</span>'; })()}</td>` : ''}
+              ${PR.week ? `<td class="num proj-col">${projCell(p)}</td>` : ''}
               <td class="nfl-col">${p.nfl ? `<a class="nfl-team" href="${href('nflteams', MFHFB.nfl.teams.canon(p.nfl))}" style="--tc:${MFHFB.nfl.teams.color(p.nfl)}"><b>${e(p.nfl)}</b></a>` : ''}</td>
               ${data.MATCHUP_ADVANTAGE ? `<td class="ma-col">${p.nfl ? MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, p.nfl, MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)) : ''}</td>` : ''}
-              <td>${p.status ? `<span class="status-tag">${e(p.status)}</span>` : ''}</td>
+              <td class="st-col">${p.status ? `<span class="status-tag">${e(p.status)}</span>` : ''}</td>
             </tr>`).join('')}</tbody>
           </table>
         </div>`).join('')}
@@ -181,7 +187,7 @@
     label: 'Teams & Roster',
     icon: '🧍',
     applies: { sport: ['nfl'] },
-    data: ['teams', 'rosters-live', '?fantasy-power-score', '?sport:matchup-advantage', '?sport:trade-values', '?draft', '?trades',
+    data: ['teams', 'rosters-live', '?projections', '?fantasy-power-score', '?sport:matchup-advantage', '?sport:trade-values', '?draft', '?trades',
       '?weekly-scores', '?schedule', '?league-info', '?playoff-scores', '?max-pf'], // für die Plätze im nächsten Draft (MFHFB.draft.SLOT_DATA)
     title: ({ data, params, ui }) => params[0] ? ui.teamIndex(data.LEAGUE_TEAMS)(params[0]).name : 'Teams',
     render(ctx) { return ctx.params[0] ? roster(ctx) : overview(ctx); },

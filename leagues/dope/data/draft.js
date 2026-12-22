@@ -2,7 +2,7 @@
 //  ROOKIE DRAFT 2026 — aus Sleeper
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-sleeper.js (GitHub Action
-//  ".github/workflows/sync-sleeper.yml"). Nicht von Hand editieren --
+//  ".github/workflows/dope-sync.yml"). Nicht von Hand editieren --
 //  Aenderungen werden beim naechsten Sync ueberschrieben.
 //  Laeuft der Draft noch nicht, ist DRAFT_RESULTS leer und das Board zeigt
 //  die Pick-Besitzer (inkl. getradeter Picks aus TRADED_PICKS_CURRENT).
