@@ -6,94 +6,49 @@ $ node scripts/sync-espn-weekly-scores.js
 /home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/schedule.js aktualisiert: 96 Matchups über 16 Wochen.
 
 $ node scripts/sync-espn-player-stats.js
-Woche 3: 201 Spieler-Einträge aus dem Boxscore.
-Woche 4: 201 Spieler-Einträge aus dem Boxscore.
-Woche 5: 203 Spieler-Einträge aus dem Boxscore.
-Woche 6: 203 Spieler-Einträge aus dem Boxscore.
-Woche 7: 203 Spieler-Einträge aus dem Boxscore.
-Woche 8: 201 Spieler-Einträge aus dem Boxscore.
-Woche 9: 202 Spieler-Einträge aus dem Boxscore.
-Woche 10: 202 Spieler-Einträge aus dem Boxscore.
-Woche 11: 203 Spieler-Einträge aus dem Boxscore.
-Woche 12: 202 Spieler-Einträge aus dem Boxscore.
-Woche 13: 203 Spieler-Einträge aus dem Boxscore.
-Woche 14: 202 Spieler-Einträge aus dem Boxscore.
-Woche 15: 202 Spieler-Einträge aus dem Boxscore.
-/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/bwp/data/player-stats.js aktualisiert: 310 Spieler mit mind. 1 gespielter Woche.
+715 Spieler geschrieben (Saison 2026).
 
-$ node sports/nfl/scripts/sync-projections.js bwp (Exit 2)
-bwp: 706 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16.
-⚠️ ESPN W17: nur 0 Spieler
-⚠️ ESPN W18: nur 0 Spieler
+$ node sports/nfl/scripts/sync-projections.js bwp
+bwp: 797 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16/17/18.
 
 $ node scripts/sync-max-pf.js bwp
 ✅ bwp: Max PF für Wochen 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 (ESPN mBoxscore (Starter + Bank, ohne IR))
 
-$ node sports/nfl/scripts/snapshot-matchups.js bwp (Exit 1)
-node:internal/modules/cjs/loader:1210
-  throw err;
-  ^
+$ node sports/nfl/scripts/snapshot-matchups.js bwp
+Woche 16: Snapshot-Fenster 2026-12-23T09:00:00.000Z bis 2026-12-25T01:15:00.000Z, jetzt nichts zu tun.
 
-Error: Cannot find module '/home/runner/work/MFHFBHQ/MFHFBHQ/sports/nfl/scripts/snapshot-matchups.js'
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
-    at Module._load (node:internal/modules/cjs/loader:1038:27)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
-    at node:internal/main/run_main_module:28:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
-
-Node.js v20.20.2
-
-$ node sports/nfl/scripts/snapshot-matchups.js bwp --force (Exit 1)
-node:internal/modules/cjs/loader:1210
-  throw err;
-  ^
-
-Error: Cannot find module '/home/runner/work/MFHFBHQ/MFHFBHQ/sports/nfl/scripts/snapshot-matchups.js'
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
-    at Module._load (node:internal/modules/cjs/loader:1038:27)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
-    at node:internal/main/run_main_module:28:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
-
-Node.js v20.20.2
+$ node sports/nfl/scripts/snapshot-matchups.js bwp --force
+bwp Woche 16: 12 neue Team-Snapshots (12/12).
 
 $ node scripts/sync-sleeper.js
 Liga "Dynasty of Pretend Experts (real)" (2026), Status post_season, NFL-Woche 16
 Lade players/nfl (~5MB) ...
 ✅ Sleeper Sync: 14 Teams, 327 Kaderspieler, 15 gewertete Wochen, 38 Trades.
-Geaendert: data/rosters-live.js, data/league-info.js
+Geaendert: data/teams.js, data/rosters-live.js, data/weekly-scores.js, data/schedule.js, data/position-points.js, data/draft.js, data/trades.js, data/player-stats.js, data/league-info.js
 
 $ node sports/nfl/scripts/sync-projections.js dope
-dope: 973 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16/17/18.
+dope: 805 Spieler geschrieben, Saison 2026, Woche 16; Sleeper W14/15/16/17/18, ESPN W16/17/18.
 
-$ node sports/nfl/scripts/snapshot-matchups.js dope --force (Exit 1)
-node:internal/modules/cjs/loader:1210
-  throw err;
-  ^
-
-Error: Cannot find module '/home/runner/work/MFHFBHQ/MFHFBHQ/sports/nfl/scripts/snapshot-matchups.js'
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
-    at Module._load (node:internal/modules/cjs/loader:1038:27)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
-    at node:internal/main/run_main_module:28:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
-
-Node.js v20.20.2
+$ node sports/nfl/scripts/snapshot-matchups.js dope --force
+dope Woche 16: 8 neue Team-Snapshots (8/8).
 
 $ git diff --stat -- leagues
- leagues/bwp/data/max-pf.js        |  4 ++--
- leagues/bwp/data/player-stats.js  |  4 ++--
- leagues/bwp/data/projections.js   | 13 +++++++++----
- leagues/bwp/data/rosters-live.js  |  2 +-
- leagues/bwp/data/schedule.js      |  2 +-
- leagues/bwp/data/weekly-scores.js |  2 +-
- leagues/dope/data/league-info.js  |  2 +-
- leagues/dope/data/projections.js  | 16 +++++++++-------
- leagues/dope/data/rosters-live.js | 10 +++++-----
- 9 files changed, 31 insertions(+), 24 deletions(-)
+ leagues/bwp/data/matchup-snapshots.js  | 764 ++++++++++++++++++++++++++++++++-
+ leagues/bwp/data/max-pf.js             |   4 +-
+ leagues/bwp/data/player-stats.js       |  14 +-
+ leagues/bwp/data/projections.js        |  13 +-
+ leagues/bwp/data/rosters-live.js       |  24 +-
+ leagues/bwp/data/schedule.js           |   2 +-
+ leagues/bwp/data/weekly-scores.js      |   2 +-
+ leagues/dope/data/draft.js             |   2 +-
+ leagues/dope/data/league-info.js       |   4 +-
+ leagues/dope/data/matchup-snapshots.js | 612 +++++++++++++++++++++++++-
+ leagues/dope/data/player-stats.js      |   4 +-
+ leagues/dope/data/position-points.js   |   2 +-
+ leagues/dope/data/projections.js       |  16 +-
+ leagues/dope/data/rosters-live.js      |  12 +-
+ leagues/dope/data/schedule.js          |  48 ++-
+ leagues/dope/data/teams.js             |   2 +-
+ leagues/dope/data/trades.js            |   2 +-
+ leagues/dope/data/weekly-scores.js     |   2 +-
+ 18 files changed, 1452 insertions(+), 77 deletions(-)
