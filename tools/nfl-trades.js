@@ -15,8 +15,8 @@
 //  anderen Picks zählen als Mitte ihrer Runde, bezogen auf die Ligagröße.
 //
 //  Dazu je Spieler zwei „normale“ Ränge: Dyn = Positionsrang nach Trade-Wert
-//  (z. B. WR25), Proj = Positionsrang in der Saisonprojektion der Liga
-//  (Liga-Scoring, ESPN bzw. Sleeper) — damit „WR25 gegen RB25“ sichtbar ist.
+//  (z. B. WR25), Proj = Positionsrang nach der Projektion pro Spiel ab jetzt
+//  (PLAYER_PROJECTIONS, alle 2 Stunden neu) — damit „WR25 gegen RB25“ sichtbar ist.
 //
 //  Historie: aktuelle Saison aus TRADES (inkl. Multi-Team-Trades), bei Foodball
 //  dazu TRADES_AUTO (automatisch aus den ESPN-Kadern, seit 22.12.2026), ältere

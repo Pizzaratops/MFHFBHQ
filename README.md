@@ -18,6 +18,8 @@ core/data.js          Daten-Loader (const-Datendateien per fetch, ohne Globals; 
 core/pages.js         Seiten-Registry (applies / when / data) + UI-Helfer
 core/charts.js        SVG-Radar, Bump-Chart, Modal
 core/espn.js          ESPN-Abruf im Browser über den eigenen Cloudflare-Worker (+ Fallback-Proxies)
+core/flow.js          „Unter der Haube“ auf der Startseite: Weg der Daten von der Quelle bis zur Seite, mit Lämpchen vom Wächter
+                      (Inhalt je Sportart per MFHFB.flow.define, bisher sports/nfl/flow.js)
 core/share.js         Vollbild (Bühne + Leiste, passt sich ein) und „📸 Bild“: Bereiche mit data-share (+ alle Tabellen) als PNG teilen/speichern
 vendor/               html2canvas 1.4.1 (MIT), nur beim Teilen nachgeladen
 sports/nfl/           NFL-weit: Teams, Matchup-Engine, Matchup Advantage, Fantasy Units … + scripts/ + data/
@@ -43,6 +45,7 @@ ballmon/              Ball-Mon – Monster-RPG im GBA-Stil mit Football-Kämpfen
 css/hub.css           Shell (MFHFB-Navy/Orange, Barlow Condensed, Hell/Dunkel)
 css/app.css           Basis der nativen Ansicht (Layout, Navigation, Tabellen, Karten, Charts, Teilen)
 css/nfl.css, nba.css, cbb.css, usm.css  sportspezifische Styles
+automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, startet neu, meldet per Issue), auto-lineup.js
 .github/workflows/    Sync-Workflows (nfl-*, bwp-*, dope-*, nba-*, tthq-*, funkytown-*)
 ```
 

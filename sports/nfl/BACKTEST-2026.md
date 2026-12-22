@@ -38,3 +38,25 @@ Daten: Server-Snapshots (MATCHUP_SNAPSHOTS) BWP W1–5 (60 Team-Wochen) und DOPE
 - **Neu:** Der Sync rechnet das Saison-Tracking jede Woche mit (`seasonTrack`,
   `scripts/lib/units.js`), die Seite zeigt „Saison 2026 bisher …“ im Fazit und in der Tabelle.
 - Fazit bleibt: leichter Vorteil ≈ Münzwurf, bei Widerspruch Vegas glauben.
+
+## 3. Projektionen und Siegchance neu (22.12.2026)
+
+Anlass: Matchups, Kader-Check und Trade Analyzer rechneten mit der Vorsaison-Projektion / 17.
+Verletzte zählten voll mit, Gegner und Rolle gar nicht. Neu: `sync-projections.js` holt alle
+2 Stunden die Wochenwerte von Sleeper und ESPN, umgerechnet auf das Scoring der Liga.
+
+| Was wird vorhergesagt | Fälle | Variante | RMSE |
+|---|---|---|---|
+| Punkte einer Woche | 1.746 Spieler-Wochen, W3–W15 | **Mittel aus Sleeper und ESPN** | **7,32** |
+| | | Sleeper allein / ESPN allein | 7,33 / 7,38 |
+| | | Form allein / Vorsaison allein | 7,66 / 8,15 |
+| Punkte pro Spiel im Rest der Saison | 2.098 | **½ Form + ½ Wochenprojektionen** | **3,55** |
+| | | Form allein / Vorsaison allein | 3,63 / 4,11 |
+| Wochenwert der Engine (Foodball, W3–W15) | 1.402 Starter | **70 % Woche + 30 % Niveau** | **7,29** |
+| | | alte Formel mit richtigen Ist-Werten | 7,65 |
+| Team-Summe | 156 Team-Wochen | **neu** / alt | **19,9** / 20,9 |
+
+- Team-Sigma: Mit den genaueren Werten war der Zuschlag ×1,1 aus Abschnitt 1 zu viel
+  (Abweichung/Sigma 0,82; ohne Zuschlag 0,91) → `TEAM_SIGMA_FACTOR` steht auf 1.
+- „Letzte 3 Spiele“ zusätzlich bringt nichts. Hat nur eine Quelle einen Wert, spielte der Spieler
+  oft gar nicht (Ø 3,7 statt 11,5 Punkte) → die fehlende Quelle zählt als 0.

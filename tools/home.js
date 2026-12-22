@@ -6,6 +6,7 @@
 //  und Draft Day aus der Draft-Datei, dazu der nächste NFL-Kickoff aus
 //  dem Matchup-Advantage-Spielplan (nflverse-Zeiten = US-Ostküste,
 //  hier in Ortszeit umgerechnet). Vergangene Termine werden ausgeblendet.
+//  Ganz unten: „Unter der Haube“ (core/flow.js), der Weg der Daten mit Lämpchen.
 // ============================================================
 
 (function () {
@@ -213,6 +214,7 @@ MFHFB.pages.register({
     root.querySelectorAll('[data-nqbest]').forEach(b => b.addEventListener('click', () => save({ best: b.dataset.nqbest })));
     root.querySelectorAll('[data-nqown]').forEach(b => b.addEventListener('click', () => save({ bestOwn: b.dataset.nqown })));
     root.querySelectorAll('[data-nqpos]').forEach(b => b.addEventListener('click', () => save({ pos: b.dataset.nqpos })));
+    MFHFB.flow.mount(root, ctx); // 🔧 Unter der Haube
   },
   render(ctx) {
     const { league, data, ui } = ctx;
@@ -222,16 +224,16 @@ MFHFB.pages.register({
     const head = `
       <div class="page-head">
         <h1 class="page-title display">${e(league.emoji)} ${e(league.name)}</h1>
-        <div class="page-sub">${e(league.platform)} · ${e(league.format)} · ${(data.LEAGUE_TEAMS || []).length} Teams${season ? ' · Saison ' + e(season) : ''}${weeks.length ? ' · Woche ' + weeks[weeks.length - 1] : ''}</div>
+        <div class="page-sub">${e(league.platform)} · ${e(league.format)} · ${(data.LEAGUE_TEAMS || []).length} Teams${season ? ' · Saison ' + e(season) : ''}${weeks.length ? ' · Woche ' + weeks[weeks.length - 1] : ''} ${MFHFB.flow.jump(ctx)}</div>
       </div>` + countdowns(data, e, league);
-    if (!weeks.length) return head + ui.empty('Saison noch nicht gestartet', 'Sobald die ersten Ergebnisse da sind, erscheint hier die Übersicht.', '🏈');
+    if (!weeks.length) return head + ui.empty('Saison noch nicht gestartet', 'Sobald die ersten Ergebnisse da sind, erscheint hier die Übersicht.', '🏈') + MFHFB.flow.html(ctx);
     const st = nqState(ctx);
     const last = weeks[weeks.length - 1];
     return head + `<div class="qk-grid"><div class="qk-main">
         ${nqMatchups(ctx, team, data.WEEKLY_SCORES, season, last)}
         ${nqRumble(ctx, team, data.WEEKLY_SCORES, season, weeks, st)}
         ${nqRanking(ctx, team, data.WEEKLY_SCORES, season, weeks, st)}
-      </div>${nqBest(ctx, weeks, st)}</div>`;
+      </div>${nqBest(ctx, weeks, st)}</div>` + MFHFB.flow.html(ctx);
   },
 });
 })();

@@ -16,9 +16,9 @@
       'Eigene Werkzeuge mit eigenen Daten: Sticky Score / Summer-League-Modell, MFHFB Big Boards, Draft Guides.',
     ]],
     ['🏟️ Ligen & Plattformen', [
-      `${A('https://www.espn.com/fantasy/', 'ESPN Fantasy')}: Kader, Matchups, Tabellen, Transaktionen und Draft-Ergebnisse von Taco Tuesday, Funkytown und Foodball.`,
+      `${A('https://www.espn.com/fantasy/', 'ESPN Fantasy')}: Kader, Matchups, Tabellen, Transaktionen und Draft-Ergebnisse von Taco Tuesday, Funkytown und Foodball. Wochenprojektionen für Foodball und DOPE.`,
       `${A('https://www.fantrax.com', 'Fantrax')}: Dizzle CBB – Liga, Kader, Rollen- und Positionszuweisungen, College-Stats.`,
-      `${A('https://sleeper.com', 'Sleeper')}: DOPE – Liga, Kader, Trades; Projektionen dort von RotoWire.`,
+      `${A('https://sleeper.com', 'Sleeper')}: DOPE – Liga, Kader, Trades. Wochenprojektionen (von RotoWire) für Foodball und DOPE.`,
       `${A('https://www.basketball.de', 'basketball.de')}: US-Manager (Spielregeln, Preise).`,
       'Google Sheets: Gebote der Dizzle-NIL-Auktion.',
     ]],
