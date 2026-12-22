@@ -7,11 +7,12 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-22T20:39:43.041Z",
+  "generatedAt": "2026-12-22T20:56:12.347Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
       "platform": "espn",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Foodball",
       "emoji": "🐻",
@@ -211,6 +212,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-espn-320102468",
       "platform": "espn",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Blood, Sweat and Bears",
       "emoji": "🩸",
@@ -421,6 +423,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-espn-783491558",
       "platform": "espn",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Wild Hunt",
       "emoji": "🏹",
@@ -565,6 +568,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-espn-1340233816",
       "platform": "espn",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "I Broke My Back",
       "emoji": "🦴",
@@ -687,6 +691,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1312794408151687168",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Game of Phones: Any given Sunday",
       "emoji": "💤",
@@ -941,6 +946,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1312799736218017792",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Dynasty of Pretend Experts (real)",
       "emoji": "💤",
@@ -1217,6 +1223,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1312748395584036864",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Any Given Dynasty",
       "emoji": "💤",
@@ -1482,6 +1489,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1318211269970399232",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Nerdball Dynasty",
       "emoji": "💤",
@@ -1813,6 +1821,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1427770891743268864",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Foodball",
       "emoji": "💤",
@@ -2012,6 +2021,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1401860041555881984",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Big leagues ",
       "emoji": "💤",
@@ -2189,6 +2199,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1312955101303824384",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Bears Interleague",
       "emoji": "💤",
@@ -2388,6 +2399,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1402417765519781888",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Double Doink",
       "emoji": "💤",
@@ -2466,6 +2478,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "beyaz-sleeper-1402001617124884480",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "Bear Down",
       "leagueName": "Draft and Stash",
       "emoji": "💤",
@@ -2698,6 +2711,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-espn-91260355",
       "platform": "espn",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "Foodball",
       "emoji": "🐻",
@@ -2897,6 +2911,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-espn-320102468",
       "platform": "espn",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "Blood, Sweat and Bears",
       "emoji": "🩸",
@@ -3118,6 +3133,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-espn-783491558",
       "platform": "espn",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "Wild Hunt",
       "emoji": "🏹",
@@ -3396,6 +3412,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-espn-519920608",
       "platform": "espn",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "Felix' Liga",
       "emoji": "🏈",
@@ -3595,6 +3612,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-sleeper-1312799736218017792",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "Dynasty of Pretend Experts (real)",
       "emoji": "💤",
@@ -3860,6 +3878,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-sleeper-1427770891743268864",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "Foodball",
       "emoji": "💤",
@@ -4059,6 +4078,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-sleeper-1402417765519781888",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "Double Doink",
       "emoji": "💤",
@@ -4137,6 +4157,7 @@ const STATUS_REPORT_DATA = {
     {
       "id": "felix-sleeper-1402001617124884480",
       "platform": "sleeper",
+      "season": 2026,
       "owner": "TeamBeermode",
       "leagueName": "Draft and Stash",
       "emoji": "💤",

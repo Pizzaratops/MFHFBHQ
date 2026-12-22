@@ -136,8 +136,10 @@
     const nameOf = id => (teams.find(x => x.id === id) || {}).name || id;
     // Sleeper: TRADES gehört zur Saison der Liga. ESPN: nach Datum, ab März zählt die neue Saison.
     const seasonOf = t => (data.LEAGUE_INFO ? data.LEAGUE_INFO.season : t.date ? Number(t.date.slice(0, 4)) - (Number(t.date.slice(5, 7)) < 3 ? 1 : 0) : season);
-    const out = (data.TRADES || []).map(t => ({
-      season: seasonOf(t), date: t.date, week: t.week, current: true, note: t.note,
+    // TRADES_ARCHIVE = frühere Sleeper-Saisons (jede hat ihre eigene Liga), gleiches Format wie TRADES
+    const archived = Object.entries(data.TRADES_ARCHIVE || {}).flatMap(([y, l]) => l.map(t => ({ ...t, season: Number(y) })));
+    const out = (data.TRADES || []).concat(archived).map(t => ({
+      season: t.season || seasonOf(t), date: t.date, week: t.week, current: true, note: t.note,
       sides: t.multi ? t.multi.map(m => ({ team: m.team, gives: m.gives || [] }))
         : [{ team: t.teamA, gives: t.teamAGives || [] }, { team: t.teamB, gives: t.teamBGives || [] }],
     }));
@@ -502,7 +504,7 @@
     });
   }
 
-  const DATA = ['teams', 'rosters-live', 'sport:trade-values', 'trades', '?trades-auto', '?trades-history', 'draft', '?projections', ...MFHFB.draft.SLOT_DATA];
+  const DATA = ['teams', 'rosters-live', 'sport:trade-values', 'trades', '?trades-auto', '?trades-archive', '?trades-history', 'draft', '?projections', ...MFHFB.draft.SLOT_DATA];
   MFHFB.pages.register({ id: 'trade', section: 'trade', label: 'Trade Analyzer', icon: '⚖️', applies: { sport: ['nfl'], format: ['Dynasty'] }, data: DATA, render: analyzerPage, mount: analyzerMount });
   MFHFB.pages.register({
     id: 'tradehistory', section: 'trade', label: 'Trade History', icon: '📜', applies: { sport: ['nfl'] }, data: DATA,

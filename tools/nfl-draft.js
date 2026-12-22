@@ -6,8 +6,9 @@
 //  #/<liga>/futurepicks[/<jahr>] → Picks-Übersicht + Future Draft Boards
 //
 //  MFHFB.draft.normalize(data) liest BEIDE bisherigen Datenvarianten:
-//    BWP (ESPN):   DRAFT_ORDER_2026, DRAFT_2026_TEAMS, DRAFT_RESULTS_2026,
-//                  TRADED_PICKS_2026, MAX_KEEPERS, KEEPER_LOCK_DATE
+//    BWP 2026 (von Hand): DRAFT_ORDER_2026, DRAFT_2026_TEAMS, DRAFT_RESULTS_2026,
+//                  TRADED_PICKS_2026, MAX_KEEPERS, KEEPER_LOCK_DATE. Ab 2027 kommt
+//                  data/draft.js aus ESPN und hat dieselben Namen wie bei DOPE.
 //    DOPE (Sleeper): DRAFT_SEASON, DRAFT_ORDER, DRAFT_TEAMS, DRAFT_RESULTS,
 //                  DRAFT_TYPE, DRAFT_STATUS, TRADED_PICKS_CURRENT
 //  Teams werden in den Draft-Daten über den NAMEN referenziert (wie bisher).
@@ -25,11 +26,18 @@
     const season = d.DRAFT_SEASON || (suffixed('DRAFT_RESULTS') || suffixed('DRAFT_ORDER') || {}).year ||
       (suffixedTeams ? Number(suffixedTeams.slice(6, 10)) : null);
     const results = d.DRAFT_RESULTS || (suffixed('DRAFT_RESULTS') || {}).value || {};
-    const traded = d.TRADED_PICKS_CURRENT || (suffixed('TRADED_PICKS') || {}).value || [];
-    // Vor dem Draft gehören die Picks dieses Jahres noch zu den handelbaren (DOPE: neue Sleeper-Liga ab
-    // Februar, ihr Draft läuft erst im Sommer). Sleeper führt sie getrennt in TRADED_PICKS_CURRENT.
-    const future = { ...(d.FUTURE_PICKS || {}) };
-    if (season && !Object.keys(results).length && !future[season]) future[season] = traded.map(p => ({ ...p, round: typeof p.round === 'number' ? ROUND_LABELS[p.round - 1] : p.round }));
+    const hasResults = Object.keys(results).length > 0, sx = suffixed('TRADED_PICKS');
+    let traded = d.TRADED_PICKS_CURRENT || (sx && sx.year === season ? sx.value : []);
+    // Handelbare Jahre: vor dem Draft gehört das laufende Jahr noch dazu, nach dem Draft fällt es weg und
+    // ein neues kommt hinten dran. Sleeper führt die getradeten Picks des laufenden Drafts getrennt
+    // (TRADED_PICKS_CURRENT), Foodball zusammen mit den künftigen (FUTURE_PICKS in trades.js).
+    const future = {};
+    Object.entries(d.FUTURE_PICKS || {}).forEach(([y, l]) => { if (!season || Number(y) > season - (hasResults ? 0 : 1)) future[y] = l; });
+    if (season && !hasResults) {
+      if (!future[season]) future[season] = traded.map(p => ({ ...p, round: typeof p.round === 'number' ? ROUND_LABELS[p.round - 1] : p.round }));
+      else if (!traded.length) traded = future[season].map(p => ({ ...p, round: parseInt(p.round, 10) }));
+    }
+    if (season && d.FUTURE_PICKS) for (let y = season + (hasResults ? 1 : 0); y <= season + (hasResults ? 3 : 2); y++) future[y] = future[y] || [];
     return {
       season,
       rounds: d.TOTAL_DRAFT_ROUNDS || 0,
@@ -38,7 +46,7 @@
       order: d.DRAFT_ORDER || (suffixed('DRAFT_ORDER') || {}).value || [],
       teams: d.DRAFT_TEAMS || (suffixedTeams ? d[suffixedTeams] : []) || [],
       results,
-      hasResults: Object.keys(results).length > 0,
+      hasResults,
       traded,
       future,
       maxKeepers: d.MAX_KEEPERS || null,

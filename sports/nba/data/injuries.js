@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T20:31:02.108Z",
+  "updated": "2026-12-22T21:00:16.225Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-22"],
@@ -32,7 +32,6 @@ const NBA_INJURIES = {
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","GTD","2026-12-22","Knee",0,"2026-12-22"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-26","Foot",0,"2026-12-21"],
-    "Devin Vassell": ["SA","Day-To-Day","GTD","2026-12-23","Hip",0,"2026-12-22"],
     "Dillon Brooks": ["PHX","Day-To-Day","GTD","2026-12-23","Knee",0,"2026-12-22"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
     "Draymond Green": ["GS","Out","OUT","2026-12-23","Abdomen",0,"2026-12-22"],
@@ -79,6 +78,7 @@ const NBA_INJURIES = {
     "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-23","Calf",0,"2026-12-22"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-27","Lower Leg",0,"2026-12-22"],
+    "Marcus Smart": ["HOU","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Mikel Brown Jr.": ["BKN","Day-To-Day","GTD","2026-12-23","Rest",0,"2026-12-22"],
     "Miles McBride": ["NY","Out","GTD","2026-12-23","Groin",0,"2026-12-20"],
@@ -105,7 +105,8 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Stephen Curry": ["GS","Out","OUT","2026-12-23","Elbow",0,"2026-12-22"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-23","Hamstring",0,"2026-12-22"],
-    "Tarik Biberovic": ["DAL","Out","GTD","2026-12-22","Heel",0,"2026-12-22"],
+    "Tari Eason": ["HOU","Day-To-Day","GTD","2026-12-23","Toe",0,"2026-12-22"],
+    "Tarik Biberovic": ["DAL","Out","OUT","2026-12-23","Heel",0,"2026-12-22"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-28","Ankle",0,"2026-12-21"],
@@ -116,7 +117,6 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyler Herro": ["MIL","Out","GTD","2026-12-23","Back",0,"2026-12-21"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
-    "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-23","Rest",0,"2026-12-22"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"]
   }
 };

@@ -74,6 +74,7 @@ jobs:
         run: node scripts/sync-fantasy-position-score.js
 
       - name: Max PF (optimale Aufstellung)
+        id: maxpf
         continue-on-error: true
         run: node ../../scripts/sync-max-pf.js dope
 
@@ -98,7 +99,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure'
+        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure' || steps.maxpf.outcome == 'failure'
         run: |
-          echo "::error::Saisonwechsel, Live-Projektionen oder Snapshots: ein Schritt ist fehlgeschlagen oder eine Quelle fehlte (siehe oben). Die übrigen Daten wurden gespeichert."
+          echo "::error::Saisonwechsel, Projektionen, Snapshots oder Max PF: ein Schritt ist fehlgeschlagen oder eine Quelle fehlte (siehe oben). Die übrigen Daten wurden gespeichert."
           exit 1

@@ -1,0 +1,64 @@
+name: Wächter (Foodball + DOPE)
+
+# Passt auf, dass Foodball und DOPE ohne Zutun aktuell bleiben:
+# prüft Läufe, Daten, Website und Taktgeber, startet Hängengebliebenes neu und
+# öffnet erst dann ein Issue mit Anleitung, wenn ein Mensch gebraucht wird.
+# Einzelheiten: automation/waechter.js
+#
+# Start: nach jedem NBA-Sync (cron-job.org zur vollen Stunde, dazu GitHubs eigene
+# Zeitpläne). Fällt der Taktgeber aus, kommen damit weiter rund 35 Läufe am Tag an.
+# Der eigene Zeitplan unten ist der Rückfall, falls auch der NBA-Sync ausfällt.
+#
+# Secrets: ESPN_S2, SWID (nur zum Testen der Anmeldung), NTFY_TOPIC (optional).
+
+on:
+  workflow_run:
+    workflows: ["NBA Sync (sportweit + TTHQ + Funkytown)"]
+    types: [completed]
+  schedule:
+    - cron: "40 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      testmeldung:
+        description: 'Nur eine Testmeldung schicken (kommt die Mail an?)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write      # Branch „status“
+  actions: write       # Workflows neu starten
+  issues: write        # Meldung
+  pages: write         # Website neu veröffentlichen
+  deployments: read
+
+concurrency:
+  group: waechter
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            automation
+            js
+            leagues/bwp
+            leagues/dope
+            sports/nfl
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prüfen und reparieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          WAECHTER_TESTMELDUNG: ${{ inputs.testmeldung && '1' || '0' }}
+        run: node automation/waechter.js

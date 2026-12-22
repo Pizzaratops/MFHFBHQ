@@ -1,3 +1,5 @@
+// ARCHIV seit 22.12.2026: Die Seite liest data/draft.js (Kopie dieser Datei). Änderungen am Draft 2026
+// dort eintragen.
 // ============================================================
 // Bear Witch Project HQ — Draft 2026 Datenbasis
 // ============================================================

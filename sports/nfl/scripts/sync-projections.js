@@ -139,7 +139,7 @@ const sleeperRows = (list, scoring) => (Array.isArray(list) ? list : []).map(x =
       });
       weeks.forEach(w => { const n = [...P.values()].filter(x => x.e[w] > 1).length; if (n >= 120) eOk.add(w); else errors.push(`ESPN W${w}: nur ${n} Spieler`); });
     } catch (e) { errors.push(`ESPN: ${e.message}`); }
-    if (!sOk.has(week) && !eOk.has(week)) throw new Error(`keine Wochenprojektion für W${week} (${errors.join(' · ')})`);
+    if (!sOk.has(week) && !eOk.has(week)) throw new Error(`keine Wochenprojektion für W${week} (${errors.slice(0, 3).join(' · ')}${errors.length > 3 ? ` … +${errors.length - 3}` : ''})`);
   } else if (!baseOk && !(sameSeason && prev.players.length)) {
     // Neue Saison, aber noch keine Vorsaison-Projektionen (Februar bis Frühsommer): Stand bleibt
     console.log(`${lg}: Saison ${season} noch ohne Projektionen, Datei bleibt.`); return;
