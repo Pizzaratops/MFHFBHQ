@@ -24,7 +24,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const SEASON = 2026;
+let SEASON; // aus der Liga-Konfiguration (Saisonwechsel: sports/nfl/scripts/roll-season.js)
 
 async function getJson(url, headers = {}) {
   for (let i = 0; i < 3; i++) {
@@ -93,7 +93,7 @@ const SLEEPER_ELIG = {
 };
 async function sleeper(teams) {
   const S = 'https://api.sleeper.app/v1';
-  const L = '1312799736218017792';
+  const L = loadConst(path.join(ROOT, 'leagues', 'dope', 'js', 'league-config.js'), 'SLEEPER_LEAGUE_ID');
   const [lg, state, players] = await Promise.all([getJson(`${S}/league/${L}`), getJson(`${S}/state/nfl`), getJson(`${S}/players/nfl`)]);
   const counts = {};
   (lg.roster_positions || []).forEach(p => { if (SLEEPER_ELIG[p]) counts[p] = (counts[p] || 0) + 1; });
@@ -122,10 +122,15 @@ async function sleeper(teams) {
   const lg = process.argv[2];
   if (!['bwp', 'dope'].includes(lg)) { console.error('Usage: node scripts/sync-max-pf.js bwp|dope'); process.exit(1); }
   const dir = path.join(ROOT, 'leagues', lg, 'data');
+  SEASON = lg === 'bwp' ? loadConst(path.join(ROOT, 'leagues', 'bwp', 'js', 'espn-sync.js'), 'ESPN_SEASON') : loadConst(path.join(ROOT, 'leagues', 'dope', 'js', 'league-config.js'), 'LEAGUE_SEASON');
+  if (!SEASON) throw new Error('Saison nicht lesbar');
   const teams = loadConst(path.join(dir, 'teams.js'), 'LEAGUE_TEAMS') || [];
   const res = lg === 'bwp' ? await espn(teams) : await sleeper(teams);
   // ältere Wochen behalten, falls die Quelle sie nicht mehr liefert
   const old = loadConst(path.join(dir, 'max-pf.js'), 'MAX_PF');
+  // Neue Saison ohne gespielte Woche: alte Werte stehen lassen, danach richtet sich der nächste Draft
+  const played = Object.values(res.weeks).some(w => Object.values(w).some(x => x.act > 0));
+  if (old && old.season !== SEASON && !played) { console.log(`Saison ${SEASON}: noch keine gespielte Woche, Max PF ${old.season} bleibt.`); return; }
   // eingefrorene Wochen (z. B. Foodball W1/W2 nach ESPN-Draft-Reset) aus frozen-weeks-<season>.js
   const frozen = fs.existsSync(path.join(dir, `frozen-weeks-${SEASON}.js`)) ? loadConst(path.join(dir, `frozen-weeks-${SEASON}.js`), `FROZEN_WEEKS_${SEASON}`) : null;
   const weeks = Object.assign({}, old && old.season === SEASON ? old.weeks : {}, res.weeks, (frozen && frozen.maxPf) || {});

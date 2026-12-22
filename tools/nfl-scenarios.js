@@ -158,7 +158,9 @@
     const nfl = data.MATCHUP_ADVANTAGE && String(data.MATCHUP_ADVANTAGE.season) === String(season) ? data.MATCHUP_ADVANTAGE.schedule || {} : null;
     const pts = (w, id) => { const m = (manual[w] || {})[id]; if (m != null) return { v: +m, manual: true }; const r = (weekly[w] || []).find(x => x.teamId === id); return r ? { v: r.points } : null; };
     const hasPts = w => (weekly[w] || []).length > 0 || Object.keys(manual[w] || {}).length > 0;
-    const isFinal = w => { if (hasPts(w + 1)) return true; const g = nfl && nfl[w]; return !!(g && g.length && g.every(x => x.homeScore != null && x.awayScore != null)); };
+    // Vergangene Saison = alles beendet (der NFL-Spielplan steht dann schon auf der neuen)
+    const over = (data.MATCHUP_ADVANTAGE && Number(data.MATCHUP_ADVANTAGE.season) > Number(season)) || Object.keys(data.WEEKLY_SCORES || {}).some(y => Number(y) > Number(season));
+    const isFinal = w => { if (hasPts(w + 1) || (over && hasPts(w))) return true; const g = nfl && nfl[w]; return !!(g && g.length && g.every(x => x.homeScore != null && x.awayScore != null)); };
     const roundName = (r) => { const left = rounds - r; return left === 0 ? 'Finale' : left === 1 ? 'Halbfinale' : left === 2 ? 'Viertelfinale' : left === 3 ? 'Achtelfinale' : `Runde ${r}`; };
     const bySeed = {}; seeds.forEach(x => { bySeed[x.seed] = x; });
     // Runde 1: Paare aus der Baumreihenfolge, fehlende Setzplätze = Freilos

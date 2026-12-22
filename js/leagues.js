@@ -28,7 +28,7 @@
 //               aus den synchronisierten Liga-Settings (LEAGUE_INFO bei
 //               Sleeper) bzw. den NFL-Standard.
 //  files:       abweichende Datendatei-Namen je Liga ({ logischerName: 'datei' }),
-//               z.B. BWP { draft: 'draft2026' }.
+//               z.B. CBB { teams: 'teams-rosters' }.
 //  keepers:     true = Keeper-Liga (Keeper-Übersicht, Keeper im Draft Board).
 //  futureRounds: wie viele Runden die Future Draft Boards zeigen (Standard:
 //               alle Draft-Runden).
@@ -200,12 +200,11 @@ const LEAGUES = [
     dataBase: 'leagues/bwp/data/',
     lineupSlots: ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'DEF', 'K'],
     legacyStoragePrefix: 'bwp',
-    files: { draft: 'draft2026' },
     rookieDraft: { teams: 12, rounds: 4 }, // für 📈 Draft Range (College Scouting)
     keepers: true,
     futureRounds: 5,
     notes: {
-      standings: 'W1 & W2 stammen aus dem Archiv (ESPN-Draft-Reset am 23.09.) und zählen voll für Standings, Playoffs und Draft-Reihenfolge.',
+      standings: { 2026: 'W1 & W2 stammen aus dem Archiv (ESPN-Draft-Reset am 23.09.) und zählen voll für Standings, Playoffs und Draft-Reihenfolge.' },
     },
     // ESPN-Einstellungen (geprüft 10.11.2026): 14 Wochen Hauptrunde, 8 Playoff-Teams, Tiebreak direkter Vergleich.
     // Die Tabelle hier sortiert bei Gleichstand nach Punkten – kann bei gleicher Bilanz von ESPN abweichen.
@@ -213,6 +212,7 @@ const LEAGUES = [
     // Draft-Reihenfolge (Regelwerk Abschnitt 4, 15.12.2026): umgekehrte Regular-Season-Tabelle, Champion ans Ende.
     // Andere Ligen zeigen unter Future Picks keine Reihenfolge, bis ihre Regel hier hinterlegt ist.
     draftOrder: 'reverse-champ-last',
+    draftOrderFrom: { 2028: 'maxpf-champ-last' }, // ab dem Draft 2028 nach Max PF (Regelwerk Abschnitt 4)
     // Liga-Beiträge: unbezahlt in der laufenden Saison = "muss zahlen";
     // Zukunftsjahre ebenso, sobald das Team an einem Pick-Trade dieses Jahres beteiligt ist
     dues: { currentOwes: true, tradedPicksOwe: true },

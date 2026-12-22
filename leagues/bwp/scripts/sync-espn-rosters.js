@@ -171,6 +171,9 @@ async function main() {
   // ein halb neu eingetragener Draft (normal ~195 Spieler) soll den letzten
   // vollstaendigen Stand nicht ueberschreiben.
   if (totalPlayers < 150) {
+    // Offseason: Nach dem Keeper Lock bleiben nur die Keeper (12 × 10) bis zum Draft. Kein Fehler, alter Stand bleibt.
+    const month = new Date().getUTCMonth() + 1;
+    if (month >= 2 && month <= 9 && totalPlayers < 130) { console.log(`Nur ${totalPlayers} Spieler (Offseason, vor dem Draft): rosters-live.js bleibt.`); return; }
     throw new Error(`Nur ${totalPlayers} Spieler in ESPN-Antwort gefunden — sieht nach Teil-/Fehlantwort aus, breche ab ohne zu schreiben.`);
   }
 

@@ -69,6 +69,15 @@ jobs:
           SWID: ${{ secrets.SWID }}
         run: node scripts/sync-espn-player-stats.js
 
+      # ab Saison 2027: Draft-Tag, Keeper Lock, Keeper und Draft Board aus ESPN (2026 von Hand)
+      - name: Draft Board
+        id: draft
+        continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+        run: node scripts/sync-espn-draft.js
+
       # nach den Stats, weil der Schnitt der echten Spiele einfließt
       - name: Live-Projektionen
         id: proj
@@ -79,6 +88,7 @@ jobs:
         run: node ../../sports/nfl/scripts/sync-projections.js bwp
 
       - name: Max PF (optimale Aufstellung)
+        id: maxpf
         continue-on-error: true
         env:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
@@ -89,7 +99,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/weekly-scores.js data/schedule.js data/fantasy-power-score.js data/projections.js data/player-stats.js data/max-pf.js
+          git add data/weekly-scores.js data/schedule.js data/fantasy-power-score.js data/projections.js data/player-stats.js data/max-pf.js data/draft.js
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -106,7 +116,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.scores.outcome == 'failure' || steps.fps.outcome == 'failure' || steps.proj.outcome == 'failure' || steps.stats.outcome == 'failure'
+        if: steps.scores.outcome == 'failure' || steps.fps.outcome == 'failure' || steps.proj.outcome == 'failure' || steps.stats.outcome == 'failure' || steps.draft.outcome == 'failure' || steps.maxpf.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden trotzdem gespeichert."
           exit 1

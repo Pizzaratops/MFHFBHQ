@@ -72,7 +72,7 @@
       const team = ui.teamIndex(data.LEAGUE_TEAMS);
       const h2h = (league.playoffs || {}).tiebreak === 'h2h';
       const rows = ui.standings(data.WEEKLY_SCORES, season, lastWeek, h2h ? 'h2h' : '');
-      const note = league.notes && league.notes.standings;
+      const ns = league.notes && league.notes.standings, note = ns && typeof ns === 'object' ? ns[season] : ns; // Text oder { saison: text }
       const median = ui.hasMedian(data.WEEKLY_SCORES, season);
       // Playoff-Linie (11.11.2026): Anzahl aus league.playoffs (ESPN-Ligen, von Hand) oder LEAGUE_INFO (Sleeper)
       const li = (data.LEAGUE_INFO && data.LEAGUE_INFO.settings) || {};

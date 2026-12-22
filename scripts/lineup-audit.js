@@ -13,9 +13,10 @@
 const fs = require('fs');
 const path = require('path');
 
-const SEASON = 2026;
+const conf = (f, n) => new Function(`${fs.readFileSync(path.join(__dirname, '..', 'leagues', f), 'utf8')};return ${n};`)();
+const SEASON = conf('bwp/js/espn-sync.js', 'ESPN_SEASON'); // Saisonwechsel: sports/nfl/scripts/roll-season.js
 const ESPN_ID = '91260355';
-const SLEEPER_ID = '1312799736218017792';
+const SLEEPER_ID = conf('dope/js/league-config.js', 'SLEEPER_LEAGUE_ID');
 const OUT = path.join(__dirname, '..', '_probe', 'audit');
 
 async function getJson(url, headers = {}) {

@@ -4,12 +4,9 @@
 //  Analog zu Taco Tuesday HQs js/espn-sync.js, aber fuer American
 //  Football (ESPN "ffl" statt "fba").
 //
-//  WICHTIG — noch zu pruefen/anzupassen:
-//  1) ESPN_SEASON: Bei ESPN Fantasy Football entspricht die Season-ID
-//     normalerweise direkt dem Kalenderjahr der Saison (2026er Saison
-//     = seasonId 2026), IM GEGENSATZ zur NBA-Liga, wo TTHQ das End-
-//     jahr nutzt. Falls der Sync leer/falsch zurückkommt, hier zuerst
-//     pruefen.
+//  1) ESPN_SEASON = Kalenderjahr der Saison (2026er Saison = 2026). Der Saison-
+//     wechsel läuft seit 22.12.2026 von selbst: sports/nfl/scripts/roll-season.js
+//     trägt die neue Saison ein, sobald die Liga bei ESPN aktiviert ist.
 //  2) Falls die Liga NICHT oeffentlich ist, liefert ESPN ohne Login
 //     einen 401. Dann werden zwei zusaetzliche Cookies als GitHub
 //     Secrets gebraucht: ESPN_S2 und SWID (aus dem Browser, wenn man

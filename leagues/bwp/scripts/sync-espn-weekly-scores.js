@@ -105,7 +105,7 @@ async function main() {
 
   // Bereits geladene Wochen behalten (falls ESPN alte Wochen mal nicht
   // mitliefert), neue/aktualisierte Wochen ueberschreiben.
-  let existing = { 2026: {} };
+  let existing = {};
   if (fs.existsSync(OUT)) {
     const sandbox = {};
     vm.createContext(sandbox);
@@ -113,6 +113,7 @@ async function main() {
     existing = sandbox.__OLD__ || existing;
   }
   const season = cfg.ESPN_SEASON;
+  const seasonIsNew = !existing[season];
   existing[season] = existing[season] || {};
   // ESPN-Draft-Reset 23.09.2026: W1/W2 kommen fest aus data/frozen-weeks-2026.js
   const frozen = loadFrozenWeeks(season);
@@ -162,6 +163,10 @@ async function main() {
     existing[season][week] = Array.from(seen.values());
   });
 
+  // Neue Saison ohne gespielte Woche nicht anlegen: Die Seiten zeigen immer die neueste Saison,
+  // bis Woche 1 soll das die alte mit Abschlusstabelle bleiben.
+  if (seasonIsNew && !Object.keys(existing[season]).length) delete existing[season];
+
   const out = `// ============================================================
 //  WEEKLY_SCORES — wöchentliche ESPN-Matchup-Punktzahlen
 // ============================================================
@@ -196,7 +201,12 @@ const WEEKLY_SCORES = ${JSON.stringify(existing, null, 1)};
 
   // Eingefrorene Wochen: Paarungen aus der festen Quelle, nicht von ESPN.
   if (frozen) Object.entries(frozen.schedule).forEach(([w, list]) => { scheduleByWeek[w] = list; });
-  const scheduleOutData = { [season]: scheduleByWeek };
+  // Vorsaison behalten (Turnierbaum), bis die neue Saison ihren Spielplan hat und darüber hinaus
+  let oldSchedule = {};
+  if (fs.existsSync(SCHEDULE_OUT)) { try { oldSchedule = new Function(`${fs.readFileSync(SCHEDULE_OUT, 'utf8')};return SCHEDULE;`)(); } catch (e) { /* neu */ } }
+  const scheduleOutData = {};
+  Object.keys(oldSchedule).filter(y => Number(y) >= season - 1).forEach(y => { scheduleOutData[y] = oldSchedule[y]; });
+  if (Object.keys(scheduleByWeek).length) scheduleOutData[season] = scheduleByWeek;
   const scheduleOut = `// ============================================================
 //  SCHEDULE — kompletter Saison-Spielplan (auch ungespielte Wochen)
 // ============================================================

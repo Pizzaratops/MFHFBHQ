@@ -330,7 +330,7 @@ async function fetchEspnLeague(person, leagueCfg, cfg, actionStatuses) {
   const fr = foodballFrozenOffset(leagueCfg, myTeamName);
   return {
     id: `${person.id}-espn-${leagueCfg.id}`,
-    platform: 'espn',
+    platform: 'espn', season: leagueCfg.season,
     owner: person.label,
     leagueName: leagueCfg.name,
     emoji: leagueCfg.emoji || '🏈',
@@ -503,7 +503,7 @@ async function fetchSleeperLeagues(person, playersMap, actionStatuses) {
       const rs = myRoster.settings || {};
       results.push({
         id: `${person.id}-sleeper-${league.league_id}`,
-        platform: 'sleeper',
+        platform: 'sleeper', season: Number(season),
         owner: person.label,
         leagueName: league.name,
         emoji: '💤',
@@ -543,7 +543,8 @@ async function main() {
   ]);
   const actionStatuses = cfgSandbox.STATUS_REPORT_ACTION_STATUSES || ['O', 'D', 'IR', 'SUSP', 'PUP', 'NFI'];
   const people = cfgSandbox.STATUS_REPORT_PEOPLE || [];
-  const previousLeagues = loadPreviousLeagues();
+  // Fallback nur aus derselben Saison, sonst bliebe eine nicht verlängerte Liga ewig mit altem Stand stehen
+  const previousLeagues = loadPreviousLeagues().filter(l => (l.season || 2026) === cfgSandbox.NFL_SEASON);
   const previousById = {};
   previousLeagues.forEach(l => { previousById[l.id] = l; });
 

@@ -1,23 +1,30 @@
 name: BWP Archiv-Sync (Foodball-Historie)
 
-# 12.12.2026: holt einmalig (oder bei Bedarf erneut) alle abgeschlossenen
-# Foodball-Saisons von ESPN → leagues/bwp/data/history-archive.js.
-# Nach Saisonende 2026 mit last_season=2026 erneut starten.
+# Hält leagues/bwp/data/history-archive.js aktuell (League History: Ewige Tabelle,
+# Rekorde, H2H, Draft, Lineup-IQ, Trades). Läuft mittwochs und beendet sich sofort,
+# solange keine abgeschlossene Saison fehlt. Nach dem Finale kommt die Saison so von
+# selbst dazu. Handstart mit first_season/last_season lädt diese Jahre neu.
 
 on:
+  schedule:
+    - cron: "20 10 * * 3"
   workflow_dispatch:
     inputs:
       first_season:
-        description: 'Erste Saison'
+        description: 'Ab dieser Saison neu laden (leer = nur fehlende)'
         required: false
-        default: '2018'
+        default: ''
       last_season:
-        description: 'Letzte abgeschlossene Saison'
+        description: 'Bis zu dieser Saison'
         required: false
-        default: '2025'
+        default: ''
 
 permissions:
   contents: write
+
+concurrency:
+  group: bwp-data
+  cancel-in-progress: false
 
 jobs:
   archive:

@@ -48,6 +48,12 @@ jobs:
           path: /tmp/sleeper-players-slim.json
           key: sleeper-players-slim-${{ steps.cachekey.outputs.date }}
 
+      # sucht die neue Sleeper-Liga („Renew“) und stellt die Liga-ID um
+      - name: Saisonwechsel prüfen
+        id: roll
+        continue-on-error: true
+        run: node ../../sports/nfl/scripts/roll-season.js dope
+
       - name: Sleeper Sync
         env:
           SLEEPER_PLAYERS_CACHE_PATH: /tmp/sleeper-players-slim.json
@@ -68,6 +74,7 @@ jobs:
         run: node scripts/sync-fantasy-position-score.js
 
       - name: Max PF (optimale Aufstellung)
+        id: maxpf
         continue-on-error: true
         run: node ../../scripts/sync-max-pf.js dope
 
@@ -75,7 +82,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ data/max-pf.js
+          git add data/ js/league-config.js
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -92,7 +99,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure'
+        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure' || steps.maxpf.outcome == 'failure'
         run: |
-          echo "::error::Live-Projektionen oder Snapshots: eine Quelle fehlte oder der Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden gespeichert."
+          echo "::error::Saisonwechsel, Projektionen, Snapshots oder Max PF: ein Schritt ist fehlgeschlagen oder eine Quelle fehlte (siehe oben). Die übrigen Daten wurden gespeichert."
           exit 1

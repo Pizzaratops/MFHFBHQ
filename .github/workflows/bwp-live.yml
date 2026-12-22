@@ -41,6 +41,15 @@ jobs:
         with:
           node-version: 20
 
+      # stellt ESPN_SEASON um, sobald die Liga für die neue Saison aktiviert ist
+      - name: Saisonwechsel prüfen
+        id: roll
+        continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+        run: node ../../sports/nfl/scripts/roll-season.js bwp
+
       - name: ESPN Kader
         id: rosters
         continue-on-error: true
@@ -88,7 +97,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/rosters-live.js data/trades-auto.js data/status-report.js data/projections.js data/matchup-snapshots.js
+          git add js/espn-sync.js data/rosters-live.js data/trades-auto.js data/status-report.js data/projections.js data/matchup-snapshots.js
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -105,7 +114,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.rosters.outcome == 'failure' || steps.status.outcome == 'failure' || steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure'
+        if: steps.rosters.outcome == 'failure' || steps.status.outcome == 'failure' || steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben)."
           exit 1

@@ -3,12 +3,12 @@ name: DOPE Archiv-Sync (League History)
 # 22.12.2026: baut leagues/dope/data/history-archive.js aus Sleeper
 # (alle Saisons über previous_league_id, aktuell 2026). Speist die Reiter
 # der League History (Ewige Tabelle, Rekorde, H2H, Draft, Lineup-IQ,
-# Trades & Waiver). Läuft wöchentlich dienstags (nach Montag Night) und
-# manuell; nach dem Finale einmal manuell starten, dann steht der Champion.
+# Trades & Waiver). Läuft wöchentlich mittwochs (nach dem Abschluss der Woche
+# bei Sleeper), der Champion kommt also nach dem Finale von selbst dazu.
 
 on:
   schedule:
-    - cron: "40 9 * * 2"
+    - cron: "40 10 * * 3"
   workflow_dispatch:
     inputs:
       extra_leagues:

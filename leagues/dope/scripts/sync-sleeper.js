@@ -130,20 +130,27 @@ async function main() {
   // ---- weekly-scores.js / schedule.js / position-points.js ----
   // Vorjahre bleiben erhalten (Sleeper-Liga-ID wechselt jede Saison).
   const oldScores = loadModuleSandbox([D('weekly-scores.js')]).WEEKLY_SCORES || {};
-  const scores = { ...oldScores, ...out.weeklyScores };
+  // Neue Saison erst mit der ersten gespielten Woche anlegen: Die Seiten zeigen immer die neueste
+  // Saison, bis dahin soll das die alte mit Abschlusstabelle bleiben.
+  const started = Object.keys(out.weeklyScores[season] || {}).length > 0;
+  const scores = { ...oldScores, ...(started ? out.weeklyScores : {}) };
   writeIfChanged(D('weekly-scores.js'), header('WEEKLY_SCORES — woechentliche Matchup-Punkte', [
     'Nur abgeschlossene Wochen (Sleeper last_scored_leg). medianResult =',
     'Ergebnis im Zusatzspiel gegen den Liga-Median (league_average_match).',
   ]) + `const WEEKLY_SCORES = ${J(scores)};\n`);
 
+  // Vorsaison behalten (Turnierbaum), neue Saison dazu, sobald es Paarungen gibt
+  const schedule = {}, oldSchedule = loadModuleSandbox([D('schedule.js')]).SCHEDULE || {};
+  Object.keys(oldSchedule).filter(y => Number(y) >= season - 1).forEach(y => { schedule[y] = oldSchedule[y]; });
+  if (Object.keys(out.schedule[season] || {}).length) schedule[season] = out.schedule[season];
   writeIfChanged(D('schedule.js'), header('SCHEDULE — kompletter Spielplan inkl. Playoffs') +
-    `const SCHEDULE = ${J(out.schedule)};\n`);
+    `const SCHEDULE = ${J(schedule)};\n`);
 
   const oldPP = loadModuleSandbox([D('position-points.js')]).POSITION_POINTS || {};
   writeIfChanged(D('position-points.js'), header('POSITION_POINTS — Starter-Punkte nach echter Position', [
     'POSITION_POINTS[season][week][teamId] = { qbPts, rbPts, wrPts, tePts, kPts, defPts }',
     'Quelle fuer scripts/sync-fantasy-position-score.js.',
-  ]) + `const POSITION_POINTS = ${J({ ...oldPP, ...out.positionPoints })};\n`);
+  ]) + `const POSITION_POINTS = ${J({ ...oldPP, ...(started ? out.positionPoints : {}) })};\n`);
 
   // ---- draft.js ----
   const dr = out.draft;
@@ -162,13 +169,24 @@ const DRAFT_RESULTS = ${J(dr.results)};
 `);
 
   // ---- trades.js ----
+  // Jede Sleeper-Saison hat eine eigene Liga, die neue kennt die alten Trades nicht →
+  // beim Wechsel die Liste der alten Saison nach trades-archive.js übernehmen.
+  const oldTrades = loadModuleSandbox([D('trades.js')]), oldSeason = oldTrades.TRADES_SEASON;
+  if (oldSeason && oldSeason < season && (oldTrades.TRADES || []).length) {
+    const arch = loadModuleSandbox([D('trades-archive.js')]).TRADES_ARCHIVE || {};
+    arch[oldSeason] = oldTrades.TRADES;
+    writeIfChanged(D('trades-archive.js'), header('TRADES_ARCHIVE — Trades abgeschlossener Sleeper-Saisons', ['TRADES_ARCHIVE[saison] = Liste im Format von TRADES (trades.js).']) + `const TRADES_ARCHIVE = ${J(arch)};\n`);
+    console.log(`📦 ${oldTrades.TRADES.length} Trades der Saison ${oldSeason} archiviert.`);
+  }
   writeIfChanged(D('trades.js'), header('TRADES & PICKS — automatisch aus Sleeper', [
     'TRADES: alle abgeschlossenen Trades der Saison (neueste zuerst).',
     'TRADED_PICKS_CURRENT: getradete Picks des NOCH NICHT gelaufenen Rookie Drafts.',
     'FUTURE_PICKS: nur Picks, die den Besitzer gewechselt haben ("from" =',
     'urspruengliches Team, "owner" = aktueller Besitzer). Rest = "Own".',
   ]) +
-`const TRADES = ${J(out.trades)};
+`const TRADES_SEASON = ${season};
+
+const TRADES = ${J(out.trades)};
 
 const TRADED_PICKS_CURRENT = ${J(dr.tradedPicks)};
 
