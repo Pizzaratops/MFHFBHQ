@@ -82,6 +82,13 @@
     const p = Math.max(1, Math.round(sackProb(o, d, adj) * 100));
     return `🎲 <b>Sack:</b> Der Pass Rush war vor dem Wurf da. Bei ${OPLAYS[o].name} gegen ${DCALLS[d].name} passiert das in etwa ${p} % der Fälle${p <= 10 ? ', das war Pech.' : p >= 18 ? ', ein hohes Risiko.' : '.'}`;
   }
+  // Warum kam der Pass nicht an? [Anzeige im Feld, Satz]
+  const INC = {
+    pbu: ['ABGEWEHRT!', 'Der Verteidiger war dran und hat den Ball weggeschlagen.'],
+    over: ['ZU WEIT!', 'Der Ball war zu weit. Tiefe Würfe sind schwerer zu treffen.'],
+    drop: ['DROP!', 'Fallen gelassen. Das passiert auch Profis.'],
+    miss: ['DANEBEN!', 'Knapp daneben geworfen.'],
+  };
   // pick = gewählte Option aus ro (null = ohne Read, z. B. Screen)
   function resolve(o, d, st, pick, adj, P) {
     const m = MODEL[o][d], rnd = Math.random; adj = adj || {};
@@ -183,5 +190,5 @@
     return `${formTxt(o)} bei ${dn(st.down)} &amp; ${st.toGo}: ${what}.${ok ? '' : ` <b>Besser:</b> ${good.slice(0, 2).map(k => DCALLS[k].name).join(' oder ')}.`} Gespielt wurde <b>${OPLAYS[o].name}</b>: ${whyOf(o, d)}`;
   }
 
-  window.FDMODEL = { MODEL, AIR, ADULT, KIDS, clamp, gauss, pickW, chance, yacF, scoreRead, bestOf, goodRead, cpuPick, runMean, sackRoll, sackText, resolve, reads, callStats, callValue, goodCalls, goodDefs, judge, warm, needOf, whyOf, lookOf, formTxt, callText, expect, defTip, defText };
+  window.FDMODEL = { MODEL, AIR, ADULT, KIDS, clamp, gauss, pickW, chance, yacF, scoreRead, bestOf, goodRead, cpuPick, runMean, sackRoll, sackText, INC, resolve, reads, callStats, callValue, goodCalls, goodDefs, judge, warm, needOf, whyOf, lookOf, formTxt, callText, expect, defTip, defText };
 })();

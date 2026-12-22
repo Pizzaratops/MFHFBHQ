@@ -15,12 +15,14 @@
 //   7. Key-Verteidiger (FD_KEY): In beiden Fällen ist die Route frei, auf die der Text zeigt, und die andere gedeckt
 //   8. Löcher der Coverages: Die richtige Antwort passt laut Modell, die falschen nicht
 //   9. Spieler antippen (jobs.js): Jeder Spieler hat in jedem Spielzug einen Satz zum Job und zu dem, was er gerade tut
+//  10. Kleine Bilder der Plays und Coverages (mini.js) sind vollständig
+//  11. Blick des QB (FDJOBS.eyes): Texte ohne Lücken, die Blicke folgen lückenlos aufeinander und enden beim Ziel
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DIR = path.join(__dirname, '../../../first-down');
 const names = ['FD_NODES', 'FD_OFF', 'FD_GLOSSARY', 'FD_PLAYBOOK', 'FD_FIT', 'FD_COVER', 'FD_AIM', 'FD_SHOW', 'FD_KEY', 'FD_KEYBEST'];
-const code = ['tree.js', 'playbook.js', 'sim.js', 'model.js', 'lernen.js', 'jobs.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
+const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
 const win = {}, ctx = vm.createContext({ window: win, document: { createElement: () => ({}) }, console, setTimeout: () => 0 });
 vm.runInContext(code, ctx, { filename: 'first-down' });
 const { FDSIM: S, FDMODEL: M, FDJOBS: J, X } = win, plays = Object.keys(S.OPLAYS), defs = Object.keys(S.DCALLS), st = { down: 1, toGo: 10 };
@@ -111,5 +113,20 @@ plays.forEach(o => defs.forEach(d => {
     if (now.some(n => !n)) err(`${t}: Was macht er gerade? Kein Text`);
   });
 }));
+// 10. Kleine Bilder
+plays.concat(defs).forEach(k => {
+  const run = plays.includes(k) && S.OPLAYS[k].kind === 'run', svg = win.FDMINI.card('o', k), want = run ? 'm-run' : plays.includes(k) ? 'm-main' : 'm-def';
+  if (/NaN|undefined|Infinity/.test(svg) || !svg.includes('<svg') || !svg.includes(want)) err(`FDMINI ${k}: Bild unvollständig`);
+});
+// 11. Blick des QB
+plays.forEach(o => defs.forEach(d => [1, 2, 3, 4].forEach(k => {
+  const seed = k * 7919 + 13, run = S.OPLAYS[o].kind === 'run', ro = M.scoreRead(S.readOptions(o, d, seed), st, o, d), sack = !run && k === 4, pick = sack || !ro ? null : k === 1 ? M.bestOf(ro) : ro.opts[k % ro.opts.length];
+  const s = S.buildSim(o, d, run ? { type: 'run', yards: 4 } : { type: sack ? 'sack' : k === 3 ? 'int' : 'comp', yac: 2 }, 25, Object.assign({ seed }, !pick ? {} : run ? { lane: pick.x } : { target: pick.id }));
+  const E = J.eyes(o, ro, pick, s), t = `Blick ${o}/${d} #${k}`, L = E.looks || [], all = [E.text].concat(J.after(o, E.text, pick, s), L.map(l => l.text)).join(' ');
+  if (/undefined|NaN|null/.test(all)) err(`${t}: ${all.slice(0, 120)}`); glossary(t, all);
+  L.forEach((l, i) => { if (l.t1 - l.t0 < 0.3 || (i && Math.abs(l.t0 - L[i - 1].t1) > 1e-6)) err(`${t}: Zeiten passen nicht`); });
+  if (!run && !sack && (!L.length || L[L.length - 1].id !== s.target)) err(`${t}: Der Blick endet nicht beim Ziel des Wurfs`);
+  if (run && !E.text) err(`${t}: Text zur Gap fehlt`);
+})));
 console.log(bad ? `${bad} Fehler` : `✓ ${plays.length} Plays, ${defs.length} Coverages, ${Object.keys(N).length} Seiten: alles in Ordnung`);
 process.exit(bad ? 1 : 0);

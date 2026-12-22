@@ -101,7 +101,7 @@
   let G = null;
   const AU = n => window.FDAUDIO && window.FDAUDIO.fx(n);
   const ordinal = n => ['', '1ST', '2ND', '3RD', '4TH'][n];
-  function spot(st) { const y = st.yl; return y === 50 ? 'Mittellinie' : y < 50 ? `eigene ${y}` : `gegnerische ${100 - y}`; }
+  function spot(st) { const y = st.yl; return y === 50 ? 'Mittellinie' : y < 50 ? `eigenen ${y}` : `gegnerischen ${100 - y}`; } // „Ball an der …“
   function spotShort(st) { const y = st.yl; return y === 50 ? '50' : y < 50 ? `${st.offTeam} ${y}` : `${st.defTeam} ${100 - y}`; }
 
   function newGame(user, cpu, mode, teams) {
@@ -134,8 +134,12 @@
     const st = G.st, pd = G.pending, seed = pd.seed, r = resolve(o, d, st, readOptions(o, d, seed));
     const sim = buildSim(o, d, r.dec, st.yl, Object.assign({ seed }, !r.pick ? {} : r.ro.kind === 'run' ? { lane: r.pick.x } : { target: r.pick.id }));
     const e = userOnOffense() ? null : FM.expect(offMix(st), o);
+    // Der QB liest selbst: sein Blick läuft im Bild mit, beim Run die Gaps rund um den Handoff
+    const E = window.FDJOBS.eyes(o, r.ro, r.pick, sim), ctx = ctxOf(st);
+    if (E.looks) ctx.looks = E.looks;
+    if (r.ro && r.ro.kind === 'run') Object.assign(ctx, { gaps: r.ro, gapHint: true, gapFade: true, readT: r.ro.tDec, readRun: true });
     G.pending = null; G.sub = null; G.showTip = false; G.goForIt = false; G.phase = 'anim';
-    G.last = { o, d, sim, look: pd.look, e, ctx: ctxOf(st) };
+    G.last = { o, d, sim, look: pd.look, e, ctx, eyes: E.text, pick: r.pick };
     renderCalls();
     V.cancel(); FV.playing(true); AU('snap');
     V.play(sim, G.last.ctx, 0, null, () => { FV.playing(false); applyResult(o, d, sim); });
@@ -171,7 +175,7 @@
       else { st.down++; st.toGo -= y; if (st.down > 4) { text += ' · Turnover on Downs'; end = 'downs'; } }
     }
     G.log.unshift({ text: `<span class="dd">${ordinal(before.down)} & ${before.toGo}</span> ${text}<br><small>${why}</small>` });
-    G.lastWhy = { text, why, end };
+    G.lastWhy = { text, why: [why].concat(window.FDJOBS.after(o, G.last.eyes, G.last.pick, sim).map(window.FDJOBS.plain)).join('<br>'), end };
     if (end === 'td' && st.offTeam === G.user) { G.phase = 'pat'; G.driveEnd = end; }
     else if (end) { G.phase = 'driveover'; G.driveEnd = end; }
     else G.phase = 'call';
@@ -232,9 +236,6 @@
   function renderCalls() {
     $('#gPanel').innerHTML = `<div class="g-reveal"><div><small>${TEAMS[G.st.offTeam].name} Offense</small><b>${OPLAYS[G.last.o].icon} ${OPLAYS[G.last.o].name}</b></div><span>vs</span><div><small>${TEAMS[G.st.defTeam].name} Defense</small><b>${DCALLS[G.last.d].icon} ${DCALLS[G.last.d].name}</b></div></div><p class="muted">Snap …</p>`;
   }
-  function card(key, item, act) {
-    return `<button class="g-call" data-${act}="${key}"><b>${item.icon} ${esc(item.name)}</b><span>${esc(item.short)}</span></button>`;
-  }
   function renderPanel() {
     const p = $('#gPanel'), st = G.st;
     if (G.phase === 'end') {
@@ -288,7 +289,7 @@
           <button class="g-cat" data-cat="pass"><b>🎯 Pass</b><span>Quick, Intermediate, Deep, Screen</span></button>
           <button class="g-cat" data-cat="pa"><b>🎭 Play-Action</b><span>Run-Fake, dann werfen</span></button></div>`;
       else body = `<p class="g-q">${G.sub === 'run' ? 'Welcher Run?' : G.sub === 'pa' ? 'Welche Play-Action?' : 'Welcher Pass?'} <button class="g-back" data-act="back">← zurück</button></p>
-          <div class="g-calls">${({ run: ['iz', 'oz', 'power', 'iso', 'iz13', 'toss20', 'draw'], pass: ['quick', 'stick', 'mesh', 'mid', 'smash', 'flood', 'deep', 'verts', 'screen'], pa: ['pa', 'pa13'] }[G.sub]).filter(k => OPLAYS[k]).map(k => card(k, OPLAYS[k], 'o')).join('')}</div>`;
+          <div class="g-calls pics">${({ run: ['iz', 'oz', 'power', 'iso', 'iz13', 'toss20', 'draw'], pass: ['quick', 'stick', 'mesh', 'mid', 'smash', 'flood', 'deep', 'verts', 'screen'], pa: ['pa', 'pa13'] }[G.sub]).filter(k => OPLAYS[k]).map(k => window.FDMINI.card('o', k)).join('')}</div>`;
       p.innerHTML = `${lastLine}${head}${body}${replayBtn}`;
     } else {
       const head = `<div class="g-look"><small>Du siehst</small><b>${formTxt(pend.o)}</b><span>${FORM_DESC[formOf(pend.o)] || ''}</span>${G.showTip ? `<em>💡 ${FM.defTip(FM.expect(offMix(st), pend.o).run)}</em>` : tipBtn}</div>`;
@@ -298,7 +299,7 @@
           <button class="g-cat" data-cat="cover"><b>🕸️ Pass Defense</b><span>Man oder Zone Coverage</span></button>
           <button class="g-cat" data-cat="blitzes"><b>⚡ Blitz</b><span>Mehr Leute auf den QB</span></button></div>`;
       else body = `<p class="g-q">${G.sub === 'blitzes' ? 'Welcher Blitz?' : 'Welche Coverage?'} <button class="g-back" data-act="back">← zurück</button></p>
-          <div class="g-calls">${(G.sub === 'blitzes' ? ['blitz', 'c0', 'fire'] : ['c2', 'c3', 'c4', 'man', 'press']).filter(k => DCALLS[k]).map(k => card(k, DCALLS[k], 'd')).join('')}</div>`;
+          <div class="g-calls pics">${(G.sub === 'blitzes' ? ['blitz', 'c0', 'fire'] : ['c2', 'c3', 'c4', 'man', 'press']).filter(k => DCALLS[k]).map(k => window.FDMINI.card('d', k)).join('')}</div>`;
       p.innerHTML = `${lastLine}${head}${body}${replayBtn}`;
     }
   }

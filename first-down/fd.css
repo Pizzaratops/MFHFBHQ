@@ -248,6 +248,9 @@ body[data-side="def"] .fd-choice.fwd b::after { color: #3b82f6; }
 .fd-choice:hover { transform: translateY(-1px); border-color: var(--ink); }
 .fd-choice.ghost { border-style: dashed; border-color: var(--line); }
 .fd-choice.ghost b::after { content: ''; }
+.fd-choice.pic { display: grid; grid-template-columns: 86px minmax(0, 1fr); align-content: center; column-gap: 11px; padding: 9px 11px 9px 9px; }
+.fd-choice.pic .fd-mini { grid-row: 1 / 3; align-self: center; }
+.fd-choice.pic b { align-self: end; } .fd-choice.pic span { align-self: start; line-height: 1.3; }
 .fd-see { display: inline-block; margin-top: 14px; padding: 8px 12px; border-radius: 8px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
 .fd-see:hover { background: var(--orange); }
 
@@ -433,6 +436,10 @@ body.kids .g-label small { font-family: 'Fredoka', sans-serif; }
 .c-log { margin-top: 12px; max-height: 40vh; }
 .c-fb { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
 .c-ovl { position: absolute; inset: 0; background: rgba(0, 0, 0, .25); }
+/* Blick des QB: eine Zeile, wo gerade niemand steht (Draufsicht unten hinter dem QB, sonst oben vor der Tribüne) */
+.c-eyes { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); max-width: calc(100% - 12px); padding: 4px 11px; border-radius: 8px; background: rgba(10, 14, 30, .88); border: 2px solid #ffe066; color: #fff; font: 700 clamp(12.5px, 1.6vw, 16px)/1.25 'DM Sans', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.c-eyes.open { border-color: #7dff9a; }
+.c-viewer[data-view="top"] .c-eyes { top: auto; bottom: 34px; }
 .c-ovl-hint small { display: block; margin-top: 3px; color: #ffd84d; font: 600 11.5px/1.2 'DM Sans', sans-serif; }
 .c-ovl-hint { text-align: center; position: absolute; left: 50%; top: 6px; transform: translateX(-50%); padding: 6px 10px; background: rgba(0, 0, 0, .8); color: #fff; font: 400 clamp(8px, 1.6vw, 12px) 'Press Start 2P', monospace; white-space: nowrap; border: 2px solid #fff; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { border-color: #ffd84d; } }
@@ -571,3 +578,30 @@ body.kids .c-ovl-tip { font: 600 16px 'Fredoka', sans-serif; padding: 8px 12px; 
 .k-replay { background: #fff3c4 !important; color: #5a3b00 !important; border-color: #f0b400 !important; font-size: 1.05rem !important; }
 .g-screen canvas.fd-hud { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 canvas[hidden] + canvas.fd-hud { display: none; }
+/* Mini-Bilder auf den Call-Karten (mini.js) */
+.g-call.pic { padding: 8px 8px 9px; justify-content: flex-start; }
+.g-call.pic .fd-mini { margin-bottom: 5px; }
+.g-call.pic b i { font-style: normal; }
+.g-calls.pics { grid-template-columns: repeat(auto-fill, minmax(max(92px, 22%), 1fr)); gap: 7px; }
+.g-calls.pics .g-call { padding: 6px 6px 8px; }
+.g-calls.pics .g-call b { font-size: 16px; }
+.g-calls.pics .g-call b i { display: none; }
+.g-calls.pics .g-call span { font-size: 11.5px; line-height: 1.3; }
+@media (max-width: 520px) { .g-calls.pics .g-call b { text-align: center; font-size: 15.5px; } .g-calls.pics .g-call span { display: none; } }
+@media (orientation: landscape) and (max-height: 500px) { .g-calls.pics { gap: 5px; } .g-calls.pics .g-call { padding: 4px 4px 5px; } .g-calls.pics .g-call .fd-mini { margin-bottom: 3px; } .g-calls.pics .g-call b { text-align: center; font-size: 14px; } .g-calls.pics .g-call span { display: none; } }
+.fd-mini { display: block; width: 100%; height: auto; border-radius: 6px; }
+.fd-mini * { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fd-mini .m-turf { fill: #2f7a37; }
+.fd-mini .m-los { stroke: #6fb1ff; stroke-width: .5; }
+.fd-mini .m-fd { stroke: #ffd84d; stroke-width: .35; opacity: .55; }
+.fd-mini .m-r { stroke: #fff; stroke-width: .8; opacity: .92; }
+.fd-mini .m-main { stroke: #ffd84d; stroke-width: 1.15; }
+.fd-mini .m-run { stroke: #ffd84d; stroke-width: 1.1; }
+.fd-mini .m-blk { stroke: #fff; stroke-width: .55; opacity: .85; }
+.fd-mini .m-fake { stroke: #fff; stroke-width: .7; stroke-dasharray: 1.2 1; opacity: .8; }
+.fd-mini .m-off { fill: #ff7a3d; } .fd-mini .m-ol { fill: #ffb08a; } .fd-mini .m-dim { fill: #ffb08a; opacity: .55; }
+.fd-mini .m-def { fill: #10224a; stroke: #fff; stroke-width: .4; }
+.fd-mini .m-z { fill: rgba(255, 255, 255, .3); stroke: rgba(255, 255, 255, .75); stroke-width: .3; }
+.fd-mini .m-man { stroke: #fff; stroke-width: .6; stroke-dasharray: 1 .8; }
+.fd-mini .m-ring { stroke: #fff; stroke-width: .4; opacity: .8; }
+.fd-mini .m-blitz { stroke: #ff5a5a; stroke-width: 1.1; }

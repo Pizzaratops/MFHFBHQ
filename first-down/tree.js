@@ -347,7 +347,7 @@ const FD_NODES = {
       caption: 'Fünf Blocker plus der HB schützen den QB. Vier Receiver laufen Routen in verschiedene Tiefen.',
     },
     choices: [
-      { to: 'o-pass-quick', label: 'Quick Game', sub: '0–7 Yards, Ball nach 2 Sekunden weg' },
+      { to: 'o-pass-quick', label: 'Quick Game', sub: '0–7 Yards, der Ball ist sofort weg' },
       { to: 'o-pass-mid', label: 'Intermediate Pass', sub: '10–20 Yards, braucht gute Line' },
       { to: 'o-pass-deep', label: 'Deep Pass', sub: '20+ Yards, Big Play oder nichts' },
       { to: 'o-pass-screen', label: 'Screen', sub: 'Kurz zum HB, Blocker davor' },

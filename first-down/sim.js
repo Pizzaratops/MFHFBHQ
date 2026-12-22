@@ -868,18 +868,20 @@
         g.globalAlpha = 1;
       }
       // Gap-Anzeige: drei Bänder vor der Line (von der Seite liegt „Links“ oben)
-      const ringIds = {};
-      if (ctx.gaps && ctx.gaps.kind === 'run') {
+      const ringIds = {}, gA = gapAlpha(ctx, fr.t);
+      if (ctx.gaps && ctx.gaps.kind === 'run' && gA > 0.05) {
         const x0 = sx(yl - 0.6), x1 = sx(yl + 5.6);
         ctx.gaps.opts.forEach(o => {
           const y0 = sy(o.x - 2.5), y1 = sy(o.x + 2.5), col = ctx.gapHint ? GAP_COL(o) : '#ffffff';
-          g.globalAlpha = 0.3; g.fillStyle = col; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-          g.globalAlpha = 0.9; for (let x = x0; x < x1; x += 4) { g.fillRect(x, y0, 2, 1); g.fillRect(x, y1 - 1, 2, 1); }
+          g.globalAlpha = 0.3 * gA; g.fillStyle = col; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+          g.globalAlpha = 0.9 * gA; for (let x = x0; x < x1; x += 4) { g.fillRect(x, y0, 2, 1); g.fillRect(x, y1 - 1, 2, 1); }
           g.globalAlpha = 1; (o.defIds || []).forEach(id => { ringIds[id] = '#ff3b3b'; });
         });
         // Gelb: Diesen Verteidiger nimmt gleich der Vorblocker, er zählt nicht mit
         (ctx.gaps.leads || []).forEach(([b, d]) => { ringIds[d] = '#ffd84d'; dots(g, [sx(yl + fr.P[b][1]), sy(fr.P[b][0]) - 6], [sx(yl + fr.P[d][1]), sy(fr.P[d][0]) - 6]); });
       }
+      const gz = gazeAt(ctx, fr, fr.t);
+      if (gz) { g.globalAlpha = 0.32; g.fillStyle = gz.col; g.beginPath(); gz.tri.forEach((q, i) => { const x = sx(yl + q[1]), y = sy(q[0]) - (i ? 0 : 6); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); g.globalAlpha = 1; ringIds[gz.id] = gz.col; }
       // Spieler
       const prev = sim.frames[Math.max(0, fi - 2)];
       const list = sim.actors.map(a => ({ a, p: fr.P[a.id] })).sort((m, n) => m.p[0] - n.p[0]);
@@ -1015,6 +1017,18 @@
     if (t < r + 0.25) return 1;
     return 1 - ease(clamp((t - r - 0.25) / 0.6, 0, 1));
   }
+  // Blick des QB: ctx.looks = [{ id, t0, t1, open }] aus FDJOBS.eyes. Wen schaut er gerade an? Der Blick wandert weich weiter.
+  // Ergebnis: Dreieck auf dem Boden (Yards), Farbe (gelb = schaut, grün = frei) und die Figur am Ende des Blicks
+  function gazeAt(ctx, fr, t) {
+    const L = ctx.looks; if (!L || !L.length || t < L[0].t0 || t > L[L.length - 1].t1 || !fr.P.QB) return null;
+    let i = L.findIndex(l => t < l.t1); if (i < 0) i = L.length - 1;
+    const l = L[i], to = fr.P[l.id]; if (!to) return null;
+    const k = i ? ease(clamp((t - l.t0) / 0.2, 0, 1)) : 1, p = k < 1 ? lerp(fr.P[L[i - 1].id], to, k) : to, q = fr.P.QB;
+    const dx = p[0] - q[0], dd = p[1] - q[1], n = Math.hypot(dx, dd) || 1, r = 1.7, e = [p[0] + dx / n * 1.3, p[1] + dd / n * 1.3];
+    return { id: l.id, col: l.open && k >= 1 ? '#7dff9a' : '#ffe066', tri: [q, [e[0] - dd / n * r, e[1] + dx / n * r], [e[0] + dd / n * r, e[1] - dx / n * r]] };
+  }
+  // Gaps im Bild: im Read (Karriere, Replay) voll, in der NFL-Woche nur rund um den Handoff (ctx.gapFade)
+  const gapAlpha = (ctx, t) => ctx.gapFade ? readZoom(ctx, t, true) : 1;
   function TopView(canvas) {
     const out = canvas.getContext('2d');
     const lo = document.createElement('canvas'), g = lo.getContext('2d');
@@ -1157,6 +1171,8 @@
       const ga = ctx.gaps ? Math.max(clamp(z * 1.6, 0, 1), ctx.gapsHold ? 1 : 0) : 0;
       if (ga > 0) gaps(ctx, fr, ga);
       if (ra > 0 && sim.routes && ctx.routes !== false) routes(sim, ctx, ra);
+      const gz = gazeAt(ctx, fr, t);
+      if (gz) { g.globalAlpha = 0.34; g.fillStyle = gz.col; g.beginPath(); gz.tri.forEach((q, i) => { i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1])); }); g.closePath(); g.fill(); g.globalAlpha = 1; }
       // Spieler: hinten zuerst (weiter vorne im Feld = weiter oben im Bild)
       const list = sim.actors.map(a => ({ a, p: fr.P[a.id] })).sort((m, n) => n.p[1] - m.p[1]);
       const carrier = fr.ball.held && fi > 7 ? fr.ball.held : null;
@@ -1167,6 +1183,7 @@
         g.drawImage(sp.sh, x, y); g.drawImage(sp.cv, x, y);
       });
       if (ga > 0) gapRings(ctx, fr, ga, big);
+      if (gz) { const p = fr.P[gz.id], r = big ? 8 : 6; pixCircle(g, X(p[0]), Y(p[1]), r, '#101820'); pixCircle(g, X(p[0]), Y(p[1]), r - 1, gz.col); }
       // Ball: beim Träger an der Seite, im Flug mit Schatten
       const b = fr.ball;
       if (carrier && fr.P[carrier]) {
@@ -1276,14 +1293,15 @@
         g.globalAlpha = 1;
       }
       // Gap-Anzeige: drei Felder auf dem Boden vor der Line, freie Verteidiger darin bekommen einen roten Ring
-      const ringIds = {};
-      if (ctx.gaps && ctx.gaps.kind === 'run') ctx.gaps.opts.forEach(o => {
+      const ringIds = {}, gA = gapAlpha(ctx, t), gz = gazeAt(ctx, fr, t);
+      if (gz) { g.globalAlpha = 0.3; quad(gz.tri, gz.col); g.globalAlpha = 1; ringIds[gz.id] = gz.col; }
+      if (ctx.gaps && ctx.gaps.kind === 'run' && gA > 0.05) ctx.gaps.opts.forEach(o => {
         const col = ctx.gapHint ? GAP_COL(o) : '#ffffff', x0 = o.x - 2.4, x1 = o.x + 2.4;
-        g.globalAlpha = 0.28; quad([[x0, -0.6], [x1, -0.6], [x1, 5.6], [x0, 5.6]], col);
-        g.globalAlpha = 0.9; line(x0, -0.6, x0, 5.6, col); line(x1, -0.6, x1, 5.6, col); line(x0, 5.6, x1, 5.6, col); g.globalAlpha = 1;
+        g.globalAlpha = 0.28 * gA; quad([[x0, -0.6], [x1, -0.6], [x1, 5.6], [x0, 5.6]], col);
+        g.globalAlpha = 0.9 * gA; line(x0, -0.6, x0, 5.6, col); line(x1, -0.6, x1, 5.6, col); line(x0, 5.6, x1, 5.6, col); g.globalAlpha = 1;
         (o.defIds || []).forEach(id => { ringIds[id] = '#ff3b3b'; });
       });
-      if (ctx.gaps) (ctx.gaps.leads || []).forEach(([b, d]) => { ringIds[d] = '#ffd84d'; const p = P(fr.P[b][0], fr.P[b][1], 0.6), q = P(fr.P[d][0], fr.P[d][1], 0.6); if (p && q) dots(g, p, q); });
+      if (ctx.gaps && gA > 0.05) (ctx.gaps.leads || []).forEach(([b, d]) => { ringIds[d] = '#ffd84d'; const p = P(fr.P[b][0], fr.P[b][1], 0.6), q = P(fr.P[d][0], fr.P[d][1], 0.6); if (p && q) dots(g, p, q); });
       // Spieler (hinten zuerst)
       const prev = sim.frames[Math.max(0, fi - 2)];
       const list = sim.actors.map(a => ({ a, p: fr.P[a.id] })).sort((m, n) => n.p[1] - m.p[1]);

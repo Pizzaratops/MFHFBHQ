@@ -32,6 +32,7 @@
       <div class="g-screen c-screen">
         <canvas class="pix c-pix"></canvas><canvas class="c-top" hidden></canvas><canvas class="pix c-ego" hidden></canvas>
         <div class="c-ovl" hidden></div>
+        <div class="c-eyes" hidden></div>
         <div class="c-timer" hidden><i></i></div>
         <div class="g-label" role="status" hidden></div>
       </div>
@@ -67,10 +68,11 @@
     if (cur) cur.cancel();
     const q = s => root.querySelector(s), pixC = q('.c-pix'), topC = q('.c-top'), egoC = q('.c-ego');
     const R = { pixel: PixelView(pixC), top: TopView(topC), ego: EgoView(egoC) };
-    const V = cur = { root, ovl: q('.c-ovl'), label: q('.g-label'), timer: q('.c-timer'), raf: 0, last: null, read: null };
+    const V = cur = { root, ovl: q('.c-ovl'), eyes: q('.c-eyes'), label: q('.g-label'), timer: q('.c-timer'), raf: 0, last: null, read: null };
     V.view = () => R[view];
     V.sync = () => {
       pixC.hidden = view !== 'pixel'; topC.hidden = view !== 'top'; egoC.hidden = view !== 'ego';
+      root.dataset.view = view;
       root.querySelectorAll('[data-fdview]').forEach(b => { b.classList.toggle('on', b.dataset.fdview === view); b.setAttribute('aria-pressed', String(b.dataset.fdview === view)); });
       root.querySelectorAll('[data-fdspeed]').forEach(b => b.classList.toggle('on', +b.dataset.fdspeed === speed));
     };
@@ -79,19 +81,23 @@
     V.still = (sim, ctx) => { V.stop(); V.label.hidden = true; Object.keys(R).forEach(k => R[k].reset()); V.draw(sim, 0, ctx); }; // Bild vor dem Snap
     V.stop = () => { cancelAnimationFrame(V.raf); V.raf = 0; };
     // Alles anhalten (Seite wechseln, neuer Spielzug): Animation, offener Read, Overlays
-    V.cancel = () => { V.stop(); if (V.read) V.read.close(); V.replaying = null; V.ovl.hidden = true; V.ovl.innerHTML = ''; V.timer.hidden = true; playing(false); };
+    V.cancel = () => { V.stop(); if (V.read) V.read.close(); V.replaying = null; V.ovl.hidden = true; V.ovl.innerHTML = ''; V.eyes.hidden = true; V.timer.hidden = true; playing(false); };
 
     // Ab Bild `from` abspielen, bei Spielzeit stopT anhalten (Read), am Ende done(letztes Bild)
     V.play = (sim, ctx, from, stopT, done) => {
       if (stopT != null) { ctx.readT = stopT; ctx.readRun = sim.type === 'run'; } // Kamera im Read-Moment: siehe readZoom in sim.js; ctx.focus = Receiver zur Auswahl
       V.stop();
       if (!from) { Object.keys(R).forEach(k => R[k].reset()); V.label.hidden = true; }
+      let eye = null; const look = t => { // Blick des QB mitlesen (ctx.looks)
+        const l = ctx.looks.find(x => t >= x.t0 && t < x.t1) || null; if (l === eye) return; eye = l;
+        V.eyes.hidden = !l; if (l) { V.eyes.textContent = '👀 ' + l.text; V.eyes.className = 'c-eyes' + (l.open ? ' open' : ''); }
+      };
       let fi = from || 0, last = 0, acc = !from && sim.routes && ctx.routes !== false ? -(o.lead || 1.1) : 0, labeled = !!from && sim.frames[fi].t >= sim.labelAt;
       const step = ts => {
         if (!last) last = ts;
-        acc += Math.min((ts - last) / 1000, 0.25) * speed * (o.pace || 1); last = ts; // nach einem Tab-Wechsel nicht vorspringen
+        acc += Math.min((ts - last) / 1000, 0.25) * speed * (o.pace || 1) * (eye ? 0.7 : 1); last = ts; // nach einem Tab-Wechsel nicht vorspringen
         while (acc >= sim.dt && fi < sim.frames.length - 1) { if (stopT != null && sim.frames[fi + 1].t > stopT) break; fi++; acc -= sim.dt; }
-        V.draw(sim, fi, ctx);
+        V.draw(sim, fi, ctx); if (ctx.looks) look(sim.frames[fi].t);
         if (!labeled && sim.label && sim.frames[fi].t >= sim.labelAt) { labeled = true; showLabel(sim); }
         if (fi >= sim.frames.length - 1 || (stopT != null && sim.frames[fi + 1].t > stopT)) { V.raf = 0; if (done) done(fi); return; }
         V.raf = requestAnimationFrame(step);

@@ -58,12 +58,7 @@
   // ---------- Auflösung ----------
   // Kader-Werte (75 = Durchschnitt) als Zuschläge fürs Modell
   const adjOf = (off, def) => ({ run: (off.rb - 75) * 0.03 + (off.ol - 75) * 0.02, sack: (def.edge - 75) * 0.0025 - (off.ol - 75) * 0.002, comp: (off.qb - 75) * 0.003 + (off.wr - 75) * 0.002 - (def.cb - 75) * 0.0025, yac: (off.wr - 75) * 0.03 });
-  const INC = {
-    pbu: ['ABGEWEHRT!', 'Der Verteidiger war dran und hat den Ball weggeschlagen.'],
-    over: ['ZU WEIT!', 'Der Ball war zu weit – tiefe Würfe sind schwerer zu treffen.'],
-    drop: ['DROP!', 'Fallen gelassen – das passiert auch Profis.'],
-    miss: ['DANEBEN!', 'Knapp daneben geworfen.'],
-  };
+  const INC = FM.INC;
   const sackRoll = (o, d, off, def) => FM.sackRoll(o, d, adjOf(off, def));
   function resolvePlay(o, d, st, off, def, pick) { const r = FM.resolve(o, d, st, pick, adjOf(off, def)); if (r.why) r.label = INC[r.why][0]; return r; }
   // Ziel im Bild: Lücke beim Run, Receiver beim Pass
@@ -196,10 +191,10 @@
   }
   const playDemoOf = o => ({ o, d: OPLAYS[o].show, best: true, dec: OPLAYS[o].kind === 'run' ? { type: 'run', yards: 7 } : { type: 'comp', yac: 4 } });
   function newCard(card) {
-    const b = (act, k, x, sub) => `<button class="g-call" data-${act}="${k}"><b>${x.icon} ${x.name}</b><span>${sub}</span></button>`;
-    return `<p class="c-ltext">Tippe etwas an, dann siehst du es auf dem Feld.</p>
-      ${card.plays.length ? `<h4 class="c-newh">Deine neuen Plays</h4><div class="g-calls">${card.plays.map(k => b('newplay', k, OPLAYS[k], `${OPLAYS[k].short} · <b>${OPLAYS[k].fit}</b>`)).join('')}</div>` : ''}
-      ${card.covs.length ? `<h4 class="c-newh">Neue Coverages beim Gegner</h4><div class="g-calls">${card.covs.map(k => b('newcov', k, DCALLS[k], lookOf(k).title)).join('')}</div>` : ''}`;
+    const b = window.FDMINI.card;
+    return `<p class="c-ltext">Tippe etwas an, dann siehst du es auf dem Feld. Gelb ist der Weg, auf den es ankommt.</p>
+      ${card.plays.length ? `<h4 class="c-newh">Deine neuen Plays</h4><div class="g-calls">${card.plays.map(k => b('newplay', k, `${OPLAYS[k].short} · <b>${OPLAYS[k].fit}</b>`)).join('')}</div>` : ''}
+      ${card.covs.length ? `<h4 class="c-newh">Neue Coverages beim Gegner</h4><div class="g-calls">${card.covs.map(k => b('newcov', k, lookOf(k).title)).join('')}</div>` : ''}`;
   }
   function showNew(kind, k) {
     document.querySelectorAll('[data-newplay], [data-newcov]').forEach(b => b.classList.toggle('on', (b.dataset.newplay || b.dataset.newcov) === k));
@@ -265,7 +260,7 @@
     const V = newViewer(), me = myTeam(), opp = oppTeam(w.n), meOff = dr.type !== 'dcall';
     const ctx = { yl: st.yl, toGo: st.toGo, offTeam: meOff ? me : opp, defTeam: meOff ? opp : me };
     const neutral = { qb: 72, rb: 72, wr: 72, ol: 72, edge: 72, cb: 72 };
-    const calls = (keys, src) => `<div class="g-calls">${keys.map(k => `<button class="g-call" data-dpick="${k}"><b>${src[k].icon} ${src[k].name}</b><span>${src[k].short}</span></button>`).join('')}</div>`;
+    const calls = (keys, src) => `<div class="g-calls pics">${keys.filter(k => src[k]).map(k => window.FDMINI.card('dpick', k)).join('')}</div>`;
     const done = (ok, text, extra) => {
       if (ok) R.dok++;
       AU(ok ? 'right' : 'wrong');
@@ -458,7 +453,7 @@
         <button class="g-cat" ${runs.length === 1 ? `data-o="${runs[0]}"` : 'data-cat="run"'}><b>🏃 Run</b><span>${runs.length === 1 ? OPLAYS[runs[0]].name : 'Ball an den HB'}</span></button>
         <button class="g-cat" ${passes.length === 1 ? `data-o="${passes[0]}"` : 'data-cat="pass"'}><b>🎯 Pass</b><span>${passes.length === 1 ? OPLAYS[passes[0]].name : 'Kurz bis tief'}</span></button>
         ${pas.length ? `<button class="g-cat" ${pas.length === 1 ? `data-o="${pas[0]}"` : 'data-cat="pa"'}><b>🎭 Play-Action</b><span>Fake, dann werfen</span></button>` : ''}</div>`;
-      else body = `<p class="g-q">${G.sub === 'run' ? 'Welcher Run?' : G.sub === 'pa' ? 'Welche Play-Action?' : 'Welcher Pass?'} <button class="g-back" data-act="back">← zurück</button></p><div class="g-calls">${(G.sub === 'run' ? runs : G.sub === 'pa' ? pas : passes).map(k => `<button class="g-call" data-o="${k}"><b>${OPLAYS[k].icon} ${OPLAYS[k].name}</b><span>${OPLAYS[k].short}</span></button>`).join('')}</div>`;
+      else body = `<p class="g-q">${G.sub === 'run' ? 'Welcher Run?' : G.sub === 'pa' ? 'Welche Play-Action?' : 'Welcher Pass?'} <button class="g-back" data-act="back">← zurück</button></p><div class="g-calls pics">${(G.sub === 'run' ? runs : G.sub === 'pa' ? pas : passes).map(k => window.FDMINI.card('o', k)).join('')}</div>`;
       p.innerHTML = `${last}${head}${body}`;
     } else {
       const tip = FM.defTip(expect(oppTeam(R.week).off, pd.o, st).run);
@@ -467,7 +462,7 @@
         <button class="g-cat" data-d="box"><b>🧱 Run stoppen</b><span>8 in die Box</span></button>
         <button class="g-cat" data-cat="cover"><b>🕸️ Pass Defense</b><span>Man oder Zone</span></button>
         <button class="g-cat" data-cat="blitzes"><b>⚡ Blitz</b><span>Mehr Leute auf den QB</span></button></div>`
-        : `<p class="g-q">${G.sub === 'blitzes' ? 'Welcher Blitz?' : 'Welche Coverage?'} <button class="g-back" data-act="back">← zurück</button></p><div class="g-calls">${(G.sub === 'blitzes' ? ['blitz', 'c0', 'fire'] : ['c2', 'c3', 'c4', 'man', 'press']).filter(k => DCALLS[k]).map(k => `<button class="g-call" data-d="${k}"><b>${DCALLS[k].icon} ${DCALLS[k].name}</b><span>${DCALLS[k].short}</span></button>`).join('')}</div>`;
+        : `<p class="g-q">${G.sub === 'blitzes' ? 'Welcher Blitz?' : 'Welche Coverage?'} <button class="g-back" data-act="back">← zurück</button></p><div class="g-calls pics">${(G.sub === 'blitzes' ? ['blitz', 'c0', 'fire'] : ['c2', 'c3', 'c4', 'man', 'press']).filter(k => DCALLS[k]).map(k => window.FDMINI.card('d', k)).join('')}</div>`;
       p.innerHTML = `${last}${head}${body}`;
     }
   }
@@ -501,8 +496,12 @@
   function defPlay(d) {
     const G = R.G, st = G.st, pd = G.pending, o = pd.o, ctx = ctxOf(), oR = oppRatings(R.week), my = offRatings();
     begin(`${DCALLS[d].icon} ${DCALLS[d].name} gegen ${OPLAYS[o].icon} ${OPLAYS[o].name}`);
-    const sack = sackRoll(o, d, oR, my), ro = sack ? null : scoreRead(readOptions(o, d, pd.seed), st, o, d), pick = cpuPick(ro, oR.qb);
+    const sack = sackRoll(o, d, oR, my), ro = scoreRead(readOptions(o, d, pd.seed), st, o, d), pick = sack ? null : cpuPick(ro, oR.qb);
     const sim = buildSim(o, d, sack ? { type: 'sack' } : resolvePlay(o, d, st, oR, my, pick), st.yl, aim(ro, pick, pd.seed));
+    // Der gegnerische QB liest selbst: Man sieht, wen deine Coverage ihm wegnimmt
+    const E = window.FDJOBS.eyes(o, ro, pick, sim); G.eyes = window.FDJOBS.after(o, E.text, pick, sim).map(rich);
+    if (E.looks) ctx.looks = E.looks;
+    if (ro && ro.kind === 'run') Object.assign(ctx, { gaps: ro, gapHint: true, gapFade: true, readT: ro.tDec, readRun: true });
     FV.playing(true);
     R.V.play(sim, ctx, 0, null, () => applyPlay(o, d, sim, null, null, true));
   }
@@ -537,7 +536,7 @@
       const il = incLine(sim); if (il) fb.push(il);
     } else {
       const e = expect(oppTeam(R.week).off, o, before), g = goodDefs(e.mix, before), good = g.indexOf(d) >= 0; G.total++; if (good) G.good++;
-      fb.push(`${good ? '✅' : '❌'} <b>Call:</b> ${defText(good, g, e, o, d, before)}`);
+      fb.push(`${good ? '✅' : '❌'} <b>Call:</b> ${defText(good, g, e, o, d, before)}`, ...(G.eyes || []));
     }
     G.fb = fb.join('<br>') + (G.replay ? replayBtn : '');
     FV.playing(false);

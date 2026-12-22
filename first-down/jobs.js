@@ -6,6 +6,7 @@
 //    job(p, sc)    → Satz mit {Glossar}-Begriffen (Aufgabe in diesem Spielzug)
 //    now(p, t, sc) → { text, rel } oder null (rel = Spieler, um den es gerade geht)
 //    zoneOf(p, sc) → Index der Zone in sc.zones oder −1
+//    eyes(o, ro, pick, sim) → Blick des QB für NFL-Woche und CPU-Gegner: { looks, text } (looks zeichnet sim.js)
 //  sc.info: { kind: 'pass'|'run'|'', o: Play, cover: Coverage, target, tThrow, tCatch, carrier, tHand,
 //             tEnd, result, sack, sacker, picker, fake, form, key }
 //  Selbsttest: node sports/nfl/scripts/check-first-down.js (jeder Spieler auf jeder Seite hat einen Text)
@@ -28,7 +29,8 @@
     if (p.lab === 'WR') {
       const mates = sc.players.filter(q => q.side === 'off' && q.lab === 'WR' && (q.start[0] < MID) === (x < MID));
       const outer = mates.reduce((m, q) => Math.abs(q.start[0] - MID) > Math.abs(m.start[0] - MID) ? q : m);
-      where = (mates.length === 3 && Math.max(...mates.map(q => q.start[0])) - Math.min(...mates.map(q => q.start[0])) < 6 ? 'im Bunch ' : outer === p ? 'außen ' : 'im Slot ') + lr(x);
+      const xs = mates.map(q => Math.abs(q.start[0] - MID)), my = Math.abs(p.start[0] - MID);
+      where = mates.length === 3 && Math.max(...xs) - Math.min(...xs) < 6 ? 'im Bunch ' + (my === Math.min(...xs) ? 'innen' : outer === p ? 'außen' : 'vorne') : (outer === p ? 'außen ' : 'im Slot ') + lr(x);
     } else if (p.lab === 'S') where = d >= 10 ? 'tief ' + lr(x) : 'vorne ' + lr(x);
     else if (p.lab === 'NB') where = (Math.abs(x - MID) > 9 ? 'im Slot ' : 'an der Line ') + lr(x);
     else if (['TE', 'DE', 'DT', 'LB', 'CB'].indexOf(p.lab) >= 0) where = lr(x);
@@ -231,5 +233,53 @@
     return { text: has ? `frei, noch ${yds(g)} bis zum Ball` : 'noch frei', rel: has ? car.id : null };
   }
 
-  window.FDJOBS = { title, job, now, zoneOf, who, NOUN };
+  // ---------- Blick des QB (er liest selbst) ----------
+  // ro = bewertete Reads (FDMODEL.scoreRead), pick = wohin der Ball geht (null: Sack oder Screen), sim = fertiger Spielzug.
+  // Sieht er eine gute Option, geht er die gedeckten davor kurz durch. Nimmt er eine schlechte, hat er sich zu früh festgelegt.
+  // looks: für das Bild (sim.js zeichnet den Blick, viewer.js die Zeile dazu), text: kurz für das Panel nach dem Spielzug
+  function eyes(o, ro, pick, sim) {
+    if (ro && ro.kind === 'run') return { looks: null, text: gapText(ro, pick) };
+    const FM = window.FDMODEL, ball = window.FDSIM.diagOf(o).ball || [], fake = ball.find(b => b[0] === 'fake'), pb = ball.find(b => b[0] === 'pass'), main = pb && pb[1];
+    const players = sim.actors.map(a => ({ id: a.id, side: a.side, lab: a.lab, start: sim.frames[0].P[a.id] }));
+    const pos = id => { const p = players.find(q => q.id === id), w = title(p, { players }).where; return p.lab === 'WR' ? w.replace(/^im /, '') : who(p, { players }); }; // „Slot links“, „außen rechts“, „TE rechts“, „HB“
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1), yd = v => v >= 8 ? 'viel Platz' : v < 0.5 ? 'kein Platz' : num(v) + ' Yards Platz';
+    const to = id => { const w = pos(id); return (w.indexOf('außen') === 0 ? 'nach ' : 'zum ') + w; }, long = id => who(players.find(q => q.id === id), { players });
+    const sack = sim.type === 'sack', t0 = fake ? fake[2] + 0.35 : 0.3, t1 = sack ? sim.labelAt - 0.1 : sim.tDec;
+    if (!ro) { // Screen: wegschauen, dann kurz zum HB
+      if (sack || !main) return { looks: null, text: '' };
+      const mid = t0 + (t1 - t0) * 0.6; return { looks: [{ id: 'X', t0, t1: mid, text: 'Schaut tief zur Tarnung' }, { id: main, t0: mid, t1: t1 + 0.35, open: true, text: 'Kurz zum HB' }], text: 'Schaut tief zur Tarnung, dann kurz zum {HB}.' };
+    }
+    const opts = ro.opts.slice().sort((a, b) => (b.id === main) - (a.id === main)), shut = x => x.open < 0.5, max = Math.max(1, Math.min(3, Math.floor((t1 - t0) / 0.45)));
+    if (sack || !pick) {
+      const l = opts.filter(shut).concat(opts.filter(x => !shut(x))).slice(0, Math.min(2, max)), dt = (t1 - t0) / l.length;
+      return { looks: l.map((x, i) => ({ id: x.id, t0: t0 + i * dt, t1: t0 + (i + 1) * dt, text: `${cap(pos(x.id))}: ${shut(x) ? 'gedeckt' : 'gleich frei'}` })), text: '' };
+    }
+    const st = x => x.open >= 0.7 ? 'frei' : x.open >= 0.4 ? 'etwas Platz' : 'gedeckt', best = FM.bestOf(ro), good = FM.goodRead(ro, pick);
+    const seen = good ? opts.slice(0, opts.indexOf(pick)).filter(x => shut(x) && x.open < pick.open).slice(0, max - 1) : [], list = seen.concat(pick), dt = (t1 - t0) / (list.length + 0.3);
+    const looks = list.map((x, i) => ({ id: x.id, t0: t0 + i * dt, t1: i === list.length - 1 ? t1 + 0.35 : t0 + (i + 1) * dt, open: x === pick && x.open >= 0.7, text: `${cap(pos(x.id))}: ${st(x)}${x === pick ? (shut(x) ? ', trotzdem Wurf' : ', Wurf!') : ''}` }));
+    let text;
+    if (shut(pick) && (good || shut(best))) text = `Niemand richtig frei. Versuch ${to(pick.id)} (${yd(pick.sep)}).`;
+    else if (!good) text = best.sep > pick.sep + 0.8 && pick.open < 0.7 ? `Zu früh auf den ${long(pick.id)} festgelegt (${yd(pick.sep)}). Freier war der ${long(best.id)} (${yd(best.sep)}).` : `Wurf ${to(pick.id)} (${yd(pick.sep)}). Mehr drin war beim ${long(best.id)}${best.depth > pick.depth + 2 ? `, ${yds(best.depth)} tief` : ` (${yd(best.sep)})`}.`;
+    else text = (seen.length ? `${cap(seen.map(x => pos(x.id)).join(' und '))} gedeckt, dann ` : 'Sofort ') + `${seen.length ? pos(pick.id) + ' ' : ''}${pick.open >= 0.7 ? 'frei' : 'halb frei'}${seen.length ? '' : ': ' + pos(pick.id)} (${yd(pick.sep)}).`;
+    return { looks, text };
+  }
+  // Run: Welche Gap nimmt der HB, und wie voll waren die anderen?
+  const LANE = { L: 'links', M: 'Mitte', R: 'rechts' };
+  function gapText(ro, pick) {
+    if (!pick) return ''; const best = ro.opts.reduce((b, x) => x.open > b.open ? x : b), rest = ro.opts.filter(x => x !== pick);
+    const n = pick.nDef, t = `<b>Gap ${LANE[pick.id]}:</b> ${n === 0 ? 'kein freier Verteidiger' : n === 1 ? 'ein freier Verteidiger' : n + ' freie Verteidiger'}. `;
+    if (ro.opts.every(x => !x.nDef)) return t.trim().replace(/\.$/, ', auch in den anderen Gaps nicht.');
+    return t + (best !== pick && best.nDef < n ? `Freier war es ${best.id === 'M' ? 'in der Mitte' : LANE[best.id]} (${best.nDef}).` : `${LANE[rest[0].id] === 'Mitte' ? 'Mitte' : cap1(LANE[rest[0].id])} ${rest[0].nDef}, ${LANE[rest[1].id]} ${rest[1].nDef}.`);
+  }
+  const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
+  // Nach einem Spielzug, den der QB selbst gelesen hat: sein Blick oder die Gap, dazu warum ein Pass nicht ankam ({Glossar} bleibt drin)
+  function after(o, text, pick, sim) {
+    const out = text ? [window.FDSIM.OPLAYS[o].kind === 'run' ? `🏃 ${text}` : `👀 <b>QB:</b> ${text}`] : [];
+    if (sim.type === 'inc' && sim.why) out.push(`🏈 <b>Incomplete:</b> ${window.FDMODEL.INC[sim.why][1]}`);
+    if (sim.type === 'int') out.push(`🏈 <b>Interception:</b> ${pick && pick.open >= 0.5 ? 'Der Wurf war ungenau, ein Verteidiger hat ihn abgefangen.' : 'Der Verteidiger war näher am Ball als der Receiver.'}`);
+    return out;
+  }
+  const plain = s => s.replace(/\{([^}|]+)(?:\|([^}]+))?\}/g, (m, k, l) => l || k);
+
+  window.FDJOBS = { title, job, now, zoneOf, who, eyes, after, plain, NOUN };
 })();

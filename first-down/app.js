@@ -603,6 +603,8 @@
       <p class="fd-mxnote"><b class="ok">✓</b> klappt oft · <b class="no">✕</b> hat es schwer. Faustregeln aus dem Modell von First Down: Auch ein guter Call geht mal schief.</p>`;
   }
 
+  // Kleines Bild auf den Kacheln, die zu einem Play oder einer Coverage führen
+  const picOf = (c, from) => { const t = NODES[c.to]; return !t || t.only || parent[c.to] !== from ? '' : t.play ? window.FDMINI.play(t.play) : t.cover ? window.FDMINI.cover(t.cover) : ''; };
   function render(id, key) {
     const n = NODES[id] || NODES['o-start'];
     if (!NODES[id]) id = 'o-start';
@@ -627,7 +629,7 @@
       ${n.result ? `<p class="fd-result">📏 ${rich(n.result)}</p>` : ''}
       ${n.ask ? `<p class="fd-ask">${rich(n.ask)}</p>` : ''}
       <div class="fd-choices">${(n.choices || []).map(c => `
-        <a class="fd-choice${c.ghost ? ' ghost' : ''}${parent[c.to] === id ? ' fwd' : ''}" href="#/${c.to}"><b>${esc(c.label)}</b><span>${esc(c.sub || '')}</span></a>`).join('')}
+        <a class="fd-choice${c.ghost ? ' ghost' : ''}${parent[c.to] === id ? ' fwd' : ''}${picOf(c, id) ? ' pic' : ''}" href="#/${c.to}">${picOf(c, id)}<b>${esc(c.label)}</b><span>${esc(c.sub || '')}</span></a>`).join('')}
       </div>
       ${n.see ? `<a class="fd-see" href="#/${n.see}">${seeLab}</a>` : ''}
       ${id === 'o-start' || id === 'd-start' ? '<div><a class="fd-cta" href="karriere.html">🏆 Karriere starten</a><a class="fd-cta" href="spiel.html#/spiel">🎮 NFL-Woche</a><a class="fd-cta" href="spiel.html#/quiz">❔ Quiz</a></div>' : ''}`;
