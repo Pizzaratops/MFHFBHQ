@@ -177,8 +177,15 @@
   //    die Playoff-Teams außer dem Champion, ebenfalls aufsteigend nach Max PF; Champion pickt zuletzt.
   //    Max PF = Summe der bestmöglichen Aufstellungen bis zur letzten Hauptrundenwoche (data/max-pf.js,
   //    stimmt mit Sleepers „Max PF“ überein, geprüft 15.12.2026).
-  // Teams ohne Playoffs stehen damit nach der Hauptrunde fest.
+  // Teams ohne Playoffs stehen damit nach der Hauptrunde fest. Für alle anderen (22.12.2026): Reihenfolge
+  // für jeden noch möglichen Champion durchspielen → slots = mögliche Plätze. Nur einer übrig = fix.
   const ORDER_RULES = ['reverse-champ-last', 'maxpf-champ-last'];
+  // Noch möglicher Champion = Playoff-Team ohne Niederlage im Turnierbaum
+  function aliveTeams(B) {
+    const out = new Set();
+    B.R.forEach(rd => rd.games.forEach(g => { if (g.winner && g.a && g.b) out.add((g.winner === g.a ? g.b : g.a).id); }));
+    return B.seeds.map(x => x.id).filter(id => !out.has(id));
+  }
   function nextDraftOrder(ctx) {
     const { data, ui, league } = ctx;
     const rule = league.draftOrder;
@@ -194,33 +201,77 @@
     const rank = {}; stand.forEach((r, i) => { rank[r.teamId] = i + 1; });
     const champ = B && B.champ ? B.champ.id : null;
     const nP = Math.min(po.teams, stand.length);
-    let rev, maxpf = null;
+    const inPO = id => rank[id] <= nP;
+    const ids = stand.map(r => r.teamId);
+    let maxpf = null;
     if (rule === 'maxpf-champ-last') {
       const W = ((data.MAX_PF || {}).weeks) || {};
       maxpf = {};
       Object.keys(W).filter(w => +w <= regEnd).forEach(w => Object.entries(W[w]).forEach(([id, x]) => { maxpf[id] = (maxpf[id] || 0) + (x.max || 0); }));
       if (!Object.keys(maxpf).length) return null;
-      const byMax = ids => ids.slice().sort((a, b) => (maxpf[a] || 0) - (maxpf[b] || 0));
-      const ids = stand.map(r => r.teamId);
-      const nonP = byMax(ids.filter(id => rank[id] > nP));
-      const pl = byMax(ids.filter(id => rank[id] <= nP && id !== champ));
-      rev = nonP.concat(pl);
-    } else {
-      // Umgekehrte Tabelle, Champion ans Ende, alle anderen rücken nach (Regelwerk Abschnitt 4, Stand 15.12.2026)
-      rev = stand.slice().reverse().map(r => r.teamId).filter(id => id !== champ);
     }
-    if (champ) rev.push(champ);
+    // Reihenfolge, wenn c Champion wird (c = null: noch ohne Champion)
+    const orderWith = c => {
+      let rev;
+      if (maxpf) {
+        const byMax = list => list.slice().sort((a, b) => (maxpf[a] || 0) - (maxpf[b] || 0));
+        rev = byMax(ids.filter(id => !inPO(id))).concat(byMax(ids.filter(id => inPO(id) && id !== c)));
+      } else {
+        // Umgekehrte Tabelle, Champion ans Ende, alle anderen rücken nach (Regelwerk Abschnitt 4, Stand 15.12.2026)
+        rev = ids.slice().reverse().filter(id => id !== c);
+      }
+      return c ? rev.concat(c) : rev;
+    };
+    // Gleicher Max PF (DOPE: Regel noch offen, Regelwerk Abschnitt 9)
+    const sameMax = (a, b) => !!maxpf && inPO(a) === inPO(b) && Math.abs((maxpf[a] || 0) - (maxpf[b] || 0)) < 0.005;
+    const rev = orderWith(champ);
+    const ties = [];
+    for (let i = 1; i < rev.length; i++) if (rev[i] !== champ && sameMax(rev[i - 1], rev[i])) ties.push([rev[i - 1], rev[i]]);
+    // Mögliche Plätze: cases[team][platz] = Champions, bei denen es dieser Platz wird; p = Anteil der Fälle
+    const alive = !done ? [] : champ ? [champ] : B ? aliveTeams(B) : [];
+    const cases = {}, share = {};
+    alive.forEach(c => {
+      const o = orderWith(c);
+      for (let i = 0; i < o.length;) {
+        let k = i + 1;
+        while (k < o.length && o[k] !== c && sameMax(o[k - 1], o[k])) k++; // Gleichstand: jeder Platz der Gruppe möglich
+        for (let t = i; t < k; t++) for (let x = i; x < k; x++) {
+          const cs = (cases[o[t]] = cases[o[t]] || {}), sh = (share[o[t]] = share[o[t]] || {});
+          (cs[x + 1] = cs[x + 1] || []).push(c);
+          sh[x + 1] = (sh[x + 1] || 0) + 1 / alive.length / (k - i);
+        }
+        i = k;
+      }
+    });
     const fmt = v => ui.num(v, 1);
     const list = rev.map(id => {
-      const p = rank[id] <= nP;
       const mp = maxpf ? ` · Max PF ${fmt(maxpf[id] || 0)}` : '';
-      return { id, playoffs: p, champ: id === champ, fixed: !p || !!champ, why: `${id === champ ? '🏆 Champion' : 'Platz ' + rank[id]}${mp}` };
+      const slots = Object.keys(cases[id] || {}).map(Number).sort((a, b) => a - b);
+      return { id, playoffs: inPO(id), champ: id === champ, slots, cases: cases[id] || {}, p: share[id] || {}, fixed: slots.length === 1, tie: ties.some(t => t.includes(id)), why: `${id === champ ? '🏆 Champion' : 'Platz ' + rank[id]}${mp}` };
     });
-    // Gleicher Max PF (DOPE: Regel noch offen, Regelwerk Abschnitt 9)
-    const ties = [];
-    if (maxpf) for (let i = 1; i < rev.length; i++) { const a = rev[i - 1], b = rev[i]; if (Math.abs((maxpf[a] || 0) - (maxpf[b] || 0)) < 0.005 && (rank[a] <= nP) === (rank[b] <= nP)) ties.push([a, b]); }
-    return { season, next: Number(season) + 1, done, list, rank, nP, champ, rule, regEnd, ties };
+    return { season, next: Number(season) + 1, done, list, rank, nP, champ, alive, rule, regEnd, ties };
   }
+
+  // „1.08“ · „1.10/11“ (kurz) bzw. „1.10 oder 1.11“ (lang)
+  const pad2 = n => String(n).padStart(2, '0');
+  const slotShort = (round, slots) => `${parseInt(round, 10)}.${slots.map(pad2).join('/')}`;
+  const slotLong = (round, slots) => {
+    const l = slots.map(x => `${parseInt(round, 10)}.${pad2(x)}`);
+    return l.length > 1 ? `${l.slice(0, -1).join(', ')} oder ${l[l.length - 1]}` : l[0] || '';
+  };
+  // Plätze der Picks im nächsten Draft für andere Seiten (Trade Analyzer, Trade History, Teams, Kader-Check).
+  // of(jahr, ursprungsteam) → { slots, p, fixed } oder null, solange die Hauptrunde läuft bzw. für spätere Jahre.
+  function pickSlots(ctx) {
+    const O = nextDraftOrder(ctx);
+    if (!O || !O.done) return null;
+    const key = s => String(s || '').trim();
+    const by = new Map(), rows = new Map(O.list.map(x => [x.id, x]));
+    (ctx.data.LEAGUE_TEAMS || []).forEach(t => { const x = rows.get(t.id); if (x && x.slots.length) by.set(key(t.name), x); });
+    return { year: O.next, open: O.list.some(x => !x.fixed), of: (year, name) => Number(year) === O.next ? by.get(key(name)) || null : null };
+  }
+  // Daten, die eine Seite dafür laden muss
+  const SLOT_DATA = ['?weekly-scores', '?schedule', '?league-info', '?playoff-scores', '?sport:matchup-advantage', '?max-pf'];
+  Object.assign(MFHFB.draft, { pickSlots, slotShort, slotLong, SLOT_DATA });
 
   function draftOrderHtml(ctx, d, year, rounds) {
     const { data, ui } = ctx, e = ui.esc;
@@ -247,22 +298,25 @@
       `• Pick ${n}: der Champion, in jeder Runde als Letzter. Alle Teams hinter ihm rücken einen Platz vor.`,
       '• Der Draft ist linear: jede Runde in derselben Reihenfolge.',
     ];
-    const status = x => !O.done ? tip(['Noch offen: Die Hauptrunde läuft noch.'])
+    if (O.done && !O.champ) RULES.push('• „fix“ kann sich nicht mehr ändern. Bei den anderen Teams stehen die noch möglichen Picks da.');
+    const names = l => { const n = l.map(id => (tById[id] || {}).name || id).map(v => v.trim()); return n.length > 1 ? `${n.slice(0, -1).join(', ')} oder ${n[n.length - 1]}` : n[0]; };
+    const status = x => !O.done || !x.slots.length ? tip(['Noch offen: Die Hauptrunde läuft noch.'])
       : x.champ ? tip(['Steht fest: Der Champion pickt in jeder Runde als Letzter.'])
-      : x.fixed ? tip([x.playoffs ? 'Steht fest: Der Champion ist entschieden.' : 'Steht fest: An den Picks der Teams ohne Playoffs ändert sich nichts mehr.'])
-      : tip([`Noch offen: Der Champion rutscht auf den letzten Spot (Pick ${n}), alle Playoff-Teams hinter ihm rücken einen Platz vor.`]);
+      : x.fixed ? tip([!x.playoffs ? 'Steht fest: An den Picks der Teams ohne Playoffs ändert sich nichts mehr.'
+        : O.champ ? 'Steht fest: Der Champion ist entschieden.' : 'Steht fest: Das Team ist ausgeschieden, und alle, die noch Champion werden können, picken danach.'])
+      : x.tie ? tip(['Noch offen: Zwei Teams haben denselben Max PF, die Regel dafür fehlt noch.'])
+      : tip(['Noch offen, je nach Champion:', ...x.slots.map(v => `• Pick ${slotShort(1, [v])}: ${names(x.cases[v])}`)]);
     const rows = O.list.map((x, i) => {
       const t = tById[x.id] || { name: x.id, emoji: '' };
       const cells = rounds.map((r, ri) => {
         const o = owner[`${t.name}|${r}`];
-        const pick = `${ri + 1}.${String(i + 1).padStart(2, '0')}`;
+        const pick = slotShort(ri + 1, x.slots.length ? x.slots : [i + 1]);
         return o && o !== t.name
           ? `<td><div class="dcell traded"><small class="muted">${pick}</small> <span class="dname">${e((tByName[o] || {}).emoji || '')} ${e(o)}</span></div></td>`
           : `<td><div class="dcell open"><small class="muted">${pick}</small> <span class="dname">Own</span></div></td>`;
       }).join('');
-      const fix = O.done && x.fixed;
       const cls = [x.champ && 'do-champ', i === nNon && 'do-cut'].filter(Boolean).join(' ');
-      return `<tr${cls ? ` class="${cls}"` : ''}><th class="num">${i + 1}</th><td data-sort-value="${e(t.name)}"><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span><span class="team-name">${e(t.name)}</span><span class="team-owner"><span class="do-st info-tip ${fix ? 'in' : 'open'}" ${status(x)}>${fix ? 'fix' : 'vorläufig'}</span> · ${e(x.why)}</span></span></span></td>${cells}</tr>`;
+      return `<tr${cls ? ` class="${cls}"` : ''}><th class="num">${i + 1}</th><td data-sort-value="${e(t.name)}"><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span><span class="team-name">${e(t.name)}</span><span class="team-owner"><span class="do-st info-tip ${x.fixed ? 'in' : 'open'}" ${status(x)}>${x.fixed ? 'fix' : x.slots.length ? slotLong(1, x.slots) : 'vorläufig'}</span><span class="do-sep"> · </span>${e(x.why)}</span></span></span></td>${cells}</tr>`;
     }).join('');
     const ties = O.ties.length ? `<div class="card po-warn">⚠️ <b>Gleicher Max PF:</b> ${O.ties.map(([a, b]) => e((tById[a] || {}).name || a) + ' / ' + e((tById[b] || {}).name || b)).join(', ')}. Die Regel dafür ist noch offen (Regelwerk Abschnitt 9).</div>` : '';
     return `
@@ -320,7 +374,7 @@
   }
 
   const DATA = ['teams', 'draft', 'trades'];
-  const DATA_FUT = DATA.concat(['?weekly-scores', '?schedule', '?league-info', '?playoff-scores', '?sport:matchup-advantage', '?max-pf']);
+  const DATA_FUT = DATA.concat(MFHFB.draft.SLOT_DATA);
   MFHFB.pages.register({ id: 'draftboard', section: 'draft', label: 'Draft Board', icon: '📋', applies: { sport: ['nfl'] }, data: DATA, render: draftboard });
   MFHFB.pages.register({ id: 'keepers', section: 'draft', label: 'Keeper', icon: '🔒', applies: { sport: ['nfl'], keepers: [true] }, data: DATA, render: keepersPage });
   MFHFB.pages.register({

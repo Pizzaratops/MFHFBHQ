@@ -91,7 +91,7 @@
     const d = MFHFB.draft.normalize(data);
     const years = Object.keys(d.future).map(Number).sort((a, b) => a - b);
     const rounds = MFHFB.draft.futureRounds(league, d);
-    const val = MFHFB.trade ? MFHFB.trade.valuer(data) : null;
+    const val = MFHFB.trade ? MFHFB.trade.valuer(data, MFHFB.draft.pickSlots(ctx)) : null; // Picks im nächsten Draft nach Platz
     // Bilanz
     const { season, weeks } = ui.seasonWeeks(data.WEEKLY_SCORES);
     const rec = {};
@@ -101,7 +101,7 @@
       const roster = rosters[t.id] || [];
       const S = scoreTeam(roster, V.season, slots), D = scoreTeam(roster, V.dyn, slots);
       const picks = years.flatMap(y => MFHFB.draft.picksHeld(d, teams, t.name, y, rounds)
-        .map(p => ({ year: y, round: p.round, origin: p.origin, own: p.isOwn, v: val ? val.pickValue(y, p.round) || 0 : 0 })));
+        .map(p => ({ year: y, round: p.round, origin: p.origin, own: p.isOwn, v: val ? val.pickValue(y, p.round, p.origin) || 0 : 0 })));
       const draft = picks.reduce((a, p) => a + p.v, 0);
       const dynOverall = D.full + W_PICKS * draft;
       let wa = 0, ws = 0;
@@ -271,7 +271,8 @@
   MFHFB.pages.register({
     id: 'kadercheck', section: 'standings', label: 'Kader-Check', icon: '🩺',
     applies: { sport: ['nfl'], format: ['Dynasty'] },
-    data: ['teams', 'rosters-live', 'weekly-scores', 'sport:trade-values', '?projections', 'draft', 'trades', '?league-info'], // trades.js enthält FUTURE_PICKS
+    data: ['teams', 'rosters-live', 'weekly-scores', 'sport:trade-values', '?projections', 'draft', 'trades', '?league-info', // trades.js enthält FUTURE_PICKS
+      '?schedule', '?playoff-scores', '?sport:matchup-advantage', '?max-pf'], // für die Plätze im nächsten Draft (MFHFB.draft.SLOT_DATA)
     title: () => 'Kader-Check', render, mount,
   });
   MFHFB.kaderCheck = { model, scoreTeam, partners };

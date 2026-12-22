@@ -111,7 +111,7 @@
     const d = MFHFB.draft ? MFHFB.draft.normalize(data) : null;
     const years = d && d.season ? Object.keys(d.future).map(Number).filter(y => y > (d.hasResults ? d.season : d.season - 1)).sort((a, b) => a - b) : [];
     const rounds = d ? MFHFB.draft.futureRounds(ctx.league, d) : [];
-    const picksOf = name => years.flatMap(y => MFHFB.draft.picksHeld(d, teams, name, y, rounds).map(p => ({ ...p, year: y, value: val ? val.pickValue(y, p.round) : null })));
+    const picksOf = name => years.flatMap(y => MFHFB.draft.picksHeld(d, teams, name, y, rounds).map(p => ({ ...p, year: y, value: val ? val.pickValue(y, p.round, p.origin) : null, slot: val ? val.pickLabel(y, p.round, p.origin) : null })));
     const pickValue = name => picksOf(name).reduce((s, p) => s + (p.value || 0), 0);
     if (!val && !years.length) return '';
     const rank = (fn) => { const arr = teams.map(x => ({ id: x.id, v: fn(x) })).sort((a, b) => b.v - a.v); return arr.findIndex(x => x.id === t.id) + 1; };
@@ -124,7 +124,7 @@
     ].filter(Boolean).join('');
     return `${tiles ? `<div class="stat-row ro-stats">${tiles}</div>` : ''}
       ${mine.length || years.length ? `<div class="card ro-picks"><div class="card-head"><h2>🎟️ Meine Picks</h2><a href="${href('futurepicks')}">Alle Teams →</a></div>
-        <div class="ro-picks-body">${years.map(y => { const ps = mine.filter(p => p.year === y); return `<div class="ro-year"><b>${y}</b>${ps.length ? ps.map(p => `<span class="ro-pick${p.isOwn ? '' : ' via'}" title="${p.value != null ? 'Wert ' + fmtV(p.value) : ''}">${e(p.round)}${p.isOwn ? '' : ` <small>via ${e((teams.find(x => x.name === p.origin) || {}).emoji || p.origin)}</small>`}</span>`).join('') : '<span class="muted">keine</span>'}</div>`; }).join('')}
+        <div class="ro-picks-body">${years.map(y => { const ps = mine.filter(p => p.year === y).sort((a, b) => rounds.indexOf(a.round) - rounds.indexOf(b.round) || String(a.slot || '').localeCompare(String(b.slot || ''))); return `<div class="ro-year"><b>${y}</b>${ps.length ? ps.map(p => `<span class="ro-pick${p.isOwn ? '' : ' via'}" title="${p.value != null ? 'Wert ' + fmtV(p.value) : ''}">${e(p.slot || p.round)}${p.isOwn ? '' : ` <small>via ${e((teams.find(x => x.name === p.origin) || {}).emoji || p.origin)}</small>`}</span>`).join('') : '<span class="muted">keine</span>'}</div>`; }).join('')}
         ${(() => { const gone = years.flatMap(y => rounds.filter(r => !mine.some(p => p.year === y && p.round === r && p.isOwn)).map(r => `${y} ${r}`)); return gone.length ? `<div class="ro-gone muted">Abgegeben: ${gone.map(e).join(', ')}</div>` : ''; })()}
         </div></div>` : ''}`;
   }
@@ -145,7 +145,7 @@
     ].filter(g => g.rows.length);
 
     const teams = data.LEAGUE_TEAMS || [];
-    const val = MFHFB.trade && data.TRADE_VALUES ? MFHFB.trade.valuer(data) : null;
+    const val = MFHFB.trade && data.TRADE_VALUES ? MFHFB.trade.valuer(data, MFHFB.draft.pickSlots(ctx)) : null;
     return `
       <div class="page-head">
         <a class="back" href="${href('teams')}">← Alle Teams</a>
@@ -181,7 +181,8 @@
     label: 'Teams & Roster',
     icon: '🧍',
     applies: { sport: ['nfl'] },
-    data: ['teams', 'rosters-live', '?fantasy-power-score', '?sport:matchup-advantage', '?sport:trade-values', '?draft', '?trades'],
+    data: ['teams', 'rosters-live', '?fantasy-power-score', '?sport:matchup-advantage', '?sport:trade-values', '?draft', '?trades',
+      '?weekly-scores', '?schedule', '?league-info', '?playoff-scores', '?max-pf'], // für die Plätze im nächsten Draft (MFHFB.draft.SLOT_DATA)
     title: ({ data, params, ui }) => params[0] ? ui.teamIndex(data.LEAGUE_TEAMS)(params[0]).name : 'Teams',
     render(ctx) { return ctx.params[0] ? roster(ctx) : overview(ctx); },
     mount(root, ctx) {

@@ -868,6 +868,8 @@ tr.ah-ref td { border-top: 2px dashed var(--border); font-style: italic; }
 .do-table .team-owner { white-space: nowrap; }
 .do-table .dcell { white-space: nowrap; min-width: 112px; min-height: 0; padding: 4px 9px 5px; gap: 0; }
 .do-st { font-weight: 700; } .do-st.in { color: #2e9d62; } .do-st.open { color: #c8a020; }
+/* Handy: „1.11, 1.12 oder 1.14“ in eigener Zeile, damit die Picks daneben sichtbar bleiben */
+@media (max-width: 640px) { .do-table .do-st.open { display: block; } .do-table .do-st.open + .do-sep { display: none; } }
 .do-table .dcell .dname { max-width: none; }
 .do-table tbody tr:last-child th { border-bottom: 0; }
 /* Grenze Nicht-Playoff-/Playoff-Teams, nur in der Original-Reihenfolge */

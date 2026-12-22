@@ -5,9 +5,13 @@
 //  #/<liga>/tradehistory[/<saison>] → Trade History
 //
 //  Werte: TRADE_VALUES (Schnitt aus KeepTradeCut + Dynasty Daddy, Feld
-//  "avg") und PICK_VALUES[runde][jahr] — identisch zur bisherigen Seite.
+//  "avg") und PICK_TIERS[runde][jahr] (Early/Mid/Late).
 //  Pick-Werte ab Runde 5 = 4. Runde × 0,5 je Runde, unbekannte Jahre = letztes
 //  bekanntes Jahr (wie bisher).
+//  Seit 22.12.2026: Steht im nächsten Draft der Platz eines Picks fest (Draft-
+//  Reihenfolge, MFHFB.draft.pickSlots), zählt der Wert genau dieses Platzes
+//  („2027 1.08“). Sind noch mehrere Plätze möglich, der Schnitt daraus. Alle
+//  anderen Picks zählen als Mitte ihrer Runde, bezogen auf die Ligagröße.
 //
 //  Seit 27.10.2026: Werte wöchentlich per Sync (sync-trade-values.js), dazu
 //  je Spieler zwei „normale“ Ränge: Dyn = Positionsrang nach Trade-Wert
@@ -26,14 +30,38 @@
   const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
     .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
 
-  function valuer(data) {
+  // slots = MFHFB.draft.pickSlots(ctx) oder null (dann zählen Picks nur nach Runde und Jahr)
+  function valuer(data, slots) {
     const byName = new Map(), byKey = new Map();
     (data.TRADE_VALUES || []).forEach(p => { byName.set(p.name, p); byKey.set(normKey(p.name), p); });
-    const pv = data.PICK_VALUES || {};
+    const pv = data.PICK_VALUES || {}, tiers = data.PICK_TIERS || {};
+    const teams = (data.LEAGUE_TEAMS || []).length || 12;
     // Runden ohne eigenen Wert (KTC/DD bewerten nur 1.–4.): Wert der letzten bekannten
     // Runde × 0,5 je weitere Runde (bis 27.10.2026: pauschal Wert der 4. Runde).
     const rNum = r => parseInt(r, 10) || 0;
-    const pickValue = (year, round) => {
+    // Wert eines Platzes, gerechnet wie bei KeepTradeCut (site.min.js: calcPicksSimple und prProcessPicks,
+    // geprüft 22.12.2026): Early/Mid/Late liegen bei Pick 2,5 / 6,5 / 10,5 jeder 12er-Runde, dazwischen
+    // linear, 1.01 und 1.02 liegen über „Early“. Es zählt die Gesamtnummer: In einer 14er-Liga ist 1.13
+    // so viel wert wie 2.01 in einer 12er-Liga. Ohne festen Platz zählt die Mitte der Runde (12 Teams = Mid).
+    const lines = {};
+    const lineOf = year => lines[year] || (lines[year] = (() => {
+      const pts = [];
+      Object.keys(tiers).sort((x, y) => rNum(x) - rNum(y)).forEach((r, i) => {
+        const ys = Object.keys(tiers[r]).map(Number).sort((x, y) => x - y), t = tiers[r][year] || tiers[r][ys[ys.length - 1]];
+        if (rNum(r) === i + 1 && pts.length === i * 3 && t && t.early && t.mid && t.late) pts.push(t.early, t.mid, t.late);
+      });
+      return pts;
+    })());
+    const slotValue = (year, round, slot) => {
+      const L = lineOf(year), known = L.length / 3;
+      if (!known) return null;
+      const r = Math.min(rNum(round), known), x = (r - 1) * teams + slot, factor = Math.pow(0.5, rNum(round) - r);
+      if (x <= 2) return (L[0] + (L[0] - L[1]) / 8 * (x === 1 ? 6 : 2.5)) * factor;
+      const i = Math.min(L.length - 2, Math.max(0, Math.floor((x - 2.5) / 4)));
+      return Math.max(0, L[i] + (L[i + 1] - L[i]) * (x - 2.5 - 4 * i) / 4) * factor;
+    };
+    // Ohne Early/Mid/Late: nur PICK_VALUES (Mid) je Runde und Jahr
+    const midValue = (year, round) => {
       let table = pv[round], factor = 1;
       if (!table) {
         const known = Object.keys(pv).sort((x, y) => rNum(x) - rNum(y));
@@ -43,22 +71,34 @@
       }
       const years = Object.keys(table).map(Number).sort((a, b) => a - b);
       const v = table[year] ?? table[years[years.length - 1]];
-      return v == null ? null : Math.round(v * factor);
+      return v == null ? null : v * factor;
     };
+    const slotOf = (year, origin) => (slots && origin ? slots.of(year, origin) : null);
+    // origin = Ursprungsteam des Picks (für den Platz im nächsten Draft)
+    const pickValue = (year, round, origin) => {
+      const s = slotOf(year, origin);
+      const v = s ? s.slots.reduce((sum, x) => sum + slotValue(year, round, x) * s.p[x], 0) : slotValue(year, round, (teams + 1) / 2);
+      const w = v || midValue(year, round);
+      return w == null ? null : Math.round(w);
+    };
+    // „1.08“ bzw. „1.10/11“, wenn der Platz (oder die möglichen Plätze) bekannt ist, sonst null
+    const pickLabel = (year, round, origin) => { const s = slotOf(year, origin); return s ? MFHFB.draft.slotShort(round, s.slots) : null; };
     const player = name => byName.get(name) || byKey.get(normKey(name)) || null;
     // Freitext-Asset aus der Historie ("2027 2nd (via X)" oder Spielername)
     // lastUsedYear = letzter Draft, der schon gelaufen ist → dessen Picks sind eingelöst
-    const asset = (text, lastUsedYear) => {
+    // giver = abgebendes Team: ohne Zusatz in Klammern ist es sein eigener Pick
+    const asset = (text, lastUsedYear, giver) => {
       const m = String(text).match(/(\d{4})\s+(\d+(?:st|nd|rd|th))/i);
       if (m) {
         const year = Number(m[1]);
         if (lastUsedYear && year <= lastUsedYear) return { kind: 'pick', value: null, past: true };
-        return { kind: 'pick', value: pickValue(year, m[2].toLowerCase()) };
+        const via = String(text).match(/\(via (.+)\)\s*$/i), origin = via ? via[1] : /\(/.test(text) ? null : giver;
+        return { kind: 'pick', value: pickValue(year, m[2].toLowerCase(), origin), slot: pickLabel(year, m[2], origin) };
       }
       const p = player(text);
       return { kind: 'player', value: p ? p.avg : null, info: p };
     };
-    return { player, pickValue, asset, list: data.TRADE_VALUES || [] };
+    return { player, pickValue, pickLabel, slotOf, asset, list: data.TRADE_VALUES || [] };
   }
 
   const fmt = n => Math.round(n).toLocaleString('de-DE');
@@ -124,8 +164,10 @@
     const hrefH = (y, team) => team ? href('tradehistory', y, team) : (y === 'all' ? href('tradehistory') : href('tradehistory', y));
     const seasonLabel = y => (data.TRADES_HISTORY_SEASONS && data.TRADES_HISTORY_SEASONS[y]) || `Saison ${y}`;
     const tByName = {}; (data.LEAGUE_TEAMS || []).forEach(t => { tByName[t.name] = t; });
-    const val = valuer(data);
+    const slots = MFHFB.draft.pickSlots(ctx);
+    const val = valuer(data, slots);
     const lastUsed = d.hasResults ? season : season - 1;
+    const slotTag = a => a.slot ? ` <small class="muted">${a.slot}</small>` : '';
 
     const counts = {};
     (data.LEAGUE_TEAMS || []).forEach(t => { counts[t.name] = 0; });
@@ -137,7 +179,7 @@
       // Ausgewähltes Team zuerst
       const ordered = selTeam ? t.sides.slice().sort((a, b) => (b.team === selTeam.name) - (a.team === selTeam.name)) : t.sides;
       const sides = ordered.map(s => {
-        const assets = s.gives.map(a => ({ text: a, ...val.asset(a, lastUsed) }));
+        const assets = s.gives.map(a => ({ text: a, ...val.asset(a, lastUsed, s.team) }));
         const known = assets.filter(a => a.value != null);
         return { ...s, assets, total: known.reduce((x, a) => x + a.value, 0), complete: known.length === assets.length };
       });
@@ -157,7 +199,7 @@
         <div class="trade-sides">${sides.map(s => `
           <div class="trade-side${selTeam && s.team === selTeam.name ? ' trade-side-me' : ''}">
             <div class="trade-team">${e((tByName[s.team] || {}).emoji || '🏈')} ${e(s.team)} <span>gibt</span></div>
-            ${s.assets.length ? s.assets.map(a => `<div class="trade-asset"><span>${e(a.text)}</span><span class="muted">${a.value != null ? fmt(a.value) : a.past ? 'eingelöst' : '–'}</span></div>`).join('') : '<div class="trade-asset muted">— nichts —</div>'}
+            ${s.assets.length ? s.assets.map(a => `<div class="trade-asset"><span>${e(a.text)}${slotTag(a)}</span><span class="muted">${a.value != null ? fmt(a.value) : a.past ? 'eingelöst' : '–'}</span></div>`).join('') : '<div class="trade-asset muted">— nichts —</div>'}
             ${s.assets.length ? `<div class="trade-asset trade-sum"><span>Wert heute</span><span>${fmt(s.total)}${s.complete ? '' : '*'}</span></div>` : ''}
           </div>`).join('')}
         </div>
@@ -173,13 +215,13 @@
         const when = t.current ? (t.date ? new Date(t.date + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) : String(t.season)) : String(t.season);
         const multi = t.sides.length > 2;
         t.sides.forEach(s => s.gives.forEach(a => {
-          const row = { text: a, when, from: s.team, multi, ...val.asset(a, lastUsed) };
+          const row = { text: a, when, from: s.team, multi, ...val.asset(a, lastUsed, s.team) };
           if (s.team === selTeam.name) gave.push(row); else got.push(row);
         }));
       });
       const sum = rows => rows.reduce((x, r) => x + (r.value || 0), 0);
       const col = (title, rows, other) => `<div class="tb-col"><div class="tb-head">${title} <span class="muted">(${rows.length})</span></div>
-        ${rows.length ? rows.map(r => `<div class="trade-asset"><span>${e(r.text)} <small class="muted">· ${e(r.when)}${other ? ` · ${e((tByName[r.from] || {}).emoji || '')} ${e(r.from)}` : ''}${r.multi && other ? ' ¹' : ''}</small></span><span class="muted">${r.value != null ? fmt(r.value) : r.past ? 'eingelöst' : '–'}</span></div>`).join('') : '<div class="trade-asset muted">— nichts —</div>'}
+        ${rows.length ? rows.map(r => `<div class="trade-asset"><span>${e(r.text)}${slotTag(r)} <small class="muted">· ${e(r.when)}${other ? ` · ${e((tByName[r.from] || {}).emoji || '')} ${e(r.from)}` : ''}${r.multi && other ? ' ¹' : ''}</small></span><span class="muted">${r.value != null ? fmt(r.value) : r.past ? 'eingelöst' : '–'}</span></div>`).join('') : '<div class="trade-asset muted">— nichts —</div>'}
         <div class="trade-asset trade-sum"><span>Wert heute</span><span>${fmt(sum(rows))}</span></div></div>`;
       const net = sum(got) - sum(gave);
       const hasMulti = got.some(r => r.multi);
@@ -202,7 +244,7 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">📜 Trade History</h1>
-        <div class="page-sub">${all.length} Trades<span class="explain"> · „Wert heute“ = aktueller KTC/Dynasty-Daddy-Schnitt der abgegebenen Spieler und Picks (* = nicht alle Assets bewertbar)</span></div>
+        <div class="page-sub">${all.length} Trades<span class="explain"> · „Wert heute“ = aktueller KTC/Dynasty-Daddy-Schnitt der abgegebenen Spieler und Picks (* = nicht alle Assets bewertbar)${slots ? ` · die Zahl hinter einem Pick ist sein Platz im Draft ${slots.year}, z. B. 1.08` : ''}</span></div>
       </div>
       ${seasons.length > 1 ? `<div class="week-picker">
         <a class="week-btn done${sel === 'all' ? ' active' : ''}" href="${hrefH('all', selTeam && selTeam.id)}">Alle</a>
@@ -232,8 +274,10 @@
   const emptyTrade = () => ({ teamA: '', teamB: '', A: [], B: [] });
   const tradeState = ctx => ({ ...emptyTrade(), ...ctx.store.getJSON('trade', {}) });
 
+  // Pick im Trade: name = „<Ursprungsteam> <Jahr> <Runde>“
+  const pickOrigin = a => String(a.name || '').replace(` ${a.year} ${a.round}`, '');
   function assetValue(val, a) {
-    if (a.kind === 'pick') return val.pickValue(a.year, a.round) || 0;
+    if (a.kind === 'pick') return val.pickValue(a.year, a.round, pickOrigin(a)) || 0;
     const p = val.player(a.name);
     return p ? p.avg : 0;
   }
@@ -251,7 +295,8 @@
   function analyzerPage(ctx) {
     const { data, ui, league } = ctx;
     const e = ui.esc;
-    const val = valuer(data);
+    const slots = MFHFB.draft.pickSlots(ctx);
+    const val = valuer(data, slots);
     if (!val.list.length) return ui.empty('Keine Trade-Werte', 'TRADE_VALUES fehlt für diese Liga.', '⚖️');
     const st = tradeState(ctx);
     const rk = ranker(data);
@@ -272,13 +317,15 @@
         const roster = ((data.ROSTERS_LIVE || {})[team.id] || [])
           .map(p => ({ name: p.name, pos: p.pos, v: (val.player(p.name) || {}).avg || 0, dyn: rk.of(p.name).dyn }))
           .sort((a, b) => b.v - a.v);
+        const first = p => { const s = val.slotOf(p.year, p.origin); return s ? s.slots[0] : 0; };
         const picks = futureYears.flatMap(y => MFHFB.draft.picksHeld(d, teams, team.name, y, rounds)
-          .map(p => ({ kind: 'pick', year: y, round: p.round, origin: p.origin, name: `${p.origin} ${y} ${p.round}` })));
+          .map(p => ({ kind: 'pick', year: y, round: p.round, origin: p.origin, name: `${p.origin} ${y} ${p.round}` }))
+          .sort((a, b) => rounds.indexOf(a.round) - rounds.indexOf(b.round) || first(a) - first(b)));
         pool = `<div class="no-share">
           <div class="tr-pool-label">Kader</div>
           <div class="tr-pool">${roster.map(p => { const a = { kind: 'player', name: p.name }; return `<button type="button" class="tr-chip${has(side, a) ? ' on' : ''}" data-toggle="${side}" data-kind="player" data-name="${e(p.name)}"><span class="pos pos-${e(String(p.pos || '').replace(/[^A-Z]/gi, ''))}">${e(p.dyn || p.pos || '')}</span> ${e(p.name)} <small>${p.v ? fmt(p.v) : '–'}</small></button>`; }).join('')}</div>
           ${picks.length ? `<div class="tr-pool-label">Picks</div>
-          <div class="tr-pool">${picks.map(p => `<button type="button" class="tr-chip pick${has(side, p) ? ' on' : ''}" data-toggle="${side}" data-kind="pick" data-name="${e(p.name)}" data-year="${p.year}" data-round="${p.round}">${p.year} ${p.round}${p.origin !== team.name ? ` <small>via ${e(p.origin)}</small>` : ''} <small>${fmt(val.pickValue(p.year, p.round) || 0)}</small></button>`).join('')}</div>` : ''}</div>`;
+          <div class="tr-pool">${picks.map(p => `<button type="button" class="tr-chip pick${has(side, p) ? ' on' : ''}" data-toggle="${side}" data-kind="pick" data-name="${e(p.name)}" data-year="${p.year}" data-round="${p.round}">${p.year} ${val.pickLabel(p.year, p.round, p.origin) || p.round}${p.origin !== team.name ? ` <small>via ${e(p.origin)}</small>` : ''} <small>${fmt(val.pickValue(p.year, p.round, p.origin) || 0)}</small></button>`).join('')}</div>` : ''}</div>`;
       }
       return `<div class="card tr-col">
         <div class="card-head"><h2>Team ${side} gibt</h2></div>
@@ -288,7 +335,7 @@
             ${teams.map(t => `<option value="${e(t.name)}"${t.name === teamName ? ' selected' : ''}>${e(t.emoji || '')} ${e(t.name)}${t.owner ? ' (' + e(t.owner) + ')' : ''}</option>`).join('')}
           </select>
           <div class="tr-search no-share"><input type="search" placeholder="Beliebigen Spieler suchen …" data-search="${side}" autocomplete="off"><div class="tr-suggest" data-suggest="${side}" hidden></div></div>
-          <div class="tr-assets">${assets.length ? assets.map((a, i) => `<div class="tr-asset"><span>${e(a.kind === 'pick' ? `${a.name.replace(` ${a.year} ${a.round}`, '')} ${a.year} ${a.round}` : a.name)}${a.kind === 'player' ? ' ' + rk.tag(a.name) : ''}</span><span class="muted">${fmt(assetValue(val, a))}</span><button type="button" class="no-share" data-remove="${side}" data-idx="${i}" aria-label="Entfernen">✕</button></div>`).join('') : '<div class="muted tr-empty">Noch nichts ausgewählt.</div>'}</div>
+          <div class="tr-assets">${assets.length ? assets.map((a, i) => `<div class="tr-asset"><span>${e(a.kind === 'pick' ? `${pickOrigin(a)} ${a.year} ${val.pickLabel(a.year, a.round, pickOrigin(a)) || a.round}` : a.name)}${a.kind === 'player' ? ' ' + rk.tag(a.name) : ''}</span><span class="muted">${fmt(assetValue(val, a))}</span><button type="button" class="no-share" data-remove="${side}" data-idx="${i}" aria-label="Entfernen">✕</button></div>`).join('') : '<div class="muted tr-empty">Noch nichts ausgewählt.</div>'}</div>
           <div class="tr-total">Gesamtwert <b>${fmt(total)}</b></div>
           ${pool}
         </div>
@@ -332,7 +379,8 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">⚖️ Trade Analyzer</h1>
-        <div class="page-sub explain">Werte = Schnitt aus KeepTradeCut und Dynasty Daddy${data.TRADE_VALUES_META ? ` (Stand ${new Date(data.TRADE_VALUES_META.updated).toLocaleDateString('de-DE')}, wöchentlich)` : ''} · Picks nach Runde und Jahr · <b>WR25</b> = Positionsrang nach Trade-Wert${rk.hasProj ? ', Proj = Positionsrang in der Saisonprojektion (Liga-Scoring)' : ''}</div>
+        <div class="page-sub explain">Werte = Schnitt aus KeepTradeCut und Dynasty Daddy${data.TRADE_VALUES_META ? ` (Stand ${new Date(data.TRADE_VALUES_META.updated).toLocaleDateString('de-DE')}, wöchentlich)` : ''} · <b>WR25</b> = Positionsrang nach Trade-Wert${rk.hasProj ? ', Proj = Positionsrang in der Saisonprojektion (Liga-Scoring)' : ''}</div>
+        <div class="page-sub explain">${slots ? `Picks ${slots.year} zählen nach ihrem Platz, z. B. 1.08.${slots.open ? ' Sind noch mehrere Plätze möglich (1.10/11), zählt der Schnitt daraus.' : ''} Spätere Picks zählen als Mitte ihrer Runde.` : 'Picks zählen als Mitte ihrer Runde.'}${teams.length > 12 ? ` KeepTradeCut rechnet mit 12 Teams: Ein 1.13 aus dieser ${teams.length}er-Liga ist dort ein 2.01.` : ''}</div>
       </div>
       <div class="tr-share" data-share="Trade">
       <div class="note tr-verdict tr-verdict-top">${verdict}</div>
@@ -390,7 +438,7 @@
     });
   }
 
-  const DATA = ['teams', 'rosters-live', 'sport:trade-values', 'trades', '?trades-history', 'draft', '?projections'];
+  const DATA = ['teams', 'rosters-live', 'sport:trade-values', 'trades', '?trades-history', 'draft', '?projections', ...MFHFB.draft.SLOT_DATA];
   MFHFB.pages.register({ id: 'trade', section: 'trade', label: 'Trade Analyzer', icon: '⚖️', applies: { sport: ['nfl'], format: ['Dynasty'] }, data: DATA, render: analyzerPage, mount: analyzerMount });
   MFHFB.pages.register({
     id: 'tradehistory', section: 'trade', label: 'Trade History', icon: '📜', applies: { sport: ['nfl'] }, data: DATA,
