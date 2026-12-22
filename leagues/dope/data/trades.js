@@ -10,6 +10,8 @@
 //  urspruengliches Team, "owner" = aktueller Besitzer). Rest = "Own".
 // ============================================================
 
+const TRADES_SEASON = 2026;
+
 const TRADES = [
  {
   "date": "2026-12-17",
