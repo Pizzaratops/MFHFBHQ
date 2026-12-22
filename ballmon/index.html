@@ -3328,7 +3328,7 @@ $('codeLoad').addEventListener('click',()=>{if(codePend)loadCode(codePend)});
 $('codeBak').addEventListener('click',()=>{const d=readBak();if(!d)return;$('codeIn').value=encodeSave(JSON.stringify(d));$('codeIn').dispatchEvent(new Event('input'))});
 $('codeCopy').addEventListener('click',async()=>{const o=$('codeOut');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.select();try{ok=document.execCommand('copy')}catch(x){}}
   if(!ok){o.focus();o.select()}$('codeMsg1').textContent=ok?'Kopiert! Sichere ihn z. B. in deinen Notizen.':'Automatisch kopieren ging nicht. Der Code ist markiert: jetzt selbst kopieren.'});
-window.__bm={K30,SPR_READY,STARTERS,TRAINERS,CHAMPS:{hilde:HILDE,sora:SORA,marlo:MARLO,bruno:BRUNO,mags:MAGS,vince:VINCE,thorne:THORNE,zahra:ZAHRA,aufseher:AUFSEHER},gainXP,get dlg(){return dlg},get ch(){return ch},get MAPS(){return MAPS},get P(){return P},get F(){return F},get BT(){return BT},get cur(){return cur},get mode(){return mode}};
+window.__bm={K30,SPR_READY,STARTERS,EVO,laden(d){if(SV)backupSave(SV);SV=d;start(false)},TRAINERS,CHAMPS:{hilde:HILDE,sora:SORA,marlo:MARLO,bruno:BRUNO,mags:MAGS,vince:VINCE,thorne:THORNE,zahra:ZAHRA,aufseher:AUFSEHER},gainXP,get dlg(){return dlg},get ch(){return ch},get MAPS(){return MAPS},get P(){return P},get F(){return F},get BT(){return BT},get cur(){return cur},get mode(){return mode}};
 
 /* ---------- Loop ---------- */
 function update(){
