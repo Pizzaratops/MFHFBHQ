@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T01:51:16.024Z",
+  "updated": "2026-12-22T02:04:25.062Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -76,7 +76,6 @@ const NBA_INJURIES = {
     "Landry Shamet": ["NY","Out","OUT","2026-12-23","Calf",0,"2026-12-20"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-21","Toe",0,"2026-12-15"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
-    "Matisse Thybulle": ["LAL","Day-To-Day","GTD","2026-12-21","Knee",0,"2026-12-21"],
     "Mikel Brown Jr.": ["BKN","Out","OUT","2026-12-23","Rest",0,"2026-12-21"],
     "Miles McBride": ["NY","Out","OUT","2026-12-23","Groin",0,"2026-12-20"],
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-25","Calf",0,"2026-12-18"],
