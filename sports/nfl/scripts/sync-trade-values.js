@@ -42,6 +42,7 @@
 //
 //  Usage:  node sports/nfl/scripts/sync-trade-values.js
 //          TV_FIXTURE=urls.json  (lokaler Test: { "<url>": "<datei>" })
+//          TV_RANKS=ranks.json   (Ränge je Quelle für snapshot-dynasty.js)
 // ============================================================
 
 const fs = require('fs');
@@ -290,6 +291,19 @@ const PICK_TIERS = ${JSON.stringify(PICK_TIERS)};
 const PICK_SRC = ${JSON.stringify(PICK_SRC)};
 `;
   fs.writeFileSync(OUT, out, 'utf8');
+
+  // Ränge je Quelle für Dynasty Board und Verlauf (snapshot-dynasty.js). Hier auch Spieler aus nur
+  // einer Quelle, sie stehen am Ende. Eingefrorene und ausgefallene Quellen fehlen.
+  if (process.env.TV_RANKS) {
+    const use = S.filter(s => s.R && !s.frozen);
+    const place = use.map(s => { const m = new Map(); s.R.values.forEach((v, i) => { if (!m.has(v)) m.set(v, i + 1); }); return m; }); // Gleichstand: gleicher, bester Platz
+    const players = [...INFO].map(([id, info]) => {
+      const src = use.map((s, i) => place[i].get(s.val.get(id)) ?? null), n = src.filter(r => r != null).length;
+      const m = n ? mix(S.map(s => (s.R && s.R.rank.has(id) ? K(s.R.rank.get(id)) : null))) : null;
+      return m && { id, name: (oldById.get(id) || oldByKey.get(normKey(info.name)) || info).name, team: info.team, pos: info.pos, src, n, v: m.v };
+    }).filter(Boolean).sort((a, b) => (b.n > 1) - (a.n > 1) || b.v - a.v);
+    fs.writeFileSync(process.env.TV_RANKS, JSON.stringify({ updated: now, errors, sources: use.map(s => ({ key: s.key, name: s.name, ...(s.short ? { short: s.short } : {}), url: s.url })), players }));
+  }
   console.log(`Geschrieben: ${list.length} Spieler aus ${live.length} Quellen (${S.map(s => `${s.name} ${s.R ? s.R.values.length : 'alt'}${s.moved != null ? `, ${Math.round(s.moved * 100)} % bewegt` : ''}${s.frozen ? ', eingefroren' : ''}`).join(' · ')}); Picks ${years.join('/')}.`);
   if (errors.length) process.exitCode = 2; // geschrieben, aber eine Quelle fehlte → im Actions-Tab sichtbar
 })().catch(e => { console.error(e); process.exit(1); });

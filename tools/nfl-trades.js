@@ -297,6 +297,41 @@
     });
   }
 
+  const assetLabel = (val, a) => (a.kind === 'pick' ? `${pickOrigin(a)} ${a.year} ${val.pickLabel(a.year, a.round, pickOrigin(a)) || a.round}` : a.name);
+  const pctDiff = (a, b) => Math.round(Math.abs(a - b) / Math.max(a, b, 1) * 100);
+
+  // Ergebnis unter den beiden Spalten: links Team A, rechts Team B, jeweils mit dem, was das Team BEKOMMT.
+  // Darunter dieselbe Aufteilung je Quelle: Balken auf der Seite, die dort mehr bekommt.
+  function resultCard(e, val, st, teams, tA, tB) {
+    const gets = { A: { list: st.B, sum: tB }, B: { list: st.A, sum: tA } }, fair = pctDiff(tA, tB) <= FAIR_PCT;
+    const half = k => {
+      const g = gets[k], diff = g.sum - gets[k === 'A' ? 'B' : 'A'].sum, win = diff > 0 && !fair;
+      return `<div class="tr-res-side${win ? ' win' : ''}">
+        <div class="tr-res-team">${e((teams[k] || {}).emoji || '')} ${e(st['team' + k] || 'Team ' + k)}</div>
+        <div class="tr-pool-label">bekommt</div>
+        <div class="tr-res-list">${g.list.map(a => `<div><span>${e(assetLabel(val, a))}</span><b>${fmt(assetValue(val, a))}</b></div>`).join('') || '<div class="muted">noch nichts</div>'}</div>
+        <div class="tr-res-sum"><b>${fmt(g.sum)}</b> <span class="${win ? 'up' : 'muted'}">${diff > 0 ? `▲ ${fmt(diff)} mehr` : diff < 0 ? `▼ ${fmt(-diff)} weniger` : 'gleich viel'}</span></div>
+      </div>`;
+    };
+    const rows = tA && tB ? perSource(val, st).map(({ s, a, b }) => {
+      const ok = a != null && b != null && Math.max(a, b) > 0, pct = ok ? pctDiff(a, b) : 0;
+      return { s, ok, A: b, B: a, pct, fair: pct <= FAIR_PCT, lead: !ok || a === b ? '' : b > a ? 'A' : 'B' };
+    }) : [];
+    const wins = k => rows.filter(r => r.lead === k && !r.fair).length;
+    const value = (r, k) => `<span class="${r.lead === k && !r.fair ? 'up' : ''}">${r.ok ? fmt(r[k]) : '–'}</span>`;
+    const bar = (r, k) => `<span class="tr-res-bar ${k}">${r.lead === k ? `<i class="${r.fair ? 'fair' : ''}" style="width:${Math.max(4, Math.min(100, r.pct * 2))}%"></i>` : ''}</span>`;
+    return `<div class="card tr-res">
+      <div class="card-head"><h2>⚖️ Wer bekommt mehr Value?</h2></div>
+      <div class="tr-res-halves">${half('A')}${half('B')}</div>
+      <div class="tr-res-scale"><i class="${tB > tA && !fair ? 'win' : ''}" style="flex:${tB || 0.0001}"></i><i class="${tA > tB && !fair ? 'win' : ''}" style="flex:${tA || 0.0001}"></i><u></u></div>
+      ${rows.length ? `<div class="tr-res-src">
+        <div class="tr-res-row head"><b>${wins('A')}×</b><span>vorn</span><span>Quellen einzeln</span><span>vorn</span><b>${wins('B')}×</b></div>
+        ${rows.map(r => `<div class="tr-res-row${r.ok ? '' : ' na'}"${r.ok ? '' : ` title="${e(r.s.name)} führt nicht alle Teile dieses Trades."`}>${value(r, 'A')}${bar(r, 'A')}<span class="q">${e(r.s.short || r.s.name)}</span>${bar(r, 'B')}${value(r, 'B')}</div>`).join('')}
+      </div>` : ''}
+      <div class="cs-foot explain">Links und rechts steht, was jedes Team bekommt. Der Balken zeigt, wer bei welcher Quelle mehr Value bekommt: grün = klar mehr, grau = fair (bis ${FAIR_PCT} % Unterschied). Strich = die Quelle führt nicht alle Teile.</div>
+    </div>`;
+  }
+
   function projTotal(data, team, remove, add) {
     const proj = new Map(((data.PLAYER_PROJECTIONS && data.PLAYER_PROJECTIONS.players) || []).map(p => [p.name, p.projectedPoints]));
     const skip = p => ['K', 'DST', 'D/ST'].includes(String(p.pos || '').split('/')[0].toUpperCase());
@@ -352,7 +387,7 @@
             ${teams.map(t => `<option value="${e(t.name)}"${t.name === teamName ? ' selected' : ''}>${e(t.emoji || '')} ${e(t.name)}${t.owner ? ' (' + e(t.owner) + ')' : ''}</option>`).join('')}
           </select>
           <div class="tr-search no-share"><input type="search" placeholder="Beliebigen Spieler suchen …" data-search="${side}" autocomplete="off"><div class="tr-suggest" data-suggest="${side}" hidden></div></div>
-          <div class="tr-assets">${assets.length ? assets.map((a, i) => `<div class="tr-asset"><span>${e(a.kind === 'pick' ? `${pickOrigin(a)} ${a.year} ${val.pickLabel(a.year, a.round, pickOrigin(a)) || a.round}` : a.name)}${a.kind === 'player' ? ' ' + rk.tag(a.name) : ''}</span><span class="muted">${fmt(assetValue(val, a))}</span><button type="button" class="no-share" data-remove="${side}" data-idx="${i}" aria-label="Entfernen">✕</button></div>`).join('') : '<div class="muted tr-empty">Noch nichts ausgewählt.</div>'}</div>
+          <div class="tr-assets">${assets.length ? assets.map((a, i) => `<div class="tr-asset"><span>${e(assetLabel(val, a))}${a.kind === 'player' ? ' ' + rk.tag(a.name) : ''}</span><span class="muted">${fmt(assetValue(val, a))}</span><button type="button" class="no-share" data-remove="${side}" data-idx="${i}" aria-label="Entfernen">✕</button></div>`).join('') : '<div class="muted tr-empty">Noch nichts ausgewählt.</div>'}</div>
           <div class="tr-total">Gesamtwert <b>${fmt(total)}</b></div>
           ${pool}
         </div>
@@ -364,30 +399,14 @@
     let verdict;
     if (!tA && !tB) verdict = 'Zu beiden Seiten Spieler oder Picks hinzufügen, um den Trade zu bewerten.';
     else {
-      const diff = Math.abs(tA - tB), pct = Math.round(diff / Math.max(tA, tB, 1) * 100);
+      const diff = Math.abs(tA - tB), pct = pctDiff(tA, tB);
       // Team A GIBT tA und BEKOMMT tB → begünstigt ist, wer mehr bekommt
-      verdict = pct <= FAIR_PCT ? `✅ Fairer Trade (Unterschied ${pct} %)`
-        : `⚖️ Begünstigt <b>${e(tB > tA ? (st.teamA || 'Team A') : (st.teamB || 'Team B'))}</b> (Unterschied ${pct} %, ${fmt(diff)} Punkte)`;
+      verdict = pct <= FAIR_PCT ? `✅ Fairer Trade (Unterschied ${pct}\u00a0%)`
+        : `⚖️ Begünstigt <b>${e(tB > tA ? (st.teamA || 'Team A') : (st.teamB || 'Team B'))}</b> (Unterschied ${pct}\u00a0%, ${fmt(diff)}\u00a0Punkte)`;
     }
 
     let impact = '';
     const A = byName(st.teamA), B = byName(st.teamB);
-    // Quellen einzeln: Wer liegt bei KTC, FantasyCalc usw. vorn?
-    let srcRow = '';
-    if (tA && tB && val.sources.length) {
-      const nm = { A: st.teamA || 'Team A', B: st.teamB || 'Team B' }, em = { A: (A || {}).emoji || 'A', B: (B || {}).emoji || 'B' };
-      const rows = perSource(val, st).map(({ s, a, b }) => {
-        if (a == null || b == null || !Math.max(a, b)) return { s, side: null };
-        const pct = Math.round(Math.abs(a - b) / Math.max(a, b) * 100);
-        return { s, pct, a, b, side: pct <= FAIR_PCT ? 'fair' : b > a ? 'A' : 'B' }; // A bekommt, was B gibt
-      });
-      const cnt = k => rows.filter(r => r.side === k).length;
-      const sum = [['A', `${e(nm.A)} vorn`], ['fair', 'fair'], ['B', `${e(nm.B)} vorn`]].filter(([k]) => cnt(k)).map(([k, t]) => `<b>${cnt(k)}×</b> ${t}`).join(' · ');
-      srcRow = `<div class="tr-src"><div>Quellen einzeln: ${sum || 'keine kennt alle Teile'}</div>
-        <div class="tr-src-chips">${rows.map(r => r.side
-          ? `<span class="tr-srcchip ${r.side === 'fair' ? 'fair' : 'win'} info-tip" tabindex="0" data-tip="${e(`${r.s.name}: ${nm.A} gibt ${fmt(r.a)} und bekommt ${fmt(r.b)}.`)}">${e(r.s.short || r.s.name)} <b>${r.side === 'fair' ? '✓ fair' : `${e(em[r.side])} +${r.pct} %`}</b></span>`
-          : `<span class="tr-srcchip na info-tip" tabindex="0" data-tip="${e(r.s.name)} führt nicht alle Teile dieses Trades.">${e(r.s.short || r.s.name)} <b>–</b></span>`).join('')}</div></div>`;
-    }
     if (A && B && data.PLAYER_PROJECTIONS) {
       const pA = st.A.filter(a => a.kind === 'player').map(a => a.name), pB = st.B.filter(a => a.kind === 'player').map(a => a.name);
       const base = teams.map(t => ({ name: t.name, total: projTotal(data, t, [], []) }));
@@ -417,9 +436,10 @@
         <div class="page-sub explain"><b>WR25</b> = Positionsrang nach Trade-Wert${rk.hasProj ? ', Proj = Positionsrang in der Saisonprojektion (Liga-Scoring)' : ''}.</div>
         <div class="page-sub explain">${slots ? `Picks ${slots.year} zählen nach ihrem Platz, z. B. 1.08.${slots.open ? ' Sind noch mehrere Plätze möglich (1.10/11), zählt der Schnitt daraus.' : ''} Spätere Picks zählen als Mitte ihrer Runde.` : 'Picks zählen als Mitte ihrer Runde.'}${teams.length > 12 ? ` Die Quellen rechnen mit 12 Teams: Ein 1.13 aus dieser ${teams.length}er-Liga ist dort ein 2.01.` : ''}</div>
       </div>
-      <div class="tr-share" data-share="Trade">
-      <div class="note tr-verdict tr-verdict-top">${verdict}${srcRow}</div>
-      <div class="tr-cols">${column('A')}${column('B')}</div>
+      <div class="tr-share" data-share="Trade"${tA || tB ? ' data-share-width="520"' : ''}>
+      <div class="note tr-verdict tr-verdict-top">${verdict}</div>
+      <div class="tr-cols${tA || tB ? ' no-share' : ''}">${column('A')}${column('B')}</div>
+      ${tA || tB ? resultCard(e, val, st, { A, B }, tA, tB) : ''}
       </div>
       ${(st.A.length || st.B.length || st.teamA || st.teamB) ? '<div class="tr-actions"><button type="button" class="seg-btn" data-reset>↺ Neuer Trade</button></div>' : ''}
       ${impact}
