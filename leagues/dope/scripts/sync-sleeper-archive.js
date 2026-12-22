@@ -257,9 +257,11 @@ async function run() {
   let id = process.env.SLEEPER_LEAGUE_ID || cfg.SLEEPER_LEAGUE_ID;
   const players = await loadPlayers();
   const out = { syncedAt: new Date().toISOString(), league: id, source: 'Sleeper', managers: {}, seasons: {}, missing: [], current: {} };
-  // Frühere Sleeper-Ligen, die nicht über previous_league_id verknüpft sind
-  // (DOPE 2025: 1217065444419043328, von Beyaz am 22.12.2026 genannt)
-  const EXTRA = ['1217065444419043328'].concat(String(process.env.EXTRA_LEAGUES || '').split(',').filter(Boolean));
+  // Frühere Sleeper-Ligen, die nicht über previous_league_id verknüpft sind.
+  // DOPE 2025 auf Sleeper (1217065444419043328, „Game of Phones“) ist NICHT
+  // drin: dort wurde kaum aufgestellt (Ø 12–23 Pkt/Woche), gespielt wurde
+  // 2025 woanders. Bei Bedarf über EXTRA_LEAGUES (Workflow-Eingabe) zuschalten.
+  const EXTRA = [].concat(String(process.env.EXTRA_LEAGUES || '').split(',').filter(Boolean));
   const queue = [id, ...EXTRA]; const seen = new Set();
   let first = true;
   while (queue.length) {
