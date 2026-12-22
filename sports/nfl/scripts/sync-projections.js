@@ -36,7 +36,7 @@ const path = require('path');
 
 const HUB = path.join(__dirname, '..', '..', '..');
 const { scorePoints } = require(path.join(HUB, 'leagues', 'dope', 'scripts', 'lib', 'sleeper-core.js'));
-const { espnCookie, espnSeason, bwpScoring, TEAM, BWP_LEAGUE } = require('./lib/espn-ffl');
+const { espnSeason, bwpScoring, TEAM } = require('./lib/espn-ffl');
 const FIX = process.env.PROJ_FIXTURE ? JSON.parse(fs.readFileSync(process.env.PROJ_FIXTURE, 'utf8')) : null;
 
 const GAMES = 17, FINAL_WEEK = 17, LAST_WEEK = 18;
@@ -78,7 +78,7 @@ async function getJson(url, headers = {}) {
 const sleeperRows = (list, scoring) => (Array.isArray(list) ? list : []).map(x => {
   const p = x.player || {}, dst = p.position === 'DEF', pos = dst ? 'DST' : p.position;
   if (!K[pos] || !x.stats) return null;
-  return { name: dst ? `${p.last_name} D/ST` : `${p.first_name} ${p.last_name}`, pos, team: canonTeam(x.team || p.team), pts: scorePoints(x.stats, scoring), ppr: scorePoints(x.stats, PPR) };
+  return { name: dst ? `${p.last_name} D/ST` : `${p.first_name} ${p.last_name}`, pos, team: canonTeam(x.team || p.team), pts: (pos === 'K' || dst) && lg === 'bwp' ? x.stats.pts_ppr || 0 : scorePoints(x.stats, scoring), ppr: scorePoints(x.stats, PPR) };
 }).filter(Boolean);
 
 (async () => {
@@ -125,10 +125,11 @@ const sleeperRows = (list, scoring) => (Array.isArray(list) ? list : []).map(x =
   }
   if (running) {
     try {
-      // BWP: Werte im eigenen Liga-Scoring, sonst ESPN-Standard PPR. „11“ + Saison + Woche = Wochenprojektion.
-      const url = `${espnSeason(season)}/${lg === 'bwp' ? `leagues/${BWP_LEAGUE}` : 'leaguedefaults/3'}?view=kona_player_info&scoringPeriodId=${week}`;
+      // leaguedefaults/3 = ESPN-Standard PPR: öffentlich, alle Wochen, und für Foodball identisch mit den
+      // Werten der Liga (715 Spieler verglichen, 0,00 Abweichung). „11“ + Saison + Woche = Wochenprojektion.
+      const url = `${espnSeason(season)}/leaguedefaults/3?view=kona_player_info&scoringPeriodId=${week}`;
       const filter = { players: { limit: 1000, sortPercOwned: { sortPriority: 1, sortAsc: false }, filterStatsForTopScoringPeriodIds: { value: 1, additionalValue: weeks.map(w => `11${season}${w}`) } } };
-      const list = (await getJson(url, { ...espnCookie(), 'x-fantasy-filter': JSON.stringify(filter) })).players || [];
+      const list = (await getJson(url, { 'x-fantasy-filter': JSON.stringify(filter) })).players || [];
       list.forEach(row => {
         const p = row.player || row, pos = ESPN_POS[p.defaultPositionId]; if (!pos || !p.fullName) return;
         const st = (p.stats || []).filter(s => s.statSourceId === 1 && s.statSplitTypeId === 1 && s.seasonId === season && weeks.includes(s.scoringPeriodId));
@@ -142,10 +143,10 @@ const sleeperRows = (list, scoring) => (Array.isArray(list) ? list : []).map(x =
   } else if (!baseOk && !stats.players) throw new Error('keine Daten');
 
   // ---------- Rechnen ----------
-  const own = lg === 'bwp' ? 'e' : 's'; // K und D/ST: nur die Quelle, die das Liga-Scoring genau kennt
+  const own = lg === 'bwp' ? 'e' : 's'; // K und D/ST: nur die Quelle mit dem passenden Scoring (Foodball = ESPN, DOPE = Sleeper)
   const weekValue = (x, w) => {
     const s = x.s[w], hasS = sOk.has(w), hasE = eOk.has(w);
-    const sv = s ? s.pts : 0, ev = x.e[w] ? x.e[w] + (lg === 'dope' && s ? s.pts - s.ppr : 0) : 0; // ESPN-PPR auf DOPE-Scoring umrechnen
+    const sv = s ? s.pts : 0, ev = x.e[w] ? x.e[w] + (s && x.pos !== 'K' && x.pos !== 'DST' ? s.pts - s.ppr : 0) : 0; // ESPN-PPR auf das Liga-Scoring umrechnen
     if (x.pos === 'K' || x.pos === 'DST') return (own === 'e' ? hasE : !hasS) ? ev : sv;
     return hasS && hasE ? (sv + ev) / 2 : hasS ? sv : ev;
   };

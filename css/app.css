@@ -256,6 +256,7 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 .mu-pcts b { font-variant-numeric: tabular-nums; }
 .mu-pcts b.lead { color: var(--text); }
 .mu-pcts span { font-size: 12px; text-align: center; }
+.mu-round { display: block; padding: 8px 14px 0; font-size: 12px; font-weight: 800; color: var(--league-accent); }
 .mu-hint { font-size: 12px; font-weight: 700; color: var(--league-accent); padding: 8px 14px 10px; text-align: right; }
 
 /* Slot-Vergleich */

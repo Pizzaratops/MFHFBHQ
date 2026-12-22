@@ -59,14 +59,6 @@ jobs:
           SWID: ${{ secrets.SWID }}
         run: node scripts/sync-fantasy-position-score.js
 
-      - name: Projections
-        id: proj
-        continue-on-error: true
-        env:
-          ESPN_S2: ${{ secrets.ESPN_S2 }}
-          SWID: ${{ secrets.SWID }}
-        run: node scripts/sync-espn-projections.js
-
       - name: Player Stats
         id: stats
         continue-on-error: true
@@ -74,6 +66,15 @@ jobs:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           SWID: ${{ secrets.SWID }}
         run: node scripts/sync-espn-player-stats.js
+
+      # nach den Stats, weil der Schnitt der echten Spiele einfließt
+      - name: Live-Projektionen
+        id: proj
+        continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+        run: node ../../sports/nfl/scripts/sync-projections.js bwp
 
       - name: Max PF (optimale Aufstellung)
         continue-on-error: true

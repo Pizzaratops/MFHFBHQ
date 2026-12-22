@@ -35,12 +35,12 @@ const ESPN_NFL_MAP = {
   29:'CAR', 30:'JAX', 33:'BAL', 34:'HOU',
 };
 
-// ESPN-Team-IDs sind uns noch nicht bekannt (die Liga wurde bislang nicht
-// gesynct). Statt sie hart zu mappen, matcht scripts/sync-espn-rosters.js
-// die ESPN-Teamnamen automatisch per Namensvergleich gegen LEAGUE_TEAMS
-// (data/teams.js). Sollte ein Team dabei nicht erkannt werden, gibt das
-// Sync-Script eine Warnung mit dem exakten ESPN-Namen aus -- dann hier
-// einen manuellen Eintrag ergaenzen:
-//
-// const ESPN_TO_TEAM_ID_OVERRIDE = { 3: "fred-bulls" }; // ESPN-Team-ID -> unsere id aus teams.js
-const ESPN_TO_TEAM_ID_OVERRIDE = {};
+// ESPN-Team-ID -> unsere Team-ID (data/teams.js). Fest hinterlegt seit 22.12.2026:
+// Die IDs bleiben über die Jahre gleich, die Namen nicht. Benennt jemand sein Team
+// bei ESPN um, laufen alle Syncs trotzdem weiter. Den Anzeigenamen übernimmt
+// scripts/sync-espn-rosters.js nicht, er steht in data/teams.js.
+const ESPN_TO_TEAM_ID_OVERRIDE = {
+  1: "bear-witch-project", 2: "burrowhead-dancers", 4: "fred-bulls", 5: "lion-cereals",
+  6: "vice-city-crackheads", 7: "beastmode", 8: "angry-ducks", 9: "team-beermode",
+  10: "running-bisons", 11: "the-lamartrix", 12: "charged-up", 13: "london-nopunts",
+};

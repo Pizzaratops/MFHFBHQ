@@ -3,11 +3,11 @@
 // ============================================================
 //  #/<liga>/players[/proj]
 //  Fasst "Player Rankings" (tatsächliche Saisonpunkte, PLAYER_SEASON_STATS)
-//  und "Player Projections" (Saisonprojektion, PLAYER_PROJECTIONS) der
-//  bisherigen Seiten zu EINER Tabelle mit Umschalter zusammen. Filter wie
-//  bisher (Position, Suche, "nur verfügbare" = Best Available).
-//  Zusätzlich sichtbar: Ø Punkte UND Projektion nebeneinander, damit man
-//  Über-/Unterperformer gegenüber der Erwartung erkennt.
+//  und "Player Projections" (PLAYER_PROJECTIONS) der bisherigen Seiten zu
+//  EINER Tabelle mit Umschalter zusammen. Filter wie bisher (Position,
+//  Suche, "nur verfügbare" = Best Available).
+//  Projektion seit 22.12.2026 live: diese Woche, aktuelles Niveau pro Spiel
+//  und Vorsaison-Erwartung nebeneinander (sports/nfl/scripts/sync-projections.js).
 //  15.10.2026: 📸 Best-of-Karte (Week/Season, Rookies/Sophs/Vets/Waiver).
 // ============================================================
 
@@ -24,40 +24,41 @@
     const owner = new Map();
     Object.entries(d.ROSTERS_LIVE || {}).forEach(([id, l]) => (l || []).forEach(p => owner.set(normKey(p.name), teams[id] || { id, name: id })));
     const stats = new Map(((d.PLAYER_SEASON_STATS && d.PLAYER_SEASON_STATS.players) || []).map(p => [normKey(p.name), p]));
-    const proj = new Map(((d.PLAYER_PROJECTIONS && d.PLAYER_PROJECTIONS.players) || []).map(p => [normKey(p.name), p]));
-    const base = mode === 'proj' ? [...proj.values()] : [...stats.values()];
+    const PR = MFHFB.nflMatchupEngine.projections(d.PLAYER_PROJECTIONS);
+    const base = mode === 'proj' ? PR.list : [...stats.values()];
     return base.map(p => {
-      const k = normKey(p.name), s = stats.get(k), pr = proj.get(k);
-      const perGame = pr ? pr.projectedPoints / 17 : null;
+      const k = normKey(p.name), s = stats.get(k), pr = PR.get(p.name, p.pos);
+      const pre = pr && pr.projectedPoints != null ? pr.projectedPoints / 17 : null; // Erwartung vor der Saison
       return {
         name: p.name, team: p.team, pos: posOf(p.pos), owner: owner.get(k) || null,
         avg: s ? s.avgPoints : null, total: s ? s.totalPoints : null, games: s ? s.gamesPlayed : null,
-        proj: pr ? pr.projectedPoints : null, perGame,
-        delta: s && perGame != null && s.gamesPlayed ? s.avgPoints - perGame : null,
+        week: PR.inWeek(pr, PR.week), live: PR.perGame(pr), out: !!(pr && pr.out), pre,
+        delta: s && pre != null && s.gamesPlayed ? s.avgPoints - pre : null,
       };
     });
   }
+  const projWeek = ctx => MFHFB.nflMatchupEngine.projections(ctx.data.PLAYER_PROJECTIONS).week;
 
   function rowsFor(ctx, mode, st) {
     const q = normKey(st.q);
     return model(ctx, mode)
       .filter(p => (st.pos === 'ALL' || p.pos === st.pos) && (!st.free || !p.owner) && (!q || normKey(p.name).includes(q)))
-      .sort(mode === 'proj' ? (a, b) => b.proj - a.proj : (a, b) => b.avg - a.avg || b.total - a.total)
+      .sort(mode === 'proj' ? (a, b) => (b.week ?? b.live ?? 0) - (a.week ?? a.live ?? 0) || (b.live ?? 0) - (a.live ?? 0) : (a, b) => b.avg - a.avg || b.total - a.total)
       .slice(0, 300);
   }
 
   function body(ctx, mode, st) {
     const { ui, href } = ctx;
     const e = ui.esc;
-    const rows = rowsFor(ctx, mode, st);
-    if (!rows.length) return `<tr><td colspan="8">${ui.empty('Keine Treffer', 'Filter oder Suche anpassen.', '🔎')}</td></tr>`;
+    const rows = rowsFor(ctx, mode, st), wk = projWeek(ctx);
+    if (!rows.length) return `<tr><td colspan="9">${ui.empty('Keine Treffer', 'Filter oder Suche anpassen.', '🔎')}</td></tr>`;
     return rows.map((p, i) => `<tr>
       <td class="num rank">${i + 1}</td>
       <td class="strong">${e(p.name)} <small class="muted">${e(p.team || '')}</small></td>
       <td><span class="pos pos-${e(p.pos)}">${e(p.pos)}</span></td>
       <td>${p.owner ? `<a class="team-cell" href="${href('teams', p.owner.id)}"><span class="team-emoji">${e(p.owner.emoji || '')}</span><span>${e(p.owner.name)}</span></a>` : '<span class="avail">verfügbar</span>'}</td>
       ${mode === 'proj'
-        ? `<td class="num strong">${p.proj != null ? ui.num(p.proj) : '—'}</td><td class="num">${p.perGame != null ? ui.num(p.perGame) : '—'}</td><td class="num">${p.avg != null ? ui.num(p.avg) : '—'}</td>`
+        ? `${wk ? `<td class="num strong">${p.week ? ui.num(p.week) : `<span class="muted">${p.out ? 'fällt aus' : '–'}</span>`}</td>` : ''}<td class="num${wk ? '' : ' strong'}">${p.live != null ? ui.num(p.live) : '—'}</td><td class="num">${p.avg != null ? ui.num(p.avg) : '—'}</td><td class="num muted">${p.pre != null ? ui.num(p.pre) : '—'}</td>`
         : `<td class="num strong">${ui.num(p.avg)}</td><td class="num">${ui.num(p.total)}</td><td class="num muted">${p.games}</td>`}
       <td class="num ${p.delta == null ? 'muted' : p.delta >= 0 ? 'up' : 'down'}">${p.delta == null ? '—' : ui.signed(p.delta)}</td>
     </tr>`).join('');
@@ -70,25 +71,21 @@
   //  aus Player DNA, e = 1 Rookie, 2 Sophomore), Waiver Wire (aktuell ohne Liga-Team).
   //  Positionsfilter der Seite gilt mit („Best WRs of Week 5“).
   //  Links Nr. 1 mit Player-DNA-Radar (Saisonprofil, Perzentile), rechts 2–5 bzw. 2–10.
-  //  BWP: ESPN liefert Wochenpunkte nur für gerosterte Spieler → für Free Agents
-  //  fehlen sie; ersatzweise die PPR-Wochenpunkte aus DOPE (Sleeper, fast gleiches Scoring).
   const NC_KINDS = { top10: ['Best 10 Players', 10], rookie: ['Best Rookies', 5], sophomore: ['Best Sophomores', 5], vet: ['Best Vets', 5], fa: ['Best Waiver Wire Players', 10] };
   const POS_PLURAL = { QB: 'QBs', RB: 'RBs', WR: 'WRs', TE: 'TEs', K: 'Kickers', DST: 'Defenses' };
-  let NCD = null; // lazy: { dna, opp, alt }
+  let NCD = null; // lazy: { dna, opp }
   const ncFiles = ctx => ['?sport:player-dna', '?sport:opportunity'];
   function ncData(ctx) {
     if (NCD && NCD.league === ctx.league.key) return NCD;
     return null;
   }
   function loadNc(ctx) {
-    const jobs = [MFHFB.data.load(ctx.league, ncFiles(ctx))];
-    jobs.push(ctx.league.key === 'bwp' ? MFHFB.data.load(ctx.league, ['?./leagues/dope/data/player-stats']) : Promise.resolve({}));
-    return Promise.all(jobs).then(([d, alt]) => {
+    return MFHFB.data.load(ctx.league, ncFiles(ctx)).then(d => {
       const dna = new Map(), opp = new Map();
       const S = d.PLAYER_DNA && d.PLAYER_DNA.seasons && d.PLAYER_DNA.seasons[String(d.PLAYER_DNA.current)];
       if (S) ['players', 'early'].forEach(g => Object.entries(S[g] || {}).forEach(([pos, l]) => l.forEach(x => dna.set(normKey(x.n), { ...x, pos, full: g === 'players' }))));
       ((d.OPPORTUNITY && d.OPPORTUNITY.players) || []).forEach(x => opp.set(normKey(x.n), (x.w || {})[String(d.OPPORTUNITY.season)] || []));
-      NCD = { league: ctx.league.key, dna, opp, cats: d.PLAYER_DNA ? d.PLAYER_DNA.categories : {}, alt: (alt.PLAYER_SEASON_STATS && alt.PLAYER_SEASON_STATS.players) || [] };
+      NCD = { league: ctx.league.key, dna, opp, cats: d.PLAYER_DNA ? d.PLAYER_DNA.categories : {} };
       return NCD;
     });
   }
@@ -122,13 +119,7 @@
     if (!D) return controls + '<div class="card nc-card"><p class="muted">⏳ Lade Player DNA …</p></div>';
     const owner = new Set(); Object.values(d.ROSTERS_LIVE || {}).forEach(l => (l || []).forEach(p => owner.add(normKey(p.name))));
     const pts = p => (week === 'season' ? Object.values(p.weeklyPoints || {}).reduce((a, b) => a + b, 0) : (p.weeklyPoints || {})[week]);
-    let pool = S.map(p => ({ p, k: normKey(p.name), src: 'liga' }));
-    let altUsed = false;
-    if (kind === 'fa' && ctx.league.key === 'bwp' && D.alt.length) {
-      const have = new Set(pool.map(x => x.k));
-      D.alt.forEach(p => { const k = normKey(p.name); if (!have.has(k)) { pool.push({ p, k, src: 'alt' }); } });
-      altUsed = true;
-    }
+    let pool = S.map(p => ({ p, k: normKey(p.name) }));
     const exp = k => { const x = D.dna.get(k); return x ? x.e : null; };
     pool = pool.filter(({ p, k }) => {
       if (st.pos !== 'ALL' && posOf(p.pos) !== st.pos) return false;
@@ -142,7 +133,7 @@
     }).map(x => ({ ...x, v: pts(x.p) })).sort((a, b) => b.v - a.v).slice(0, n);
     const ownerName = k => { for (const [id, l] of Object.entries(d.ROSTERS_LIVE || {})) if ((l || []).some(p => normKey(p.name) === k)) { const t = (d.LEAGUE_TEAMS || []).find(t => t.id === id); return t ? (t.emoji ? t.emoji + ' ' : '') + t.name : id; } return 'FA'; };
     const meta = x => `${posOf(x.p.pos)} · ${x.p.team || ''}${kind === 'fa' ? '' : ' · ' + e(ownerName(x.k))}`;
-    const ptsTxt = x => (week === 'season' ? `<b>${f1(x.v)}</b> Pkt · Ø ${f1(x.v / Math.max(1, Object.keys(x.p.weeklyPoints || {}).length))}` : `<b>${f1(x.v)}</b> Pkt`) + (x.src === 'alt' ? ' <sup>S</sup>' : '');
+    const ptsTxt = x => (week === 'season' ? `<b>${f1(x.v)}</b> Pkt · Ø ${f1(x.v / Math.max(1, Object.keys(x.p.weeklyPoints || {}).length))}` : `<b>${f1(x.v)}</b> Pkt`);
     let body;
     if (!pool.length) body = ctx.ui.empty('Niemand gefunden', 'Für diese Auswahl gibt es keine Punkte.', '🏈');
     else {
@@ -173,7 +164,6 @@
     return controls + `<section class="card nc-card" data-share="${e(title)}">
       <div class="nc-head"><div class="nc-kicker">🏈 ${e(lg)} · ${week === 'season' ? `Saison ${(d.PLAYER_SEASON_STATS || {}).season || ''} · Woche 1–${weeks[weeks.length - 1]}` : 'NFL Woche ' + week} · Fantasy-Punkte (Liga-Scoring)${kind === 'fa' ? ' · Free Agents' : ''}</div><h2 class="nc-title display">${e(title)}</h2></div>
       ${body}
-      ${altUsed && pool.some(x => x.src === 'alt') ? '<div class="nc-foot muted"><sup>S</sup> Punkte aus Sleeper-PPR (ESPN liefert für Free Agents keine Wochenpunkte)</div>' : ''}
     </section>`;
   }
 
@@ -191,13 +181,14 @@
       const hasStats = !!(data.PLAYER_SEASON_STATS && data.PLAYER_SEASON_STATS.players && data.PLAYER_SEASON_STATS.players.length);
       const mode = params[0] === 'proj' || !hasStats ? 'proj' : 'season';
       const st = state(ctx);
+      const wk = projWeek(ctx);
       const heads = mode === 'proj'
-        ? '<th class="num">Proj. Saison</th><th class="num">Proj./Spiel</th><th class="num">Ø Ist</th>'
+        ? `${wk ? `<th class="num">Woche ${wk}</th>` : ''}<th class="num">Proj./Spiel</th><th class="num">Ø Ist</th><th class="num">Vor Saison</th>`
         : '<th class="num">Ø Punkte</th><th class="num">Gesamt</th><th class="num">Spiele</th>';
       return `
         <div class="page-head">
           <h1 class="page-title display">📊 Spieler</h1>
-          <div class="page-sub">${mode === 'proj' ? 'Projizierte Saisonpunkte' : 'Tatsächlich erzielte Punkte'}<span class="explain"> · „vs. Proj.“ = Ø Punkte minus projizierte Punkte pro Spiel (Saisonprojektion / 17)</span></div>
+          <div class="page-sub">${mode === 'proj' ? 'Projizierte Punkte pro Spiel' : 'Tatsächlich erzielte Punkte pro Spiel'}<span class="explain"> ${mode === 'proj' ? `${wk ? `Woche ${wk} = Projektion für diese Woche, Mittel aus Sleeper und ESPN mit eurem Scoring. ` : ''}Proj./Spiel = Erwartung pro Spiel ab jetzt: halb aus Vorsaison-Erwartung und bisherigen Spielen, halb aus den letzten Wochenprojektionen. Alle 2 Stunden neu.` : 'Bye und Ausfall zählen nicht als Spiel.'} „vs. Proj.“ = Ø Punkte minus Erwartung vor der Saison.</span></div>
         </div>
         <div class="week-picker">
           <a class="week-btn done${mode === 'season' ? ' active' : ''}" href="${href('players')}"${hasStats ? '' : ' aria-disabled="true"'}>Saison-Punkte</a>

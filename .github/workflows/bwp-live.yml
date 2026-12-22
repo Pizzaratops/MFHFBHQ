@@ -47,6 +47,20 @@ jobs:
           SWID: ${{ secrets.SWID }}
         run: node scripts/sync-espn-rosters.js
 
+      - name: Live-Projektionen
+        id: proj
+        continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+        run: node ../../sports/nfl/scripts/sync-projections.js bwp
+
+      # schreibt nur Mittwoch 10 Uhr bis zum ersten Kickoff der Woche
+      - name: Matchup-Snapshots
+        id: snap
+        continue-on-error: true
+        run: node ../../sports/nfl/scripts/snapshot-matchups.js bwp
+
       - name: Cache-Key (täglich)
         id: cachekey
         run: echo "date=$(date -u +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
@@ -72,7 +86,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/rosters-live.js data/status-report.js
+          git add data/rosters-live.js data/status-report.js data/projections.js data/matchup-snapshots.js
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -89,7 +103,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.rosters.outcome == 'failure' || steps.status.outcome == 'failure'
+        if: steps.rosters.outcome == 'failure' || steps.status.outcome == 'failure' || steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben)."
           exit 1

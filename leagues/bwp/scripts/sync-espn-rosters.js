@@ -141,6 +141,7 @@ async function main() {
       // lineupSlotId 20=Bench, 21=IR -- alles andere zaehlt als Starter-Slot
       const slot = entry.lineupSlotId;
       player.isStarter = slot != null ? ![20, 21].includes(slot) : null;
+      if (slot === 21) player.slot = 'IR';
       const inj = p.injuryStatus;
       if (inj && inj !== 'ACTIVE') {
         player.status = inj === 'QUESTIONABLE' ? 'Q'
