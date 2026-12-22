@@ -418,7 +418,7 @@ MFHFB.share = (function () {
 
   // ---------- Knöpfe ----------
   // Ohne eigenes data-share automatisch teilbar (Titel = Seitentitel)
-  const AUTO = '.bump-card, .mp-scoreboard, .card.tr-nba-result:not(.is-empty), .nba-an-compare, .cw-card, .dr-card';
+  const AUTO = '.bump-card, .mp-scoreboard, .card.tr-nba-result:not(.is-empty), .nba-an-compare, .cw-card';
   const pageTitle = () => (document.title || '').split(' · ')[0] || 'MFHFB HQ';
 
   // Überschrift ohne ⓘ, Zusätze und Knöpfe

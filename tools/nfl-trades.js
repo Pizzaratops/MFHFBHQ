@@ -4,17 +4,17 @@
 //  #/<liga>/trade          → Trade Analyzer
 //  #/<liga>/tradehistory[/<saison>] → Trade History
 //
-//  Werte: TRADE_VALUES (Schnitt aus KeepTradeCut + Dynasty Daddy, Feld
-//  "avg") und PICK_TIERS[runde][jahr] (Early/Mid/Late).
-//  Pick-Werte ab Runde 5 = 4. Runde × 0,5 je Runde, unbekannte Jahre = letztes
-//  bekanntes Jahr (wie bisher).
+//  Werte: TRADE_VALUES.avg und PICK_TIERS[runde][jahr] (Early/Mid/Late) = Mix aus
+//  mehreren Quellen auf einer Skala (Platz 1 = 10.000), wöchentlich per
+//  sync-trade-values.js; Methode im Kopf des Skripts. src/PICK_SRC = Wert je
+//  Quelle, daraus die Zeile „Quellen einzeln“ im Analyzer. Pick-Werte ab Runde 5
+//  = 4. Runde × 0,5 je Runde, unbekannte Jahre = letztes bekanntes Jahr.
 //  Seit 22.12.2026: Steht im nächsten Draft der Platz eines Picks fest (Draft-
 //  Reihenfolge, MFHFB.draft.pickSlots), zählt der Wert genau dieses Platzes
 //  („2027 1.08“). Sind noch mehrere Plätze möglich, der Schnitt daraus. Alle
 //  anderen Picks zählen als Mitte ihrer Runde, bezogen auf die Ligagröße.
 //
-//  Seit 27.10.2026: Werte wöchentlich per Sync (sync-trade-values.js), dazu
-//  je Spieler zwei „normale“ Ränge: Dyn = Positionsrang nach Trade-Wert
+//  Dazu je Spieler zwei „normale“ Ränge: Dyn = Positionsrang nach Trade-Wert
 //  (z. B. WR25), Proj = Positionsrang in der Saisonprojektion der Liga
 //  (Liga-Scoring, ESPN bzw. Sleeper) — damit „WR25 gegen RB25“ sichtbar ist.
 //
@@ -34,7 +34,8 @@
   function valuer(data, slots) {
     const byName = new Map(), byKey = new Map();
     (data.TRADE_VALUES || []).forEach(p => { byName.set(p.name, p); byKey.set(normKey(p.name), p); });
-    const pv = data.PICK_VALUES || {}, tiers = data.PICK_TIERS || {};
+    const pv = data.PICK_VALUES || {}, tiers = data.PICK_TIERS || {}, bySrc = data.PICK_SRC || {};
+    const sources = ((data.TRADE_VALUES_META || {}).sources || []).map((s, i) => ({ ...s, i })).filter(s => !s.frozen);
     const teams = (data.LEAGUE_TEAMS || []).length || 12;
     // Runden ohne eigenen Wert (KTC/DD bewerten nur 1.–4.): Wert der letzten bekannten
     // Runde × 0,5 je weitere Runde (bis 27.10.2026: pauschal Wert der 4. Runde).
@@ -43,18 +44,20 @@
     // geprüft 22.12.2026): Early/Mid/Late liegen bei Pick 2,5 / 6,5 / 10,5 jeder 12er-Runde, dazwischen
     // linear, 1.01 und 1.02 liegen über „Early“. Es zählt die Gesamtnummer: In einer 14er-Liga ist 1.13
     // so viel wert wie 2.01 in einer 12er-Liga. Ohne festen Platz zählt die Mitte der Runde (12 Teams = Mid).
+    // src = Nummer der Quelle, ohne src der Mix
     const lines = {};
-    const lineOf = year => lines[year] || (lines[year] = (() => {
-      const pts = [];
-      Object.keys(tiers).sort((x, y) => rNum(x) - rNum(y)).forEach((r, i) => {
-        const ys = Object.keys(tiers[r]).map(Number).sort((x, y) => x - y), t = tiers[r][year] || tiers[r][ys[ys.length - 1]];
-        if (rNum(r) === i + 1 && pts.length === i * 3 && t && t.early && t.mid && t.late) pts.push(t.early, t.mid, t.late);
+    const lineOf = (year, src) => lines[`${year}|${src ?? ''}`] || (lines[`${year}|${src ?? ''}`] = (() => {
+      const pts = [], T = src == null ? tiers : bySrc;
+      Object.keys(T).sort((x, y) => rNum(x) - rNum(y)).forEach((r, i) => {
+        const ys = Object.keys(T[r]).map(Number).sort((x, y) => x - y), t = T[r][year] || T[r][ys[ys.length - 1]];
+        const v = ['early', 'mid', 'late'].map(k => (t ? (src == null ? t[k] : (t[k] || [])[src]) : null));
+        if (rNum(r) === i + 1 && pts.length === i * 3 && v.every(Boolean)) pts.push(...v);
       });
       return pts;
     })());
-    const slotValue = (year, round, slot) => {
-      const L = lineOf(year), known = L.length / 3;
-      if (!known) return null;
+    const slotValue = (year, round, slot, src) => {
+      const L = lineOf(year, src), known = L.length / 3;
+      if (!known || (src != null && rNum(round) > known && rNum(round) <= lineOf(year).length / 3)) return null; // Runde fehlt in dieser Quelle
       const r = Math.min(rNum(round), known), x = (r - 1) * teams + slot, factor = Math.pow(0.5, rNum(round) - r);
       if (x <= 2) return (L[0] + (L[0] - L[1]) / 8 * (x === 1 ? 6 : 2.5)) * factor;
       const i = Math.min(L.length - 2, Math.max(0, Math.floor((x - 2.5) / 4)));
@@ -75,10 +78,10 @@
     };
     const slotOf = (year, origin) => (slots && origin ? slots.of(year, origin) : null);
     // origin = Ursprungsteam des Picks (für den Platz im nächsten Draft)
-    const pickValue = (year, round, origin) => {
+    const pickValue = (year, round, origin, src) => {
       const s = slotOf(year, origin);
-      const v = s ? s.slots.reduce((sum, x) => sum + slotValue(year, round, x) * s.p[x], 0) : slotValue(year, round, (teams + 1) / 2);
-      const w = v || midValue(year, round);
+      const v = s ? s.slots.reduce((sum, x) => sum + slotValue(year, round, x, src) * s.p[x], 0) : slotValue(year, round, (teams + 1) / 2, src);
+      const w = v || (src == null ? midValue(year, round) : null);
       return w == null ? null : Math.round(w);
     };
     // „1.08“ bzw. „1.10/11“, wenn der Platz (oder die möglichen Plätze) bekannt ist, sonst null
@@ -98,7 +101,7 @@
       const p = player(text);
       return { kind: 'player', value: p ? p.avg : null, info: p };
     };
-    return { player, pickValue, pickLabel, slotOf, asset, list: data.TRADE_VALUES || [] };
+    return { player, pickValue, pickLabel, slotOf, asset, sources, list: data.TRADE_VALUES || [] };
   }
 
   const fmt = n => Math.round(n).toLocaleString('de-DE');
@@ -244,7 +247,7 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">📜 Trade History</h1>
-        <div class="page-sub">${all.length} Trades<span class="explain"> · „Wert heute“ = aktueller KTC/Dynasty-Daddy-Schnitt der abgegebenen Spieler und Picks (* = nicht alle Assets bewertbar)${slots ? ` · die Zahl hinter einem Pick ist sein Platz im Draft ${slots.year}, z. B. 1.08` : ''}</span></div>
+        <div class="page-sub">${all.length} Trades<span class="explain"> · „Wert heute“ = aktueller Wert der abgegebenen Spieler und Picks, Mix aus ${val.sources.length} Quellen (siehe Trade Analyzer) (* = nicht alle Assets bewertbar)${slots ? ` · die Zahl hinter einem Pick ist sein Platz im Draft ${slots.year}, z. B. 1.08` : ''}</span></div>
       </div>
       ${seasons.length > 1 ? `<div class="week-picker">
         <a class="week-btn done${sel === 'all' ? ' active' : ''}" href="${hrefH('all', selTeam && selTeam.id)}">Alle</a>
@@ -282,6 +285,53 @@
     return p ? p.avg : 0;
   }
 
+  // Dieselbe Rechnung für jede Quelle einzeln: { s, a, b } = Summe Seite A/B; null, wenn dort ein nennenswertes Teil fehlt
+  function perSource(val, st) {
+    const inSrc = (a, i) => (a.kind === 'pick' ? val.pickValue(a.year, a.round, pickOrigin(a), i) : ((val.player(a.name) || {}).src || [])[i] ?? null);
+    return val.sources.map(s => {
+      const sum = side => st[side].reduce((acc, a) => {
+        const v = inSrc(a, s.i), mix = assetValue(val, a);
+        return acc == null || (v == null && mix >= 300) ? null : acc + (v ?? mix);
+      }, 0);
+      return { s, a: sum('A'), b: sum('B') };
+    });
+  }
+
+  const assetLabel = (val, a) => (a.kind === 'pick' ? `${pickOrigin(a)} ${a.year} ${val.pickLabel(a.year, a.round, pickOrigin(a)) || a.round}` : a.name);
+  const pctDiff = (a, b) => Math.round(Math.abs(a - b) / Math.max(a, b, 1) * 100);
+
+  // Ergebnis unter den beiden Spalten: links Team A, rechts Team B, jeweils mit dem, was das Team BEKOMMT.
+  // Darunter dieselbe Aufteilung je Quelle: Balken auf der Seite, die dort mehr bekommt.
+  function resultCard(e, val, st, teams, tA, tB) {
+    const gets = { A: { list: st.B, sum: tB }, B: { list: st.A, sum: tA } }, fair = pctDiff(tA, tB) <= FAIR_PCT;
+    const half = k => {
+      const g = gets[k], diff = g.sum - gets[k === 'A' ? 'B' : 'A'].sum, win = diff > 0 && !fair;
+      return `<div class="tr-res-side${win ? ' win' : ''}">
+        <div class="tr-res-team">${e((teams[k] || {}).emoji || '')} ${e(st['team' + k] || 'Team ' + k)}</div>
+        <div class="tr-pool-label">bekommt</div>
+        <div class="tr-res-list">${g.list.map(a => `<div><span>${e(assetLabel(val, a))}</span><b>${fmt(assetValue(val, a))}</b></div>`).join('') || '<div class="muted">noch nichts</div>'}</div>
+        <div class="tr-res-sum"><b>${fmt(g.sum)}</b> <span class="${win ? 'up' : 'muted'}">${diff > 0 ? `▲ ${fmt(diff)} mehr` : diff < 0 ? `▼ ${fmt(-diff)} weniger` : 'gleich viel'}</span></div>
+      </div>`;
+    };
+    const rows = tA && tB ? perSource(val, st).map(({ s, a, b }) => {
+      const ok = a != null && b != null && Math.max(a, b) > 0, pct = ok ? pctDiff(a, b) : 0;
+      return { s, ok, A: b, B: a, pct, fair: pct <= FAIR_PCT, lead: !ok || a === b ? '' : b > a ? 'A' : 'B' };
+    }) : [];
+    const wins = k => rows.filter(r => r.lead === k && !r.fair).length;
+    const value = (r, k) => `<span class="${r.lead === k && !r.fair ? 'up' : ''}">${r.ok ? fmt(r[k]) : '–'}</span>`;
+    const bar = (r, k) => `<span class="tr-res-bar ${k}">${r.lead === k ? `<i class="${r.fair ? 'fair' : ''}" style="width:${Math.max(4, Math.min(100, r.pct * 2))}%"></i>` : ''}</span>`;
+    return `<div class="card tr-res">
+      <div class="card-head"><h2>⚖️ Wer bekommt mehr Value?</h2></div>
+      <div class="tr-res-halves">${half('A')}${half('B')}</div>
+      <div class="tr-res-scale"><i class="${tB > tA && !fair ? 'win' : ''}" style="flex:${tB || 0.0001}"></i><i class="${tA > tB && !fair ? 'win' : ''}" style="flex:${tA || 0.0001}"></i><u></u></div>
+      ${rows.length ? `<div class="tr-res-src">
+        <div class="tr-res-row head"><b>${wins('A')}×</b><span>vorn</span><span>Quellen einzeln</span><span>vorn</span><b>${wins('B')}×</b></div>
+        ${rows.map(r => `<div class="tr-res-row${r.ok ? '' : ' na'}"${r.ok ? '' : ` title="${e(r.s.name)} führt nicht alle Teile dieses Trades."`}>${value(r, 'A')}${bar(r, 'A')}<span class="q">${e(r.s.short || r.s.name)}</span>${bar(r, 'B')}${value(r, 'B')}</div>`).join('')}
+      </div>` : ''}
+      <div class="cs-foot explain">Links und rechts steht, was jedes Team bekommt. Der Balken zeigt, wer bei welcher Quelle mehr Value bekommt: grün = klar mehr, grau = fair (bis ${FAIR_PCT} % Unterschied). Strich = die Quelle führt nicht alle Teile.</div>
+    </div>`;
+  }
+
   function projTotal(data, team, remove, add) {
     const proj = new Map(((data.PLAYER_PROJECTIONS && data.PLAYER_PROJECTIONS.players) || []).map(p => [p.name, p.projectedPoints]));
     const skip = p => ['K', 'DST', 'D/ST'].includes(String(p.pos || '').split('/')[0].toUpperCase());
@@ -306,6 +356,8 @@
     const futureYears = Object.keys(d.future).map(Number).sort((a, b) => a - b);
     const rounds = MFHFB.draft.futureRounds(league, d);
     const has = (side, a) => st[side].some(x => x.kind === a.kind && x.name === a.name);
+
+    const full = val.sources.filter(q => q.w >= 1).map(q => q.name), part = val.sources.filter(q => q.w < 1).map(q => q.name);
 
     const column = side => {
       const teamName = st['team' + side];
@@ -335,7 +387,7 @@
             ${teams.map(t => `<option value="${e(t.name)}"${t.name === teamName ? ' selected' : ''}>${e(t.emoji || '')} ${e(t.name)}${t.owner ? ' (' + e(t.owner) + ')' : ''}</option>`).join('')}
           </select>
           <div class="tr-search no-share"><input type="search" placeholder="Beliebigen Spieler suchen …" data-search="${side}" autocomplete="off"><div class="tr-suggest" data-suggest="${side}" hidden></div></div>
-          <div class="tr-assets">${assets.length ? assets.map((a, i) => `<div class="tr-asset"><span>${e(a.kind === 'pick' ? `${pickOrigin(a)} ${a.year} ${val.pickLabel(a.year, a.round, pickOrigin(a)) || a.round}` : a.name)}${a.kind === 'player' ? ' ' + rk.tag(a.name) : ''}</span><span class="muted">${fmt(assetValue(val, a))}</span><button type="button" class="no-share" data-remove="${side}" data-idx="${i}" aria-label="Entfernen">✕</button></div>`).join('') : '<div class="muted tr-empty">Noch nichts ausgewählt.</div>'}</div>
+          <div class="tr-assets">${assets.length ? assets.map((a, i) => `<div class="tr-asset"><span>${e(assetLabel(val, a))}${a.kind === 'player' ? ' ' + rk.tag(a.name) : ''}</span><span class="muted">${fmt(assetValue(val, a))}</span><button type="button" class="no-share" data-remove="${side}" data-idx="${i}" aria-label="Entfernen">✕</button></div>`).join('') : '<div class="muted tr-empty">Noch nichts ausgewählt.</div>'}</div>
           <div class="tr-total">Gesamtwert <b>${fmt(total)}</b></div>
           ${pool}
         </div>
@@ -347,10 +399,10 @@
     let verdict;
     if (!tA && !tB) verdict = 'Zu beiden Seiten Spieler oder Picks hinzufügen, um den Trade zu bewerten.';
     else {
-      const diff = Math.abs(tA - tB), pct = Math.round(diff / Math.max(tA, tB, 1) * 100);
+      const diff = Math.abs(tA - tB), pct = pctDiff(tA, tB);
       // Team A GIBT tA und BEKOMMT tB → begünstigt ist, wer mehr bekommt
-      verdict = pct <= FAIR_PCT ? `✅ Fairer Trade (Unterschied ${pct} %)`
-        : `⚖️ Begünstigt <b>${e(tB > tA ? (st.teamA || 'Team A') : (st.teamB || 'Team B'))}</b> (Unterschied ${pct} %, ${fmt(diff)} Punkte)`;
+      verdict = pct <= FAIR_PCT ? `✅ Fairer Trade (Unterschied ${pct}\u00a0%)`
+        : `⚖️ Begünstigt <b>${e(tB > tA ? (st.teamA || 'Team A') : (st.teamB || 'Team B'))}</b> (Unterschied ${pct}\u00a0%, ${fmt(diff)}\u00a0Punkte)`;
     }
 
     let impact = '';
@@ -379,16 +431,19 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">⚖️ Trade Analyzer</h1>
-        <div class="page-sub explain">Werte = Schnitt aus KeepTradeCut und Dynasty Daddy${data.TRADE_VALUES_META ? ` (Stand ${new Date(data.TRADE_VALUES_META.updated).toLocaleDateString('de-DE')}, wöchentlich)` : ''} · <b>WR25</b> = Positionsrang nach Trade-Wert${rk.hasProj ? ', Proj = Positionsrang in der Saisonprojektion (Liga-Scoring)' : ''}</div>
-        <div class="page-sub explain">${slots ? `Picks ${slots.year} zählen nach ihrem Platz, z. B. 1.08.${slots.open ? ' Sind noch mehrere Plätze möglich (1.10/11), zählt der Schnitt daraus.' : ''} Spätere Picks zählen als Mitte ihrer Runde.` : 'Picks zählen als Mitte ihrer Runde.'}${teams.length > 12 ? ` KeepTradeCut rechnet mit 12 Teams: Ein 1.13 aus dieser ${teams.length}er-Liga ist dort ein 2.01.` : ''}</div>
+        <div class="page-sub explain">Werte = Mix aus ${val.sources.length} Quellen${data.TRADE_VALUES_META ? ` (Stand ${new Date(data.TRADE_VALUES_META.updated).toLocaleDateString('de-DE')}, wöchentlich)` : ''}: ${full.join(', ')}${part.length ? ` zählen voll, ${part.join(', ')} zusammen wie eine` : ''}. Alle liegen auf einer Skala, der wertvollste Spieler bei rund 10.000.</div>
+        <div class="page-sub explain">Die Skala ist an echten Dynasty-Trades geeicht: Mehrere mittlere Spieler ergeben zusammen nicht automatisch einen Star.</div>
+        <div class="page-sub explain"><b>WR25</b> = Positionsrang nach Trade-Wert${rk.hasProj ? ', Proj = Positionsrang in der Saisonprojektion (Liga-Scoring)' : ''}.</div>
+        <div class="page-sub explain">${slots ? `Picks ${slots.year} zählen nach ihrem Platz, z. B. 1.08.${slots.open ? ' Sind noch mehrere Plätze möglich (1.10/11), zählt der Schnitt daraus.' : ''} Spätere Picks zählen als Mitte ihrer Runde.` : 'Picks zählen als Mitte ihrer Runde.'}${teams.length > 12 ? ` Die Quellen rechnen mit 12 Teams: Ein 1.13 aus dieser ${teams.length}er-Liga ist dort ein 2.01.` : ''}</div>
       </div>
-      <div class="tr-share" data-share="Trade">
+      <div class="tr-share" data-share="Trade"${tA || tB ? ' data-share-width="520"' : ''}>
       <div class="note tr-verdict tr-verdict-top">${verdict}</div>
-      <div class="tr-cols">${column('A')}${column('B')}</div>
+      <div class="tr-cols${tA || tB ? ' no-share' : ''}">${column('A')}${column('B')}</div>
+      ${tA || tB ? resultCard(e, val, st, { A, B }, tA, tB) : ''}
       </div>
       ${(st.A.length || st.B.length || st.teamA || st.teamB) ? '<div class="tr-actions"><button type="button" class="seg-btn" data-reset>↺ Neuer Trade</button></div>' : ''}
       ${impact}
-      <div class="page-sub" style="margin-top:18px">Verbindliche Werte: <a href="https://dynasty-daddy.com/trade-calculator" target="_blank" rel="noopener">Dynasty Daddy</a> · <a href="https://keeptradecut.com/trade-calculator" target="_blank" rel="noopener">KeepTradeCut</a></div>`;
+      <div class="page-sub" style="margin-top:18px">Quellen: ${val.sources.map(q => `<a href="${e(q.url)}" target="_blank" rel="noopener">${q.key === 'ra' ? 'Values by RosterAudit.com' : e(q.name)}</a>`).join(' · ')}<br>Zum Gegenchecken: <a href="https://dynasty-daddy.com/trade-calculator" target="_blank" rel="noopener">Dynasty Daddy</a> · <a href="https://keeptradecut.com/trade-calculator" target="_blank" rel="noopener">KeepTradeCut</a></div>`;
   }
 
   function analyzerMount(root, ctx) {

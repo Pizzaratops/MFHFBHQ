@@ -1,15 +1,16 @@
 // ============================================================
 //  Tools: Dynasty (NFL, Dynasty-Ligen)
 // ============================================================
-//  #/<liga>/dynastyboard            → Dynasty Board (Ø aus 4 Quellen)
-//  #/<liga>/dynrolling              → Dynasty-Rang-Verlauf (Snapshots seit 2021)
+//  #/<liga>/dynastyboard            → Dynasty Board (Mix aus mehreren Quellen)
+//  #/<liga>/dynrolling              → Dynasty-Verlauf (zwei Stände pro Saison seit 2021)
 //  #/<liga>/teamaverages            → Team-Schnitt + Kaderwert
 //
-//  Daten: DYNASTY_BOARD (FantasyPros, KTC, Fantasy Navigator, Dynasty Daddy,
-//  Ø = avg), DYNASTY_ROLLING (Snapshots), TRADE_VALUES (für Kaderwert),
-//  ROSTERS_LIVE (wer hält wen). Rechenlogik wie auf den bisherigen Seiten;
-//  die Trend-Schätzung (lineare Regression über die letzten ≤4 Werte) ist
-//  unverändert übernommen.
+//  Daten: DYNASTY_BOARD (avg = Platz im Mix, src = Platz je Quelle laut
+//  DYNASTY_BOARD_META.sources), DYNASTY_ROLLING (Stände mit season und phase
+//  "start"/"end"), TRADE_VALUES (für Kaderwert), ROSTERS_LIVE (wer hält wen).
+//  Board und Verlauf schreibt sports/nfl/scripts/snapshot-dynasty.js zum Start
+//  und zum Ende der Regular Season, bewusst nicht öfter.
+//  Die Trend-Schätzung ist eine lineare Regression über die letzten ≤4 Werte.
 // ============================================================
 
 (function () {
@@ -27,13 +28,19 @@
   }
 
   // ---------- Dynasty Board ----------
-  const BOARD_COLS = [
-    { key: 'avg', label: 'Ø', num: true }, { key: 'name', label: 'Spieler' }, { key: 'pos', label: 'Pos' },
+  const boardMeta = data => data.DYNASTY_BOARD_META || { sources: [] };
+  const deDate = iso => String(iso).split('-').reverse().join('.');
+  const boardCols = data => [
+    { key: 'avg', label: '#', title: 'Platz im Mix aller Quellen', num: true }, { key: 'name', label: 'Spieler' }, { key: 'pos', label: 'Pos' },
     { key: 'owner', label: 'Liga-Team' },
-    { key: 'fp', label: 'FantasyPros', num: true }, { key: 'ktc', label: 'KTC', num: true },
-    { key: 'fn', label: 'Fantasy Navigator', num: true }, { key: 'dd', label: 'Dynasty Daddy', num: true }, { key: 'n', label: 'Quellen', num: true },
+    ...boardMeta(data).sources.map((q, i) => ({ key: 'src' + i, i, label: q.short || q.name, title: `Platz bei ${q.name}`, num: true })),
+    { key: 'n', label: 'Quellen', title: 'In so vielen Quellen gelistet', num: true },
   ];
-  const boardState = ctx => ({ sort: 'avg', pos: 'ALL', free: false, q: '', ...ctx.store.getJSON('dynboard', {}) });
+  function boardState(ctx) {
+    const st = { sort: 'avg', pos: 'ALL', free: false, q: '', ...ctx.store.getJSON('dynboard', {}) };
+    if (!boardCols(ctx.data).some(c => c.key === st.sort)) st.sort = 'avg'; // gemerkte Spalte gibt es nicht mehr
+    return st;
+  }
 
   function boardRows(ctx, st) {
     const owner = ownerIndex(ctx.data);
@@ -43,46 +50,48 @@
       .map(p => ({ ...p, _owner: owner(p.name) }))
       .filter(p => !st.free || !p._owner)
       .filter(p => !q || normKey(p.name).includes(q));
-    const k = st.sort;
+    const k = st.sort, col = boardCols(ctx.data).find(c => c.key === k), val = p => (col.i != null ? p.src[col.i] : p[k]);
     rows.sort((a, b) => {
       if (k === 'name') return a.name.localeCompare(b.name);
       if (k === 'pos') return String(a.pos).localeCompare(String(b.pos)) || a.avg - b.avg;
       if (k === 'owner') return String(a._owner ? a._owner.name : '~').localeCompare(String(b._owner ? b._owner.name : '~')) || a.avg - b.avg;
-      const av = a[k], bv = b[k];
-      if (av == null && bv == null) return 0;
+      const av = val(a), bv = val(b);
+      if (av == null && bv == null) return a.avg - b.avg;
       if (av == null) return 1;
       if (bv == null) return -1;
-      return k === 'n' ? bv - av : av - bv;
+      return (k === 'n' ? bv - av : av - bv) || a.avg - b.avg;
     });
     return rows;
   }
 
   function boardBody(ctx, st) {
-    const { ui, href } = ctx;
+    const { ui, href, data } = ctx;
     const e = ui.esc;
-    const rows = boardRows(ctx, st);
+    const rows = boardRows(ctx, st), total = boardMeta(data).sources.length;
     const shown = rows.slice(0, 300);
     const body = shown.map(p => `<tr>
-      <td class="num strong">${e(p.avg)}</td>
+      <td class="num strong">${p.avg}</td>
       <td class="strong">${e(p.name)} <small class="muted">${e(p.team || '')}</small></td>
       <td><span class="pos pos-${e(p.pos)}">${e(p.pos)}</span></td>
       <td>${p._owner ? `<a class="team-cell" href="${href('teams', p._owner.id)}"><span class="team-emoji">${e(p._owner.emoji || '')}</span><span>${e(p._owner.name)}</span></a>` : '<span class="avail">verfügbar</span>'}</td>
-      <td class="num">${p.fp ?? '—'}</td><td class="num">${p.ktc ?? '—'}</td><td class="num">${p.fn ?? '—'}</td><td class="num">${p.dd ?? '—'}</td>
-      <td class="num muted">${p.n}/4</td>
+      ${p.src.map(r => `<td class="num">${r ?? '—'}</td>`).join('')}
+      <td class="num muted">${p.n}/${total}</td>
     </tr>`).join('');
-    return { body: body || `<tr><td colspan="${BOARD_COLS.length}">${ui.empty('Keine Treffer', 'Filter oder Suche anpassen.', '🔎')}</td></tr>`, count: rows.length, shown: shown.length };
+    return { body: body || `<tr><td colspan="${boardCols(data).length}">${ui.empty('Keine Treffer', 'Filter oder Suche anpassen.', '🔎')}</td></tr>`, count: rows.length, shown: shown.length };
   }
 
   function boardPage(ctx) {
     const { data, ui } = ctx;
     const e = ui.esc;
     if (!(data.DYNASTY_BOARD || []).length) return ui.empty('Kein Dynasty Board', 'DYNASTY_BOARD fehlt für diese Liga.', '🏆');
-    const st = boardState(ctx);
+    const st = boardState(ctx), M = boardMeta(data);
     const { body, count, shown } = boardBody(ctx, st);
     return `
       <div class="page-head">
         <h1 class="page-title display">🏆 Dynasty Board</h1>
-        <div class="page-sub"><span class="explain">Ø-Rang aus FantasyPros, KeepTradeCut, Fantasy Navigator und Dynasty Daddy — niedriger = wertvoller</span> · ${data.DYNASTY_BOARD.length} Spieler</div>
+        <div class="page-sub">${e(M.label)} (Stand ${deDate(M.date)}) · ${data.DYNASTY_BOARD.length} Spieler</div>
+        <div class="page-sub explain"># = Platz im Mix aus ${M.sources.length} Quellen, dieselbe Mischung wie im Trade Analyzer. Die Spalten daneben zeigen den Platz in der jeweiligen Quelle.</div>
+        <div class="page-sub explain">Neu zum Start und zum Ende der Regular Season. Beide Stände bleiben im Dynasty-Verlauf stehen.</div>
       </div>
       <div class="controls">
         <div class="seg" role="group">${POS.map(p => `<button type="button" class="seg-btn${st.pos === p ? ' active' : ''}" data-pos="${p}" aria-pressed="${st.pos === p}">${p === 'ALL' ? 'Alle' : p}</button>`).join('')}</div>
@@ -91,9 +100,10 @@
       </div>
       <div class="page-sub" data-count style="margin-bottom:8px">${count} Treffer${count > shown ? `, die ersten ${shown} angezeigt` : ''}</div>
       <div class="table-wrap"><table class="table compact sortable">
-        <thead><tr>${BOARD_COLS.map(c => `<th class="${c.num ? 'num' : ''}"><button type="button" class="th-sort${st.sort === c.key ? ' on' : ''}" data-sort="${c.key}">${c.label}${st.sort === c.key ? ' ▲' : ''}</button></th>`).join('')}</tr></thead>
+        <thead><tr>${boardCols(data).map(c => `<th class="${c.num ? 'num' : ''}"${c.title ? ` title="${e(c.title)}"` : ''}><button type="button" class="th-sort${st.sort === c.key ? ' on' : ''}" data-sort="${c.key}">${e(c.label)}${st.sort === c.key ? ' ▲' : ''}</button></th>`).join('')}</tr></thead>
         <tbody data-body>${body}</tbody>
-      </table></div>`;
+      </table></div>
+      <div class="page-sub">Quellen: ${M.sources.map(q => `<a href="${e(q.url)}" target="_blank" rel="noopener">${q.key === 'ra' ? 'Values by RosterAudit.com' : e(q.name)}</a>`).join(' · ')}</div>`;
   }
 
   function boardMount(root, ctx) {
@@ -113,20 +123,20 @@
     });
   }
 
-  // ---------- Dynasty-Rang-Verlauf ----------
+  // ---------- Dynasty-Verlauf ----------
+  // Spieler über normKey verbunden (mal mit, mal ohne „Jr.“); Name und Position aus dem jüngsten Stand
   function rollingModel(data) {
-    const snaps = data.DYNASTY_ROLLING || [];
+    const snaps = (data.DYNASTY_ROLLING || []).map(s => ({ ...s, rank: new Map(s.rankings.map(p => [normKey(p.name), p.avg])) }));
     const info = new Map();
-    snaps.forEach(s => s.rankings.forEach(p => { if (!info.has(p.name)) info.set(p.name, p.pos); }));
-    const idx = snaps.map(s => new Map(s.rankings.map(p => [p.name, p.avg])));
-    const players = [...info.keys()].map(name => {
-      const ranks = idx.map(m => (m.has(name) ? m.get(name) : null));
-      return { name, pos: info.get(name) || '', ranks, latest: ranks[ranks.length - 1] };
+    snaps.forEach(s => s.rankings.forEach(p => info.set(normKey(p.name), p)));
+    const players = [...info].map(([key, p]) => {
+      const ranks = snaps.map(s => s.rank.get(key) ?? null);
+      return { key, name: p.name, pos: p.pos, ranks, latest: ranks[ranks.length - 1] };
     });
-    return { snaps, players };
+    return { snaps, seasons: [...new Set(snaps.map(s => s.season))], players };
   }
 
-  // Unverändert aus der alten Seite: lineare Regression über die letzten ≤4 Werte
+  // Lineare Regression über die letzten ≤4 Werte
   function predictNext(values) {
     const pts = [];
     values.forEach((v, i) => { if (v !== null) pts.push([i, v]); });
@@ -140,46 +150,46 @@
     return Math.max(1, Math.round(slope * (pts[pts.length - 1][0] + 1) + icpt));
   }
 
-  // Kurzlabel je Snapshot (Jahr aus dem Datum); voller Name bleibt im Tooltip
-  const shortLabel = s => (s.date ? String(s.date).slice(0, 4) : String(s.label).match(/\d{4}/)?.[0] || s.label);
-
   const rollState = ctx => ({ sel: [], pos: 'ALL', q: '', ...ctx.store.getJSON('dynroll', {}) });
+  const rollSel = (st, model) => st.sel.map(normKey).filter(k => model.players.some(p => p.key === k)).slice(0, 3);
 
+  // Ein Feld je Saison mit zwei Punkten: links Saisonstart (hohl), rechts Saisonende (gefüllt)
   function lineChart(ctx, model, sel, width) {
     const e = ctx.ui.esc;
-    const players = sel.map(n => model.players.find(p => p.name === n)).filter(Boolean);
-    const labels = model.snaps.map(s => s.label);
-    const short = model.snaps.map(shortLabel);
-    const narrow = width < 560;
-    const padL = 48, padR = 24, top = 16, bottom = 36, height = narrow ? 260 : 300;
+    const players = sel.map(k => model.players.find(p => p.key === k)).filter(Boolean);
     const vals = players.flatMap(p => p.ranks.filter(v => v != null));
     if (!vals.length) return '';
+    const padL = 40, padR = 14, top = 12, bottom = 28, height = width < 560 ? 270 : 320;
     let lo = Math.min(...vals), hi = Math.max(...vals);
-    const pad = Math.max(3, Math.round((hi - lo) * 0.12));
-    lo = Math.max(1, lo - pad); hi = hi + pad;
-    const n = labels.length;
-    const x = i => padL + (n === 1 ? (width - padL - padR) / 2 : (i * (width - padL - padR)) / (n - 1));
-    const y = v => top + ((v - lo) / Math.max(1, hi - lo)) * (height - top - bottom); // Rang 1 oben
+    const pad = Math.max(3, Math.round((hi - lo) * 0.08));
+    lo = Math.max(1, lo - pad); hi += pad;
+    const bw = (width - padL - padR) / model.seasons.length, floor = height - bottom;
+    const x = i => padL + bw * (model.seasons.indexOf(model.snaps[i].season) + (model.snaps[i].phase === 'end' ? 0.75 : 0.25));
+    const y = v => top + ((v - lo) / Math.max(1, hi - lo)) * (floor - top); // Rang 1 oben
     const step = [1, 2, 5, 10, 20, 25, 50, 100].find(s => (hi - lo) / s <= 6) || 200;
     const ticks = [lo]; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) if (v - lo >= step / 2) ticks.push(v);
-    const grid = ticks.map(v => `<line class="lc-grid" x1="${padL}" x2="${width - padR}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="lc-tick" x="${padL - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">#${v}</text>`).join('');
-    const xl = short.map((l, i) => `<text class="lc-tick" x="${x(i).toFixed(1)}" y="${height - bottom + 20}" text-anchor="middle">${e(l)}<title>${e(labels[i])}</title></text>`).join('');
+    const bands = model.seasons.map((yr, k) => `${k % 2 ? '' : `<rect class="lc-band" x="${(padL + k * bw).toFixed(1)}" y="${top - 6}" width="${bw.toFixed(1)}" height="${floor - top + 12}" rx="6"/>`}<text class="lc-tick" x="${(padL + (k + 0.5) * bw).toFixed(1)}" y="${height - 6}" text-anchor="middle">${yr}</text>`).join('');
+    const grid = ticks.map(v => `<line class="lc-grid" x1="${padL}" x2="${width - padR}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="lc-tick" x="${padL - 7}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">#${v}</text>`).join('');
+    const r = width < 560 ? 4.5 : 5.5;
     const lines = players.map((p, k) => {
       const pts = p.ranks.map((v, i) => (v == null ? null : [x(i), y(v), v, i])).filter(Boolean);
       const d = pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
-      return `<g class="lc-line ${SEL[k]}"><path d="${d}"/>${pts.map(q => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5"><title>${e(p.name)} · ${e(labels[q[3]])}: #${q[2]}</title></circle>`).join('')}</g>`;
+      return `<g class="bump-line ${SEL[k]}" data-team="${p.key}"><path d="${d}"/>${pts.map(q => {
+        const s = model.snaps[q[3]], c = `cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}"`;
+        return `<circle class="lc-pt${s.phase === 'end' ? '' : ' start'}" ${c} r="${r}"/><circle class="bump-hit" ${c} r="12" data-team="${p.key}" data-tip="${e(`${p.name} · ${s.label}: #${q[2]}`)}"/>`;
+      }).join('')}</g>`;
     }).join('');
-    return `<svg class="lc" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Dynasty-Rang-Verlauf">${grid}${xl}${lines}</svg>`;
+    return `<svg class="bump" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Dynasty-Rang je Saisonstart und Saisonende">${bands}${grid}${lines}</svg>`;
   }
 
   function rollingList(ctx, model, st) {
     const e = ctx.ui.esc;
-    const q = normKey(st.q);
+    const q = normKey(st.q), sel = rollSel(st, model);
     return model.players
-      .filter(p => (st.pos === 'ALL' || p.pos === st.pos) && (!q || normKey(p.name).includes(q)))
+      .filter(p => (st.pos === 'ALL' || p.pos === st.pos) && (!q || p.key.includes(q)))
       .sort((a, b) => (a.latest ?? 9999) - (b.latest ?? 9999))
       .slice(0, 150)
-      .map(p => { const k = st.sel.indexOf(p.name); return `<button type="button" class="dr-item${k > -1 ? ' on ' + SEL[k] : ''}" data-pick="${e(p.name)}" aria-pressed="${k > -1}">
+      .map(p => { const k = sel.indexOf(p.key); return `<button type="button" class="dr-item${k > -1 ? ' on ' + SEL[k] : ''}" data-pick="${p.key}" aria-pressed="${k > -1}">
         <span class="dr-rank">${p.latest ?? '–'}</span><span class="dr-name">${e(p.name)}</span><span class="pos pos-${e(p.pos)}">${e(p.pos)}</span></button>`; })
       .join('') || '<div class="muted" style="padding:12px">Keine Treffer.</div>';
   }
@@ -188,11 +198,12 @@
     const { data, ui, href } = ctx;
     const e = ui.esc;
     const model = rollingModel(data);
-    if (!model.snaps.length) return ui.empty('Keine Snapshots', 'DYNASTY_ROLLING fehlt für diese Liga.', '📈');
+    if (!model.snaps.length) return ui.empty('Keine Stände', 'DYNASTY_ROLLING fehlt für diese Liga.', '📈');
     const st = rollState(ctx);
-    const sel = st.sel.filter(n => model.players.some(p => p.name === n)).slice(0, 3);
+    const sel = rollSel(st, model);
     const owner = ownerIndex(data);
-    const players = sel.map(n => model.players.find(p => p.name === n));
+    const players = sel.map(k => model.players.find(p => p.key === k));
+    const last = model.snaps[model.snaps.length - 1];
 
     const cards = players.map((p, k) => {
       const v = p.ranks.filter(x => x != null);
@@ -201,20 +212,29 @@
       return `<div class="card dr-card ${SEL[k]}">
         <div class="dr-card-head"><span class="bump-dot ${SEL[k]}">●</span> <b>${e(p.name)}</b> <span class="pos pos-${e(p.pos)}">${e(p.pos)}</span>
           ${o ? `<a class="team-cell dr-owner" href="${href('teams', o.id)}">${e(o.emoji || '')} ${e(o.name)}</a>` : '<span class="avail">verfügbar</span>'}
-          <button type="button" class="dr-x" data-pick="${e(p.name)}" aria-label="${e(p.name)} entfernen">✕</button></div>
+          <button type="button" class="dr-x no-share" data-pick="${p.key}" aria-label="${e(p.name)} entfernen">✕</button></div>
         <div class="dr-stats">
-          <div><span>Aktuell</span><b>#${p.latest ?? '–'}</b></div><div><span>Bestes</span><b>#${best}</b></div>
+          <div><span>Aktuell</span><b>${p.latest != null ? '#' + p.latest : '–'}</b></div><div><span>Bestes</span><b>#${best}</b></div>
           <div><span>Schlechtestes</span><b>#${worst}</b></div><div><span>Schnitt</span><b>#${avg}</b></div>
-          <div><span>Snapshots</span><b>${v.length}/${p.ranks.length}</b></div>
-          ${pred != null ? `<div title="Grober Trend aus den letzten Snapshots, keine echte Prognose"><span>Trend nächster</span><b>~#${pred}</b></div>` : ''}
+          <div><span>Stände</span><b>${v.length}/${p.ranks.length}</b></div>
+          ${pred != null ? `<div title="Grober Trend für den nächsten Stand aus den letzten vier Ständen, keine echte Prognose"><span>Trend</span><b>~#${pred}</b></div>` : ''}
         </div>
       </div>`;
     }).join('');
 
+    // Eine Zeile je Saison, je Spieler Start und Ende nebeneinander
+    const cell = (p, yr, phase) => { const i = model.snaps.findIndex(s => s.season === yr && s.phase === phase); return `<td class="num"${i > -1 ? ` title="${e(model.snaps[i].label)}, Stand ${deDate(model.snaps[i].date)}"` : ''}>${i > -1 ? p.ranks[i] ?? '—' : ''}</td>`; };
+    const table = () => `<div class="table-wrap"><table class="table compact dr-table">
+      <thead><tr><th rowspan="2">Saison</th>${players.map((p, k) => `<th colspan="2" class="dr-th ${SEL[k]}">${e(p.name)}</th>`).join('')}</tr>
+        <tr>${players.map(() => '<th class="num">Start</th><th class="num">Ende</th>').join('')}</tr></thead>
+      <tbody>${model.seasons.map(yr => `<tr><td class="strong">${yr}</td>${players.map(p => cell(p, yr, 'start') + cell(p, yr, 'end')).join('')}</tr>`).join('')}</tbody></table></div>`;
+
     return `
       <div class="page-head">
         <h1 class="page-title display">📈 Dynasty-Verlauf</h1>
-        <div class="page-sub">Dynasty-Rang von Spielern über ${model.snaps.length} Snapshots (${e(model.snaps[0].label)} bis ${e(model.snaps[model.snaps.length - 1].label)})<span class="explain"> · bis zu 3 vergleichen</span></div>
+        <div class="page-sub">Dynasty-Rang seit ${model.seasons[0]}, zwei Stände pro Saison: Start und Ende der Regular Season<span class="explain"> · bis zu 3 Spieler vergleichen</span></div>
+        <div class="page-sub explain">Zuletzt: ${e(last.label)} (Stand ${deDate(last.date)}).</div>
+        <div class="page-sub explain">Saisonstart 2021 bis 2026: eigene hochgeladene Ranglisten. Saisonende 2021 bis 2025: Archiv von FantasyPros. Ab Saisonende 2026: Mix aus mehreren Quellen wie im Dynasty Board.</div>
       </div>
       <div class="dr-layout">
         <aside class="card dr-side">
@@ -222,14 +242,13 @@
             <input type="search" class="search" placeholder="Spieler suchen …" value="${e(st.q)}" data-q aria-label="Spieler suchen">
             <div class="seg" role="group">${POS.map(p => `<button type="button" class="seg-btn${st.pos === p ? ' active' : ''}" data-pos="${p}">${p === 'ALL' ? 'Alle' : p}</button>`).join('')}</div>
           </div>
-          <div class="dr-list" data-list>${rollingList(ctx, model, { ...st, sel })}</div>
+          <div class="dr-list" data-list>${rollingList(ctx, model, st)}</div>
         </aside>
         <div class="dr-main">
-          ${players.length ? `<div class="dr-cards">${cards}</div>
-            <div class="card lc-card"><div class="lc-wrap" data-lc>${lineChart(ctx, model, sel, 700)}</div></div>
-            <h2 class="group-title">Als Tabelle</h2>
-            <div class="table-wrap"><table class="table compact"><thead><tr><th>Spieler</th>${model.snaps.map(s => `<th class="num" title="${e(s.label)}">${e(shortLabel(s))}</th>`).join('')}</tr></thead>
-              <tbody>${players.map((p, k) => `<tr class="row-${SEL[k]}"><td class="strong">${e(p.name)}</td>${p.ranks.map(v => `<td class="num">${v ?? '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+          ${players.length ? `<div class="dr-share" data-share="Dynasty-Verlauf" data-share-width="780"><div class="dr-cards">${cards}</div>
+            <div class="card lc-card"><div class="bump-wrap" data-lc></div><div class="bump-tip" hidden></div>
+              <div class="lc-legend"><span><i class="start"></i> Saisonstart</span><span><i></i> Saisonende</span></div></div>
+            ${table()}</div>`
             : ui.empty('Spieler auswählen', 'Links einen oder bis zu drei Spieler antippen, um ihren Dynasty-Rang-Verlauf zu sehen.', '📈')}
         </div>
       </div>`;
@@ -239,10 +258,8 @@
     const model = rollingModel(ctx.data);
     const save = patch => { ctx.store.setJSON('dynroll', { ...rollState(ctx), ...patch }); ctx.refresh(); };
     const bindPicks = scope => scope.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
-      const st = rollState(ctx), n = b.dataset.pick;
-      let sel = st.sel.filter(x => x !== n);
-      if (sel.length === st.sel.length) sel = [...st.sel, n].slice(-3);
-      save({ sel });
+      const cur = rollSel(rollState(ctx), model), k = b.dataset.pick;
+      save({ sel: cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k].slice(-3) });
     }));
     bindPicks(root);
     root.querySelectorAll('[data-pos]').forEach(b => b.addEventListener('click', () => save({ pos: b.dataset.pos })));
@@ -255,12 +272,9 @@
     });
     const wrap = root.querySelector('[data-lc]');
     if (wrap) {
-      const sel = rollState(ctx).sel.filter(n => model.players.some(p => p.name === n)).slice(0, 3);
-      const draw = () => { if (wrap.isConnected) wrap.innerHTML = lineChart(ctx, model, sel, Math.max(300, wrap.clientWidth)); };
-      draw();
-      let t;
-      const onResize = () => { if (!wrap.isConnected) { window.removeEventListener('resize', onResize); return; } clearTimeout(t); t = setTimeout(draw, 120); };
-      window.addEventListener('resize', onResize);
+      const sel = rollSel(rollState(ctx), model);
+      MFHFB.charts.responsive(wrap, w => lineChart(ctx, model, sel, w));
+      MFHFB.charts.bumpInteract(wrap, root.querySelector('.lc-card .bump-tip'));
     }
   }
 
@@ -285,7 +299,7 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">📐 Team-Schnitt</h1>
-        <div class="page-sub explain">Ø Dynasty-Rang des Kaders (ohne K/DST, niedriger = besser) und Kaderwert (Summe der KTC/Dynasty-Daddy-Werte)</div>
+        <div class="page-sub explain">Ø Dynasty-Rang des Kaders (ohne K/DST, niedriger = besser) und Kaderwert (Summe der Trade-Werte, siehe Trade Analyzer)</div>
       </div>
       <div class="controls"><div class="seg" role="group">
         <button type="button" class="seg-btn${sortBy === 'rank' ? ' active' : ''}" data-sort="rank">Nach Ø Rang</button>

@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-22T18:14:40.480Z",
+ "updated": "2026-12-22T19:53:27.679Z",
  "players": {
   "Tolu Smith": [
    {
@@ -388,7 +388,7 @@ const USM_ROLES = {
     "mate": "Darryn Peterson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-23",
+    "ret": "2026-12-26",
     "with": {
      "g": 26,
      "min": 34.4,
@@ -1178,7 +1178,7 @@ const USM_ROLES = {
     "with": {
      "g": 24,
      "min": 29,
-     "fpg": 24.5
+     "fpg": 24.4
     },
     "without": {
      "g": 6,

@@ -43,7 +43,7 @@
     ['🏈 NFL', [
       `${A('https://github.com/nflverse', 'nflverse / ffverse')}: Spiel- und Spielerdaten, Draft, Combine.`,
       `${A('https://github.com/dynastyprocess', 'DynastyProcess')} mit ${A('https://www.fantasypros.com', 'FantasyPros')}-Konsens: Rookie-Kurve, Dynasty-Ränge.`,
-      `Dynasty-Werte: ${A('https://keeptradecut.com', 'KeepTradeCut')}, ${A('https://dynasty-daddy.com', 'Dynasty Daddy')}, Fantasy Navigator, FantasyPros.`,
+      `Dynasty-Werte (Mix, geeicht an echten Trades aus der Datenbank von Dynasty Daddy): ${A('https://keeptradecut.com', 'KeepTradeCut')}, ${A('https://fantasycalc.com', 'FantasyCalc')}, ${A('https://dynasty-daddy.com', 'Dynasty Daddy')}, ${A('https://rosteraudit.com', 'Values by RosterAudit.com')}, ${A('https://www.fantasypros.com', 'FantasyPros')}, ${A('https://www.draftsharks.com', 'Draft Sharks')}, ${A('https://dynastyprocess.com', 'DynastyProcess')}. Das Dynasty Board nutzt denselben Mix; ältere Stände im Dynasty-Verlauf stammen auch aus Fantasy Navigator und dem Archiv von FantasyPros.`,
       `${A('https://collegefootballdata.com', 'CollegeFootballData.com')}: College Scouting, Comps, Draft Range.`,
       '<b>Bootleg Power Score:</b> Idee von Brett Kollmann und EJ Snyder (NFL Bootleg), übernommen und abgeändert (NFL-Teams und Fantasy-Positionen).',
     ]],

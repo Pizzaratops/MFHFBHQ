@@ -176,8 +176,20 @@ MFHFB.charts = (function () {
       ${grid}${lines}${fxSvg ? `<g class="bump-fx">${fxSvg}</g>` : ''}${rows.map(r => lbl(r, 'l')).join('')}${rows.map(r => lbl(r, 'r')).join('')}</svg>`;
   }
 
-  // Hover-Tooltip + Hervorheben + Klick (onPick(id)) für ein gezeichnetes Bump-Chart
+  // Hover-Tooltip + Hervorheben + Klick (onPick(id)) für ein gezeichnetes Bump-Chart.
+  //  Handy: Chrome meldet nach dem Antippen sofort mouseleave. Der Tooltip bleibt dort
+  //  deshalb stehen, bis woanders hingetippt wird.
   function bumpInteract(wrap, tip, onPick) {
+    let touch = false;
+    const clear = () => {
+      if (tip) tip.hidden = true;
+      const svg = wrap.querySelector('svg');
+      if (svg) { svg.classList.remove('hovering'); svg.querySelectorAll('.hot').forEach(g => g.classList.remove('hot')); }
+    };
+    wrap.addEventListener('pointerover', ev => { touch = ev.pointerType === 'touch'; });
+    wrap.addEventListener('pointerdown', ev => {
+      if (ev.pointerType === 'touch') document.addEventListener('pointerdown', x => { if (!wrap.contains(x.target)) clear(); }, { once: true, capture: true });
+    });
     wrap.addEventListener('mouseover', ev => {
       const hit = ev.target.closest('[data-team]');
       const svg = wrap.querySelector('svg');
@@ -186,17 +198,14 @@ MFHFB.charts = (function () {
       svg.querySelectorAll('.bump-line, .fx').forEach(g => g.classList.toggle('hot', !!hit && g.dataset.team === hit.dataset.team));
       if (hit && hit.dataset.tip && tip) {
         tip.textContent = hit.dataset.tip;
-        const r = wrap.getBoundingClientRect(), p = hit.getBoundingClientRect(), k = r.width / (wrap.offsetWidth || r.width) || 1; // k = Zoom im Vollbild
-        tip.style.left = Math.min(r.width / k - 10, Math.max(10, (p.left - r.left + p.width / 2) / k)) + 'px';
-        tip.style.top = ((p.top - r.top) / k - 8) + 'px';
         tip.hidden = false;
+        const r = wrap.getBoundingClientRect(), p = hit.getBoundingClientRect(), k = r.width / (wrap.offsetWidth || r.width) || 1; // k = Zoom im Vollbild
+        const W = r.width / k, half = tip.offsetWidth / 2 + 4, x = (p.left - r.left + p.width / 2) / k;
+        tip.style.left = (2 * half >= W ? W / 2 : Math.min(W - half, Math.max(half, x))) + 'px'; // ganz im Bild halten
+        tip.style.top = ((p.top - r.top) / k - 8) + 'px';
       } else if (tip) tip.hidden = true;
     });
-    wrap.addEventListener('mouseleave', () => {
-      if (tip) tip.hidden = true;
-      const svg = wrap.querySelector('svg');
-      if (svg) { svg.classList.remove('hovering'); svg.querySelectorAll('.hot').forEach(g => g.classList.remove('hot')); }
-    });
+    wrap.addEventListener('mouseleave', () => { if (!touch) clear(); });
     wrap.addEventListener('click', ev => { const hit = ev.target.closest('[data-team]'); if (hit && onPick) onPick(hit.dataset.team); });
   }
 

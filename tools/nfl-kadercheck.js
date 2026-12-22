@@ -15,7 +15,7 @@
 //  Umschalter (pro Liga gemerkt):
 //   - Saison:  Wert = Saisonprojektion mit Liga-Scoring (PLAYER_PROJECTIONS,
 //              ESPN bzw. Sleeper) — wer ist JETZT stark?
-//   - Dynasty: Wert = Trade-Wert (TRADE_VALUES, KTC + Dynasty Daddy,
+//   - Dynasty: Wert = Trade-Wert (TRADE_VALUES, Mix aus mehreren Quellen,
 //              wöchentlich) + Picks (PICK_VALUES) — wer ist langfristig stark?
 //
 //  Rechnung (beide Modi gleich, K/DST zählen nicht):
@@ -196,7 +196,7 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">🩺 Kader-Check</h1>
-        <div class="page-sub">Wo steht jedes Team — und welche Positionen fehlen?<span class="explain"> ${dyn ? 'Dynasty: Trade-Werte (KTC + Dynasty Daddy); Overall = alle Spieler + Picks zur Hälfte.' : 'Saison: Projektion mit dem Liga-Scoring.'} Balken = Positionsstärke im Vergleich zum Ligabesten, Zahl = Rang. Starter voll, FLEX-Kandidaten halb, Tiefe wenig; K/DST zählen nicht. Needs = Position im unteren Drittel.</span></div>
+        <div class="page-sub">Wo steht jedes Team — und welche Positionen fehlen?<span class="explain"> ${dyn ? 'Dynasty: Trade-Werte (Quellen-Mix, siehe Trade Analyzer); Overall = alle Spieler + Picks zur Hälfte.' : 'Saison: Projektion mit dem Liga-Scoring.'} Balken = Positionsstärke im Vergleich zum Ligabesten, Zahl = Rang. Starter voll, FLEX-Kandidaten halb, Tiefe wenig; K/DST zählen nicht. Needs = Position im unteren Drittel.</span></div>
       </div>
       <div class="controls kc-controls">
         <div class="seg" role="group" aria-label="Bewertung">

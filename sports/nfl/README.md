@@ -27,8 +27,11 @@ einzige Änderung: `sync-player-dna.js` bestimmt die Saison selbst statt aus
 Wie bei der NBA liegt alles, was zu einem **Spieler** gehört und nicht vom Liga-Scoring
 abhängt, EINMAL unter `sports/nfl/data/`: Player DNA, Opportunity, Air Yards, Player Style,
 Matchup Advantage, NFL Power, College Scouting und jetzt auch **Dynasty-Board**,
-**Dynasty-Verlauf** und **Trade-Values** (vorher identische Kopien in BWP und DOPE;
-Snapshot-Script `sports/nfl/scripts/snapshot-dynasty-rolling.js`).
+**Dynasty-Verlauf** und **Trade-Values** (vorher identische Kopien in BWP und DOPE).
+
+**Trade-Values** kommen jeden Dienstag neu (`sync-trade-values.js`, Mix aus 7 Quellen).
+**Board und Verlauf** bekommen aus demselben Mix genau zwei Stände pro Saison: Start und Ende
+der Regular Season (`snapshot-dynasty.js`, läuft im selben Workflow `nfl-trade-values.yml`).
 
 Bewusst **pro Liga** bleiben: `player-stats.js` und `projections.js` (Punkte im Scoring
 der jeweiligen Liga, Quelle ESPN bzw. Sleeper), Kader, Teams, Weekly Scores, Spielplan,
