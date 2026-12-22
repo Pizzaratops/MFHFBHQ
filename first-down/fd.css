@@ -187,6 +187,8 @@ body[data-side="def"] .fd-choice.fwd b::after { color: #3b82f6; }
 .g-modes b { display: block; }
 .g-modes span { font-size: 14px; color: var(--muted); } .g-modes b { color: var(--ink); }
 .g-start { margin-top: 16px; height: 46px; padding: 0 24px; font: 400 14px 'Press Start 2P', monospace; }
+/* Handy: Die Teamkarten sind lang, der Startknopf bleibt unten im Bild */
+@media (max-width: 700px) { .g-start { position: sticky; bottom: 10px; z-index: 5; width: 100%; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); } }
 .g-note { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
 
 .g-score { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 6px; background: #111; color: #fff; border-radius: 12px; padding: 8px; margin-bottom: 12px; border: 3px solid #333; }
@@ -214,7 +216,7 @@ body.kids .g-label small { font-family: 'Fredoka', sans-serif; }
 .g-panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
 .g-panel h3 { margin: 0 0 4px; font: 800 26px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; }
 .g-panel .muted, .muted { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
-.g-calls { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.g-calls { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .g-call { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font: inherit; }
 .g-call b { font: 800 19px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
 .g-call span { font-size: 12.5px; color: var(--muted); }
@@ -380,7 +382,7 @@ body.pseudo-fs { overflow: hidden; }
   .fd-fsroot .g-cat b { font-size: 17px; }
   .fd-fsroot .g-cat span { display: none; }
 }
-.g-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.g-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, calc(50% - 3px)), 1fr)); gap: 6px; }
 .g-game { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; text-align: left; font: inherit; }
 .g-game b { font: 400 11px 'Press Start 2P', monospace; }
 .g-game span { font-size: 12px; color: var(--muted); }

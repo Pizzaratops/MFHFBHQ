@@ -170,7 +170,7 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
   const all = games.filter(g => (g.game_type === 'REG' || ROUND[g.game_type]) && T[g.away_team] && T[g.home_team]); // ohne Platzhalter wie „TBD“
   const open = all.filter(g => g.away_score === '' || g.away_score === 'NA').map(g => +g.week);
   const week = open.length ? Math.min(...open) : Math.max(...all.map(g => +g.week));
-  const wkGames = all.filter(g => +g.week === week), round = (wkGames[0] && ROUND[wkGames[0].game_type]) || null;
+  const wkGames = all.filter(g => +g.week === week).sort((a, b) => (a.gameday + a.gametime).localeCompare(b.gameday + b.gametime)), round = (wkGames[0] && ROUND[wkGames[0].game_type]) || null;
   const wk = wkGames.map(g => ({ id: g.game_id, day: g.gameday, time: g.gametime, away: g.away_team, home: g.home_team, as: num(g.away_score), hs: num(g.home_score), stadium: g.stadium, roof: g.roof }));
   const data = { season: SEASON, week, round, asof, built: new Date().toISOString(), league: lg, ftnWeek: ftnRows.reduce((m, r) => Math.max(m, +r.week || 0), 0), teams: out, games: wk,
     source: 'nflverse play-by-play + schedules (nflverse), FTN Data via nflverse (CC-BY-SA 4.0)' };

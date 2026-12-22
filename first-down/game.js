@@ -305,7 +305,8 @@
 
   // ---------- Setup ----------
   const SET = { gi: null };
-  function setupGames() { return NFL && NFL.games.length ? NFL.games.filter(g => TEAMS[g.away] && TEAMS[g.home]) : [{ away: 'CHI', home: 'DET' }]; }
+  const kickoff = g => (g.day || '') + (g.time || '');
+  function setupGames() { return NFL && NFL.games.length ? NFL.games.filter(g => TEAMS[g.away] && TEAMS[g.home]).sort((a, b) => kickoff(a).localeCompare(kickoff(b))) : [{ away: 'CHI', home: 'DET' }]; }
   function berlin(day, time) {
     if (!day) return '';
     const m = +day.slice(5, 7), off = (m >= 11 || m <= 2) ? '-05:00' : '-04:00';
@@ -324,7 +325,8 @@
     if (SET.gi == null) { const i = gs.findIndex(g => g.away === 'CHI' || g.home === 'CHI'); const j = gs.findIndex(g => g.as == null); SET.gi = i >= 0 ? i : j >= 0 ? j : 0; }
     const gm = gs[SET.gi];
     $('#setupGames').innerHTML = NFL ? `<p class="muted">${NFL.round || 'Week ' + NFL.week} · Teamprofile aus der Saison ${NFL.season} bis ${NFL.asof.split('-').reverse().join('.')}</p><div class="g-games">${gs.map((g, i) => `<button class="g-game${i === SET.gi ? ' on' : ''}" data-gi="${i}"><b>${g.away} @ ${g.home}</b><span>${g.as != null ? `Endstand ${g.as}:${g.hs}` : berlin(g.day, g.time)}</span></button>`).join('')}</div>` : '';
-    $('#setupTeams').innerHTML = teamCard(gm.away, true, 'Auswärts') + teamCard(gm.home, false, 'Heim');
+    const bears = gm.home === 'CHI'; // Spielen die Bears, sind sie vorausgewählt
+    $('#setupTeams').innerHTML = teamCard(gm.away, !bears, 'Auswärts') + teamCard(gm.home, bears, 'Heim');
     simRun++; $('#simOut').innerHTML = '';
   }
   // ---------- Simulation (CPU gegen CPU) ----------
