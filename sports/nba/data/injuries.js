@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-21T23:48:02.908Z",
+  "updated": "2026-12-22T00:01:15.701Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -23,7 +23,7 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
-    "Collin Gillespie": ["PHX","Out","GTD","2026-12-21","Ankle",0,"2026-12-21"],
+    "Collin Gillespie": ["PHX","Out","OUT","2026-12-23","Ankle",0,"2026-12-21"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darius Garland": ["LAC","Out","OUT","2026-12-23","Rest",0,"2026-12-21"],
     "Darryn Peterson": ["UTAH","Out","GTD","2026-12-23","Groin",0,"2026-12-15"],
