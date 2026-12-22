@@ -227,7 +227,7 @@
     const sim = SIM.buildSim(o, K.cover, { type: 'comp', yac: c.yac }, 25, { seed: best.seed, target: c.go, mod: best.mod });
     const ids = K.ids || sim.actors.filter(a => a.spec && a.spec.follow === c.go).map(a => a.id);
     const sc = fromSim(o, K.cover, sim, { ok: true, hold: 1.7, paths: c.paths });
-    sc.key = { ids, go: c.go, tag: c.tag, focus: ids.concat(c.go, c.alt || [], 'QB') };
+    sc.key = { ids, go: c.go, tag: c.tag, chip: K.ids ? c.chip : c.tag, focus: ids.concat(c.go, c.alt || [], 'QB') };
     sc.info.key = K.dem; sc.info.keyId = ids[0];
     return sc;
   }

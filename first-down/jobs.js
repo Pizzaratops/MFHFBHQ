@@ -163,7 +163,12 @@
     if (c === 'box' && !dl) return 'Rückt nach vorne und wartet auf den Run. Kommt ein Pass, steht er falsch.';
     return POS[p.lab];
   }
-  function job(p, sc) { const I = sc.info || {}; return p.side === 'off' ? offJob(p, sc, I) : defJob(p, sc, I); }
+  function job(p, sc) {
+    const I = sc.info || {}; if (p.side === 'off') return offJob(p, sc, I);
+    // Key-Verteidiger: Was er in diesem Bild macht, steht auf dem Knopf. Seine Zone oder seinen Mann nennen wir dazu
+    if (sc.key && sc.key.ids.indexOf(p.id) >= 0) return `${sc.key.ids.length > 1 ? 'Einer von zwei {Key|Keys}: Der {QB} schaut auf sie' : 'Er ist der {Key}: Der {QB} schaut auf ihn'}, bevor er wirft. Hier: „${sc.key.chip}“.` + (p.job && (p.job.zone || p.job.follow) ? ' ' + defJob(p, sc, I) : '');
+    return defJob(p, sc, I);
+  }
 
   // ---------- Was macht er gerade? ----------
   function now(p, t, sc) {
