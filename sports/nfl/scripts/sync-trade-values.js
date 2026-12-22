@@ -32,7 +32,8 @@
 //  nennenswertem Wert). Vorher = KTC + Markt 3, roh addiert:
 //   - Abweichung beider Seiten (Median) 24 % statt 34 %
 //   - 1-für-2-Trades im Median −9 % statt −41 % schief, 1-für-3 −15 statt −54 %
-//   - 1-für-1: beide Seiten 31 statt 53 Ränge auseinander
+//   - 1-für-1 (alle, ohne Mindestwert): beide Seiten 31 statt 53 Ränge auseinander
+//  Nachprüfen: check-trade-values.js
 //
 //  Schutz: Bewegt sich eine Quelle einen Monat lang kaum (< 50 % der Top-Spieler
 //  verändert), gilt sie als eingefroren und zählt nicht mit. Fällt eine Quelle

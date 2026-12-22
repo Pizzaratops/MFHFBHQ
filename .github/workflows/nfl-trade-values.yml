@@ -9,7 +9,12 @@ name: NFL Trade Values (Quellen-Mix)
 on:
   schedule:
     - cron: "15 6 * * 2"   # Dienstag 07:15/08:15 Berlin
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      check:
+        description: 'Danach gegen echte Trades prüfen (nur Ausgabe im Log)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,6 +42,11 @@ jobs:
         id: tv
         continue-on-error: true
         run: node sports/nfl/scripts/sync-trade-values.js
+
+      - name: Gegen echte Trades prüfen
+        if: inputs.check
+        continue-on-error: true
+        run: node sports/nfl/scripts/check-trade-values.js
 
       - name: Commit & Push falls geändert
         run: |
