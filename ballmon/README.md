@@ -4,13 +4,16 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Das Spiel (Single-File): Traum-Tutorial, Praetempus, Kade-Duell, Route 1 (Trainer Mia & Udo), Messis (Champion Hilde Korn, 1v1, Hohes Korn), Route 2 (Bergmönch Tenzo), Altus (Champion Sora Vehn, Dünne Luft, Kicking-Contest), Box im Reha-Center |
+| `index.html` | Das Spiel (Single-File), spielbar vom Prolog bis Oleum (7 von 8 Siegeln) |
 | `soundtrack.html` | Jukebox: alle Tracks und Jingles live per Web Audio, gleiche Engine wie im Spiel |
 | `dex.html` | Ball-Dex-Neustart: alle Linien (Starter, Route 1, Legendäre) mit Rücken- und Burnout-Formen |
 | `starter.html` | Die drei Starter-Linien: Glimmzisch (Feuer, QB), Haftling (Wald, WR), Krokolino (Wasser, LB) |
+| `tests/` | Automatische Tests und Skript für die Artifact-Fassung |
 | `sprites.html` | Vergleich alte Sprites ↔ Tuxemon-Kitbash mit Football-Gear (Grundstufen) |
 
-- Spielstand: `localStorage` unter `mfhfb:ballmon:save`, Musik an/aus unter `mfhfb:ballmon:muted`.
+- Spielstand: `localStorage` unter `mfhfb:ballmon:save2`, Backup unter `mfhfb:ballmon:save2:bak`, Musik an/aus unter `mfhfb:ballmon:muted`.
+- Spielstand-Code (Knopf „Spielstand“): `BM1.<Base64url(JSON)>.<Prüfsumme>`. Funktioniert zwischen GitHub-Fassung, Artifact und Geräten.
+- Tests: `python3 ballmon/tests/run.py`, einzelne mit Namensteil, z. B. `run.py prolog code`. Vor jedem Release ausführen.
 - Design-Docs (Story, Städte, Entwicklungen, Soundtrack) liegen im claude.ai-Projekt „Ball-Monster-Game“.
 
 ## Lizenzen

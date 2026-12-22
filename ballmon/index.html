@@ -50,7 +50,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 #title .go{font-family:"Press Start 2P",monospace;font-size:2.6cqw;color:#fff;background:#1b1f1acc;padding:1.4cqw 2.4cqw;border-radius:1cqw;animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
 #nameBox{background:#000c}
-.tbtns{display:flex;gap:2cqw}.tbtns button{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;border:3px solid #1b1f1a;border-radius:8px;background:#f8f8f0;color:#1b1f1a;cursor:pointer}
+.tbtns{display:flex;gap:2cqw}.tbtns button{font:inherit;font-size:16px;white-space:nowrap;min-height:44px;padding:6px clamp(8px,2.4cqw,16px);border:3px solid #1b1f1a;border-radius:8px;background:#f8f8f0;color:#1b1f1a;cursor:pointer}
 #teamOv{background:#000a;z-index:6}
 #teamOv .pb{background:#f8f8f0;border:.9cqw solid #58a0d8;border-radius:1.6cqw;padding:2cqw 2.6cqw;color:#303030;width:92%;max-height:94%;overflow:auto;font-size:2.8cqw;line-height:1.3;text-align:left}
 #teamOv h3{margin:0 0 1cqw;font-family:"Press Start 2P",monospace;font-size:3cqw}
@@ -117,7 +117,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 <div id="tb"><div id="tbName"></div><div id="tbText"></div><div id="tbArrow" hidden>&#9660;</div></div>
 <div id="ch"></div>
 <div class="ov" id="nameBox"><form id="nameForm"><label for="nameIn">Wie heißt du?</label><input id="nameIn" maxlength="10" autocomplete="off" placeholder="Rookie"><button type="submit">Bestätigen</button></form></div>
-<div class="ov on" id="title"><div class="logo">BALL-MON</div><div class="sub">Prolog bis Neonis</div><div class="mons" id="titleMons"></div><div class="go" id="titleGo">Drücke A oder tippe hier</div><div class="tbtns" id="tbtns"></div></div>
+<div class="ov on" id="title"><div class="logo">BALL-MON</div><div class="sub">Prolog bis Oleum</div><div class="mons" id="titleMons"></div><div class="go" id="titleGo">Drücke A oder tippe hier</div><div class="tbtns" id="tbtns"></div></div>
 <div id="teamOv" class="ov"><div class="pb"><h3>Team</h3><div id="teamList"></div><div class="go" id="teamHint"></div></div></div>
 </section>
 
@@ -146,7 +146,25 @@ body.fs .bar2 button{min-height:38px;font-size:14px;padding:4px 12px;opacity:.85
 <div class="dpad"><button class="u" data-d="up" aria-label="Hoch">&#9650;</button><button class="l" data-d="left" aria-label="Links">&#9664;</button><button class="r" data-d="right" aria-label="Rechts">&#9654;</button><button class="d" data-d="down" aria-label="Runter">&#9660;</button></div>
 <div class="ab"><button class="b" data-k="b" aria-label="B-Knopf">B</button><button class="a" data-k="a" aria-label="A-Knopf">A</button></div>
 </div>
-<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller)</span><span style="display:flex;gap:8px"><button type="button" id="fsBtn">Vollbild (F)</button><button type="button" id="teamBtn">Team (T)</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="coachBtn">Coach: an</button><button type="button" id="mute">Musik: an</button></span></div>
+<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller)</span><span style="display:flex;gap:8px"><button type="button" id="fsBtn">Vollbild (F)</button><button type="button" id="teamBtn">Team (T)</button><button type="button" id="codeBtn">Spielstand</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="coachBtn">Coach: an</button><button type="button" id="mute">Musik: an</button></span></div>
+<style>
+.bar2>span:last-child{flex-wrap:wrap}
+#codeDlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:18px;border:3px solid #0c1018;border-radius:10px;background:#232d3e;color:var(--ink);font:16px/1.45 "Pixelify Sans",system-ui,sans-serif}
+#codeDlg::backdrop{background:#0c1018cc}
+#codeDlg h2{margin:0 0 4px;font-size:22px}#codeDlg h3{margin:16px 0 4px;font-size:17px}#codeDlg p{margin:0 0 8px;color:var(--mut)}
+#codeDlg textarea{display:block;width:100%;height:84px;resize:vertical;padding:8px;border:2px solid #0c1018;border-radius:6px;background:#141b27;color:var(--ink);font:16px/1.35 ui-monospace,monospace;word-break:break-all}
+#codeDlg button{font:inherit;min-height:44px;padding:6px 14px;margin:8px 8px 0 0;border:3px solid #0c1018;border-radius:8px;background:#2c3648;color:var(--ink);cursor:pointer}
+#codeDlg button.go{background:#b85018;color:#fff}#codeDlg button:disabled{opacity:.45;cursor:default}
+#codeDlg :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#codeDlg output{display:block;min-height:1.45em;margin-top:8px;color:#ffd166}
+</style>
+<dialog id="codeDlg" aria-labelledby="codeH"><h2 id="codeH">Spielstand</h2>
+<p>Mit dem Code nimmst du deinen Spielstand auf ein anderes Gerät mit oder hebst ihn als Backup auf.</p>
+<h3><label for="codeOut">Dein Code</label></h3><p id="codeInfo"></p><textarea id="codeOut" readonly spellcheck="false"></textarea>
+<button type="button" class="go" id="codeCopy">Code kopieren</button><output id="codeMsg1"></output>
+<h3><label for="codeIn">Code laden</label></h3><p>Code hier einfügen. Du siehst erst, was drinsteckt, bevor etwas überschrieben wird.</p><textarea id="codeIn" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="BM1..."></textarea>
+<button type="button" class="go" id="codeLoad" disabled>Spielstand laden</button><button type="button" id="codeBak" hidden>Vorherigen Stand zurückholen</button><output id="codeMsg2" aria-live="polite"></output>
+<button type="button" id="codeClose">Schließen</button></dialog>
 <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Figuren-Sprites: <a href="https://github.com/Tuxemon/Tuxemon" style="color:inherit">Tuxemon-Projekt</a> (Catch Challenger, Sanglorian, Pixel Scuba u. a.), Lizenz CC BY-SA 4.0. Monster, Stadt und Musik: eigene Werke.</p>
 <p style="font-size:13px;margin:6px 0 0"><a href="dex.html" style="color:inherit">📖 Ball-Dex</a> · <a href="soundtrack.html" style="color:inherit">🎵 Soundtrack</a> · <a href="sprites.html" style="color:inherit">🎨 Sprite-Vergleich</a> · <a href="../" style="color:inherit">← MFHFB HQ</a></p>
 </div>
@@ -1289,7 +1307,7 @@ function toggleFs(){const on=!document.body.classList.contains('fs');
   else{setFs(false);const x=document.exitFullscreen||document.webkitExitFullscreen;if((document.fullscreenElement||document.webkitFullscreenElement)&&x){try{const pr=x.call(document);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}}}
 fsBtn.addEventListener('click',toggleFs);
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&document.body.classList.contains('fs'))setFs(false)}));
-addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){e.preventDefault();toggleFs()}else if(e.key==='Escape'&&document.body.classList.contains('fs')&&!(document.fullscreenElement||document.webkitFullscreenElement))setFs(false)});
+addEventListener('keydown',e=>{if($('codeDlg').open)return;if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){e.preventDefault();toggleFs()}else if(e.key==='Escape'&&document.body.classList.contains('fs')&&!(document.fullscreenElement||document.webkitFullscreenElement))setFs(false)});
 const camBtn=$('camBtn');const showCam=()=>camBtn.textContent='Kamera: '+(CAMON?'an':'aus');showCam();camBtn.addEventListener('click',()=>{CAMON=!CAMON;try{localStorage.setItem('mfhfb:ballmon:cam',CAMON?'1':'0')}catch(e){}showCam()});
 const muteBtn=$('mute');const showMute=()=>muteBtn.textContent='Musik: '+(muted?'aus':'an');showMute();
 muteBtn.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('mfhfb:ballmon:muted',muted?'1':'0')}catch(e){}if(master)master.gain.value=muted?0:.8;showMute()});
@@ -1297,8 +1315,9 @@ muteBtn.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('mfh
 /* ---------- Eingabe ---------- */
 const dirStack=[];const heldDir=()=>dirStack[dirStack.length-1];
 const titleEl=$('title');let titleOn=true;let SV=null;try{SV=JSON.parse(localStorage.getItem('mfhfb:ballmon:save2')||'null')}catch(e){}
-function start(fresh){if(!titleOn)return;titleOn=false;titleEl.classList.remove('on');if(SV&&!fresh){applySave(SV);audioInit();playSong(songFor(cur),true)}else{audioInit();runScript(intro)}}
+function start(fresh){if(!titleOn)return;if(fresh&&SV)backupSave(SV);titleOn=false;titleEl.classList.remove('on');if(SV&&!fresh){applySave(SV);audioInit();playSong(songFor(cur),true)}else{audioInit();runScript(intro)}}
 if(SV){$('titleGo').textContent='A: Weiter · B: Neues Spiel';[['Weiter',false],['Neues Spiel',true]].forEach(([t,fr])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',e=>{e.stopPropagation();start(fr)});$('tbtns').appendChild(b)})}
+{const b=document.createElement('button');b.type='button';b.textContent='Code laden';b.addEventListener('click',e=>{e.stopPropagation();openCode()});$('tbtns').appendChild(b)}
 titleEl.addEventListener('click',()=>start(false));
 const busy=()=>scriptRunning||titleOn||$('nameBox').classList.contains('on');
 function press(k){
@@ -1314,7 +1333,7 @@ function press(k){
 }
 const KM={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',Enter:'a',' ':'a',z:'a',Z:'a',e:'a',E:'a',x:'b',X:'b',Escape:'b',Shift:'b',t:'t',T:'t'};
 const isDir=k=>k==='up'||k==='down'||k==='left'||k==='right';
-window.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON'&&e.key==='Enter')return;const k=KM[e.key];if(!k)return;e.preventDefault();
+window.addEventListener('keydown',e=>{if($('codeDlg').open)return;if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON'&&e.key==='Enter')return;const k=KM[e.key];if(!k)return;e.preventDefault();
   if(isDir(k)){if(!dirStack.includes(k))dirStack.push(k);if(teamRes&&!e.repeat){teamSel=cl(teamSel+(k==='down'?1:k==='up'?-1:0),0,P.party.length-1);drawTeam()}else if(menu&&!e.repeat)moveMenu(k);else if(ch&&!e.repeat&&(k==='up'||k==='down'))moveChoice(k)}
   else{if(k==='b')holdB=true;if(!e.repeat)press(k)}});
 window.addEventListener('keyup',e=>{const k=KM[e.key];if(!k)return;if(isDir(k)){const i=dirStack.indexOf(k);if(i>=0)dirStack.splice(i,1)}if(k==='b')holdB=false});
@@ -1748,7 +1767,7 @@ async function battle(){
   await say('Varga','Die Regeln kennst du? Gut. Falls nicht: Dein Playbook steckt im Menü.');
   await say('Varga','Unten links siehst du, was Kade zuletzt gespielt hat. Aber er liest dich genauso.');
   await say('Varga','Und achte auf die Ausdauer: Ist ein Monster erschöpft, ist das Spiel sofort vorbei, egal wie es steht. Verschnaufen in der Abwehr gibt Luft, Antreiben kostet Kraft.');
-  for(let round=1;!BT.over;round++){BT.round=round;if(T.gim==='hitze'&&round===3)await say('','Die Hitze brennt. '+T.opp.split(' ')[0]+'s Ballmons wurden die ganze Zeit angetrieben. Jetzt werden sie langsamer!');for(const side of[0,1]){await drive(side);if(BT.over)break}if(BT.over)break;if(round>=3&&BT.pts[0]!==BT.pts[1])break;if(round>=5)break;if(round>=3)await say('Varga','Gleichstand! Sudden Death: noch ein Drive pro Seite.')}
+  for(let round=1;!BT.over;round++){BT.round=round;for(const side of[0,1]){await drive(side);if(BT.over)break}if(BT.over)break;if(round>=3&&BT.pts[0]!==BT.pts[1])break;if(round>=5)break;if(round>=3)await say('Varga','Gleichstand! Sudden Death: noch ein Drive pro Seite.')}
   const ko=BT.over==='win'||BT.over==='lose';const r=BT.over==='win'?1:BT.over==='lose'?-1:BT.pts[0]>BT.pts[1]?1:BT.pts[0]<BT.pts[1]?-1:0;F.duel=r;BT.over=null;
   fanfare(r>=0);
   await say('',ko?(r>0?'Kades '+foe.name+' kann nicht mehr. Du gewinnst den Drill!':me.name+' kann nicht mehr. Kade gewinnt den Drill.'):r>0?'Abpfiff! Du gewinnst '+BT.pts[0]+' : '+BT.pts[1]+'!':r<0?'Abpfiff. Kade gewinnt '+BT.pts[1]+' : '+BT.pts[0]+'.':'Abpfiff. Unentschieden, '+BT.pts[0]+' : '+BT.pts[1]+'.');
@@ -2321,10 +2340,10 @@ async function hildeTalk(){
   await say('Hilde Korn','Bereit für das Harvest Field?');
   if(await choose(['Ja','Noch nicht'])!==0){await say('Hilde Korn','Recht so. Erst die Saat, dann die Ernte.');return}
   const r=await trainerBattle(HILDE);
-  if(r>0){F.siegel=1;F.rec=[1,0];sfxTrain();
+  if(r>0){F.siegel=1;F.rec=[((F.rec||[0,0])[0]||0)+1,(F.rec||[0,0])[1]||0];sfxTrain();
     await say('Hilde Korn','Hui! Das war ehrlicher Football. So spielt man in Messis!');
     await say('','{N} erhält das ÄHREN-SIEGEL! (Division-Siegel 1/8)');
-    await say('','Bilanz: 1 - 0. Woche 1 ist gewonnen.');
+    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'. Das erste Siegel gehört dir.');
     await say('Hilde Korn','Weißt du, was komisch ist? Meine Ernte für nächstes Jahr ist schon verkauft. An Verdant.');
     await say('Hilde Korn','Ich hab nie was unterschrieben. Und keiner kann mir sagen, wer.');
     await say('Ovi','(leise) ... das Buch. Es steht alles im Buch.');
@@ -2369,7 +2388,7 @@ async function trainerBattle(T){
   if(T.gim==='wind')await say('','Stadion-Gimmick WIND VOM SEE: Jeder Drive bringt neuen Wind. Rückenwind macht lange Pässe und Field Goals stärker.');
   if(T.gim==='luft')await say('','Stadion-Gimmick DÜNNE LUFT: Field Goals fliegen 10 Yards weiter, Ausdauer sinkt schneller. Tipp: Durchatmen nicht vergessen.');
   const R=T.rounds||3;BT.rounds=R;hud();
-  for(let round=1;!BT.over;round++){BT.round=round;for(const side of[0,1]){await drive(side);if(BT.over)break}if(BT.over)break;if(round>=R&&BT.pts[0]!==BT.pts[1])break;if(round>=R+2)break;if(round>=R)await say('','Gleichstand! Sudden Death: noch ein Drive pro Seite.')}
+  for(let round=1;!BT.over;round++){BT.round=round;if(T.gim==='hitze'&&round===3)await say('','Die Hitze brennt. '+T.opp.split(' ')[0]+'s Ballmons wurden die ganze Zeit angetrieben. Jetzt werden sie langsamer!');for(const side of[0,1]){await drive(side);if(BT.over)break}if(BT.over)break;if(round>=R&&BT.pts[0]!==BT.pts[1])break;if(round>=R+2)break;if(round>=R)await say('','Gleichstand! Sudden Death: noch ein Drive pro Seite.')}
   if(T.kick&&!BT.over)await kickContest();
   const r=BT.over==='win'?1:BT.over==='lose'?-1:BT.pts[0]>BT.pts[1]?1:BT.pts[0]<BT.pts[1]?-1:0;
   if(BT.fmt>=2)comboSplit(BT.me);else BT.meMon.hp=BT.me.hp;fanfare(r>0);
@@ -2431,12 +2450,55 @@ function pickTeam(i){const m=P.party[i];if(!m||!teamRes)return;if(teamMode==='ba
 function closeTeam(){if(!teamRes)return;const r=teamRes;teamRes=null;teamOv.classList.remove('on');r(null)}
 teamOv.addEventListener('click',e=>{if(e.target===teamOv)closeTeam()});
 const SKEY='mfhfb:ballmon:save2';
-function save(){if(!F.prologue)return;try{localStorage.setItem(SKEY,JSON.stringify({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},sh:F.siccumHint||0,ol:F.oleum||0,zd:F.zahraDoubt||0,we:F.wells||0,oi:F.oInes||0,ne:F.neon||0,ka:F.kadeAlly||0,hi:F.heistIn||0,hl:F.ledger||0,hf:F.heistFree||0,hs:F.heist||0,rp:F.refproof||0,nl:F.neonLow||0,hh:F.heistHint||0,tm:F.traded||null,sc:F.siccum||0,sb:F.siccumBall||0,siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir}))}catch(e){}}
+const snapshot=()=>({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},sh:F.siccumHint||0,ol:F.oleum||0,zd:F.zahraDoubt||0,we:F.wells||0,oi:F.oInes||0,ne:F.neon||0,ka:F.kadeAlly||0,hi:F.heistIn||0,hl:F.ledger||0,hf:F.heistFree||0,hs:F.heist||0,rp:F.refproof||0,nl:F.neonLow||0,hh:F.heistHint||0,tm:F.traded||null,sc:F.siccum||0,sb:F.siccumBall||0,siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir});
+let lastSave=null,saveLock=false;
+function save(){if(!F.prologue||saveLock)return;const t=JSON.stringify(snapshot());lastSave=t;try{localStorage.setItem(SKEY,t)}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
 function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siccumHint=d.sh||0;F.oleum=d.ol||0;F.zahraDoubt=d.zd||0;F.wells=d.we||0;F.oInes=d.oi||0;F.neon=d.ne||0;F.kadeAlly=d.ka||0;F.heistIn=d.hi||0;F.ledger=d.hl||0;F.heistFree=d.hf||0;F.heist=d.hs||0;heistSetup();F.refproof=d.rp||0;F.neonLow=d.nl||0;F.heistHint=d.hh||0;F.traded=d.tm||null;if(F.neon){['nvarga','nsloane'].forEach(i=>{const v=ent(i);if(v)v.visible=false})}F.siccum=d.sc||0;F.siccumBall=d.sb||0;if(F.siccum){const v=ent('svarga');if(v)v.visible=false}F.siegel=d.siegel||0;F.minekey=d.mk||0;F.mine=d.mine||0;F.kade2=d.k2||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;F.rec=d.rec||[0,0];ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
   F.prologue=true;F.hallSeen=true;PODS.forEach(p=>{if(p.sid===F.starter||p.sid===COUNTER[F.starter])p.taken=true});
   cur=MAPS[d.map]?d.map:'town';P.x=d.x;P.y=d.y;P.dir=d.dir||'down';P.px=P.x*16;P.py=P.y*16;
   follower=mkEnt({id:'mon',kind:'mon',leader:P,map:cur});placeFollower();playSong(songFor(cur))}
+
+/* ---------- Spielstand-Code: BM1.<Base64url(JSON)>.<Prüfsumme> ---------- */
+const BKEY=SKEY+':bak';
+function backupSave(d){try{localStorage.setItem(BKEY,typeof d==='string'?d:JSON.stringify(d))}catch(e){}}
+const codeSum=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+function encodeSave(json){const by=new TextEncoder().encode(json);let b='';by.forEach(x=>b+=String.fromCharCode(x));const t=btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'BM1.'+t+'.'+codeSum(t)}
+function checkSave(d){
+  const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,num=v=>typeof v==='number'&&isFinite(v),obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  const mon=m=>obj(m)&&int(m.sid,0,STARTERS.length-1)&&int(m.lvl,1,100)&&(m.xp==null||num(m.xp))&&(m.hp==null||num(m.hp))&&num(m.bind);
+  if(!obj(d)||typeof d.name!=='string'||!d.name||d.name.length>10||!int(d.starter,0,2)||!num(d.bind))return false;
+  if(!Array.isArray(d.party)||!int(d.party.length,1,6)||!d.party.every(mon)||!Array.isArray(d.box)||!d.box.every(mon))return false;
+  if(d.tm&&!mon(d.tm))return false;
+  if(!int(d.kap,0,9999)||!int(d.siegel,0,8)||!Array.isArray(d.rec)||d.rec.length!==2||!d.rec.every(v=>int(v,0,9999))||!Array.isArray(d.items)||!obj(d.tr))return false;
+  const M=Object.prototype.hasOwnProperty.call(MAPS,d.map)&&MAPS[d.map];return!!M&&int(d.x,0,M.w-1)&&int(d.y,0,M.h-1)&&['up','down','left','right'].includes(d.dir)}
+function decodeSave(code){
+  const t=code.replace(/\s+/g,''),m=/^BM1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/.exec(t);
+  if(!m)return{err:/^BM\d/.test(t)?'Der Code ist unvollständig. Kopiere ihn noch einmal ganz.':'Das ist kein Ball-Mon-Code. Er beginnt mit „BM1.“.'};
+  if(codeSum(m[1])!==m[2])return{err:'Der Code ist beschädigt oder unvollständig. Kopiere ihn noch einmal ganz.'};
+  try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(checkSave(d))return{d}}catch(e){}
+  return{err:'Dieser Spielstand passt nicht zu dieser Version des Spiels.'}}
+const saveLine=d=>d.name+' · '+(d.siegel||0)+'/8 Siegel · Bilanz '+(d.rec||[0,0]).join('-')+' · '+STARTERS[d.party[0].sid].name+' Lv'+d.party[0].lvl+' · '+(d.party.length+(d.box||[]).length)+' Ballmons';
+const codeDlg=$('codeDlg');let codePend=null;
+function curSave(){if(!titleOn&&F.prologue&&!busy()&&!P.moving)save();if(lastSave)return lastSave;try{return localStorage.getItem(SKEY)}catch(e){return null}}
+function readBak(){try{const d=JSON.parse(localStorage.getItem(BKEY)||'null');return d&&checkSave(d)?d:null}catch(e){return null}}
+function openCode(){
+  dirStack.length=0;holdB=false;const j=curSave();let d=null;try{d=JSON.parse(j||'null')}catch(e){}
+  $('codeOut').value=d?encodeSave(j):'';$('codeCopy').disabled=!d;$('codeInfo').textContent=d?saveLine(d)+(!titleOn&&busy()?' (letzter automatischer Speicherpunkt)':''):'Noch kein Spielstand. Den ersten gibt es nach dem Prolog.';
+  $('codeIn').value='';$('codeMsg1').textContent='';$('codeMsg2').textContent='';codePend=null;$('codeLoad').disabled=true;$('codeBak').hidden=!readBak();
+  if(!codeDlg.open)codeDlg.showModal()}
+function loadCode(d){
+  const old=curSave(),t=JSON.stringify(d);if(old&&old!==t)backupSave(old);
+  let ok=false;try{localStorage.setItem(SKEY,t);ok=localStorage.getItem(SKEY)===t}catch(e){}
+  if(titleOn){SV=d;lastSave=t;codeDlg.close();start(false);return}
+  if(!ok){$('codeMsg2').textContent='Dein Browser blockiert das Speichern. Lade die Seite neu und füge den Code im Titelbild ein.';return}
+  saveLock=true;$('codeMsg2').textContent='Geladen. Falls das Titelbild nicht von selbst erscheint, lade die Seite neu.';location.reload()}
+$('codeBtn').addEventListener('click',openCode);$('codeClose').addEventListener('click',()=>codeDlg.close());
+$('codeIn').addEventListener('input',()=>{const v=$('codeIn').value.trim();codePend=null;if(!v)$('codeMsg2').textContent='';else{const r=decodeSave(v);if(r.err)$('codeMsg2').textContent=r.err;else{codePend=r.d;$('codeMsg2').textContent='Gefunden: '+saveLine(r.d)+(curSave()?'. Dein jetziger Stand wird ersetzt und als Backup behalten.':'')}}$('codeLoad').disabled=!codePend});
+$('codeLoad').addEventListener('click',()=>{if(codePend)loadCode(codePend)});
+$('codeBak').addEventListener('click',()=>{const d=readBak();if(!d)return;$('codeIn').value=encodeSave(JSON.stringify(d));$('codeIn').dispatchEvent(new Event('input'))});
+$('codeCopy').addEventListener('click',async()=>{const o=$('codeOut');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.select();try{ok=document.execCommand('copy')}catch(x){}}
+  if(!ok){o.focus();o.select()}$('codeMsg1').textContent=ok?'Kopiert! Sichere ihn z. B. in deinen Notizen.':'Automatisch kopieren ging nicht. Der Code ist markiert: jetzt selbst kopieren.'});
 window.__bm={get battle(){return battle},get kickCam(){return kickCam},get MAPS(){return MAPS},get P(){return P},get F(){return F},get BT(){return BT},get cur(){return cur},get mode(){return mode}};
 
 /* ---------- Loop ---------- */
