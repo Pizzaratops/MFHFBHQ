@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir -p _probe/web
           i=0
+          case "$URLS" in trades*) exit 0;; esac
           for u in $URLS; do
             i=$((i+1)); [ $i -gt 160 ] && break
             f="_probe/web/$(echo "$u" | sed 's#https\?://##; s#[^A-Za-z0-9._-]#_#g' | cut -c1-60)_$(echo "$u" | md5sum | cut -c1-8)"
@@ -35,6 +36,11 @@ jobs:
             gzip -9 -f "$f.body"
           done
           ls -la _probe/web
+      - name: Trades (temp)
+        if: startsWith(inputs.urls, 'trades')
+        env:
+          URLS: ${{ inputs.urls }}
+        run: node _probe/tmp/trades.js ${URLS#trades }
       - name: Commit
         run: |
           git config user.name "mfhfb-hq-bot"
