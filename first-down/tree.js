@@ -142,6 +142,7 @@ const FD_GLOSSARY = {
   'Ballbesitzzeit': 'Wie lange ein Team im Spiel den Ball hat. Viel Laufspiel lässt die Uhr laufen.',
   'EPA': 'Expected Points Added: wie viele Punkte ein Spielzug im Schnitt mehr (oder weniger) wert gemacht hat als erwartet. Plus ist gut für die Offense.',
   // --- Begriffe aus Karriere und NFL-Woche (22.12.2026) ---
+  'Key': 'Der Verteidiger, auf den der QB nach dem Snap schaut. Was er macht, entscheidet, wohin der Ball geht.',
   'Read': 'Was der QB nach dem Snap abliest, um zu entscheiden: Welcher Receiver ist frei? Beim Run: Welche Gap ist offen?',
   'Cover 0': 'Kein Safety tief: sechs Rusher, dahinter nur Man Coverage. Viel Druck, aber hinten hilft niemand.',
   'Cover 3': 'Zone Coverage mit drei tiefen Zonen (ein Safety und beide Cornerbacks), vier Verteidiger decken kurz.',
@@ -181,7 +182,7 @@ const FD_NODES = {
     text: 'Die Offense hat den Ball an der eigenen 25-Yard-Linie. {1st & 10} heißt: Sie hat vier {Down|Versuche}, um 10 {Yard|Yards} zu schaffen. In der Skizze ist die blaue Linie die {Line of Scrimmage}, die gelbe die {First-Down-Linie}.',
     why: 'Vor jedem Spielzug sagt der {Play Caller} ein Play an. Die erste und wichtigste Frage: laufen oder werfen?',
     example: 'Bei den Bears ist Head Coach Ben Johnson das Gehirn der Offense. Er war vorher {Coordinator|Offensive Coordinator} in Detroit. Die Lions kennen seine Spielzüge, er kennt ihre.',
-    diagram: { off: 'gun11', def: 'nickel', caption: 'Vor dem Snap: Orange = Offense (11 Personnel), Navy = Defense (Nickel). Klick auf „Wer steht da?“ für die Positionen.' },
+    diagram: { off: 'gun11', def: 'nickel', caption: 'Vor dem Snap: Orange = Offense (11 Personnel), Navy = Defense (Nickel). Tippe einen Spieler an: Was ist sein Job?' },
     choices: [
       { to: 'o-run', label: 'Run', sub: 'Laufen: sicher, kleiner Gewinn' },
       { to: 'o-pass', label: 'Pass', sub: 'Werfen: mehr Raum, mehr Risiko' },
@@ -204,7 +205,7 @@ const FD_NODES = {
       '<b>{WR}</b>: schnelle Passempfänger, außen und im {Slot}.',
     ],
     example: 'Bei den Bears ist Colston Loveland seit Cole Kmets Saisonaus der einzige etablierte {TE}. Bei Detroit spielt Amon-Ra St. Brown die meisten Snaps im {Slot}. Jahmyr Gibbs ist {HB} und gleichzeitig Passziel aus dem Backfield.',
-    diagram: { off: 'gun11', def: null, focusAll: true, caption: 'Shotgun mit 11 Personnel: 1 HB, 1 TE, 3 WR. Fahr mit der Maus über die Spieler.' },
+    diagram: { off: 'gun11', def: null, focusAll: true, caption: 'Shotgun mit 11 Personnel: 1 HB, 1 TE, 3 WR. Tippe einen Spieler an: Was ist sein Job?' },
     choices: [{ to: 'o-forms', label: 'Formationen', sub: 'Wer steht wo?' }, { to: 'o-start', label: 'Zurück zur Entscheidung', sub: 'Run oder Pass?' }],
   },
 
@@ -519,7 +520,7 @@ const FD_NODES = {
       '<b>{S}</b>: die letzte Reihe, tief gegen lange Pässe.',
     ],
     example: 'Detroit fehlt mit Aidan Hutchinson (Kreuzbandriss) der beste {DE}. Bei den Bears fehlt Nickelback Kyler Gordon, der normalerweise den Slot deckt, also Amon-Ra St. Brown.',
-    diagram: { off: 'gun11', def: 'nickel', focusDef: true, offFaint: true, caption: 'Nickel-Defense. Fahr mit der Maus über die Spieler.' },
+    diagram: { off: 'gun11', def: 'nickel', focusDef: true, offFaint: true, caption: 'Nickel-Defense: fünf Defensive Backs. Tippe einen Spieler an: Was ist sein Job?' },
     choices: [{ to: 'd-start', label: 'Zurück zur Entscheidung', sub: 'Was macht die Defense?' }],
   },
 

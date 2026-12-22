@@ -12,15 +12,18 @@
 //   4. Seiten im Lernbereich: Links, Glossar-Begriffe und Knöpfe zeigen auf etwas, das es gibt
 //   5. Spielzüge am Rand des Felds: keine unmöglichen Yards, kein Touchdown nach Fumble
 //   6. Beste Gap = die Seite, für die der Run gezeichnet ist (Power, Toss und Outside Zone rechts, Iso links)
+//   7. Key-Verteidiger (FD_KEY): In beiden Fällen ist die Route frei, auf die der Text zeigt, und die andere gedeckt
+//   8. Löcher der Coverages: Die richtige Antwort passt laut Modell, die falschen nicht
+//   9. Spieler antippen (jobs.js): Jeder Spieler hat in jedem Spielzug einen Satz zum Job und zu dem, was er gerade tut
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DIR = path.join(__dirname, '../../../first-down');
-const names = ['FD_NODES', 'FD_OFF', 'FD_GLOSSARY', 'FD_PLAYBOOK', 'FD_FIT', 'FD_COVER', 'FD_AIM', 'FD_SHOW'];
-const code = ['tree.js', 'playbook.js', 'sim.js', 'model.js', 'lernen.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
+const names = ['FD_NODES', 'FD_OFF', 'FD_GLOSSARY', 'FD_PLAYBOOK', 'FD_FIT', 'FD_COVER', 'FD_AIM', 'FD_SHOW', 'FD_KEY', 'FD_KEYBEST'];
+const code = ['tree.js', 'playbook.js', 'sim.js', 'model.js', 'lernen.js', 'jobs.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
 const win = {}, ctx = vm.createContext({ window: win, document: { createElement: () => ({}) }, console, setTimeout: () => 0 });
 vm.runInContext(code, ctx, { filename: 'first-down' });
-const { FDSIM: S, FDMODEL: M, X } = win, plays = Object.keys(S.OPLAYS), defs = Object.keys(S.DCALLS), st = { down: 1, toGo: 10 };
+const { FDSIM: S, FDMODEL: M, FDJOBS: J, X } = win, plays = Object.keys(S.OPLAYS), defs = Object.keys(S.DCALLS), st = { down: 1, toGo: 10 };
 let bad = 0; const err = m => { bad++; console.log('✗ ' + m); };
 
 // 1. Formationen
@@ -38,16 +41,17 @@ plays.forEach(o => { const have = (X.FD_FIT[o] || '').split(' '); defs.forEach(d
 plays.forEach(o => defs.forEach(d => { if (!M.whyOf(o, d)) err(`Kein Erklärtext: ${o} gegen ${d}`); }));
 // 4. Lernbereich
 const N = X.FD_NODES, terms = Object.keys(X.FD_GLOSSARY).map(k => k.toLowerCase());
+const glossary = (where, str) => (str.match(/\{([^{}|"]+)(\|[^{}"]+)?\}/g) || []).forEach(t => { const k = t.slice(1, -1).split('|')[0].trim().toLowerCase(); if (!terms.includes(k)) err(`${where}: Glossar-Begriff „${k}“ fehlt`); });
 const linked = new Set(['o-start', 'd-start']);
 Object.keys(N).forEach(id => {
   const n = N[id], str = JSON.stringify(n, (k, v) => k === 'diagram' ? { caption: v.caption } : v);
   (n.choices || []).forEach(c => { linked.add(c.to); if (!N[c.to]) err(`${id}: Link auf „${c.to}“ gibt es nicht`); });
   if (n.see && !N[n.see]) err(`${id}: see „${n.see}“ gibt es nicht`);
-  (str.match(/\{([^{}|"]+)(\|[^{}"]+)?\}/g) || []).forEach(t => { const k = t.slice(1, -1).split('|')[0].trim().toLowerCase(); if (!terms.includes(k)) err(`${id}: Glossar-Begriff „${k}“ fehlt`); });
+  glossary(id, str);
   if (n.play && !S.OPLAYS[n.play]) err(`${id}: Play „${n.play}“ gibt es nicht`);
   if (n.cover && !X.FD_COVER[n.cover]) err(`${id}: Coverage „${n.cover}“ gibt es nicht`);
   (n.vs || []).forEach(o => { if (!S.OPLAYS[o]) err(`${id}: vs „${o}“ gibt es nicht`); });
-  if (n.play && !n.diagram && !S.DCALLS[n.start]) err(`${id}: start fehlt`);
+  if (n.play && !n.diagram && !S.DCALLS[n.start] && !(/^key[12]$/.test(n.start) && X.FD_KEY[n.play])) err(`${id}: start fehlt`);
 });
 Object.keys(N).forEach(id => { if (!linked.has(id)) err(`${id}: von keiner Seite aus erreichbar`); });
 plays.forEach(o => { if (!N[S.OPLAYS[o].node]) err(`${o}: Lernseite „${S.OPLAYS[o].node}“ gibt es nicht`); });
@@ -69,6 +73,43 @@ plays.forEach(o => defs.forEach(d => [1, 4, 97].forEach(yl => {
 [['power', 'R'], ['toss20', 'R'], ['oz', 'R'], ['iso', 'L'], ['iz', 'M', 16], ['iz13', 'M'], ['draw', 'M']].forEach(([o, want, min]) => ['man', 'c2', 'c4'].forEach(d => {
   let hit = 0; for (let s = 1; s <= 40; s++) if (S.readOptions(o, d, s * 7919).best === want) hit++;
   if (hit < (min || 28)) err(`${o} gegen ${d}: Die beste Gap ist nur in ${hit} von 40 Fällen ${S.LANE_NAMES ? S.LANE_NAMES[want] : want}`);
+}));
+// 7. Key-Verteidiger
+Object.keys(X.FD_KEY).forEach(o => {
+  const K = X.FD_KEY[o], F = X.FD_OFF[S.formOf(o)], D = S.defense(K.cover, F, null, false).F;
+  (K.ids || []).forEach(id => { if (!D[id]) err(`FD_KEY ${o}: ${id} steht nicht in der Defense`); });
+  if (K.cases.length !== 2) err(`FD_KEY ${o}: ${K.cases.length} Fälle statt 2`);
+  K.cases.forEach((c, i) => {
+    const t = `FD_KEY ${o} Fall ${i + 1} („${c.chip}“)`; glossary(t, c.x);
+    [c.go, c.alt].forEach(id => { if (id && !F[id]) err(`${t}: ${id} steht nicht in der Formation`); });
+    const b = X.FD_KEYBEST(o, i); // Abstand in Yards beim Fang
+    if (!(b.go >= 2.5)) err(`${t}: ${c.go} ist nicht frei (${b.go.toFixed(1)} yd)`);
+    if (c.alt && !(b.alt <= Math.min(2.2, b.go / 2))) err(`${t}: ${c.alt} ist nicht gedeckt (${b.alt.toFixed(1)} yd)`);
+  });
+});
+// 8. Löcher
+defs.forEach(d => {
+  const C = X.FD_COVER[d], q = C && C.quiz, good = o => (X.FD_FIT[o] || '').split(' ').includes(d);
+  if (!q || !C.holes || !C.holesText) return err(`FD_COVER ${d}: Löcher oder Frage fehlen`);
+  glossary(`FD_COVER ${d}`, C.holesText + q.x);
+  C.holes.forEach(h => { if (h[0] - h[2] < -0.5 || h[0] + h[2] > 53.8 || h[1] + h[3] > 26 || h[1] - h[3] < -10) err(`FD_COVER ${d}: Loch „${h[4]}“ ragt aus dem Bild`); });
+  if (!q.opts.includes(q.right)) err(`FD_COVER ${d}: richtige Antwort steht nicht zur Wahl`);
+  q.opts.forEach(o => { if (!S.OPLAYS[o]) err(`FD_COVER ${d}: Play „${o}“ gibt es nicht`); else if (good(o) !== (o === q.right)) err(`FD_COVER ${d}: Antwort „${o}“ ist laut Modell ${good(o) ? 'gut' : 'schwer'}`); });
+});
+// 9. Spieler antippen
+plays.forEach(o => defs.forEach(d => {
+  const run = S.OPLAYS[o].kind === 'run', s = S.buildSim(o, d, run ? { type: 'run', yards: 5 } : { type: 'comp', yac: 3 }, 25, { seed: 104729 }), dg = S.diagOf(o), last = s.frames.length - 1, routes = {};
+  (s.routes || []).forEach(r => { routes[r.id] = r.name; });
+  const players = s.actors.map(a => ({ id: a.id, side: a.side, lab: a.lab, start: s.frames[0].P[a.id], spec: a.side === 'off' ? (dg.paths || {})[a.id] : {}, job: a.spec, route: routes[a.id] })), hand = (dg.ball || []).find(b => b[0] === 'hand');
+  const sc = { players, pos: (p, t) => s.frames[Math.max(0, Math.min(last, Math.round(t / s.dt)))].P[p.id], snap: 0, moves: true, zones: X.FD_COVER[d].zones,
+    info: { kind: run ? 'run' : 'pass', o, cover: d, fake: (dg.ball || []).some(b => b[0] === 'fake'), target: s.target, tThrow: run ? 0 : s.tDec, tCatch: run ? 0 : s.tCatch, result: s.type, carrier: run ? (hand ? hand[1] : 'HB') : null, tHand: s.tDec, tEnd: s.labelAt, label: '+5 Yards' } };
+  players.forEach(p => {
+    const t = `${o}/${d} ${p.id}`, name = J.title(p, sc).name, job = J.job(p, sc), now = [0, 0.4, 1, 1.6, 2.4, s.labelAt, s.end].map(x => J.now(p, x, sc));
+    if (!name || !job) err(`${t}: Name oder Job fehlt`);
+    const all = [name, job].concat(now.map(n => n ? n.text : '')).join(' '); glossary(t, all);
+    if (/undefined|NaN|null/.test(all)) err(`${t}: Lücke im Text (${all.slice(0, 120)})`);
+    if (now.some(n => !n)) err(`${t}: Was macht er gerade? Kein Text`);
+  });
 }));
 console.log(bad ? `${bad} Fehler` : `✓ ${plays.length} Plays, ${defs.length} Coverages, ${Object.keys(N).length} Seiten: alles in Ordnung`);
 process.exit(bad ? 1 : 0);

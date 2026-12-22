@@ -57,12 +57,17 @@ h1, h4, .fd-brand b, .fd-btn, .fd-choice b, .fd-kicker, .fd-side a { font-family
 .fd-crumbs i { font-style: normal; opacity: .6; }
 .fd-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 900px) { .fd-grid { grid-template-columns: minmax(0, 1fr); } }
-.fd-board { position: sticky; top: 70px; }
+/* Karte mit dem Feld klebt neben dem Text. Ist sie höher als das Fenster, zählt ihr unteres Ende (Maße setzt app.js) */
+.fd-board { position: sticky; top: min(70px, calc(100vh - var(--board-h, 0px) - 12px)); }
 @media (max-width: 900px) { .fd-board { position: static; } }
 
 /* Feld */
-.fd-board-wrap { border-radius: 14px; overflow: hidden; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.fd-board-wrap { border-radius: 14px; overflow: hidden; overflow: clip; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
 #field { display: block; width: 100%; height: auto; }
+/* Handy hochkant: Das Feld bleibt oben stehen, während man darunter tippt und liest */
+@media (max-width: 700px) and (orientation: portrait) and (min-height: 560px) { #field { position: sticky; top: var(--top-h, 50px); z-index: 4; } }
+/* Handy quer: Das ganze Feld passt auf den Bildschirm */
+@media (orientation: landscape) and (max-height: 479px) { #field { max-height: calc(100vh - var(--top-h, 54px) - 6px); background: var(--turf); } }
 .turf { fill: var(--turf); }
 .stripe { fill: var(--turf2); }
 .yl { stroke: var(--yl); stroke-width: .12; }
@@ -83,7 +88,8 @@ h1, h4, .fd-brand b, .fd-btn, .fd-choice b, .fd-kicker, .fd-side a { font-family
 .arrow.def, .blkbar.def { stroke: rgba(255, 255, 255, .6); }
 .blkbar { stroke-width: .3; stroke-linecap: round; }
 .passline { fill: none; stroke: #fde68a; stroke-width: .18; stroke-dasharray: .25 .3; }
-.pl { cursor: help; }
+.pl { cursor: pointer; }
+#field { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pl circle { stroke-width: .14; }
 .pl.off circle { fill: var(--off); stroke: #fff; }
 .pl.off text { fill: #fff; font: 800 .78px 'Barlow Condensed', sans-serif; text-anchor: middle; pointer-events: none; }
@@ -94,7 +100,6 @@ h1, h4, .fd-brand b, .fd-btn, .fd-choice b, .fd-kicker, .fd-side a { font-family
 .burst circle { fill: rgba(232, 74, 12, .85); }
 .burst text { fill: #fff; font: 800 1.3px 'Barlow Condensed', sans-serif; text-anchor: middle; }
 .fd-caption { padding: 2px 14px 14px; font-size: 14.5px; color: var(--ink); min-height: 2.4em; }
-.fd-caption:first-child, .fd-controls[hidden] + .fd-vs[hidden] + .fd-caption { padding-top: 12px; }
 /* Ergebnis, Routen-Namen und größere Figuren am Handy */
 .zones.soft .zone { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .25); }
 .zones.soft .zone-t { fill: rgba(255, 255, 255, .55); }
@@ -106,7 +111,56 @@ h1, h4, .fd-brand b, .fd-btn, .fd-choice b, .fd-kicker, .fd-side a { font-family
 #field.sm .pl text { font-size: 1.16px; }
 #field.sm .zone-t { font-size: 1.3px; }
 #field.sm .linelab { font-size: 1.25px; }
+/* Key-Verteidiger: Blick des QB, Ringe, Schilder im Standbild */
+.gaze { fill: rgba(255, 224, 102, .3); }
+.gaze.go { fill: rgba(74, 222, 128, .34); }
+.pl circle.keyring, .pl circle.goring { fill: none; stroke: #ffd84d; stroke-width: .34; }
+.pl circle.goring { stroke: #4ade80; visibility: hidden; }
+#field.hold .pl circle.goring { visibility: visible; }
+.pl.off-key { opacity: .38; }
+.routes .off-key { opacity: .22; }
+#field.keyed .passline { visibility: hidden; }
+.tag rect { stroke: rgba(10, 14, 30, .85); stroke-width: .14; }
+.tag.key rect { fill: #ffd84d; } .tag.go rect { fill: #4ade80; }
+.tag text { fill: #0a0e1e; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-anchor: middle; }
+/* Löcher der Coverage */
+.holes { opacity: 0; transition: opacity .35s; }
+.holes.on { opacity: 1; }
+.hole { fill: rgba(225, 29, 40, .62); stroke: #fecaca; stroke-width: .2; stroke-dasharray: .6 .35; }
+.hole-t { fill: #fff; font-family: 'DM Sans', sans-serif; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: rgba(60, 6, 6, .75); stroke-width: .28px; }
+#field.holey .zone-t, #field.holey .linelab { visibility: hidden; }
+/* Spieler angetippt: er und sein Gegner hell, der Rest blass */
+#field.picked .pl { opacity: .3; }
+#field.picked .pl.on, #field.picked .pl.rel { opacity: 1; }
+#field.picked .pl.on .dot { stroke: #ffd84d; stroke-width: .34; }
+#field.picked .routes > path, #field.picked .routes > line { opacity: .18; }
+#field.picked .routes > .on { opacity: 1; }
+#field.picked .route.def.on { stroke: #ffe680; }
+.zone.on { fill: rgba(255, 224, 102, .3); stroke: #ffe680; stroke-width: .2; }
+.link { stroke: #ffd84d; stroke-width: .2; stroke-dasharray: .5 .4; }
+.fd-tap { margin-left: auto; height: 34px; padding: 0 12px; border-radius: 17px; border: 1px dashed var(--muted); background: transparent; color: var(--ink); font: 700 13.5px 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap; }
+.fd-tap:hover, .fd-tap.on { border-color: var(--orange); }
+.fd-controls.still > :not(.fd-tap) { display: none; }
+.fd-who { margin: 0 14px 12px; padding: 10px 12px; border-radius: 10px; border-left: 4px solid #f5b800; background: var(--bg); }
+.fd-who-h { display: flex; align-items: center; gap: 6px; }
+.fd-who-h i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--off); color: #fff; font: 800 14px 'Barlow Condensed', sans-serif; }
+.fd-who-h i.def { background: var(--def); color: var(--def-ink); }
+.fd-who-h h4 { flex: 1; min-width: 0; margin: 0 2px; font-size: 20px; line-height: 1.05; font-weight: 700; }
+.fd-who-h h4 span { color: var(--muted); font-size: 16px; font-weight: 600; }
+.fd-who-h button { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; }
+.fd-who p { margin: 7px 0 0; font-size: 14.5px; line-height: 1.45; }
+.fd-who p.now { font-size: 13.5px; color: var(--muted); }
+/* Frage zu den Löchern */
+.fd-ask2 { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.fd-vs .fd-ask2 h4 { margin: 0 0 8px; font-size: 18px; line-height: 1.15; text-transform: none; letter-spacing: 0; }
+.fd-vs .fd-ask2 p { margin: 9px 0 0; font-size: inherit; color: inherit; } .fd-ask2 p a { font-weight: 700; white-space: nowrap; }
+.fd-chip:disabled { cursor: default; opacity: .6; }
+.fd-chip.yes { background: #15803d; border-color: #15803d; color: #fff; opacity: 1; }
+.fd-chip.nope { text-decoration: line-through; }
 /* Leiste unter dem Feld: Play gegen andere Coverages */
+.fd-vs .fd-captop { margin-top: 9px; font-size: 14.5px; color: var(--ink); }
+.fd-vs .fd-captop + h4, .fd-vs .fd-captop[hidden] + h4 { margin-top: 14px; }
+.fd-caption:empty { display: none; }
 .fd-vs { padding: 0 14px 10px; }
 .fd-vs h4 { margin: 0 0 6px; font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
 .fd-vs p { margin: 7px 0 0; font-size: 12.5px; color: var(--muted); }

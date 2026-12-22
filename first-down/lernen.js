@@ -7,6 +7,8 @@
 //   cover: Coverage aus FDSIM.DCALLS → Leiste „Was machen diese Plays damit?“, Auswahl in vs
 //   start: Knopf, der beim Öffnen aktiv ist (ohne eigenes diagram Pflicht bei play)
 //   forms: Formationen zum Durchtippen
+//   FD_KEY: der Verteidiger, auf den der QB schaut, mit beiden Fällen (Knöpfe key1 und key2)
+//   FD_COVER.holes/quiz: die Löcher der Coverage und eine Frage dazu (Knopf „Löcher“)
 //   nfl:   Kasten „Aus der NFL“
 //  Die Spielzüge in den Leisten kommen aus der Simulation (sim.js), die Begründungen
 //  aus playbook.js (why): dieselben wie in Karriere und NFL-Woche.
@@ -23,16 +25,40 @@ const FD_FIT = {
 };
 
 // Coverages im Überblick: wie viele greifen an, decken kurz (oder Man), stehen tief. zones: [x, d, Breite, Höhe, Name]
+// holes: Löcher [x, d, Breite, Höhe, Name, Tiefe des Namens], holesText und quiz dazu.
+// run: Laufwege im Bild mit den Löchern (nur in Man Coverage: Dort entstehen die Löcher erst durch die Receiver)
 const FD_COVER = {
-  c0: { n: [6, 5, 0], node: 'd-c0' },
-  man: { n: [4, 6, 1], node: 'd-man' },
-  press: { n: [4, 6, 1], node: 'd-press' },
-  c2: { n: [4, 5, 2], node: 'd-zone', zones: [[8, 4.5, 6.5, 3.2, 'Flat'], [45.3, 4.5, 6.5, 3.2, 'Flat'], [17.5, 8.5, 5, 3.2, 'Hook'], [35.8, 8.5, 5, 3.2, 'Hook'], [26.65, 10.5, 4.2, 3.4, 'Mitte'], [13, 19, 11.5, 4.6, 'tiefe Hälfte'], [40.3, 19, 11.5, 4.6, 'tiefe Hälfte']] },
-  c3: { n: [4, 4, 3], node: 'd-c3', zones: [[8.4, 17.5, 7.6, 5, 'tiefes Drittel'], [26.65, 19, 9, 5, 'tiefes Drittel'], [44.9, 17.5, 7.6, 5, 'tiefes Drittel'], [9.5, 5.6, 7, 3.3, 'Curl/Flat'], [43.8, 5.6, 7, 3.3, 'Curl/Flat'], [21.3, 8, 4.8, 3.3, 'Hook'], [32, 8, 4.8, 3.3, 'Hook']] },
-  c4: { n: [4, 3, 4], node: 'd-c4', zones: [[7.2, 16.5, 6.4, 5, 'Viertel'], [20.2, 16.5, 6.2, 5, 'Viertel'], [33.1, 16.5, 6.2, 5, 'Viertel'], [46.1, 16.5, 6.4, 5, 'Viertel'], [13, 6, 7, 3.3, 'kurz'], [26.65, 7, 5.6, 3.3, 'kurz'], [40.3, 6, 7, 3.3, 'kurz']] },
-  blitz: { n: [6, 4, 1], node: 'd-blitz' },
-  fire: { n: [5, 3, 3], node: 'd-fire', zones: [[8.4, 17.5, 7.6, 5, 'tiefes Drittel'], [26.65, 18.6, 9, 5, 'tiefes Drittel'], [44.9, 17.5, 7.6, 5, 'tiefes Drittel'], [14.5, 6.6, 6.2, 3.3, 'kurz'], [27.6, 6.4, 5, 3.1, 'kurz'], [38.8, 6.6, 5.4, 3.3, 'kurz']] },
-  box: { n: null, node: 'd-box' },
+  c0: { n: [6, 5, 0], node: 'd-c0', holes: [[26.65, 17.5, 24.8, 6.4, 'niemand tief', 21.8]], run: { X: [[0, 21]], SL: [[0.5, 21]], TE: [[0, 19]], Z: [[0, 21]] },
+    holesText: 'Das Loch ist riesig: Hinter den fünf Man-Verteidigern steht niemand mehr. Der {QB} muss nur schnell genug sein.',
+    quiz: { q: 'Hinten ist alles offen, aber der QB hat kaum Zeit. Was hilft?', opts: ['flood', 'quick', 'smash'], right: 'quick', x: 'Der Ball ist nach gut einer Sekunde weg. Gewinnt der Receiver sein Duell, ist vor ihm niemand mehr.' } },
+  man: { n: [4, 6, 1], node: 'd-man', holes: [[26.65, 4.4, 12.5, 2.6, 'quer durch die Mitte', 8.2], [5.4, 18, 5, 6, 'eins\ngegen eins', 21.2], [47.9, 18, 5, 6, 'eins\ngegen eins', 21.2]], run: { X: [[0, 21]], SL: [[1.5, 3.2], [24, 5.6]], TE: [[-1, 5], [-18, 4.6]], Z: [[0, 21]] },
+    holesText: 'Feste Löcher gibt es in {Man Coverage} nicht, die Verteidiger laufen ja mit. Schwer wird es für sie, wenn Receiver quer durch die Mitte kreuzen. Und außen hilft der {S|Safety} zu spät: Dort steht es eins gegen eins.',
+    quiz: { q: 'Welches Konzept lässt die Verteidiger ineinanderlaufen?', opts: ['screen', 'deep', 'mesh'], right: 'mesh', x: 'Zwei {Crosser} kreuzen sich eng. Einer der beiden Verteidiger bleibt im Verkehr hängen.' } },
+  press: { n: [4, 6, 1], node: 'd-press', holes: [[5.4, 17.5, 5, 6.6, 'hinter\ndem CB', 21.2], [47.9, 17.5, 5, 6.6, 'hinter\ndem CB', 21.2]], run: { X: [[0, 21]], SL: [[0, 6], [-0.4, 5.4]], TE: [[0, 6], [0.4, 5.4]], Z: [[0, 21]] },
+    holesText: 'Die {CB|Cornerbacks} stehen ganz vorne. Kommt der Receiver an ihnen vorbei, ist außen dahinter viel Platz: Der {S|Safety} steht in der Mitte und hat einen weiten Weg.',
+    quiz: { q: 'Der Receiver kommt am Cornerback vorbei. Was lohnt sich jetzt?', opts: ['smash', 'deep', 'screen'], right: 'deep', x: 'Der Cornerback läuft nur noch hinterher. Jetzt lohnt sich der lange Ball.' } },
+  c2: { n: [4, 5, 2], node: 'd-zone', holes: [[4.7, 12.4, 4.4, 3.4, 'Sideline'], [48.6, 12.4, 4.4, 3.4, 'Sideline'], [26.65, 19.4, 3.6, 5, 'Mitte']],
+    holesText: 'Zwei Löcher: außen an der Seitenlinie zwischen {CB|Cornerback} und {S|Safety}, und tief in der Mitte zwischen den beiden Safeties.',
+    quiz: { q: 'Welches Konzept trifft das Loch an der Sideline?', opts: ['smash', 'stick', 'quick'], right: 'smash', x: 'Der {Hitch} hält den Cornerback vorne, die {Corner}-Route läuft genau in das Loch dahinter.' },
+    zones: [[8, 4.5, 6.5, 3.2, 'Flat'], [45.3, 4.5, 6.5, 3.2, 'Flat'], [17.5, 8.5, 5, 3.2, 'Hook'], [35.8, 8.5, 5, 3.2, 'Hook'], [26.65, 10.5, 4.2, 3.4, 'Mitte'], [13, 19, 11.5, 4.6, 'tiefe Hälfte'], [40.3, 19, 11.5, 4.6, 'tiefe Hälfte']] },
+  c3: { n: [4, 4, 3], node: 'd-c3', holes: [[4.6, 2.2, 4.3, 2.3, 'Flat'], [48.7, 2.2, 4.3, 2.3, 'Flat'], [17.1, 17.5, 3.1, 5.6, 'Seam'], [36.2, 17.5, 3.1, 5.6, 'Seam']],
+    holesText: 'Kurz außen in der {Flat} kommt der Verteidiger erst von innen angelaufen. Und tief liegen zwischen den drei Dritteln die beiden {Seam|Seams}.',
+    quiz: { q: 'Welches Konzept schickt zwei Receiver in die Seams?', opts: ['screen', 'verts', 'power'], right: 'verts', x: 'Vier Receiver laufen tief, hinten stehen aber nur drei Mann. In einer der beiden Seams ist fast immer einer frei.' },
+    zones: [[8.4, 17.5, 7.6, 5, 'tiefes Drittel'], [26.65, 19, 9, 5, 'tiefes Drittel'], [44.9, 17.5, 7.6, 5, 'tiefes Drittel'], [9.5, 5.6, 7, 3.3, 'Curl/Flat'], [43.8, 5.6, 7, 3.3, 'Curl/Flat'], [21.3, 8, 4.8, 3.3, 'Hook'], [32, 8, 4.8, 3.3, 'Hook']] },
+  c4: { n: [4, 3, 4], node: 'd-c4', holes: [[4.6, 3.4, 4.3, 3, 'Flat'], [48.7, 3.4, 4.3, 3, 'Flat']],
+    holesText: 'Tief ist alles zu. Offen sind die beiden {Flat|Flats}: Dort steht niemand, und die {CB|Cornerbacks} sind zehn Yards weiter hinten.',
+    quiz: { q: 'Welcher Pass holt sich den Platz vor den vier tiefen Verteidigern?', opts: ['deep', 'verts', 'stick'], right: 'stick', x: 'Der Ball ist nach anderthalb Sekunden bei einem Receiver, der vier bis sechs Yards tief steht. Bis die tiefen Verteidiger da sind, ist er längst gefangen.' },
+    zones: [[7.2, 16.5, 6.4, 5, 'Viertel'], [20.2, 16.5, 6.2, 5, 'Viertel'], [33.1, 16.5, 6.2, 5, 'Viertel'], [46.1, 16.5, 6.4, 5, 'Viertel'], [13, 6, 7, 3.3, 'kurz'], [26.65, 7, 5.6, 3.3, 'kurz'], [40.3, 6, 7, 3.3, 'kurz']] },
+  blitz: { n: [6, 4, 1], node: 'd-blitz', holes: [[14.6, 5.4, 7, 3.2, 'hier fehlt einer', 9.7], [35.4, -5.2, 5.8, 2.5, 'hinter den\nBlitzern']], run: { X: [[0, 21]], SL: [[0.6, 6.4], [1, 5.8]], TE: [[0, 14]], Z: [[0, 21]] },
+    holesText: 'Wo ein Blitzer herkommt, fehlt er hinten. Hier ist links im {Slot} Platz. Und hinter den Blitzern ist auch niemand mehr: Dort landet der {Screen}.',
+    quiz: { q: 'Sechs stürmen los. Welcher Pass nutzt den Platz hinter ihnen?', opts: ['deep', 'smash', 'screen'], right: 'screen', x: 'Die Blitzer rennen am {HB} vorbei. Er fängt den kurzen Ball und hat drei Blocker vor sich.' } },
+  fire: { n: [5, 3, 3], node: 'd-fire', holes: [[4.6, 3.2, 4.3, 2.9, 'Flat'], [48.7, 3.2, 4.3, 2.9, 'Flat']],
+    holesText: 'Nur drei Verteidiger decken kurz, und sie stehen innen, um den schnellen {Slant} abzufangen. Außen sind beide {Flat|Flats} leer.',
+    quiz: { q: 'Welches Konzept schickt sicher jemanden in die leere Flat?', opts: ['flood', 'deep', 'mesh'], right: 'flood', x: 'Drei Receiver auf einer Seite, einer davon läuft direkt in die {Flat}. Dort deckt ihn niemand.' },
+    zones: [[8.4, 17.5, 7.6, 5, 'tiefes Drittel'], [26.65, 18.6, 9, 5, 'tiefes Drittel'], [44.9, 17.5, 7.6, 5, 'tiefes Drittel'], [14.5, 6.6, 6.2, 3.3, 'kurz'], [27.6, 6.4, 5, 3.1, 'kurz'], [38.8, 6.6, 5.4, 3.3, 'kurz']] },
+  box: { n: null, node: 'd-box', holes: [[10.5, 18, 9.5, 6, 'tief', 22], [42.8, 18, 9.5, 6, 'tief', 22]], run: { X: [[1.5, 21]], SL: [[0, 19]], Z: [[-3, 21]] },
+    holesText: 'Acht Mann stehen vorne, tief bleibt nur ein {S|Safety}. Links und rechts von ihm ist die ganze Tiefe offen.',
+    quiz: { q: 'Alle warten auf den Run. Was bestraft das am meisten?', opts: ['iz', 'pa', 'power'], right: 'pa', x: 'Der Fake zieht die {LB|Linebacker} noch einen Schritt nach vorne. Dahinter ist der Receiver allein.' } },
 };
 
 // Welcher Receiver steht in der Vorführung im Mittelpunkt? Allgemein und für einzelne Coverages (passend zum Erklärtext)
@@ -44,12 +70,76 @@ const FD_AIM = {
 // Abweichendes Ende der Vorführung: td = hinten steht niemand mehr, short = kommt an, bringt aber wenig
 const FD_SHOW = { 'deep/c0': 'td', 'verts/c0': 'td', 'draw/c0': 'td', 'quick/box': 'short' };
 
+// ---------- Key-Verteidiger ----------
+// Auf wen schaut der QB nach dem Snap? Zwei Fälle, zwei Antworten. Die Bilder kommen aus der Simulation,
+// nur die Aufgabe des Key-Verteidigers wird vorgegeben (def ändert die Aufgaben, paths die Laufwege der Offense).
+//   ids: der Key (leer = wer den Zielreceiver deckt) · go: wohin der Ball geht · alt: die andere Route des Konflikts
+const keyZone = (x, d, rx) => ({ zone: [x, d, rx || 6.5, false, 0] }), keyDeep = (x, d, rx) => ({ zone: [x, d, rx || 9.5, true, 11] }), keyWay = (path, delay, speed) => ({ path, delay, speed });
+// Man Coverage: Die Verteidiger von win verlieren ihr Duell, die von lose bleiben dran
+const keyBeat = (pk, win, lose) => Object.keys(pk.specs).forEach(k => {
+  const f = pk.specs[k].follow; if (!f || (win.indexOf(f) < 0 && lose.indexOf(f) < 0)) return;
+  pk.specs[k] = Object.assign({}, pk.specs[k], { beat: win.indexOf(f) >= 0 ? 3.4 : 0 });
+});
+const FD_KEY = {
+  quick: { cover: 'c3', ids: ['NB'], who: 'Der Nickelback', dem: 'den Nickelback', cases: [
+    { chip: 'geht nach außen', tag: 'geht raus', go: 'X', alt: 'SL', yac: 4, def: pk => { pk.specs.NB = keyZone(7.5, 3.5); }, x: 'Er geht mit dem {Slot}-Receiver nach außen. Innen ist der Weg für den {Slant} frei.' },
+    { chip: 'bleibt innen', tag: 'bleibt innen', go: 'SL', alt: 'X', yac: 4, def: pk => { pk.specs.NB = keyZone(12.5, 6.4, 3.4); }, x: 'Er steht genau im Weg des {Slant}. Dafür hat der {Slot}-Receiver außen Platz.' },
+  ] },
+  stick: { cover: 'c3', ids: ['NB'], who: 'Der Nickelback', dem: 'den Nickelback', cases: [
+    { chip: 'geht nach außen', tag: 'geht raus', go: 'TE', alt: 'SL', yac: 2, def: pk => { pk.specs.NB = keyZone(47, 3.5); }, x: 'Er geht mit in die {Flat}. Innen dreht sich der {TE} um und ist frei: Ball auf den {Hitch}.' },
+    { chip: 'bleibt innen', tag: 'bleibt innen', go: 'SL', alt: 'TE', yac: 4, def: pk => { pk.specs.NB = keyZone(37.8, 6, 3.6); }, x: 'Er bleibt beim {Hitch}. Außen ist niemand mehr: Ball in die {Flat}.' },
+  ] },
+  mid: { cover: 'c3', ids: ['LB1'], who: 'Der Linebacker', dem: 'den Linebacker links', cases: [
+    { chip: 'geht auf den TE', tag: 'geht zum TE', go: 'X', alt: 'TE', yac: 3, def: pk => { pk.specs.LB1 = keyZone(24.5, 6.2, 6); }, x: 'Er nimmt den {TE} vor sich. Hinter ihm geht die Lücke für den {Dig} auf.' },
+    { chip: 'lässt sich fallen', tag: 'sinkt nach hinten', go: 'TE', alt: 'X', yac: 4, def: pk => { pk.specs.LB1 = keyWay([[-3.5, 3.4], [-9, 6.4]], 0.5, 4.6); }, x: 'Er sinkt genau in die Bahn des {Dig}. Vor ihm ist der {TE} frei: weniger Yards, aber sicher.' },
+  ] },
+  deep: { cover: 'box', ids: ['FS'], who: 'Der Safety', dem: 'den einzigen tiefen Safety', cases: [
+    { chip: 'kommt nach vorne', tag: 'kommt vor', go: 'Z', alt: 'SL', yac: 2, def: pk => { keyBeat(pk, ['Z'], ['SL', 'X']); pk.specs.FS = keyWay([[-3, 0], [-9, -1.6]], 0.9, 5); }, x: 'Er springt auf den {Slot}-Receiver. Hinter ihm ist die Mitte offen: Ball auf den {Post}.' },
+    { chip: 'bleibt tief', tag: 'bleibt tief', go: 'SL', alt: 'Z', yac: 3, def: pk => { keyBeat(pk, ['SL'], ['Z', 'X']); pk.specs.FS = keyDeep(36, 19, 10); }, x: 'Er bleibt beim {Post}. Davor ist der {Slot}-Receiver frei: elf Yards statt Big Play, aber sicher.' },
+  ] },
+  pa: { cover: 'box', ids: ['LB1', 'LB2'], who: 'Die Linebacker', dem: 'die beiden Linebacker', cases: [
+    { chip: 'beißen an', tag: 'beißen an', go: 'Z', alt: null, yac: 6, def: pk => { keyBeat(pk, ['Z'], ['SL', 'X']); }, x: 'Sie laufen nach vorne zum vermeintlichen Run. Hinter ihnen kreuzt der Receiver völlig frei.' },
+    { chip: 'bleiben hinten', tag: 'bleiben hinten', go: 'HB', alt: 'Z', yac: 4, paths: { HB: { delay: 0.2, path: [[2.4, 0.3], [3.8, 4.2], [3.6, 8.4]] } }, def: pk => { keyBeat(pk, [], ['Z', 'SL', 'X']); pk.specs.LB1 = keyWay([[-1, 5.5]], 0.5, 4.6); pk.specs.LB2 = keyWay([[3.2, 6]], 0.5, 4.6); }, x: 'Sie fallen nicht darauf rein und stehen in der Wurfbahn. Dann ist vor ihnen Platz: kurz zum {HB}, das ist der {Checkdown}.' },
+  ] },
+  pa13: { cover: 'box', ids: ['FS'], who: 'Der Safety', dem: 'den einzigen tiefen Safety', cases: [
+    { chip: 'kommt nach vorne', tag: 'kommt vor', go: 'X', alt: 'TE3', yac: 1, def: pk => { keyBeat(pk, ['X'], ['TE3']); pk.specs.FS = keyWay([[-4, -1.5], [-8.5, -3.5]], 1, 4.6); }, x: 'Er geht auf den {Crosser}. Hinter ihm ist niemand mehr: Ball auf den {Post}.' },
+    { chip: 'bleibt tief', tag: 'bleibt tief', go: 'TE3', alt: 'X', yac: 5, def: pk => { keyBeat(pk, ['TE3'], ['X']); pk.specs.FS = keyDeep(15, 20, 14); }, x: 'Er bleibt beim {Post}. Darunter ist der {Crosser} frei.' },
+  ] },
+  mesh: { cover: 'man', ids: null, who: 'Der Verteidiger', dem: 'die Verteidiger der beiden Crosser', cases: [
+    { chip: 'vom TE bleibt hängen', tag: 'bleibt hängen', go: 'TE', alt: 'SL2', yac: 5, def: pk => { keyBeat(pk, ['TE'], ['SL2', 'Z', 'SL']); }, x: 'Der {CB} kommt beim Kreuzen nicht durch. Der {TE} läuft ihm davon: Ball zum TE.' },
+    { chip: 'vom WR bleibt hängen', tag: 'bleibt hängen', go: 'SL2', alt: 'TE', yac: 5, def: pk => { keyBeat(pk, ['SL2'], ['TE', 'Z', 'SL']); }, x: 'Diesmal steckt der Verteidiger des Receivers fest. Also geht der Ball zum anderen {Crosser}.' },
+  ] },
+  smash: { cover: 'c2', ids: ['CB1'], who: 'Der Cornerback', dem: 'den Cornerback links', cases: [
+    { chip: 'bleibt vorne', tag: 'bleibt vorne', go: 'SL', alt: 'X', yac: 2, def: () => {}, x: 'Er bleibt beim {Hitch}. Hinter ihm ist die {Corner}-Route frei, der {S|Safety} kommt zu spät.' },
+    { chip: 'lässt sich fallen', tag: 'geht nach hinten', go: 'X', alt: 'SL', yac: 3, def: pk => { pk.specs.CB1 = keyWay([[1.5, 3.5], [3.4, 8.6]], 0.35, 5.6); }, x: 'Er läuft mit der {Corner}-Route nach hinten. Vorne steht der {Hitch} ganz allein.' },
+  ] },
+  flood: { cover: 'c3', ids: ['NB'], who: 'Der Nickelback', dem: 'den Nickelback', cases: [
+    { chip: 'geht in die Flat', tag: 'geht in die Flat', go: 'SL', alt: 'TE', yac: 2, def: pk => { pk.specs.NB = keyZone(44.5, 3.5); }, x: 'Er nimmt den kurzen Receiver, und der {CB} ist mit dem {Go} tief. Dazwischen ist die {Corner}-Route frei.' },
+    { chip: 'lässt sich fallen', tag: 'geht nach hinten', go: 'TE', alt: 'SL', yac: 6, def: pk => { pk.specs.NB = keyWay([[2.6, 4.2], [5.4, 7.6]], 0.45, 5); }, x: 'Er sinkt unter die {Corner}-Route. Damit ist die {Flat} leer: kurzer Pass zum {TE}, der noch Platz zum Laufen hat.' },
+  ] },
+  verts: { cover: 'c3', ids: ['FS'], who: 'Der Safety', dem: 'den Safety in der Mitte', cases: [
+    { chip: 'geht nach links', tag: 'geht nach links', go: 'TE', alt: 'SL', yac: 3, def: pk => { pk.specs.FS = keyDeep(17, 19); }, x: 'Er folgt der linken {Seam}. Rechts läuft der {TE} allein durch die Naht.' },
+    { chip: 'geht nach rechts', tag: 'geht nach rechts', go: 'SL', alt: 'TE', yac: 2, def: pk => { pk.specs.FS = keyDeep(33.5, 19); }, x: 'Er folgt der rechten {Seam}. Links ist der {Slot}-Receiver frei.' },
+  ] },
+};
+
+// Aus 30 Varianten das klarste Bild: Das Ziel ist frei, die andere Route zu (app.js zeigt es, der Selbsttest prüft es)
+function FD_KEYBEST(o, i) {
+  const K = FD_KEY[o], c = K.cases[i], mod = { def: c.def, paths: c.paths }; let best = null;
+  for (let n = 1; n <= 30; n++) {
+    const ro = window.FDSIM.readOptions(o, K.cover, n * 104729, mod), sep = id => { const q = ro.opts.find(x => x.id === id); return q ? q.sep : NaN; };
+    const go = sep(c.go), alt = c.alt ? sep(c.alt) : 0, v = Math.min(go, 5.5) - Math.max(alt, 0.8) * 1.3;
+    if (!best || v > best.v + 0.01) best = { v, go, alt, seed: n * 104729, mod };
+  }
+  return best;
+}
+
 Object.assign(FD_NODES, {
 
   // ================= OFFENSE =================
   'o-concepts': {
     side: 'off', title: 'Passkonzepte', kicker: 'Pass · Routen im Zusammenspiel',
-    text: 'Ein {Passkonzept|Konzept} kombiniert zwei bis vier {Route|Routen} so, dass ein bestimmter Verteidiger in Not kommt: Deckt er die eine Route, ist die andere frei. Der {QB} sucht deshalb nicht das ganze Feld ab. Er schaut auf diesen einen Verteidiger und wirft dahin, wo der nicht ist.',
+    text: 'Ein {Passkonzept|Konzept} kombiniert zwei bis vier {Route|Routen} so, dass ein bestimmter Verteidiger in Not kommt: Deckt er die eine Route, ist die andere frei. Der {QB} sucht deshalb nicht das ganze Feld ab. Er schaut auf diesen einen Verteidiger, seinen {Key}, und wirft dahin, wo der nicht ist.',
     why: 'Jede {Coverage} hat eine Schwachstelle. Ein gutes Konzept zielt genau darauf.',
     list: [
       'Gegen {Man Coverage}: Receiver kreuzen lassen (Mesh).',
@@ -57,7 +147,7 @@ Object.assign(FD_NODES, {
       'Gegen den {Blitz}: Ball schnell weg (Stick).',
     ],
     ask: 'Welches Konzept willst du sehen?',
-    play: 'smash', start: 'c2', only: true,
+    play: 'smash', start: 'key1', only: true,
     choices: [
       { to: 'o-pass-stick', label: 'Stick', sub: 'Schnell: Hitch oder Flat' },
       { to: 'o-pass-mesh', label: 'Mesh', sub: 'Zwei Crosser kreuzen sich' },
@@ -70,8 +160,8 @@ Object.assign(FD_NODES, {
   },
 
   'o-pass-stick': {
-    side: 'off', title: 'Stick', kicker: 'Passkonzept · 0–7 Yards', play: 'stick', start: 'c3',
-    text: 'Drei Receiver stehen auf einer Seite ({Trips}). Der innerste, meist der {TE}, läuft sechs Yards und dreht sich um ({Hitch}). Der mittlere geht in die {Flat}, der äußere läuft tief und nimmt seinen {CB} mit. Der {QB} schaut auf den Verteidiger zwischen Hitch und Flat: Geht der nach außen, kommt der Ball auf den Hitch. Bleibt er innen, kommt er in die Flat.',
+    side: 'off', title: 'Stick', kicker: 'Passkonzept · 0–7 Yards', play: 'stick', start: 'key1',
+    text: 'Drei Receiver stehen auf einer Seite ({Trips}). Der innerste, meist der {TE}, läuft sechs Yards und dreht sich um ({Hitch}). Der mittlere geht in die {Flat}, der äußere läuft tief und nimmt seinen {CB} mit. Der {Key} ist der Verteidiger zwischen Hitch und Flat: Geht er nach außen, kommt der Ball auf den Hitch. Bleibt er innen, geht der Ball in die Flat.',
     who: 'Ziel: der TE innen oder der mittlere Receiver. Auf der anderen Seite läuft X einen {Slant} als Ausweg. Der {HB} blockt.',
     why: 'Nach anderthalb Sekunden ist der Ball weg. Das hilft gegen den {Blitz} und gegen tiefe Zonen wie {Cover 3} und {Cover 4}.',
     risk: 'Gegen {Cover 2} steht der {CB|Cornerback} genau in der Flat. Und bei 3rd & 9 reichen sechs Yards nicht.',
@@ -82,7 +172,7 @@ Object.assign(FD_NODES, {
   },
 
   'o-pass-mesh': {
-    side: 'off', title: 'Mesh', kicker: 'Passkonzept · Kreuzen', play: 'mesh', start: 'man',
+    side: 'off', title: 'Mesh', kicker: 'Passkonzept · Kreuzen', play: 'mesh', start: 'key1',
     text: 'Zwei Receiver laufen flach von links und rechts aufeinander zu und kreuzen sich so eng, dass kein Verteidiger dazwischen passt. In {Man Coverage} müssen ihre Gegenspieler hinterher und stehen sich im Weg. Einer der beiden {Crosser} kommt fast immer frei.',
     who: 'Ziel: einer der Crosser, hier der {TE} von links und ein Receiver aus dem {Bunch} rechts. Dazu laufen eine {Corner}-Route und eine Route in die {Flat}.',
     why: 'Stark gegen {Man Coverage} und {Press Man}. Gegen {Zone Coverage} setzen sich die Crosser einfach in die Lücke zwischen zwei Verteidigern.',
@@ -94,7 +184,7 @@ Object.assign(FD_NODES, {
   },
 
   'o-pass-smash': {
-    side: 'off', title: 'Smash', kicker: 'Passkonzept · High-Low außen', play: 'smash', start: 'c2',
+    side: 'off', title: 'Smash', kicker: 'Passkonzept · High-Low außen', play: 'smash', start: 'key1',
     text: 'Auf jeder Seite arbeiten zwei Receiver zusammen: Der äußere läuft einen kurzen {Hitch}, der innere dahinter eine {Corner}-Route nach außen. Der {CB|Cornerback} kann nur eine davon nehmen. Geht er nach vorne zum Hitch, ist hinter ihm die Corner-Route frei. Lässt er sich fallen, fängt der Hitch.',
     who: 'Ziel: zuerst die Corner-Route ({Slot|Slot-Receiver} oder {TE}), sonst der Hitch außen.',
     why: 'Das klassische Mittel gegen {Cover 2}: Dort bleibt der Cornerback kurz, und der {S|Safety} kommt von innen zu spät. Zwei Routen in zwei Tiefen gegen einen Verteidiger nennt man {High-Low}.',
@@ -106,7 +196,7 @@ Object.assign(FD_NODES, {
   },
 
   'o-pass-flood': {
-    side: 'off', title: 'Flood', kicker: 'Passkonzept · Drei Etagen', play: 'flood', start: 'c3',
+    side: 'off', title: 'Flood', kicker: 'Passkonzept · Drei Etagen', play: 'flood', start: 'key1',
     text: 'Drei Receiver greifen aus {Trips} dieselbe Seite an, jeder in einer anderen Tiefe: ganz tief ({Go}), in der Mitte ({Corner}, rund 13 Yards) und kurz ({Flat}). Die Seite wird überflutet, denn in vielen Zonen decken dort nur zwei Verteidiger.',
     who: 'Ziel: am liebsten die mittlere Route. Der {QB} liest von tief nach kurz. Auf der anderen Seite läuft X einen {Dig}.',
     why: 'Stark gegen {Cover 3}: Der {CB|Cornerback} muss mit dem Go nach hinten, und vorne ist ein einziger Verteidiger für zwei Receiver zuständig.',
@@ -118,7 +208,7 @@ Object.assign(FD_NODES, {
   },
 
   'o-pass-verts': {
-    side: 'off', title: 'Four Verts', kicker: 'Passkonzept · Alle tief', play: 'verts', start: 'c3',
+    side: 'off', title: 'Four Verts', kicker: 'Passkonzept · Alle tief', play: 'verts', start: 'key1',
     text: 'Vier Receiver laufen gleichzeitig tief: außen zwei {Go|Go-Routen}, innen zwei {Seam|Seams}. Der {QB} schaut auf den {S|Safety} in der Mitte. Der kann nur einer Seam folgen, also geht der Ball auf die andere.',
     who: 'Ziel: meistens eine der Seams ({Slot} oder {TE}). Nur der {HB} bleibt als Blocker hinten.',
     why: 'Einfache Rechnung: {Cover 3} hat hinten drei Mann für vier Routen, {Cover 2} sogar nur zwei.',
@@ -130,7 +220,7 @@ Object.assign(FD_NODES, {
   },
 
   'o-pass-pa13': {
-    side: 'off', title: 'Play-Action Shot', kicker: 'Pass · Run-Fake aus 13 Personnel', play: 'pa13', start: 'box',
+    side: 'off', title: 'Play-Action Shot', kicker: 'Pass · Run-Fake aus 13 Personnel', play: 'pa13', start: 'key1',
     text: 'Drei {TE|Tight Ends} stehen auf dem Feld, alle rechnen mit einem Run. Der {QB} zeigt den {Handoff} aber nur und wirft dann tief: Der einzige {WR} läuft einen {Post}, ein Tight End kreuzt darunter quer über das Feld.',
     who: 'Ziel: der Post. Nimmt ihn der {S|Safety} weg, ist der {Crosser} darunter frei. Alle anderen blocken.',
     why: 'Gegen 8 in der {Box} steht hinten nur noch ein Safety. Der kann nur eine der beiden Routen nehmen.',
@@ -286,4 +376,4 @@ Object.entries({
   'd-blitz': { cover: 'blitz', vs: ['quick', 'stick', 'screen', 'draw', 'deep', 'pa'] },
 }).forEach(([id, x]) => Object.assign(FD_NODES[id], x));
 
-if (typeof module !== 'undefined') module.exports = { FD_FIT, FD_COVER, FD_AIM, FD_SHOW };
+if (typeof module !== 'undefined') module.exports = { FD_FIT, FD_COVER, FD_AIM, FD_SHOW, FD_KEY };

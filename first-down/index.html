@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fd.css?v=20261222c">
+<link rel="stylesheet" href="fd.css?v=20261223a">
 <script>
   try { var t = localStorage.getItem('mfhfb:theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
@@ -56,7 +56,9 @@
             <button type="button" data-speed="1" class="on" title="Normale Geschwindigkeit">1×</button>
           </div>
           <button class="fd-btn fd-toggle on" type="button" id="linesBtn" title="Laufwege ein-/ausblenden">Linien</button>
+          <button class="fd-tap" type="button" id="tapBtn" title="Tippe einen Spieler im Feld an: Was ist sein Job?">👆 Spieler antippen</button>
         </div>
+        <div class="fd-who" id="who" hidden></div>
         <div class="fd-vs" id="vs" hidden></div>
         <div class="fd-caption" id="caption" aria-live="polite"></div>
       </div>
@@ -114,12 +116,13 @@
 <div class="fd-tip" id="tip" role="tooltip" hidden></div>
 <div class="fd-toast" id="toast" hidden></div>
 
-<script src="theme.js?v=20261222c"></script>
-<script src="tree.js?v=20261222c"></script>
-<script src="playbook.js?v=20261222c"></script>
-<script src="sim.js?v=20261222c"></script>
-<script src="model.js?v=20261222c"></script>
-<script src="lernen.js?v=20261222c"></script>
-<script src="app.js?v=20261222c"></script>
+<script src="theme.js?v=20261223a"></script>
+<script src="tree.js?v=20261223a"></script>
+<script src="playbook.js?v=20261223a"></script>
+<script src="sim.js?v=20261223a"></script>
+<script src="model.js?v=20261223a"></script>
+<script src="lernen.js?v=20261223a"></script>
+<script src="jobs.js?v=20261223a"></script>
+<script src="app.js?v=20261223a"></script>
 </body>
 </html>

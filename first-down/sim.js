@@ -203,7 +203,7 @@
       } else if (dKey === 'c3') {
         const s3 = nickel ? -ns : ss;
         F.SS = [MID + s3 * 8 + J(0.6), 7.5, 'S'];
-        Object.assign(Z, { CB1: [8, 17], CB2: [45.3, 17], FS: [MID + either(-6, 6), 18.5], SS: [MID + s3 * either(18.5, 12), 6] });
+        Object.assign(Z, { CB1: [8, 17], CB2: [45.3, 17], FS: [MID + (r ? either(-6, 6) : 0), 18.5], SS: [MID + s3 * either(18.5, 12), 6] });
         if (nickel) Object.assign(Z, { NB: [MID + ns * either(18.5, 12), 6], LB1: [21.6, either(7.5, 10.5)], LB2: [31.7, either(7.5, 10.5)] }); else Object.assign(Z, { [s3 > 0 ? 'LB1' : 'LB3']: [MID - s3 * 14, 6], LB2: [MID - s3 * 4.5, 7.5], [s3 > 0 ? 'LB3' : 'LB1']: [MID + s3 * 5, 7.5] });
       } else if (dKey === 'c4') {
         Object.assign(Z, { CB1: [7.5, 15.5], CB2: [45.8, 15.5], FS: [20, 14.5], SS: [33.3, 14.5] });
@@ -211,7 +211,7 @@
       } else { // Fire Zone: 5 Rusher, ein Defensive End lässt sich fallen, dahinter 3 tief, 3 kurz
         const f = nickel ? ns : 1; // Seite, von der der Druck kommt
         F.SS = [MID + f * 8 + J(0.6), 7.5, 'S']; // der Strong Safety ersetzt den Blitzer: genau dort wartet er auf den schnellen Slant
-        Object.assign(Z, { CB1: [8, 17], CB2: [45.3, 17], FS: [MID + either(-6, 6), 18], SS: [MID + f * 11, 6.5] }, nickel ? { [lbO]: [MID - f * 11, 6.5] } : { LB2: [MID + 1, 7] });
+        Object.assign(Z, { CB1: [8, 17], CB2: [45.3, 17], FS: [MID + (r ? either(-6, 6) : 0), 18], SS: [MID + f * 11, 6.5] }, nickel ? { [lbO]: [MID - f * 11, 6.5] } : { LB2: [MID + 1, 7] });
         specs[drop] = zone(MID - f * (nickel ? 2 : 9), 6);
       }
       Object.keys(Z).forEach(id => { if (Z[id] && F[id] && !specs[id]) specs[id] = zone(Z[id][0], Z[id][1]); });
@@ -236,8 +236,9 @@
   // Sekunden, die ein Linebacker nach dem Run-Fake braucht, bis er merkt: Es ist ein Pass
   const BITE = { box: 0.8, c3: 0.45, man: 0.2, press: 0.25, c2: 0.1, c4: 0.15, fire: 0.1 };
   const VMAX = { DE: 4.8, DT: 4.2, LB: 5.9, CB: 7.1, NB: 7.0, S: 7.0 };
-  function setup(oKey, dKey, seed) {
-    const O = OPLAYS[oKey], dg = diagOf(oKey), offF = FD_OFF[dg.off];
+  // mod: nur für den Lernbereich (Key-Verteidiger). def(pk) ändert Aufgaben der Defense, paths Laufwege der Offense
+  function setup(oKey, dKey, seed, mod) {
+    const O = OPLAYS[oKey], dg = mod && mod.paths ? Object.assign({}, diagOf(oKey), { paths: Object.assign({}, diagOf(oKey).paths, mod.paths) }) : diagOf(oKey), offF = FD_OFF[dg.off];
     const r = seed != null ? mulberry(seed) : null, isMan = MANS.indexOf(dKey) >= 0;
     const isFake = (dg.ball || []).some(b => b[0] === 'fake'), pk = defense(dKey, offF, r, isFake), defF = pk.F;
     if (r) {
@@ -252,6 +253,7 @@
       if (cands.length) next();
       if (cands.length && r() < (oKey === 'mesh' || (dKey === 'box' && deepShot) ? 1 : dKey === 'press' && deepShot ? 0.9 : dKey === 'c0' || dKey === 'blitz' ? 0.5 : 0.18)) next();
     }
+    if (mod && mod.def) mod.def(pk);
     const A = [], byId = {};
     Object.keys(offF).forEach(id => {
       const [x, d, lab] = offF[id], spec = dg.paths && dg.paths[id];
@@ -357,8 +359,8 @@
   }
   // Wer hängt im Moment t schon an einem Blocker der Line?
   const heldAt = (S, t) => { const ol = S.A.filter(a => isBlocker(a, S.dg) && Math.abs(a.tr.last[0] - a.start[0]) <= 4).map(a => S.sPos(a, t)); return a => { const q = S.defPre(a, t); return ol.some(o => Math.abs(q[0] - o[0]) < 1.3 && q[1] < o[1] + 0.9 && q[1] > o[1] - 3); }; };
-  function readOptions(oKey, dKey, seed) {
-    const S = setup(oKey, dKey, seed);
+  function readOptions(oKey, dKey, seed, mod) {
+    const S = setup(oKey, dKey, seed, mod);
     const { O, dg, A, byId, sPos, defPre, hand, pass } = S;
     const defs = A.filter(a => a.side === 'def');
     const rusher = a => a.spec && a.spec.path && a.spec.path.length && (a.start[1] + a.spec.path[a.spec.path.length - 1][1]) < 0;
@@ -412,7 +414,7 @@
 
   function buildSim(oKey, dKey, dec, yl, opts) {
     opts = opts || {};
-    const S = setup(oKey, dKey, opts.seed), { O, dg, A, byId, sPos, defPre, pk, hand, pass } = S;
+    const S = setup(oKey, dKey, opts.seed, opts.mod), { O, dg, A, byId, sPos, defPre, pk, hand, pass } = S;
     // Geplante Wege der Angreifer (ohne Line und QB) für die Routen-Anzeige
     const routes = [], fake = (dg.ball || []).some(b => b[0] === 'fake');
     A.forEach(a => {
@@ -607,8 +609,9 @@
       frames.push({ t, P, ball: b });
       prev = P;
     }
-    const actors = A.map(a => ({ id: a.id, side: a.side, lab: a.lab }));
+    const actors = A.map(a => ({ id: a.id, side: a.side, lab: a.lab, spec: a.side === 'def' ? a.spec : null })); // spec: Aufgabe des Verteidigers
     R.tDec = O.kind === 'run' ? (hand ? hand[2] : 0.7) : (pass ? pass.t : 0);
+    R.tCatch = tf; R.target = O.kind === 'pass' && dec.type !== 'sack' ? opts.target || pass.to : null; R.leads = manOf;
     return Object.assign(R, { frames, actors, dt, end: frames[frames.length - 1].t, ballHolderEnd: frames[frames.length - 1].ball.held });
   }
   function chase(from, to, sp, stopAt, dt) {
@@ -1323,6 +1326,6 @@
     return Object.assign({}, s, { frames: [s.frames[0]], routes: null, play: null });
   }
 
-  // defense, diagOf, freeY: auch für die Skizzen im Lernbereich (app.js)
-  window.FDSIM = { OPLAYS, DCALLS, buildSim, staticSim, readOptions, defense, diagOf, freeY, PixelView, TopView, EgoView, extendModel, formOf, FORM_TXT, baseOf, PB };
+  // defense, diagOf, routeName, freeY: auch für die Skizzen im Lernbereich (app.js)
+  window.FDSIM = { OPLAYS, DCALLS, buildSim, staticSim, readOptions, defense, diagOf, routeName, freeY, PixelView, TopView, EgoView, extendModel, formOf, FORM_TXT, baseOf, PB };
 })();
