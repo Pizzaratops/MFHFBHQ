@@ -285,7 +285,7 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">📐 Team-Schnitt</h1>
-        <div class="page-sub explain">Ø Dynasty-Rang des Kaders (ohne K/DST, niedriger = besser) und Kaderwert (Summe der KTC/Dynasty-Daddy-Werte)</div>
+        <div class="page-sub explain">Ø Dynasty-Rang des Kaders (ohne K/DST, niedriger = besser) und Kaderwert (Summe der Trade-Werte, siehe Trade Analyzer)</div>
       </div>
       <div class="controls"><div class="seg" role="group">
         <button type="button" class="seg-btn${sortBy === 'rank' ? ' active' : ''}" data-sort="rank">Nach Ø Rang</button>

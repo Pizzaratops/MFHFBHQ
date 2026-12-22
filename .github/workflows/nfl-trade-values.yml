@@ -1,8 +1,9 @@
-name: NFL Trade Values (KTC + Dynasty Daddy)
+name: NFL Trade Values (Quellen-Mix)
 
 # Wöchentlicher Sync der Trade-Werte für den Trade Analyzer / die Trade
 # History beider Football-Ligen (BWP, DOPE) nach sports/nfl/data/trade-values.js.
-# Quellen: KeepTradeCut (1QB) + Dynasty Daddy (API, market 3) — keine Secrets.
+# Quellen: Dynasty Daddy (bündelt KTC, DynastyProcess, Draft Sharks, FantasyPros und eigene
+# Werte), FantasyCalc, RosterAudit — keine Secrets. Methode im Kopf des Skripts.
 # Dienstag früh nach Monday Night Football + manuell startbar.
 
 on:
@@ -43,7 +44,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add sports/nfl/data/trade-values.js
           if git diff --cached --quiet; then echo "Keine Änderung."; exit 0; fi
-          git commit -m "chore: NFL Trade Values (KTC + Dynasty Daddy)"
+          git commit -m "chore: NFL Trade Values (Quellen-Mix)"
           for i in 1 2 3; do git push && exit 0; git fetch origin "${GITHUB_REF_NAME}"; git rebase -X theirs "origin/${GITHUB_REF_NAME}" || git rebase --abort; done
           exit 1
 

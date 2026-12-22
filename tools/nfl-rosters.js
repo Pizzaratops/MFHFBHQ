@@ -161,7 +161,7 @@
         <h2 class="group-title">${g.label} <span>${g.rows.length}</span></h2>
         <div class="table-wrap">
           <table class="table roster">
-            <thead><tr><th class="pos-col">Pos</th><th>Spieler</th>${val ? '<th class="num val-col" title="Dynasty-Wert (Schnitt KeepTradeCut + Dynasty Daddy)">Wert</th>' : ''}<th class="nfl-col">NFL</th>${data.MATCHUP_ADVANTAGE ? `<th class="ma-col" title="Gegner-Rang bei zugelassenen Fantasy-Punkten an diese Position (Details: NFL → Matchup Advantage)">Matchup W${MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)}</th>` : ''}<th>Status</th></tr></thead>
+            <thead><tr><th class="pos-col">Pos</th><th>Spieler</th>${val ? '<th class="num val-col" title="Dynasty-Wert (Quellen-Mix, siehe Trade Analyzer)">Wert</th>' : ''}<th class="nfl-col">NFL</th>${data.MATCHUP_ADVANTAGE ? `<th class="ma-col" title="Gegner-Rang bei zugelassenen Fantasy-Punkten an diese Position (Details: NFL → Matchup Advantage)">Matchup W${MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)}</th>` : ''}<th>Status</th></tr></thead>
             <tbody>${g.rows.map(p => `<tr>
               <td class="pos-col"><span class="pos pos-${e(String(p.pos).replace(/[^A-Z]/gi, ''))}">${e(p.pos)}</span></td>
               <td class="strong">${e(p.name)}${p.nfl ? `<div class="ma-inline"><small class="muted">${e(p.nfl)}</small>${data.MATCHUP_ADVANTAGE ? ' ' + MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, p.nfl, MFHFB.nfl.ma.upcomingWeek(data.MATCHUP_ADVANTAGE)) : ''}</div>` : ''}</td>
