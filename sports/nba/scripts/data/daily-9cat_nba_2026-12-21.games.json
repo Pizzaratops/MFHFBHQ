@@ -5294,9 +5294,9 @@
     },
     {
       "id": "401910167",
-      "line": "Indiana Pacers @ Los Angeles Lakers (2:50 - 2nd)",
+      "line": "Indiana Pacers @ Los Angeles Lakers (8:49 - 4th)",
       "completed": false,
-      "statusText": "2:50 - 2nd",
+      "statusText": "8:49 - 4th",
       "away": {
         "abbr": "IND",
         "name": "Indiana Pacers",
@@ -5312,9 +5312,9 @@
     },
     {
       "id": "401910168",
-      "line": "Denver Nuggets @ LA Clippers (1:36 - 1st)",
+      "line": "Denver Nuggets @ LA Clippers (5:29 - 3rd)",
       "completed": false,
-      "statusText": "1:36 - 1st",
+      "statusText": "5:29 - 3rd",
       "away": {
         "abbr": "DEN",
         "name": "Denver Nuggets",

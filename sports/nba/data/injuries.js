@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T03:01:19.036Z",
+  "updated": "2026-12-22T05:01:15.597Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Out","OUT","2026-12-23","Face",0,"2026-12-21"],
@@ -53,7 +53,7 @@ const NBA_INJURIES = {
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
-    "Jaylen Wells": ["MEM","Day-To-Day","GTD","2026-12-21","Neck",0,"2026-12-22"],
+    "Jaylen Wells": ["MEM","Out","OUT","2026-12-23","Neck",0,"2026-12-22"],
     "Jaylin Williams": ["OKC","Day-To-Day","GTD","2026-12-22","Back",0,"2026-12-21"],
     "Jett Howard": ["DAL","Out","OUT","2026-12-23","Knee",0,"2026-12-22"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],

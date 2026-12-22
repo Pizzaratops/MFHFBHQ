@@ -9371,7 +9371,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-21": {
-      games: ["Philadelphia 76ers 96 @ Charlotte Hornets 107 (Final)","New York Knicks 100 @ Cleveland Cavaliers 107 (Final)","Sacramento Kings 103 @ Orlando Magic 136 (Final)","Portland Trail Blazers 95 @ Brooklyn Nets 112 (Final)","Chicago Bulls 122 @ Miami Heat 128 (Final)","Phoenix Suns 119 @ Minnesota Timberwolves 113 (Final)","Memphis Grizzlies 102 @ New Orleans Pelicans 90 (Final)","Milwaukee Bucks 103 @ San Antonio Spurs 118 (Final)","Indiana Pacers @ Los Angeles Lakers (2:50 - 2nd)","Denver Nuggets @ LA Clippers (1:36 - 1st)"],
+      games: ["Philadelphia 76ers 96 @ Charlotte Hornets 107 (Final)","New York Knicks 100 @ Cleveland Cavaliers 107 (Final)","Sacramento Kings 103 @ Orlando Magic 136 (Final)","Portland Trail Blazers 95 @ Brooklyn Nets 112 (Final)","Chicago Bulls 122 @ Miami Heat 128 (Final)","Phoenix Suns 119 @ Minnesota Timberwolves 113 (Final)","Memphis Grizzlies 102 @ New Orleans Pelicans 90 (Final)","Milwaukee Bucks 103 @ San Antonio Spurs 118 (Final)","Indiana Pacers @ Los Angeles Lakers (8:49 - 4th)","Denver Nuggets @ LA Clippers (5:29 - 3rd)"],
       leagueAvg: { fg: 44.8, ft: 74.6 },
       players: [
         { rank: 1, name: "LaMelo Ball", team: "MIN", min: 35, pts: 39, reb: 4, ast: 7, stl: 1, blk: 1, to: 1, tpm: 6, fgPct: 55.2, ftPct: 50, composite: 11.41, zScores: { pts: 3.635, reb: -0.029, ast: 1.893, stl: 0.214, blk: 0.765, tpm: 3.19, fgImpact: 2.08, ftImpact: -0.57, to: 0.23 } },

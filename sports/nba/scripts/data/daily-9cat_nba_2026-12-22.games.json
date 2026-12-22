@@ -1,0 +1,60 @@
+{
+  "league": "nba",
+  "date": "2026-12-22",
+  "games": [
+    {
+      "id": "401910169",
+      "line": "Toronto Raptors @ Washington Wizards (12/22 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/22 - 7:00 PM EST",
+      "away": {
+        "abbr": "TOR",
+        "name": "Toronto Raptors",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910170",
+      "line": "Detroit Pistons @ Oklahoma City Thunder (12/22 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/22 - 8:00 PM EST",
+      "away": {
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910171",
+      "line": "Dallas Mavericks @ Golden State Warriors (12/22 - 10:30 PM EST)",
+      "completed": false,
+      "statusText": "12/22 - 10:30 PM EST",
+      "away": {
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GS",
+        "name": "Golden State Warriors",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
