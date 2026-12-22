@@ -287,6 +287,9 @@
     man: { title: 'Cornerbacks eng am Mann', desc: 'Die Verteidiger stehen direkt vor ihren Receivern, ein Safety tief.', tip: 'Man Coverage: Jeder Receiver muss sein Duell gewinnen. Schnelle Routen oder ein Lauf helfen.' },
     blitz: { title: 'Linebacker an der Line', desc: 'Linebacker und Nickelback stehen ganz vorne: Ein Blitz droht.', tip: 'Gleich kommen viele auf den QB. Der Ball muss schnell weg, ein Screen lässt sie ins Leere laufen.' },
   };
+  // Looks der neuen Calls (Cover 3/4, Press, Cover 0, Fire Zone) kommen aus playbook.js.
+  // Ohne diese Zeile stürzte die Anzeige ab, sobald die Defense einen davon zeigte (Fix 22.12.2026).
+  if (PB) Object.keys(PB.looks).forEach(d => { LOOKS[d] = LOOKS[d] || PB.looks[d]; });
   function formationLook(o, st) {
     const fm = formOf(o), i21 = fm === 'i21' || fm === 'h13';
     const s = situation(st);
