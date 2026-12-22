@@ -47,6 +47,7 @@ const klick=()=>{for(let n=0;n<6;n++){
   if($('nameBox').classList.contains('on')){$('nameIn').value='Test';$('nameForm').requestSubmit();return}
   if(K.siegelZu){window.__log.push('KARTE: '+$('ksName').textContent+' / '+$('ksText').textContent);K.siegelZu();return}
   if($('teamOv').classList.contains('on')){const q=[...document.querySelectorAll('#teamList button:not(:disabled)')];(q[0]||document.body).click();return}
+  if(K.menue&&b.mode!=='battle')console.error('Kampfmenü außerhalb eines Kampfes: '+K.menue.liste.map(x=>x.t).join('|'));
   if(K.menue){const L=K.menue.liste.filter(x=>!x.aus&&!x.leise&&!x.zurueck),l=L[opt.zufall?Math.floor(r()*L.length):0]||K.menue.liste.find(x=>!x.aus);window.__log.push('['+K.menue.liste.map(x=>x.t).join('|')+'] '+l.t);K.menue.nimm(l);return}
   if($('ch').classList.contains('on')||b.dlg){const t=b.dlg?b.dlg.full:$('tbText').textContent;if(t!==last){last=t;window.__log.push(($('tbName').hidden?'':$('tbName').textContent+': ')+t)}key('Enter')}
 }};window.__auto=setInterval(klick,opt.ms||12)}

@@ -788,6 +788,8 @@ const MAPS={
     mkEnt({id:'svarga',x:9,y:9,look:'varga',dir:'up',talk:async()=>{await say('Sol Varga','...')}}),
     mkEnt({id:'ines',x:15,y:11,look:'frau',dir:'down',talk:()=>inesTalk()}),
     mkEnt({id:'skind',x:17,y:12,look:'kind',dir:'up',talk:async()=>{await say('Kind','Mein Ballmon schläft nur noch. Früher hat es den ganzen Tag Bälle gejagt.');await say('Kind','Mama sagt, wenn die Sandcats wieder gewinnen, kommt der Regen zurück. Stimmt das?')}}),
+    mkEnt({id:'skj',x:14,y:12,look:'junge',dir:'right',talk:()=>kinderTalk()}),
+    mkEnt({id:'skm',x:19,y:12,look:'kind',dir:'left',talk:()=>kinderTalk()}),
     mkEnt({id:'sopa',x:6,y:8,look:'opa',dir:'right',talk:async()=>{await say('Alter Mann','Der kleine Sol hat früher hier am Brunnen gespielt. Hat Bälle gegen die Wand geworfen, bis es dunkel war.');await say('Alter Mann','Jetzt kommt er nur noch nachts. Und redet mit niemandem.')}}),
     mkEnt({id:'soma',x:12,y:5,look:'oma',dir:'down',talk:async()=>{await say('Alte Frau','Zwei Jahre ohne Regen. Und das Grundwasser gehört jetzt Meridian. Auf dem Papier.');await say('Alte Frau','Der nette Kapitän aus Portus bringt uns Fässer. Sonst wären wir längst weg.')}})]},
   route5:{w:R5W,h:R5H,g:R5,solid:'RTh|wBSynkpzvo',cv:renderMap(R5,R5W,R5H,[]),ents:[
@@ -1332,7 +1334,7 @@ const fanfare=(win)=>{if(!ac)return;const t=ac.currentTime+.05;mus.gain.cancelSc
 const sfxTrain=()=>{if(ac){const t=ac.currentTime;tone(t,79,.5,'square',.04,sfx);tone(t,83,.5,'square',.04,sfx);tone(t+.55,79,.8,'square',.04,sfx);tone(t+.55,83,.8,'square',.04,sfx)}};
 document.addEventListener('visibilitychange',()=>{if(ac){if(document.hidden)ac.suspend();else ac.resume()}});
 $('teamBtn').addEventListener('click',()=>press('t'));
-const tempoBtn=$('tempoBtn');const showTempo=()=>tempoBtn.textContent='Kampf: '+(K30.tempo<1?'schnell':'normal');tempoBtn.addEventListener('click',()=>{K30.tempo=K30.tempo<1?1:.6;try{localStorage.setItem('bm-tempo',K30.tempo<1?'1':'0')}catch(e){}showTempo()});
+const tempoBtn=$('tempoBtn');const showTempo=()=>tempoBtn.textContent='Kampf: '+(K30.tempo<1?'schnell':'normal');tempoBtn.addEventListener('click',()=>{K30.tempo=K30.tempo<1?1:.6;try{localStorage.setItem('mfhfb:ballmon:tempo',K30.tempo<1?'1':'0')}catch(e){}showTempo()});
 const fsBtn=$('fsBtn'),fsWrap=document.querySelector('.wrap');
 function setFs(on){document.body.classList.toggle('fs',on);fsBtn.textContent=on?'Vollbild aus (F)':'Vollbild (F)';setTimeout(()=>window.dispatchEvent(new Event('resize')),60)}
 function toggleFs(){const on=!document.body.classList.contains('fs');
@@ -1940,6 +1942,8 @@ const KULISSE={
   keller:(c,t)=>{p(c,'#1c1826',0,0,240,46);for(let i=0;i<8;i++){p(c,'#2c2638',i*32,0,3,46);p(c,'#38304a',i*32+3,0,1,46)}for(let y=22;y<46;y+=8)p(c,'#262032',0,y,240,1);const f=.5+.5*Math.sin(t*2);p(c,'rgba(220,60,60,'+(.3+.4*f).toFixed(2)+')',116,24,8,3)},
   traum:(c,t)=>{p(c,'#2a1a44',0,0,240,46);for(let i=0;i<260;i++){const h=hash(i,7,3);p(c,['#f8d040','#fff4b0','#e8742a','#f8f8f0','#c048f0','#e8b828'][h%6],h%240,20+(h>>8)%24,2,2)}for(let k=0;k<3;k++){const f=(t*.6+k*.37)%1,s=Math.floor(t*.6+k*.37),cx=20+hash(k,s,1)%200,cy=24+hash(k,s,2)%12,r=f*12;for(let a=0;a<10;a++){const n=a/10*TAU;if(f<.9)p(c,['#f8d040','#c048f0','#58d0f8'][k],cx+Math.cos(n)*r,cy+Math.sin(n)*r)}}}};
 KULISSE.flutlicht=KULISSE.refs;
+/* Siccum: Lehmhäuser unter blassem Himmel, der Brunnen am Rand */
+KULISSE.trocken=(c,t)=>{['#e8c890','#eed4a0','#f2deb0','#f6e6c0','#f8ecd0'].forEach((q,i)=>p(c,q,0,i*9,240,10));p(c,'#fff8e0',186,13,16,14);p(c,'#fff8e0',184,15,20,10);oval(c,50,46,70,11,'#d0b080');oval(c,186,46,78,14,'#c4a272');for(const[x,w,h]of[[10,24,14],[84,20,12],[150,26,15]]){p(c,'#8a6a44',x-1,45-h,w+2,h+1);p(c,'#dcc49c',x,46-h,w,h);p(c,'#c4a878',x,46-h,w,2);p(c,'#6a4a30',x+w/2-2,38,5,8);p(c,'#8a6a44',x+3,40,3,3)}for(const x of[60,214]){p(c,'#5a3e28',x,34,2,12);p(c,'#5a3e28',x-3,36,4,1);p(c,'#5a3e28',x+2,33,4,1);p(c,'#5a3e28',x-3,33,1,4)}for(let i=0;i<8;i++)p(c,'rgba(255,248,224,.35)',(i*33+Math.floor(t*10))%240,43+Math.sin(t*2+i)*1.5,10,1)};
 /* ---- Boden ---- */
 const HALME=Array.from({length:120},(_,i)=>({u:hash(i,1,5)%900/10-14,x:hash(i,2,5)%W,f:hash(i,3,5)%3}));
 function boden(c,t){
@@ -2100,7 +2104,7 @@ function tusch(art){if(!ac||muted||ac.state!=='running')return;const t=ac.curren
   if(song){mus.gain.cancelScheduledValues(t);mus.gain.setTargetAtTime(.06,t,.05);mus.gain.setTargetAtTime(musLevel(),t+x*.125+.4,.3)}}
 
 /* ---------- Kampf v30: Zeit ----------  Im Test auf 0, dann läuft alles sofort durch */
-let TEMPO=1,schnell=null;try{if(localStorage.getItem('bm-tempo')==='1')TEMPO=.6}catch(e){}
+let TEMPO=1,schnell=null;try{if(localStorage.getItem('mfhfb:ballmon:tempo')==='1')TEMPO=.6}catch(e){}
 const warte=ms=>TEMPO?new Promise(r=>setTimeout(r,ms*TEMPO)):Promise.resolve();
 /* wie warte, aber Tippen oder A kürzt ab */
 const lies=ms=>TEMPO?new Promise(r=>{const t=setTimeout(fertig,ms*TEMPO);function fertig(){clearTimeout(t);if(schnell===fertig)schnell=null;r()}schnell=fertig}):Promise.resolve();
@@ -2241,7 +2245,7 @@ function knoepfe(liste,klasse,leiste){return new Promise(r=>{leer();const m={r};
   if(leiste&&leiste.length){kLeiste.hidden=false;kLeiste.style.setProperty('--n',leiste.length);kLeiste.className='bui'+(leiste.length>3?' eng':'');leiste.forEach(l=>kLeiste.append(knopf(l,nimm)));screenEl.classList.add('mitleiste')}
   screenEl.classList.add('wahl');m.bs=[...kMenue.children,...kLeiste.children];m.i=-1;if(tastatur){const j=m.liste.findIndex((l,i)=>!l.aus&&(l.vor||l.tipp));waehleAn(m,j>=0?j:m.liste.findIndex(l=>!l.aus))}})}
 function waehleAn(m,i){m.i=i;m.bs.forEach((b,j)=>b.classList.toggle('sel',j===i))}
-async function frag(name,text,opts){leer();if(TEMPO){tb.classList.add('on');tbName.textContent=name;tbName.hidden=!name;tbArrow.hidden=true;tbText.textContent=fmt(text)}const l=await knoepfe(opts.map((t,i)=>({t,i,kl:'zeile'})),'liste');leer();return l.i}
+async function frag(name,text,opts){if(mode!=='battle'){await say(name,text);return choose(opts)}leer();if(TEMPO){tb.classList.add('on');tbName.textContent=name;tbName.hidden=!name;tbArrow.hidden=true;tbText.textContent=fmt(text)}const l=await knoepfe(opts.map((t,i)=>({t,i,kl:'zeile'})),'liste');leer();return l.i}
 /* Tasten und Steuerkreuz. Gibt true zurück, wenn der Kampf sie verbraucht hat */
 function taste(k){
   if(mode!=='battle')return false;tastatur=true;
@@ -2482,7 +2486,7 @@ const GIMMICK={
   flutlicht:()=>'Die Schiris wissen, dass du ihr Wettbuch kennst. Heute pfeifen sie fair.',
   hitze:T=>`Hitze: Die Puste schwindet. ${kurz(T)} treibt ihr Team von Anfang an, das hält keiner vier Viertel durch.`};
 const SZENE={mia:['wiese','wiese'],udo:['wiese','wiese'],hilde:['rasen','korn'],kade:['berg','luft'],moench:['berg','luft'],sora:['berg','luft'],aufseher:['schlacke','luft'],jana:['strand','strand'],pit:['strand','strand'],marlo:['rasen','wind'],ole:['schlacke','werk'],rita:['schlacke','werk'],bruno:['halle','laerm'],mats:['schnee','piste'],liv:['schnee','piste'],mags:['eisfeld','eis'],lou:['nacht','neon'],nina:['nacht','neon'],rocco:['nacht','neon'],vince:['nacht','refs'],guard:['keller','keller'],thorne:['keller','keller'],hank:['wueste','duenen'],karim:['wueste','duenen'],zahra:['oelfeld','hitze']};
-const WILD={route:['wiese','wiese'],route2:['berg','luft'],route3:['strand','strand'],route4:['schlacke','werk'],route5:['schnee','piste'],route6:['nacht','neon'],route7:['wueste','duenen'],town:['wiese','wiese'],siccum:['wueste','dorf']};
+const WILD={route:['wiese','wiese'],route2:['berg','luft'],route3:['strand','strand'],route4:['schlacke','werk'],route5:['schnee','piste'],route6:['nacht','neon'],route7:['wueste','duenen'],town:['wiese','wiese'],siccum:['wueste','trocken']};
 /* Jubel je Stufe: erst alle, dann nur noch wer punktet, dann keiner mehr */
 const jubelArt=()=>G.dunkel?'team':['alle','team','team','team','nicken','nicken','show','japsen','japsen'][G.stufe];
 const OVI_ORT=[null,{x:227,y:69},{x:229,y:66,gr:.9}];for(let i=3;i<9;i++)OVI_ORT.push({stange:1,hinten:1});
@@ -2612,6 +2616,19 @@ async function wiesenTrainer(T){
   await runde0({});await hinlegen();gibZurueck(G.me);if(G.me.mons[0].mon.hp<1)G.me.mons[0].mon.hp=1;
   G.me.mons[0].mon.bind=Math.min(100,(G.me.mons[0].mon.bind||50)+3);await erfahrung([G.me.mons[0].mon],T.team.reduce((s,[,l])=>s+l*14,0));for(const k of['me','foe'])await aufstehen(k);
   await raus_();return 1}
+/* Siccum: Die Kinder dort spielen es noch. Ohne Ball, ohne Linien, ohne Ergebnis */
+async function kinderSpiel(){
+  const lead=firstHealthy();if(!lead)return false;await rein_('wiese');TR={opp:'Kinder',tr:null};
+  G=neuesSpiel({stufe:0,me:seiteAus([lead],2),foe:seiteAus([{sid:sidOf('Sandsplitter'),lvl:Math.max(5,lead.lvl-1),hp:null}],2)});G.me.zf*=.7;G.foe.zf*=1.2;B.stufe=0;[B.thema,B.kulisse]=WILD.siccum;B.gaeste=[[sidOf('Schotterkatz'),127,.4],[sidOf('Dünenschere'),216,1.3]];setzSeite('me',G.me);setzSeite('foe',G.foe);stelle();B.richtung=0;
+  await fade(0);await kommt('foe',`${B.foe.name} wartet schon. Es wackelt vor Freude!`);kl('kicher',B.foe.sid);await lies(500);await kommt('me',`Los, ${B.me.name}!`);kasten2(G);zeigeKaesten(true);await oviRein(F.kinder?null:'Hier zieht keiner Linien. Wer mich hat, rennt ans andere Ende!');
+  await runde0({});await hinlegen();gibZurueck(G.me);const M=G.me.mons[0].mon;if(M.hp<1)M.hp=1;M.bind=Math.min(100,(M.bind||50)+(F.kinder?1:5));for(const k of['me','foe'])await aufstehen(k);await raus_();return M}
+/* Purzelbaum statt Finte: weniger Yards, aber das Ballmon holt dabei Luft */
+async function purzelTausch(m){
+  const nm=STARTERS[m.sid].name,r=raenge(m),nach=rangNachLevel(m.lvl).P;
+  if(r.P>0){await say('',`Purzelbaum bringt weniger Yards als ${RANG.P[r.P][0]}. Aber ${nm} holt dabei Luft.`);const a=await frag('',`Soll ${nm} wieder Purzelbaum machen? Dafür vergisst es ${RANG.P[r.P][0]}.`,['Ja, Purzelbaum!',`${RANG.P[r.P][0]} behalten`]);
+    if(a===0){m.mv=Object.assign({},r,{P:0,nein:(r.nein||'')+'P1 P2 '});await say('',`1, 2 und ... plumps! ${nm} macht einen Purzelbaum. Und gleich noch einen.`);return true}return false}
+  if(nach>0){const a=await frag('',`${nm} kann Purzelbaum. Soll es lieber wieder ${RANG.P[nach][0]} spielen?`,['Purzelbaum behalten',`Zurück zu ${RANG.P[nach][0]}`]);if(a===1){m.mv=Object.assign({},r,{P:nach,nein:''});await say('',`${nm} spielt wieder ${RANG.P[nach][0]}.`)}}
+  return false}
 /* Wilde Ballmons kennen nur das kleine Spiel. Mitkommen wollen sie, wenn es Spaß gemacht hat */
 const fangP=()=>{const cr=STARTERS[G.foe.mons[0].sid].cr||.4;return klemm(cr*.4+G.spass/100*.62+(1-puste(G.foe)/100)*.14,.05,.95)};
 async function wild(w){
@@ -2711,7 +2728,7 @@ async function vonOben(st,e){
 async function kickVonOben(st,ok){BT=st;try{await kickCam(ok)}finally{BT=null;screenEl.classList.remove('fcam')}}
 
 const kampf=T=>T.st===0?wiesenTrainer(T):liga(T);
-return{kampf,wild,kadeSpiel,traumSpiel,male,taste,nachSiegel,playbook,siegelKarte,LEHRE,SZENE,REGELN,B,ALLE,
+return{kampf,wild,kinderSpiel,purzelTausch,kadeSpiel,traumSpiel,male,taste,nachSiegel,playbook,siegelKarte,LEHRE,SZENE,REGELN,B,ALLE,
   hochkant:()=>hochkant.matches,steht:m=>!!G&&G.me.mons.some(q=>q.mon===m),tippen(){if(nadelStopp){nadelStopp();return true}if(schnell){const f=schnell;schnell=null;f();return true}return false},
   get siegelZu(){return siegelZu},get G(){return G},get menue(){return menue},get nadel(){return nadelStopp},set tempo(v){TEMPO=v},get tempo(){return TEMPO},set auto(f){autoWahl=f},get auto(){return autoWahl},set saat(v){saat=v},
   regeln:{plan,spiele,zuege,sicher,mutig,LOSES,BEATS,DREI,quote,empfehlung,kickChance,kannWerfen,kannDecken,hatForm,bisLinie,bisEnde,letzteChance,puste},hildeVor,raenge,zugName:(k,n)=>RANG[k][n][0],naechster:m=>{const g=raenge(m),x=LERNT.find(([k,n])=>g[k]<n);return x&&x[2]>m.lvl?x[2]:m.lvl<25?25:m.lvl<40?40:0},lernbar,lerne,entwickle,erfahrung,seiteAus,setzSeite,zeigeZug,sagAn(k){tastatur=k}}
@@ -2869,6 +2886,17 @@ async function brunoTalk(){F.tr=F.tr||{};
   else{F.rec=[(F.rec||[0,0])[0]||0,((F.rec||[0,0])[1]||0)+1];await say('Bruno Kessler','Kopf hoch. Die Line wird besser, wenn sie zusammen verliert.');healAll();await say('','Bruno bringt dein Team ins Reha-Center. Alle sind wieder fit.')}
   save()}
 
+async function kinderTalk(){
+  if(!F.siccum){await say('Junge','Pst. Der alte Trainer steht am Brunnen. Der redet mit sich selbst.');return}
+  if(!F.kinder){await say('Junge','Willst du mitspielen? Wir haben keinen Ball. Wir nehmen den Stein da.');await say('Ovi','Einen STEIN?! ... Nehmt mich.');
+    await say('Mädchen','Der kann reden! Also: Wer dich hat, rennt ans andere Ende.');await say('Ovi','... Wer hat euch das beigebracht?');await say('Mädchen','Keiner. Das weiß man doch.')}
+  else await say('Junge','Nochmal?');
+  if(await choose(['Mitspielen','Heute nicht'])!==0){await say('Junge','Wir sind eh immer hier.');return}
+  const m=await K30.kinderSpiel();if(!m){await say('Mädchen','Deine sind ja alle müde. Frag die Frau mit den kalten Händen.');return}
+  const s=STARTERS[m.sid].name,r=K30.raenge(m);
+  if(!F.kinder){F.kinder=1;await say('Junge','Das war gut! Nochmal?');await say('','Keiner fragt, wer gewonnen hat. '+s+' liegt im Staub und kichert.');
+    if(r.P>0){await say('Mädchen','Du? Deiner macht ja gar keinen Purzelbaum.');await say('Ovi','Hat er mal. Früher.')}else await say('Mädchen','Deiner kann den Purzelbaum noch! Die aus der Stadt können den alle nicht mehr.')}
+  await K30.purzelTausch(m);save()}
 async function siccumScene(){F.siccum=1;const V=ent('svarga');
   await say('Ovi','... Hier ist es so still. Nicht mal Grillen.');
   hideTB();for(let i=0;i<5;i++)await stepAsync(P,'left',true).catch(()=>{});

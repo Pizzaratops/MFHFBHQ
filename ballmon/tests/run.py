@@ -145,6 +145,15 @@ def t_heist(pw, url):
     eq(g.errors, [], 'Fehler'); g.close()
 
 
+def t_siccum_kinder(pw, url):
+    """Die Kinder in Siccum: mitspielen, Bindung steigt, Purzelbaum kommt zurück und bleibt nach dem Laden."""
+    g = offen(pw, url, siegel=4, sh=2, sc=2, party=[mon(0, 26, 60)], **spot_next_to(pw, url, 'siccum', 'skj')); g.auto(tempo=.01)
+    g.page.keyboard.press('Enter'); g.wait('__bm.F.kinder===1'); g.idle()
+    m = g.saved()['party'][0]; eq([m['mv']['P'], m['bind']], [0, 65], 'Purzelbaum und Bindung'); assert 'STEIN' in g.log() and 'plumps' in g.log()
+    n = len(g.log()); g.js("async()=>{await __bm.K30.erfahrung([__bm.P.party[0]],400)}"); eq(g.js('__bm.P.party[0].mv.P'), 0, 'fragt nicht wieder nach Finte'); assert 'FINTE' not in g.log()[n:]
+    eq(g.errors, [], 'Fehler'); g.close()
+
+
 def t_teamwechsel(pw, url):
     """Von Hand: Team öffnen, wechseln, weiterspielen. Wer schon steht, ist gesperrt, die Puste stimmt."""
     g = offen(pw, url, siegel=3, party=[mon(i, 30, 90) for i in range(4)]); g.js("()=>{__bm.K30.tempo=0;window.__p=__bm.K30.kampf(Object.assign({},__bm.CHAMPS.marlo)).then(r=>window.__r=r)}")
