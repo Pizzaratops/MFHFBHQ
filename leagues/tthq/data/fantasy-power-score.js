@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-22T07:01:37.525Z",
+  "generatedAt": "2026-12-22T08:01:45.176Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 32 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -82,7 +82,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 1,
         "stl": 1,
         "blk": 2,
-        "tpm": 4,
+        "tpm": 3,
         "fgPct": 1,
         "ftPct": 4,
         "to": 12
@@ -97,24 +97,24 @@ const FANTASY_POWER_SCORE = {
       "name": "Seagulls",
       "owner": "Möwe",
       "values": {
-        "pts": 325.5,
-        "reb": 114.6,
-        "ast": 74.7,
-        "stl": 24.17,
-        "blk": 13.27,
-        "tpm": 42,
-        "to": 41,
-        "fgPct": 46.3,
-        "ftPct": 79.3
+        "pts": 318,
+        "reb": 112.4,
+        "ast": 73.8,
+        "stl": 23.66,
+        "blk": 13.22,
+        "tpm": 40.1,
+        "to": 39.8,
+        "fgPct": 46.5,
+        "ftPct": 79.4
       },
       "rank": {
         "pts": 6,
-        "reb": 8,
+        "reb": 10,
         "ast": 7,
-        "stl": 4,
+        "stl": 6,
         "blk": 7,
-        "tpm": 3,
-        "fgPct": 9,
+        "tpm": 4,
+        "fgPct": 8,
         "ftPct": 3,
         "to": 7
       },
@@ -202,7 +202,7 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 8,
-        "reb": 9,
+        "reb": 8,
         "ast": 8,
         "stl": 10,
         "blk": 9,
@@ -233,7 +233,7 @@ const FANTASY_POWER_SCORE = {
       },
       "rank": {
         "pts": 11,
-        "reb": 10,
+        "reb": 9,
         "ast": 12,
         "stl": 11,
         "blk": 5,
@@ -268,7 +268,7 @@ const FANTASY_POWER_SCORE = {
         "pts": 4,
         "reb": 2,
         "ast": 4,
-        "stl": 5,
+        "stl": 4,
         "blk": 1,
         "tpm": 8,
         "fgPct": 3,
@@ -394,10 +394,10 @@ const FANTASY_POWER_SCORE = {
         "pts": 5,
         "reb": 5,
         "ast": 2,
-        "stl": 6,
+        "stl": 5,
         "blk": 6,
         "tpm": 5,
-        "fgPct": 8,
+        "fgPct": 9,
         "ftPct": 8,
         "to": 10
       },
