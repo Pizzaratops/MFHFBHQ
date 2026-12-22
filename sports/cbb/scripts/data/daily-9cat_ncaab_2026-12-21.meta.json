@@ -2,7 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-21",
   "games": [
-    "Kent State Golden Flashes @ UTEP Miners (2:13 - 2nd)",
     "Prairie View A&M Panthers 55 @ Texas Longhorns 117 (Final)",
     "Duke Blue Devils 68 @ Texas Tech Red Raiders 48 (Final)",
     "Milwaukee Panthers 62 @ Vanderbilt Commodores 93 (Final)",
@@ -34,10 +33,11 @@
     "The Citadel Bulldogs 54 @ North Carolina Tar Heels 85 (Final)",
     "Lindenwood Lions 62 @ Kansas State Wildcats 89 (Final)",
     "Belmont Bruins 67 @ Illinois State Redbirds 75 (Final)",
+    "Kent State Golden Flashes 65 @ UTEP Miners 61 (Final)",
     "Virginia Lynchburg Dragons @ East Carolina Pirates (Canceled)"
   ],
   "leagueAvg": {
-    "fg": 48.1,
-    "ft": 71.5
+    "fg": 47.7,
+    "ft": 71.9
   }
 }
