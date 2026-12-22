@@ -195,8 +195,9 @@ function dataChecks(cal) {
     check('nfl-werte', NOW - new Date(M.updated) < 8.5 * DAY && n >= 300, `${n} Spieler, ${(M.sources || []).length} Quellen`, { job: 'nfl-trade-values', leagues: ['bwp', 'dope'], grace: 48, title: 'Trade-Werte veraltet', text: `Letzter Stand ${fmt(M.updated)}, ${n} Spieler.` });
   });
   safe('nfl-konsens', () => {
-    const B = load('sports/nfl/data/prospect-board.js', 'PROSPECT_BOARD') || {};
-    check('nfl-konsens', NOW - new Date(B.asof) < 10 * DAY, `Stand ${B.asof}`, { job: 'nfl-college-scouting', leagues: ['bwp', 'dope'], grace: 96, title: 'Konsens-Board veraltet', text: `Letzter Stand ${B.asof}. Die übrigen College-Daten sind davon nicht betroffen.` });
+    // asof = Tag der letzten Änderung; außerhalb von September bis April bewegt sich das Board nicht
+    const B = load('sports/nfl/data/prospect-board.js', 'PROSPECT_BOARD') || {}, m = NOW.getUTCMonth() + 1;
+    check('nfl-konsens', (m > 4 && m < 9) || NOW - new Date(B.asof) < 35 * DAY, `Draft-Board vom ${String(B.asof).split('-').reverse().join('.')}`, { job: null, leagues: ['bwp', 'dope'], grace: 96, title: 'Konsens-Board steht still', text: `Letzte Änderung am ${String(B.asof).split('-').reverse().join('.')}. Die übrigen College-Daten sind davon nicht betroffen.` });
   });
   return { problems: out, facts, inSeason: !!inSeason };
 }

@@ -10,8 +10,8 @@ name: NFL College Scouting Sync
 #      build-prospect-comp.py -> prospect-comp.js, lokal/manuell, siehe Script-Kopf)
 #      (offline aus 1 + 2)
 #   + sync-prospect-board.js -> prospect-board.js (Konsens-Big-Board von
-#     sticktothemodel.com, nur dienstags + manuell, nur geschrieben, wenn
-#     sich das Board ändert)
+#     sticktothemodel.com, einmal pro Woche, nur geschrieben, wenn sich
+#     das Board ändert)
 #
 # WICHTIG: Repository-Secret CFBD_API_KEY anlegen (Settings -> Secrets and
 # variables -> Actions -> New repository secret, Name GENAU "CFBD_API_KEY").
@@ -31,6 +31,10 @@ on:
     inputs:
       rebuild:
         description: "Alle College-Jahrgänge neu laden (COLLEGE_REBUILD=1)"
+        type: boolean
+        default: false
+      board:
+        description: "Konsens-Board jetzt holen (sonst dienstags)"
         type: boolean
         default: false
 
@@ -74,17 +78,20 @@ jobs:
         continue-on-error: true
         run: node sports/nfl/scripts/build-prospect-recruit-map.js
 
-      - name: Konsens-Big-Board (Stick to the Model, nur dienstags + manuell)
-        # Das Board ändert sich höchstens wöchentlich → nur im Dienstags-Lauf
-        # (Board nach dem College-Wochenende) oder beim manuellen Start.
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 8 * * 2' || github.event.schedule == '0 9 * * 2'
+      - name: Konsens-Big-Board (Stick to the Model, einmal pro Woche)
+        # Das Board ändert sich höchstens wöchentlich → dienstags nach dem College-Wochenende.
+        # Klappt es da nicht (Stand älter als 8 Tage), von September bis April am nächsten Tag wieder.
+        # Bis 22.12.2026 holte es jeder vom Taktgeber gestartete Lauf, also täglich.
+        id: board
         continue-on-error: true
+        env:
+          BOARD: ${{ inputs.board }}
         run: |
-          # beide Cron-Zeilen (Sommer/Winter) feuern dienstags → nur einmal am Tag holen
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ -f sports/nfl/data/prospect-board.js ] && \
-             [ "$(git log -1 --format=%cs -- sports/nfl/data/prospect-board.js)" = "$(date -u +%F)" ]; then
-            echo "Board heute schon aktualisiert."; exit 0; fi
-          node sports/nfl/scripts/sync-prospect-board.js
+          ASOF=$(grep -oE '"asof": ?"[0-9-]{10}"' sports/nfl/data/prospect-board.js | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
+          ASOF=${ASOF:-2000-01-01}; AGE=$(( ($(date +%s) - $(date -d "$ASOF" +%s)) / 86400 )); M=$(date +%-m)
+          if [ "$BOARD" = "true" ] || { [ "$(date +%u)" = "2" ] && [ "$ASOF" != "$(date +%F)" ]; } || { [ "$AGE" -ge 8 ] && { [ "$M" -ge 9 ] || [ "$M" -le 4 ]; }; }; then
+            node sports/nfl/scripts/sync-prospect-board.js
+          else echo "Board vom $ASOF, nächster Abruf dienstags."; fi
 
       - name: NFL Draft Athletic Profiles (nflverse)
         run: node sports/nfl/scripts/build-nfl-draft-athletic-profiles.js
@@ -109,8 +116,8 @@ jobs:
           echo "Push nach 8 Versuchen weiterhin fehlgeschlagen -- bitte Workflow-Log prüfen."
           exit 1
 
-      - name: CFBD-Schritt fehlgeschlagen?
-        if: steps.cfbd.outcome == 'failure'
+      - name: Fehlgeschlagene Schritte melden
+        if: steps.cfbd.outcome == 'failure' || steps.board.outcome == 'failure'
         run: |
-          echo "Der CFBD-Sync ist fehlgeschlagen (fehlt das Secret CFBD_API_KEY?). Profile/Comps wurden mit den bestehenden Daten gebaut."
+          echo "::error::College-Daten (CFBD ${{ steps.cfbd.outcome }}) oder Konsens-Board (${{ steps.board.outcome }}) nicht geholt, der letzte Stand bleibt. Bei CFBD: Secret CFBD_API_KEY prüfen."
           exit 1
