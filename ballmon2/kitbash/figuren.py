@@ -90,9 +90,10 @@ ab('kade', kade_kampf(), kade_karte())
 # ---------------------------------------------------------------- Du selbst: Rücken im Kampf, blaues Trikot, orange Kappe
 HAUT_DUNKEL = {'ffd1ad': 'b07a54', 'f6b68a': '936849', 'da8a68': '74523c', '703838': '3c2622'}
 def ich():
-    im = kampf('adventurer')
-    im = um(im, {'e7785f': '4f7ad0', 'c35136': '3458a8', '721905': '1e3470', 'ede8e8': 'f2a048', 'd7d6df': 'f2a048', 'e76062': 'e07a24'})
-    return im
+    im = kampf('adventurer'); schnalle = lambda x, y: 13 < x < 20 and 49 < y < 58
+    im = um(im, {'e7785f': '4f7ad0', 'c35136': '3458a8', '721905': '1e3470'})
+    # Kappe und Armband orange samt passendem Schatten, die Schnalle am Rucksack bleibt silbern
+    return um(im, {'ede8e8': 'f2a048', 'd7d6df': 'f2a048', 'e76062': 'e07a24', 'aba6a6': 'cf7a26'}, lambda x, y: not schnalle(x, y))
 def ich_karte(): return um(karte('adventurer'), {'7098e0': 'f09a40', '6080c8': 'd07a28', '6048c8': '4a3a8c', 'f88060': '4f7ad0', 'd09038': 'd09038', '785828': '785828'})
 ab('me', ich(), None)
 
