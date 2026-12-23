@@ -24,8 +24,10 @@
 
 const COLLEGE_SCOUTING = {
   "meta": {
-    "lastSync": "2026-12-23T09:04:36.769Z",
+    "lastSync": "2026-12-23T11:32:05.545Z",
     "currentSeason": 2026,
+    "lastDraft": 2026,
+    "nextDraft": 2027,
     "years": [
       2013,
       2014,
@@ -225605,24 +225607,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 220
       },
       {
-        "id": "2023_4430185",
-        "rawId": "4430185",
-        "name": "Caullin Lacy",
-        "team": "South Alabama",
-        "conf": "Sun Belt",
-        "year": 2023,
-        "rec": 91,
-        "yds": 1316,
-        "td": 7,
-        "recShare": 31.3,
-        "ydShare": 37.8,
-        "tdShare": 25,
-        "usageOverall": 13.3,
-        "avgPPA": 0.853,
-        "heightIn": 70,
-        "weightLb": 190
-      },
-      {
         "id": "2023_4430270",
         "rawId": "4430270",
         "name": "Jay Maclin",
@@ -225965,24 +225949,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 210
       },
       {
-        "id": "2023_4431597",
-        "rawId": "4431597",
-        "name": "Roc Taylor",
-        "team": "Memphis",
-        "conf": "American Athletic",
-        "year": 2023,
-        "rec": 69,
-        "yds": 1083,
-        "td": 4,
-        "recShare": 21.5,
-        "ydShare": 27.2,
-        "tdShare": 12.1,
-        "usageOverall": 8.8,
-        "avgPPA": 1.097,
-        "heightIn": 75,
-        "weightLb": 215
-      },
-      {
         "id": "2023_4431600",
         "rawId": "4431600",
         "name": "Jayden Thomas",
@@ -226089,42 +226055,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.95,
         "heightIn": 72,
         "weightLb": 211
-      },
-      {
-        "id": "2023_4433901",
-        "rawId": "4433901",
-        "name": "Corey Rucker",
-        "team": "Arkansas State",
-        "conf": "Sun Belt",
-        "year": 2023,
-        "rec": 36,
-        "yds": 705,
-        "td": 2,
-        "recShare": 17.3,
-        "ydShare": 24.1,
-        "tdShare": 11.8,
-        "usageOverall": 6,
-        "avgPPA": 1.231,
-        "heightIn": 72,
-        "weightLb": 213
-      },
-      {
-        "id": "2023_4433906",
-        "rawId": "4433906",
-        "name": "Trayvon Rudolph",
-        "team": "Northern Illinois",
-        "conf": "Mid-American",
-        "year": 2023,
-        "rec": 51,
-        "yds": 531,
-        "td": 2,
-        "recShare": 24.2,
-        "ydShare": 21.5,
-        "tdShare": 13.3,
-        "usageOverall": 11.5,
-        "avgPPA": 0.289,
-        "heightIn": 70,
-        "weightLb": 187
       },
       {
         "id": "2023_4433940",
@@ -226287,24 +226217,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.602,
         "heightIn": 70,
         "weightLb": 180
-      },
-      {
-        "id": "2023_4569001",
-        "rawId": "4569001",
-        "name": "Cameron Ross",
-        "team": "UConn",
-        "conf": "FBS Independents",
-        "year": 2023,
-        "rec": 44,
-        "yds": 568,
-        "td": 2,
-        "recShare": 20.1,
-        "ydShare": 24.9,
-        "tdShare": 16.7,
-        "usageOverall": 7.2,
-        "avgPPA": 0.698,
-        "heightIn": 70,
-        "weightLb": 186
       },
       {
         "id": "2023_4569086",
@@ -226703,24 +226615,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 210
       },
       {
-        "id": "2023_4596347",
-        "rawId": "4596347",
-        "name": "Donaven McCulley",
-        "team": "Indiana",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rec": 48,
-        "yds": 644,
-        "td": 6,
-        "recShare": 22.3,
-        "ydShare": 25.3,
-        "tdShare": 33.3,
-        "usageOverall": 8.3,
-        "avgPPA": 0.739,
-        "heightIn": 77,
-        "weightLb": 215
-      },
-      {
         "id": "2023_4596539",
         "rawId": "4596539",
         "name": "Yulkeith Brown",
@@ -226865,24 +226759,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 210
       },
       {
-        "id": "2023_4605951",
-        "rawId": "4605951",
-        "name": "C.J. Daniels",
-        "team": "Liberty",
-        "conf": "Conference USA",
-        "year": 2023,
-        "rec": 55,
-        "yds": 1067,
-        "td": 10,
-        "recShare": 30.9,
-        "ydShare": 37,
-        "tdShare": 31.3,
-        "usageOverall": 6.3,
-        "avgPPA": 1.478,
-        "heightIn": 74,
-        "weightLb": 205
-      },
-      {
         "id": "2023_4608793",
         "rawId": "4608793",
         "name": "Jabre Barber",
@@ -226899,24 +226775,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.63,
         "heightIn": 70,
         "weightLb": 182
-      },
-      {
-        "id": "2023_4612246",
-        "rawId": "4612246",
-        "name": "Sahmir Hagans",
-        "team": "Duke",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 30,
-        "yds": 260,
-        "td": 0,
-        "recShare": 15,
-        "ydShare": 11.1,
-        "tdShare": 0,
-        "usageOverall": 6.5,
-        "avgPPA": 0.292,
-        "heightIn": 70,
-        "weightLb": 190
       },
       {
         "id": "2023_4613087",
@@ -226937,42 +226795,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 179
       },
       {
-        "id": "2023_4635009",
-        "rawId": "4635009",
-        "name": "J.Michael Sturdivant",
-        "team": "UCLA",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 36,
-        "yds": 597,
-        "td": 4,
-        "recShare": 15.1,
-        "ydShare": 20,
-        "tdShare": 16.7,
-        "usageOverall": 4.7,
-        "avgPPA": 0.936,
-        "heightIn": 75,
-        "weightLb": 213
-      },
-      {
-        "id": "2023_4682648",
-        "rawId": "4682648",
-        "name": "Malachi Fields",
-        "team": "Virginia",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 58,
-        "yds": 811,
-        "td": 5,
-        "recShare": 23.4,
-        "ydShare": 26.9,
-        "tdShare": 26.3,
-        "usageOverall": 10.5,
-        "avgPPA": 0.659,
-        "heightIn": 76,
-        "weightLb": 223
-      },
-      {
         "id": "2023_4682654",
         "rawId": "4682654",
         "name": "Jeremiah Ballard",
@@ -226991,78 +226813,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 215
       },
       {
-        "id": "2023_4683114",
-        "rawId": "4683114",
-        "name": "Will Pauling",
-        "team": "Wisconsin",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rec": 74,
-        "yds": 837,
-        "td": 6,
-        "recShare": 26.3,
-        "ydShare": 29.2,
-        "tdShare": 42.9,
-        "usageOverall": 10.7,
-        "avgPPA": 0.688,
-        "heightIn": 70,
-        "weightLb": 190
-      },
-      {
-        "id": "2023_4683151",
-        "rawId": "4683151",
-        "name": "Deion Burks",
-        "team": "Purdue",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rec": 47,
-        "yds": 629,
-        "td": 7,
-        "recShare": 20.1,
-        "ydShare": 24.8,
-        "tdShare": 46.7,
-        "usageOverall": 6.4,
-        "avgPPA": 0.928,
-        "heightIn": 69,
-        "weightLb": 188
-      },
-      {
-        "id": "2023_4683153",
-        "rawId": "4683153",
-        "name": "Skyler Bell",
-        "team": "Wisconsin",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rec": 38,
-        "yds": 297,
-        "td": 1,
-        "recShare": 13.5,
-        "ydShare": 10.4,
-        "tdShare": 7.1,
-        "usageOverall": 6.3,
-        "avgPPA": 0.246,
-        "heightIn": 72,
-        "weightLb": 185
-      },
-      {
-        "id": "2023_4683159",
-        "rawId": "4683159",
-        "name": "Lewis Bond",
-        "team": "Boston College",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 52,
-        "yds": 646,
-        "td": 7,
-        "recShare": 25.5,
-        "ydShare": 27,
-        "tdShare": 46.7,
-        "usageOverall": 6.5,
-        "avgPPA": 0.878,
-        "heightIn": 71,
-        "weightLb": 190
-      },
-      {
         "id": "2023_4683221",
         "rawId": "4683221",
         "name": "Chris Parker",
@@ -227079,24 +226829,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.559,
         "heightIn": 75,
         "weightLb": 195
-      },
-      {
-        "id": "2023_4683227",
-        "rawId": "4683227",
-        "name": "Joseph Manjack",
-        "team": "Houston",
-        "conf": "Big 12",
-        "year": 2023,
-        "rec": 46,
-        "yds": 577,
-        "td": 6,
-        "recShare": 17.8,
-        "ydShare": 19.9,
-        "tdShare": 25,
-        "usageOverall": 7.7,
-        "avgPPA": 1.043,
-        "heightIn": 75,
-        "weightLb": 205
       },
       {
         "id": "2023_4683412",
@@ -227261,78 +226993,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 210
       },
       {
-        "id": "2023_4685261",
-        "rawId": "4685261",
-        "name": "Germie Bernard",
-        "team": "Washington",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 34,
-        "yds": 419,
-        "td": 2,
-        "recShare": 9,
-        "ydShare": 8.1,
-        "tdShare": 5.3,
-        "usageOverall": 6.6,
-        "avgPPA": 0.54,
-        "heightIn": 73,
-        "weightLb": 204
-      },
-      {
-        "id": "2023_4685307",
-        "rawId": "4685307",
-        "name": "Kevin Coleman Jr.",
-        "team": "Louisville",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 24,
-        "yds": 332,
-        "td": 2,
-        "recShare": 9.1,
-        "ydShare": 10.1,
-        "tdShare": 9.1,
-        "usageOverall": 3.6,
-        "avgPPA": 0.712,
-        "heightIn": 71,
-        "weightLb": 180
-      },
-      {
-        "id": "2023_4685409",
-        "rawId": "4685409",
-        "name": "Jordan Hudson",
-        "team": "SMU",
-        "conf": "American Athletic",
-        "year": 2023,
-        "rec": 30,
-        "yds": 425,
-        "td": 7,
-        "recShare": 10.9,
-        "ydShare": 10.9,
-        "tdShare": 21.2,
-        "usageOverall": 4.2,
-        "avgPPA": 0.934,
-        "heightIn": 73,
-        "weightLb": 200
-      },
-      {
-        "id": "2023_4685424",
-        "rawId": "4685424",
-        "name": "Dane Key",
-        "team": "Kentucky",
-        "conf": "SEC",
-        "year": 2023,
-        "rec": 42,
-        "yds": 636,
-        "td": 6,
-        "recShare": 19.9,
-        "ydShare": 23.1,
-        "tdShare": 24,
-        "usageOverall": 7.5,
-        "avgPPA": 1.349,
-        "heightIn": 75,
-        "weightLb": 210
-      },
-      {
         "id": "2023_4685476",
         "rawId": "4685476",
         "name": "Tobias Merriweather",
@@ -227403,24 +227063,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.597,
         "heightIn": 76,
         "weightLb": 218
-      },
-      {
-        "id": "2023_4686093",
-        "rawId": "4686093",
-        "name": "E.J. Williams",
-        "team": "Indiana",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rec": 23,
-        "yds": 276,
-        "td": 0,
-        "recShare": 10.7,
-        "ydShare": 10.8,
-        "tdShare": 0,
-        "usageOverall": 8.1,
-        "avgPPA": 0.381,
-        "heightIn": 76,
-        "weightLb": 203
       },
       {
         "id": "2023_4686284",
@@ -227747,24 +227389,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 185
       },
       {
-        "id": "2023_4698597",
-        "rawId": "4698597",
-        "name": "Barion Brown",
-        "team": "Kentucky",
-        "conf": "SEC",
-        "year": 2023,
-        "rec": 43,
-        "yds": 539,
-        "td": 4,
-        "recShare": 20.4,
-        "ydShare": 19.6,
-        "tdShare": 16,
-        "usageOverall": 10.2,
-        "avgPPA": 0.582,
-        "heightIn": 71,
-        "weightLb": 185
-      },
-      {
         "id": "2023_4699782",
         "rawId": "4699782",
         "name": "Mekhi Shaw",
@@ -227963,42 +227587,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 190
       },
       {
-        "id": "2023_4712579",
-        "rawId": "4712579",
-        "name": "Dillon Bell",
-        "team": "Georgia",
-        "conf": "SEC",
-        "year": 2023,
-        "rec": 29,
-        "yds": 355,
-        "td": 2,
-        "recShare": 8.8,
-        "ydShare": 8.3,
-        "tdShare": 6.9,
-        "usageOverall": 7.1,
-        "avgPPA": 0.535,
-        "heightIn": 73,
-        "weightLb": 210
-      },
-      {
-        "id": "2023_4713277",
-        "rawId": "4713277",
-        "name": "Eric Rivers",
-        "team": "Florida International",
-        "conf": "Conference USA",
-        "year": 2023,
-        "rec": 32,
-        "yds": 343,
-        "td": 2,
-        "recShare": 14.5,
-        "ydShare": 12.4,
-        "tdShare": 16.7,
-        "usageOverall": 6.3,
-        "avgPPA": 0.733,
-        "heightIn": 71,
-        "weightLb": 180
-      },
-      {
         "id": "2023_4713358",
         "rawId": "4713358",
         "name": "Jayden Gibson",
@@ -228033,60 +227621,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.657,
         "heightIn": 73,
         "weightLb": 188
-      },
-      {
-        "id": "2023_4714388",
-        "rawId": "4714388",
-        "name": "Chase Roberts",
-        "team": "BYU",
-        "conf": "Big 12",
-        "year": 2023,
-        "rec": 42,
-        "yds": 573,
-        "td": 5,
-        "recShare": 19.1,
-        "ydShare": 23.2,
-        "tdShare": 29.4,
-        "usageOverall": 8,
-        "avgPPA": 0.791,
-        "heightIn": 76,
-        "weightLb": 210
-      },
-      {
-        "id": "2023_4718457",
-        "rawId": "4718457",
-        "name": "Noah Thomas",
-        "team": "Texas A&M",
-        "conf": "SEC",
-        "year": 2023,
-        "rec": 29,
-        "yds": 359,
-        "td": 5,
-        "recShare": 10.6,
-        "ydShare": 10.2,
-        "tdShare": 20.8,
-        "usageOverall": 5.8,
-        "avgPPA": 0.938,
-        "heightIn": 77,
-        "weightLb": 205
-      },
-      {
-        "id": "2023_4723820",
-        "rawId": "4723820",
-        "name": "Omar Cooper Jr.",
-        "team": "Indiana",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rec": 18,
-        "yds": 267,
-        "td": 2,
-        "recShare": 8.4,
-        "ydShare": 10.5,
-        "tdShare": 11.1,
-        "usageOverall": 5,
-        "avgPPA": 1.061,
-        "heightIn": 72,
-        "weightLb": 201
       },
       {
         "id": "2023_4804883",
@@ -228251,78 +227785,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 193
       },
       {
-        "id": "2023_4869748",
-        "rawId": "4869748",
-        "name": "Zavion Thomas",
-        "team": "Mississippi State",
-        "conf": "SEC",
-        "year": 2023,
-        "rec": 40,
-        "yds": 503,
-        "td": 1,
-        "recShare": 19.9,
-        "ydShare": 23.1,
-        "tdShare": 6.7,
-        "usageOverall": 10,
-        "avgPPA": 0.605,
-        "heightIn": 70,
-        "weightLb": 192
-      },
-      {
-        "id": "2023_4869961",
-        "rawId": "4869961",
-        "name": "Chris Bell",
-        "team": "Louisville",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 29,
-        "yds": 407,
-        "td": 2,
-        "recShare": 11,
-        "ydShare": 12.4,
-        "tdShare": 9.1,
-        "usageOverall": 4.9,
-        "avgPPA": 0.783,
-        "heightIn": 74,
-        "weightLb": 220
-      },
-      {
-        "id": "2023_4869965",
-        "rawId": "4869965",
-        "name": "Kobe Prentice",
-        "team": "Alabama",
-        "conf": "SEC",
-        "year": 2023,
-        "rec": 18,
-        "yds": 314,
-        "td": 2,
-        "recShare": 8.7,
-        "ydShare": 10.2,
-        "tdShare": 8.7,
-        "usageOverall": 4.7,
-        "avgPPA": 1.019,
-        "heightIn": 71,
-        "weightLb": 190
-      },
-      {
-        "id": "2023_4870612",
-        "rawId": "4870612",
-        "name": "Zachariah Branch",
-        "team": "USC",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 31,
-        "yds": 320,
-        "td": 2,
-        "recShare": 9.9,
-        "ydShare": 7.4,
-        "tdShare": 5.4,
-        "usageOverall": 7.1,
-        "avgPPA": 0.485,
-        "heightIn": 70,
-        "weightLb": 180
-      },
-      {
         "id": "2023_4870653",
         "rawId": "4870653",
         "name": "Kevin Concepcion",
@@ -228413,24 +227875,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 230
       },
       {
-        "id": "2023_4871023",
-        "rawId": "4871023",
-        "name": "Carnell Tate",
-        "team": "Ohio State",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rec": 18,
-        "yds": 264,
-        "td": 1,
-        "recShare": 7.1,
-        "ydShare": 7.5,
-        "tdShare": 3.8,
-        "usageOverall": 3.8,
-        "avgPPA": 0.428,
-        "heightIn": 75,
-        "weightLb": 195
-      },
-      {
         "id": "2023_4872963",
         "rawId": "4872963",
         "name": "Deshon Stoudemire",
@@ -228501,24 +227945,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.992,
         "heightIn": 76,
         "weightLb": 205
-      },
-      {
-        "id": "2023_4875613",
-        "rawId": "4875613",
-        "name": "Dean Patterson",
-        "team": "Florida International",
-        "conf": "Conference USA",
-        "year": 2023,
-        "rec": 28,
-        "yds": 423,
-        "td": 1,
-        "recShare": 12.7,
-        "ydShare": 15.3,
-        "tdShare": 8.3,
-        "usageOverall": 5.2,
-        "avgPPA": 0.92,
-        "heightIn": 74,
-        "weightLb": 200
       },
       {
         "id": "2023_4875867",
@@ -228683,24 +228109,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 187
       },
       {
-        "id": "2023_4888723",
-        "rawId": "4888723",
-        "name": "Wesley Grimes",
-        "team": "Wake Forest",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 20,
-        "yds": 339,
-        "td": 4,
-        "recShare": 10.4,
-        "ydShare": 14.4,
-        "tdShare": 28.6,
-        "usageOverall": 4.9,
-        "avgPPA": 1.038,
-        "heightIn": 74,
-        "weightLb": 193
-      },
-      {
         "id": "2023_4890060",
         "rawId": "4890060",
         "name": "Jack Hestera",
@@ -228825,24 +228233,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.575,
         "heightIn": 72,
         "weightLb": 200
-      },
-      {
-        "id": "2023_4912218",
-        "rawId": "4912218",
-        "name": "Cyrus Allen",
-        "team": "Louisiana Tech",
-        "conf": "Conference USA",
-        "year": 2023,
-        "rec": 46,
-        "yds": 778,
-        "td": 4,
-        "recShare": 17.1,
-        "ydShare": 24.8,
-        "tdShare": 25,
-        "usageOverall": 7.1,
-        "avgPPA": 1.184,
-        "heightIn": 71,
-        "weightLb": 180
       },
       {
         "id": "2023_4912361",
@@ -229097,42 +228487,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 200
       },
       {
-        "id": "2023_5081368",
-        "rawId": "5081368",
-        "name": "Squirrel White",
-        "team": "Tennessee",
-        "conf": "SEC",
-        "year": 2023,
-        "rec": 68,
-        "yds": 804,
-        "td": 2,
-        "recShare": 25.9,
-        "ydShare": 25.4,
-        "tdShare": 9.1,
-        "usageOverall": 9.9,
-        "avgPPA": 0.474,
-        "heightIn": 70,
-        "weightLb": 170
-      },
-      {
-        "id": "2023_5081508",
-        "rawId": "5081508",
-        "name": "Eli Heidenreich",
-        "team": "Navy",
-        "conf": "American Athletic",
-        "year": 2023,
-        "rec": 19,
-        "yds": 382,
-        "td": 4,
-        "recShare": 18.6,
-        "ydShare": 30.1,
-        "tdShare": 40,
-        "usageOverall": 6.5,
-        "avgPPA": 0.896,
-        "heightIn": 72,
-        "weightLb": 206
-      },
-      {
         "id": "2023_5081517",
         "rawId": "5081517",
         "name": "Brandon Chatman",
@@ -229313,42 +228667,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 200
       },
       {
-        "id": "2023_5088338",
-        "rawId": "5088338",
-        "name": "Elijah Sarratt",
-        "team": "James Madison",
-        "conf": "Sun Belt",
-        "year": 2023,
-        "rec": 82,
-        "yds": 1191,
-        "td": 8,
-        "recShare": 28.4,
-        "ydShare": 32.1,
-        "tdShare": 22.2,
-        "usageOverall": 9.4,
-        "avgPPA": 1.454,
-        "heightIn": 74,
-        "weightLb": 209
-      },
-      {
-        "id": "2023_5091739",
-        "rawId": "5091739",
-        "name": "Chris Brazzell II",
-        "team": "Tulane",
-        "conf": "American Athletic",
-        "year": 2023,
-        "rec": 44,
-        "yds": 711,
-        "td": 5,
-        "recShare": 19.2,
-        "ydShare": 23.6,
-        "tdShare": 20,
-        "usageOverall": 8.2,
-        "avgPPA": 0.962,
-        "heightIn": 77,
-        "weightLb": 200
-      },
-      {
         "id": "2023_5092470",
         "rawId": "5092470",
         "name": "Tiaquelin Mims",
@@ -229385,24 +228703,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 200
       },
       {
-        "id": "2023_5092508",
-        "rawId": "5092508",
-        "name": "Colbie Young",
-        "team": "Miami",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 47,
-        "yds": 563,
-        "td": 5,
-        "recShare": 16.6,
-        "ydShare": 16.8,
-        "tdShare": 21.7,
-        "usageOverall": 7.5,
-        "avgPPA": 0.806,
-        "heightIn": 75,
-        "weightLb": 215
-      },
-      {
         "id": "2023_5093009",
         "rawId": "5093009",
         "name": "Carl Chester",
@@ -229437,24 +228737,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.938,
         "heightIn": 70,
         "weightLb": 184
-      },
-      {
-        "id": "2023_5096863",
-        "rawId": "5096863",
-        "name": "Kole Wilson",
-        "team": "Texas State",
-        "conf": "Sun Belt",
-        "year": 2023,
-        "rec": 66,
-        "yds": 747,
-        "td": 8,
-        "recShare": 23,
-        "ydShare": 21.2,
-        "tdShare": 33.3,
-        "usageOverall": 8.9,
-        "avgPPA": 0.782,
-        "heightIn": 69,
-        "weightLb": 171
       },
       {
         "id": "2023_5100582",
@@ -229689,24 +228971,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.395,
         "heightIn": 72,
         "weightLb": 192
-      },
-      {
-        "id": "2023_5155179",
-        "rawId": "5155179",
-        "name": "Jacob De Jesus",
-        "team": "UNLV",
-        "conf": "Mountain West",
-        "year": 2023,
-        "rec": 60,
-        "yds": 606,
-        "td": 2,
-        "recShare": 23.9,
-        "ydShare": 18.1,
-        "tdShare": 11.8,
-        "usageOverall": 9.9,
-        "avgPPA": 0.504,
-        "heightIn": 67,
-        "weightLb": 170
       },
       {
         "id": "2023_5159143",
@@ -234333,6 +233597,24 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.551,
         "heightIn": 74,
         "weightLb": 214
+      },
+      {
+        "id": "2024_5218753",
+        "rawId": "5218753",
+        "name": "T.J. Moore",
+        "team": "Clemson",
+        "conf": "ACC",
+        "year": 2024,
+        "rec": 45,
+        "yds": 651,
+        "td": 5,
+        "recShare": 13.6,
+        "ydShare": 16.7,
+        "tdShare": 13.5,
+        "usageOverall": 6.4,
+        "avgPPA": 0.717,
+        "heightIn": 75,
+        "weightLb": 200
       },
       {
         "id": "2024_5218787",
@@ -248323,24 +247605,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 255
       },
       {
-        "id": "2023_4431574",
-        "rawId": "4431574",
-        "name": "Eli Stowers",
-        "team": "New Mexico State",
-        "conf": "Conference USA",
-        "year": 2023,
-        "rec": 35,
-        "yds": 366,
-        "td": 2,
-        "recShare": 14.9,
-        "ydShare": 11.4,
-        "tdShare": 7.1,
-        "usageOverall": 8.7,
-        "avgPPA": 0.59,
-        "heightIn": 76,
-        "weightLb": 235
-      },
-      {
         "id": "2023_4432327",
         "rawId": "4432327",
         "name": "Kendall Karr",
@@ -248411,24 +247675,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 2.098,
         "heightIn": 79,
         "weightLb": 265
-      },
-      {
-        "id": "2023_4566198",
-        "rawId": "4566198",
-        "name": "Lake McRee",
-        "team": "USC",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 26,
-        "yds": 262,
-        "td": 1,
-        "recShare": 8.3,
-        "ydShare": 6.1,
-        "tdShare": 2.7,
-        "usageOverall": 4.2,
-        "avgPPA": 0.617,
-        "heightIn": 76,
-        "weightLb": 250
       },
       {
         "id": "2023_4569948",
@@ -248593,24 +247839,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 231
       },
       {
-        "id": "2023_4608858",
-        "rawId": "4608858",
-        "name": "Dan Villari",
-        "team": "Syracuse",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 20,
-        "yds": 180,
-        "td": 3,
-        "recShare": 10.5,
-        "ydShare": 8,
-        "tdShare": 17.6,
-        "usageOverall": 10.4,
-        "avgPPA": 0.26,
-        "heightIn": 76,
-        "weightLb": 245
-      },
-      {
         "id": "2023_4611516",
         "rawId": "4611516",
         "name": "Holden Willis",
@@ -248701,42 +247929,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 245
       },
       {
-        "id": "2023_4685504",
-        "rawId": "4685504",
-        "name": "Sam Roush",
-        "team": "Stanford",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 28,
-        "yds": 288,
-        "td": 0,
-        "recShare": 12,
-        "ydShare": 10.3,
-        "tdShare": 0,
-        "usageOverall": 4.9,
-        "avgPPA": 0.694,
-        "heightIn": 77,
-        "weightLb": 260
-      },
-      {
-        "id": "2023_4685540",
-        "rawId": "4685540",
-        "name": "Carsen Ryan",
-        "team": "UCLA",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 13,
-        "yds": 205,
-        "td": 3,
-        "recShare": 5.5,
-        "ydShare": 6.9,
-        "tdShare": 12.5,
-        "usageOverall": 2.5,
-        "avgPPA": 1.415,
-        "heightIn": 76,
-        "weightLb": 250
-      },
-      {
         "id": "2023_4685573",
         "rawId": "4685573",
         "name": "Holden Staes",
@@ -248753,24 +247945,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.93,
         "heightIn": 76,
         "weightLb": 248
-      },
-      {
-        "id": "2023_4687486",
-        "rawId": "4687486",
-        "name": "Matt Lauter",
-        "team": "Boise State",
-        "conf": "Mountain West",
-        "year": 2023,
-        "rec": 9,
-        "yds": 157,
-        "td": 3,
-        "recShare": 4.2,
-        "ydShare": 5.1,
-        "tdShare": 15,
-        "usageOverall": 2.8,
-        "avgPPA": 1.453,
-        "heightIn": 75,
-        "weightLb": 240
       },
       {
         "id": "2023_4689590",
@@ -248881,24 +248055,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 250
       },
       {
-        "id": "2023_4702559",
-        "rawId": "4702559",
-        "name": "Oscar Delp",
-        "team": "Georgia",
-        "conf": "SEC",
-        "year": 2023,
-        "rec": 24,
-        "yds": 284,
-        "td": 3,
-        "recShare": 7.3,
-        "ydShare": 6.6,
-        "tdShare": 10.3,
-        "usageOverall": 2.8,
-        "avgPPA": 0.81,
-        "heightIn": 77,
-        "weightLb": 245
-      },
-      {
         "id": "2023_4702913",
         "rawId": "4702913",
         "name": "R.J. Maryland",
@@ -248915,42 +248071,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.981,
         "heightIn": 76,
         "weightLb": 240
-      },
-      {
-        "id": "2023_4708354",
-        "rawId": "4708354",
-        "name": "Jeremiah Franklin",
-        "team": "Boston College",
-        "conf": "ACC",
-        "year": 2023,
-        "rec": 12,
-        "yds": 166,
-        "td": 1,
-        "recShare": 5.9,
-        "ydShare": 6.9,
-        "tdShare": 6.7,
-        "usageOverall": 2.7,
-        "avgPPA": 1.061,
-        "heightIn": 75,
-        "weightLb": 244
-      },
-      {
-        "id": "2023_4708490",
-        "rawId": "4708490",
-        "name": "Johnmichael Gyllenborg",
-        "team": "Wyoming",
-        "conf": "Mountain West",
-        "year": 2023,
-        "rec": 23,
-        "yds": 360,
-        "td": 3,
-        "recShare": 12.2,
-        "ydShare": 16.4,
-        "tdShare": 15,
-        "usageOverall": 4.1,
-        "avgPPA": 1.165,
-        "heightIn": 77,
-        "weightLb": 250
       },
       {
         "id": "2023_4710068",
@@ -249023,42 +248143,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.575,
         "heightIn": 77,
         "weightLb": 245
-      },
-      {
-        "id": "2023_4832827",
-        "rawId": "4832827",
-        "name": "Jack Velling",
-        "team": "Oregon State",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 29,
-        "yds": 438,
-        "td": 8,
-        "recShare": 13.1,
-        "ydShare": 13.9,
-        "tdShare": 30.8,
-        "usageOverall": 5,
-        "avgPPA": 1.344,
-        "heightIn": 77,
-        "weightLb": 245
-      },
-      {
-        "id": "2023_4833029",
-        "rawId": "4833029",
-        "name": "Max Klare",
-        "team": "Purdue",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rec": 22,
-        "yds": 196,
-        "td": 0,
-        "recShare": 9.4,
-        "ydShare": 7.7,
-        "tdShare": 0,
-        "usageOverall": 6.2,
-        "avgPPA": 0.603,
-        "heightIn": 77,
-        "weightLb": 243
       },
       {
         "id": "2023_4837392",
@@ -249259,24 +248343,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 241
       },
       {
-        "id": "2023_4876132",
-        "rawId": "4876132",
-        "name": "Josh Cuevas",
-        "team": "Washington",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 4,
-        "yds": 164,
-        "td": 1,
-        "recShare": 1.1,
-        "ydShare": 3.2,
-        "tdShare": 2.6,
-        "usageOverall": 1.9,
-        "avgPPA": 2.148,
-        "heightIn": 75,
-        "weightLb": 256
-      },
-      {
         "id": "2023_4878109",
         "rawId": "4878109",
         "name": "Hayden Hansen",
@@ -249311,24 +248377,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.463,
         "heightIn": 76,
         "weightLb": 232
-      },
-      {
-        "id": "2023_4880236",
-        "rawId": "4880236",
-        "name": "Will Kacmarek",
-        "team": "Ohio",
-        "conf": "Mid-American",
-        "year": 2023,
-        "rec": 22,
-        "yds": 243,
-        "td": 2,
-        "recShare": 9.2,
-        "ydShare": 9.2,
-        "tdShare": 12.5,
-        "usageOverall": 3.4,
-        "avgPPA": 0.696,
-        "heightIn": 78,
-        "weightLb": 258
       },
       {
         "id": "2023_4880449",
@@ -249403,42 +248451,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 245
       },
       {
-        "id": "2023_4912052",
-        "rawId": "4912052",
-        "name": "Justin Joly",
-        "team": "UConn",
-        "conf": "FBS Independents",
-        "year": 2023,
-        "rec": 56,
-        "yds": 562,
-        "td": 2,
-        "recShare": 25.6,
-        "ydShare": 24.6,
-        "tdShare": 16.7,
-        "usageOverall": 8.2,
-        "avgPPA": 0.847,
-        "heightIn": 75,
-        "weightLb": 251
-      },
-      {
-        "id": "2023_4917427",
-        "rawId": "4917427",
-        "name": "Tanner Koziol",
-        "team": "Ball State",
-        "conf": "Mid-American",
-        "year": 2023,
-        "rec": 34,
-        "yds": 295,
-        "td": 3,
-        "recShare": 18.8,
-        "ydShare": 18,
-        "tdShare": 33.3,
-        "usageOverall": 7.3,
-        "avgPPA": 0.302,
-        "heightIn": 79,
-        "weightLb": 240
-      },
-      {
         "id": "2023_5082284",
         "rawId": "5082284",
         "name": "Boden Groen",
@@ -249475,24 +248487,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 250
       },
       {
-        "id": "2023_5085189",
-        "rawId": "5085189",
-        "name": "Jack Endries",
-        "team": "California",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rec": 35,
-        "yds": 408,
-        "td": 2,
-        "recShare": 13.6,
-        "ydShare": 14.4,
-        "tdShare": 9.1,
-        "usageOverall": 6.2,
-        "avgPPA": 0.654,
-        "heightIn": 76,
-        "weightLb": 240
-      },
-      {
         "id": "2023_5098435",
         "rawId": "5098435",
         "name": "Elijah Sohn",
@@ -249527,24 +248521,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 1.241,
         "heightIn": 76,
         "weightLb": 223
-      },
-      {
-        "id": "2023_5151528",
-        "rawId": "5151528",
-        "name": "Ethan Conner",
-        "team": "Troy",
-        "conf": "Sun Belt",
-        "year": 2023,
-        "rec": 16,
-        "yds": 168,
-        "td": 4,
-        "recShare": 5.7,
-        "ydShare": 4.5,
-        "tdShare": 13.8,
-        "usageOverall": 3.7,
-        "avgPPA": 1.088,
-        "heightIn": 76,
-        "weightLb": 245
       },
       {
         "id": "2024_4361014",
@@ -255910,25 +254886,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 190
       },
       {
-        "id": "2023_4428803",
-        "rawId": "4428803",
-        "name": "Jordan Waters",
-        "team": "Duke",
-        "conf": "ACC",
-        "year": 2023,
-        "rushYds": 819,
-        "rushCar": 153,
-        "rushTd": 12,
-        "recYds": 139,
-        "rushCarShare": 35,
-        "recYdShare": 5.9,
-        "usageRush": 36.1,
-        "avgPpaRush": 0.149,
-        "avgPpaPass": 0.612,
-        "heightIn": 72,
-        "weightLb": 215
-      },
-      {
         "id": "2023_4429043",
         "rawId": "4429043",
         "name": "Jaylan Knighton",
@@ -256138,25 +255095,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 200
       },
       {
-        "id": "2023_4430689",
-        "rawId": "4430689",
-        "name": "Dominic Richardson",
-        "team": "Baylor",
-        "conf": "Big 12",
-        "year": 2023,
-        "rushYds": 519,
-        "rushCar": 125,
-        "rushTd": 1,
-        "recYds": 152,
-        "rushCarShare": 30.7,
-        "recYdShare": 4.8,
-        "usageRush": 37.3,
-        "avgPpaRush": 0.037,
-        "avgPpaPass": 0.539,
-        "heightIn": 72,
-        "weightLb": 210
-      },
-      {
         "id": "2023_4430717",
         "rawId": "4430717",
         "name": "Keshawn Wicks",
@@ -256212,25 +255150,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaPass": 0.559,
         "heightIn": 71,
         "weightLb": 227
-      },
-      {
-        "id": "2023_4430992",
-        "rawId": "4430992",
-        "name": "Kentrel Bullock",
-        "team": "South Alabama",
-        "conf": "Sun Belt",
-        "year": 2023,
-        "rushYds": 448,
-        "rushCar": 83,
-        "rushTd": 4,
-        "recYds": 106,
-        "rushCarShare": 17.8,
-        "recYdShare": 3,
-        "usageRush": 22.1,
-        "avgPpaRush": 0.365,
-        "avgPpaPass": 0.248,
-        "heightIn": 70,
-        "weightLb": 205
       },
       {
         "id": "2023_4431035",
@@ -256879,44 +255798,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 220
       },
       {
-        "id": "2023_4611995",
-        "rawId": "4611995",
-        "name": "Jamal Haynes",
-        "team": "Georgia Tech",
-        "conf": "ACC",
-        "year": 2023,
-        "rushYds": 1059,
-        "rushCar": 174,
-        "rushTd": 7,
-        "recYds": 151,
-        "rushCarShare": 36,
-        "recYdShare": 5.4,
-        "usageRush": 37,
-        "avgPpaRush": 0.196,
-        "avgPpaPass": 0.129,
-        "heightIn": 69,
-        "weightLb": 190
-      },
-      {
-        "id": "2023_4676889",
-        "rawId": "4676889",
-        "name": "Myles Montgomery",
-        "team": "Cincinnati",
-        "conf": "Big 12",
-        "year": 2023,
-        "rushYds": 428,
-        "rushCar": 66,
-        "rushTd": 3,
-        "recYds": 5,
-        "rushCarShare": 12.9,
-        "recYdShare": 0.2,
-        "usageRush": 13.3,
-        "avgPpaRush": 0.257,
-        "avgPpaPass": -0.61,
-        "heightIn": 71,
-        "weightLb": 205
-      },
-      {
         "id": "2023_4682904",
         "rawId": "4682904",
         "name": "Zahir Abdus-Salaam",
@@ -257069,25 +255950,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 235
       },
       {
-        "id": "2023_4685246",
-        "rawId": "4685246",
-        "name": "Kaytron Allen",
-        "team": "Penn State",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rushYds": 902,
-        "rushCar": 172,
-        "rushTd": 6,
-        "recYds": 81,
-        "rushCarShare": 33.6,
-        "recYdShare": 2.9,
-        "usageRush": 35.1,
-        "avgPpaRush": 0.156,
-        "avgPpaPass": 0.239,
-        "heightIn": 71,
-        "weightLb": 217
-      },
-      {
         "id": "2023_4685385",
         "rawId": "4685385",
         "name": "Anthony Hankerson",
@@ -257105,25 +255967,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaPass": 0.297,
         "heightIn": 68,
         "weightLb": 206
-      },
-      {
-        "id": "2023_4685470",
-        "rawId": "4685470",
-        "name": "Le'Veon Moss",
-        "team": "Texas A&M",
-        "conf": "SEC",
-        "year": 2023,
-        "rushYds": 484,
-        "rushCar": 96,
-        "rushTd": 5,
-        "recYds": 84,
-        "rushCarShare": 21.2,
-        "recYdShare": 2.4,
-        "usageRush": 32.1,
-        "avgPpaRush": 0.238,
-        "avgPpaPass": 0.496,
-        "heightIn": 71,
-        "weightLb": 210
       },
       {
         "id": "2023_4685489",
@@ -257162,25 +256005,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaPass": 0.552,
         "heightIn": 72,
         "weightLb": 205
-      },
-      {
-        "id": "2023_4685555",
-        "rawId": "4685555",
-        "name": "Nicholas Singleton",
-        "team": "Penn State",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rushYds": 752,
-        "rushCar": 171,
-        "rushTd": 8,
-        "recYds": 308,
-        "rushCarShare": 33.4,
-        "recYdShare": 11,
-        "usageRush": 34.9,
-        "avgPpaRush": 0.021,
-        "avgPpaPass": 0.685,
-        "heightIn": 72,
-        "weightLb": 224
       },
       {
         "id": "2023_4685699",
@@ -257392,25 +256216,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 210
       },
       {
-        "id": "2023_4688835",
-        "rawId": "4688835",
-        "name": "Roman Hemby",
-        "team": "Maryland",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rushYds": 680,
-        "rushCar": 143,
-        "rushTd": 4,
-        "recYds": 349,
-        "rushCarShare": 37.8,
-        "recYdShare": 9.6,
-        "usageRush": 39.8,
-        "avgPpaRush": 0.025,
-        "avgPpaPass": 0.407,
-        "heightIn": 72,
-        "weightLb": 208
-      },
-      {
         "id": "2023_4690120",
         "rawId": "4690120",
         "name": "Johnny Richardson",
@@ -257484,25 +256289,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaRush": 0.038,
         "avgPpaPass": 0.107,
         "heightIn": 72,
-        "weightLb": 210
-      },
-      {
-        "id": "2023_4696044",
-        "rawId": "4696044",
-        "name": "Kaelon Black",
-        "team": "James Madison",
-        "conf": "Sun Belt",
-        "year": 2023,
-        "rushYds": 637,
-        "rushCar": 142,
-        "rushTd": 1,
-        "recYds": 238,
-        "rushCarShare": 33,
-        "recYdShare": 6.4,
-        "usageRush": 32.1,
-        "avgPpaRush": -0.061,
-        "avgPpaPass": 1.015,
-        "heightIn": 70,
         "weightLb": 210
       },
       {
@@ -257639,25 +256425,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 220
       },
       {
-        "id": "2023_4702555",
-        "rawId": "4702555",
-        "name": "Jonah Coleman",
-        "team": "Arizona",
-        "conf": "Pac-12",
-        "year": 2023,
-        "rushYds": 871,
-        "rushCar": 128,
-        "rushTd": 5,
-        "recYds": 283,
-        "rushCarShare": 33.2,
-        "recYdShare": 7.1,
-        "usageRush": 34.2,
-        "avgPpaRush": 0.364,
-        "avgPpaPass": 0.4,
-        "heightIn": 69,
-        "weightLb": 228
-      },
-      {
         "id": "2023_4705930",
         "rawId": "4705930",
         "name": "Hahsaun Wilson",
@@ -257772,25 +256539,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 210
       },
       {
-        "id": "2023_4832846",
-        "rawId": "4832846",
-        "name": "Demond Claiborne",
-        "team": "Wake Forest",
-        "conf": "ACC",
-        "year": 2023,
-        "rushYds": 586,
-        "rushCar": 137,
-        "rushTd": 5,
-        "recYds": 35,
-        "rushCarShare": 29.7,
-        "recYdShare": 1.5,
-        "usageRush": 37.7,
-        "avgPpaRush": 0.025,
-        "avgPpaPass": 0.528,
-        "heightIn": 70,
-        "weightLb": 195
-      },
-      {
         "id": "2023_4832849",
         "rawId": "4832849",
         "name": "Gavin Garcia",
@@ -257808,25 +256556,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaPass": -0.49,
         "heightIn": 68,
         "weightLb": 195
-      },
-      {
-        "id": "2023_4832955",
-        "rawId": "4832955",
-        "name": "Emmett Johnson",
-        "team": "Nebraska",
-        "conf": "Big Ten",
-        "year": 2023,
-        "rushYds": 411,
-        "rushCar": 90,
-        "rushTd": 2,
-        "recYds": 46,
-        "rushCarShare": 19.1,
-        "recYdShare": 2.8,
-        "usageRush": 27,
-        "avgPpaRush": 0.079,
-        "avgPpaPass": 0.23,
-        "heightIn": 71,
-        "weightLb": 200
       },
       {
         "id": "2023_4837335",
@@ -257941,25 +256670,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaPass": 0.561,
         "heightIn": 74,
         "weightLb": 225
-      },
-      {
-        "id": "2023_4870808",
-        "rawId": "4870808",
-        "name": "Jeremiyah Love",
-        "team": "Notre Dame",
-        "conf": "FBS Independents",
-        "year": 2023,
-        "rushYds": 385,
-        "rushCar": 71,
-        "rushTd": 1,
-        "recYds": 77,
-        "rushCarShare": 15.8,
-        "recYdShare": 2.4,
-        "usageRush": 15.8,
-        "avgPpaRush": 0.06,
-        "avgPpaPass": 0.714,
-        "heightIn": 72,
-        "weightLb": 214
       },
       {
         "id": "2023_4870934",
@@ -258475,25 +257185,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 190
       },
       {
-        "id": "2023_5081526",
-        "rawId": "5081526",
-        "name": "Alex Tecza",
-        "team": "Navy",
-        "conf": "American Athletic",
-        "year": 2023,
-        "rushYds": 758,
-        "rushCar": 126,
-        "rushTd": 5,
-        "recYds": 97,
-        "rushCarShare": 23.5,
-        "recYdShare": 7.6,
-        "usageRush": 24.1,
-        "avgPpaRush": 0.134,
-        "avgPpaPass": 0.433,
-        "heightIn": 72,
-        "weightLb": 199
-      },
-      {
         "id": "2023_5081926",
         "rawId": "5081926",
         "name": "Tawee Walker",
@@ -258513,25 +257204,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 218
       },
       {
-        "id": "2023_5081999",
-        "rawId": "5081999",
-        "name": "CJ Donaldson",
-        "team": "West Virginia",
-        "conf": "Big 12",
-        "year": 2023,
-        "rushYds": 798,
-        "rushCar": 171,
-        "rushTd": 11,
-        "recYds": 59,
-        "rushCarShare": 31,
-        "recYdShare": 2.2,
-        "usageRush": 31.4,
-        "avgPpaRush": 0.299,
-        "avgPpaPass": 0.346,
-        "heightIn": 74,
-        "weightLb": 232
-      },
-      {
         "id": "2023_5082251",
         "rawId": "5082251",
         "name": "Vann Schield",
@@ -258549,25 +257221,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaPass": 0.666,
         "heightIn": 71,
         "weightLb": 215
-      },
-      {
-        "id": "2023_5082269",
-        "rawId": "5082269",
-        "name": "Dean Connors",
-        "team": "Rice",
-        "conf": "American Athletic",
-        "year": 2023,
-        "rushYds": 771,
-        "rushCar": 121,
-        "rushTd": 7,
-        "recYds": 403,
-        "rushCarShare": 32.4,
-        "recYdShare": 12.3,
-        "usageRush": 32.8,
-        "avgPpaRush": 0.374,
-        "avgPpaPass": 0.388,
-        "heightIn": 72,
-        "weightLb": 206
       },
       {
         "id": "2023_5084178",
@@ -258779,25 +257432,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 220
       },
       {
-        "id": "2023_5151317",
-        "rawId": "5151317",
-        "name": "Robert Henry",
-        "team": "UTSA",
-        "conf": "American Athletic",
-        "year": 2023,
-        "rushYds": 588,
-        "rushCar": 127,
-        "rushTd": 11,
-        "recYds": 115,
-        "rushCarShare": 25.4,
-        "recYdShare": 3.5,
-        "usageRush": 25.7,
-        "avgPpaRush": 0.089,
-        "avgPpaPass": 0.333,
-        "heightIn": 69,
-        "weightLb": 205
-      },
-      {
         "id": "2023_5151906",
         "rawId": "5151906",
         "name": "Dylan Carson",
@@ -258853,25 +257487,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaPass": 0.868,
         "heightIn": 73,
         "weightLb": 214
-      },
-      {
-        "id": "2023_5153650",
-        "rawId": "5153650",
-        "name": "Davon Booth",
-        "team": "Utah State",
-        "conf": "Mountain West",
-        "year": 2023,
-        "rushYds": 805,
-        "rushCar": 120,
-        "rushTd": 6,
-        "recYds": 50,
-        "rushCarShare": 24.2,
-        "recYdShare": 1.5,
-        "usageRush": 28.5,
-        "avgPpaRush": 0.218,
-        "avgPpaPass": -0.008,
-        "heightIn": 70,
-        "weightLb": 205
       },
       {
         "id": "2023_5154339",
@@ -272138,25 +270753,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 220
       },
       {
-        "id": "2023_4428993",
-        "rawId": "4428993",
-        "name": "Haynes King",
-        "team": "Georgia Tech",
-        "conf": "ACC",
-        "year": 2023,
-        "passYds": 2842,
-        "passAtt": 367,
-        "passTd": 27,
-        "rushYds": 737,
-        "compPct": 61.6,
-        "usagePass": 96.8,
-        "usageRush": 21.7,
-        "avgPpaPass": 0.429,
-        "avgPpaRush": 0.532,
-        "heightIn": 75,
-        "weightLb": 215
-      },
-      {
         "id": "2023_4429032",
         "rawId": "4429032",
         "name": "Hudson Card",
@@ -272214,63 +270810,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 235
       },
       {
-        "id": "2023_4430841",
-        "rawId": "4430841",
-        "name": "Carson Beck",
-        "team": "Georgia",
-        "conf": "SEC",
-        "year": 2023,
-        "passYds": 3941,
-        "passAtt": 417,
-        "passTd": 24,
-        "rushYds": 116,
-        "compPct": 72.4,
-        "usagePass": 91.1,
-        "usageRush": 10.6,
-        "avgPpaPass": 0.531,
-        "avgPpaRush": 0.438,
-        "heightIn": 76,
-        "weightLb": 220
-      },
-      {
-        "id": "2023_4431325",
-        "rawId": "4431325",
-        "name": "Taylen Green",
-        "team": "Boise State",
-        "conf": "Mountain West",
-        "year": 2023,
-        "passYds": 1752,
-        "passAtt": 212,
-        "passTd": 11,
-        "rushYds": 436,
-        "compPct": 57.1,
-        "usagePass": 57.4,
-        "usageRush": 13.8,
-        "avgPpaPass": 0.346,
-        "avgPpaRush": 0.346,
-        "heightIn": 78,
-        "weightLb": 224
-      },
-      {
-        "id": "2023_4431465",
-        "rawId": "4431465",
-        "name": "Behren Morton",
-        "team": "Texas Tech",
-        "conf": "Big 12",
-        "year": 2023,
-        "passYds": 1754,
-        "passAtt": 294,
-        "passTd": 15,
-        "rushYds": 3,
-        "compPct": 61.9,
-        "usagePass": 83.8,
-        "usageRush": 9.3,
-        "avgPpaPass": 0.109,
-        "avgPpaRush": 0.489,
-        "heightIn": 74,
-        "weightLb": 220
-      },
-      {
         "id": "2023_4431948",
         "rawId": "4431948",
         "name": "TJ Finley",
@@ -272288,25 +270827,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaRush": 0.36,
         "heightIn": 79,
         "weightLb": 238
-      },
-      {
-        "id": "2023_4432722",
-        "rawId": "4432722",
-        "name": "Athan Kaliakmanis",
-        "team": "Minnesota",
-        "conf": "Big Ten",
-        "year": 2023,
-        "passYds": 1838,
-        "passAtt": 294,
-        "passTd": 14,
-        "rushYds": 94,
-        "compPct": 53.1,
-        "usagePass": 98.1,
-        "usageRush": 12.1,
-        "avgPpaPass": 0.177,
-        "avgPpaRush": 0.354,
-        "heightIn": 75,
-        "weightLb": 212
       },
       {
         "id": "2023_4432767",
@@ -272556,25 +271076,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 200
       },
       {
-        "id": "2023_4597679",
-        "rawId": "4597679",
-        "name": "Luke Altmyer",
-        "team": "Illinois",
-        "conf": "Big Ten",
-        "year": 2023,
-        "passYds": 1883,
-        "passAtt": 270,
-        "passTd": 13,
-        "rushYds": 282,
-        "compPct": 64.8,
-        "usagePass": 91.4,
-        "usageRush": 23.4,
-        "avgPpaPass": 0.26,
-        "avgPpaRush": 0.458,
-        "heightIn": 74,
-        "weightLb": 205
-      },
-      {
         "id": "2023_4678010",
         "rawId": "4678010",
         "name": "Kyron Drones",
@@ -272668,25 +271169,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaRush": 0.037,
         "heightIn": 74,
         "weightLb": 200
-      },
-      {
-        "id": "2023_4685413",
-        "rawId": "4685413",
-        "name": "Cade Klubnik",
-        "team": "Clemson",
-        "conf": "ACC",
-        "year": 2023,
-        "passYds": 2844,
-        "passAtt": 454,
-        "passTd": 19,
-        "rushYds": 182,
-        "compPct": 63.9,
-        "usagePass": 96.1,
-        "usageRush": 19.5,
-        "avgPpaPass": 0.191,
-        "avgPpaRush": 0.172,
-        "heightIn": 74,
-        "weightLb": 210
       },
       {
         "id": "2023_4685454",
@@ -272860,25 +271342,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 220
       },
       {
-        "id": "2023_4714771",
-        "rawId": "4714771",
-        "name": "Drew Allar",
-        "team": "Penn State",
-        "conf": "Big Ten",
-        "year": 2023,
-        "passYds": 2631,
-        "passAtt": 388,
-        "passTd": 25,
-        "rushYds": 210,
-        "compPct": 60.1,
-        "usagePass": 94.5,
-        "usageRush": 11.7,
-        "avgPpaPass": 0.323,
-        "avgPpaRush": 0.697,
-        "heightIn": 77,
-        "weightLb": 235
-      },
-      {
         "id": "2023_4773919",
         "rawId": "4773919",
         "name": "Thomas Castellanos",
@@ -272953,25 +271416,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaRush": -0.918,
         "heightIn": 75,
         "weightLb": 212
-      },
-      {
-        "id": "2023_4837248",
-        "rawId": "4837248",
-        "name": "Fernando Mendoza",
-        "team": "California",
-        "conf": "Pac-12",
-        "year": 2023,
-        "passYds": 1708,
-        "passAtt": 243,
-        "passTd": 14,
-        "rushYds": 86,
-        "compPct": 63,
-        "usagePass": 81.8,
-        "usageRush": 11.7,
-        "avgPpaPass": 0.325,
-        "avgPpaRush": 0.268,
-        "heightIn": 77,
-        "weightLb": 225
       },
       {
         "id": "2023_4838679",
@@ -273162,25 +271606,6 @@ const COLLEGE_SCOUTING = {
         "avgPpaRush": 0.242,
         "heightIn": 72,
         "weightLb": 200
-      },
-      {
-        "id": "2023_5151948",
-        "rawId": "5151948",
-        "name": "Joey Aguilar",
-        "team": "App State",
-        "conf": "Sun Belt",
-        "year": 2023,
-        "passYds": 3754,
-        "passAtt": 459,
-        "passTd": 33,
-        "rushYds": 249,
-        "compPct": 63.6,
-        "usagePass": 97,
-        "usageRush": 12.9,
-        "avgPpaPass": 0.46,
-        "avgPpaRush": 0.314,
-        "heightIn": 75,
-        "weightLb": 225
       },
       {
         "id": "2024_102597",
@@ -283338,78 +281763,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.825
         }
       ],
-      "2023_4430185": [
-        {
-          "id": "2021_4038966",
-          "name": "Jack Sorenson",
-          "team": "Miami (OH)",
-          "year": 2021,
-          "dist": 0.745
-        },
-        {
-          "id": "2015_3116165",
-          "name": "Chris Godwin",
-          "team": "Penn State",
-          "year": 2015,
-          "dist": 0.758
-        },
-        {
-          "id": "2022_4244598",
-          "name": "Keylon Stokes",
-          "team": "Tulsa",
-          "year": 2022,
-          "dist": 0.919
-        },
-        {
-          "id": "2016_550351",
-          "name": "Jerome Lane",
-          "team": "Akron",
-          "year": 2016,
-          "dist": 0.948
-        },
-        {
-          "id": "2017_3126197",
-          "name": "Steven Dunbar",
-          "team": "Houston",
-          "year": 2017,
-          "dist": 0.954
-        },
-        {
-          "id": "2020_4569618",
-          "name": "Garrett Wilson",
-          "team": "Ohio State",
-          "year": 2020,
-          "dist": 0.964
-        },
-        {
-          "id": "2021_4361029",
-          "name": "Jaivon Heiligh",
-          "team": "Coastal Carolina",
-          "year": 2021,
-          "dist": 1.065
-        },
-        {
-          "id": "2015_535857",
-          "name": "Aaron Burbridge",
-          "team": "Michigan State",
-          "year": 2015,
-          "dist": 1.114
-        },
-        {
-          "id": "2026_5290573",
-          "name": "Rasean Jones",
-          "team": "Boise State",
-          "year": 2026,
-          "dist": 1.125
-        },
-        {
-          "id": "2018_4064980",
-          "name": "Damonte Coxie",
-          "team": "Memphis",
-          "year": 2018,
-          "dist": 1.134
-        }
-      ],
       "2023_4430270": [
         {
           "id": "2023_4429056",
@@ -284778,78 +283131,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.77
         }
       ],
-      "2023_4431597": [
-        {
-          "id": "2022_4595348",
-          "name": "Malik Nabers",
-          "team": "LSU",
-          "year": 2022,
-          "dist": 0.466
-        },
-        {
-          "id": "2023_4587977",
-          "name": "Sam Brown",
-          "team": "Houston",
-          "year": 2023,
-          "dist": 0.482
-        },
-        {
-          "id": "2024_4431597",
-          "name": "Roc Taylor",
-          "team": "Memphis",
-          "year": 2024,
-          "dist": 0.686
-        },
-        {
-          "id": "2024_4696147",
-          "name": "Kenneth Womack",
-          "team": "Western Michigan",
-          "year": 2024,
-          "dist": 0.944
-        },
-        {
-          "id": "2023_4428532",
-          "name": "Ainias Smith",
-          "team": "Texas A&M",
-          "year": 2023,
-          "dist": 0.971
-        },
-        {
-          "id": "2023_4429684",
-          "name": "Anthony Gould",
-          "team": "Oregon State",
-          "year": 2023,
-          "dist": 0.978
-        },
-        {
-          "id": "2021_4244649",
-          "name": "Bryce Singleton",
-          "team": "Florida International",
-          "year": 2021,
-          "dist": 1.04
-        },
-        {
-          "id": "2022_4373077",
-          "name": "Malik Knowles",
-          "team": "Kansas State",
-          "year": 2022,
-          "dist": 1.045
-        },
-        {
-          "id": "2024_4873237",
-          "name": "Kaedin Robinson",
-          "team": "App State",
-          "year": 2024,
-          "dist": 1.052
-        },
-        {
-          "id": "2023_4433901",
-          "name": "Corey Rucker",
-          "team": "Arkansas State",
-          "year": 2023,
-          "dist": 1.063
-        }
-      ],
       "2023_4431600": [
         {
           "id": "2024_4570190",
@@ -285280,150 +283561,6 @@ const COLLEGE_SCOUTING = {
           "team": "Kansas",
           "year": 2023,
           "dist": 0.766
-        }
-      ],
-      "2023_4433901": [
-        {
-          "id": "2024_4565297",
-          "name": "Dontae Fleming",
-          "team": "Tulane",
-          "year": 2024,
-          "dist": 0.806
-        },
-        {
-          "id": "2013_480972",
-          "name": "Travis Reynolds",
-          "team": "Utah State",
-          "year": 2013,
-          "dist": 0.816
-        },
-        {
-          "id": "2024_5121334",
-          "name": "Jayce Brown",
-          "team": "Kansas State",
-          "year": 2024,
-          "dist": 0.859
-        },
-        {
-          "id": "2013_531670",
-          "name": "Breshad Perriman",
-          "team": "UCF",
-          "year": 2013,
-          "dist": 0.892
-        },
-        {
-          "id": "2024_4710855",
-          "name": "Konata Mumpfield",
-          "team": "Pittsburgh",
-          "year": 2024,
-          "dist": 0.907
-        },
-        {
-          "id": "2022_4567596",
-          "name": "Christan Horn",
-          "team": "App State",
-          "year": 2022,
-          "dist": 0.912
-        },
-        {
-          "id": "2013_503204",
-          "name": "Tony Lippett",
-          "team": "Michigan State",
-          "year": 2013,
-          "dist": 0.919
-        },
-        {
-          "id": "2022_4687556",
-          "name": "Justice Powers",
-          "team": "New Mexico State",
-          "year": 2022,
-          "dist": 0.921
-        },
-        {
-          "id": "2013_500414",
-          "name": "Rashad Lawrence",
-          "team": "Northwestern",
-          "year": 2013,
-          "dist": 0.944
-        },
-        {
-          "id": "2024_4869961",
-          "name": "Chris Bell",
-          "team": "Louisville",
-          "year": 2024,
-          "dist": 0.966
-        }
-      ],
-      "2023_4433906": [
-        {
-          "id": "2026_5290902",
-          "name": "Jonathan Stafford Jr.",
-          "team": "Western Kentucky",
-          "year": 2026,
-          "dist": 0.369
-        },
-        {
-          "id": "2017_3122446",
-          "name": "Luke Timian",
-          "team": "Indiana",
-          "year": 2017,
-          "dist": 0.5
-        },
-        {
-          "id": "2015_534842",
-          "name": "Mose Frazier",
-          "team": "Memphis",
-          "year": 2015,
-          "dist": 0.507
-        },
-        {
-          "id": "2015_546314",
-          "name": "Demarcus Robinson",
-          "team": "Florida",
-          "year": 2015,
-          "dist": 0.573
-        },
-        {
-          "id": "2019_4240120",
-          "name": "Emeka Emezie",
-          "team": "NC State",
-          "year": 2019,
-          "dist": 0.577
-        },
-        {
-          "id": "2019_3918448",
-          "name": "OJ Clark",
-          "team": "New Mexico State",
-          "year": 2019,
-          "dist": 0.592
-        },
-        {
-          "id": "2017_3929831",
-          "name": "Darrell Stewart Jr.",
-          "team": "Michigan State",
-          "year": 2017,
-          "dist": 0.605
-        },
-        {
-          "id": "2026_4831976",
-          "name": "Javon Tracy",
-          "team": "Minnesota",
-          "year": 2026,
-          "dist": 0.622
-        },
-        {
-          "id": "2014_502918",
-          "name": "Deon Long",
-          "team": "Maryland",
-          "year": 2014,
-          "dist": 0.622
-        },
-        {
-          "id": "2016_552734",
-          "name": "Josh Knight",
-          "team": "Marshall",
-          "year": 2016,
-          "dist": 0.668
         }
       ],
       "2023_4433940": [
@@ -286072,78 +284209,6 @@ const COLLEGE_SCOUTING = {
           "team": "Miami (OH)",
           "year": 2024,
           "dist": 0.836
-        }
-      ],
-      "2023_4569001": [
-        {
-          "id": "2019_4379569",
-          "name": "Jesse Matthews",
-          "team": "San Diego State",
-          "year": 2019,
-          "dist": 0.569
-        },
-        {
-          "id": "2022_4426485",
-          "name": "Jonathan Mingo",
-          "team": "Ole Miss",
-          "year": 2022,
-          "dist": 0.586
-        },
-        {
-          "id": "2014_537404",
-          "name": "Jenson Stoshak",
-          "team": "Florida Atlantic",
-          "year": 2014,
-          "dist": 0.589
-        },
-        {
-          "id": "2018_4240626",
-          "name": "Jeff Thomas",
-          "team": "Miami",
-          "year": 2018,
-          "dist": 0.647
-        },
-        {
-          "id": "2023_4368797",
-          "name": "Ahmad Edwards",
-          "team": "Ball State",
-          "year": 2023,
-          "dist": 0.676
-        },
-        {
-          "id": "2014_533085",
-          "name": "Malachi Jones",
-          "team": "App State",
-          "year": 2014,
-          "dist": 0.677
-        },
-        {
-          "id": "2023_4569559",
-          "name": "Devaughn Vele",
-          "team": "Utah",
-          "year": 2023,
-          "dist": 0.681
-        },
-        {
-          "id": "2016_534604",
-          "name": "Deante Burton",
-          "team": "Kansas State",
-          "year": 2016,
-          "dist": 0.688
-        },
-        {
-          "id": "2026_5162858",
-          "name": "Bryson Hammer",
-          "team": "Toledo",
-          "year": 2026,
-          "dist": 0.694
-        },
-        {
-          "id": "2016_3125293",
-          "name": "Justin Holmes",
-          "team": "San José State",
-          "year": 2016,
-          "dist": 0.713
         }
       ],
       "2023_4569086": [
@@ -287730,78 +285795,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.5
         }
       ],
-      "2023_4596347": [
-        {
-          "id": "2018_4035818",
-          "name": "Theo Howard",
-          "team": "UCLA",
-          "year": 2018,
-          "dist": 0.292
-        },
-        {
-          "id": "2025_5141572",
-          "name": "Andrew Marsh",
-          "team": "Michigan",
-          "year": 2025,
-          "dist": 0.494
-        },
-        {
-          "id": "2023_4379405",
-          "name": "Jaylen Johnson",
-          "team": "East Carolina",
-          "year": 2023,
-          "dist": 0.541
-        },
-        {
-          "id": "2015_530860",
-          "name": "Chance Allen",
-          "team": "Houston",
-          "year": 2015,
-          "dist": 0.556
-        },
-        {
-          "id": "2014_535877",
-          "name": "Keon Hatcher",
-          "team": "Arkansas",
-          "year": 2014,
-          "dist": 0.604
-        },
-        {
-          "id": "2020_4363528",
-          "name": "Tanner Knue",
-          "team": "Eastern Michigan",
-          "year": 2020,
-          "dist": 0.648
-        },
-        {
-          "id": "2016_3123226",
-          "name": "Jonathan Duhart",
-          "team": "Old Dominion",
-          "year": 2016,
-          "dist": 0.654
-        },
-        {
-          "id": "2019_3916124",
-          "name": "Dalton Schoen",
-          "team": "Kansas State",
-          "year": 2019,
-          "dist": 0.656
-        },
-        {
-          "id": "2022_4249426",
-          "name": "Jalen Wayne",
-          "team": "South Alabama",
-          "year": 2022,
-          "dist": 0.663
-        },
-        {
-          "id": "2021_4429362",
-          "name": "Jalon Calhoun",
-          "team": "Duke",
-          "year": 2021,
-          "dist": 0.665
-        }
-      ],
       "2023_4596539": [
         {
           "id": "2022_4430656",
@@ -288378,78 +286371,6 @@ const COLLEGE_SCOUTING = {
           "dist": 1.055
         }
       ],
-      "2023_4605951": [
-        {
-          "id": "2022_4249315",
-          "name": "Kris Thornton",
-          "team": "James Madison",
-          "year": 2022,
-          "dist": 1.152
-        },
-        {
-          "id": "2013_500915",
-          "name": "TJ Jones",
-          "team": "Notre Dame",
-          "year": 2013,
-          "dist": 1.291
-        },
-        {
-          "id": "2014_551571",
-          "name": "DeAndre Smelter",
-          "team": "Georgia Tech",
-          "year": 2014,
-          "dist": 1.292
-        },
-        {
-          "id": "2013_501535",
-          "name": "Kenny Shaw",
-          "team": "Florida State",
-          "year": 2013,
-          "dist": 1.423
-        },
-        {
-          "id": "2024_4566157",
-          "name": "Luke Floriea",
-          "team": "Kent State",
-          "year": 2024,
-          "dist": 1.439
-        },
-        {
-          "id": "2013_501138",
-          "name": "Allen Hurns",
-          "team": "Miami",
-          "year": 2013,
-          "dist": 1.561
-        },
-        {
-          "id": "2013_513727",
-          "name": "Darren Waller",
-          "team": "Georgia Tech",
-          "year": 2013,
-          "dist": 1.754
-        },
-        {
-          "id": "2013_513025",
-          "name": "Cody Latimer",
-          "team": "Indiana",
-          "year": 2013,
-          "dist": 1.766
-        },
-        {
-          "id": "2022_4689334",
-          "name": "Malik Heath",
-          "team": "Ole Miss",
-          "year": 2022,
-          "dist": 1.768
-        },
-        {
-          "id": "2024_5081322",
-          "name": "Cam Camper",
-          "team": "Boise State",
-          "year": 2024,
-          "dist": 1.773
-        }
-      ],
       "2023_4608793": [
         {
           "id": "2025_4570132",
@@ -288520,78 +286441,6 @@ const COLLEGE_SCOUTING = {
           "team": "Oklahoma State",
           "year": 2022,
           "dist": 0.789
-        }
-      ],
-      "2023_4612246": [
-        {
-          "id": "2013_483313",
-          "name": "D.J. Banks",
-          "team": "Louisiana Tech",
-          "year": 2013,
-          "dist": 0.206
-        },
-        {
-          "id": "2015_547591",
-          "name": "Darren Andrews",
-          "team": "UCLA",
-          "year": 2015,
-          "dist": 0.489
-        },
-        {
-          "id": "2017_3139154",
-          "name": "Trever Ryen",
-          "team": "Iowa State",
-          "year": 2017,
-          "dist": 0.538
-        },
-        {
-          "id": "2015_547867",
-          "name": "Aregeros Turner",
-          "team": "Northern Illinois",
-          "year": 2015,
-          "dist": 0.587
-        },
-        {
-          "id": "2020_4570219",
-          "name": "Jared Smart",
-          "team": "Hawai'i",
-          "year": 2020,
-          "dist": 0.609
-        },
-        {
-          "id": "2018_3135321",
-          "name": "Hunter Renfrow",
-          "team": "Clemson",
-          "year": 2018,
-          "dist": 0.612
-        },
-        {
-          "id": "2014_501210",
-          "name": "Willie Byrn",
-          "team": "Virginia Tech",
-          "year": 2014,
-          "dist": 0.624
-        },
-        {
-          "id": "2026_5160197",
-          "name": "Darius Cannon",
-          "team": "Jacksonville State",
-          "year": 2026,
-          "dist": 0.67
-        },
-        {
-          "id": "2021_4586312",
-          "name": "Jaylin Noel",
-          "team": "Iowa State",
-          "year": 2021,
-          "dist": 0.682
-        },
-        {
-          "id": "2018_3917634",
-          "name": "Trenard Davis",
-          "team": "Illinois",
-          "year": 2018,
-          "dist": 0.685
         }
       ],
       "2023_4613087": [
@@ -288666,150 +286515,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.997
         }
       ],
-      "2023_4635009": [
-        {
-          "id": "2018_4262183",
-          "name": "Kailon Carter",
-          "team": "UAB",
-          "year": 2018,
-          "dist": 0.451
-        },
-        {
-          "id": "2013_531592",
-          "name": "Marcus Henry",
-          "team": "Middle Tennessee",
-          "year": 2013,
-          "dist": 0.459
-        },
-        {
-          "id": "2013_488429",
-          "name": "Devon Smith",
-          "team": "Marshall",
-          "year": 2013,
-          "dist": 0.478
-        },
-        {
-          "id": "2013_515818",
-          "name": "Damiere Byrd",
-          "team": "South Carolina",
-          "year": 2013,
-          "dist": 0.479
-        },
-        {
-          "id": "2020_4365503",
-          "name": "Kevin Shaa",
-          "team": "Liberty",
-          "year": 2020,
-          "dist": 0.505
-        },
-        {
-          "id": "2013_506134",
-          "name": "Jerrel Brown",
-          "team": "New Mexico State",
-          "year": 2013,
-          "dist": 0.509
-        },
-        {
-          "id": "2024_4603185",
-          "name": "Markus Allen",
-          "team": "Eastern Michigan",
-          "year": 2024,
-          "dist": 0.515
-        },
-        {
-          "id": "2024_4685704",
-          "name": "Larry Simmons",
-          "team": "Southern Miss",
-          "year": 2024,
-          "dist": 0.522
-        },
-        {
-          "id": "2013_504057",
-          "name": "DeAndrew White",
-          "team": "Alabama",
-          "year": 2013,
-          "dist": 0.547
-        },
-        {
-          "id": "2013_536497",
-          "name": "Dennis Parks",
-          "team": "Rice",
-          "year": 2013,
-          "dist": 0.549
-        }
-      ],
-      "2023_4682648": [
-        {
-          "id": "2015_3126244",
-          "name": "Teddy Veal",
-          "team": "Tulane",
-          "year": 2015,
-          "dist": 0.312
-        },
-        {
-          "id": "2022_4578462",
-          "name": "Odieu Hilaire",
-          "team": "Bowling Green",
-          "year": 2022,
-          "dist": 0.435
-        },
-        {
-          "id": "2020_4240625",
-          "name": "Mike Harley",
-          "team": "Miami",
-          "year": 2020,
-          "dist": 0.457
-        },
-        {
-          "id": "2016_546644",
-          "name": "Mike Williams",
-          "team": "Clemson",
-          "year": 2016,
-          "dist": 0.485
-        },
-        {
-          "id": "2018_4038818",
-          "name": "Bryan Edwards",
-          "team": "South Carolina",
-          "year": 2018,
-          "dist": 0.504
-        },
-        {
-          "id": "2016_3915321",
-          "name": "James Gardner",
-          "team": "Miami (OH)",
-          "year": 2016,
-          "dist": 0.508
-        },
-        {
-          "id": "2022_4244617",
-          "name": "J.C. Santana",
-          "team": "Tulsa",
-          "year": 2022,
-          "dist": 0.509
-        },
-        {
-          "id": "2018_4037366",
-          "name": "Ty Lee",
-          "team": "Middle Tennessee",
-          "year": 2018,
-          "dist": 0.558
-        },
-        {
-          "id": "2017_3124964",
-          "name": "Marcus Green",
-          "team": "UL Monroe",
-          "year": 2017,
-          "dist": 0.56
-        },
-        {
-          "id": "2026_4879999",
-          "name": "Maguire Anderson",
-          "team": "Florida International",
-          "year": 2026,
-          "dist": 0.56
-        }
-      ],
       "2023_4682654": [
         {
           "id": "2022_4374391",
@@ -288882,294 +286587,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.71
         }
       ],
-      "2023_4683114": [
-        {
-          "id": "2023_4877203",
-          "name": "Gage Larvadain",
-          "team": "Miami (OH)",
-          "year": 2023,
-          "dist": 0.497
-        },
-        {
-          "id": "2022_4429184",
-          "name": "Elijhah Badger",
-          "team": "Arizona State",
-          "year": 2022,
-          "dist": 0.518
-        },
-        {
-          "id": "2026_5228764",
-          "name": "Riley Neer",
-          "team": "Ohio",
-          "year": 2026,
-          "dist": 0.568
-        },
-        {
-          "id": "2018_3914158",
-          "name": "Kahlil Lewis",
-          "team": "Cincinnati",
-          "year": 2018,
-          "dist": 0.614
-        },
-        {
-          "id": "2025_5085024",
-          "name": "CJ Williams",
-          "team": "Stanford",
-          "year": 2025,
-          "dist": 0.634
-        },
-        {
-          "id": "2025_5084967",
-          "name": "Victor Snow",
-          "team": "Buffalo",
-          "year": 2025,
-          "dist": 0.706
-        },
-        {
-          "id": "2025_5079687",
-          "name": "Jordan Shipp",
-          "team": "North Carolina",
-          "year": 2025,
-          "dist": 0.706
-        },
-        {
-          "id": "2020_4361646",
-          "name": "Yo'Heinz Tyler",
-          "team": "Ball State",
-          "year": 2020,
-          "dist": 0.754
-        },
-        {
-          "id": "2015_3125464",
-          "name": "Teddy Ruben",
-          "team": "Troy",
-          "year": 2015,
-          "dist": 0.77
-        },
-        {
-          "id": "2017_3124537",
-          "name": "KeeSean Johnson",
-          "team": "Fresno State",
-          "year": 2017,
-          "dist": 0.792
-        }
-      ],
-      "2023_4683151": [
-        {
-          "id": "2022_4259607",
-          "name": "Cam Sullivan-Brown",
-          "team": "Massachusetts",
-          "year": 2022,
-          "dist": 0.62
-        },
-        {
-          "id": "2024_4718457",
-          "name": "Noah Thomas",
-          "team": "Texas A&M",
-          "year": 2024,
-          "dist": 0.666
-        },
-        {
-          "id": "2015_538152",
-          "name": "Tres Houston",
-          "team": "Arkansas State",
-          "year": 2015,
-          "dist": 0.956
-        },
-        {
-          "id": "2013_530417",
-          "name": "Quinshad Davis",
-          "team": "North Carolina",
-          "year": 2013,
-          "dist": 0.987
-        },
-        {
-          "id": "2022_4430875",
-          "name": "Daniel Jackson",
-          "team": "Minnesota",
-          "year": 2022,
-          "dist": 1.007
-        },
-        {
-          "id": "2013_501516",
-          "name": "Mike Davis",
-          "team": "Texas",
-          "year": 2013,
-          "dist": 1.034
-        },
-        {
-          "id": "2013_106739",
-          "name": "Eric Thomas",
-          "team": "Troy",
-          "year": 2013,
-          "dist": 1.04
-        },
-        {
-          "id": "2018_3917569",
-          "name": "Ja'Marcus Bradley",
-          "team": "Louisiana",
-          "year": 2018,
-          "dist": 1.051
-        },
-        {
-          "id": "2020_4427575",
-          "name": "Jha'Quan Jackson",
-          "team": "Tulane",
-          "year": 2020,
-          "dist": 1.086
-        },
-        {
-          "id": "2013_530710",
-          "name": "Derrick Engel",
-          "team": "Minnesota",
-          "year": 2013,
-          "dist": 1.15
-        }
-      ],
-      "2023_4683153": [
-        {
-          "id": "2016_3139154",
-          "name": "Trever Ryen",
-          "team": "Iowa State",
-          "year": 2016,
-          "dist": 0.335
-        },
-        {
-          "id": "2017_4239829",
-          "name": "Ronnie Turner Jr.",
-          "team": "UAB",
-          "year": 2017,
-          "dist": 0.416
-        },
-        {
-          "id": "2013_500487",
-          "name": "Spencer Harris",
-          "team": "Illinois",
-          "year": 2013,
-          "dist": 0.419
-        },
-        {
-          "id": "2026_5225509",
-          "name": "Isaiah Johnson",
-          "team": "Cincinnati",
-          "year": 2026,
-          "dist": 0.464
-        },
-        {
-          "id": "2024_4921306",
-          "name": "Mikey Matthews",
-          "team": "California",
-          "year": 2024,
-          "dist": 0.483
-        },
-        {
-          "id": "2014_522923",
-          "name": "Joshua Bowen",
-          "team": "New Mexico State",
-          "year": 2014,
-          "dist": 0.496
-        },
-        {
-          "id": "2019_4569138",
-          "name": "Tayvian Cunningham",
-          "team": "Arizona",
-          "year": 2019,
-          "dist": 0.56
-        },
-        {
-          "id": "2022_4262016",
-          "name": "Yusuf Ali",
-          "team": "Middle Tennessee",
-          "year": 2022,
-          "dist": 0.565
-        },
-        {
-          "id": "2017_4048099",
-          "name": "Samson Nacua",
-          "team": "Utah",
-          "year": 2017,
-          "dist": 0.574
-        },
-        {
-          "id": "2020_4570550",
-          "name": "Demarcus Jones",
-          "team": "Southern Miss",
-          "year": 2020,
-          "dist": 0.577
-        }
-      ],
-      "2023_4683159": [
-        {
-          "id": "2023_4880101",
-          "name": "Tyrone Howell",
-          "team": "UL Monroe",
-          "year": 2023,
-          "dist": 0.752
-        },
-        {
-          "id": "2013_530710",
-          "name": "Derrick Engel",
-          "team": "Minnesota",
-          "year": 2013,
-          "dist": 0.986
-        },
-        {
-          "id": "2022_4430875",
-          "name": "Daniel Jackson",
-          "team": "Minnesota",
-          "year": 2022,
-          "dist": 1.177
-        },
-        {
-          "id": "2024_4879931",
-          "name": "Simeon Evans",
-          "team": "Sam Houston",
-          "year": 2024,
-          "dist": 1.189
-        },
-        {
-          "id": "2020_4427575",
-          "name": "Jha'Quan Jackson",
-          "team": "Tulane",
-          "year": 2020,
-          "dist": 1.278
-        },
-        {
-          "id": "2021_4379569",
-          "name": "Jesse Matthews",
-          "team": "San Diego State",
-          "year": 2021,
-          "dist": 1.325
-        },
-        {
-          "id": "2016_3124613",
-          "name": "Wyatt Demps",
-          "team": "Nevada",
-          "year": 2016,
-          "dist": 1.39
-        },
-        {
-          "id": "2016_3123738",
-          "name": "Myles Campbell",
-          "team": "Georgia Southern",
-          "year": 2016,
-          "dist": 1.402
-        },
-        {
-          "id": "2024_4718457",
-          "name": "Noah Thomas",
-          "team": "Texas A&M",
-          "year": 2024,
-          "dist": 1.416
-        },
-        {
-          "id": "2023_4683151",
-          "name": "Deion Burks",
-          "team": "Purdue",
-          "year": 2023,
-          "dist": 1.431
-        }
-      ],
       "2023_4683221": [
         {
           "id": "2026_5138042",
@@ -289240,78 +286657,6 @@ const COLLEGE_SCOUTING = {
           "team": "UNLV",
           "year": 2015,
           "dist": 0.6
-        }
-      ],
-      "2023_4683227": [
-        {
-          "id": "2019_4244833",
-          "name": "Quian Williams",
-          "team": "Eastern Michigan",
-          "year": 2019,
-          "dist": 0.342
-        },
-        {
-          "id": "2024_4804883",
-          "name": "Jalen Moss",
-          "team": "Fresno State",
-          "year": 2024,
-          "dist": 0.517
-        },
-        {
-          "id": "2022_4710714",
-          "name": "De'Zhaun Stribling",
-          "team": "Washington State",
-          "year": 2022,
-          "dist": 0.556
-        },
-        {
-          "id": "2022_4683886",
-          "name": "Jahmal Edrine",
-          "team": "Florida Atlantic",
-          "year": 2022,
-          "dist": 0.56
-        },
-        {
-          "id": "2024_4567784",
-          "name": "Jacolby George",
-          "team": "Miami",
-          "year": 2024,
-          "dist": 0.591
-        },
-        {
-          "id": "2019_4243975",
-          "name": "Jimmy Marshall",
-          "team": "Middle Tennessee",
-          "year": 2019,
-          "dist": 0.605
-        },
-        {
-          "id": "2023_4433830",
-          "name": "Luke Grimm",
-          "team": "Kansas",
-          "year": 2023,
-          "dist": 0.61
-        },
-        {
-          "id": "2013_504930",
-          "name": "Josh Harper",
-          "team": "Fresno State",
-          "year": 2013,
-          "dist": 0.62
-        },
-        {
-          "id": "2026_4804878",
-          "name": "Cooper Barkate",
-          "team": "Miami",
-          "year": 2026,
-          "dist": 0.625
-        },
-        {
-          "id": "2021_4243975",
-          "name": "Jimmy Marshall",
-          "team": "Middle Tennessee",
-          "year": 2021,
-          "dist": 0.634
         }
       ],
       "2023_4683412": [
@@ -289962,294 +287307,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.701
         }
       ],
-      "2023_4685261": [
-        {
-          "id": "2023_4712579",
-          "name": "Dillon Bell",
-          "team": "Georgia",
-          "year": 2023,
-          "dist": 0.33
-        },
-        {
-          "id": "2019_4365503",
-          "name": "Kevin Shaa",
-          "team": "Liberty",
-          "year": 2019,
-          "dist": 0.336
-        },
-        {
-          "id": "2016_3915802",
-          "name": "Lucky Jackson",
-          "team": "Western Kentucky",
-          "year": 2016,
-          "dist": 0.388
-        },
-        {
-          "id": "2014_532144",
-          "name": "Boone Niederhofer",
-          "team": "Texas A&M",
-          "year": 2014,
-          "dist": 0.467
-        },
-        {
-          "id": "2019_4035018",
-          "name": "Tyler Simmons",
-          "team": "Georgia",
-          "year": 2019,
-          "dist": 0.467
-        },
-        {
-          "id": "2024_5149007",
-          "name": "Miles Coleman",
-          "team": "North Texas",
-          "year": 2024,
-          "dist": 0.48
-        },
-        {
-          "id": "2016_3124776",
-          "name": "Nacarius Fant",
-          "team": "Western Kentucky",
-          "year": 2016,
-          "dist": 0.496
-        },
-        {
-          "id": "2014_3115928",
-          "name": "Malik Turner",
-          "team": "Illinois",
-          "year": 2014,
-          "dist": 0.504
-        },
-        {
-          "id": "2019_4240626",
-          "name": "Jeff Thomas",
-          "team": "Miami",
-          "year": 2019,
-          "dist": 0.515
-        },
-        {
-          "id": "2019_4245146",
-          "name": "Travell Harris",
-          "team": "Washington State",
-          "year": 2019,
-          "dist": 0.521
-        }
-      ],
-      "2023_4685307": [
-        {
-          "id": "2019_4362499",
-          "name": "Mark Pope",
-          "team": "Miami",
-          "year": 2019,
-          "dist": 0.361
-        },
-        {
-          "id": "2018_3139922",
-          "name": "Jabril Clewis",
-          "team": "Tulane",
-          "year": 2018,
-          "dist": 0.374
-        },
-        {
-          "id": "2023_4607419",
-          "name": "Keyshawn Smith",
-          "team": "SMU",
-          "year": 2023,
-          "dist": 0.379
-        },
-        {
-          "id": "2014_547616",
-          "name": "Eldridge Massington",
-          "team": "UCLA",
-          "year": 2014,
-          "dist": 0.413
-        },
-        {
-          "id": "2016_3122446",
-          "name": "Luke Timian",
-          "team": "Indiana",
-          "year": 2016,
-          "dist": 0.42
-        },
-        {
-          "id": "2022_4431600",
-          "name": "Jayden Thomas",
-          "team": "Notre Dame",
-          "year": 2022,
-          "dist": 0.426
-        },
-        {
-          "id": "2016_3915357",
-          "name": "Kyle Belack",
-          "team": "Ohio",
-          "year": 2016,
-          "dist": 0.44
-        },
-        {
-          "id": "2013_546125",
-          "name": "Kenzee Jackson",
-          "team": "UL Monroe",
-          "year": 2013,
-          "dist": 0.449
-        },
-        {
-          "id": "2013_505209",
-          "name": "Je'Ron Hamm",
-          "team": "UL Monroe",
-          "year": 2013,
-          "dist": 0.47
-        },
-        {
-          "id": "2016_3125461",
-          "name": "John Johnson",
-          "team": "Troy",
-          "year": 2016,
-          "dist": 0.484
-        }
-      ],
-      "2023_4685409": [
-        {
-          "id": "2025_4900640",
-          "name": "Kyle Parker",
-          "team": "LSU",
-          "year": 2025,
-          "dist": 0.313
-        },
-        {
-          "id": "2024_4877558",
-          "name": "Raphael Williams",
-          "team": "Pittsburgh",
-          "year": 2024,
-          "dist": 0.441
-        },
-        {
-          "id": "2024_4426815",
-          "name": "Mike Brown-Stephens",
-          "team": "South Florida",
-          "year": 2024,
-          "dist": 0.49
-        },
-        {
-          "id": "2024_4695910",
-          "name": "Xavier Guillory",
-          "team": "Arizona State",
-          "year": 2024,
-          "dist": 0.506
-        },
-        {
-          "id": "2015_3127300",
-          "name": "Brayden Lenius",
-          "team": "Washington",
-          "year": 2015,
-          "dist": 0.549
-        },
-        {
-          "id": "2021_4608793",
-          "name": "Jabre Barber",
-          "team": "Troy",
-          "year": 2021,
-          "dist": 0.576
-        },
-        {
-          "id": "2016_4039340",
-          "name": "John Niupalau",
-          "team": "Eastern Michigan",
-          "year": 2016,
-          "dist": 0.577
-        },
-        {
-          "id": "2015_3921918",
-          "name": "Tyraiq Beals",
-          "team": "UConn",
-          "year": 2015,
-          "dist": 0.581
-        },
-        {
-          "id": "2018_3125068",
-          "name": "Dominique Heath",
-          "team": "App State",
-          "year": 2018,
-          "dist": 0.592
-        },
-        {
-          "id": "2018_4048099",
-          "name": "Samson Nacua",
-          "team": "Utah",
-          "year": 2018,
-          "dist": 0.623
-        }
-      ],
-      "2023_4685424": [
-        {
-          "id": "2019_4036418",
-          "name": "Corey Xavier Sutton",
-          "team": "App State",
-          "year": 2019,
-          "dist": 0.59
-        },
-        {
-          "id": "2024_4431353",
-          "name": "Xavier Restrepo",
-          "team": "Miami",
-          "year": 2024,
-          "dist": 0.714
-        },
-        {
-          "id": "2024_5088336",
-          "name": "Makai Jackson",
-          "team": "App State",
-          "year": 2024,
-          "dist": 0.816
-        },
-        {
-          "id": "2020_4429006",
-          "name": "Rakim Jarrett",
-          "team": "Maryland",
-          "year": 2020,
-          "dist": 0.849
-        },
-        {
-          "id": "2018_4241389",
-          "name": "CeeDee Lamb",
-          "team": "Oklahoma",
-          "year": 2018,
-          "dist": 0.851
-        },
-        {
-          "id": "2021_4429479",
-          "name": "Corey Crooms",
-          "team": "Western Michigan",
-          "year": 2021,
-          "dist": 0.856
-        },
-        {
-          "id": "2023_4430914",
-          "name": "Lawrence Arnold",
-          "team": "Kansas",
-          "year": 2023,
-          "dist": 0.862
-        },
-        {
-          "id": "2023_4686612",
-          "name": "Tre Harris",
-          "team": "Ole Miss",
-          "year": 2023,
-          "dist": 0.863
-        },
-        {
-          "id": "2023_4428678",
-          "name": "Jamari Thrash",
-          "team": "Louisville",
-          "year": 2023,
-          "dist": 0.951
-        },
-        {
-          "id": "2021_4036475",
-          "name": "Brandon Bowling",
-          "team": "Utah State",
-          "year": 2021,
-          "dist": 0.959
-        }
-      ],
       "2023_4685476": [
         {
           "id": "2015_512879",
@@ -290536,78 +287593,6 @@ const COLLEGE_SCOUTING = {
           "team": "Utah",
           "year": 2026,
           "dist": 0.56
-        }
-      ],
-      "2023_4686093": [
-        {
-          "id": "2019_4241671",
-          "name": "Jeremiah Haydel",
-          "team": "Texas State",
-          "year": 2019,
-          "dist": 0.284
-        },
-        {
-          "id": "2023_4431750",
-          "name": "Kody Epps",
-          "team": "BYU",
-          "year": 2023,
-          "dist": 0.386
-        },
-        {
-          "id": "2018_4240895",
-          "name": "Jhamon Ausbon",
-          "team": "Texas A&M",
-          "year": 2018,
-          "dist": 0.438
-        },
-        {
-          "id": "2016_4046351",
-          "name": "Darrius Scott",
-          "team": "Florida International",
-          "year": 2016,
-          "dist": 0.489
-        },
-        {
-          "id": "2022_4613087",
-          "name": "Jamaal Bell",
-          "team": "Nevada",
-          "year": 2022,
-          "dist": 0.532
-        },
-        {
-          "id": "2014_546031",
-          "name": "Kris White",
-          "team": "Kent State",
-          "year": 2014,
-          "dist": 0.557
-        },
-        {
-          "id": "2018_4263712",
-          "name": "Hezekiah Grimsley",
-          "team": "Virginia Tech",
-          "year": 2018,
-          "dist": 0.582
-        },
-        {
-          "id": "2019_4258409",
-          "name": "Zachari Jackson",
-          "team": "UL Monroe",
-          "year": 2019,
-          "dist": 0.589
-        },
-        {
-          "id": "2017_3928935",
-          "name": "Pooh Stricklin",
-          "team": "Baylor",
-          "year": 2017,
-          "dist": 0.639
-        },
-        {
-          "id": "2014_536143",
-          "name": "Gehrig Dieter",
-          "team": "Bowling Green",
-          "year": 2014,
-          "dist": 0.665
         }
       ],
       "2023_4686284": [
@@ -291906,78 +288891,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.526
         }
       ],
-      "2023_4698597": [
-        {
-          "id": "2016_547591",
-          "name": "Darren Andrews",
-          "team": "UCLA",
-          "year": 2016,
-          "dist": 0.351
-        },
-        {
-          "id": "2018_4036486",
-          "name": "Justin McInnis",
-          "team": "Arkansas State",
-          "year": 2018,
-          "dist": 0.393
-        },
-        {
-          "id": "2022_4586312",
-          "name": "Jaylin Noel",
-          "team": "Iowa State",
-          "year": 2022,
-          "dist": 0.48
-        },
-        {
-          "id": "2021_4373062",
-          "name": "Phillip Brooks III",
-          "team": "Kansas State",
-          "year": 2021,
-          "dist": 0.504
-        },
-        {
-          "id": "2026_4909541",
-          "name": "Ty Harding",
-          "team": "Massachusetts",
-          "year": 2026,
-          "dist": 0.587
-        },
-        {
-          "id": "2025_4705859",
-          "name": "K.D. Hutchinson",
-          "team": "Western Kentucky",
-          "year": 2025,
-          "dist": 0.606
-        },
-        {
-          "id": "2020_4239992",
-          "name": "Amari Rodgers",
-          "team": "Clemson",
-          "year": 2020,
-          "dist": 0.66
-        },
-        {
-          "id": "2019_3932355",
-          "name": "Micah Simon",
-          "team": "BYU",
-          "year": 2019,
-          "dist": 0.693
-        },
-        {
-          "id": "2014_550214",
-          "name": "Jared Murphy",
-          "team": "Miami (OH)",
-          "year": 2014,
-          "dist": 0.717
-        },
-        {
-          "id": "2017_4240895",
-          "name": "Jhamon Ausbon",
-          "team": "Texas A&M",
-          "year": 2017,
-          "dist": 0.721
-        }
-      ],
       "2023_4699782": [
         {
           "id": "2018_3933311",
@@ -292770,150 +289683,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.65
         }
       ],
-      "2023_4712579": [
-        {
-          "id": "2023_4685261",
-          "name": "Germie Bernard",
-          "team": "Washington",
-          "year": 2023,
-          "dist": 0.33
-        },
-        {
-          "id": "2018_3128317",
-          "name": "Juwann Winfree",
-          "team": "Colorado",
-          "year": 2018,
-          "dist": 0.374
-        },
-        {
-          "id": "2016_3124776",
-          "name": "Nacarius Fant",
-          "team": "Western Kentucky",
-          "year": 2016,
-          "dist": 0.374
-        },
-        {
-          "id": "2018_3914182",
-          "name": "Deondre Farrier",
-          "team": "East Carolina",
-          "year": 2018,
-          "dist": 0.382
-        },
-        {
-          "id": "2022_4055165",
-          "name": "Renard Bell",
-          "team": "Washington State",
-          "year": 2022,
-          "dist": 0.44
-        },
-        {
-          "id": "2014_3124785",
-          "name": "Antwane Grant",
-          "team": "Western Kentucky",
-          "year": 2014,
-          "dist": 0.509
-        },
-        {
-          "id": "2019_4035018",
-          "name": "Tyler Simmons",
-          "team": "Georgia",
-          "year": 2019,
-          "dist": 0.529
-        },
-        {
-          "id": "2019_4055165",
-          "name": "Renard Bell",
-          "team": "Washington State",
-          "year": 2019,
-          "dist": 0.537
-        },
-        {
-          "id": "2019_4245144",
-          "name": "Davontavean Martin",
-          "team": "Washington State",
-          "year": 2019,
-          "dist": 0.554
-        },
-        {
-          "id": "2019_4240626",
-          "name": "Jeff Thomas",
-          "team": "Miami",
-          "year": 2019,
-          "dist": 0.558
-        }
-      ],
-      "2023_4713277": [
-        {
-          "id": "2018_4242506",
-          "name": "Jaylon Redd",
-          "team": "Oregon",
-          "year": 2018,
-          "dist": 0.136
-        },
-        {
-          "id": "2016_4039319",
-          "name": "Antoine Porter",
-          "team": "Eastern Michigan",
-          "year": 2016,
-          "dist": 0.387
-        },
-        {
-          "id": "2014_504284",
-          "name": "Nick Jones",
-          "team": "South Carolina",
-          "year": 2014,
-          "dist": 0.416
-        },
-        {
-          "id": "2015_535178",
-          "name": "Darius Powe",
-          "team": "California",
-          "year": 2015,
-          "dist": 0.51
-        },
-        {
-          "id": "2023_5151599",
-          "name": "D.J. Washington",
-          "team": "New Mexico",
-          "year": 2023,
-          "dist": 0.525
-        },
-        {
-          "id": "2017_4038460",
-          "name": "Dillon Stoner",
-          "team": "Oklahoma State",
-          "year": 2017,
-          "dist": 0.526
-        },
-        {
-          "id": "2022_4428063",
-          "name": "Tre Mosley",
-          "team": "Michigan State",
-          "year": 2022,
-          "dist": 0.531
-        },
-        {
-          "id": "2016_4039043",
-          "name": "Collin Johnson",
-          "team": "Texas",
-          "year": 2016,
-          "dist": 0.561
-        },
-        {
-          "id": "2023_4430656",
-          "name": "Myles Price",
-          "team": "Texas Tech",
-          "year": 2023,
-          "dist": 0.563
-        },
-        {
-          "id": "2022_4567044",
-          "name": "Taylor Morin",
-          "team": "Wake Forest",
-          "year": 2022,
-          "dist": 0.601
-        }
-      ],
       "2023_4713358": [
         {
           "id": "2024_4431484",
@@ -293056,222 +289825,6 @@ const COLLEGE_SCOUTING = {
           "team": "Iowa State",
           "year": 2026,
           "dist": 0.43
-        }
-      ],
-      "2023_4714388": [
-        {
-          "id": "2014_3124069",
-          "name": "Isaiah Ford",
-          "team": "Virginia Tech",
-          "year": 2014,
-          "dist": 0.362
-        },
-        {
-          "id": "2018_3124369",
-          "name": "A.J. Richardson",
-          "team": "Boise State",
-          "year": 2018,
-          "dist": 0.369
-        },
-        {
-          "id": "2019_4426354",
-          "name": "George Pickens",
-          "team": "Georgia",
-          "year": 2019,
-          "dist": 0.477
-        },
-        {
-          "id": "2021_4042807",
-          "name": "Trevon Bradford",
-          "team": "Oregon State",
-          "year": 2021,
-          "dist": 0.478
-        },
-        {
-          "id": "2022_4249426",
-          "name": "Jalen Wayne",
-          "team": "South Alabama",
-          "year": 2022,
-          "dist": 0.51
-        },
-        {
-          "id": "2020_4244617",
-          "name": "J.C. Santana",
-          "team": "Tulsa",
-          "year": 2020,
-          "dist": 0.598
-        },
-        {
-          "id": "2019_3915821",
-          "name": "Tony Brown",
-          "team": "Colorado",
-          "year": 2019,
-          "dist": 0.624
-        },
-        {
-          "id": "2016_535877",
-          "name": "Keon Hatcher",
-          "team": "Arkansas",
-          "year": 2016,
-          "dist": 0.634
-        },
-        {
-          "id": "2023_5086233",
-          "name": "Jesse Prewitt III",
-          "team": "Central Michigan",
-          "year": 2023,
-          "dist": 0.641
-        },
-        {
-          "id": "2014_536086",
-          "name": "Alonzo Russell",
-          "team": "Toledo",
-          "year": 2014,
-          "dist": 0.643
-        }
-      ],
-      "2023_4718457": [
-        {
-          "id": "2025_4685383",
-          "name": "Isaiah Horton",
-          "team": "Alabama",
-          "year": 2025,
-          "dist": 0.417
-        },
-        {
-          "id": "2021_4373686",
-          "name": "Stefan Cobbs",
-          "team": "Boise State",
-          "year": 2021,
-          "dist": 0.431
-        },
-        {
-          "id": "2015_2157293",
-          "name": "Chris Hudson",
-          "team": "Miami (OH)",
-          "year": 2015,
-          "dist": 0.504
-        },
-        {
-          "id": "2022_4242248",
-          "name": "Austin Williams",
-          "team": "Mississippi State",
-          "year": 2022,
-          "dist": 0.609
-        },
-        {
-          "id": "2015_3127300",
-          "name": "Brayden Lenius",
-          "team": "Washington",
-          "year": 2015,
-          "dist": 0.614
-        },
-        {
-          "id": "2021_4608793",
-          "name": "Jabre Barber",
-          "team": "Troy",
-          "year": 2021,
-          "dist": 0.615
-        },
-        {
-          "id": "2021_4040779",
-          "name": "John Mitchell",
-          "team": "Florida Atlantic",
-          "year": 2021,
-          "dist": 0.643
-        },
-        {
-          "id": "2023_4701936",
-          "name": "Matthew Golden",
-          "team": "Houston",
-          "year": 2023,
-          "dist": 0.664
-        },
-        {
-          "id": "2022_4429172",
-          "name": "Traeshon Holden",
-          "team": "Alabama",
-          "year": 2022,
-          "dist": 0.67
-        },
-        {
-          "id": "2023_4361736",
-          "name": "Joseph Scates",
-          "team": "Memphis",
-          "year": 2023,
-          "dist": 0.679
-        }
-      ],
-      "2023_4723820": [
-        {
-          "id": "2024_4808839",
-          "name": "Isaiah Bond",
-          "team": "Texas",
-          "year": 2024,
-          "dist": 0.325
-        },
-        {
-          "id": "2024_4635009",
-          "name": "J.Michael Sturdivant",
-          "team": "UCLA",
-          "year": 2024,
-          "dist": 0.336
-        },
-        {
-          "id": "2023_4429125",
-          "name": "Gary Bryant Jr.",
-          "team": "Oregon",
-          "year": 2023,
-          "dist": 0.355
-        },
-        {
-          "id": "2023_4869965",
-          "name": "Kobe Prentice",
-          "team": "Alabama",
-          "year": 2023,
-          "dist": 0.365
-        },
-        {
-          "id": "2017_4046351",
-          "name": "Darrius Scott",
-          "team": "Florida International",
-          "year": 2017,
-          "dist": 0.382
-        },
-        {
-          "id": "2017_3128317",
-          "name": "Juwann Winfree",
-          "team": "Colorado",
-          "year": 2017,
-          "dist": 0.392
-        },
-        {
-          "id": "2024_4705859",
-          "name": "K.D. Hutchinson",
-          "team": "Western Kentucky",
-          "year": 2024,
-          "dist": 0.443
-        },
-        {
-          "id": "2021_4595348",
-          "name": "Malik Nabers",
-          "team": "LSU",
-          "year": 2021,
-          "dist": 0.445
-        },
-        {
-          "id": "2023_4431219",
-          "name": "Kyren Lacy",
-          "team": "LSU",
-          "year": 2023,
-          "dist": 0.449
-        },
-        {
-          "id": "2024_4890060",
-          "name": "Jack Hestera",
-          "team": "Utah State",
-          "year": 2024,
-          "dist": 0.476
         }
       ],
       "2023_4804883": [
@@ -293922,294 +290475,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.593
         }
       ],
-      "2023_4869748": [
-        {
-          "id": "2022_4361412",
-          "name": "Daniel George",
-          "team": "Akron",
-          "year": 2022,
-          "dist": 0.561
-        },
-        {
-          "id": "2025_4701951",
-          "name": "Omari Kelly",
-          "team": "Michigan State",
-          "year": 2025,
-          "dist": 0.696
-        },
-        {
-          "id": "2020_4372063",
-          "name": "Ronnie Bell",
-          "team": "Michigan",
-          "year": 2020,
-          "dist": 0.714
-        },
-        {
-          "id": "2026_5100582",
-          "name": "Hudson Clement",
-          "team": "Illinois",
-          "year": 2026,
-          "dist": 0.734
-        },
-        {
-          "id": "2026_5229589",
-          "name": "Javon Ross",
-          "team": "Tulsa",
-          "year": 2026,
-          "dist": 0.736
-        },
-        {
-          "id": "2019_4372063",
-          "name": "Ronnie Bell",
-          "team": "Michigan",
-          "year": 2019,
-          "dist": 0.753
-        },
-        {
-          "id": "2025_4875272",
-          "name": "Trond Grizzell",
-          "team": "California",
-          "year": 2025,
-          "dist": 0.757
-        },
-        {
-          "id": "2021_4361797",
-          "name": "Amare Jones",
-          "team": "Georgia Southern",
-          "year": 2021,
-          "dist": 0.759
-        },
-        {
-          "id": "2022_4360979",
-          "name": "Jose Barbon",
-          "team": "Temple",
-          "year": 2022,
-          "dist": 0.767
-        },
-        {
-          "id": "2018_3915987",
-          "name": "Flynn Nagel",
-          "team": "Northwestern",
-          "year": 2018,
-          "dist": 0.785
-        }
-      ],
-      "2023_4869961": [
-        {
-          "id": "2017_3122623",
-          "name": "Jay MacIntyre",
-          "team": "Colorado",
-          "year": 2017,
-          "dist": 0.192
-        },
-        {
-          "id": "2022_4367186",
-          "name": "Chase Cota",
-          "team": "Oregon",
-          "year": 2022,
-          "dist": 0.2
-        },
-        {
-          "id": "2014_515534",
-          "name": "Charles Lovett",
-          "team": "Colorado State",
-          "year": 2014,
-          "dist": 0.252
-        },
-        {
-          "id": "2021_4432773",
-          "name": "Brian Thomas Jr.",
-          "team": "LSU",
-          "year": 2021,
-          "dist": 0.368
-        },
-        {
-          "id": "2026_5146757",
-          "name": "Zach Williams",
-          "team": "USC",
-          "year": 2026,
-          "dist": 0.369
-        },
-        {
-          "id": "2013_505209",
-          "name": "Je'Ron Hamm",
-          "team": "UL Monroe",
-          "year": 2013,
-          "dist": 0.396
-        },
-        {
-          "id": "2013_151380",
-          "name": "Chris Williams",
-          "team": "Troy",
-          "year": 2013,
-          "dist": 0.412
-        },
-        {
-          "id": "2024_5221074",
-          "name": "Tray Taylor",
-          "team": "Coastal Carolina",
-          "year": 2024,
-          "dist": 0.415
-        },
-        {
-          "id": "2022_4428163",
-          "name": "Donovan Ollie",
-          "team": "Washington State",
-          "year": 2022,
-          "dist": 0.417
-        },
-        {
-          "id": "2014_545697",
-          "name": "Devin Clarke",
-          "team": "Middle Tennessee",
-          "year": 2014,
-          "dist": 0.429
-        }
-      ],
-      "2023_4869965": [
-        {
-          "id": "2017_3128317",
-          "name": "Juwann Winfree",
-          "team": "Colorado",
-          "year": 2017,
-          "dist": 0.253
-        },
-        {
-          "id": "2021_4038532",
-          "name": "Isaiah Graham",
-          "team": "Louisiana Tech",
-          "year": 2021,
-          "dist": 0.316
-        },
-        {
-          "id": "2017_4046351",
-          "name": "Darrius Scott",
-          "team": "Florida International",
-          "year": 2017,
-          "dist": 0.326
-        },
-        {
-          "id": "2021_4572454",
-          "name": "Marcus Washington",
-          "team": "Texas",
-          "year": 2021,
-          "dist": 0.331
-        },
-        {
-          "id": "2023_4723820",
-          "name": "Omar Cooper Jr.",
-          "team": "Indiana",
-          "year": 2023,
-          "dist": 0.365
-        },
-        {
-          "id": "2016_3122430",
-          "name": "Chris Lacy",
-          "team": "Oklahoma State",
-          "year": 2016,
-          "dist": 0.365
-        },
-        {
-          "id": "2023_4429125",
-          "name": "Gary Bryant Jr.",
-          "team": "Oregon",
-          "year": 2023,
-          "dist": 0.366
-        },
-        {
-          "id": "2023_4429981",
-          "name": "Jordan Kerley",
-          "team": "SMU",
-          "year": 2023,
-          "dist": 0.414
-        },
-        {
-          "id": "2024_4705859",
-          "name": "K.D. Hutchinson",
-          "team": "Western Kentucky",
-          "year": 2024,
-          "dist": 0.42
-        },
-        {
-          "id": "2021_4431353",
-          "name": "Xavier Restrepo",
-          "team": "Miami",
-          "year": 2021,
-          "dist": 0.438
-        }
-      ],
-      "2023_4870612": [
-        {
-          "id": "2023_4685261",
-          "name": "Germie Bernard",
-          "team": "Washington",
-          "year": 2023,
-          "dist": 0.535
-        },
-        {
-          "id": "2024_5149007",
-          "name": "Miles Coleman",
-          "team": "North Texas",
-          "year": 2024,
-          "dist": 0.604
-        },
-        {
-          "id": "2023_4712579",
-          "name": "Dillon Bell",
-          "team": "Georgia",
-          "year": 2023,
-          "dist": 0.63
-        },
-        {
-          "id": "2019_4365503",
-          "name": "Kevin Shaa",
-          "team": "Liberty",
-          "year": 2019,
-          "dist": 0.639
-        },
-        {
-          "id": "2018_3128260",
-          "name": "J-Shun Harris II",
-          "team": "Indiana",
-          "year": 2018,
-          "dist": 0.647
-        },
-        {
-          "id": "2016_3124776",
-          "name": "Nacarius Fant",
-          "team": "Western Kentucky",
-          "year": 2016,
-          "dist": 0.657
-        },
-        {
-          "id": "2019_4240626",
-          "name": "Jeff Thomas",
-          "team": "Miami",
-          "year": 2019,
-          "dist": 0.678
-        },
-        {
-          "id": "2013_517795",
-          "name": "Kam Jones",
-          "team": "UTSA",
-          "year": 2013,
-          "dist": 0.689
-        },
-        {
-          "id": "2021_4372770",
-          "name": "Braden Lenzy",
-          "team": "Notre Dame",
-          "year": 2021,
-          "dist": 0.691
-        },
-        {
-          "id": "2016_3676833",
-          "name": "KaVontae Turpin",
-          "team": "TCU",
-          "year": 2016,
-          "dist": 0.7
-        }
-      ],
       "2023_4870653": [
         {
           "id": "2020_4259499",
@@ -294570,78 +290835,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.774
         }
       ],
-      "2023_4871023": [
-        {
-          "id": "2015_3676529",
-          "name": "Jarrison Stewart",
-          "team": "TCU",
-          "year": 2015,
-          "dist": 0.322
-        },
-        {
-          "id": "2014_513131",
-          "name": "Christion Jones",
-          "team": "Alabama",
-          "year": 2014,
-          "dist": 0.337
-        },
-        {
-          "id": "2023_5092477",
-          "name": "Nicholas Cenacle",
-          "team": "Hawai'i",
-          "year": 2023,
-          "dist": 0.358
-        },
-        {
-          "id": "2022_4699354",
-          "name": "Harrison Wallace III",
-          "team": "Penn State",
-          "year": 2022,
-          "dist": 0.392
-        },
-        {
-          "id": "2017_551153",
-          "name": "Gregory Hogan",
-          "team": "New Mexico State",
-          "year": 2017,
-          "dist": 0.393
-        },
-        {
-          "id": "2023_5153074",
-          "name": "Carlos Hernandez",
-          "team": "Washington State",
-          "year": 2023,
-          "dist": 0.428
-        },
-        {
-          "id": "2023_4686373",
-          "name": "Jordan Brown",
-          "team": "Texas Tech",
-          "year": 2023,
-          "dist": 0.432
-        },
-        {
-          "id": "2025_5217700",
-          "name": "Gio Richardson",
-          "team": "Arizona",
-          "year": 2025,
-          "dist": 0.46
-        },
-        {
-          "id": "2022_4361778",
-          "name": "Kearis Jackson",
-          "team": "Georgia",
-          "year": 2022,
-          "dist": 0.482
-        },
-        {
-          "id": "2016_3935525",
-          "name": "Chris Murray",
-          "team": "Arkansas State",
-          "year": 2016,
-          "dist": 0.486
-        }
-      ],
       "2023_4872963": [
         {
           "id": "2023_4430828",
@@ -294928,78 +291121,6 @@ const COLLEGE_SCOUTING = {
           "team": "Akron",
           "year": 2013,
           "dist": 0.673
-        }
-      ],
-      "2023_4875613": [
-        {
-          "id": "2026_5263766",
-          "name": "Craig Dandridge",
-          "team": "Georgia",
-          "year": 2026,
-          "dist": 0.326
-        },
-        {
-          "id": "2025_5238876",
-          "name": "Jonah Dawson",
-          "team": "Air Force",
-          "year": 2025,
-          "dist": 0.371
-        },
-        {
-          "id": "2026_5120669",
-          "name": "Akeem Wright",
-          "team": "Boise State",
-          "year": 2026,
-          "dist": 0.398
-        },
-        {
-          "id": "2013_501534",
-          "name": "Keiwone Malone",
-          "team": "Memphis",
-          "year": 2013,
-          "dist": 0.442
-        },
-        {
-          "id": "2024_4429963",
-          "name": "Jeremiah Hunter",
-          "team": "Washington",
-          "year": 2024,
-          "dist": 0.474
-        },
-        {
-          "id": "2024_4916306",
-          "name": "Bobby Golden",
-          "team": "Akron",
-          "year": 2024,
-          "dist": 0.5
-        },
-        {
-          "id": "2021_4362430",
-          "name": "Taye Barber",
-          "team": "TCU",
-          "year": 2021,
-          "dist": 0.507
-        },
-        {
-          "id": "2017_4242504",
-          "name": "Johnny Johnson III",
-          "team": "Oregon",
-          "year": 2017,
-          "dist": 0.511
-        },
-        {
-          "id": "2022_4569912",
-          "name": "Wyatt Wieland",
-          "team": "Wyoming",
-          "year": 2022,
-          "dist": 0.512
-        },
-        {
-          "id": "2021_4427957",
-          "name": "Ty McCullouch",
-          "team": "Colorado State",
-          "year": 2021,
-          "dist": 0.526
         }
       ],
       "2023_4875867": [
@@ -295650,78 +291771,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.748
         }
       ],
-      "2023_4888723": [
-        {
-          "id": "2016_4036163",
-          "name": "Kelvin Harmon",
-          "team": "NC State",
-          "year": 2016,
-          "dist": 0.406
-        },
-        {
-          "id": "2016_3931397",
-          "name": "JJ Arcega-Whiteside",
-          "team": "Stanford",
-          "year": 2016,
-          "dist": 0.503
-        },
-        {
-          "id": "2024_5078312",
-          "name": "Nyziah Hunter",
-          "team": "California",
-          "year": 2024,
-          "dist": 0.544
-        },
-        {
-          "id": "2026_5146739",
-          "name": "Tra'Mar Harris",
-          "team": "Purdue",
-          "year": 2026,
-          "dist": 0.611
-        },
-        {
-          "id": "2024_4433871",
-          "name": "Caleb Medford",
-          "team": "New Mexico",
-          "year": 2024,
-          "dist": 0.616
-        },
-        {
-          "id": "2018_4035848",
-          "name": "Jordan Duncan",
-          "team": "California",
-          "year": 2018,
-          "dist": 0.641
-        },
-        {
-          "id": "2019_4360930",
-          "name": "Jyaire Shorter",
-          "team": "North Texas",
-          "year": 2019,
-          "dist": 0.642
-        },
-        {
-          "id": "2020_3932144",
-          "name": "Jacob Harris",
-          "team": "UCF",
-          "year": 2020,
-          "dist": 0.669
-        },
-        {
-          "id": "2019_4362669",
-          "name": "T.J. Graham",
-          "team": "Texas State",
-          "year": 2019,
-          "dist": 0.693
-        },
-        {
-          "id": "2021_4240033",
-          "name": "Ontaria Wilson",
-          "team": "Florida State",
-          "year": 2021,
-          "dist": 0.698
-        }
-      ],
       "2023_4890060": [
         {
           "id": "2018_4360637",
@@ -296224,78 +292273,6 @@ const COLLEGE_SCOUTING = {
           "team": "Fresno State",
           "year": 2020,
           "dist": 0.606
-        }
-      ],
-      "2023_4912218": [
-        {
-          "id": "2024_4594444",
-          "name": "Jordan Moore",
-          "team": "Duke",
-          "year": 2024,
-          "dist": 0.514
-        },
-        {
-          "id": "2024_4701936",
-          "name": "Matthew Golden",
-          "team": "Texas",
-          "year": 2024,
-          "dist": 0.58
-        },
-        {
-          "id": "2023_4429284",
-          "name": "DeMeer Blankumsee",
-          "team": "Memphis",
-          "year": 2023,
-          "dist": 0.615
-        },
-        {
-          "id": "2024_4685110",
-          "name": "Anthony Smith",
-          "team": "East Carolina",
-          "year": 2024,
-          "dist": 0.653
-        },
-        {
-          "id": "2021_4372758",
-          "name": "Kevin Austin",
-          "team": "Notre Dame",
-          "year": 2021,
-          "dist": 0.686
-        },
-        {
-          "id": "2017_3916204",
-          "name": "James Proche",
-          "team": "SMU",
-          "year": 2017,
-          "dist": 0.703
-        },
-        {
-          "id": "2013_480414",
-          "name": "Steve Hull",
-          "team": "Illinois",
-          "year": 2013,
-          "dist": 0.735
-        },
-        {
-          "id": "2024_4701951",
-          "name": "Omari Kelly",
-          "team": "Middle Tennessee",
-          "year": 2024,
-          "dist": 0.754
-        },
-        {
-          "id": "2024_5079600",
-          "name": "Nick Marsh",
-          "team": "Michigan State",
-          "year": 2024,
-          "dist": 0.756
-        },
-        {
-          "id": "2024_4565889",
-          "name": "Omarion Dollison",
-          "team": "James Madison",
-          "year": 2024,
-          "dist": 0.776
         }
       ],
       "2023_4912361": [
@@ -297306,150 +293283,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.733
         }
       ],
-      "2023_5081368": [
-        {
-          "id": "2021_4360405",
-          "name": "Jake Bobo",
-          "team": "Duke",
-          "year": 2021,
-          "dist": 0.383
-        },
-        {
-          "id": "2022_4431342",
-          "name": "Brennan Presley",
-          "team": "Oklahoma State",
-          "year": 2022,
-          "dist": 0.579
-        },
-        {
-          "id": "2025_5122076",
-          "name": "Cole Weaver",
-          "team": "Miami (OH)",
-          "year": 2025,
-          "dist": 0.78
-        },
-        {
-          "id": "2014_511290",
-          "name": "Jaxon Shipley",
-          "team": "Texas",
-          "year": 2014,
-          "dist": 0.794
-        },
-        {
-          "id": "2019_4259270",
-          "name": "Cameron Dollar",
-          "team": "Charlotte",
-          "year": 2019,
-          "dist": 0.869
-        },
-        {
-          "id": "2025_4570132",
-          "name": "Ryan Davis",
-          "team": "Utah",
-          "year": 2025,
-          "dist": 0.872
-        },
-        {
-          "id": "2022_4569603",
-          "name": "Malik Washington",
-          "team": "Northwestern",
-          "year": 2022,
-          "dist": 0.886
-        },
-        {
-          "id": "2023_4608793",
-          "name": "Jabre Barber",
-          "team": "Troy",
-          "year": 2023,
-          "dist": 0.906
-        },
-        {
-          "id": "2022_4569382",
-          "name": "Jordan Whittington",
-          "team": "Texas",
-          "year": 2022,
-          "dist": 0.906
-        },
-        {
-          "id": "2024_4567044",
-          "name": "Taylor Morin",
-          "team": "Wake Forest",
-          "year": 2024,
-          "dist": 0.955
-        }
-      ],
-      "2023_5081508": [
-        {
-          "id": "2015_550351",
-          "name": "Jerome Lane",
-          "team": "Akron",
-          "year": 2015,
-          "dist": 0.893
-        },
-        {
-          "id": "2022_4361973",
-          "name": "Kaleb Smith",
-          "team": "Virginia Tech",
-          "year": 2022,
-          "dist": 0.915
-        },
-        {
-          "id": "2017_4036416",
-          "name": "Byron Pringle",
-          "team": "Kansas State",
-          "year": 2017,
-          "dist": 0.933
-        },
-        {
-          "id": "2022_4570188",
-          "name": "Brad Rozner",
-          "team": "Rice",
-          "year": 2022,
-          "dist": 0.984
-        },
-        {
-          "id": "2016_559718",
-          "name": "Josh Malone",
-          "team": "Tennessee",
-          "year": 2016,
-          "dist": 0.996
-        },
-        {
-          "id": "2014_517570",
-          "name": "Phillip Dorsett",
-          "team": "Miami",
-          "year": 2014,
-          "dist": 1.007
-        },
-        {
-          "id": "2016_546034",
-          "name": "Shelton Gibson",
-          "team": "West Virginia",
-          "year": 2016,
-          "dist": 1.019
-        },
-        {
-          "id": "2026_5193110",
-          "name": "Dom Dorwart",
-          "team": "Ohio",
-          "year": 2026,
-          "dist": 1.055
-        },
-        {
-          "id": "2026_5149831",
-          "name": "Kayden McGee",
-          "team": "UNLV",
-          "year": 2026,
-          "dist": 1.135
-        },
-        {
-          "id": "2019_4034860",
-          "name": "JD Spielman",
-          "team": "Nebraska",
-          "year": 2019,
-          "dist": 1.18
-        }
-      ],
       "2023_5081517": [
         {
           "id": "2026_5158759",
@@ -298170,150 +294003,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.411
         }
       ],
-      "2023_5088338": [
-        {
-          "id": "2021_4879650",
-          "name": "Grant DuBose",
-          "team": "Charlotte",
-          "year": 2021,
-          "dist": 0.949
-        },
-        {
-          "id": "2013_487561",
-          "name": "Shaun Joplin",
-          "team": "Bowling Green",
-          "year": 2013,
-          "dist": 1.175
-        },
-        {
-          "id": "2022_4249315",
-          "name": "Kris Thornton",
-          "team": "James Madison",
-          "year": 2022,
-          "dist": 1.35
-        },
-        {
-          "id": "2021_4575665",
-          "name": "Jacob Cowing",
-          "team": "UTEP",
-          "year": 2021,
-          "dist": 1.37
-        },
-        {
-          "id": "2022_4247942",
-          "name": "Isaiah Winstead",
-          "team": "East Carolina",
-          "year": 2022,
-          "dist": 1.459
-        },
-        {
-          "id": "2024_4575558",
-          "name": "Josh Kelly",
-          "team": "Texas Tech",
-          "year": 2024,
-          "dist": 1.462
-        },
-        {
-          "id": "2024_5088336",
-          "name": "Makai Jackson",
-          "team": "App State",
-          "year": 2024,
-          "dist": 1.484
-        },
-        {
-          "id": "2024_4685424",
-          "name": "Dane Key",
-          "team": "Kentucky",
-          "year": 2024,
-          "dist": 1.503
-        },
-        {
-          "id": "2024_4873237",
-          "name": "Kaedin Robinson",
-          "team": "App State",
-          "year": 2024,
-          "dist": 1.508
-        },
-        {
-          "id": "2024_5100582",
-          "name": "Hudson Clement",
-          "team": "West Virginia",
-          "year": 2024,
-          "dist": 1.521
-        }
-      ],
-      "2023_5091739": [
-        {
-          "id": "2023_5095360",
-          "name": "Eric Singleton Jr.",
-          "team": "Georgia Tech",
-          "year": 2023,
-          "dist": 0.168
-        },
-        {
-          "id": "2020_4247942",
-          "name": "Isaiah Winstead",
-          "team": "Toledo",
-          "year": 2020,
-          "dist": 0.304
-        },
-        {
-          "id": "2023_4361319",
-          "name": "Erik Brooks",
-          "team": "Fresno State",
-          "year": 2023,
-          "dist": 0.408
-        },
-        {
-          "id": "2023_4691315",
-          "name": "Umari Hatcher",
-          "team": "Syracuse",
-          "year": 2023,
-          "dist": 0.477
-        },
-        {
-          "id": "2023_4360637",
-          "name": "Jeshaun Jones",
-          "team": "Maryland",
-          "year": 2023,
-          "dist": 0.481
-        },
-        {
-          "id": "2024_4914830",
-          "name": "Easton Messer",
-          "team": "Western Kentucky",
-          "year": 2024,
-          "dist": 0.522
-        },
-        {
-          "id": "2022_4360405",
-          "name": "Jake Bobo",
-          "team": "UCLA",
-          "year": 2022,
-          "dist": 0.542
-        },
-        {
-          "id": "2024_4869645",
-          "name": "Caleb Douglas",
-          "team": "Texas Tech",
-          "year": 2024,
-          "dist": 0.562
-        },
-        {
-          "id": "2017_4241372",
-          "name": "Marquise Brown",
-          "team": "Oklahoma",
-          "year": 2017,
-          "dist": 0.578
-        },
-        {
-          "id": "2024_5079600",
-          "name": "Nick Marsh",
-          "team": "Michigan State",
-          "year": 2024,
-          "dist": 0.578
-        }
-      ],
       "2023_5092470": [
         {
           "id": "2019_4036754",
@@ -298458,78 +294147,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.482
         }
       ],
-      "2023_5092508": [
-        {
-          "id": "2017_4044148",
-          "name": "Dredrick Snelson",
-          "team": "UCF",
-          "year": 2017,
-          "dist": 0.098
-        },
-        {
-          "id": "2022_4612826",
-          "name": "Ladd McConkey",
-          "team": "Georgia",
-          "year": 2022,
-          "dist": 0.221
-        },
-        {
-          "id": "2013_481867",
-          "name": "Eric Ward",
-          "team": "Texas Tech",
-          "year": 2013,
-          "dist": 0.421
-        },
-        {
-          "id": "2021_4428938",
-          "name": "Dante Wright",
-          "team": "Colorado State",
-          "year": 2021,
-          "dist": 0.468
-        },
-        {
-          "id": "2021_4243975",
-          "name": "Jimmy Marshall",
-          "team": "Middle Tennessee",
-          "year": 2021,
-          "dist": 0.483
-        },
-        {
-          "id": "2025_5121750",
-          "name": "Yamir Knight",
-          "team": "SMU",
-          "year": 2025,
-          "dist": 0.485
-        },
-        {
-          "id": "2019_4260452",
-          "name": "CT Thomas",
-          "team": "Boise State",
-          "year": 2019,
-          "dist": 0.486
-        },
-        {
-          "id": "2013_514493",
-          "name": "Jakeem Grant",
-          "team": "Texas Tech",
-          "year": 2013,
-          "dist": 0.499
-        },
-        {
-          "id": "2023_4430656",
-          "name": "Myles Price",
-          "team": "Texas Tech",
-          "year": 2023,
-          "dist": 0.512
-        },
-        {
-          "id": "2014_509246",
-          "name": "Josh Reese",
-          "team": "UCF",
-          "year": 2014,
-          "dist": 0.512
-        }
-      ],
       "2023_5093009": [
         {
           "id": "2022_4242648",
@@ -298672,78 +294289,6 @@ const COLLEGE_SCOUTING = {
           "team": "BYU",
           "year": 2024,
           "dist": 0.532
-        }
-      ],
-      "2023_5096863": [
-        {
-          "id": "2023_5084135",
-          "name": "Pofele Ashlock",
-          "team": "Hawai'i",
-          "year": 2023,
-          "dist": 0.551
-        },
-        {
-          "id": "2017_3123075",
-          "name": "Braxton Berrios",
-          "team": "Miami",
-          "year": 2017,
-          "dist": 0.565
-        },
-        {
-          "id": "2022_4385438",
-          "name": "Sam Wiglusz",
-          "team": "Ohio",
-          "year": 2022,
-          "dist": 0.588
-        },
-        {
-          "id": "2023_4382936",
-          "name": "Jeremiah Hixon",
-          "team": "New Mexico",
-          "year": 2023,
-          "dist": 0.671
-        },
-        {
-          "id": "2023_4430254",
-          "name": "Jerjuan Newton",
-          "team": "Toledo",
-          "year": 2023,
-          "dist": 0.763
-        },
-        {
-          "id": "2019_4038966",
-          "name": "Jack Sorenson",
-          "team": "Miami (OH)",
-          "year": 2019,
-          "dist": 0.764
-        },
-        {
-          "id": "2017_559559",
-          "name": "Brandon Powell",
-          "team": "Florida",
-          "year": 2017,
-          "dist": 0.792
-        },
-        {
-          "id": "2015_547232",
-          "name": "Drew Morgan",
-          "team": "Arkansas",
-          "year": 2015,
-          "dist": 0.798
-        },
-        {
-          "id": "2025_5088338",
-          "name": "Elijah Sarratt",
-          "team": "Indiana",
-          "year": 2025,
-          "dist": 0.805
-        },
-        {
-          "id": "2020_4426354",
-          "name": "George Pickens",
-          "team": "Georgia",
-          "year": 2020,
-          "dist": 0.845
         }
       ],
       "2023_5100582": [
@@ -299680,78 +295225,6 @@ const COLLEGE_SCOUTING = {
           "team": "Pittsburgh",
           "year": 2021,
           "dist": 0.473
-        }
-      ],
-      "2023_5155179": [
-        {
-          "id": "2023_4370797",
-          "name": "Billy Kemp",
-          "team": "Nebraska",
-          "year": 2023,
-          "dist": 0.683
-        },
-        {
-          "id": "2016_547232",
-          "name": "Drew Morgan",
-          "team": "Arkansas",
-          "year": 2016,
-          "dist": 0.687
-        },
-        {
-          "id": "2015_512500",
-          "name": "Casey Martin",
-          "team": "Southern Miss",
-          "year": 2015,
-          "dist": 0.714
-        },
-        {
-          "id": "2015_3122839",
-          "name": "Artavis Scott",
-          "team": "Clemson",
-          "year": 2015,
-          "dist": 0.795
-        },
-        {
-          "id": "2013_552876",
-          "name": "Tyre'oune Holmes",
-          "team": "Southern Miss",
-          "year": 2013,
-          "dist": 0.843
-        },
-        {
-          "id": "2015_546817",
-          "name": "Jesus Wilson",
-          "team": "Florida State",
-          "year": 2015,
-          "dist": 0.849
-        },
-        {
-          "id": "2015_530417",
-          "name": "Quinshad Davis",
-          "team": "North Carolina",
-          "year": 2015,
-          "dist": 0.86
-        },
-        {
-          "id": "2017_549973",
-          "name": "C.J. Duncan",
-          "team": "Vanderbilt",
-          "year": 2017,
-          "dist": 0.892
-        },
-        {
-          "id": "2021_4690143",
-          "name": "LaJohntay Wester",
-          "team": "Florida Atlantic",
-          "year": 2021,
-          "dist": 0.893
-        },
-        {
-          "id": "2022_4384192",
-          "name": "Smoke Harris",
-          "team": "Louisiana Tech",
-          "year": 2022,
-          "dist": 0.894
         }
       ],
       "2023_5159143": [
@@ -318184,6 +313657,78 @@ const COLLEGE_SCOUTING = {
           "team": "UNLV",
           "year": 2023,
           "dist": 0.477
+        }
+      ],
+      "2024_5218753": [
+        {
+          "id": "2022_4362501",
+          "name": "Brian Hightower",
+          "team": "Illinois",
+          "year": 2022,
+          "dist": 0.212
+        },
+        {
+          "id": "2014_506134",
+          "name": "Jerrel Brown",
+          "team": "New Mexico State",
+          "year": 2014,
+          "dist": 0.346
+        },
+        {
+          "id": "2015_536197",
+          "name": "Cody Core",
+          "team": "Ole Miss",
+          "year": 2015,
+          "dist": 0.357
+        },
+        {
+          "id": "2024_5096863",
+          "name": "Kole Wilson",
+          "team": "Texas State",
+          "year": 2024,
+          "dist": 0.377
+        },
+        {
+          "id": "2014_3124079",
+          "name": "Cam Phillips",
+          "team": "Virginia Tech",
+          "year": 2014,
+          "dist": 0.411
+        },
+        {
+          "id": "2015_3125093",
+          "name": "Nick Kurtz",
+          "team": "BYU",
+          "year": 2015,
+          "dist": 0.454
+        },
+        {
+          "id": "2014_535831",
+          "name": "Tevaun Smith",
+          "team": "Iowa",
+          "year": 2014,
+          "dist": 0.457
+        },
+        {
+          "id": "2022_4600981",
+          "name": "Patrick Bryant",
+          "team": "Illinois",
+          "year": 2022,
+          "dist": 0.472
+        },
+        {
+          "id": "2019_4035848",
+          "name": "Jordan Duncan",
+          "team": "California",
+          "year": 2019,
+          "dist": 0.49
+        },
+        {
+          "id": "2023_4428219",
+          "name": "Brionne Penny",
+          "team": "San Diego State",
+          "year": 2023,
+          "dist": 0.498
         }
       ],
       "2024_5218787": [
@@ -374060,78 +369605,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.894
         }
       ],
-      "2023_4431574": [
-        {
-          "id": "2020_4428994",
-          "name": "Arik Gilbert",
-          "team": "LSU",
-          "year": 2020,
-          "dist": 0.596
-        },
-        {
-          "id": "2024_4808766",
-          "name": "Mason Taylor",
-          "team": "LSU",
-          "year": 2024,
-          "dist": 0.832
-        },
-        {
-          "id": "2022_4360204",
-          "name": "Johnny Langan",
-          "team": "Rutgers",
-          "year": 2022,
-          "dist": 1.237
-        },
-        {
-          "id": "2021_4056043",
-          "name": "Giovanni Fauolo",
-          "team": "UNLV",
-          "year": 2021,
-          "dist": 1.33
-        },
-        {
-          "id": "2014_516664",
-          "name": "Joel Ruiz",
-          "team": "Georgia State",
-          "year": 2014,
-          "dist": 1.395
-        },
-        {
-          "id": "2017_3921690",
-          "name": "Josh Oliver",
-          "team": "San José State",
-          "year": 2017,
-          "dist": 1.467
-        },
-        {
-          "id": "2025_4431051",
-          "name": "Izayah Cummings",
-          "team": "App State",
-          "year": 2025,
-          "dist": 1.473
-        },
-        {
-          "id": "2022_4428501",
-          "name": "Christian Sims",
-          "team": "Bowling Green",
-          "year": 2022,
-          "dist": 1.504
-        },
-        {
-          "id": "2026_5215629",
-          "name": "Kevin Roche Jr.",
-          "team": "Georgia Tech",
-          "year": 2026,
-          "dist": 1.516
-        },
-        {
-          "id": "2025_4870954",
-          "name": "Randy Pittman",
-          "team": "Florida State",
-          "year": 2025,
-          "dist": 1.517
-        }
-      ],
       "2023_4432327": [
         {
           "id": "2025_4899484",
@@ -374418,78 +369891,6 @@ const COLLEGE_SCOUTING = {
           "team": "Arkansas",
           "year": 2023,
           "dist": 1.489
-        }
-      ],
-      "2023_4566198": [
-        {
-          "id": "2015_534207",
-          "name": "Andrew Price",
-          "team": "UNLV",
-          "year": 2015,
-          "dist": 0.312
-        },
-        {
-          "id": "2020_4040714",
-          "name": "Miller Forristall",
-          "team": "Alabama",
-          "year": 2020,
-          "dist": 0.353
-        },
-        {
-          "id": "2022_4361112",
-          "name": "Devin Culp",
-          "team": "Washington",
-          "year": 2022,
-          "dist": 0.555
-        },
-        {
-          "id": "2013_530441",
-          "name": "J.P. Holtz",
-          "team": "Pittsburgh",
-          "year": 2013,
-          "dist": 0.57
-        },
-        {
-          "id": "2024_4869519",
-          "name": "Gabe Burkle",
-          "team": "Iowa State",
-          "year": 2024,
-          "dist": 0.588
-        },
-        {
-          "id": "2025_4710711",
-          "name": "D'Andre Rogers",
-          "team": "TCU",
-          "year": 2025,
-          "dist": 0.624
-        },
-        {
-          "id": "2017_3914501",
-          "name": "Kelvin Smith",
-          "team": "North Texas",
-          "year": 2017,
-          "dist": 0.633
-        },
-        {
-          "id": "2017_3124024",
-          "name": "Evan Butts",
-          "team": "Virginia",
-          "year": 2017,
-          "dist": 0.638
-        },
-        {
-          "id": "2020_4361231",
-          "name": "Reed Tyler",
-          "team": "Arkansas State",
-          "year": 2020,
-          "dist": 0.64
-        },
-        {
-          "id": "2026_5143920",
-          "name": "John Rogers",
-          "team": "Virginia",
-          "year": 2026,
-          "dist": 0.646
         }
       ],
       "2023_4569948": [
@@ -375140,78 +370541,6 @@ const COLLEGE_SCOUTING = {
           "dist": 1.026
         }
       ],
-      "2023_4608858": [
-        {
-          "id": "2022_4361014",
-          "name": "Brant Kuithe",
-          "team": "Utah",
-          "year": 2022,
-          "dist": 1.749
-        },
-        {
-          "id": "2014_553072",
-          "name": "Melvin Vaughn",
-          "team": "Old Dominion",
-          "year": 2014,
-          "dist": 2.012
-        },
-        {
-          "id": "2021_4361438",
-          "name": "Cole Turner",
-          "team": "Nevada",
-          "year": 2021,
-          "dist": 2.062
-        },
-        {
-          "id": "2026_4922988",
-          "name": "Jamari Johnson",
-          "team": "Oregon",
-          "year": 2026,
-          "dist": 2.164
-        },
-        {
-          "id": "2019_4035593",
-          "name": "Cheyenne O'Grady",
-          "team": "Arkansas",
-          "year": 2019,
-          "dist": 2.202
-        },
-        {
-          "id": "2017_3915486",
-          "name": "Tyler Conklin",
-          "team": "Central Michigan",
-          "year": 2017,
-          "dist": 2.305
-        },
-        {
-          "id": "2021_4372505",
-          "name": "Payne Durham",
-          "team": "Purdue",
-          "year": 2021,
-          "dist": 2.307
-        },
-        {
-          "id": "2015_551279",
-          "name": "Jonnu Smith",
-          "team": "Florida International",
-          "year": 2015,
-          "dist": 2.327
-        },
-        {
-          "id": "2025_5165154",
-          "name": "Mason Mini",
-          "team": "California",
-          "year": 2025,
-          "dist": 2.336
-        },
-        {
-          "id": "2019_4043607",
-          "name": "Xavier Gaines",
-          "team": "Marshall",
-          "year": 2019,
-          "dist": 2.354
-        }
-      ],
       "2023_4611516": [
         {
           "id": "2020_4361050",
@@ -375572,150 +370901,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.856
         }
       ],
-      "2023_4685504": [
-        {
-          "id": "2022_4244834",
-          "name": "Gunnar Oakes",
-          "team": "Eastern Michigan",
-          "year": 2022,
-          "dist": 0.319
-        },
-        {
-          "id": "2016_531373",
-          "name": "Sean Culkin",
-          "team": "Missouri",
-          "year": 2016,
-          "dist": 0.661
-        },
-        {
-          "id": "2014_518366",
-          "name": "Tyler Kroft",
-          "team": "Rutgers",
-          "year": 2014,
-          "dist": 0.683
-        },
-        {
-          "id": "2015_548233",
-          "name": "Ryan Carden",
-          "team": "Texas State",
-          "year": 2015,
-          "dist": 0.784
-        },
-        {
-          "id": "2025_4693370",
-          "name": "Riley Nowakowski",
-          "team": "Indiana",
-          "year": 2025,
-          "dist": 0.845
-        },
-        {
-          "id": "2021_4360199",
-          "name": "Christian Trahan",
-          "team": "Houston",
-          "year": 2021,
-          "dist": 0.88
-        },
-        {
-          "id": "2019_4240023",
-          "name": "Tre' McKitty",
-          "team": "Florida State",
-          "year": 2019,
-          "dist": 0.897
-        },
-        {
-          "id": "2024_4590292",
-          "name": "Thomas Fidone Jr.",
-          "team": "Nebraska",
-          "year": 2024,
-          "dist": 0.898
-        },
-        {
-          "id": "2015_536230",
-          "name": "Cody Tuttle",
-          "team": "Eastern Michigan",
-          "year": 2015,
-          "dist": 0.919
-        },
-        {
-          "id": "2015_516997",
-          "name": "Stephen Anderson",
-          "team": "California",
-          "year": 2015,
-          "dist": 0.923
-        }
-      ],
-      "2023_4685540": [
-        {
-          "id": "2013_517617",
-          "name": "Ben Koyack",
-          "team": "Notre Dame",
-          "year": 2013,
-          "dist": 0.485
-        },
-        {
-          "id": "2026_5085497",
-          "name": "Ty Stamey",
-          "team": "Texas State",
-          "year": 2026,
-          "dist": 0.561
-        },
-        {
-          "id": "2024_4709651",
-          "name": "Brody Dalton",
-          "team": "Troy",
-          "year": 2024,
-          "dist": 0.563
-        },
-        {
-          "id": "2024_5079373",
-          "name": "Decker DeGraaf",
-          "team": "Washington",
-          "year": 2024,
-          "dist": 0.574
-        },
-        {
-          "id": "2018_4038983",
-          "name": "Andrew Homer",
-          "team": "Miami (OH)",
-          "year": 2018,
-          "dist": 0.699
-        },
-        {
-          "id": "2016_3912557",
-          "name": "Tyler Petite",
-          "team": "USC",
-          "year": 2016,
-          "dist": 0.721
-        },
-        {
-          "id": "2023_4686728",
-          "name": "Gunnar Helm",
-          "team": "Texas",
-          "year": 2023,
-          "dist": 0.758
-        },
-        {
-          "id": "2013_503729",
-          "name": "Tyler Beck",
-          "team": "Bowling Green",
-          "year": 2013,
-          "dist": 0.763
-        },
-        {
-          "id": "2023_4804882",
-          "name": "Garrett Oakley",
-          "team": "Kansas State",
-          "year": 2023,
-          "dist": 0.768
-        },
-        {
-          "id": "2024_4608520",
-          "name": "Sam Olson",
-          "team": "Arizona",
-          "year": 2024,
-          "dist": 0.771
-        }
-      ],
       "2023_4685573": [
         {
           "id": "2020_4241380",
@@ -375786,78 +370971,6 @@ const COLLEGE_SCOUTING = {
           "team": "SMU",
           "year": 2022,
           "dist": 0.627
-        }
-      ],
-      "2023_4687486": [
-        {
-          "id": "2013_517617",
-          "name": "Ben Koyack",
-          "team": "Notre Dame",
-          "year": 2013,
-          "dist": 0.548
-        },
-        {
-          "id": "2015_3116365",
-          "name": "Mark Andrews",
-          "team": "Oklahoma",
-          "year": 2015,
-          "dist": 0.635
-        },
-        {
-          "id": "2016_546561",
-          "name": "A.J. Branisel",
-          "team": "Florida International",
-          "year": 2016,
-          "dist": 0.639
-        },
-        {
-          "id": "2017_3917153",
-          "name": "Collin Reed",
-          "team": "App State",
-          "year": 2017,
-          "dist": 0.694
-        },
-        {
-          "id": "2021_4429608",
-          "name": "Corey Dyches",
-          "team": "Maryland",
-          "year": 2021,
-          "dist": 0.695
-        },
-        {
-          "id": "2015_534857",
-          "name": "Daniel Montiel",
-          "team": "Memphis",
-          "year": 2015,
-          "dist": 0.735
-        },
-        {
-          "id": "2023_4602192",
-          "name": "Landen King",
-          "team": "Utah",
-          "year": 2023,
-          "dist": 0.827
-        },
-        {
-          "id": "2025_4583089",
-          "name": "Var'Keyes Gumms",
-          "team": "UNLV",
-          "year": 2025,
-          "dist": 0.859
-        },
-        {
-          "id": "2022_4686446",
-          "name": "DeShawn Hanika",
-          "team": "Iowa State",
-          "year": 2022,
-          "dist": 0.869
-        },
-        {
-          "id": "2021_4372026",
-          "name": "Cameron Latu",
-          "team": "Alabama",
-          "year": 2021,
-          "dist": 0.874
         }
       ],
       "2023_4689590": [
@@ -376292,78 +371405,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.773
         }
       ],
-      "2023_4702559": [
-        {
-          "id": "2018_4361008",
-          "name": "Cole Fotheringham",
-          "team": "Utah",
-          "year": 2018,
-          "dist": 0.276
-        },
-        {
-          "id": "2015_514100",
-          "name": "Michael Cooper",
-          "team": "Indiana",
-          "year": 2015,
-          "dist": 0.31
-        },
-        {
-          "id": "2022_4428203",
-          "name": "Raymond Pauwels Jr.",
-          "team": "Fresno State",
-          "year": 2022,
-          "dist": 0.351
-        },
-        {
-          "id": "2013_546731",
-          "name": "Jake Butt",
-          "team": "Michigan",
-          "year": 2013,
-          "dist": 0.376
-        },
-        {
-          "id": "2019_4046586",
-          "name": "Nick Lenners",
-          "team": "Kansas State",
-          "year": 2019,
-          "dist": 0.381
-        },
-        {
-          "id": "2021_4079623",
-          "name": "Blake Kern",
-          "team": "Arkansas",
-          "year": 2021,
-          "dist": 0.388
-        },
-        {
-          "id": "2013_511216",
-          "name": "Stanton Seckinger",
-          "team": "Clemson",
-          "year": 2013,
-          "dist": 0.451
-        },
-        {
-          "id": "2014_502447",
-          "name": "Devin Mahina",
-          "team": "BYU",
-          "year": 2014,
-          "dist": 0.492
-        },
-        {
-          "id": "2013_505999",
-          "name": "Drew Miller",
-          "team": "North Texas",
-          "year": 2013,
-          "dist": 0.493
-        },
-        {
-          "id": "2022_4877824",
-          "name": "Zach Horton",
-          "team": "James Madison",
-          "year": 2022,
-          "dist": 0.518
-        }
-      ],
       "2023_4702913": [
         {
           "id": "2016_530869",
@@ -376434,150 +371475,6 @@ const COLLEGE_SCOUTING = {
           "team": "Michigan State",
           "year": 2023,
           "dist": 0.805
-        }
-      ],
-      "2023_4708354": [
-        {
-          "id": "2016_540257",
-          "name": "Blake Jarwin",
-          "team": "Oklahoma State",
-          "year": 2016,
-          "dist": 0.227
-        },
-        {
-          "id": "2013_535353",
-          "name": "Jerell Adams",
-          "team": "South Carolina",
-          "year": 2013,
-          "dist": 0.44
-        },
-        {
-          "id": "2022_4429949",
-          "name": "Maliq Carr",
-          "team": "Michigan State",
-          "year": 2022,
-          "dist": 0.442
-        },
-        {
-          "id": "2024_5083315",
-          "name": "Kenyon Sadiq",
-          "team": "Oregon",
-          "year": 2024,
-          "dist": 0.473
-        },
-        {
-          "id": "2013_535209",
-          "name": "Caleb Smith",
-          "team": "Oregon State",
-          "year": 2013,
-          "dist": 0.487
-        },
-        {
-          "id": "2026_5141656",
-          "name": "Nate Roberts",
-          "team": "Ohio State",
-          "year": 2026,
-          "dist": 0.555
-        },
-        {
-          "id": "2018_4259242",
-          "name": "Carson Terrell",
-          "team": "Utah State",
-          "year": 2018,
-          "dist": 0.56
-        },
-        {
-          "id": "2024_5125734",
-          "name": "Luke Mcgary",
-          "team": "Tulsa",
-          "year": 2024,
-          "dist": 0.563
-        },
-        {
-          "id": "2026_4870874",
-          "name": "Lawson Luckie",
-          "team": "Georgia",
-          "year": 2026,
-          "dist": 0.576
-        },
-        {
-          "id": "2016_559618",
-          "name": "Colin Jeter",
-          "team": "LSU",
-          "year": 2016,
-          "dist": 0.581
-        }
-      ],
-      "2023_4708490": [
-        {
-          "id": "2013_532069",
-          "name": "Jason Croom",
-          "team": "Tennessee",
-          "year": 2013,
-          "dist": 0.791
-        },
-        {
-          "id": "2013_514175",
-          "name": "Jeff Heuerman",
-          "team": "Ohio State",
-          "year": 2013,
-          "dist": 0.889
-        },
-        {
-          "id": "2021_4241273",
-          "name": "Roger Carter",
-          "team": "Georgia State",
-          "year": 2021,
-          "dist": 1.006
-        },
-        {
-          "id": "2020_4608450",
-          "name": "Taylor Thompson",
-          "team": "Charlotte",
-          "year": 2020,
-          "dist": 1.063
-        },
-        {
-          "id": "2024_4912052",
-          "name": "Justin Joly",
-          "team": "NC State",
-          "year": 2024,
-          "dist": 1.075
-        },
-        {
-          "id": "2019_4361050",
-          "name": "Isaiah Likely",
-          "team": "Coastal Carolina",
-          "year": 2019,
-          "dist": 1.093
-        },
-        {
-          "id": "2017_3918043",
-          "name": "Jared Rice",
-          "team": "Fresno State",
-          "year": 2017,
-          "dist": 1.093
-        },
-        {
-          "id": "2025_4922988",
-          "name": "Jamari Johnson",
-          "team": "Oregon",
-          "year": 2025,
-          "dist": 1.098
-        },
-        {
-          "id": "2022_4569948",
-          "name": "Keanu Hill",
-          "team": "BYU",
-          "year": 2022,
-          "dist": 1.121
-        },
-        {
-          "id": "2014_501510",
-          "name": "Zach Trujillo",
-          "team": "Kansas State",
-          "year": 2014,
-          "dist": 1.126
         }
       ],
       "2023_4710068": [
@@ -376866,150 +371763,6 @@ const COLLEGE_SCOUTING = {
           "team": "LSU",
           "year": 2017,
           "dist": 1.441
-        }
-      ],
-      "2023_4832827": [
-        {
-          "id": "2022_4257257",
-          "name": "Jamal Turner",
-          "team": "Toledo",
-          "year": 2022,
-          "dist": 0.8
-        },
-        {
-          "id": "2020_4360086",
-          "name": "Josh Whyle",
-          "team": "Cincinnati",
-          "year": 2020,
-          "dist": 0.849
-        },
-        {
-          "id": "2023_4431461",
-          "name": "Chamon Metayer",
-          "team": "Cincinnati",
-          "year": 2023,
-          "dist": 0.865
-        },
-        {
-          "id": "2024_4869745",
-          "name": "Kyirin Heath",
-          "team": "Southern Miss",
-          "year": 2024,
-          "dist": 0.962
-        },
-        {
-          "id": "2017_4040774",
-          "name": "Harrison Bryant",
-          "team": "Florida Atlantic",
-          "year": 2017,
-          "dist": 0.966
-        },
-        {
-          "id": "2022_4687509",
-          "name": "Caden Prieskorn",
-          "team": "Memphis",
-          "year": 2022,
-          "dist": 1.015
-        },
-        {
-          "id": "2020_4035703",
-          "name": "Cary Angeline",
-          "team": "NC State",
-          "year": 2020,
-          "dist": 1.137
-        },
-        {
-          "id": "2024_4362248",
-          "name": "Anthony Torres",
-          "team": "Toledo",
-          "year": 2024,
-          "dist": 1.143
-        },
-        {
-          "id": "2021_4569391",
-          "name": "Travis Koontz",
-          "team": "Texas Tech",
-          "year": 2021,
-          "dist": 1.184
-        },
-        {
-          "id": "2023_4602192",
-          "name": "Landen King",
-          "team": "Utah",
-          "year": 2023,
-          "dist": 1.233
-        }
-      ],
-      "2023_4833029": [
-        {
-          "id": "2017_3930086",
-          "name": "Dawson Knox",
-          "team": "Ole Miss",
-          "year": 2017,
-          "dist": 0.623
-        },
-        {
-          "id": "2019_4036189",
-          "name": "Thaddeus Moss",
-          "team": "LSU",
-          "year": 2019,
-          "dist": 0.681
-        },
-        {
-          "id": "2025_4431051",
-          "name": "Izayah Cummings",
-          "team": "App State",
-          "year": 2025,
-          "dist": 0.693
-        },
-        {
-          "id": "2022_4361328",
-          "name": "George Takacs",
-          "team": "Boston College",
-          "year": 2022,
-          "dist": 0.835
-        },
-        {
-          "id": "2015_550117",
-          "name": "Evan Engram",
-          "team": "Ole Miss",
-          "year": 2015,
-          "dist": 0.903
-        },
-        {
-          "id": "2026_5301984",
-          "name": "Josiah Thomas",
-          "team": "New Mexico State",
-          "year": 2026,
-          "dist": 0.914
-        },
-        {
-          "id": "2014_532466",
-          "name": "Alex Zmolik",
-          "team": "Toledo",
-          "year": 2014,
-          "dist": 1.016
-        },
-        {
-          "id": "2022_4838696",
-          "name": "Dae'Quan Wright",
-          "team": "Virginia Tech",
-          "year": 2022,
-          "dist": 1.041
-        },
-        {
-          "id": "2018_4256032",
-          "name": "Cameron Butler",
-          "team": "Colorado State",
-          "year": 2018,
-          "dist": 1.043
-        },
-        {
-          "id": "2025_4869519",
-          "name": "Gabe Burkle",
-          "team": "Iowa State",
-          "year": 2025,
-          "dist": 1.046
         }
       ],
       "2023_4837392": [
@@ -377804,78 +372557,6 @@ const COLLEGE_SCOUTING = {
           "dist": 1.202
         }
       ],
-      "2023_4876132": [
-        {
-          "id": "2018_4047651",
-          "name": "Octavious Cooley",
-          "team": "Ole Miss",
-          "year": 2018,
-          "dist": 0.557
-        },
-        {
-          "id": "2021_4602969",
-          "name": "Bryson Nesbit",
-          "team": "North Carolina",
-          "year": 2021,
-          "dist": 0.643
-        },
-        {
-          "id": "2022_4568425",
-          "name": "Beau Johnson",
-          "team": "Georgia Southern",
-          "year": 2022,
-          "dist": 0.893
-        },
-        {
-          "id": "2019_3929633",
-          "name": "Nick Bowers",
-          "team": "Penn State",
-          "year": 2019,
-          "dist": 1.043
-        },
-        {
-          "id": "2017_554128",
-          "name": "Michael Colubiale",
-          "team": "UCF",
-          "year": 2017,
-          "dist": 1.16
-        },
-        {
-          "id": "2023_4565555",
-          "name": "Kaleo Ballungay",
-          "team": "UNLV",
-          "year": 2023,
-          "dist": 1.171
-        },
-        {
-          "id": "2023_4361329",
-          "name": "Joey Gatewood",
-          "team": "Louisville",
-          "year": 2023,
-          "dist": 1.273
-        },
-        {
-          "id": "2024_4870608",
-          "name": "Benjamin Brahmer",
-          "team": "Iowa State",
-          "year": 2024,
-          "dist": 1.399
-        },
-        {
-          "id": "2021_4426857",
-          "name": "Oscar Cardenas",
-          "team": "UTSA",
-          "year": 2021,
-          "dist": 1.463
-        },
-        {
-          "id": "2022_4362052",
-          "name": "Trent Thompson",
-          "team": "UTEP",
-          "year": 2022,
-          "dist": 1.527
-        }
-      ],
       "2023_4878109": [
         {
           "id": "2023_4362623",
@@ -378018,78 +372699,6 @@ const COLLEGE_SCOUTING = {
           "team": "BYU",
           "year": 2021,
           "dist": 0.698
-        }
-      ],
-      "2023_4880236": [
-        {
-          "id": "2024_4567234",
-          "name": "Tyler Fromm",
-          "team": "Georgia Southern",
-          "year": 2024,
-          "dist": 0.369
-        },
-        {
-          "id": "2014_502447",
-          "name": "Devin Mahina",
-          "team": "BYU",
-          "year": 2014,
-          "dist": 0.463
-        },
-        {
-          "id": "2018_3843945",
-          "name": "Foster Moreau",
-          "team": "LSU",
-          "year": 2018,
-          "dist": 0.494
-        },
-        {
-          "id": "2019_4257255",
-          "name": "Drew Rosi",
-          "team": "Toledo",
-          "year": 2019,
-          "dist": 0.571
-        },
-        {
-          "id": "2026_5142591",
-          "name": "Kaleb Edwards",
-          "team": "Alabama",
-          "year": 2026,
-          "dist": 0.59
-        },
-        {
-          "id": "2026_5079429",
-          "name": "Gavin Grover",
-          "team": "Cincinnati",
-          "year": 2026,
-          "dist": 0.593
-        },
-        {
-          "id": "2025_4816104",
-          "name": "Michael Masunas",
-          "team": "Michigan State",
-          "year": 2025,
-          "dist": 0.612
-        },
-        {
-          "id": "2015_532488",
-          "name": "Desroy Maxwell",
-          "team": "Northern Illinois",
-          "year": 2015,
-          "dist": 0.62
-        },
-        {
-          "id": "2021_4243921",
-          "name": "Will Wallace",
-          "team": "Tulane",
-          "year": 2021,
-          "dist": 0.624
-        },
-        {
-          "id": "2013_505999",
-          "name": "Drew Miller",
-          "team": "North Texas",
-          "year": 2013,
-          "dist": 0.642
         }
       ],
       "2023_4880449": [
@@ -378380,150 +372989,6 @@ const COLLEGE_SCOUTING = {
           "dist": 1.027
         }
       ],
-      "2023_4912052": [
-        {
-          "id": "2016_546849",
-          "name": "Troy Fumagalli",
-          "team": "Wisconsin",
-          "year": 2016,
-          "dist": 1.01
-        },
-        {
-          "id": "2024_4431574",
-          "name": "Eli Stowers",
-          "team": "Vanderbilt",
-          "year": 2024,
-          "dist": 1.258
-        },
-        {
-          "id": "2017_546849",
-          "name": "Troy Fumagalli",
-          "team": "Wisconsin",
-          "year": 2017,
-          "dist": 1.269
-        },
-        {
-          "id": "2024_4565859",
-          "name": "Joe Royer",
-          "team": "Cincinnati",
-          "year": 2024,
-          "dist": 1.351
-        },
-        {
-          "id": "2015_547233",
-          "name": "Hunter Henry",
-          "team": "Arkansas",
-          "year": 2015,
-          "dist": 1.416
-        },
-        {
-          "id": "2016_3116164",
-          "name": "Mike Gesicki",
-          "team": "Penn State",
-          "year": 2016,
-          "dist": 1.444
-        },
-        {
-          "id": "2013_500711",
-          "name": "Eric Tomlinson",
-          "team": "UTEP",
-          "year": 2013,
-          "dist": 1.504
-        },
-        {
-          "id": "2019_4244845",
-          "name": "Armani Levias",
-          "team": "Marshall",
-          "year": 2019,
-          "dist": 1.568
-        },
-        {
-          "id": "2022_4385690",
-          "name": "Dalton Kincaid",
-          "team": "Utah",
-          "year": 2022,
-          "dist": 1.671
-        },
-        {
-          "id": "2015_513640",
-          "name": "Matt Weiser",
-          "team": "Buffalo",
-          "year": 2015,
-          "dist": 1.703
-        }
-      ],
-      "2023_4917427": [
-        {
-          "id": "2024_4430482",
-          "name": "Joshua Simon",
-          "team": "South Carolina",
-          "year": 2024,
-          "dist": 0.97
-        },
-        {
-          "id": "2016_517343",
-          "name": "Hayden Plinke",
-          "team": "UTEP",
-          "year": 2016,
-          "dist": 1.061
-        },
-        {
-          "id": "2023_4431196",
-          "name": "Jake Briningstool",
-          "team": "Clemson",
-          "year": 2023,
-          "dist": 1.074
-        },
-        {
-          "id": "2020_4039271",
-          "name": "Tony Poljan",
-          "team": "Virginia",
-          "year": 2020,
-          "dist": 1.081
-        },
-        {
-          "id": "2026_4870608",
-          "name": "Benjamin Brahmer",
-          "team": "Penn State",
-          "year": 2026,
-          "dist": 1.114
-        },
-        {
-          "id": "2017_559748",
-          "name": "Ethan Wolf",
-          "team": "Tennessee",
-          "year": 2017,
-          "dist": 1.117
-        },
-        {
-          "id": "2020_4242355",
-          "name": "Jake Ferguson",
-          "team": "Wisconsin",
-          "year": 2020,
-          "dist": 1.258
-        },
-        {
-          "id": "2025_4870608",
-          "name": "Benjamin Brahmer",
-          "team": "Iowa State",
-          "year": 2025,
-          "dist": 1.311
-        },
-        {
-          "id": "2018_3914151",
-          "name": "Josiah Deguara",
-          "team": "Cincinnati",
-          "year": 2018,
-          "dist": 1.326
-        },
-        {
-          "id": "2020_4241273",
-          "name": "Roger Carter",
-          "team": "Georgia State",
-          "year": 2020,
-          "dist": 1.35
-        }
-      ],
       "2023_5082284": [
         {
           "id": "2022_4242526",
@@ -378668,78 +373133,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.594
         }
       ],
-      "2023_5085189": [
-        {
-          "id": "2026_5215337",
-          "name": "Preston Douglas",
-          "team": "NC State",
-          "year": 2026,
-          "dist": 0.464
-        },
-        {
-          "id": "2018_4040980",
-          "name": "Irv Smith Jr.",
-          "team": "Alabama",
-          "year": 2018,
-          "dist": 0.685
-        },
-        {
-          "id": "2014_546471",
-          "name": "Austin Hooper",
-          "team": "Stanford",
-          "year": 2014,
-          "dist": 0.702
-        },
-        {
-          "id": "2021_4428085",
-          "name": "Luke Musgrave",
-          "team": "Oregon State",
-          "year": 2021,
-          "dist": 0.728
-        },
-        {
-          "id": "2026_4804882",
-          "name": "Garrett Oakley",
-          "team": "Kansas State",
-          "year": 2026,
-          "dist": 0.8
-        },
-        {
-          "id": "2021_4239135",
-          "name": "Jay Rose",
-          "team": "UConn",
-          "year": 2021,
-          "dist": 0.845
-        },
-        {
-          "id": "2025_5220352",
-          "name": "Hunter Tipton",
-          "team": "Middle Tennessee",
-          "year": 2025,
-          "dist": 0.854
-        },
-        {
-          "id": "2026_4827049",
-          "name": "Max Reese",
-          "team": "North Texas",
-          "year": 2026,
-          "dist": 0.859
-        },
-        {
-          "id": "2015_3125404",
-          "name": "Jacob Hollister",
-          "team": "Wyoming",
-          "year": 2015,
-          "dist": 0.89
-        },
-        {
-          "id": "2013_502878",
-          "name": "Crockett Gillmore",
-          "team": "Colorado State",
-          "year": 2013,
-          "dist": 0.891
-        }
-      ],
       "2023_5098435": [
         {
           "id": "2022_4385055",
@@ -378882,78 +373275,6 @@ const COLLEGE_SCOUTING = {
           "team": "Boston College",
           "year": 2021,
           "dist": 1.556
-        }
-      ],
-      "2023_5151528": [
-        {
-          "id": "2024_4613199",
-          "name": "Josh Sterzer",
-          "team": "Utah State",
-          "year": 2024,
-          "dist": 0.462
-        },
-        {
-          "id": "2024_4692538",
-          "name": "Jalin Conyers",
-          "team": "Texas Tech",
-          "year": 2024,
-          "dist": 0.522
-        },
-        {
-          "id": "2015_3116703",
-          "name": "Brandon Fritts",
-          "team": "North Carolina",
-          "year": 2015,
-          "dist": 0.549
-        },
-        {
-          "id": "2021_4429608",
-          "name": "Corey Dyches",
-          "team": "Maryland",
-          "year": 2021,
-          "dist": 0.608
-        },
-        {
-          "id": "2023_4685573",
-          "name": "Holden Staes",
-          "team": "Notre Dame",
-          "year": 2023,
-          "dist": 0.678
-        },
-        {
-          "id": "2026_5148821",
-          "name": "Hunter Andrews",
-          "team": "Utah",
-          "year": 2026,
-          "dist": 0.69
-        },
-        {
-          "id": "2023_4427052",
-          "name": "Easton Dean",
-          "team": "Iowa State",
-          "year": 2023,
-          "dist": 0.778
-        },
-        {
-          "id": "2015_3116661",
-          "name": "Micky Crum",
-          "team": "Louisville",
-          "year": 2015,
-          "dist": 0.836
-        },
-        {
-          "id": "2023_4877824",
-          "name": "Zach Horton",
-          "team": "James Madison",
-          "year": 2023,
-          "dist": 0.838
-        },
-        {
-          "id": "2020_4241380",
-          "name": "Jeremiah Hall",
-          "team": "Oklahoma",
-          "year": 2020,
-          "dist": 0.842
         }
       ],
       "2024_4361014": [
@@ -404230,78 +398551,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.684
         }
       ],
-      "2023_4428803": [
-        {
-          "id": "2016_3892787",
-          "name": "Ke'aun Kinner",
-          "team": "Kansas",
-          "year": 2016,
-          "dist": 0.256
-        },
-        {
-          "id": "2020_4429805",
-          "name": "Frank Gore Jr.",
-          "team": "Southern Miss",
-          "year": 2020,
-          "dist": 0.408
-        },
-        {
-          "id": "2024_5084798",
-          "name": "Ismail Mahdi",
-          "team": "Texas State",
-          "year": 2024,
-          "dist": 0.416
-        },
-        {
-          "id": "2024_4611995",
-          "name": "Jamal Haynes",
-          "team": "Georgia Tech",
-          "year": 2024,
-          "dist": 0.421
-        },
-        {
-          "id": "2021_4361655",
-          "name": "Ricky Person Jr.",
-          "team": "NC State",
-          "year": 2021,
-          "dist": 0.515
-        },
-        {
-          "id": "2013_534240",
-          "name": "Shaun Wick",
-          "team": "Wyoming",
-          "year": 2013,
-          "dist": 0.516
-        },
-        {
-          "id": "2013_531721",
-          "name": "Brandon Burks",
-          "team": "Troy",
-          "year": 2013,
-          "dist": 0.517
-        },
-        {
-          "id": "2014_530517",
-          "name": "Shadrach Thornton",
-          "team": "NC State",
-          "year": 2014,
-          "dist": 0.525
-        },
-        {
-          "id": "2024_4428018",
-          "name": "Delbert Mimms III",
-          "team": "Eastern Michigan",
-          "year": 2024,
-          "dist": 0.541
-        },
-        {
-          "id": "2025_4613105",
-          "name": "Miles Davis",
-          "team": "Utah State",
-          "year": 2025,
-          "dist": 0.593
-        }
-      ],
       "2023_4429043": [
         {
           "id": "2023_5156933",
@@ -405094,78 +399343,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.745
         }
       ],
-      "2023_4430689": [
-        {
-          "id": "2013_518192",
-          "name": "Bill Belton",
-          "team": "Penn State",
-          "year": 2013,
-          "dist": 0.395
-        },
-        {
-          "id": "2023_4714365",
-          "name": "Carson Steele",
-          "team": "UCLA",
-          "year": 2023,
-          "dist": 0.459
-        },
-        {
-          "id": "2022_4362985",
-          "name": "Brenden Brady",
-          "team": "UTSA",
-          "year": 2022,
-          "dist": 0.521
-        },
-        {
-          "id": "2023_4430717",
-          "name": "Keshawn Wicks",
-          "team": "Old Dominion",
-          "year": 2023,
-          "dist": 0.528
-        },
-        {
-          "id": "2026_5154224",
-          "name": "DJ Scott",
-          "team": "North Dakota State",
-          "year": 2026,
-          "dist": 0.529
-        },
-        {
-          "id": "2013_536136",
-          "name": "Jamaal Williams",
-          "team": "BYU",
-          "year": 2013,
-          "dist": 0.546
-        },
-        {
-          "id": "2016_3124046",
-          "name": "Jalen Rhodes",
-          "team": "UTSA",
-          "year": 2016,
-          "dist": 0.577
-        },
-        {
-          "id": "2022_4685016",
-          "name": "Ellis Merriweather",
-          "team": "Massachusetts",
-          "year": 2022,
-          "dist": 0.603
-        },
-        {
-          "id": "2016_3128800",
-          "name": "Demario Richard",
-          "team": "Arizona State",
-          "year": 2016,
-          "dist": 0.614
-        },
-        {
-          "id": "2026_5167252",
-          "name": "Duncan Brune",
-          "team": "Ohio",
-          "year": 2026,
-          "dist": 0.647
-        }
-      ],
       "2023_4430717": [
         {
           "id": "2019_4260406",
@@ -405380,78 +399557,6 @@ const COLLEGE_SCOUTING = {
           "team": "Ole Miss",
           "year": 2018,
           "dist": 0.559
-        }
-      ],
-      "2023_4430992": [
-        {
-          "id": "2022_4432551",
-          "name": "Stacy Sneed",
-          "team": "Houston",
-          "year": 2022,
-          "dist": 0.373
-        },
-        {
-          "id": "2022_4708487",
-          "name": "Jaquez Moore",
-          "team": "Duke",
-          "year": 2022,
-          "dist": 0.514
-        },
-        {
-          "id": "2015_3139033",
-          "name": "Mike Boone",
-          "team": "Cincinnati",
-          "year": 2015,
-          "dist": 0.516
-        },
-        {
-          "id": "2017_3915536",
-          "name": "Mike Weber",
-          "team": "Ohio State",
-          "year": 2017,
-          "dist": 0.566
-        },
-        {
-          "id": "2015_3125116",
-          "name": "D'Onta Foreman",
-          "team": "Texas",
-          "year": 2015,
-          "dist": 0.581
-        },
-        {
-          "id": "2014_532121",
-          "name": "Trey Williams",
-          "team": "Texas A&M",
-          "year": 2014,
-          "dist": 0.596
-        },
-        {
-          "id": "2021_4599739",
-          "name": "Kendre Miller",
-          "team": "TCU",
-          "year": 2021,
-          "dist": 0.628
-        },
-        {
-          "id": "2023_5091725",
-          "name": "Lee Beebe",
-          "team": "UAB",
-          "year": 2023,
-          "dist": 0.629
-        },
-        {
-          "id": "2022_4426658",
-          "name": "Noah Cain",
-          "team": "LSU",
-          "year": 2022,
-          "dist": 0.633
-        },
-        {
-          "id": "2019_4245645",
-          "name": "Gary Brightwell",
-          "team": "Arizona",
-          "year": 2019,
-          "dist": 0.649
         }
       ],
       "2023_4431035": [
@@ -407902,150 +402007,6 @@ const COLLEGE_SCOUTING = {
           "dist": 1.135
         }
       ],
-      "2023_4611995": [
-        {
-          "id": "2018_3916721",
-          "name": "LeVante Bellamy",
-          "team": "Western Michigan",
-          "year": 2018,
-          "dist": 0.206
-        },
-        {
-          "id": "2026_4685699",
-          "name": "Damari Alston",
-          "team": "Tulsa",
-          "year": 2026,
-          "dist": 0.311
-        },
-        {
-          "id": "2017_549838",
-          "name": "Boston Scott",
-          "team": "Louisiana Tech",
-          "year": 2017,
-          "dist": 0.38
-        },
-        {
-          "id": "2022_4685246",
-          "name": "Kaytron Allen",
-          "team": "Penn State",
-          "year": 2022,
-          "dist": 0.394
-        },
-        {
-          "id": "2020_4427728",
-          "name": "Zonovan Knight",
-          "team": "NC State",
-          "year": 2020,
-          "dist": 0.409
-        },
-        {
-          "id": "2023_4360492",
-          "name": "Samson Evans",
-          "team": "Eastern Michigan",
-          "year": 2023,
-          "dist": 0.424
-        },
-        {
-          "id": "2019_4429835",
-          "name": "George Holani",
-          "team": "Boise State",
-          "year": 2019,
-          "dist": 0.439
-        },
-        {
-          "id": "2022_4570130",
-          "name": "Jermaine Brown Jr.",
-          "team": "UAB",
-          "year": 2022,
-          "dist": 0.498
-        },
-        {
-          "id": "2020_4362509",
-          "name": "Cam'Ron Harris",
-          "team": "Miami",
-          "year": 2020,
-          "dist": 0.512
-        },
-        {
-          "id": "2016_3932420",
-          "name": "Josh Adams",
-          "team": "Notre Dame",
-          "year": 2016,
-          "dist": 0.521
-        }
-      ],
-      "2023_4676889": [
-        {
-          "id": "2018_4360569",
-          "name": "Jordan Mason",
-          "team": "Georgia Tech",
-          "year": 2018,
-          "dist": 0.158
-        },
-        {
-          "id": "2020_4599739",
-          "name": "Kendre Miller",
-          "team": "TCU",
-          "year": 2020,
-          "dist": 0.491
-        },
-        {
-          "id": "2017_3128846",
-          "name": "Napoleon Maxwell",
-          "team": "Florida International",
-          "year": 2017,
-          "dist": 0.505
-        },
-        {
-          "id": "2024_4709672",
-          "name": "Ethan Payne",
-          "team": "Marshall",
-          "year": 2024,
-          "dist": 0.554
-        },
-        {
-          "id": "2018_3916821",
-          "name": "Andy Davidson",
-          "team": "Army",
-          "year": 2018,
-          "dist": 0.573
-        },
-        {
-          "id": "2019_4052008",
-          "name": "Jacqez Hairston",
-          "team": "Coastal Carolina",
-          "year": 2019,
-          "dist": 0.601
-        },
-        {
-          "id": "2021_4362841",
-          "name": "Deshaun Fenwick",
-          "team": "Oregon State",
-          "year": 2021,
-          "dist": 0.69
-        },
-        {
-          "id": "2021_4433968",
-          "name": "Byron Cardwell",
-          "team": "Oregon",
-          "year": 2021,
-          "dist": 0.712
-        },
-        {
-          "id": "2013_109907",
-          "name": "Jon Lee",
-          "team": "Air Force",
-          "year": 2013,
-          "dist": 0.729
-        },
-        {
-          "id": "2025_5295930",
-          "name": "Trequan Jones",
-          "team": "Old Dominion",
-          "year": 2025,
-          "dist": 0.796
-        }
-      ],
       "2023_4682904": [
         {
           "id": "2021_4568660",
@@ -408622,78 +402583,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.442
         }
       ],
-      "2023_4685246": [
-        {
-          "id": "2020_4243544",
-          "name": "Greg McCrae",
-          "team": "UCF",
-          "year": 2020,
-          "dist": 0.28
-        },
-        {
-          "id": "2020_3916389",
-          "name": "Trey Smith",
-          "team": "Wyoming",
-          "year": 2020,
-          "dist": 0.295
-        },
-        {
-          "id": "2015_546764",
-          "name": "Xavier Johnson",
-          "team": "South Alabama",
-          "year": 2015,
-          "dist": 0.347
-        },
-        {
-          "id": "2025_5081926",
-          "name": "Tawee Walker",
-          "team": "Cincinnati",
-          "year": 2025,
-          "dist": 0.36
-        },
-        {
-          "id": "2021_4680018",
-          "name": "Alton McCaskill",
-          "team": "Houston",
-          "year": 2021,
-          "dist": 0.371
-        },
-        {
-          "id": "2020_4361430",
-          "name": "Devonte Lee",
-          "team": "Nevada",
-          "year": 2020,
-          "dist": 0.374
-        },
-        {
-          "id": "2022_4432545",
-          "name": "Jabari Small",
-          "team": "Tennessee",
-          "year": 2022,
-          "dist": 0.397
-        },
-        {
-          "id": "2018_4036431",
-          "name": "Darrynton Evans",
-          "team": "App State",
-          "year": 2018,
-          "dist": 0.398
-        },
-        {
-          "id": "2016_546068",
-          "name": "Kendrick Foster",
-          "team": "Illinois",
-          "year": 2016,
-          "dist": 0.409
-        },
-        {
-          "id": "2024_5084047",
-          "name": "Nate Frazier",
-          "team": "Georgia",
-          "year": 2024,
-          "dist": 0.414
-        }
-      ],
       "2023_4685385": [
         {
           "id": "2016_3124950",
@@ -408764,78 +402653,6 @@ const COLLEGE_SCOUTING = {
           "team": "Florida International",
           "year": 2017,
           "dist": 0.512
-        }
-      ],
-      "2023_4685470": [
-        {
-          "id": "2022_4688595",
-          "name": "Kevorian Barnes",
-          "team": "UTSA",
-          "year": 2022,
-          "dist": 0.604
-        },
-        {
-          "id": "2018_4362359",
-          "name": "Jo-el Shaw",
-          "team": "Kent State",
-          "year": 2018,
-          "dist": 0.635
-        },
-        {
-          "id": "2022_4360083",
-          "name": "Tavion Thomas",
-          "team": "Utah",
-          "year": 2022,
-          "dist": 0.682
-        },
-        {
-          "id": "2018_4046729",
-          "name": "Ke'Mon Freeman",
-          "team": "SMU",
-          "year": 2018,
-          "dist": 0.686
-        },
-        {
-          "id": "2014_3124397",
-          "name": "Treyous Jarrells",
-          "team": "Colorado State",
-          "year": 2014,
-          "dist": 0.787
-        },
-        {
-          "id": "2023_4363153",
-          "name": "Tyre Shelton",
-          "team": "Louisiana Tech",
-          "year": 2023,
-          "dist": 0.794
-        },
-        {
-          "id": "2017_4038533",
-          "name": "Darius Anderson",
-          "team": "TCU",
-          "year": 2017,
-          "dist": 0.826
-        },
-        {
-          "id": "2014_513703",
-          "name": "Zach Laskey",
-          "team": "Georgia Tech",
-          "year": 2014,
-          "dist": 0.832
-        },
-        {
-          "id": "2021_4429299",
-          "name": "Tahj Brooks",
-          "team": "Texas Tech",
-          "year": 2021,
-          "dist": 0.833
-        },
-        {
-          "id": "2014_3139033",
-          "name": "Mike Boone",
-          "team": "Cincinnati",
-          "year": 2014,
-          "dist": 0.838
         }
       ],
       "2023_4685489": [
@@ -408980,78 +402797,6 @@ const COLLEGE_SCOUTING = {
           "team": "South Florida",
           "year": 2018,
           "dist": 0.619
-        }
-      ],
-      "2023_4685555": [
-        {
-          "id": "2024_5030333",
-          "name": "Sedrick Alexander",
-          "team": "Vanderbilt",
-          "year": 2024,
-          "dist": 0.497
-        },
-        {
-          "id": "2016_3125907",
-          "name": "Arkeel Newsome",
-          "team": "UConn",
-          "year": 2016,
-          "dist": 0.548
-        },
-        {
-          "id": "2014_512671",
-          "name": "Tyler Ervin",
-          "team": "San José State",
-          "year": 2014,
-          "dist": 0.57
-        },
-        {
-          "id": "2014_3133355",
-          "name": "Corey Avery",
-          "team": "Kansas",
-          "year": 2014,
-          "dist": 0.688
-        },
-        {
-          "id": "2025_4694074",
-          "name": "Coleman Bennett",
-          "team": "Kennesaw State",
-          "year": 2025,
-          "dist": 0.715
-        },
-        {
-          "id": "2023_4696240",
-          "name": "Jaylon Jackson",
-          "team": "Eastern Michigan",
-          "year": 2023,
-          "dist": 0.753
-        },
-        {
-          "id": "2023_4688835",
-          "name": "Roman Hemby",
-          "team": "Maryland",
-          "year": 2023,
-          "dist": 0.81
-        },
-        {
-          "id": "2025_5156860",
-          "name": "Caleb Ramseur",
-          "team": "Nevada",
-          "year": 2025,
-          "dist": 0.853
-        },
-        {
-          "id": "2013_545218",
-          "name": "Mike Davis",
-          "team": "South Carolina",
-          "year": 2013,
-          "dist": 0.853
-        },
-        {
-          "id": "2014_3125403",
-          "name": "Brian Hill",
-          "team": "Wyoming",
-          "year": 2014,
-          "dist": 0.866
         }
       ],
       "2023_4685699": [
@@ -409846,78 +403591,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.723
         }
       ],
-      "2023_4688835": [
-        {
-          "id": "2018_4037457",
-          "name": "Travis Homer",
-          "team": "Miami",
-          "year": 2018,
-          "dist": 0.471
-        },
-        {
-          "id": "2014_3133355",
-          "name": "Corey Avery",
-          "team": "Kansas",
-          "year": 2014,
-          "dist": 0.519
-        },
-        {
-          "id": "2016_3917190",
-          "name": "Warren Wand",
-          "team": "Arkansas State",
-          "year": 2016,
-          "dist": 0.524
-        },
-        {
-          "id": "2020_4037478",
-          "name": "Gerrid Doaks",
-          "team": "Cincinnati",
-          "year": 2020,
-          "dist": 0.527
-        },
-        {
-          "id": "2018_4240455",
-          "name": "Deon Jackson",
-          "team": "Duke",
-          "year": 2018,
-          "dist": 0.559
-        },
-        {
-          "id": "2014_512671",
-          "name": "Tyler Ervin",
-          "team": "San José State",
-          "year": 2014,
-          "dist": 0.588
-        },
-        {
-          "id": "2014_559716",
-          "name": "Jalen Hurd",
-          "team": "Tennessee",
-          "year": 2014,
-          "dist": 0.591
-        },
-        {
-          "id": "2016_3125907",
-          "name": "Arkeel Newsome",
-          "team": "UConn",
-          "year": 2016,
-          "dist": 0.654
-        },
-        {
-          "id": "2018_3921708",
-          "name": "Lexington Thomas",
-          "team": "UNLV",
-          "year": 2018,
-          "dist": 0.657
-        },
-        {
-          "id": "2015_3916209",
-          "name": "Xavier Jones",
-          "team": "SMU",
-          "year": 2015,
-          "dist": 0.69
-        }
-      ],
       "2023_4690120": [
         {
           "id": "2020_4426635",
@@ -410204,78 +403877,6 @@ const COLLEGE_SCOUTING = {
           "team": "Kansas State",
           "year": 2026,
           "dist": 0.543
-        }
-      ],
-      "2023_4696044": [
-        {
-          "id": "2023_4372765",
-          "name": "C'Bo Flemister",
-          "team": "Pittsburgh",
-          "year": 2023,
-          "dist": 0.752
-        },
-        {
-          "id": "2026_5078223",
-          "name": "Re'Shaun Sanford II",
-          "team": "Houston",
-          "year": 2026,
-          "dist": 0.806
-        },
-        {
-          "id": "2013_500365",
-          "name": "Dominique Brown",
-          "team": "Louisville",
-          "year": 2013,
-          "dist": 0.87
-        },
-        {
-          "id": "2013_536561",
-          "name": "Lamarq Caldwell",
-          "team": "Florida International",
-          "year": 2013,
-          "dist": 0.935
-        },
-        {
-          "id": "2020_4570243",
-          "name": "Kairee Robinson",
-          "team": "San José State",
-          "year": 2020,
-          "dist": 0.999
-        },
-        {
-          "id": "2015_3129453",
-          "name": "Jarvion Franklin",
-          "team": "Western Michigan",
-          "year": 2015,
-          "dist": 1.008
-        },
-        {
-          "id": "2013_517264",
-          "name": "Terron Ward",
-          "team": "Oregon State",
-          "year": 2013,
-          "dist": 1.013
-        },
-        {
-          "id": "2013_500375",
-          "name": "Senorise Perry",
-          "team": "Louisville",
-          "year": 2013,
-          "dist": 1.02
-        },
-        {
-          "id": "2016_3124074",
-          "name": "Travon McMillian",
-          "team": "Virginia Tech",
-          "year": 2016,
-          "dist": 1.047
-        },
-        {
-          "id": "2013_501544",
-          "name": "Brennan Clay",
-          "team": "Oklahoma",
-          "year": 2013,
-          "dist": 1.055
         }
       ],
       "2023_4696071": [
@@ -410710,78 +404311,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.466
         }
       ],
-      "2023_4702555": [
-        {
-          "id": "2021_4570276",
-          "name": "De'Montre Tuggle",
-          "team": "Ohio",
-          "year": 2021,
-          "dist": 0.512
-        },
-        {
-          "id": "2024_4432710",
-          "name": "TreVeyon Henderson",
-          "team": "Ohio State",
-          "year": 2024,
-          "dist": 0.548
-        },
-        {
-          "id": "2017_4039359",
-          "name": "Darrell Henderson",
-          "team": "Memphis",
-          "year": 2017,
-          "dist": 0.607
-        },
-        {
-          "id": "2020_4240657",
-          "name": "Michael Carter",
-          "team": "North Carolina",
-          "year": 2020,
-          "dist": 0.654
-        },
-        {
-          "id": "2024_4608922",
-          "name": "Braydon Bennett",
-          "team": "Coastal Carolina",
-          "year": 2024,
-          "dist": 0.68
-        },
-        {
-          "id": "2026_5189515",
-          "name": "Nolan James Jr.",
-          "team": "Notre Dame",
-          "year": 2026,
-          "dist": 0.69
-        },
-        {
-          "id": "2024_4870808",
-          "name": "Jeremiyah Love",
-          "team": "Notre Dame",
-          "year": 2024,
-          "dist": 0.742
-        },
-        {
-          "id": "2023_4570243",
-          "name": "Kairee Robinson",
-          "team": "San José State",
-          "year": 2023,
-          "dist": 0.776
-        },
-        {
-          "id": "2020_4241555",
-          "name": "Elijah Mitchell",
-          "team": "Louisiana",
-          "year": 2020,
-          "dist": 0.792
-        },
-        {
-          "id": "2021_4426385",
-          "name": "Zach Charbonnet",
-          "team": "UCLA",
-          "year": 2021,
-          "dist": 0.812
-        }
-      ],
       "2023_4705930": [
         {
           "id": "2016_4035077",
@@ -411214,78 +404743,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.75
         }
       ],
-      "2023_4832846": [
-        {
-          "id": "2023_4688595",
-          "name": "Kevorian Barnes",
-          "team": "UTSA",
-          "year": 2023,
-          "dist": 0.365
-        },
-        {
-          "id": "2022_4370794",
-          "name": "Perris Jones",
-          "team": "Virginia",
-          "year": 2022,
-          "dist": 0.561
-        },
-        {
-          "id": "2015_545373",
-          "name": "LeShun Daniels Jr.",
-          "team": "Iowa",
-          "year": 2015,
-          "dist": 0.608
-        },
-        {
-          "id": "2020_4590347",
-          "name": "Rahjai Harris",
-          "team": "East Carolina",
-          "year": 2020,
-          "dist": 0.613
-        },
-        {
-          "id": "2015_3126273",
-          "name": "D'Angelo Brewer",
-          "team": "Tulsa",
-          "year": 2015,
-          "dist": 0.717
-        },
-        {
-          "id": "2013_531052",
-          "name": "Kelvin York",
-          "team": "Utah",
-          "year": 2013,
-          "dist": 0.717
-        },
-        {
-          "id": "2023_5082251",
-          "name": "Vann Schield",
-          "team": "Colorado State",
-          "year": 2023,
-          "dist": 0.736
-        },
-        {
-          "id": "2026_5154224",
-          "name": "DJ Scott",
-          "team": "North Dakota State",
-          "year": 2026,
-          "dist": 0.766
-        },
-        {
-          "id": "2026_5167252",
-          "name": "Duncan Brune",
-          "team": "Ohio",
-          "year": 2026,
-          "dist": 0.772
-        },
-        {
-          "id": "2013_550944",
-          "name": "Tarean Folston",
-          "team": "Notre Dame",
-          "year": 2013,
-          "dist": 0.774
-        }
-      ],
       "2023_4832849": [
         {
           "id": "2025_5107875",
@@ -411356,78 +404813,6 @@ const COLLEGE_SCOUTING = {
           "team": "Clemson",
           "year": 2026,
           "dist": 0.765
-        }
-      ],
-      "2023_4832955": [
-        {
-          "id": "2025_5122554",
-          "name": "Xavier Robinson",
-          "team": "Oklahoma",
-          "year": 2025,
-          "dist": 0.264
-        },
-        {
-          "id": "2022_4429043",
-          "name": "Jaylan Knighton",
-          "team": "Miami",
-          "year": 2022,
-          "dist": 0.267
-        },
-        {
-          "id": "2022_4916885",
-          "name": "Jaylen Jenkins",
-          "team": "Washington State",
-          "year": 2022,
-          "dist": 0.274
-        },
-        {
-          "id": "2017_3916367",
-          "name": "Nahshon Ellerbe",
-          "team": "Rice",
-          "year": 2017,
-          "dist": 0.302
-        },
-        {
-          "id": "2013_517016",
-          "name": "Daniel Lasco",
-          "team": "California",
-          "year": 2013,
-          "dist": 0.392
-        },
-        {
-          "id": "2014_3133371",
-          "name": "De'Andre Mann",
-          "team": "Kansas",
-          "year": 2014,
-          "dist": 0.435
-        },
-        {
-          "id": "2024_4687463",
-          "name": "Hinckley Ropati",
-          "team": "BYU",
-          "year": 2024,
-          "dist": 0.469
-        },
-        {
-          "id": "2026_5294293",
-          "name": "Javin Gordon",
-          "team": "Tennessee",
-          "year": 2026,
-          "dist": 0.486
-        },
-        {
-          "id": "2024_4683665",
-          "name": "Zuberi Mobley",
-          "team": "Florida Atlantic",
-          "year": 2024,
-          "dist": 0.562
-        },
-        {
-          "id": "2026_5126513",
-          "name": "Jayden Scott",
-          "team": "NC State",
-          "year": 2026,
-          "dist": 0.602
         }
       ],
       "2023_4837335": [
@@ -411860,78 +405245,6 @@ const COLLEGE_SCOUTING = {
           "team": "Arkansas",
           "year": 2018,
           "dist": 0.877
-        }
-      ],
-      "2023_4870808": [
-        {
-          "id": "2022_4596437",
-          "name": "AJ Green",
-          "team": "Arkansas",
-          "year": 2022,
-          "dist": 0.32
-        },
-        {
-          "id": "2021_4430689",
-          "name": "Dominic Richardson",
-          "team": "Oklahoma State",
-          "year": 2021,
-          "dist": 0.395
-        },
-        {
-          "id": "2014_547238",
-          "name": "Myles Willis",
-          "team": "Boston College",
-          "year": 2014,
-          "dist": 0.458
-        },
-        {
-          "id": "2019_4567246",
-          "name": "Snoop Conner",
-          "team": "Ole Miss",
-          "year": 2019,
-          "dist": 0.48
-        },
-        {
-          "id": "2022_4711533",
-          "name": "Ollie Gordon",
-          "team": "Oklahoma State",
-          "year": 2022,
-          "dist": 0.511
-        },
-        {
-          "id": "2021_4430375",
-          "name": "Dajon Richard",
-          "team": "Southern Miss",
-          "year": 2021,
-          "dist": 0.529
-        },
-        {
-          "id": "2013_514866",
-          "name": "Crusoe Gongbay",
-          "team": "New Mexico",
-          "year": 2013,
-          "dist": 0.533
-        },
-        {
-          "id": "2023_4596437",
-          "name": "AJ Green",
-          "team": "Arkansas",
-          "year": 2023,
-          "dist": 0.542
-        },
-        {
-          "id": "2022_4426764",
-          "name": "Bryan Bradford",
-          "team": "Kent State",
-          "year": 2022,
-          "dist": 0.558
-        },
-        {
-          "id": "2022_4428263",
-          "name": "Treyson Potts",
-          "team": "Minnesota",
-          "year": 2022,
-          "dist": 0.563
         }
       ],
       "2023_4870934": [
@@ -413734,78 +407047,6 @@ const COLLEGE_SCOUTING = {
           "dist": 2.112
         }
       ],
-      "2023_5081526": [
-        {
-          "id": "2017_3123944",
-          "name": "Qadree Ollison",
-          "team": "Pittsburgh",
-          "year": 2017,
-          "dist": 0.326
-        },
-        {
-          "id": "2014_536519",
-          "name": "Ryan Jackson",
-          "team": "Houston",
-          "year": 2014,
-          "dist": 0.351
-        },
-        {
-          "id": "2014_534242",
-          "name": "Wes Brown",
-          "team": "Maryland",
-          "year": 2014,
-          "dist": 0.433
-        },
-        {
-          "id": "2019_4426330",
-          "name": "Jerrion Ealy",
-          "team": "Ole Miss",
-          "year": 2019,
-          "dist": 0.435
-        },
-        {
-          "id": "2024_4700811",
-          "name": "Ja'Quez Cross",
-          "team": "Arkansas State",
-          "year": 2024,
-          "dist": 0.437
-        },
-        {
-          "id": "2026_5154559",
-          "name": "Jason Collins Jr.",
-          "team": "South Florida",
-          "year": 2026,
-          "dist": 0.441
-        },
-        {
-          "id": "2024_4568312",
-          "name": "Jordan Houston",
-          "team": "Marshall",
-          "year": 2024,
-          "dist": 0.468
-        },
-        {
-          "id": "2024_4685279",
-          "name": "Jaydon Blue",
-          "team": "Texas",
-          "year": 2024,
-          "dist": 0.498
-        },
-        {
-          "id": "2021_4240603",
-          "name": "Malik Davis",
-          "team": "Florida",
-          "year": 2021,
-          "dist": 0.505
-        },
-        {
-          "id": "2025_5125823",
-          "name": "DJ McKinney",
-          "team": "New Mexico",
-          "year": 2025,
-          "dist": 0.51
-        }
-      ],
       "2023_5081926": [
         {
           "id": "2019_4040728",
@@ -413878,78 +407119,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.487
         }
       ],
-      "2023_5081999": [
-        {
-          "id": "2024_4870736",
-          "name": "Mark Fletcher Jr.",
-          "team": "Miami",
-          "year": 2024,
-          "dist": 0.486
-        },
-        {
-          "id": "2019_4241555",
-          "name": "Elijah Mitchell",
-          "team": "Louisiana",
-          "year": 2019,
-          "dist": 0.524
-        },
-        {
-          "id": "2023_4429439",
-          "name": "Quinton Cooley",
-          "team": "Liberty",
-          "year": 2023,
-          "dist": 0.594
-        },
-        {
-          "id": "2018_4240781",
-          "name": "Bryant Koback",
-          "team": "Toledo",
-          "year": 2018,
-          "dist": 0.634
-        },
-        {
-          "id": "2021_4428732",
-          "name": "Sean Tyler",
-          "team": "Western Michigan",
-          "year": 2021,
-          "dist": 0.639
-        },
-        {
-          "id": "2020_4379504",
-          "name": "Mekhi Sargent",
-          "team": "Iowa",
-          "year": 2020,
-          "dist": 0.687
-        },
-        {
-          "id": "2023_4875861",
-          "name": "Ayo Adeyi",
-          "team": "North Texas",
-          "year": 2023,
-          "dist": 0.692
-        },
-        {
-          "id": "2018_4046981",
-          "name": "Martell Pettaway",
-          "team": "West Virginia",
-          "year": 2018,
-          "dist": 0.701
-        },
-        {
-          "id": "2026_5296247",
-          "name": "Cyncir Bowers",
-          "team": "UConn",
-          "year": 2026,
-          "dist": 0.703
-        },
-        {
-          "id": "2015_3126113",
-          "name": "Terry Swanson",
-          "team": "Toledo",
-          "year": 2015,
-          "dist": 0.712
-        }
-      ],
       "2023_5082251": [
         {
           "id": "2013_531052",
@@ -414020,78 +407189,6 @@ const COLLEGE_SCOUTING = {
           "team": "Oklahoma",
           "year": 2013,
           "dist": 0.922
-        }
-      ],
-      "2023_5082269": [
-        {
-          "id": "2021_4360691",
-          "name": "Travis Dye",
-          "team": "Oregon",
-          "year": 2021,
-          "dist": 0.743
-        },
-        {
-          "id": "2021_4429160",
-          "name": "Devon Achane",
-          "team": "Texas A&M",
-          "year": 2021,
-          "dist": 0.777
-        },
-        {
-          "id": "2016_550637",
-          "name": "Jamal Morrow",
-          "team": "Washington State",
-          "year": 2016,
-          "dist": 0.887
-        },
-        {
-          "id": "2022_4427391",
-          "name": "Kenny McIntosh",
-          "team": "Georgia",
-          "year": 2022,
-          "dist": 0.897
-        },
-        {
-          "id": "2023_4570130",
-          "name": "Jermaine Brown Jr.",
-          "team": "UAB",
-          "year": 2023,
-          "dist": 0.933
-        },
-        {
-          "id": "2026_5107875",
-          "name": "Cole Tabb",
-          "team": "Cincinnati",
-          "year": 2026,
-          "dist": 0.98
-        },
-        {
-          "id": "2017_550637",
-          "name": "Jamal Morrow",
-          "team": "Washington State",
-          "year": 2017,
-          "dist": 0.991
-        },
-        {
-          "id": "2024_4685555",
-          "name": "Nicholas Singleton",
-          "team": "Penn State",
-          "year": 2024,
-          "dist": 0.999
-        },
-        {
-          "id": "2019_4036485",
-          "name": "CJ Marable",
-          "team": "Coastal Carolina",
-          "year": 2019,
-          "dist": 1.067
-        },
-        {
-          "id": "2020_4428119",
-          "name": "Lew Nichols",
-          "team": "Central Michigan",
-          "year": 2020,
-          "dist": 1.09
         }
       ],
       "2023_5084178": [
@@ -414886,78 +407983,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.548
         }
       ],
-      "2023_5151317": [
-        {
-          "id": "2015_3916453",
-          "name": "Jordan Fredericks",
-          "team": "Syracuse",
-          "year": 2015,
-          "dist": 0.201
-        },
-        {
-          "id": "2017_4039083",
-          "name": "Nic Smith",
-          "team": "North Texas",
-          "year": 2017,
-          "dist": 0.34
-        },
-        {
-          "id": "2025_4430843",
-          "name": "Jalen Berger",
-          "team": "UCLA",
-          "year": 2025,
-          "dist": 0.365
-        },
-        {
-          "id": "2017_3924376",
-          "name": "A.J. Turner",
-          "team": "South Carolina",
-          "year": 2017,
-          "dist": 0.405
-        },
-        {
-          "id": "2018_4242214",
-          "name": "Clyde Edwards-Helaire",
-          "team": "LSU",
-          "year": 2018,
-          "dist": 0.407
-        },
-        {
-          "id": "2023_4708487",
-          "name": "Jaquez Moore",
-          "team": "Duke",
-          "year": 2023,
-          "dist": 0.435
-        },
-        {
-          "id": "2019_4568312",
-          "name": "Jordan Houston",
-          "team": "NC State",
-          "year": 2019,
-          "dist": 0.436
-        },
-        {
-          "id": "2021_4259275",
-          "name": "Calvin Camp",
-          "team": "Charlotte",
-          "year": 2021,
-          "dist": 0.436
-        },
-        {
-          "id": "2024_4911971",
-          "name": "Jahiem White",
-          "team": "West Virginia",
-          "year": 2024,
-          "dist": 0.437
-        },
-        {
-          "id": "2016_550647",
-          "name": "Gerard Wicks",
-          "team": "Washington State",
-          "year": 2016,
-          "dist": 0.463
-        }
-      ],
       "2023_5151965": [
         {
           "id": "2019_4430100",
@@ -415100,78 +408125,6 @@ const COLLEGE_SCOUTING = {
           "team": "Kansas",
           "year": 2025,
           "dist": 0.642
-        }
-      ],
-      "2023_5153650": [
-        {
-          "id": "2026_5123048",
-          "name": "Jason Patterson",
-          "team": "Kentucky",
-          "year": 2026,
-          "dist": 0.404
-        },
-        {
-          "id": "2025_4432631",
-          "name": "Noah Whittington",
-          "team": "Oregon",
-          "year": 2025,
-          "dist": 0.425
-        },
-        {
-          "id": "2025_5146725",
-          "name": "Kaden Shields-Dutton",
-          "team": "Florida Atlantic",
-          "year": 2025,
-          "dist": 0.464
-        },
-        {
-          "id": "2021_4042110",
-          "name": "Jawon Hamilton",
-          "team": "Eastern Michigan",
-          "year": 2021,
-          "dist": 0.468
-        },
-        {
-          "id": "2026_5077502",
-          "name": "Carson Hansen",
-          "team": "Penn State",
-          "year": 2026,
-          "dist": 0.47
-        },
-        {
-          "id": "2019_4241371",
-          "name": "Kennedy Brooks",
-          "team": "Oklahoma",
-          "year": 2019,
-          "dist": 0.479
-        },
-        {
-          "id": "2017_4039234",
-          "name": "Kennedy McKoy",
-          "team": "West Virginia",
-          "year": 2017,
-          "dist": 0.489
-        },
-        {
-          "id": "2021_4426689",
-          "name": "Ulysses Bentley IV",
-          "team": "SMU",
-          "year": 2021,
-          "dist": 0.491
-        },
-        {
-          "id": "2024_4827047",
-          "name": "Aidan Laughery",
-          "team": "Illinois",
-          "year": 2024,
-          "dist": 0.524
-        },
-        {
-          "id": "2026_5218820",
-          "name": "Johnnie Daniels",
-          "team": "Tulane",
-          "year": 2026,
-          "dist": 0.527
         }
       ],
       "2023_5154339": [
@@ -464640,78 +457593,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.98
         }
       ],
-      "2023_4428993": [
-        {
-          "id": "2021_4367178",
-          "name": "Dorian Thompson-Robinson",
-          "team": "UCLA",
-          "year": 2021,
-          "dist": 0.408
-        },
-        {
-          "id": "2021_4361182",
-          "name": "Adrian Martinez",
-          "team": "Nebraska",
-          "year": 2021,
-          "dist": 0.443
-        },
-        {
-          "id": "2016_534580",
-          "name": "Chad Kelly",
-          "team": "Ole Miss",
-          "year": 2016,
-          "dist": 0.499
-        },
-        {
-          "id": "2019_4046678",
-          "name": "Ian Book",
-          "team": "Notre Dame",
-          "year": 2019,
-          "dist": 0.748
-        },
-        {
-          "id": "2025_4899046",
-          "name": "Brendan Sorsby",
-          "team": "Cincinnati",
-          "year": 2025,
-          "dist": 0.771
-        },
-        {
-          "id": "2022_4685039",
-          "name": "Michael Pratt",
-          "team": "Tulane",
-          "year": 2022,
-          "dist": 0.809
-        },
-        {
-          "id": "2025_5150611",
-          "name": "Jake Retzlaff",
-          "team": "Tulane",
-          "year": 2025,
-          "dist": 0.829
-        },
-        {
-          "id": "2022_4243276",
-          "name": "Todd Centeio",
-          "team": "James Madison",
-          "year": 2022,
-          "dist": 0.833
-        },
-        {
-          "id": "2019_4036419",
-          "name": "Skylar John Thompson",
-          "team": "Kansas State",
-          "year": 2019,
-          "dist": 0.856
-        },
-        {
-          "id": "2024_5078810",
-          "name": "Sam Leavitt",
-          "team": "Arizona State",
-          "year": 2024,
-          "dist": 0.859
-        }
-      ],
       "2023_4429032": [
         {
           "id": "2019_4360175",
@@ -464928,222 +457809,6 @@ const COLLEGE_SCOUTING = {
           "dist": 1.005
         }
       ],
-      "2023_4430841": [
-        {
-          "id": "2024_4360890",
-          "name": "Jordan McCloud",
-          "team": "Texas State",
-          "year": 2024,
-          "dist": 0.863
-        },
-        {
-          "id": "2023_4433970",
-          "name": "J.J. McCarthy",
-          "team": "Michigan",
-          "year": 2023,
-          "dist": 0.885
-        },
-        {
-          "id": "2021_4036419",
-          "name": "Skylar John Thompson",
-          "team": "Kansas State",
-          "year": 2021,
-          "dist": 0.946
-        },
-        {
-          "id": "2013_511614",
-          "name": "Teddy Bridgewater",
-          "team": "Louisville",
-          "year": 2013,
-          "dist": 0.947
-        },
-        {
-          "id": "2025_4429582",
-          "name": "Joe Fagnano",
-          "team": "UConn",
-          "year": 2025,
-          "dist": 0.96
-        },
-        {
-          "id": "2022_4259553",
-          "name": "Stetson Bennett",
-          "team": "Georgia",
-          "year": 2022,
-          "dist": 1.011
-        },
-        {
-          "id": "2025_5219834",
-          "name": "Drew Mestemaker",
-          "team": "North Texas",
-          "year": 2025,
-          "dist": 1.037
-        },
-        {
-          "id": "2022_4430431",
-          "name": "Kurtis Rourke",
-          "team": "Ohio",
-          "year": 2022,
-          "dist": 1.046
-        },
-        {
-          "id": "2013_500938",
-          "name": "Shane Carden",
-          "team": "East Carolina",
-          "year": 2013,
-          "dist": 1.083
-        },
-        {
-          "id": "2025_4870921",
-          "name": "Dante Moore",
-          "team": "Oregon",
-          "year": 2025,
-          "dist": 1.085
-        }
-      ],
-      "2023_4431325": [
-        {
-          "id": "2024_5079555",
-          "name": "D.J. Lagway",
-          "team": "Florida",
-          "year": 2024,
-          "dist": 1.212
-        },
-        {
-          "id": "2016_559568",
-          "name": "Jacob Park",
-          "team": "Iowa State",
-          "year": 2016,
-          "dist": 1.32
-        },
-        {
-          "id": "2021_4427191",
-          "name": "Dequan Finn",
-          "team": "Toledo",
-          "year": 2021,
-          "dist": 1.435
-        },
-        {
-          "id": "2022_4426687",
-          "name": "Johnathan Bennett",
-          "team": "Liberty",
-          "year": 2022,
-          "dist": 1.638
-        },
-        {
-          "id": "2014_535521",
-          "name": "Michael Cummings",
-          "team": "Kansas",
-          "year": 2014,
-          "dist": 1.648
-        },
-        {
-          "id": "2024_4429582",
-          "name": "Joe Fagnano",
-          "team": "UConn",
-          "year": 2024,
-          "dist": 1.65
-        },
-        {
-          "id": "2017_530478",
-          "name": "Thomas Sirk",
-          "team": "East Carolina",
-          "year": 2017,
-          "dist": 1.73
-        },
-        {
-          "id": "2013_481725",
-          "name": "Clint Chelf",
-          "team": "Oklahoma State",
-          "year": 2013,
-          "dist": 1.742
-        },
-        {
-          "id": "2017_4036378",
-          "name": "Jordan Love",
-          "team": "Utah State",
-          "year": 2017,
-          "dist": 1.756
-        },
-        {
-          "id": "2020_4360163",
-          "name": "Austin Aune",
-          "team": "North Texas",
-          "year": 2020,
-          "dist": 1.784
-        }
-      ],
-      "2023_4431465": [
-        {
-          "id": "2019_4240391",
-          "name": "Tommy DeVito",
-          "team": "Syracuse",
-          "year": 2019,
-          "dist": 1.187
-        },
-        {
-          "id": "2014_546271",
-          "name": "Brian Burrell",
-          "team": "Fresno State",
-          "year": 2014,
-          "dist": 1.237
-        },
-        {
-          "id": "2023_4426430",
-          "name": "Taisun Phommachanh",
-          "team": "Massachusetts",
-          "year": 2023,
-          "dist": 1.237
-        },
-        {
-          "id": "2018_3116144",
-          "name": "Clayton Thorson",
-          "team": "Northwestern",
-          "year": 2018,
-          "dist": 1.27
-        },
-        {
-          "id": "2021_4360480",
-          "name": "Spencer Petras",
-          "team": "Iowa",
-          "year": 2021,
-          "dist": 1.284
-        },
-        {
-          "id": "2016_3122713",
-          "name": "Jason Driskel",
-          "team": "Florida Atlantic",
-          "year": 2016,
-          "dist": 1.296
-        },
-        {
-          "id": "2025_5083171",
-          "name": "Jack Layne",
-          "team": "New Mexico",
-          "year": 2025,
-          "dist": 1.362
-        },
-        {
-          "id": "2014_512424",
-          "name": "Justin Worley",
-          "team": "Tennessee",
-          "year": 2014,
-          "dist": 1.362
-        },
-        {
-          "id": "2020_4244029",
-          "name": "Jarret Doege",
-          "team": "West Virginia",
-          "year": 2020,
-          "dist": 1.373
-        },
-        {
-          "id": "2021_4039210",
-          "name": "Drew Plitt",
-          "team": "Ball State",
-          "year": 2021,
-          "dist": 1.391
-        }
-      ],
       "2023_4431948": [
         {
           "id": "2015_532645",
@@ -465214,78 +457879,6 @@ const COLLEGE_SCOUTING = {
           "team": "Syracuse",
           "year": 2024,
           "dist": 0.64
-        }
-      ],
-      "2023_4432722": [
-        {
-          "id": "2025_4431091",
-          "name": "Ben Finley",
-          "team": "Akron",
-          "year": 2025,
-          "dist": 0.524
-        },
-        {
-          "id": "2014_531385",
-          "name": "Maty Mauk",
-          "team": "Missouri",
-          "year": 2014,
-          "dist": 0.615
-        },
-        {
-          "id": "2014_532273",
-          "name": "Dane Evans",
-          "team": "Tulsa",
-          "year": 2014,
-          "dist": 0.83
-        },
-        {
-          "id": "2014_500571",
-          "name": "Jameill Showers",
-          "team": "UTEP",
-          "year": 2014,
-          "dist": 0.852
-        },
-        {
-          "id": "2026_5079555",
-          "name": "D.J. Lagway",
-          "team": "Baylor",
-          "year": 2026,
-          "dist": 0.862
-        },
-        {
-          "id": "2015_536228",
-          "name": "Tyler Stewart",
-          "team": "Nevada",
-          "year": 2015,
-          "dist": 0.938
-        },
-        {
-          "id": "2024_4432722",
-          "name": "Athan Kaliakmanis",
-          "team": "Rutgers",
-          "year": 2024,
-          "dist": 0.971
-        },
-        {
-          "id": "2024_5151948",
-          "name": "Joey Aguilar",
-          "team": "App State",
-          "year": 2024,
-          "dist": 0.995
-        },
-        {
-          "id": "2020_4360423",
-          "name": "Michael Penix Jr.",
-          "team": "Indiana",
-          "year": 2020,
-          "dist": 0.997
-        },
-        {
-          "id": "2024_5079620",
-          "name": "Michael Van Buren Jr.",
-          "team": "Mississippi State",
-          "year": 2024,
-          "dist": 1.026
         }
       ],
       "2023_4432767": [
@@ -466224,78 +458817,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.978
         }
       ],
-      "2023_4597679": [
-        {
-          "id": "2025_4685345",
-          "name": "JC French",
-          "team": "Georgia Southern",
-          "year": 2025,
-          "dist": 0.498
-        },
-        {
-          "id": "2025_4695400",
-          "name": "Mark Gronowski",
-          "team": "Iowa",
-          "year": 2025,
-          "dist": 0.594
-        },
-        {
-          "id": "2024_4685413",
-          "name": "Cade Klubnik",
-          "team": "Clemson",
-          "year": 2024,
-          "dist": 0.614
-        },
-        {
-          "id": "2025_4876066",
-          "name": "Zevi Eckhaus",
-          "team": "Washington State",
-          "year": 2025,
-          "dist": 0.648
-        },
-        {
-          "id": "2024_4685345",
-          "name": "JC French",
-          "team": "Georgia Southern",
-          "year": 2024,
-          "dist": 0.703
-        },
-        {
-          "id": "2021_4244068",
-          "name": "Dustin Crum",
-          "team": "Kent State",
-          "year": 2021,
-          "dist": 0.798
-        },
-        {
-          "id": "2016_546540",
-          "name": "Joshua Dobbs",
-          "team": "Tennessee",
-          "year": 2016,
-          "dist": 0.801
-        },
-        {
-          "id": "2024_4899046",
-          "name": "Brendan Sorsby",
-          "team": "Cincinnati",
-          "year": 2024,
-          "dist": 0.81
-        },
-        {
-          "id": "2015_3139477",
-          "name": "Patrick Mahomes",
-          "team": "Texas Tech",
-          "year": 2015,
-          "dist": 0.822
-        },
-        {
-          "id": "2021_4430431",
-          "name": "Kurtis Rourke",
-          "team": "Ohio",
-          "year": 2021,
-          "dist": 0.84
-        }
-      ],
       "2023_4678010": [
         {
           "id": "2023_4899046",
@@ -466654,78 +459175,6 @@ const COLLEGE_SCOUTING = {
           "team": "UNLV",
           "year": 2023,
           "dist": 1.192
-        }
-      ],
-      "2023_4685413": [
-        {
-          "id": "2024_4682518",
-          "name": "Nick Vattiato",
-          "team": "Middle Tennessee",
-          "year": 2024,
-          "dist": 0.216
-        },
-        {
-          "id": "2026_4870906",
-          "name": "Arch Manning",
-          "team": "Texas",
-          "year": 2026,
-          "dist": 0.521
-        },
-        {
-          "id": "2015_3128843",
-          "name": "Alex McGough",
-          "team": "Florida International",
-          "year": 2015,
-          "dist": 0.525
-        },
-        {
-          "id": "2019_4242995",
-          "name": "Jorge Reyna",
-          "team": "Fresno State",
-          "year": 2019,
-          "dist": 0.593
-        },
-        {
-          "id": "2025_4801717",
-          "name": "Noah Fifita",
-          "team": "Arizona",
-          "year": 2025,
-          "dist": 0.602
-        },
-        {
-          "id": "2022_4291782",
-          "name": "Chase Cunningham",
-          "team": "Middle Tennessee",
-          "year": 2022,
-          "dist": 0.667
-        },
-        {
-          "id": "2023_4360271",
-          "name": "Tanner Mordecai",
-          "team": "Wisconsin",
-          "year": 2023,
-          "dist": 0.68
-        },
-        {
-          "id": "2015_531051",
-          "name": "Travis Wilson",
-          "team": "Utah",
-          "year": 2015,
-          "dist": 0.692
-        },
-        {
-          "id": "2019_4240703",
-          "name": "Kenny Pickett",
-          "team": "Pittsburgh",
-          "year": 2019,
-          "dist": 0.693
-        },
-        {
-          "id": "2013_504700",
-          "name": "Taylor Kelly",
-          "team": "Arizona State",
-          "year": 2013,
-          "dist": 0.736
         }
       ],
       "2023_4685454": [
@@ -467376,78 +459825,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.766
         }
       ],
-      "2023_4714771": [
-        {
-          "id": "2017_548447",
-          "name": "Taylor Lamb",
-          "team": "App State",
-          "year": 2017,
-          "dist": 0.283
-        },
-        {
-          "id": "2020_4241556",
-          "name": "Levi Lewis",
-          "team": "Louisiana",
-          "year": 2020,
-          "dist": 0.477
-        },
-        {
-          "id": "2018_4038941",
-          "name": "Justin Herbert",
-          "team": "Oregon",
-          "year": 2018,
-          "dist": 0.587
-        },
-        {
-          "id": "2021_4569598",
-          "name": "Dylan Morris",
-          "team": "Washington",
-          "year": 2021,
-          "dist": 0.693
-        },
-        {
-          "id": "2024_4870513",
-          "name": "Maddux Madsen",
-          "team": "Boise State",
-          "year": 2024,
-          "dist": 0.714
-        },
-        {
-          "id": "2023_4429955",
-          "name": "Will Howard",
-          "team": "Kansas State",
-          "year": 2023,
-          "dist": 0.76
-        },
-        {
-          "id": "2021_4373632",
-          "name": "Jaren Hall",
-          "team": "BYU",
-          "year": 2021,
-          "dist": 0.83
-        },
-        {
-          "id": "2022_4697623",
-          "name": "Jayden de Laura",
-          "team": "Arizona",
-          "year": 2022,
-          "dist": 0.883
-        },
-        {
-          "id": "2025_4870906",
-          "name": "Arch Manning",
-          "team": "Texas",
-          "year": 2025,
-          "dist": 0.884
-        },
-        {
-          "id": "2024_4801299",
-          "name": "Rocco Becht",
-          "team": "Iowa State",
-          "year": 2024,
-          "dist": 0.887
-        }
-      ],
       "2023_4773919": [
         {
           "id": "2020_4370775",
@@ -467734,78 +460111,6 @@ const COLLEGE_SCOUTING = {
           "team": "USC",
           "year": 2018,
           "dist": 2.068
-        }
-      ],
-      "2023_4837248": [
-        {
-          "id": "2022_4259592",
-          "name": "Sean Clifford",
-          "team": "Penn State",
-          "year": 2022,
-          "dist": 0.375
-        },
-        {
-          "id": "2024_4877717",
-          "name": "Matthew Caldwell",
-          "team": "Troy",
-          "year": 2024,
-          "dist": 0.432
-        },
-        {
-          "id": "2017_3127332",
-          "name": "Marcus McMaryion",
-          "team": "Fresno State",
-          "year": 2017,
-          "dist": 0.473
-        },
-        {
-          "id": "2020_4240025",
-          "name": "Bailey Hockman",
-          "team": "NC State",
-          "year": 2020,
-          "dist": 0.512
-        },
-        {
-          "id": "2015_552097",
-          "name": "Anu Solomon",
-          "team": "Arizona",
-          "year": 2015,
-          "dist": 0.581
-        },
-        {
-          "id": "2024_4429435",
-          "name": "Brady Cook",
-          "team": "Missouri",
-          "year": 2024,
-          "dist": 0.655
-        },
-        {
-          "id": "2017_3116772",
-          "name": "Andrew Ford",
-          "team": "Massachusetts",
-          "year": 2017,
-          "dist": 0.67
-        },
-        {
-          "id": "2018_4360310",
-          "name": "Trevor Lawrence",
-          "team": "Clemson",
-          "year": 2018,
-          "dist": 0.697
-        },
-        {
-          "id": "2023_4430431",
-          "name": "Kurtis Rourke",
-          "team": "Ohio",
-          "year": 2023,
-          "dist": 0.719
-        },
-        {
-          "id": "2025_4429801",
-          "name": "Tucker Gleason",
-          "team": "Toledo",
-          "year": 2025,
-          "dist": 0.841
         }
       ],
       "2023_4838679": [
@@ -468526,78 +460831,6 @@ const COLLEGE_SCOUTING = {
           "team": "UConn",
           "year": 2015,
           "dist": 0.81
-        }
-      ],
-      "2023_5151948": [
-        {
-          "id": "2016_3116407",
-          "name": "Mason Rudolph",
-          "team": "Oklahoma State",
-          "year": 2016,
-          "dist": 0.549
-        },
-        {
-          "id": "2015_3124848",
-          "name": "Nick Arbuckle",
-          "team": "Georgia State",
-          "year": 2015,
-          "dist": 0.562
-        },
-        {
-          "id": "2021_4239994",
-          "name": "Chase Brice",
-          "team": "App State",
-          "year": 2021,
-          "dist": 0.615
-        },
-        {
-          "id": "2018_3924327",
-          "name": "Drew Lock",
-          "team": "Missouri",
-          "year": 2018,
-          "dist": 0.691
-        },
-        {
-          "id": "2019_4426875",
-          "name": "Sam Howell",
-          "team": "North Carolina",
-          "year": 2019,
-          "dist": 0.714
-        },
-        {
-          "id": "2021_4362230",
-          "name": "Kaleb Eleby",
-          "team": "Western Michigan",
-          "year": 2021,
-          "dist": 0.721
-        },
-        {
-          "id": "2019_3893630",
-          "name": "Brady White",
-          "team": "Memphis",
-          "year": 2019,
-          "dist": 0.751
-        },
-        {
-          "id": "2014_530308",
-          "name": "Jameis Winston",
-          "team": "Florida State",
-          "year": 2014,
-          "dist": 0.771
-        },
-        {
-          "id": "2017_546267",
-          "name": "Nick Stevens",
-          "team": "Colorado State",
-          "year": 2017,
-          "dist": 0.812
-        },
-        {
-          "id": "2023_4360423",
-          "name": "Michael Penix Jr.",
-          "team": "Washington",
-          "year": 2023,
-          "dist": 0.82
         }
       ],
       "2024_102597": [

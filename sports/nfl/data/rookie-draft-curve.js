@@ -2,7 +2,7 @@
 //  ROOKIE_DRAFT_CURVE — NFL-Draft-Pick -> Dynasty-Rookie-Rang
 // ============================================================
 //  GENERIERT von sports/nfl/scripts/build-rookie-draft-curve.py
-//  (2026-10-01). Nicht von Hand editieren.
+//  (2026-12-23). Nicht von Hand editieren.
 //  Quelle: FantasyPros Dynasty-Rookie-ECR (Mai–Juli nach dem NFL-Draft)
 //  der Jahrgänge 2020–2026, via DynastyProcess (offene Daten).
 //  Je Position: Rang = exp(a + b·ln(Pick)), Band = exp(… + q25 / q75).
