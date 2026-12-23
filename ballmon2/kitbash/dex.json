@@ -1,0 +1,1286 @@
+[
+ {
+  "name": "Starter",
+  "karten": [
+   {
+    "farbe": "#f07a18",
+    "ort": "Ölfelder von Oleum · Meridian",
+    "stufen": [
+     [
+      "Glimmzisch",
+      "Start"
+     ],
+     [
+      "Qualmback",
+      "Lv 16"
+     ],
+     [
+      "Pyrothon",
+      "Lv 36"
+     ]
+    ],
+    "text": "Sein Feuer erstickt im Qualm, wenn Meridian zu schnell pumpt. Lebender Beweis für den Raubbau.",
+    "basis": "hissiorite-Reihe"
+   },
+   {
+    "farbe": "#3e9a34",
+    "ort": "Weizenfelder von Messis · Verdant",
+    "stufen": [
+     [
+      "Haftling",
+      "Start"
+     ],
+     [
+      "Geckatch",
+      "Lv 16"
+     ],
+     [
+      "Veloceiver",
+      "Lv 36"
+     ]
+    ],
+    "text": "Kommt aus der Region, deren Monster kraftlos sind, „seit wir das Spiel verloren haben“.",
+    "basis": "anoleaf-Reihe"
+   },
+   {
+    "farbe": "#2f8fd0",
+    "ort": "Vargas Heimatfluss · Aquila, von Meridian gehalten",
+    "stufen": [
+     [
+      "Krokolino",
+      "Start"
+     ],
+     [
+      "Krokobacker",
+      "Lv 16"
+     ],
+     [
+      "Blitzgator",
+      "Lv 36"
+     ]
+    ],
+    "text": "„Er erinnert mich an zu Hause.“ Macht Vargas Verrat und Rückkehr persönlich.",
+    "basis": "kroki-Reihe"
+   }
+  ]
+ },
+ {
+  "name": "Route 1 und Umgebung",
+  "karten": [
+   {
+    "farbe": "#7a62c0",
+    "ort": "Felder vor Messis",
+    "stufen": [
+     [
+      "Spähling",
+      "Route 1"
+     ],
+     [
+      "Krähwacht",
+      "Lv 18"
+     ],
+     [
+      "Uhuperb",
+      "Lv 34"
+     ]
+    ],
+    "text": "Krähen, die in den Weizenfeldern jeden Ball sehen. Die Endstufe kennst du schon: Uhuperb ist die Eule aus deinem Superb-Owl-Traum. Ovi wird sehr still, als er ihn sieht.",
+    "basis": "flacono-Reihe"
+   },
+   {
+    "farbe": "#8a8a9a",
+    "ort": "Geröllhänge bei Altus",
+    "stufen": [
+     [
+      "Schotterkatz",
+      "Route 1"
+     ],
+     [
+      "Geröllkater",
+      "Lv 16"
+     ],
+     [
+      "Amethiger",
+      "Lv 34"
+     ]
+    ],
+    "text": "Rollt sich als Kugel den Hang hinunter, praktisch ein lebender Ball. Ovi findet das gar nicht lustig. Mit Kopfband in Rot-Weiß.",
+    "basis": "rockitten-Reihe"
+   },
+   {
+    "farbe": "#b8743a",
+    "ort": "Minen von Altus · Ferrum",
+    "stufen": [
+     [
+      "Kieselkopf",
+      "Route 1"
+     ],
+     [
+      "Glutgranit",
+      "Lv 20"
+     ],
+     [
+      "Erzfront",
+      "Lv 38"
+     ]
+    ],
+    "text": "Entsteht aus Gestein. Je tiefer Ferrum gräbt, desto mehr Kieselköpfe verlieren ihren Kern. Die Kristalle auf Erzfront sind genau das Erz, das Ferrum will. Tape an den Fäusten.",
+    "basis": "grintot-Reihe"
+   },
+   {
+    "farbe": "#9a8ab8",
+    "ort": "Wiesen von Praetempus",
+    "stufen": [
+     [
+      "Hoppkick",
+      "Route 1"
+     ],
+     [
+      "Hasenpunt",
+      "Lv 20"
+     ]
+    ],
+    "text": "Wird belächelt, bis es drei Sekunden vor Schluss steht. Hasenpunt trägt den Kicking Tee auf dem Kopf. Field Goals +15 %.",
+    "basis": "squabbit-Reihe"
+   },
+   {
+    "farbe": "#c42a2a",
+    "ort": "Hecken an Route 1",
+    "stufen": [
+     [
+      "Igelball",
+      "Route 1"
+     ],
+     [
+      "Lassobacker",
+      "Lv 22 + Bindung 70"
+     ]
+    ],
+    "text": "Ängstlich. Entwickelt sich nur, wenn es dir vertraut. Dann fängt es Ballträger mit dem Lasso-Schwanz.",
+    "basis": "tumblequill-Reihe"
+   },
+   {
+    "farbe": "#d8b840",
+    "ort": "Felder von Messis",
+    "stufen": [
+     [
+      "Pusteball",
+      "Route 1"
+     ],
+     [
+      "Zahnlöwe",
+      "Lv 18"
+     ]
+    ],
+    "text": "Die Pusteball-Schwärme über Messis werden dünner, seit Verdant das Land verloren hat. Der sichtbarste Beweis in Akt 1, dass Ergebnisse Monster krank machen.",
+    "basis": "dandicub-Reihe"
+   },
+   {
+    "farbe": "#e0a020",
+    "ort": "Zwischen den Halmen, meistens kopfüber",
+    "stufen": [
+     [
+      "Purzelwurm",
+      "Route 1"
+     ],
+     [
+      "Purzelhummel",
+      "Lv 15"
+     ]
+    ],
+    "text": "Der Purzelbaum ist hier zu Hause. Purzelwurm macht nichts anderes, und Purzelhummel hat nie eingesehen, warum man damit aufhören soll, nur weil man jetzt fliegen kann.",
+    "basis": "tumbleworm/tumblebee-Linie"
+   },
+   {
+    "farbe": "#b8683a",
+    "ort": "Hinter dem Zaun am Maisfeld",
+    "stufen": [
+     [
+      "Ferkelei",
+      "Route 1"
+     ]
+    ],
+    "text": "Braun wie Leder, und auf dem Bauch eine Naht. Früher waren Bälle aus Schweinsleder, heißt es. Ferkelei weiß das nicht, und keiner bringt es übers Herz.",
+    "basis": "cochini"
+   }
+  ]
+ },
+ {
+  "name": "Route 2 und Altus",
+  "karten": [
+   {
+    "farbe": "#c04838",
+    "ort": "Route 2, Hänge vor Altus",
+    "stufen": [
+     [
+      "Flockzicke",
+      "Route 2"
+     ],
+     [
+      "Gipfelbock",
+      "Lv 22"
+     ]
+    ],
+    "text": "Wollige Bergziege mit rot-weißem Stirnband. Rammt Lücken in die Line, auch wenn da gar keine Line steht.",
+    "basis": "caper/crankus-Linie"
+   },
+   {
+    "farbe": "#8a94a8",
+    "ort": "Über den Hängen, wenn das Wetter umschlägt",
+    "stufen": [
+     [
+      "Heiterling",
+      "Route 2"
+     ],
+     [
+      "Gewitterich",
+      "Lv 24"
+     ]
+    ],
+    "text": "Heiterling bringt Sonne, aber nur für den, der genau darunter steht. Wird es wütend, dann richtig. Danach ist die Luft besser als vorher.",
+    "basis": "bumbulus/nimbulex-Linie"
+   },
+   {
+    "farbe": "#a8743a",
+    "ort": "Selten, in den Steinbrüchen von Altus",
+    "stufen": [
+     [
+      "Steinhauer",
+      "Route 2"
+     ]
+    ],
+    "text": "Hat sich die Handschuhe von niemandem anziehen lassen. In den Minen sollte es Erz klopfen. Es hat lieber den Stollen zugemacht.",
+    "basis": "boxorox"
+   }
+  ]
+ },
+ {
+  "name": "Route 3 und Portus",
+  "karten": [
+   {
+    "farbe": "#5aa0d8",
+    "ort": "Küste vor Portus",
+    "stufen": [
+     [
+      "Möwling",
+      "Route 3"
+     ],
+     [
+      "Kreischmöwe",
+      "Lv 18"
+     ],
+     [
+      "Sturmmöwe",
+      "Lv 34"
+     ]
+    ],
+    "text": "Schwärme kreisen über den Docks und schnappen jeden Ball, der zu hoch geworfen wird. Im Kampf wird aus Gekreisch ein Signal für die ganze Secondary.",
+    "basis": "elofly-Linie"
+   },
+   {
+    "farbe": "#6a7a9a",
+    "ort": "Pier von Portus",
+    "stufen": [
+     [
+      "Muschelauge",
+      "Route 3"
+     ],
+     [
+      "Scherenblock",
+      "Lv 22"
+     ]
+    ],
+    "text": "Liegt still wie ein Stein, bis jemand durch die Mitte laufen will. Die Schere von Scherenblock hält jeden Runningback an der Line.",
+    "basis": "sheye-Linie"
+   },
+   {
+    "farbe": "#2f8fd0",
+    "ort": "Hafenbecken von Portus",
+    "stufen": [
+     [
+      "Flossling",
+      "Route 3"
+     ],
+     [
+      "Wogenwal",
+      "Lv 18"
+     ],
+     [
+      "Kaihai",
+      "Lv 36"
+     ]
+    ],
+    "text": "Blockt wie ein Lineman, fängt wie ein Receiver. Kaihai trägt Verteidiger einfach mit bis in die Endzone.",
+    "basis": "dollfin-Linie"
+   },
+   {
+    "farbe": "#3a3a7a",
+    "ort": "Tiefen vor dem Leuchtturm",
+    "stufen": [
+     [
+      "Tintling",
+      "Route 3"
+     ],
+     [
+      "Krakenwurf",
+      "Lv 24"
+     ]
+    ],
+    "text": "Acht Arme, acht Wurfoptionen. Krakenwurf ist Marlo Reyes' Franchise-QB und wirft die Tintenbombe tief in den Wind.",
+    "basis": "squink/hectapod-Linie"
+   },
+   {
+    "farbe": "#e8b020",
+    "ort": "Im flachen Wasser vor dem Strand",
+    "stufen": [
+     [
+      "Koiling",
+      "Route 3"
+     ],
+     [
+      "Koinig",
+      "Lv 20"
+     ],
+     [
+      "Koiser",
+      "Lv 40"
+     ]
+    ],
+    "text": "Jeder Koiling hält sich für einen König. Jeder Koinig hält sich für einen Kaiser. Und dann schwimmt eines Tages einer gegen den Strom, und alle anderen hatten unrecht.",
+    "basis": "gupphish/gupphire/golnagi-Linie"
+   },
+   {
+    "farbe": "#2a6a8a",
+    "ort": "Zwischen den Steinen am Wasser",
+    "stufen": [
+     [
+      "Piksel",
+      "Route 3"
+     ],
+     [
+      "Piksaurus",
+      "Lv 26"
+     ]
+    ],
+    "text": "Ovi hält Abstand. Er ist ein Ball, und er weiß, was Stacheln mit Bällen machen. Dabei meint Piksaurus es gut.",
+    "basis": "poinchin/saurchin-Linie"
+   },
+   {
+    "farbe": "#c890a8",
+    "ort": "Tief unten, manchmal am Steg",
+    "stufen": [
+     [
+      "Schmollfisch",
+      "Route 3"
+     ]
+    ],
+    "text": "Sieht immer aus wie nach einer Niederlage. Ist aber bester Laune.",
+    "basis": "uglip"
+   }
+  ]
+ },
+ {
+  "name": "Route 4 und Fornax",
+  "karten": [
+   {
+    "farbe": "#8a8e9a",
+    "ort": "Schlackefelder vor Fornax",
+    "stufen": [
+     [
+      "Schraubling",
+      "Route 4"
+     ],
+     [
+      "Bolzkrabbe",
+      "Lv 20"
+     ],
+     [
+      "Funkenbolzen",
+      "Lv 36"
+     ]
+    ],
+    "text": "Schraubt sich in den Boden und bewegt sich keinen Millimeter. Funkenbolzen lädt sich an jedem Hochofen auf.",
+    "basis": "nut-Linie"
+   },
+   {
+    "farbe": "#d89a40",
+    "ort": "Funkenregen über Route 4",
+    "stufen": [
+     [
+      "Funkraupe",
+      "Route 4"
+     ],
+     [
+      "Panzerpuppe",
+      "Lv 16"
+     ],
+     [
+      "Funkenfalter",
+      "Lv 30"
+     ]
+    ],
+    "text": "Frisst Metallspäne und sprüht Funken. Als Funkenfalter deckt er das ganze tiefe Feld ab.",
+    "basis": "cataspike-Linie"
+   },
+   {
+    "farbe": "#3a6a9a",
+    "ort": "Schmieden von Fornax",
+    "stufen": [
+     [
+      "Schmiedling",
+      "Route 4"
+     ],
+     [
+      "Ambossaurus",
+      "Lv 32"
+     ]
+    ],
+    "text": "Klopft mit dem Kopf auf alles, was nach Metall klingt. Ambossaurus ist Brunos Mauer in der Mitte.",
+    "basis": "wrougon-Linie"
+   },
+   {
+    "farbe": "#c8a040",
+    "ort": "Verladekräne am Werk",
+    "stufen": [
+     [
+      "Kranling",
+      "Route 4"
+     ],
+     [
+      "Kranotaur",
+      "Lv 30"
+     ]
+    ],
+    "text": "Hebt alles an, was nicht festgeschraubt ist. Kranotaur blockt wie ein Bagger.",
+    "basis": "boltnu-Linie"
+   },
+   {
+    "farbe": "#e86a18",
+    "ort": "Warme Rohre und Schlote",
+    "stufen": [
+     [
+      "Schlotmolch",
+      "Route 4"
+     ]
+    ],
+    "text": "Lebt in den Abgasrohren der Hochöfen. Läuft heiß, und zwar wörtlich.",
+    "basis": "embazook"
+   },
+   {
+    "farbe": "#b85a3a",
+    "ort": "Baustellen am Rand von Furnace Fornax",
+    "stufen": [
+     [
+      "Ziegelwicht",
+      "Route 4"
+     ],
+     [
+      "Mauerblümchen",
+      "Lv 22"
+     ],
+     [
+      "Klinkerkoloss",
+      "Lv 37"
+     ]
+    ],
+    "text": "Erst trägt es einen Ziegel. Dann ist es eine Wand und so schüchtern, dass man nur die Augen sieht. Und irgendwann steht die Wand auf und geht.",
+    "basis": "imbrickcile/bricgard/brickhemoth-Linie"
+   },
+   {
+    "farbe": "#e86a18",
+    "ort": "Containerhof, immer nachts",
+    "stufen": [
+     [
+      "Stibitz",
+      "Route 4"
+     ],
+     [
+      "Klaubär",
+      "Lv 26"
+     ]
+    ],
+    "text": "Nimmt dir den Ball weg, bevor du ihn hast. Bringt ihn aber zurück, wenn er nicht glänzt.",
+    "basis": "pickoon/raccscal-Linie"
+   }
+  ]
+ },
+ {
+  "name": "Route 5 und Glacies",
+  "karten": [
+   {
+    "farbe": "#a8d8f0",
+    "ort": "Schneefelder am Pass",
+    "stufen": [
+     [
+      "Schneewelpe",
+      "Route 5"
+     ],
+     [
+      "Frosthund",
+      "Lv 30"
+     ]
+    ],
+    "text": "Verschwindet im Schnee und taucht genau dort auf, wo der Ball landet.",
+    "basis": "eskipup-Linie"
+   },
+   {
+    "farbe": "#68c8d8",
+    "ort": "Lawinenhänge",
+    "stufen": [
+     [
+      "Frostaffe",
+      "Route 5"
+     ],
+     [
+      "Yetiback",
+      "Lv 26"
+     ]
+    ],
+    "text": "Trommelt vor jedem Snap. Yetiback steht in der Mitte wie ein Gletscher.",
+    "basis": "chillimp-Linie"
+   },
+   {
+    "farbe": "#383848",
+    "ort": "Eislöcher am See",
+    "stufen": [
+     [
+      "Frackling",
+      "Route 5"
+     ]
+    ],
+    "text": "Rutscht auf dem Bauch schneller, als andere rennen. Bremsen kann er nicht.",
+    "basis": "tux"
+   },
+   {
+    "farbe": "#2e7a4a",
+    "ort": "Verschneiter Nadelwald",
+    "stufen": [
+     [
+      "Tannfrost",
+      "Route 5"
+     ]
+    ],
+    "text": "Steht still wie eine Tanne. Bis jemand durch die Mitte laufen will.",
+    "basis": "conifrost"
+   },
+   {
+    "farbe": "#c8d8e8",
+    "ort": "Gipfel über dem Pass",
+    "stufen": [
+     [
+      "Eisadler",
+      "Route 5"
+     ]
+    ],
+    "text": "Sieht jeden langen Ball aus einer Meile Höhe kommen.",
+    "basis": "eaglace"
+   },
+   {
+    "farbe": "#4a5a9a",
+    "ort": "Nordwald, nachts",
+    "stufen": [
+     [
+      "Nordwolf",
+      "Route 5"
+     ]
+    ],
+    "text": "Jagt im Rudel und blitzt immer zu dritt.",
+    "basis": "wolffsky"
+   },
+   {
+    "farbe": "#3a9a6a",
+    "ort": "Unter der Schneedecke",
+    "stufen": [
+     [
+      "Kohlrabibber",
+      "Route 5"
+     ],
+     [
+      "Kohloss",
+      "Lv 27"
+     ],
+     [
+      "Kohlibri",
+      "Lv 38"
+     ]
+    ],
+    "text": "Erst friert es, dann wird es riesig, und dann merkt es, dass Fliegen mehr Spaß macht als Großsein.",
+    "basis": "cohldrabi/lettice/frostuce-Linie"
+   },
+   {
+    "farbe": "#6a4a32",
+    "ort": "Selten, mitten im Schneesturm",
+    "stufen": [
+     [
+      "Büffalo",
+      "Route 5"
+     ]
+    ],
+    "text": "Spielt am liebsten bei Schneefall und springt vor Freude durch Klapptische. Keiner weiß, woher es das hat.",
+    "basis": "ruffalo"
+   },
+   {
+    "farbe": "#5a8ac8",
+    "ort": "Auf dem Eis, immer eine Handbreit darüber",
+    "stufen": [
+     [
+      "Graupelkatz",
+      "Route 5"
+     ],
+     [
+      "Eisentiger",
+      "Lv 30"
+     ]
+    ],
+    "text": "Graupelkatz schwebt auf drei Hagelkörnern und nimmt sie überallhin mit. Eisentiger braucht sie nicht mehr. Es hat sie trotzdem noch.",
+    "basis": "grimachin/tigrock-Linie"
+   }
+  ]
+ },
+ {
+  "name": "Route 6 und Neonis",
+  "karten": [
+   {
+    "farbe": "#7a5ab0",
+    "ort": "Leuchtreklamen am Neon Highway",
+    "stufen": [
+     [
+      "Glitzerelster",
+      "Route 6"
+     ],
+     [
+      "Greifdieb",
+      "Lv 42"
+     ]
+    ],
+    "text": "Klaut alles, was glänzt, auch Bälle aus der Luft. Greifdieb entwickelt sich spät, aber dann richtig.",
+    "basis": "corvix-Linie"
+   },
+   {
+    "farbe": "#a070b0",
+    "ort": "Unter den Brücken des Highways",
+    "stufen": [
+     [
+      "Neonflatter",
+      "Route 6"
+     ],
+     [
+      "Nachtschwinge",
+      "Lv 30"
+     ]
+    ],
+    "text": "Ortet jeden Pass per Echo, bevor der Quarterback wirft.",
+    "basis": "noctula-Linie"
+   },
+   {
+    "farbe": "#d8a040",
+    "ort": "Brunnen vor dem Golden Snap",
+    "stufen": [
+     [
+      "Lockfisch",
+      "Route 6"
+     ],
+     [
+      "Laternenhai",
+      "Lv 28"
+     ],
+     [
+      "Tiefseelicht",
+      "Lv 44"
+     ]
+    ],
+    "text": "Lockt Verteidiger mit seinem Licht in die falsche Richtung. Tiefseelicht ist die späteste Entwicklung der Region.",
+    "basis": "fluoresfin-Linie"
+   },
+   {
+    "farbe": "#9a9aa8",
+    "ort": "Dächer der Wettbüros",
+    "stufen": [
+     [
+      "Spielertaube",
+      "Route 6"
+     ],
+     [
+      "Croupierkauz",
+      "Lv 32"
+     ]
+    ],
+    "text": "Setzt immer alles auf eine Karte. Meistens auf Blitz.",
+    "basis": "pairagrin-Linie"
+   },
+   {
+    "farbe": "#3a6ad0",
+    "ort": "Serverräume von Thorne Entertainment",
+    "stufen": [
+     [
+      "Bitpferd",
+      "Route 6"
+     ],
+     [
+      "Trojaner",
+      "Lv 40"
+     ]
+    ],
+    "text": "Ein Springer aus Daten. Trojaner findet in jeder Abwehr eine Hintertür.",
+    "basis": "virware-Linie"
+   },
+   {
+    "farbe": "#d03a3a",
+    "ort": "Maskenbälle im Casino",
+    "stufen": [
+     [
+      "Maskennatter",
+      "Route 6"
+     ]
+    ],
+    "text": "Trägt die Maske nie ab. Läuft in Schlangenlinien, die keiner vorhersieht.",
+    "basis": "masknake"
+   },
+   {
+    "farbe": "#e040c0",
+    "ort": "Hinter den Automaten",
+    "stufen": [
+     [
+      "Steckling",
+      "Route 6"
+     ],
+     [
+      "Kurzschlange",
+      "Lv 30"
+     ],
+     [
+      "Ourovolt",
+      "Lv 43"
+     ]
+    ],
+    "text": "Ourovolt steckt in sich selbst und hat trotzdem Strom. In Neonis fragt keiner nach. Man fragt in Neonis generell wenig.",
+    "basis": "pythwire/sockeserp/ouroboutlet-Linie"
+   },
+   {
+    "farbe": "#8a5a3a",
+    "ort": "Vor jedem Eingang, durch den man will",
+    "stufen": [
+     [
+      "Türchen",
+      "Route 6"
+     ],
+     [
+      "Türsteher",
+      "Lv 31"
+     ]
+    ],
+    "text": "Erst nur eine Tür mit schlechten Zähnen. Später der Grund, warum an der Goal Line Schluss ist. Beide lassen einen durch, wenn man fragt. Es fragt nur nie jemand.",
+    "basis": "woodoor/blasdoor-Linie"
+   }
+  ]
+ },
+ {
+  "name": "Route 7 und Oleum",
+  "karten": [
+   {
+    "farbe": "#c8a060",
+    "ort": "Dünenfelder der Wüstenstraße",
+    "stufen": [
+     [
+      "Sandsplitter",
+      "Route 7"
+     ],
+     [
+      "Dünenkoloss",
+      "Lv 42"
+     ]
+    ],
+    "text": "Zerfällt beim Tackle in hundert Steine und setzt sich hinter dem Ballträger wieder zusammen. Dünenkoloss ist eine der spätesten Entwicklungen der Liga.",
+    "basis": "selket-Linie"
+   },
+   {
+    "farbe": "#d04030",
+    "ort": "Unter dem Sand bei den Bohrtürmen",
+    "stufen": [
+     [
+      "Dünenschere",
+      "Route 7"
+     ]
+    ],
+    "text": "Gräbt sich ein und schnappt zu, sobald der Runningback drüberläuft.",
+    "basis": "dune_pincher"
+   },
+   {
+    "farbe": "#e0c890",
+    "ort": "Sandburgen der Oase",
+    "stufen": [
+     [
+      "Sandbauer",
+      "Route 7"
+     ],
+     [
+      "Sandturm",
+      "Lv 41"
+     ]
+    ],
+    "text": "Rückt immer nur ein Feld vor. Als Sandturm steht er wie eine Festung vor dem Quarterback.",
+    "basis": "pawsand/rooksand-Linie"
+   },
+   {
+    "farbe": "#f07a18",
+    "ort": "Heiße Rohre an Meridian Feld 7",
+    "stufen": [
+     [
+      "Glutmolch",
+      "Route 7"
+     ],
+     [
+      "Glutdrache",
+      "Lv 30"
+     ],
+     [
+      "Inferndon",
+      "Lv 45"
+     ]
+    ],
+    "text": "Läuft so heiß, dass der Rasen hinter ihm raucht. Inferndon ist die späteste Entwicklung im ganzen Dex.",
+    "basis": "agnite-Linie"
+   },
+   {
+    "farbe": "#9a2a20",
+    "ort": "Saloons der Karawanenstraße",
+    "stufen": [
+     [
+      "Revolvechse",
+      "Route 7"
+     ],
+     [
+      "Duellwaran",
+      "Lv 40"
+     ]
+    ],
+    "text": "Zieht schneller, als die Abwehr blitzen kann. Duellwaran wirft beidhändig.",
+    "basis": "komodraw-Linie"
+   },
+   {
+    "farbe": "#4a5a40",
+    "ort": "Teergruben an der Straße",
+    "stufen": [
+     [
+      "Teerling",
+      "Route 7"
+     ]
+    ],
+    "text": "Wer gegen ihn blockt, bleibt kleben. Wortwörtlich.",
+    "basis": "tarpeur"
+   },
+   {
+    "farbe": "#d8b040",
+    "ort": "Ruinen in den Dünen",
+    "stufen": [
+     [
+      "Sphinxa",
+      "Route 7 (selten)"
+     ]
+    ],
+    "text": "Stellt jedem Quarterback ein Rätsel. Wer falsch liest, wirft die Interception.",
+    "basis": "pyraminx"
+   },
+   {
+    "farbe": "#c02040",
+    "ort": "Flimmern über heißem Sand",
+    "stufen": [
+     [
+      "Dschinnferno",
+      "Route 7 (selten)"
+     ]
+    ],
+    "text": "Taucht aus einer Hitzewelle auf und ist schon am Quarterback, bevor der Snap kommt.",
+    "basis": "djinnbo"
+   },
+   {
+    "farbe": "#3a7a3a",
+    "ort": "Zwischen den Dornen",
+    "stufen": [
+     [
+      "Kaktini",
+      "Route 7"
+     ],
+     [
+      "Saguru",
+      "Lv 40"
+     ]
+    ],
+    "text": "Kaktini will umarmt werden, und das ist sein ganzes Problem. Saguru hat es hinter sich und rät jedem zur Geduld.",
+    "basis": "hoodoll/wolololl-Linie"
+   },
+   {
+    "farbe": "#c02020",
+    "ort": "Unter dem Sand, in langen Reihen",
+    "stufen": [
+     [
+      "Emsling",
+      "Route 7"
+     ],
+     [
+      "Ameister",
+      "Lv 36"
+     ],
+     [
+      "Amajestät",
+      "Lv 46"
+     ]
+    ],
+    "text": "Arbeitet immer, auch wenn keiner zuschaut. Amajestät hat Flügel und benutzt sie für genau einen Flug im Leben. Der soll es aber wert sein.",
+    "basis": "scarlant/shull/myrmison-Linie"
+   },
+   {
+    "farbe": "#5a9a3a",
+    "ort": "Wo gar nichts wachsen dürfte",
+    "stufen": [
+     [
+      "Baobaby",
+      "Route 7"
+     ],
+     [
+      "Giraffenbrot",
+      "Lv 40"
+     ]
+    ],
+    "text": "Speichert Wasser im Hals und teilt es mit jedem. In Siccum erzählt man, früher habe an jedem Brunnen eins gestanden.",
+    "basis": "baoby/baobaraffe-Linie"
+   }
+  ]
+ },
+ {
+  "name": "Route 8 und Palus",
+  "karten": [
+   {
+    "farbe": "#4a9a58",
+    "ort": "Tümpel unter dem Steg",
+    "stufen": [
+     [
+      "Quappling",
+      "Route 8"
+     ],
+     [
+      "Unkenfang",
+      "Lv 42"
+     ]
+    ],
+    "text": "Fängt mit der Zunge, was andere mit zwei Händen fallen lassen. Gibt den Ball danach ungern wieder her.",
+    "basis": "tadcool/fribbit-Linie"
+   },
+   {
+    "farbe": "#6a8a3a",
+    "ort": "Moosbänke im Halbschatten",
+    "stufen": [
+     [
+      "Moosling",
+      "Route 8"
+     ],
+     [
+      "Moorbrocken",
+      "Lv 43"
+     ]
+    ],
+    "text": "Steht nie auf, weil es sich noch nie hingelegt hat. Wer dagegenläuft, bleibt stecken.",
+    "basis": "slichen/glombroc-Linie"
+   },
+   {
+    "farbe": "#4aa0a8",
+    "ort": "Dort, wo die Laternen aufhören",
+    "stufen": [
+     [
+      "Axolicht",
+      "Route 8"
+     ],
+     [
+      "Irrlotl",
+      "Lv 44"
+     ]
+    ],
+    "text": "Leuchtet Wanderern den Weg. Der Weg führt meistens zu einem Spiel.",
+    "basis": "axolightl/ampystoma-Linie"
+   },
+   {
+    "farbe": "#3a8a3a",
+    "ort": "Im Schilf, mit offenem Mund",
+    "stufen": [
+     [
+      "Schnappling",
+      "Route 8"
+     ],
+     [
+      "Schnappranke",
+      "Lv 42"
+     ]
+    ],
+    "text": "Wartet, bis der Ball vorbeikommt. Kommt keiner, nimmt es auch eine Fliege.",
+    "basis": "trapsnap/sapsnap-Linie"
+   },
+   {
+    "farbe": "#8a5a2a",
+    "ort": "Suhlen am Matschweg",
+    "stufen": [
+     [
+      "Schlammigel",
+      "Route 8"
+     ]
+    ],
+    "text": "Rollt sich ein, rollt los und ist danach doppelt so schwer.",
+    "basis": "sludgehog"
+   },
+   {
+    "farbe": "#8aa0b8",
+    "ort": "Einbeinig im flachen Wasser",
+    "stufen": [
+     [
+      "Puntreiher",
+      "Route 8"
+     ]
+    ],
+    "text": "Der einzige Punter der Liga, der zwischen zwei Kicks nicht das Bein wechselt.",
+    "basis": "heronquak"
+   },
+   {
+    "farbe": "#5a4038",
+    "ort": "Selten, tief im Nebel",
+    "stufen": [
+     [
+      "Moorschrat",
+      "Route 8 (selten)"
+     ]
+    ],
+    "text": "Hat schon Bäume geblockt, die heute Häuser sind.",
+    "basis": "wendigger"
+   },
+   {
+    "farbe": "#b87a30",
+    "ort": "Selten, immer schon da",
+    "stufen": [
+     [
+      "Orakröte",
+      "Route 8 (selten)"
+     ]
+    ],
+    "text": "Kennt jeden Spielzug vorher. Sagt aber nichts, weil es sonst keinen Spaß macht.",
+    "basis": "forturtle"
+   }
+  ]
+ },
+ {
+  "name": "Free Agents",
+  "karten": [
+   {
+    "farbe": "#1a7ab0",
+    "ort": "Route 1 und Route 3, erst nach dem Coup",
+    "stufen": [
+     [
+      "Tukani",
+      "nach dem Coup"
+     ],
+     [
+      "Tukanone",
+      "Lv 34"
+     ]
+    ],
+    "text": "Kam in einer Kiste nach Neonis und ist nach dem Coup einfach losgeflogen. Den Arm hatte es schon vorher.",
+    "basis": "toucanary/raptoucan-Linie"
+   },
+   {
+    "farbe": "#b0a020",
+    "ort": "Route 2 und Route 4, erst nach dem Coup",
+    "stufen": [
+     [
+      "Zitteraff",
+      "nach dem Coup"
+     ],
+     [
+      "Voltdrill",
+      "Lv 36"
+     ]
+    ],
+    "text": "Thorne wollte wissen, wie viel Strom in einen Affen passt. Jetzt weiß er es, und der Affe ist weg.",
+    "basis": "tetrchimp/apeoro-Linie"
+   }
+  ]
+ },
+ {
+  "name": "Vielper",
+  "karten": [
+   {
+    "farbe": "#c89a5a",
+    "ort": "Selten, auf Route 1 und Route 2",
+    "stufen": [
+     [
+      "Vielper",
+      "Route 1 und 2"
+     ],
+     [
+      "Staubviper",
+      "Altus"
+     ],
+     [
+      "Flutviper",
+      "Portus Magnus"
+     ],
+     [
+      "Stahlviper",
+      "Furnace Fornax"
+     ],
+     [
+      "Frostviper",
+      "Glacies"
+     ],
+     [
+      "Voltviper",
+      "Neonis"
+     ],
+     [
+      "Glutviper",
+      "Meridian Oleum"
+     ],
+     [
+      "Grünviper",
+      "Palus"
+     ]
+    ],
+    "text": "Hat keine Position. Was daraus wird, entscheidet sich dort, wo ihr spielt: Ab Level 18 nimmt es an, was es in der Gegend lernt. Auf Route 1 bleibt es, was es ist. Da drängt es keiner.",
+    "basis": "vivipere und seine sieben Formen"
+   }
+  ]
+ },
+ {
+  "name": "Legendär",
+  "karten": [
+   {
+    "farbe": "#3a8ac8",
+    "ort": "Am Strand von Route 3, ab dem achten Siegel",
+    "stufen": [
+     [
+      "Rennahn",
+      "Will, dass du mitrennst."
+     ]
+    ],
+    "text": "Hat das Rennen erfunden. Nicht das Ankommen, nur das Rennen.",
+    "basis": "equill"
+   },
+   {
+    "farbe": "#b89a3a",
+    "ort": "Mitten im Weg auf Route 2, ab dem achten Siegel",
+    "stufen": [
+     [
+      "Schubsahn",
+      "Will, dass du mitschubst."
+     ]
+    ],
+    "text": "Hat das Schubsen erfunden. Meint es nie böse. Danach liegen trotzdem alle.",
+    "basis": "snarlon"
+   },
+   {
+    "farbe": "#8a8ae0",
+    "ort": "Neben dem Bolzplatz von Siccum, ab dem achten Siegel",
+    "stufen": [
+     [
+      "Purzelahn",
+      "Will, dass du mitpurzelst."
+     ]
+    ],
+    "text": "Hat den Purzelbaum erfunden. Es gab keinen Grund. Es gibt bis heute keinen.",
+    "basis": "altie"
+   },
+   {
+    "farbe": "#5a9a4a",
+    "ort": "Im Weizenfeld von Messis, sobald draußen genug gespielt wurde",
+    "stufen": [
+     [
+      "Brachosaur",
+      "Möchte auch mal gewinnen."
+     ]
+    ],
+    "text": "Wächter des Landes. Wo es liegt, darf ein Feld ein Jahr lang tun, was es will. Verdant hat noch nie ein Feld liegen lassen.",
+    "basis": "brachifor"
+   },
+   {
+    "farbe": "#3aa0b0",
+    "ort": "Vor dem Pier von Portus Magnus, sobald draußen genug gespielt wurde",
+    "stufen": [
+     [
+      "Atlantang",
+      "Möchte auch mal gewinnen."
+     ]
+    ],
+    "text": "Wächter des Wassers. Auf seinem Rücken liegen drei Inseln. Aquila hat sie vermessen lassen. Am nächsten Tag lagen sie woanders.",
+    "basis": "weedlantis"
+   },
+   {
+    "farbe": "#e06020",
+    "ort": "Am Rand von Altus, wo kein Schnee liegt, sobald draußen genug gespielt wurde",
+    "stufen": [
+     [
+      "Vulkanzer",
+      "Möchte auch mal gewinnen."
+     ]
+    ],
+    "text": "Wächter des Erzes. Ferrum gräbt seit hundert Jahren in einem Berg und wundert sich, dass er manchmal seufzt.",
+    "basis": "eruptibus"
+   },
+   {
+    "farbe": "#c84a18",
+    "ort": "Bei den Ölquellen von Meridian Oleum, sobald draußen genug gespielt wurde",
+    "stufen": [
+     [
+      "Quetzöl",
+      "Möchte auch mal gewinnen."
+     ]
+    ],
+    "text": "Wächter des Öls. Jede Fackel über Oleum ist eine Feder, die es verloren hat. Meridian zählt die Fackeln. Die Federn hat keiner gezählt.",
+    "basis": "qetzlrokilus"
+   },
+   {
+    "farbe": "#4a9ae0",
+    "ort": "Unter der Thorne Arena, nach dem Coup. Frag Kade",
+    "stufen": [
+     [
+      "Optimat",
+      "Langweilt sich, solange es weiß, was du tust."
+     ]
+    ],
+    "text": "Nicht gefunden, sondern gebaut. Aus allen Statistiken der Liga. Es hat jedes Spiel gewonnen und noch keins gespielt.",
+    "basis": "mk01_omega"
+   },
+   {
+    "farbe": "#e8b828",
+    "ort": "Im Traum",
+    "stufen": [
+     [
+      "Solaris",
+      "Noch nicht zu treffen."
+     ]
+    ],
+    "text": "Gehört zu Eklipse wie der Tag zur Nacht. Im Traum strahlte es heller als das Flutlicht. Wach hat es noch keiner gesehen.",
+    "basis": "criniotherme"
+   },
+   {
+    "farbe": "#6a40c0",
+    "ort": "Im Traum",
+    "stufen": [
+     [
+      "Eklipse",
+      "Noch nicht zu treffen."
+     ]
+    ],
+    "text": "Dieselbe Mähne, dieselbe Haltung, nur ohne Licht. Ovi redet nicht darüber.",
+    "basis": "criniotherme"
+   },
+   {
+    "farbe": "#c8a020",
+    "ort": "In Praetempus, nur in der Dämmerung, nach dem Coup",
+    "stufen": [
+     [
+      "Penumbra",
+      "Tagsüber bist du dran, nachts Penumbra."
+     ]
+    ],
+    "text": "Ein Flügel Nacht, ein Flügel Tag. Es kommt, wenn es weder hell noch dunkel ist, und bleibt, bis man aufhört zu fragen, was von beidem.",
+    "basis": "asudopt"
+   }
+  ]
+ }
+]

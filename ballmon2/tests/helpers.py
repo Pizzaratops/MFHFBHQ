@@ -35,7 +35,7 @@ AUTO = r"""
 K.tempo=opt.tempo||0;
 const key=k=>dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));
 K.auto=opt.hand?null:(G,p)=>{const ich=G.hat==='me',n=X.bisLinie(G),M=X.zuege(G,'me',G.stufe===0||ich?'a':'d'),geht=z=>!z.sp||G.me.en>=(z.kost||1);
-  if(window.__wild&&G.wild){const w=window.__wild(G);if(w)return w}
+  if(window.__wild&&G.wild){const w=window.__wild(G,p);if(w)return w}
   if(!opt.tactic){const Z=M.filter(geht);return{m:Z[Math.floor(r()*Z.length)]}}
   if(G.stufe===0){const k=p.sicht===1?X.LOSES[p.k]:r()<.3?X.mutig(p.haltung):X.sicher(p.haltung);return{m:M.find(z=>z.k===k&&!z.sp)}}
   if(G.stufe>=6&&!G.dunkel){const W=M.filter(geht).map(m=>({m}));if(ich)W.push({kick:true});const e=X.empfehlung(G,p,W);G.form.me=e.form;return e.w}

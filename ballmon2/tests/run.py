@@ -358,6 +358,91 @@ def t_handy_layout(pw, url):
         eq(r, [True] * 4, f'Dialog {w}x{h}'); g.close()
 
 
+ALLES = dict(k2=1, sh=2, sc=2, ne=1, ka=1, hi=1, hl=1, hf=1, hs=1, rp=1, ol=1, oi=1, pa=1, li=1, nt=1)  # Story bis Palus erledigt
+CHAMPS_DA = {k: 1 for k in ('hilde', 'sora', 'marlo', 'bruno', 'mags', 'vince', 'zahra', 'doc')}
+VOR_LEG = dict(bracho=('messis', 10, 17, 'left'), atlan=('portus', 11, 18, 'left'), vulkan=('altus', 14, 17, 'down'), quetz=('oleum', 10, 15, 'left'), rennahn=('route3', 7, 13, 'left'),
+               schubahn=('route2', 17, 8, 'down'), purzahn=('siccum', 10, 13, 'left'), optimat=('katak', 14, 3, 'right'), penum=('town', 16, 3, 'right'))
+# spielt so, wie Ovi es erklärt: mitmachen, gewinnen lassen, auf den Himmel schauen, überraschen
+KENNT = """(G,p)=>{const X=__bm.K30.regeln,g=G.leg;if(!g)return null;const o=p.haltung.o,r=Math.random;let k;
+  if(g.art==='mit')k=o.includes(g.k)?g.k:o[Math.floor(r()*2)];
+  else if(g.art==='lass')k=(g.faul||0)<1&&r()<.6?o[1]:X.mutig(p.haltung);
+  else if(g.art==='beides')k=g.nacht?(r()<.7?o[1]:X.mutig(p.haltung)):r()<.3?X.mutig(p.haltung):X.sicher(p.haltung);
+  else{const V=p.vorh,h=X.DREI.slice().sort((a,b)=>V[b]-V[a])[0];k=r()<.75?X.LOSES[X.LOSES[h]]:X.DREI[Math.floor(r()*3)]}
+  return{m:X.zuege(G,'me','a').find(z=>z.k===k&&!z.sp)}}"""
+
+
+def t_neue_alle_vollstaendig(pw, url):
+    """150 Ballmons: Bild vorn, hinten und klein, gültige Werte, jede Entwicklung führt irgendwohin, jede Linie hat ihren Signature Play."""
+    g = Game(pw, url); g.js('__bm.SPR_READY')
+    r = g.js("""async()=>{await __bm.SPR_READY;const S=__bm.STARTERS,o=[],N=new Set,T=__bm.K30.TYPEN;
+      const voll=(c,w)=>{const d=c.getContext('2d').getImageData(0,0,w||c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>40)n++;return n};
+      for(const s of S){const f=[];if(voll(s.cv)<150)f.push('vorn leer');if(voll(s.cv.back)<150)f.push('hinten leer');if(voll(s.cv.icon,24)<30)f.push('Symbol leer');
+        for(const t of s.type.split('/'))if(!T.includes(t))f.push('Typ '+t);if(!['power','sprint','finte','lang'].includes(s.offKind))f.push('Art '+s.offKind);
+        for(const k of['k','t','a','hp'])if(!(s.st[k]>20&&s.st[k]<190))f.push(k+'='+s.st[k]);if(!s.offSp||!s.defSp||!s.pos)f.push('Text fehlt');if(!s.happy&&!s.leg&&!/Solaris|Eklipse/.test(s.name))f.push('froh fehlt');
+        if(N.has(s.name))f.push('doppelt');N.add(s.name);const e=__bm.extra({sid:S.indexOf(s),lvl:45});if(e.length!==2||/Supernova/.test(e[1].n)&&!/Solaris|Eklipse/.test(s.name))f.push('Signature '+(e[1]||{}).n);if(f.length)o.push(s.name+': '+f.join(', '))}
+      for(const k in __bm.EVO){const z=__bm.EVO[k];if(!N.has(k)||!N.has(z[0]))o.push('Entwicklung '+k+' → '+z[0])}
+      return{o,n:S.filter(s=>!s.burnout).length,leg:S.filter(s=>s.leg).length}}""")
+    eq(r['o'], [], 'unvollständig'); eq(r['n'], 150, 'Arten'); eq(r['leg'], 9, 'Legendäre'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_neue_fundorte(pw, url):
+    """Jede Route hat Neue im Gras. Free Agents kommen erst nach dem Coup, Legendäre nie."""
+    da = dict(route='Purzelwurm Ferkelei Vielper', route2='Heiterling Steinhauer Vielper', route3='Koiling Piksel Schmollfisch', route4='Ziegelwicht Stibitz', route5='Kohlrabibber Graupelkatz Büffalo', route6='Steckling Türchen', route7='Kaktini Emsling Baobaby', route8='Quappling')
+    for heist in (0, 1):
+        for m, n in da.items():
+            g = offen(pw, url, map=m, x=10, y=8, hs=heist)
+            z = g.js("()=>{const o={};for(let i=0;i<6000;i++){__bm.P.y=2+i%30;const w=__bm.pickWild(),n=__bm.STARTERS[w.sid].name;o[n]=(o[n]||0)+1;if(!(w.lvl>0&&w.lvl<50))o.fehler=w.lvl}return o}")
+            assert all(x in z for x in n.split()), (m, z); assert 'fehler' not in z, z
+            assert not any(x in z for x in ('Rennahn', 'Brachosaur', 'Optimat', 'Penumbra')), z
+            eq(('Tukani' in z, 'Zitteraff' in z), (bool(heist) and m in ('route', 'route3'), bool(heist) and m in ('route2', 'route4')), f'Free Agents {m} {heist}')
+            eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_neue_vielper(pw, url):
+    """Vielper wird je nach Ort etwas anderes. Auf Route 1 bleibt es, was es ist."""
+    for m, n in dict(route='Vielper', altus='Staubviper', portus='Flutviper', fornax='Stahlviper', glacies='Frostviper', neonis='Voltviper', oleum='Glutviper', palus='Grünviper').items():
+        g = offen(pw, url, map=m, x=10, y=8, siegel=8, rg=8, tr=CHAMPS_DA, **ALLES); g.auto(tempo=.01)
+        g.js("async()=>{const s=__bm.STARTERS.findIndex(x=>x.name==='Vielper');__bm.P.party=[{sid:s,lvl:16,xp:0,hp:null,bind:80,mv:{R:2,S:1,P:1}}];for(let i=0;i<9&&__bm.P.party[0].lvl<19;i++)await __bm.K30.erfahrung([__bm.P.party[0]],900)}")
+        eq(g.js('__bm.STARTERS[__bm.P.party[0].sid].name'), n, m); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_leg_begegnungen(pw, url):
+    """Alle neun Legendären: Szene, Spiel nach ihrer Laune, bei vollem Spaß kommen sie mit und stehen danach nicht mehr auf der Karte."""
+    for i, (k, (m, x, y, d)) in enumerate(VOR_LEG.items()):
+        voll = [mon(q, 44, 80) for q in (12, 30, 48, 20, 22, 26)] if k == 'atlan' else [mon(12, 44, 80), mon(30, 44, 80)]
+        g = offen(pw, url, map=m, x=x, y=y, dir=d, siegel=8, rg=8, tr=CHAMPS_DA, gj=30, party=voll, **ALLES); g.js("()=>{__bm.uhr=18;__bm.legStellen()}"); g.auto(tempo=.001, ms=8); g.js('()=>{window.__wild=' + KENNT + '}')
+        for n in range(14):
+            if g.js(f"__bm.F.leg&&__bm.F.leg.{k}==='da'"): break
+            if k == 'rennahn': g.js("()=>{const e=__bm.MAPS.route3.ents.find(e=>e.id==='leg_rennahn'),P=__bm.P;P.x=e.x+2;P.y=13;P.dir='left'}")
+            if k == 'optimat' and g.js('__bm.cur') == 'neonis': g.js("()=>{const e=__bm.MAPS.neonis.ents.find(e=>e.id==='nkade');__bm.P.x=e.x+1;__bm.P.y=e.y;__bm.P.dir='left'}")
+            if k == 'optimat' and g.js('__bm.cur') == 'katak': g.js("()=>{__bm.P.x=14;__bm.P.y=3;__bm.P.dir='right'}")
+            if k == 'schubahn': g.js("()=>{__bm.P.x=17;__bm.P.y=8;__bm.P.dir='down'}")
+            g.page.keyboard.press('Enter'); g.idle(700)
+        eq(g.js(f'__bm.F.leg.{k}'), 'da', k); s = g.saved(); alle = s['party'] + s['box']; sid = g.js(f'__bm.STARTERS.findIndex(s=>s.name===__bm.LEG.{k}.n)')
+        eq([q['sid'] for q in alle].count(sid), 1, f'{k} im Team oder in der Box'); eq(s['lg'][k], 'da', 'gespeichert')
+        eq(g.js(f"__bm.MAPS['{m}'].ents.find(e=>e.id==='leg_{k}').visible"), False, f'{k} noch auf der Karte'); assert s['kap'] == 5, 'Kapsel verbraucht'
+        eq(g.errors, [], f'Fehler {k}'); g.close()
+
+
+def t_leg_kade_fuehrt_hin(pw, url):
+    """Kade in Neonis bringt dich zu Optimat, danach geht es wieder nach oben. Free Agents und Vielper stellt Ovi einmal vor."""
+    o = spot_next_to(pw, url, 'neonis', 'nkade'); g = offen(pw, url, siegel=6, rg=6, tr=CHAMPS_DA, party=[mon(30, 40, 80)], **{**ALLES, 'li': 0, 'pa': 0}, **o); g.auto(tempo=.001, ms=8); g.js('()=>{window.__wild=' + KENNT + '}')
+    g.page.keyboard.press('Enter'); g.wait('__bm.cur==="katak"'); g.idle(500); g.js("()=>{__bm.P.x=14;__bm.P.y=3;__bm.P.dir='right'}"); g.page.keyboard.press('Enter'); g.wait('__bm.mode==="battle"'); g.wait('__bm.cur==="neonis"'); g.idle(500)
+    L = g.log(); assert 'Statistiken' in L and 'TROTZDEM' in L and 'Tabelle mit Beinen' in L, L[-900:]
+    g.js("async()=>{window.__wild=()=>({winken:true});const S=__bm.STARTERS,id=n=>S.findIndex(s=>s.name===n);for(const w of[{sid:id('Tukani'),lvl:28,frei:1},{sid:id('Tukani'),lvl:28,frei:1},{sid:id('Vielper'),lvl:5},{sid:id('Vielper'),lvl:5}])await __bm.K30.wild(w)}")
+    L = g.log(); eq((L.count('Kistennummer'), L.count('keine Position')), (1, 1), 'Ovi erklärt einmal'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_leg_bedingungen(pw, url):
+    """Wächter erst nach genug kleinen Spielen, Ahnen erst nach Palus, Penumbra nur in der Dämmerung. Hinweise der Leute passen dazu."""
+    da = lambda g: g.js("()=>{__bm.legStellen();return Object.keys(__bm.LEG).filter(k=>__bm.MAPS[__bm.LEG[k].map].ents.find(e=>e.leg===k).visible)}")
+    g = offen(pw, url, siegel=2, gj=50); g.js('__bm.uhr=18'); eq(da(g), [], 'zwei Siegel'); g.close()
+    g = offen(pw, url, siegel=6, rg=6, gj=2, hs=1); g.js('__bm.uhr=12'); eq(da(g), ['optimat'], 'kaum gespielt'); g.js('__bm.F.gespielt=9'); eq(da(g), ['bracho', 'atlan', 'optimat'], 'neun Spiele'); g.js('__bm.uhr=6.5'); assert 'penum' in da(g), 'morgens'; g.js('__bm.uhr=23'); assert 'penum' not in da(g), 'nachts'; g.close()
+    g = offen(pw, url, siegel=8, rg=8, gj=15, tr=CHAMPS_DA, lg=dict(bracho='da', quetz=3), **ALLES); g.js('__bm.uhr=12'); eq(da(g), ['atlan', 'vulkan', 'quetz', 'rennahn', 'schubahn', 'purzahn', 'optimat'], 'alles offen'); g.close()
+    for gj, wort in ((0, 'nur nicht zählen'), (6, 'Da liegt was')):
+        o = spot_next_to(pw, url, 'messis', 'mbauer'); g = offen(pw, url, siegel=5, rg=5, gj=gj, **o); g.auto(); g.page.keyboard.press('Enter'); g.idle(500); assert wort in g.log(), g.log()[-400:]; g.close()
+
+
 def main():
     want = sys.argv[1:]
     tests = [(n[2:], f) for n, f in globals().items() if n.startswith('t_') and callable(f)]
