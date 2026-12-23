@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T19:53:26.557Z",
+  "updated": "2026-12-23T20:01:16.691Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -90,7 +90,7 @@ const NBA_INJURIES = {
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles Bridges": ["PHX","Day-To-Day","GTD","2026-12-23","Foot",0,"2026-12-23"],
     "Miles McBride": ["NY","Out","OUT","2026-12-25","Groin",0,"2026-12-22"],
-    "Mohamed Diawara": ["NY","Out","OUT","2026-12-25","Calf",0,"2026-12-18"],
+    "Mohamed Diawara": ["NY","Out","OUT","2026-12-27","Calf",0,"2026-12-18"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-16"],
     "Moussa Diabate": ["CHA","Out","OUT","2026-12-26","Concussion",0,"2026-12-22"],
