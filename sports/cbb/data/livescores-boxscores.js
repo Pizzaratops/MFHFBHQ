@@ -5155,9 +5155,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401925666",
-      line: "Alabama State Hornets @ Hawai'i Rainbow Warriors (Halftime)",
+      line: "Alabama State Hornets @ Hawai'i Rainbow Warriors (0:54 - 2nd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "0:54 - 2nd",
       away: {
         abbr: "ALST", name: "Alabama State Hornets", score: null,
         players: [
