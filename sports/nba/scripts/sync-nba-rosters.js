@@ -12,6 +12,10 @@
 //  Shape: NBA_ROSTERS = { updated, teams: { "BOS": [ { n, id, pos, age, dob, exp }, … ] } }
 //  Kürzel kanonisch wie MFHFB.nba.canonTeam (NOR, PHO, WAS, GSW, SAS, NYK, UTA, BKN).
 //  Schutz: weniger als 25 Teams oder 350 Spieler → Abbruch ohne Schreiben.
+//
+//  Ein Team je Zeile, „updated“ in einer eigenen: Der Workflow vergleicht ohne die
+//  Datumszeilen. Bis 23.12.2026 stand alles in einer Zeile, dadurch galt jeder neue
+//  Kader als „keine Änderung“ und die Datei blieb seit dem 29.10. stehen.
 // ============================================================
 
 const fs = require('fs');
@@ -50,7 +54,11 @@ async function getJson(url) {
 //  sports/nba/scripts/sync-nba-rosters.js). Stand ${data.updated}
 // ============================================================
 
-const NBA_ROSTERS = ${JSON.stringify(data)};
+const NBA_ROSTERS = {
+"updated":${JSON.stringify(data.updated)},
+"teams":{
+${Object.entries(out).map(([t, l]) => `${JSON.stringify(t)}:${JSON.stringify(l)}`).join(',\n')}
+}};
 `, 'utf8');
   console.log(`Geschrieben: ${Object.keys(out).length} Teams, ${n} Spieler.`);
 })().catch(e => { console.error(e); process.exit(1); });
