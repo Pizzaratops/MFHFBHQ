@@ -1,11 +1,12 @@
 /* Nur in der Vorschau-Fassung (build_artifact.py --vorschau): im Titelbild direkt zu einer Stadt springen.
    Jeder Sprung baut einen passenden Spielstand. Der vorige Stand der Vorschau bleibt als Backup erhalten. */
 {const b=window.__bm,S=b.STARTERS,id=n=>S.findIndex(s=>s.name===n);
-const TEAMS=[['Glimmzisch','Haftling','Krokolino','Schotterkatz','Spähling','Hoppkick']],REIHE=['mia','udo','sora','moench','aufseher','jana','pit','marlo','ole','rita','bruno','mats','liv','mags','lou','nina','rocco','vince','guard1','guard2','guard3','thorne','hank','karim','zahra'];
+const TEAMS=[['Glimmzisch','Haftling','Krokolino','Schotterkatz','Spähling','Hoppkick']],REIHE=['mia','udo','sora','moench','aufseher','jana','pit','marlo','ole','rita','bruno','mats','liv','mags','lou','nina','rocco','vince','guard1','guard2','guard3','thorne','hank','karim','zahra','beau','odette','doc'];
 const form=(n,l)=>{for(let i=0;i<4;i++){const e=b.EVO[n];if(e&&l>=e[1])n=e[0];else break}return n};
 const mv=l=>({P:l>=24?2:l>=6?1:0,R:l>=30?2:l>=12?1:0,S:l>=36?2:l>=18?1:0});
 const team=(l,n)=>TEAMS[0].slice(0,n).map((q,i)=>({sid:id(form(q,l-(i>2?1:0))),lvl:l-(i>2?1:0),xp:0,hp:null,bind:76-i*2,mv:mv(l-(i>2?1:0))}));
 const bis=k=>{const o={};for(const t of REIHE.slice(0,REIHE.indexOf(k)+1))o[t]=1;return o};
+const SPAET={k2:1,sh:2,sc:2,ne:1,ka:1,hi:1,hl:1,hf:1,hs:1,rp:1,ol:1,oi:1};
 const ORTE=[
   ['Route 1: wilde Ballmons',{map:'route',x:11,y:4,dir:'down',siegel:0,rg:0,wr:2,tr:{},party:team(5,1),kap:8}],
   ['Messis: Hilde (Regel 1)',{map:'messis',x:17,y:17,dir:'up',siegel:0,rg:0,wr:2,tr:bis('udo'),party:team(8,3)}],
@@ -15,7 +16,10 @@ const ORTE=[
   ['Siccum: die Kinder',{map:'siccum',x:14,y:13,dir:'up',siegel:4,rg:4,tr:bis('bruno'),k2:1,sh:2,sc:2,party:team(21,6)}],
   ['Glacies: Mags (Regel 5)',{map:'glacies',x:17,y:17,dir:'up',siegel:4,rg:4,tr:bis('liv'),k2:1,sh:2,sc:2,party:team(24,6)}],
   ['Neonis: Vince (Regel 6)',{map:'neonis',x:17,y:8,dir:'up',siegel:5,rg:5,tr:bis('nina'),k2:1,sh:2,sc:2,ne:1,party:team(28,6)}],
-  ['Oleum: Zahra (Regel 7)',{map:'oleum',x:17,y:17,dir:'up',siegel:6,rg:6,tr:bis('karim'),k2:1,sh:2,sc:2,ne:1,ka:1,hi:1,hl:1,hf:1,hs:1,rp:1,ol:1,oi:1,party:team(36,6)}]
+  ['Oleum: Zahra (Regel 7)',{map:'oleum',x:17,y:17,dir:'up',siegel:6,rg:6,tr:bis('karim'),k2:1,sh:2,sc:2,ne:1,ka:1,hi:1,hl:1,hf:1,hs:1,rp:1,ol:1,oi:1,party:team(36,6)}],
+  ['Route 8: in den Nebel',{map:'route8',x:1,y:6,dir:'right',siegel:7,rg:7,tr:bis('zahra'),...SPAET,party:team(40,6)}],
+  ['Palus: Doc (Regel 8)',{map:'palus',x:16,y:17,dir:'up',siegel:7,rg:7,tr:bis('odette'),...SPAET,pa:1,party:team(43,6)}],
+  ['Nach dem achten Siegel: Mags',{map:'glacies',x:17,y:17,dir:'up',siegel:8,rg:8,tr:bis('doc'),...SPAET,pa:1,li:1,party:team(44,6)}]
 ].concat(window.__orte||[]);
 const w=document.createElement('label'),s=document.createElement('select');w.className='sprung';w.append('Zum Ausprobieren: ',s);
 s.append(new Option('Stadt wählen …',''),...ORTE.map(([n],i)=>new Option(n,i)));

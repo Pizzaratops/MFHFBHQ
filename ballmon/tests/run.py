@@ -211,6 +211,17 @@ def t_palus_danach(pw, url):
     eq([d['party'][0]['bind'], d['rec']], [63, r], 'freies Spiel zählt nicht'); eq(g.errors, [], 'Beau'); g.close()
 
 
+def t_balance(pw, url):
+    """Wer die Haltung liest, gewinnt meistens. Wer blind drückt, meistens nicht. Der gekaufte Vince bleibt fast unschlagbar."""
+    import subprocess
+    aus = subprocess.run([sys.executable, '-c', 'import balance;print(balance.messen(400))'], cwd=ROOT / 'tests', capture_output=True, text=True); assert not aus.returncode, aus.stderr[-600:]
+    d = json.loads(next(z for z in aus.stdout.split('\n') if z.startswith('JSON'))[5:])
+    for k, q in d.items():
+        gut = max(q['mensch'], q['tafel'] if k in ('lou', 'nina', 'rocco', 'vince', 'hank', 'karim', 'zahra') else 0)
+        if k == 'vince': assert gut < 30, (k, q); continue
+        assert 55 <= gut <= 97, (k, q); assert q['zufall'] < gut - 20, (k, q)
+
+
 RICH = dict(name='Bäyaz ★', siegel=7, rec=[7, 3], kap=12, tr=dict(hilde=1, zahra=1), zd=1, we=1, hf=1, hs=1, ne=1,
             party=[mon(i, 34, 88) for i in range(6)], box=[mon(i, 20) for i in range(6, 30)], map='messis', x=11, y=9)
 
