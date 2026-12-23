@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-23T02:03:31.452Z",
+  "generatedAt": "2026-12-23T04:03:31.470Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1757,7 +1757,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14,
           "last3AvgPoints": 14.4,
-          "projPoints": 7.2
+          "projPoints": 7.3
         },
         {
           "name": "Cade Otton",
@@ -1990,7 +1990,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 30.5,
           "last3AvgPoints": 26.3,
-          "projPoints": 16.9
+          "projPoints": 17
         },
         {
           "name": "Tucker Kraft",
@@ -2135,7 +2135,7 @@ const STATUS_REPORT_DATA = {
           "flag": true,
           "lastGamePoints": null,
           "last3AvgPoints": 10.6,
-          "projPoints": 4.8
+          "projPoints": 4.9
         },
         {
           "name": "Patrick Mahomes",
@@ -3773,7 +3773,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.5,
           "last3AvgPoints": 7.4,
-          "projPoints": 4.4
+          "projPoints": 4.5
         },
         {
           "name": "Brock Bowers",
