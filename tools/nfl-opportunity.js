@@ -338,4 +338,5 @@
     data: ['teams', 'rosters-live', 'sport:opportunity'],
     title: () => 'Opportunity Radar', render, mount,
   });
+  MFHFB.nflOpp = { model }; // Rolle je Spieler, genutzt vom Waiver-Board
 })();

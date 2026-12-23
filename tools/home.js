@@ -20,6 +20,7 @@ function easternToDate(day, time) {
   const asNY = Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'));
   return new Date(guess + (guess - asNY));
 }
+MFHFB.ui.easternToDate = easternToDate; // auch für das Waiver-Board
 
 function countdownTargets(data, league) {
   const out = [];

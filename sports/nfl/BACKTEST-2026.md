@@ -60,3 +60,36 @@ Verletzte zählten voll mit, Gegner und Rolle gar nicht. Neu: `sync-projections.
   (Abweichung/Sigma 0,82; ohne Zuschlag 0,91) → `TEAM_SIGMA_FACTOR` steht auf 1.
 - „Letzte 3 Spiele“ zusätzlich bringt nichts. Hat nur eine Quelle einen Wert, spielte der Spieler
   oft gar nicht (Ø 3,7 statt 11,5 Punkte) → die fehlende Quelle zählt als 0.
+
+## 4. Waiver-Board: Wann lohnt sich ein freier Spieler? (23.12.2026)
+
+Frage: Steht ein freier Spieler in der Wochenprojektion über dem eigenen Starter, holt er dann auch
+mehr Punkte? Geprüft an Foodball W3–W15 mit den echten Kadern jeder Woche. Projektion: Sleeper
+allein, weil es ESPN-Werte freier Spieler rückwirkend nicht gibt. Ein Fall = ein freier Spieler in
+einer Woche, auch wenn er mehreren Teams geholfen hätte.
+
+| Position | Vorsprung laut Projektion | Fälle | versprochen | wirklich | besser in |
+|---|---|---|---|---|---|
+| **D/ST** | ab +1 | 12 | +1,9 | **+3,0 ± 1,2** | 75 % |
+| **K** | ab +1 | 11 | +1,4 | **+2,0 ± 1,6** | 64 % |
+| QB/RB/WR/TE | +0,5 bis +1,5 | 35 | +0,9 | −2,1 ± 1,6 | 34 % |
+| QB/RB/WR/TE | +1,5 bis +3 | 31 | +2,0 | −1,9 ± 1,7 | 45 % |
+| QB/RB/WR/TE | ab +3 | 12 | +4,5 | +2,4 ± 2,7 | 50 % |
+| QB/RB/WR/TE | eigener fällt aus | 5 | +10,0 | **+11,1 ± 3,5** | 100 % |
+
+- **Schwellen im Board (`WORTH` in tools/nfl-waiver.js):** K und D/ST ab +1, QB/RB/WR/TE ab +3
+  oder wenn der eigene praktisch nicht spielt (unter 3 Punkte).
+- Warum kleine Vorsprünge bei RB/WR/TE nichts bringen: Der beste von vielen freien Spielern steht
+  oft nur durch Zufall oben, und wer frei ist, wird leicht überschätzt. RB/WR/TE mit
+  5 bis 14 projizierten Punkten: freie Spieler lagen 0,6 ± 0,2 unter der Projektion, Kaderspieler
+  genau darauf (0,0 ± 0,2).
+- Rest der Saison (Punkte pro Spiel): D/ST ab +1 real +0,9 ± 0,7 (8 Fälle), K +0,7 (4),
+  QB/RB/WR/TE von +2 bis +3 −1,2 ± 0,8 (6), ab +3 +3,6 ± 4,3 (4). Passt zu denselben Schwellen,
+  ist aber zu dünn für eigene.
+- **Rolle ist nur Info, kein Bonus:** „Rolle steigt“ (Opportunity Radar) lag in der Folgewoche
+  −0,45 ± 0,30 neben der Projektion, ohne Signal −0,33 ± 0,19 (558 / 1.134 Spieler-Wochen).
+  Die Projektion kennt die neue Rolle schon.
+- **Wettquoten bei D/ST farbig, beim Kicker nicht:** erwartete Punkte des Gegners gegen
+  Fantasy-Punkte der Defense r = −0,39 (Foodball) / −0,30 (DOPE), leichtestes Viertel
+  Ø 8,1 / 8,6 Punkte, schwerstes 1,9 / 4,2. Kicker und eigene erwartete Punkte: 0,08 / 0,06.
+- Grenzen: eine Liga, eine Saison, wenige Fälle. Nach der Saison 2027 wiederholen.

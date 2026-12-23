@@ -7,12 +7,12 @@ diese Dateien mit `sport:<datei>` an (siehe `core/data.js`, `js/leagues.js` → 
 |---|---|---|---|
 | nfl-power-rankings.js | sync-espn-nfl-standings.js | nfl-sync.yml | Power Rankings, NFL Teams |
 | nfl-power-score.js | sync-nfl-power-score.js | nfl-sync.yml | NFL Teams (Power Score) |
-| matchup-advantage.js | sync-matchup-advantage.js | nfl-sync.yml | Matchup Advantage, Badges, Countdown |
+| matchup-advantage.js | sync-matchup-advantage.js | nfl-sync.yml | Matchup Advantage, Badges, Countdown, Waiver-Board |
 | player-dna.js | sync-player-dna.js | nfl-sync.yml | Player DNA |
 | air-yards.js | sync-air-yards.js | nfl-sync.yml | Player DNA |
 | player-style.js | sync-player-style.js | nfl-sync.yml | Player DNA |
-| opportunity.js | build-opportunity.js | nfl-sync.yml | Opportunity Radar, Rookie-Ampel |
-| trade-values.js | sync-trade-values.js | nfl-trade-values.yml (dienstags) | Trade Analyzer, Trade History, Teams, Kader-Check |
+| opportunity.js | build-opportunity.js | nfl-sync.yml | Opportunity Radar, Rookie-Ampel, Waiver-Board |
+| trade-values.js | sync-trade-values.js | nfl-trade-values.yml (dienstags) | Trade Analyzer, Trade History, Teams, Kader-Check, Waiver-Board |
 | dynasty-board.js, dynasty-rolling.js | snapshot-dynasty.js | nfl-trade-values.yml (Start/Ende Regular Season) | Dynasty Board, Verlauf, Team-Schnitt |
 | prospect-board.js | sync-prospect-board.js | nfl-college-scouting.yml (dienstags) | College Scouting: Konsens |
 | college-scouting.js | sync-college-scouting.js (Secret `CFBD_API_KEY`) | nfl-college-scouting.yml | College Scouting |

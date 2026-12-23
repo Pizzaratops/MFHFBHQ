@@ -46,7 +46,7 @@ MFHFB.flow = (function () {
     def.nodes.forEach(n => { by[n.id] = { ...n, from: (n.from || []).slice(), to: [] }; (n.files || []).forEach(f => { file[f] = n.id; }); });
     const above = (id, seen = new Set()) => { (by[id] ? by[id].from : []).forEach(x => { if (!seen.has(x)) { seen.add(x); above(x, seen); } }); return seen; };
     MFHFB.pages.forLeague(league).forEach(s => s.pages.forEach(p => {
-      const src = ((def.only || {})[p.id] || [...new Set([...(p.data || []).map(f => file[f.replace(/^\?/, '').replace(/^sport:/, '')]), ...((def.uses || {})[p.id] || [])])]).filter(id => by[id]);
+      const src = ((def.only || {})[p.id] || [...new Set([...((typeof p.data === 'function' ? p.data(league) : p.data) || []).map(f => file[f.replace(/^\?/, '').replace(/^sport:/, '')]), ...((def.uses || {})[p.id] || [])])]).filter(id => by[id]);
       // Was schon über eine andere Karte ankommt, bekommt keine eigene Linie
       const from = src.filter(a => !src.some(b => b !== a && above(b).has(a)));
       by['p:' + p.id] = { id: 'p:' + p.id, stage: 'page', icon: p.icon, title: p.label, group: s.key, href: href(p.id), from, to: [] };

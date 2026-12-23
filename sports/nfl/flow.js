@@ -52,7 +52,7 @@ MFHFB.flow.define('nfl', league => {
     // Was Seiten selbst rechnen (steht nicht in ihren Datendateien)
     uses: {
       home: ['r-win', 'r-po'], matchups: ['r-win', 'r-po'], scenarios: ['r-po'], kadercheck: ['r-picks'], teams: ['r-picks'], draftboard: ['r-picks'], futurepicks: ['r-picks'],
-      trade: ['r-picks'], tradehistory: ['r-picks'], leaguehistory: ['r-po'], pickem: ['q-modell'], statusreport: ['r-status', 'd-advantage'],
+      trade: ['r-picks'], tradehistory: ['r-picks'], leaguehistory: ['r-po'], pickem: ['q-modell'], waiver: ['r-po'], statusreport: ['r-status', 'd-advantage'],
     },
     only: { erklaerung: ['d-liga'] },
     notes: [
