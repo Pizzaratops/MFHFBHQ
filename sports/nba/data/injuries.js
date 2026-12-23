@@ -1,12 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T21:01:22.656Z",
+  "updated": "2026-12-23T21:16:40.314Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
-    "Al Horford": ["GS","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-25","Ankle",0,"2026-12-23"],
     "Amari Williams": ["BOS","Out","OUT","2026-12-25","Teeth",0,"2026-12-23"],
     "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
@@ -24,6 +23,7 @@ const NBA_INJURIES = {
     "Caris LeVert": ["MIL","Out","OUT","2026-12-27","Knee",0,"2026-12-22"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Cedric Coward": ["MEM","Day-To-Day","GTD","2026-12-23","Neck",0,"2026-12-22"],
+    "Charles Bassey": ["GS","Day-To-Day","GTD","2026-12-23","Illness",0,"2026-12-23"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-29","Calf",0,"2026-12-15"],
     "Collin Gillespie": ["PHX","Out","GTD","2026-12-23","Ankle",0,"2026-12-23"],
@@ -36,7 +36,7 @@ const NBA_INJURIES = {
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-26","Knee",0,"2026-12-23"],
     "Domantas Sabonis": ["SAC","Day-To-Day","GTD","2026-12-23","Thigh",0,"2026-12-23"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
-    "Draymond Green": ["GS","Out","GTD","2026-12-23","Abdomen",0,"2026-12-22"],
+    "Draymond Green": ["GS","Out","GTD","2026-12-23","Abdomen",0,"2026-12-23"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-23"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
@@ -60,7 +60,7 @@ const NBA_INJURIES = {
     "Jaylen Wells": ["MEM","Day-To-Day","GTD","2026-12-23","Neck",0,"2026-12-23"],
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-25","Illness",0,"2026-12-23"],
     "Jaylon Tyson": ["CLE","Out","OUT","2026-12-31","Ankle",0,"2026-12-23"],
-    "Jett Howard": ["DAL","Out","GTD","2026-12-23","Knee",0,"2026-12-22"],
+    "Jett Howard": ["DAL","Out","OUT","2026-12-26","Knee",0,"2026-12-22"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2026-12-27","Knee",0,"2026-12-16"],
     "Joel Embiid": ["PHI","Out","OUT","2026-12-29","Ankle",0,"2026-12-20"],
@@ -96,6 +96,7 @@ const NBA_INJURIES = {
     "Moussa Diabate": ["CHA","Out","OUT","2026-12-26","Concussion",0,"2026-12-22"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
+    "Naji Marshall": ["DAL","Day-To-Day","GTD","2026-12-23","Shoulder",0,"2026-12-23"],
     "Nate Ament": ["MIL","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-22"],
     "Neemias Queta": ["BOS","Day-To-Day","GTD","2026-12-23","Knee",0,"2026-12-22"],
     "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-23","Hip",0,"2026-12-23"],
