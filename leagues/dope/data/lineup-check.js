@@ -5,14 +5,14 @@
 //  issues = offen vor dem Kickoff (type leer | bye | out | frei | wackelt),
 //  frist = so lange lässt sich noch wechseln, ok = mit dem Commish abgesprochen,
 //  log[woche] = beim Kickoff noch drin (late = stand erst kurz vorher fest, kein
-//  Verstoß), mail = Nummer des offenen GitHub-Issues mit der Warnung.
+//  Verstoß).
 // ============================================================
 
 const LINEUP_CHECK = {
  "season": 2026,
  "week": 16,
  "round": "Halbfinale",
- "checked": "2026-12-23T09:08:44.206Z",
+ "checked": "2026-12-23T09:35:38.819Z",
  "main": "2026-12-27T18:00:00.000Z",
  "last": "2026-12-29T01:15:00.000Z",
  "teams": [
