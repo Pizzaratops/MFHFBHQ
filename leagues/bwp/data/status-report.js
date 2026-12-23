@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-23T11:18:03.707Z",
+  "generatedAt": "2026-12-23T12:03:42.574Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1127,17 +1127,6 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 13.4,
           "last3AvgPoints": 11,
           "projPoints": 14
-        },
-        {
-          "name": "Jonnu Smith",
-          "pos": "TE",
-          "nfl": "GB",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.3,
-          "last3AvgPoints": 3.3,
-          "projPoints": 6.9
         },
         {
           "name": "Josh Jacobs",
