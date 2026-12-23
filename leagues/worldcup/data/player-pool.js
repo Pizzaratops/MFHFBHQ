@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-23T13:03:03.176Z
+//  Stand: 2026-12-23T14:03:14.702Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -426,7 +426,7 @@ const WC_PLAYER_POOL = [
 ["06cdh","GG Jackson","MEM","PF","SF,PF,F,Flx","FA"],
 ["031m2","Giannis Antetokounmpo","MIA","PF","PF,C,F,Flx","T"],
 ["05xo5","Giorgi Bezhanishvili","(N/A)","PF","PF,F,Flx","FA"],
-["051oy","Goga Bitadze","ORL","C","C,Flx","WW"],
+["051oy","Goga Bitadze","ORL","C","C,Flx","FA"],
 ["048zq","Gracin Bakumanya","(N/A)","C","C,Flx","FA"],
 ["06cc2","Gradey Dick","LAC","SG","SG,G,SF,F,Flx","FA"],
 ["07ag3","Graham Ike","GSW","F","SF,PF,C,F,Flx","FA"],
