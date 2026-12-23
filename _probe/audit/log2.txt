@@ -8,7 +8,7 @@ Teams 18 Liga I Broke My Back! scoringType WEEKLY_ALL_PLAY_POINTS status {"activ
 7 | true | 0 | seed 14 | rankFinal 14 | elim undefined | W-L 20-55
 8 | true | 9 | seed 18 | rankFinal 18 | elim undefined | W-L 0-17
 9 | true | 0 | seed 17 | rankFinal 17 | elim undefined | W-L 7-26
-10 | true | 12 | seed 3 | rankFinal 3 | elim undefined | W-L 62-88
+10 | true | 11 | seed 3 | rankFinal 3 | elim undefined | W-L 62-88
 11 | true | 0 | seed 5 | rankFinal 5 | elim undefined | W-L 93-54
 12 | true | 0 | seed 4 | rankFinal 4 | elim undefined | W-L 64-86
 13 | true | 0 | seed 13 | rankFinal 13 | elim undefined | W-L 49-38
@@ -19,9 +19,16 @@ Teams 18 Liga I Broke My Back! scoringType WEEKLY_ALL_PLAY_POINTS status {"activ
 18 | true | 10 | seed 2 | rankFinal 2 | elim undefined | W-L 62-88
 Schlüssel leeres Team: ["abbrev","autoPilotStatus","currentProjectedRank","divisionId","draftDayProjectedRank","draftStrategy","eliminated","eliminationMatchupPeriod","id","isActive","isTransactionLocked","logo","logoType","name","owners","playoffSeed","points","pointsAdjusted","pointsDelta","primaryOwner","rankCalculatedFinal","rankFinal","record","roster","tradeBlock","transactionCounter","waiverRank"]
 --- Wächter (nur lesen)
-Wächter Di., 22.12., 22:08 Uhr (Test)
-🟡 Status Report: einzelne Ligen ohne neue Daten (seit Di., 22.12., 22:08 Uhr): „I Broke My Back“ (TeamBeermode): ESPN oder Sleeper liefert nichts Neues, die Seite zeigt den letzten Stand.
-   [Test] status.json, 3284 Zeichen
+Wächter Mi., 23.12., 22:44 Uhr (Test)
+   [Test] POST repos/Pizzaratops/MFHFBHQ/actions/workflows/bwp-live.yml/dispatches {"ref":"main"}
+→ bwp-live neu gestartet
+   [Test] POST repos/Pizzaratops/MFHFBHQ/actions/workflows/dope-sync.yml/dispatches {"ref":"main"}
+→ dope-sync neu gestartet
+🟡 Foodball: Projektion für Woche 16 nicht gesichert (seit Mi., 23.12., 22:44 Uhr): Bis zum Kickoff (Fr., 25.12., 02:15 Uhr) muss der Vorab-Stand gespeichert sein, sonst fehlt „Projektion gegen Ergebnis“ für Woche 16.
+🟡 DOPE: Projektion für Woche 16 nicht gesichert (seit Mi., 23.12., 22:44 Uhr): Bis zum Kickoff (Fr., 25.12., 02:15 Uhr) muss der Vorab-Stand gespeichert sein, sonst fehlt „Projektion gegen Ergebnis“ für Woche 16.
+🟡 Status Report veraltet (seit Mi., 23.12., 22:44 Uhr): Letzter Stand Di., 22.12., 21:56 Uhr.
+🟡 Status Report: einzelne Ligen ohne neue Daten (seit Mi., 23.12., 22:44 Uhr): „I Broke My Back“ (TeamBeermode): ESPN oder Sleeper liefert nichts Neues, die Seite zeigt den letzten Stand.
+   [Test] status.json, 4432 Zeichen
 
 --- pages/builds POST
 {"status":"queued","url":"https://api.github.com/repositories/1394619076/pages/builds/latest"}
@@ -31,4 +38,4 @@ legacy
 building
 
 --- Branch-Stand schreiben (Testbranch status-test)
-blob 7ee7b727838a5d8e76088a01348d3081542c5266 tree 531fc4e50564f4d764f20f9f3378dfd312b82921 commit 6bbe5a67f2f28bd5f18c9fa1a24aaf6ccc2512b7
+blob 7ee7b727838a5d8e76088a01348d3081542c5266 tree 531fc4e50564f4d764f20f9f3378dfd312b82921 commit 9c34119e95b4a98fcb66f2ee4e114901a30f713b
