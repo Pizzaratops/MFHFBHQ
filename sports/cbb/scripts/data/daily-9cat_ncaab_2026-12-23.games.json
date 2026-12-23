@@ -1,0 +1,132 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-23",
+  "games": [
+    {
+      "id": "401920578",
+      "line": "Georgetown Hoyas @ UConn Huskies (12/23 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/23 - 3:00 PM EST",
+      "away": {
+        "abbr": "GTown",
+        "name": "Georgetown Hoyas",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UConn",
+        "name": "UConn Huskies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401929173",
+      "line": "New Mexico Lobos @ Boise State Broncos (12/23 - 3:30 PM EST)",
+      "completed": false,
+      "statusText": "12/23 - 3:30 PM EST",
+      "away": {
+        "abbr": "NM",
+        "name": "New Mexico Lobos",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Bois",
+        "name": "Boise State Broncos",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920576",
+      "line": "Marquette Golden Eagles @ Butler Bulldogs (12/23 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/23 - 6:00 PM EST",
+      "away": {
+        "abbr": "Marq",
+        "name": "Marquette Golden Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Butl",
+        "name": "Butler Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917589",
+      "line": "Santa Clara Broncos @ Oregon State Beavers (12/23 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/23 - 6:00 PM EST",
+      "away": {
+        "abbr": "SCla",
+        "name": "Santa Clara Broncos",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OrSt",
+        "name": "Oregon State Beavers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911194",
+      "line": "SE Louisiana Lions @ Dayton Flyers (12/23 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/23 - 7:00 PM EST",
+      "away": {
+        "abbr": "SELA",
+        "name": "SE Louisiana Lions",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Dayt",
+        "name": "Dayton Flyers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920577",
+      "line": "St. John's Red Storm @ Seton Hall Pirates (12/23 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/23 - 8:00 PM EST",
+      "away": {
+        "abbr": "StJon",
+        "name": "St. John's Red Storm",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Seton",
+        "name": "Seton Hall Pirates",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921738",
+      "line": "Idaho Vandals @ Arizona State Sun Devils (12/23 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/23 - 8:00 PM EST",
+      "away": {
+        "abbr": "IDHO",
+        "name": "Idaho Vandals",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "AzSt",
+        "name": "Arizona State Sun Devils",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
