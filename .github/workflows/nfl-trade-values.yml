@@ -74,7 +74,7 @@ jobs:
           git add sports/nfl/data/trade-values.js sports/nfl/data/dynasty-board.js sports/nfl/data/dynasty-rolling.js
           if git diff --cached --quiet; then echo "Keine Änderung."; exit 0; fi
           git commit -m "chore: NFL Trade Values (Quellen-Mix)"
-          for i in 1 2 3 4 5 6 7 8; do git push && exit 0; git fetch origin "${GITHUB_REF_NAME}"; git rebase -X theirs "origin/${GITHUB_REF_NAME}" || git rebase --abort; sleep $((RANDOM % 8 + 3)); done
+          for i in 1 2 3 4 5 6 7 8; do git push && exit 0; sleep $((RANDOM % 8 + 3)); git fetch origin "${GITHUB_REF_NAME}" || continue; git rebase -X theirs "origin/${GITHUB_REF_NAME}" || git rebase --abort; done
           exit 1
 
       - name: Status
