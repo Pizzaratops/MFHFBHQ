@@ -5,11 +5,11 @@
 //  Laufwege (paths) sind Wegpunkte RELATIV zur Startposition:
 //  [dx, dd] oder [dx, dd, Pause in s]. block:true = T-Strich am Ende.
 //  {Begriff} im Text = Glossar-Tooltip (FD_GLOSSARY).
-//  Beispiele: Stand vor Bears @ Lions, 26.11.2026 (Week 12).
+//  Beispiele: Stand vor Packers @ Bears, 25.12.2026 (Zahlen bis Week 15).
 //  Weitere Seiten (Passkonzepte, Coverages, Formationen) stehen in lernen.js.
 // ============================================================
 
-const FD_STAND = 'Stand vor Bears @ Lions, Thanksgiving 26.11.2026';
+const FD_STAND = 'Stand vor Packers @ Bears, 25.12.2026';
 
 // ---------- Aufstellungen ----------
 const FD_OFF = {
@@ -182,7 +182,7 @@ const FD_NODES = {
     side: 'off', title: '1st & 10: Was jetzt?', kicker: 'Die Situation',
     text: 'Die Offense hat den Ball an der eigenen 25-Yard-Linie. {1st & 10} heißt: Sie hat vier {Down|Versuche}, um 10 {Yard|Yards} zu schaffen. In der Skizze ist die blaue Linie die {Line of Scrimmage}, die gelbe die {First-Down-Linie}.',
     why: 'Vor jedem Spielzug sagt der {Play Caller} ein Play an. Die erste und wichtigste Frage: laufen oder werfen?',
-    example: 'Bei den Bears ist Head Coach Ben Johnson das Gehirn der Offense. Er war vorher {Coordinator|Offensive Coordinator} in Detroit. Die Lions kennen seine Spielzüge, er kennt ihre.',
+    example: 'Auf beiden Seiten sagt der Head Coach die Plays selbst an: Ben Johnson bei den Bears, Matt LaFleur bei den Packers. Bei {1st & 10} lassen beide in etwa der Hälfte der Fälle laufen (Bears 49 %, Packers 51 %). Für die Defense ist das ein Münzwurf.',
     diagram: { off: 'gun11', def: 'nickel', caption: 'Vor dem Snap: Orange = Offense (11 Personnel), Navy = Defense (Nickel). Tippe einen Spieler an: Was ist sein Job?' },
     choices: [
       { to: 'o-run', label: 'Run', sub: 'Laufen: sicher, kleiner Gewinn' },
@@ -205,7 +205,7 @@ const FD_NODES = {
       '<b>{TE}</b>: kann blocken wie ein Lineman und fangen wie ein Receiver.',
       '<b>{WR}</b>: schnelle Passempfänger, außen und im {Slot}.',
     ],
-    example: 'Bei den Bears ist Colston Loveland seit Cole Kmets Saisonaus der einzige etablierte {TE}. Bei Detroit spielt Amon-Ra St. Brown die meisten Snaps im {Slot}. Jahmyr Gibbs ist {HB} und gleichzeitig Passziel aus dem Backfield.',
+    example: 'Bei den Packers haben gleich zwei {WR} schon mehr als 1.100 Receiving Yards: Christian Watson und Matthew Golden. Stamm-{TE} Tucker Kraft fehlt verletzt. Bei den Bears ist {HB} D’Andre Swift auch Passziel: 752 Rushing Yards, dazu 307 Receiving Yards.',
     diagram: { off: 'gun11', def: null, focusAll: true, caption: 'Shotgun mit 11 Personnel: 1 HB, 1 TE, 3 WR. Tippe einen Spieler an: Was ist sein Job?' },
     choices: [{ to: 'o-forms', label: 'Formationen', sub: 'Wer steht wo?' }, { to: 'o-start', label: 'Zurück zur Entscheidung', sub: 'Run oder Pass?' }],
   },
@@ -215,7 +215,7 @@ const FD_NODES = {
     text: 'Der {QB} übergibt den Ball per {Handoff} an den {HB}. Die {Offensive Line} schiebt die Verteidiger weg, der HB läuft durch die Lücke.',
     why: 'Ein Lauf ist sicher: kaum Risiko eines Ballverlusts, die Uhr läuft weiter. Schon 4 Yards machen aus 1st & 10 ein bequemes 2nd & 6.',
     risk: 'Stehen viele Verteidiger in der {Box}, bleibt der Lauf oft bei 0–2 Yards stecken. Dann wird der nächste Versuch schwer.',
-    example: 'Die Bears laufen für 142 Yards pro Spiel (Platz 3) und haben die meiste {Ballbesitzzeit} der Liga (34:07 Minuten pro Spiel, laut Jon Gruden). Aber Detroit lässt seit Week 5 nur 75 Rushing Yards pro Spiel zu, ebenfalls Platz 3. Stärke trifft auf Stärke.',
+    example: 'Die Bears laufen für 135 Yards pro Spiel (Platz 6), und Green Bay lässt 130 zu (Platz 27). Die Packers selbst kommen nur auf 80, weniger als jedes andere Team. Zuletzt lief es aber besser: 138 Yards gegen Buffalo, 163 gegen Miami.',
     ask: 'Wer blockt wie? Davon hängt ab, wohin der Lauf geht.',
     diagram: D_INSIDE_ZONE,
     choices: [
@@ -235,7 +235,7 @@ const FD_NODES = {
     who: 'Blocken: die 5 Linemen plus der {TE}. Die {WR} blocken außen ihren Cornerback.',
     why: 'Einfach, schwer auszurechnen. Der HB entscheidet erst im Lauf, wo es durchgeht.',
     risk: 'Gewinnt ein starker {DT} innen sein Duell, ist die Mitte zu.',
-    example: 'Genau hier wird es interessant, wenn Detroit läuft: Die Bears haben mit Jeffery Simmons seit der Trade Deadline einen {DT}, der innen allein Spielzüge zerstört. Ihre Run-Defense gilt trotzdem als ihr wackligster Teil.',
+    example: 'Innen fehlen den Packers zwei {DT}: Karl Brooks und Javon Hargrave stehen beide auf Injured Reserve. Läufe durch die Mitte bringen gegen Green Bay im Schnitt 4,7 Yards, nur bei einem Team sind es mehr.',
     result: 'Typisch: 3–5 Yards → 2nd & 5 bis 7.',
     diagram: D_INSIDE_ZONE,
     choices: [{ to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run“' }, { to: 'o-pass-pa', label: 'Nächster Schritt: Play-Action', sub: 'Läuft der Lauf, wirkt der Fake' }],
@@ -248,7 +248,7 @@ const FD_NODES = {
     who: 'Blocken: alle Linemen und der {TE} in dieselbe Richtung, die {WR} halten außen ihre Cornerbacks fest.',
     why: 'Zieht die ganze Defense in die Breite. Gut für schnelle Backs, die einen Haken schlagen können.',
     risk: 'Ein schneller Verteidiger von außen ({DE}) kann den Lauf hinter der Line stoppen.',
-    example: 'Jahmyr Gibbs führt die NFL bei Rushing Yards an (1.098 nach Week 11). Mit seinem Tempo ist er der Typ Back, für den so ein Lauf gemacht ist.',
+    example: 'Outside Zone ist der Grundspielzug in Matt LaFleurs Packers-Offense. Die eigene Defense hat außen aber Probleme: Läufe um die Line herum bringen gegen Green Bay im Schnitt 6,2 Yards (Platz 30). Die Bears holen dort 5,0 (Platz 10).',
     result: 'Typisch: oft 2–4 Yards, manchmal ein langer Lauf, wenn der Haken sitzt.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -275,7 +275,7 @@ const FD_NODES = {
     who: 'Blocken: Laufseite schräg nach innen, Guard zieht rüber, FB auf den DE. Der {HB} läuft hinter dem Guard her.',
     why: 'An der Lücke stehen plötzlich mehr Blocker als Verteidiger. Gut für kurze Distanzen und kräftige Läufer.',
     risk: 'Braucht Zeit. Kommt ein Verteidiger durch die Lücke, die der Guard verlassen hat, ist der Lauf tot.',
-    example: 'Allgemein: Gegen eine Defense, die wie Detroit seit Week 5 sehr wenig Laufraum zulässt, braucht man genau solche Extra-Blocker an einer Stelle.',
+    example: 'Fehlen im dritten oder vierten Versuch nur 1 oder 2 Yards, sind die Bears per Run stark: In 27 von 35 Fällen hat es gereicht. Green Bays Defense ließ es in 25 von 33 Fällen zu. Beides liegt über dem Ligaschnitt von 70 %.',
     result: 'Typisch: 3–4 Yards, gut auch bei 3rd & 1.',
     diagram: {
       off: 'i21', def: 'base43',
@@ -305,6 +305,7 @@ const FD_NODES = {
     who: 'HB oder FB? Der {HB} ist der Läufer mit Tempo und Ballgefühl. Der {FB} ist der {Lead Blocker}, ein Lineman mit Anlauf. Er trägt den Ball fast nie.',
     why: 'Direkt, kraftvoll, schnell an der Line. Der HB hat einen Bodyguard vor sich.',
     risk: 'Braucht einen echten FB auf dem Feld. Das verrät der Defense früh: Jetzt wird wahrscheinlich gelaufen.',
+    example: '4th & 1 gegen Miami (Week 15): RB Chris Brooks stand als {FB} vor Josh Jacobs. Den Ball bekam diesmal aber nicht der HB, sondern Brooks selbst: 4 Yards, First Down. Weil ein FB den Ball so selten trägt, kommt das überraschend.',
     result: 'Typisch: 2–4 Yards, selten groß, selten negativ.',
     diagram: {
       off: 'i21', def: 'base43',
@@ -332,7 +333,7 @@ const FD_NODES = {
     text: 'Der {QB} macht einen {Dropback}, die {Offensive Line} bildet die {Pocket} um ihn. Die Receiver laufen vorher festgelegte {Route|Routen}, der QB sucht den freien Mann.',
     why: 'Ein Pass bringt mehr Raum: 10, 20, manchmal 50 Yards in einem Zug.',
     risk: 'Drei Dinge können schiefgehen: {Incomplete} (Versuch verschenkt), {Sack} (Raumverlust) oder {Interception} (Ballverlust).',
-    example: 'Bei Turnovers haben die Bears gerade ein Problem: Aus den letzten 17 Drives aus der eigenen Hälfte kamen 7 {Turnover} und kein Touchdown (laut Jon Gruden). Turnover-Differenz Bears −4, Lions +2.',
+    example: 'Im Hinspiel ging bei den Bears ohne Caleb Williams alles schief, was beim Pass schiefgehen kann: drei {Interception|Interceptions}, dazu zwei verlorene {Fumble|Fumbles}, einer davon beim {Sack}. Green Bay gewann 31:7. Nur Tampa Bay hat 2026 mehr Bälle erobert als die Packers (26).',
     ask: 'Welche Art Pass? Faustregel: je tiefer, desto länger muss die Line halten.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -364,7 +365,7 @@ const FD_NODES = {
     who: 'Ziel: meistens die {WR}, oft im {Slot}. Der {HB} bleibt zum Blocken drin.',
     why: 'Der Ball ist weg, bevor die Defense am QB ist. Fast so sicher wie ein Lauf, und die beste Antwort auf einen {Blitz}.',
     risk: 'Kleiner Gewinn. Lauert ein Verteidiger auf der Route, droht eine {Interception}.',
-    example: 'Gegen den {Blitz} der Saints brachte Caleb Williams nur 5 von 12 Pässen für 36 Yards an, dazu eine Interception. Jon Gruden erwartet deshalb, dass Detroit ihn heute mit Blitzes testet. Schnelle, kurze Pässe sind die Gegenwaffe.',
+    example: 'Kein Team wird öfter geblitzt als die Bears (bei 40 % der {Dropback|Dropbacks}), und Green Bay blitzt viel. Schnelle, kurze Pässe sind die Gegenwaffe. Gegen die Packers lohnen sie sich: Bei Würfen über 1 bis 9 Yards gehört ihre Defense zu den schwächsten der Liga (Platz 30 nach {EPA}).',
     result: 'Typisch: 5–7 Yards → 2nd & 3 bis 5.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -390,7 +391,7 @@ const FD_NODES = {
     who: 'Ziel: {WR} und {TE}. Der TE ist hier wertvoll, weil Linebacker ihn decken müssen und meist langsamer sind.',
     why: 'Mit einem Pass ist der First Down geschafft. Das ist das Brot-und-Butter-Passspiel.',
     risk: 'Die Line muss knapp 3 Sekunden halten. Wirft der QB in die Mitte und ein Linebacker steht im Weg, kommt es zur {Interception}.',
-    example: 'Detroit fehlen Linebacker Jack Campbell und Jimmy Rolder für die Saison. Das öffnet Raum in der Mitte für Bears-{TE} Colston Loveland. Umgekehrt sucht Detroit dort Sam LaPorta, wenn die Bears-Linebacker auf Gibbs fixiert sind.',
+    example: 'Genau hier ist Green Bays Defense stark: Bei Würfen über 10 bis 19 Yards kommt nicht einmal jeder zweite an (47 %), nach {EPA} ist das Platz 2 der Liga. Den Bears könnte {TE} Colston Loveland helfen. Er trainiert nach seiner Knieverletzung von Thanksgiving wieder voll.',
     result: 'Typisch: 12–15 Yards → neuer 1st & 10.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -416,7 +417,7 @@ const FD_NODES = {
     who: 'Ziel: der schnellste {WR}. TE und HB blocken.',
     why: 'Ein Treffer bringt 30, 40 Yards oder direkt den Touchdown. Schon die Drohung zwingt die Defense, Safeties tief zu lassen. Das öffnet wiederum Platz für den Lauf.',
     risk: 'Braucht viel Zeit (3+ Sekunden) und einen QB mit starkem Arm. Klappt es nicht, ist es meist {Incomplete}, manchmal ein {Sack}.',
-    example: 'Der Bagent-Vergleich: Im Oktober in Green Bay spielte Backup-QB Tyson Bagent, der den tiefen Ball nicht werfen kann. Die Packers brauchten deshalb hinten nur einen {S|Safety}, der zweite rückte nach vorne und verstopfte das Laufspiel (Bears verloren 7-31). Gegen Caleb Williams geht das nicht. Er kann aus jeder Lage tief werfen, und er hält den Ball im Schnitt 3,27 Sekunden, länger als fast jeder andere QB.',
+    example: 'Tiefe Pässe sind Green Bays Waffe: Jordan Love wirft 17 % seiner Pässe mindestens 20 Yards weit, so oft wie kaum ein anderer QB. Im Hinspiel fing Christian Watson zwei davon in der Endzone, über 42 und 53 Yards. Für den 25.12. ist allerdings kräftiger Wind angesagt, und der macht genau solche Würfe schwerer.',
     result: 'Ergebnis: entweder 25+ Yards oder 0 Yards → 2nd & 10.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -441,7 +442,7 @@ const FD_NODES = {
     who: 'Ziel: meistens der {HB}, manchmal ein {WR}. Die WR laufen tief, um ihre Verteidiger wegzulocken.',
     why: 'Die Defense rennt mit Schwung auf den QB zu und steht plötzlich falsch. Am besten gegen einen {Blitz} oder sehr aggressiven Pass Rush.',
     risk: 'Durchschaut die Defense den Screen, steht ein Verteidiger genau im Weg. Dann bleibt es bei 0 Yards oder weniger.',
-    example: 'Jahmyr Gibbs ist auch als Passempfänger gefährlich: Gegen New England fing er 7 Pässe für 99 Yards, zusätzlich zu 153 Rushing Yards. Ein Back, der beides kann, macht Screens besonders gefährlich.',
+    example: 'So sieht das im Spiel aus: Week 2, 3rd & 7, Minnesota schickt sechs Mann auf Caleb Williams. Er wirft kurz zu {HB} D’Andre Swift, und der läuft 32 Yards weit. Auch Green Bay blitzt viel (39 %, Platz 4), und die Bears werfen gern Screens (12 % der Pässe, Platz 8).',
     result: 'Typisch: 5–8 Yards, mit Glück viel mehr.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -470,8 +471,8 @@ const FD_NODES = {
     text: 'Der {QB} hält dem {HB} den Ball hin, als wäre es ein Lauf, zieht ihn aber zurück und wirft. Die Linemen blocken erst wie bei einem Lauf.',
     who: 'Ziel: {WR} oder {TE} hinter den Linebackern. Der {HB} läuft nach dem Fake weiter, damit die Defense ihm folgt.',
     why: 'Die {LB|Linebacker} machen beim Lauf einen Schritt nach vorne. Genau dieser Schritt öffnet den Raum hinter ihnen.',
-    risk: 'Funktioniert nur, wenn die Defense den Lauf fürchtet. Wenn nicht, verliert der QB durch den Fake wertvolle Zeit.',
-    example: 'Das ist Detroits Plan: Gelingen Gibbs auf First Down regelmäßig 4 bis 6 Yards, kann Jared Goff aus Play-Action werfen statt in {Third-and-long} gegen die beste Third-Down-Defense der Liga.',
+    risk: 'Funktioniert nur, wenn die Defense mit einem Lauf rechnen muss. Bei 3rd & 15 fällt niemand darauf rein, und der QB verliert durch den Fake wertvolle Zeit.',
+    example: 'Ein starkes Laufspiel braucht man dafür nicht. Kein Team läuft für weniger Yards als die Packers, trotzdem holt kaum eines mehr aus Play-Action heraus (+0,36 {EPA} pro {Dropback}). Sie nutzen es nur selten (21 %, Platz 24). Die Bears greifen so oft dazu wie kein anderes Team (33 %).',
     result: 'Typisch: 15+ Yards, wenn die Linebacker anbeißen.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -498,7 +499,7 @@ const FD_NODES = {
     side: 'def', title: '1st & 10: Was sieht die Defense?', kicker: 'Die Situation',
     text: 'Die Defense weiß nicht, was kommt. Sie sieht nur, wer auf dem Feld steht ({Personnel}) und wie die Offense sich aufstellt. Hier: 3 {WR}, 1 {TE}, 1 {HB}, der {QB} in der {Shotgun}.',
     why: 'Der Defensive {Coordinator} entscheidet vorher drei Dinge: Wie viele Leute stelle ich gegen den Lauf? Wie decke ich die Receiver? Wie viele greifen den QB an?',
-    example: 'Die Bears-Defense unter Dennis Allen lässt Gegner nur 22,8 % ihrer Third Downs verwandeln, Ligabestwert und unter dem NFL-Rekord (Patriots 2019, 24,1 %). Für die Lions heißt das: Auf First Down muss etwas gehen, bevor es {Third Down} wird.',
+    example: 'Bei {Third Down} ist die Bears-Defense die beste der Liga: Gegner schaffen nur 28 %. Green Bays Offense liegt bei 38 % (Platz 19), und wenn noch 4 bis 6 Yards fehlen, schafft sie es so selten wie kein anderes Team (28 %). Für die Packers heißt das: Schon auf First Down muss etwas gehen.',
     diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Gegen 3 WR stellt die Defense meist Nickel auf: 4 an der Line, 2 Linebacker, 5 Defensive Backs.' },
     choices: [
       { to: 'd-box', label: 'Run stoppen', sub: 'Mehr Leute nach vorne in die Box' },
@@ -520,7 +521,7 @@ const FD_NODES = {
       '<b>{NB}</b>: fünfter Defensive Back, deckt meist den {Slot}.',
       '<b>{S}</b>: die letzte Reihe, tief gegen lange Pässe.',
     ],
-    example: 'Detroit fehlt mit Aidan Hutchinson (Kreuzbandriss) der beste {DE}. Bei den Bears fehlt Nickelback Kyler Gordon, der normalerweise den Slot deckt, also Amon-Ra St. Brown.',
+    example: 'Bei den Packers ist {DE} Micah Parsons nach seinem Kreuzbandriss zurück: drei {Sack|Sacks} in vier Spielen. Die meisten im Team hat Lukas Van Ness mit 8. Bei den Bears droht {NB} Kyler Gordon auszufallen, der sonst den {Slot} deckt.',
     diagram: { off: 'gun11', def: 'nickel', focusDef: true, offFaint: true, caption: 'Nickel-Defense: fünf Defensive Backs. Tippe einen Spieler an: Was ist sein Job?' },
     choices: [{ to: 'd-start', label: 'Zurück zur Entscheidung', sub: 'Was macht die Defense?' }],
   },
@@ -530,7 +531,7 @@ const FD_NODES = {
     text: 'Ein {S|Safety} rückt vor dem Snap nach vorne, gegen drei Receiver auch der {NB|Nickelback}. Jetzt stehen acht Verteidiger in der {Box}, gegen nur sechs Blocker. Hinten bleibt nur ein Safety tief ({1-High}).',
     why: 'Mehr Verteidiger als Blocker heißt: Einer ist immer frei und stoppt den Läufer.',
     risk: 'Hinten fehlt ein Mann. Die {CB|Cornerbacks} stehen allein gegen die Receiver, ein tiefer Pass oder {Play-Action} kann sofort ein Touchdown sein.',
-    example: 'Das machten die Packers gegen Backup Tyson Bagent: Weil er nicht tief werfen kann, kostete der achte Mann vorne kein Risiko. Gegen Caleb Williams ist genau dieser Plan gefährlich, weil er den tiefen Ball wirft.',
+    example: 'Die Bears-Offense kennt das: Bei 12 % ihrer Läufe stehen acht oder mehr Verteidiger in der Box, öfter als bei den meisten Teams. Green Bay greift selten dazu. Im Hinspiel waren es nur 4 von 69 Spielzügen, obwohl bei den Bears der Ersatz-QB spielte.',
     result: 'Gegen den Lauf: oft 0–2 Yards. Gegen einen Pass: offene Tiefe.',
     diagram: {
       off: 'gun11', def: 'nickel', snap: 1.4,
@@ -552,7 +553,7 @@ const FD_NODES = {
     text: 'Zwei Grundideen: Entweder bekommt jeder Verteidiger einen festen Gegenspieler ({Man Coverage}), oder jeder bewacht einen Bereich ({Zone Coverage}). Dazu kommt die Frage, wie viele Verteidiger tief stehen. Das verrät der Name: Bei {Cover 0} ist es keiner, bei {Cover 3} sind es drei.',
     table: 'cover',
     why: 'Die Wahl hängt vom Gegner ab: Welche Receiver sind schneller als meine Verteidiger? Was kann der QB besonders gut?',
-    example: 'Detroit hat seine Defense seit Week 5 umgebaut: Bei Blitzes spielen die Lions jetzt in 63,1 % der Fälle Man Coverage statt 38,5 %. Seitdem kassieren sie viel weniger Punkte.',
+    example: 'Green Bay ist vor allem ein Zone-Team: In den ersten sechs Wochen spielten die Packers zu 78 % {Zone Coverage} und nur zu 18 % {Man Coverage}, meist mit zwei {S|Safeties} tief. Die Bears waren 2025 noch eins der Teams mit der meisten Man Coverage. Seit {DT} Jeffery Simmons vorne Druck macht, decken auch sie öfter in Zone.',
     diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Dieselben elf Verteidiger, viele Möglichkeiten. Wähle unten.' },
     choices: [
       { to: 'd-man', label: 'Man Coverage', sub: 'Jeder hat seinen Receiver (Cover 1)' },
@@ -570,7 +571,7 @@ const FD_NODES = {
     text: 'Jeder Verteidiger folgt seinem Receiver überallhin, wie im Basketball bei Man-to-Man. Meistens bleibt ein {S|Safety} tief als Absicherung, das heißt dann {Cover 1}.',
     why: 'Die ersten, schnellen Optionen des QB sind zu. Er muss den Ball länger halten, und in der Zeit soll der {Pass Rusher|Pass Rush} ihn erwischen.',
     risk: 'Ist ein Receiver schneller als sein Verteidiger, ist er frei. Und hält der QB lange genug durch, findet er irgendwann eine Lücke.',
-    example: 'Detroits Prinzip: erst decken, dann Druck. Damit das aufgeht, muss am Ende jemand den QB erreichen. Genau dieser Spieler fehlt: Hutchinson ist für die Saison raus, DJ Wonnum (7 Sacks) ist fraglich. Und Caleb Williams ist ein QB, der Spielzüge so lange verlängert wie kaum ein anderer.',
+    example: 'Caleb Williams ist dafür ein unangenehmer Gegner: Er hält den Ball im Schnitt 3,3 Sekunden, länger als jeder andere QB. So lange muss ein {CB} dranbleiben. Auf der anderen Seite ist Bears-CB Jaylon Johnson in Form: Seit Week 9 lässt er nur 3,6 Yards pro Wurf in seine Richtung zu, davor waren es 13,0.',
     result: 'Gelingt es: Incomplete oder Sack. Sonst: ein Receiver gewinnt sein Duell.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -595,7 +596,7 @@ const FD_NODES = {
     text: 'Jeder Verteidiger läuft in seinen Bereich und deckt, wer hineinkommt. Bei {Cover 2} teilen sich zwei {S|Safeties} die Tiefe, die {CB|Cornerbacks} bleiben kurz außen, die {LB|Linebacker} decken die Mitte.',
     why: 'Alle schauen auf den QB statt auf ihren Mann. Lange Pässe sind schwer, und wer den Ball fängt, wird sofort getackelt.',
     risk: 'Zwischen den Zonen gibt es Lücken. Ein guter QB wirft genau dorthin, zum Beispiel einen {Dig} hinter die Linebacker.',
-    example: 'Gegen Zone Coverage lag Caleb Williams Anfang November bei der {EPA}-Effizienz auf Platz 2 der Liga. Zone Coverage allein ist gegen ihn also auch kein Selbstläufer.',
+    example: 'Cover 2 gehört bei Green Bay zum Standard: In den ersten sechs Wochen war es gut jede fünfte Coverage. Was der Blick zum QB bringt, zeigt {S|Safety} Xavier McKinney: 8 {Interception|Interceptions}, mehr als jeder andere Spieler der Liga.',
     result: 'Gelingt es: kurzer Gewinn, keine Big Plays. Sonst: Pass in die Lücke.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -620,7 +621,7 @@ const FD_NODES = {
     side: 'def', title: 'Pass Rush', kicker: 'Pass Rush',
     text: 'Wie viele Verteidiger greifen den QB an? Normalerweise vier (die Defensive Line). Kommen mehr dazu, ist es ein {Blitz}.',
     why: 'Jeder zusätzliche Angreifer erhöht den Druck, fehlt aber hinten in der Deckung. Das ist der ewige Tausch.',
-    example: 'Die Bears haben dieses Spiel neu gelöst: Seit Jeffery Simmons da ist, blitzen sie nur noch bei 19 % der Dropbacks statt 38 % und kommen trotzdem zu mehr Druck.',
+    example: 'Zwei Teams, zwei Wege: Gemessen in {EPA} pro {Dropback} ist die Bears-Defense seit Week 8 ohne {Blitz} die Nummer 3 der Liga, mit Blitz nur die Nummer 21. Bei Green Bay ist es genau umgekehrt: mit Blitz Nummer 3, ohne nur Nummer 27.',
     diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Vier an der Line greifen immer an. Die Frage ist, ob Linebacker oder Nickelback mitkommen.' },
     choices: [
       { to: 'd-four', label: 'Four-Man Rush', sub: 'Vier jagen, sieben decken' },
@@ -636,7 +637,7 @@ const FD_NODES = {
     text: 'Nur die vier Spieler der Defensive Line greifen an. Sieben Verteidiger bleiben in der Deckung.',
     why: 'Das Beste aus beiden Welten, wenn die vier gut genug sind: Druck auf den QB und trotzdem volle Deckung hinten.',
     risk: 'Gewinnt keiner der vier sein Duell, hat der QB ewig Zeit. Dann findet er irgendwann einen freien Mann.',
-    example: 'In seinen ersten zwei Spielen für Chicago kamen die Bears auf 7 Sacks und 28 {Pressure|Pressures}, davon 5 Sacks und 24 Pressures mit vier oder weniger Pass Rushern. Simmons gewinnt innen eins gegen eins, und weil er Aufmerksamkeit zieht, bekommt Montez Sweat außen mehr Eins-gegen-eins-Duelle. Gegen Jared Goff ist das der vermutlich klügste Plan, weil Detroit Blitzes traditionell gut bestraft.',
+    example: 'Seit {DT} Jeffery Simmons in Week 8 nach Chicago kam, blitzen die Bears nur noch bei 26 % der {Dropback|Dropbacks} statt bei 41 %. Der Druck kommt trotzdem: 13 ihrer 21 {Sack|Sacks} seitdem gelangen mit höchstens vier Pass Rushern. Simmons allein hat in sieben Spielen sechs geholt.',
     result: 'Gelingt es: Sack oder überhasteter Wurf, ohne dass hinten jemand fehlt.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -663,7 +664,7 @@ const FD_NODES = {
     text: 'Zu den vier Linemen kommen ein {LB|Linebacker} oder der {NB|Nickelback} dazu. Jetzt greifen sechs an, gegen sechs Blocker (5 Linemen plus HB). Jeder Blocker muss sein Duell gewinnen, ein einziger Fehler und der QB wird getroffen.',
     why: 'Schneller, garantierter Druck. Der QB muss sofort werfen oder wird gesackt.',
     risk: 'Hinten fehlen zwei Verteidiger. Wirft der QB schnell zur {Hot Route} oder per {Screen}, ist der Receiver allein auf weiter Flur.',
-    example: 'Dennis Allen ist für sein Blitz-Paket auf {Third Down} bekannt, und die Bears halten Gegner dort bei 22,8 %. Umgekehrt erwartet Jon Gruden, dass Detroit Williams mit Blitzes testet. Die Saints hatten damit Erfolg (5 von 12, 36 Yards, 1 Interception).',
+    example: 'Green Bay blitzt viel: bei 39 % der {Dropback|Dropbacks} (Platz 4), in New Orleans sogar bei 63 %. Es kommt aber auf den Spielstand an. Im Hinspiel gegen die Bears blitzten die Packers in den ersten drei Vierteln siebenmal, im vierten beim Stand von 31:7 gar nicht mehr. Wer klar führt, muss hinten nichts riskieren.',
     result: 'Gelingt es: Sack oder Fehlwurf. Sonst: ein freier Receiver und ein großer Gewinn.',
     diagram: {
       off: 'gun11', def: 'nickel',

@@ -44,7 +44,7 @@
           `EPA pro Lauf ${sgn(t.off.epaRun)}${rk(t, 'oRunEpa')}, pro Dropback ${sgn(t.off.epaPass)}${rk(t, 'oPassEpa')}`],
         def: [`Blitzt (5+ Rusher) bei ${pct(t.def.blitz)} der Dropbacks${rk(t, 'blitz')}`,
           `EPA erlaubt pro Lauf ${sgn(t.def.epaRun)}${rk(t, 'dRunEpa')}, pro Dropback ${sgn(t.def.epaPass)}${rk(t, 'dPassEpa')}`,
-          `Sack-Rate ${pct(t.def.sackRate)}${rk(t, 'dSack')}, 8+ in der Box ${pct(t.def.box8)}${rk(t, 'box8')}`],
+          `Sack-Rate ${pct(t.def.sackRate)}${rk(t, 'dSack')}, 8+ in der Box bei 1st/2nd Down ${pct(t.def.box8)}${rk(t, 'box8')}`],
       },
     };
   }

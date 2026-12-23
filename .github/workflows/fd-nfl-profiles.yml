@@ -3,15 +3,16 @@ name: First Down NFL-Profile
 # Teamprofile (Tendenzen, EPA, Blitz-/Box-Rate) und Spiele der Woche für
 # First Down → first-down/data/nfl-week.js. Quellen: nflverse play-by-play,
 # schedules, FTN Data via nflverse (CC-BY-SA 4.0).
-# Mo (nach Sonntag), Di (Woche komplett), Fr (nach TNF); je zwei Anläufe, weil GitHub
-# geplante Läufe oft Stunden zu spät startet. Ohne neue Daten entsteht kein Commit.
+# Mo (nach Sonntag), Di (Ergebnisse komplett), Mi/Do (FTN-Charting der Woche kommt erst
+# Mittwoch oder Donnerstag nach), Fr (nach TNF); je zwei Anläufe, weil GitHub geplante
+# Läufe oft Stunden zu spät startet. Ohne neue Daten entsteht kein Commit.
 # In den Playoffs wechselt die Anzeige auf die Runde, ab März bleibt die Datei stehen.
 # Manuell startbar.
 
 on:
   schedule:
-    - cron: "43 5 * * 1,2,5"
-    - cron: "43 11 * * 1,2,5"
+    - cron: "43 5 * * 1-5"
+    - cron: "43 11 * * 1-5"
   workflow_dispatch: {}
 
 permissions:

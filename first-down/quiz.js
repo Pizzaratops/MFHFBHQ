@@ -125,7 +125,7 @@
   // [Frage, Wert, Mindestabstand zum Zweiten, Anzeige, Liga-Schnitt, Was folgt daraus?]
   const STATS = [
     ['Welche Defense blitzt am häufigsten?', t => t.def.blitz, 0.06, pct, l => l.blitz, 'Gegen viele Blitzes helfen Quick Pass, Screen und Draw.'],
-    ['Welche Defense stellt am häufigsten acht oder mehr Mann in die Box?', t => t.def.box8, 0.03, pct, l => l.box8, 'Gegen so eine Defense lohnt sich Play-Action.'],
+    ['Welche Defense stellt bei 1st und 2nd Down am häufigsten acht oder mehr Mann in die Box?', t => t.def.box8, 0.03, pct, l => l.box8, 'Gegen so eine Defense lohnt sich Play-Action.'],
     ['Welche Offense spielt bei ihren Pässen am häufigsten Play-Action?', t => t.off.pa, 0.05, pct, l => l.pa, 'Die Linebacker müssen bei jedem Handoff-Fake aufpassen.'],
     ['Welche Offense wirft am häufigsten einen Screen?', t => t.off.screen, 0.035, pct, l => l.screen, 'Wer gegen sie blitzt, läuft leicht am Ball vorbei.'],
     ['Welche Offense läuft bei normaler Distanz am häufigsten?', t => 1 - t.off.passRate.normal, 0.06, pct, l => 1 - l.passRate, 'Gegen so eine Offense darf die Box nicht zu leer sein.'],

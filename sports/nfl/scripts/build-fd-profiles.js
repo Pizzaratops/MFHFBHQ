@@ -102,7 +102,8 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
     o.sit[sit][isPass ? 1 : 0]++;
     L.plays++; if (isPass) L.pass++;
     const f = ftn.get(p.game_id + '|' + p.play_id);
-    if (f) { d.ftnPlays++; L.ftnPlays++; if (num(f.n_defense_box) >= 8 && down <= 2) { d.box8++; L.box8++; } }
+    // Volle Box nur bei 1st und 2nd Down (Kurzdistanz bei 3rd/4th würde den Wert verfälschen). Bis 23.12.2026 zählten im Nenner alle Downs mit, die Quote war dadurch zu klein.
+    if (f && down <= 2) { d.ftnPlays++; L.ftnPlays++; if (num(f.n_defense_box) >= 8) { d.box8++; L.box8++; } }
     if (isRun) {
       o.runs++; L.runs++;
       const inside = p.run_location === 'middle' || p.run_gap === 'guard';

@@ -626,7 +626,7 @@
       ${block('Wer macht was?', 'who', n.who)}
       ${block('Warum?', 'why', n.why)}
       ${block('Risiko', 'risk', n.risk)}
-      ${n.example ? `<div class="fd-ex"><h4>🐻 vs 🦁 Beispiel aus 2026 <small>${esc(FD_STAND)}</small></h4><p>${rich(n.example)}</p></div>` : ''}
+      ${n.example ? `<div class="fd-ex"><h4>🐻 vs 🧀 Beispiel aus 2026 <small>${esc(FD_STAND)}</small></h4><p>${rich(n.example)}</p></div>` : ''}
       ${n.nfl ? `<div class="fd-ex"><h4>🏈 Aus der NFL</h4><p>${rich(n.nfl)}</p></div>` : ''}
       ${n.result ? `<p class="fd-result">📏 ${rich(n.result)}</p>` : ''}
       ${n.ask ? `<p class="fd-ask">${rich(n.ask)}</p>` : ''}
