@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T00:40:22.840Z",
+  "updated": "2026-12-23T01:14:16.413Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-22"],
@@ -27,7 +27,6 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-26","Calf",0,"2026-12-15"],
     "Collin Gillespie": ["PHX","Out","GTD","2026-12-23","Ankle",0,"2026-12-23"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
-    "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-23","Rest",0,"2026-12-22"],
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-26","Groin",0,"2026-12-15"],
     "Day'Ron Sharpe": ["BKN","Day-To-Day","GTD","2026-12-23","Hip",0,"2026-12-22"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
@@ -41,7 +40,7 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
-    "Isaiah Jackson": ["LAC","Day-To-Day","GTD","2026-12-23","Illness",0,"2026-12-22"],
+    "Isaiah Jackson": ["LAC","Out","OUT","2026-12-26","Illness",0,"2026-12-23"],
     "Ivica Zubac": ["IND","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-23"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Ja Morant": ["POR","Day-To-Day","GTD","2026-12-23","Nose",0,"2026-12-22"],
@@ -71,6 +70,7 @@ const NBA_INJURIES = {
     "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
     "Karlo Matkovic": ["NO","Out","GTD","2026-12-23","Achilles",0,"2026-12-22"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
+    "Keaton Wagler": ["LAC","Out","OUT","2026-12-26","Groin",0,"2026-12-23"],
     "Keegan Murray": ["SAC","Out","GTD","2026-12-23","Ankle",0,"2026-12-21"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Out","OUT","2026-12-26","Ankle",0,"2026-12-23"],
@@ -115,7 +115,7 @@ const NBA_INJURIES = {
     "Terrence Shannon Jr.": ["MIN","Day-To-Day","GTD","2026-12-23","Wrist",0,"2026-12-22"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-28","Ankle",0,"2026-12-21"],
-    "Trevon Brazile": ["DEN","Day-To-Day","GTD","2026-12-23","Thumb",0,"2026-12-22"],
+    "Trevon Brazile": ["DEN","Out","GTD","2026-12-23","Thumb",0,"2026-12-23"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyler Herro": ["MIL","Out","GTD","2026-12-23","Back",0,"2026-12-22"],
