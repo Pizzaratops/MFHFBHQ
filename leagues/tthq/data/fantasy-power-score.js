@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-23T14:13:58.173Z",
+  "generatedAt": "2026-12-23T14:49:28.636Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 32 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -166,7 +166,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 12.46,
         "tpm": 47.6,
         "to": 44.3,
-        "fgPct": 45.9,
+        "fgPct": 45.8,
         "ftPct": 81.1
       },
       "rank": {
@@ -176,7 +176,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 3,
         "blk": 8,
         "tpm": 1,
-        "fgPct": 10,
+        "fgPct": 11,
         "ftPct": 2,
         "to": 10
       },
@@ -197,7 +197,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 12.43,
         "tpm": 37.5,
         "to": 37.5,
-        "fgPct": 45.9,
+        "fgPct": 46,
         "ftPct": 81.2
       },
       "rank": {
@@ -207,7 +207,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 10,
         "blk": 9,
         "tpm": 6,
-        "fgPct": 11,
+        "fgPct": 10,
         "ftPct": 1,
         "to": 4
       },
@@ -226,7 +226,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 58.6,
         "stl": 19.7,
         "blk": 14.28,
-        "tpm": 35.8,
+        "tpm": 35.7,
         "to": 35.2,
         "fgPct": 46.8,
         "ftPct": 76.6
@@ -270,7 +270,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 4,
         "stl": 4,
         "blk": 2,
-        "tpm": 9,
+        "tpm": 8,
         "fgPct": 3,
         "ftPct": 12,
         "to": 11
@@ -354,7 +354,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 69.5,
         "stl": 22.31,
         "blk": 15.17,
-        "tpm": 34.8,
+        "tpm": 34.7,
         "to": 38.4,
         "fgPct": 46.7,
         "ftPct": 78.5
@@ -365,7 +365,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 9,
         "stl": 9,
         "blk": 4,
-        "tpm": 8,
+        "tpm": 9,
         "fgPct": 6,
         "ftPct": 6,
         "to": 6
