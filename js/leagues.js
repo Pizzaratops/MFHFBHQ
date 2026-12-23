@@ -253,6 +253,7 @@ const LEAGUES = [
       dues: '2026 ist von allen bezahlt.',
     },
     entries: ['beitrag', 'verwarnung', 'ausnahme', 'aushang', 'regel'], // ✍️ Eintragen (core/entries.js)
+    autoSub: true, // Auto-Subs erlaubt (Regelwerk Abschnitt 3): der Aufstellungs-Check sieht sie nicht und sagt das dazu
     // Aushänge auf „Regeln & Erklärung“ — u. a. Wetten zwischen Ownern (Einsatz = Picks)
     announcements: [
       { title: '🤝 Wette um den 1st 2031 <small class="muted">· vereinbart 06.11.2026 im Gruppenchat</small>', highlight: true,

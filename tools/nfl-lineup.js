@@ -28,14 +28,14 @@
     const btn = (kind, label, x) => MFHFB.entries.button(league, kind, label, { team: x.team, week: S.week, ...(kind === 'verwarnung' ? { text: x.text } : {}) });
     // Eine Zeile je Team, darin alle seine Fälle: rows(liste, klasse, zeichen, zusatz je fall, knöpfe je team)
     const rows = (l, cls, icon, tail, act) => [...new Set(l.map(x => x.team))].map(id => { const own = l.filter(x => x.team === id); return `<div class="lc-row ${cls}"><span class="lc-ic">${icon}</span><a href="${href('teams', id)}">${e(name(id))}</a><div class="lc-what">${own.map(x => `<span>${e(x.text)}${tail ? ` <small>${tail(x)}</small>` : ''}</span>`).join('')}</div>${act && on ? `<div class="lc-btn">${act(own[0], own)}</div>` : ''}</div>`; }).join('');
-    const n = new Set(hard.map(x => x.team)).size, title = ui.tip('🩺 Aufstellungs-Check', `Geprüft nach der Tanking-Regel: leerer Startplatz, Bye, Out, IR oder gesperrt. Questionable ist erlaubt.${S.round ? ' In den Playoffs zählen nur Teams, die noch im Turnierbaum stehen.' : ''} Alle zwei Stunden neu, sonntags auch eine Stunde vor dem Kickoff.`);
+    const n = new Set(hard.map(x => x.team)).size, chat = W.chat(S, hard, name, W.subs(hard, league)), title = ui.tip('🩺 Aufstellungs-Check', `Geprüft nach der Tanking-Regel: leerer Startplatz, Bye, Out, IR oder gesperrt. Questionable ist erlaubt.${S.round ? ' In den Playoffs zählen nur Teams, die noch im Turnierbaum stehen.' : ''}${league.autoSub ? ' Gesetzte Auto-Subs sieht der Check nicht.' : ''} Alle zwei Stunden neu, sonntags auch eine Stunde vor dem Kickoff.`);
     const state = over ? '' : hard.length ? `<span class="lc-state bad">${n} von ${S.teams.length} mit Lücken</span>` : `<span class="lc-state ok">✅ ${S.teams.length === 1 ? 'komplett' : `alle ${S.teams.length} komplett`}</span>`;
     return `<section class="card lc-card${hard.length ? ' bad' : ''}">
       <div class="lc-head"><h2>${title}</h2>${state}<small>Woche ${S.week}${S.round ? ` · ${e(S.round)}` : ''} · Stand ${W.when(S.checked)}</small></div>
       ${rows(hard, 'bad', '🔴', W.limit, x => btn('ausnahme', '🤝 abgesprochen', x))}
       ${rows(soft.filter(x => x.ok), 'soft', '🤝', x => `abgesprochen: ${e(x.ok)}`)}
       ${rows(soft.filter(x => !x.ok), 'soft', '🟡', W.limit)}
-      ${on && hard.length ? `<div class="lc-act"><a class="seg-btn" target="_blank" rel="noopener" href="${W.whatsapp(W.chat(S, hard, name))}">💬 In WhatsApp schicken</a><button type="button" class="seg-btn" data-lccopy="${e(W.chat(S, hard, name))}">📋 Text kopieren</button></div>` : ''}
+      ${on && hard.length ? `<div class="lc-act"><a class="seg-btn" target="_blank" rel="noopener" href="${W.whatsapp(chat)}">💬 In WhatsApp schicken</a><button type="button" class="seg-btn" data-lccopy="${e(chat)}">📋 Text kopieren</button></div>` : ''}
       ${log.length ? `<div class="lc-log"><b>Beim Kickoff noch drin</b>${rows(log, 'soft', '⚠️', null, (x, own) => btn('verwarnung', '⚠️ Verwarnung', { ...x, text: own.map(W.fault).join(', ') }) + btn('ausnahme', '🤝 abgesprochen', x))}</div>` : ''}
     </section>`;
   };

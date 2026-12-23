@@ -23,6 +23,8 @@
 //  Questionable ist erlaubt, Doubtful steht nur als Hinweis auf der Karte. Fällt
 //  jemand erst kurz vor Kickoff aus, ist das laut Regelwerk kein Verstoß.
 //  Abgesprochene Fälle trägt der Commish ein (✍️ Eintragen → Ausnahme).
+//  Gesetzte Auto-Subs (nur DOPE, autoSub in js/leagues.js) stehen nicht in unseren
+//  Daten, deshalb weisen Mail, Karte und Chat-Text darauf hin.
 //
 //  Usage: node automation/aufstellung.js bwp|dope
 //    NOW=2026-12-24T12:00:00Z   Uhrzeit für Tests
@@ -142,11 +144,12 @@ function warn({ S }) {
   // ---------- Texte ----------
   const byTeam = W.teams, label = id => `${team(id).emoji || ''} ${team(id).name}`.trim();
   const listing = l => byTeam(l).map(id => `**${label(id)}**\n${W.byLimit(l.filter(x => x.team === id)).map(([k, g]) => g.map(x => `- ${x.text}, ${k}`).join('\n')).join('\n')}`).join('\n\n');
-  const chat = l => W.chat(S, l, label);
+  const chat = l => W.chat(S, l, label, W.subs(l, L));
+  const subs = l => W.subs(l, L) && 'Auto-Subs sieht der Check nicht. Hat das Team für einen Out-Spieler schon einen gesetzt, passt es.';
   const chatBlock = l => `**Text für den Chat** ([in WhatsApp öffnen](${W.whatsapp(chat(l))}))\n\`\`\`\n${chat(l)}\n\`\`\``;
   const title = l => `⏰ ${TEST ? 'Nur ein Test: ' : ''}${L.short} Woche ${S.week}: ${l.length === 1 ? `${team(l[0].team).name}, ${l[0].text}` : byTeam(l).length === 1 ? `${team(l[0].team).name}, ${l.length} Lücken in der Aufstellung` : `${byTeam(l).length} Teams mit Lücken in der Aufstellung`}`;
   const body = (l, marks) => [
-    TEST ? `@${OWNER} so sieht die Warnung vor dem Kickoff aus. Das ist nur ein Test, Team und Spieler sind erfunden.` : `@${OWNER} vor dem Kickoff ist in ${L.short} noch etwas offen.`, listing(l), chatBlock(l),
+    TEST ? `@${OWNER} so sieht die Warnung vor dem Kickoff aus. Das ist nur ein Test, Team und Spieler sind erfunden.` : `@${OWNER} vor dem Kickoff ist in ${L.short} noch etwas offen.`, listing(l), subs(l), chatBlock(l),
     later.some(x => !l.includes(x)) && `**Später in der Woche**\n\n${listing(later.filter(x => !l.includes(x)))}`,
     `Mit dir abgesprochen? Ausnahme eintragen für ${byTeam(l).map(id => `[${team(id).name}](${SITE}commish/${lg}/ausnahme/${id}/${S.week})`).join(' · ')}`,
     `Stand ${when(NOW)}. Aktualisiert und schließt sich von selbst.`, `<!-- ${mark} ${JSON.stringify(marks)} -->`,
@@ -171,7 +174,7 @@ function warn({ S }) {
     fresh.length && `**Neu dazugekommen**\n\n${listing(fresh)}`,
     last.length && `**Gleich ist Kickoff, noch nicht gewechselt**\n\n${listing(last)}`,
     news.length && chatBlock(news),
-    faults.length && `**Beim Kickoff noch drin**\n\n${byTeam(faults).map(id => { const own = faults.filter(x => x.team === id); return `- ${team(id).name}: ${own.map(x => x.text).join(', ')}. [Verwarnung eintragen](${SITE}commish/${lg}/verwarnung/${id}/${S.week}/${W.enc(own.map(W.fault).join(', '))})`; }).join('\n')}\n\nVon selbst passiert hier nichts, das entscheidest du.`,
+    faults.length && `**Beim Kickoff noch drin**\n\n${byTeam(faults).map(id => { const own = faults.filter(x => x.team === id); return `- ${team(id).name}: ${own.map(x => x.text).join(', ')}. [Verwarnung eintragen](${SITE}commish/${lg}/verwarnung/${id}/${S.week}/${W.enc(own.map(W.fault).join(', '))})`; }).join('\n')}\n\nVon selbst passiert hier nichts, das entscheidest du.${W.subs(faults, L) ? ' Hat ein Auto-Sub gegriffen, zählt es nicht.' : ''}`,
     missed.length > faults.length && `**Kein Verstoß**, weil es erst kurz vor dem Kickoff feststand\n\n${missed.filter(x => x.late).map(x => `- ${team(x.team).name}: ${x.text}`).join('\n')}`,
     !waiting.length && !missed.length && '✅ Alles geklärt.',
   ].filter(Boolean).join('\n\n');
