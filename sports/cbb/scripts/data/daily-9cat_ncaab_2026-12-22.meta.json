@@ -2,7 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-22",
   "games": [
-    "Alabama State Hornets @ Hawai'i Rainbow Warriors (0:54 - 2nd)",
     "Louisiana Ragin' Cajuns 66 @ LSU Tigers 83 (Final)",
     "Oakland Golden Grizzlies 57 @ Michigan State Spartans 100 (Final)",
     "UC Riverside Highlanders 50 @ UCLA Bruins 82 (Final)",
@@ -64,10 +63,11 @@
     "Washington State Cougars 65 @ Eastern Washington Eagles 59 (Final)",
     "Cal Poly Mustangs 89 @ UNLV Rebels 92 (Final)",
     "Pacific Tigers 83 @ Sacramento State Hornets 75 (Final)",
-    "UC Davis Aggies 71 @ Seattle U Redhawks 85 (Final)"
+    "UC Davis Aggies 71 @ Seattle U Redhawks 85 (Final)",
+    "Alabama State Hornets 67 @ Hawai'i Rainbow Warriors 79 (Final)"
   ],
   "leagueAvg": {
-    "fg": 47,
-    "ft": 74.4
+    "fg": 47.1,
+    "ft": 74.2
   }
 }
