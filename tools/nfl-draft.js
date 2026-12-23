@@ -242,7 +242,9 @@
     };
     // Sanktionen (Tanking-Regel, 23.12.2026): Jeder Verstoß ab dem zweiten schiebt die eigenen Picks, die das
     // Team noch hält, einen Platz nach hinten, in jeder Runde. Weggetradete Picks bleiben, wo sie sind.
-    // Kommt aus den Einträgen des Commish (✍️ Verwarnung, core/entries.js).
+    // Kommt aus den Einträgen des Commish (✍️ Verwarnung, core/entries.js). Hält ein Team im nächsten Draft gar
+    // keine eigenen Picks, gilt die Sanktion laut Regelwerk erst im ersten Draft danach → Hinweis im Tooltip,
+    // der Commish trägt sie dann in der neuen Saison noch einmal ein.
     const pen = (data.DRAFT_PENALTIES || {})[season] || {}, nameOf = id => ((data.LEAGUE_TEAMS || []).find(t => t.id === id) || {}).name;
     const gone = Object.keys(pen).length ? new Set((normalize(data).future[Number(season) + 1] || []).filter(p => p.owner !== p.from).map(p => `${p.from}|${parseInt(p.round, 10)}`)) : null;
     function slide(o, r) {
@@ -283,7 +285,8 @@
       const mp = maxpf ? ` · Max PF ${fmt(maxpf[id] || 0)}` : '';
       const slots = slotsOf(cases[id]);
       const rounds = perRound && perRound.map(q => { const l = slotsOf(q.cases[id]); return { slots: l, p: q.share[id] || {}, fixed: l.length === 1 }; });
-      return { id, rounds, pen: pen[id] || 0, playoffs: inPO(id), champ: id === champ, slots, cases: cases[id] || {}, p: share[id] || {}, fixed: slots.length === 1, tie: ties.some(t => t.includes(id)), why: `${id === champ ? '🏆 Champion' : 'Platz ' + rank[id]}${mp}` };
+      const none = !!pen[id] && futureRounds(league, normalize(data)).every(r => gone.has(`${nameOf(id)}|${parseInt(r, 10)}`));
+      return { id, rounds, pen: pen[id] || 0, penLater: none, playoffs: inPO(id), champ: id === champ, slots, cases: cases[id] || {}, p: share[id] || {}, fixed: slots.length === 1, tie: ties.some(t => t.includes(id)), why: `${id === champ ? '🏆 Champion' : 'Platz ' + rank[id]}${mp}` };
     });
     return { season, next: Number(season) + 1, done, list, rank, nP, champ, alive, rule, regEnd, ties };
   }
@@ -354,7 +357,7 @@
           : `<td><div class="dcell open"><small class="muted">${pick}</small> <span class="dname">Own</span></div></td>`;
       }).join('');
       const cls = [x.champ && 'do-champ', i === nNon && 'do-cut'].filter(Boolean).join(' ');
-      return `<tr${cls ? ` class="${cls}"` : ''}><th class="num">${i + 1}</th><td data-sort-value="${e(t.name)}"><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span><span class="team-name">${e(t.name)}</span><span class="team-owner"><span class="do-st info-tip ${x.fixed ? 'in' : 'open'}" ${status(x)}>${x.fixed ? 'fix' : x.slots.length ? slotLong(1, x.slots) : 'vorläufig'}</span><span class="do-sep"> · </span>${e(x.why)}${x.pen ? ` <span class="do-pen info-tip" ${tip([`${x.pen === 1 ? 'Ein Platz' : `${x.pen} Plätze`} nach hinten (Tanking-Regel, ab dem 2. Verstoß).`, 'Gilt für die eigenen Picks, die das Team noch hält. Weggetradete Picks bleiben an ihrem Platz.'])}>−${x.pen} ⚠️</span>` : ''}</span></span></span></td>${cells}</tr>`;
+      return `<tr${cls ? ` class="${cls}"` : ''}><th class="num">${i + 1}</th><td data-sort-value="${e(t.name)}"><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span><span class="team-name">${e(t.name)}</span><span class="team-owner"><span class="do-st info-tip ${x.fixed ? 'in' : 'open'}" ${status(x)}>${x.fixed ? 'fix' : x.slots.length ? slotLong(1, x.slots) : 'vorläufig'}</span><span class="do-sep"> · </span>${e(x.why)}${x.pen ? ` <span class="do-pen info-tip" ${tip([`${x.pen === 1 ? 'Ein Platz' : `${x.pen} Plätze`} nach hinten (Tanking-Regel, ab dem 2. Verstoß).`, x.penLater ? 'Das Team hält in diesem Draft keine eigenen Picks. Die Sanktion gilt deshalb erst im ersten Draft danach, in dem es wieder eigene hat.' : 'Gilt für die eigenen Picks, die das Team noch hält. Weggetradete Picks bleiben an ihrem Platz.'])}>−${x.pen} ⚠️</span>` : ''}</span></span></span></td>${cells}</tr>`;
     }).join('');
     const ties = O.ties.length ? `<div class="card po-warn">⚠️ <b>Gleicher Max PF:</b> ${O.ties.map(([a, b]) => e((tById[a] || {}).name || a) + ' / ' + e((tById[b] || {}).name || b)).join(', ')}. Die Regel dafür ist noch offen (Regelwerk Abschnitt 9).</div>` : '';
     return `
