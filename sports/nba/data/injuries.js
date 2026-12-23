@@ -1,13 +1,13 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T19:33:11.071Z",
+  "updated": "2026-12-23T19:41:42.633Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Al Horford": ["GS","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
-    "Alex Caruso": ["OKC","Out","GTD","2026-12-23","Ankle",0,"2026-12-21"],
+    "Alex Caruso": ["OKC","Out","OUT","2026-12-25","Ankle",0,"2026-12-21"],
     "Amari Williams": ["BOS","Out","OUT","2026-12-25","Teeth",0,"2026-12-23"],
     "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
