@@ -14,7 +14,12 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 - Spielstand-Code (Knopf „Spielstand“): `BM1.<Base64url(JSON)>.<Prüfsumme>`. Funktioniert zwischen erster Fassung, 2.0, Artifact und Geräten.
 - Tests: `python3 ballmon2/tests/run.py`, einzelne mit Namensteil, z. B. `run.py prolog code`. Vor jedem Release ausführen.
 - Balance eines Trainers messen: `python3 ballmon2/tests/balance.py 1000 hilde`. Mit `stimmen` am Ende sucht das Skript das passende Können (`kl`).
-- Sprite-Skripte liegen in `ballmon/kitbash/`, die neue Region dort in `palus.py`.
+- Ballmon-Skripte je Region liegen in `ballmon/kitbash/`, Palus dort in `palus.py`.
+- Figuren und Feinschliff liegen in `ballmon2/kitbash/`:
+  - `figuren.py` färbt alle Trainer aus den Tuxemon-Vorlagen um. Karte und Kampf zeigen dieselbe Person.
+  - `schliff.py` macht den gemeinsamen Feinschliff (dunkle Kontur, höchstens 16 bis 20 Farben, keine Störpixel).
+  - `einsetzen.py` baut beides samt `atlas_roh.png` in `index.html` ein. Neue Ballmons kommen roh in `atlas_roh.png`.
+- Bildregel: Alles wird auf 240 x 160 gezeichnet und in ganzen Stufen vergrößert (`schirmMass`, `zeigen`). Figuren stehen in Originalgröße. Nie mit krummen Faktoren skalieren, dafür gibt es `passend` (kleiner, geduckt) und `verdreht` (gedreht).
 - Design-Docs (Story, Städte, Entwicklungen, Soundtrack) liegen im claude.ai-Projekt „Ball-Monster-Game“.
 
 ## Lizenzen
