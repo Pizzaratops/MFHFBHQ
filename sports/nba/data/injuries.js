@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-22T23:45:46.398Z",
+  "updated": "2026-12-23T00:22:47.539Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-22"],
@@ -15,7 +15,7 @@ const NBA_INJURIES = {
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bennedict Mathurin": ["NO","Out","OUT","2026-12-26","Foot",0,"2026-12-19"],
     "Bones Hyland": ["MIN","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-22"],
-    "Braden Smith": ["IND","Day-To-Day","GTD","2026-12-23","Illness",0,"2026-12-22"],
+    "Braden Smith": ["IND","Day-To-Day","GTD","2026-12-23","Illness",0,"2026-12-23"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
     "Caleb Wilson": ["CHI","Out","GTD","2026-12-23","Hand",0,"2026-12-22"],
@@ -42,6 +42,7 @@ const NBA_INJURIES = {
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Day-To-Day","GTD","2026-12-23","Illness",0,"2026-12-22"],
+    "Ivica Zubac": ["IND","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-23"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Ja Morant": ["POR","Day-To-Day","GTD","2026-12-23","Nose",0,"2026-12-22"],
     "Jabari Smith Jr.": ["HOU","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
@@ -62,6 +63,7 @@ const NBA_INJURIES = {
     "Joan Beringer": ["MIN","Out","OUT","2026-12-25","Knee",0,"2026-12-16"],
     "Joel Embiid": ["PHI","Out","OUT","2026-12-29","Ankle",0,"2026-12-20"],
     "John Collins": ["DET","Day-To-Day","GTD","2026-12-22","Hamstring",0,"2026-12-22"],
+    "Johnny Furphy": ["IND","Day-To-Day","GTD","2026-12-23","Knee",0,"2026-12-23"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
     "Jordan Clarkson": ["NY","Out","OUT","2026-12-25","Foot",0,"2026-12-16"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
