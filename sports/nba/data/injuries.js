@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T23:28:07.645Z",
+  "updated": "2026-12-23T23:41:59.242Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -45,7 +45,7 @@ const NBA_INJURIES = {
     "Ja Morant": ["POR","Out","OUT","2026-12-26","Nose",0,"2026-12-23"],
     "Jabari Smith Jr.": ["HOU","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
-    "Jakob Poeltl": ["TOR","Day-To-Day","GTD","2026-12-23","Oblique",0,"2026-12-23"],
+    "Jakob Poeltl": ["TOR","Out","OUT","2026-12-26","Oblique",0,"2026-12-23"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-26","Hamstring",0,"2026-12-23"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-29","Ankle",0,"2026-12-14"],
     "Jalen Smith": ["CHI","Out","OUT","2026-12-26","Calf",0,"2026-12-22"],
@@ -94,7 +94,6 @@ const NBA_INJURIES = {
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Naji Marshall": ["DAL","Day-To-Day","GTD","2026-12-23","Shoulder",0,"2026-12-23"],
     "Nate Ament": ["MIL","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-22"],
-    "Neemias Queta": ["BOS","Day-To-Day","GTD","2026-12-23","Knee",0,"2026-12-22"],
     "Noa Essengue": ["CHI","Out","OUT","2026-12-26","Hip",0,"2026-12-23"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
@@ -112,6 +111,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-25","Wrist",0,"2026-12-23"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
+    "Tobi Lawal": ["DAL","Out","OUT","2026-12-26","Ankle",0,"2026-12-23"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-28","Ankle",0,"2026-12-21"],
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-25","Thumb",0,"2026-12-23"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
