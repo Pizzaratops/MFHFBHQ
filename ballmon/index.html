@@ -59,7 +59,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 #teamOv .go{text-align:center;font-size:2.4cqw;color:#687080}
 /* ---- Kampf v30 ---- Der Schirm zeigt oben das Feld, unten Text, Züge und eine Leiste für alles, was die Liga dazuerfunden hat */
 .screen:not(.battle) .bui{display:none!important}
-.kunten{display:contents}
+.kunten{display:contents}.battle #tb{height:auto!important}
 .kszene{display:none}.battle .kszene{display:block;position:absolute;inset:0;pointer-events:none}
 .kbox{position:absolute;background:#f8f8e0;border:.7cqw solid #404838;border-radius:1.4cqw;padding:.7cqw 1.7cqw .9cqw;color:#303030;font-size:3.2cqw;line-height:1.15;opacity:0;transition:opacity .25s,transform .25s}
 #kE{left:2.2cqw;top:9cqw;width:43cqw;border-bottom-left-radius:0;transform:translateX(-6cqw)}#kP{right:2.2cqw;top:30.4cqw;width:46cqw;border-bottom-right-radius:0;transform:translateX(6cqw)}
@@ -105,7 +105,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 /* Handy hochkant: Bild oben, darunter Text und Züge in Fingergröße */
 @media (max-width:640px) and (orientation:portrait){
  .screen.battle{aspect-ratio:auto;height:auto}.battle #cv{height:auto;aspect-ratio:3/2;bottom:auto}.battle .kszene{position:relative;inset:auto;aspect-ratio:240/112}.battle #hdcv{height:auto;bottom:auto;aspect-ratio:240/112;object-fit:contain;background:#0c1018}
- .battle .kunten,.battle.wahl .kunten{position:static;height:auto;display:grid;grid-template-rows:112px 158px;gap:12px;padding:14px 9px 12px;background:#24304a;position:relative;z-index:2}.battle.wahl:has(.viele) .kunten{grid-template-rows:112px auto}#kmenu.viele{grid-auto-rows:minmax(58px,auto);gap:7px}#kmenu.viele .n{font-size:15px}#kmenu.viele .n.lang{font-size:13px}#kmenu.viele small{font-size:13px}#kmenu .mitq .q,#kmenu.viele .mitq .q{font-size:16px}.battle.mitleiste .kunten{grid-template-rows:112px 150px auto;gap:10px}
+ .battle .kunten,.battle.wahl .kunten{position:static;height:auto;display:grid;grid-template-rows:minmax(112px,auto) 158px;gap:12px;padding:14px 9px 12px;background:#24304a;position:relative;z-index:2}.battle.wahl:has(.viele) .kunten{grid-template-rows:minmax(112px,auto) auto}#kmenu.viele{grid-auto-rows:minmax(58px,auto);gap:7px}#kmenu.viele .n{font-size:15px}#kmenu.viele .n.lang{font-size:13px}#kmenu.viele small{font-size:13px}#kmenu .mitq .q,#kmenu.viele .mitq .q{font-size:16px}.battle.mitleiste .kunten{grid-template-rows:112px 150px auto;gap:10px}
  .battle #tb,.battle.wahl #tb,.battle.wahl.mitleiste #tb{position:relative;inset:auto;font-size:17.5px;line-height:1.27;padding:8px 12px;border-width:3px;box-shadow:0 0 0 2px #f8f8f8,0 0 0 4px #2a4870;border-radius:7px}.battle.wahl.mitleiste #tb{font-size:16.5px}.battle #tbName{top:-19px;left:6px;font-size:10px;padding:5px 8px;border-width:2px;border-radius:5px}.battle #tbArrow{font-size:16px;right:10px;bottom:4px}
  #kmenu,.wahl #kmenu,.mitleiste #kmenu{position:static;width:auto;gap:8px}#kmenu button{border-width:3px;border-radius:8px;padding:3px 9px;column-gap:7px}#kmenu img{width:22px}#kmenu .n,.mitleiste #kmenu .n{font-size:clamp(15px,4.6vw,19px)}#kmenu .n.lang,.mitleiste #kmenu .n.lang{font-size:clamp(13px,3.8vw,16px)}#kmenu small,.mitleiste #kmenu small{font-size:14px}#kmenu small img{width:13px;vertical-align:-1px}#kmenu .en{font-size:9px;right:6px;top:4px;letter-spacing:1px}#kmenu .q{font-size:18px}#kmenu.liste .n{font-size:17px}
  #kleiste{position:static;height:auto;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px}#kleiste button{min-height:42px;border-width:2px;border-radius:8px;padding:2px 7px;column-gap:6px;grid-template-columns:auto minmax(0,1fr);align-content:center}#kleiste img{width:17px;grid-row:1/3}#kleiste .n{font-size:15px}#kleiste small{font-size:12px;grid-column:-2/-1}#kleiste .q{font-size:15px;order:0;grid-column:-2/-1;text-align:left}
@@ -933,8 +933,10 @@ function placeFollower(){if(!follower)return;follower.map=cur;for(const d of[OPP
 /* ---------- Dialog ---------- */
 const tb=$('tb'),tbName=$('tbName'),tbText=$('tbText'),tbArrow=$('tbArrow'),chBox=$('ch');
 const fmt=t=>t.replaceAll('{N}',P.name).replaceAll('{S}',sName());
-function say(name,text){return new Promise(res=>{text=fmt(text);tb.classList.add('on');tbName.textContent=name;tbName.hidden=!name;tbText.textContent=reduced?text:'';tbArrow.hidden=!reduced;dlg={full:text,i:reduced?text.length:0,res}})}
-function hideTB(){tb.classList.remove('on')}
+/* Bei langen Sätzen wächst die Box nach oben, und eine Auswahlliste rückt mit */
+function boxHoehe(text){tb.style.height='';chBox.style.marginBottom='';if(mode==='battle')return;tbText.textContent=text;const n=tb.scrollHeight-tb.clientHeight;if(n>2){tb.style.height=tb.offsetHeight+n+'px';chBox.style.marginBottom=n+'px'}}
+function say(name,text){return new Promise(res=>{text=fmt(text);tb.classList.add('on');tbName.textContent=name;tbName.hidden=!name;boxHoehe(text);tbText.textContent=reduced?text:'';tbArrow.hidden=!reduced;dlg={full:text,i:reduced?text.length:0,res}})}
+function hideTB(){tb.classList.remove('on');tb.style.height=''}
 function choose(opts){return new Promise(res=>{ch={opts,i:0,res};drawChoice();chBox.classList.add('on')})}
 function drawChoice(){chBox.innerHTML='';chBox.classList.toggle('many',ch.opts.length>4);ch.opts.forEach((o,i)=>{const d=document.createElement('div');d.textContent=o;if(i===ch.i)d.className='sel';d.addEventListener('click',e=>{e.stopPropagation();if(!ch)return;const r=ch.res;ch=null;chBox.classList.remove('on');sfxBlip();r(i)});chBox.appendChild(d)})}
 function moveChoice(k){if(!ch)return;ch.i=(ch.i+(k==='down'?1:-1)+ch.opts.length)%ch.opts.length;drawChoice();sfxBlip()}
@@ -2560,9 +2562,9 @@ const REGELN=[
 const LEHRE={
   async 2(T){kl('klack');B.pfosten=true;await warte(500);
     if(T.tr==='sora'){await sag(T.opp,'Siehst du die Stange? Wer nicht weiterkommt, kickt. Fliegt der Ball drüber, gibt es drei Punkte.')}
-    else await sag(T.opp,'Siehst du die Stange da hinten? In Altus darf man kicken, wenn man nicht weiterkommt. Drüber zählt drei.');
+    else await sag(T.opp,'Siehst du die Stange? Wer hier nicht weiterkommt, darf kicken. Drüber zählt drei.');
     await sag(T.opp,'Halte die Nadel im grünen Feld an. Wer atmet, trifft.')},
-  async 3(T){await sag(T.opp,'Am See spielt keiner allein. Mit WERFEN fliegt der Ball zu deinem Zweiten. Schaut drüben jemand genau hin, siehst du ein Auge über seinem Kopf.');
+  async 3(T){await sag(T.opp,'Am See spielt keiner allein. Mit WERFEN fliegt der Ball zu deinem Zweiten.');await sag(T.opp,'Schaut ihm drüben jemand genau zu, siehst du ein Auge über dessen Kopf. Dann lieber laufen.');
     await sag(T.opp,'In der Abwehr stellst du deinen Zweiten mit DECKEN ab. Und wenn drüben einer winkt, dann will er den Ball.')},
   async 4(T){for(const f of['I','S','P']){B.form.me=G.form.me=f;B.form.foe=f==='S'?'N':'B';kasten2(G);kl('tick');await warte(420)}
     await sag(T.opp,'In Fornax steht keiner einfach herum. Eng heißt I-Formation und schiebt. Breit heißt Shotgun und wirft.');

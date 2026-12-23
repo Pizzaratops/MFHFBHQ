@@ -200,7 +200,7 @@ def t_palus_wege(pw, url):
     """Zu Fuß von Oleum über Route 8 nach Palus und zurück. Ohne sieben Siegel bleibt das Tor zu, ohne Doc der Weg zur Lichtung."""
     g = offen(pw, url, **{**PALUS, 'siegel': 6}, party=[mon(0, 40)], map='oleum', x=20, y=8, dir='right'); g.auto(); g.js(LAUF, [23, 8]); g.idle(500); eq(g.js('[__bm.cur,__bm.P.x]'), ['oleum', 22], 'Tor zu'); g.close()
     g = offen(pw, url, **PALUS, party=[mon(0, 40)], map='oleum', x=20, y=8, dir='right'); g.auto(); g.js("()=>{Math.random0=Math.random}")
-    g.js(LAUF, [23, 8]); g.wait('__bm.cur==="route8"'); g.idle(500); g.js("()=>{Math.random=()=>.9}"); eq(g.js(LAUF, [29, 6]), 'palus', 'Route 8'); g.idle(700); assert g.js('__bm.F.palus') == 1, 'Ankunftsszene'
+    g.js(LAUF, [23, 8]); g.wait('__bm.cur==="route8"'); g.idle(500); g.js("()=>{Math.random=()=>.9}"); assert g.js(LAUF, [29, 6]) != 'kein Weg', 'Route 8'; g.wait('__bm.cur==="palus"', 8000); g.idle(700); assert g.js('__bm.F.palus') == 1, 'Ankunftsszene'
     for x, y, was in ((5, 6, 'Hütte'), (17, 16, 'Stadion'), (4, 14, 'altes Haus'), (17, 6, 'Fenster'), (19, 17, 'Schild')):
         assert g.js(LAUF, [x, y]) != 'kein Weg', was
         eq(g.js('[__bm.P.x,__bm.P.y]'), [x, y], was)
