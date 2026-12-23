@@ -290,6 +290,7 @@ body[data-side="def"] .fd-choice.fwd b::after { color: #3b82f6; }
 .g-team b { font: 800 22px 'Barlow Condensed', sans-serif; text-transform: uppercase; }
 .g-team h5 { margin: 8px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .g-team ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.c-play { overflow-anchor: none; } /* sonst rutscht die Seite nach jedem Spielzug, weil im Panel darüber Text dazukommt */
 .g-modes { display: grid; gap: 8px; }
 .g-modes label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .g-modes label:has(input:checked) { border-color: var(--orange); }
@@ -643,7 +644,8 @@ canvas[hidden] + canvas.fd-hud { display: none; }
   .c-play .g-ctrl { order: 3; margin: 0; }
   .c-play .k-score .sb-team b { font-size: 17px; } .c-play .k-score .sb-team span { font-size: 12.5px; line-height: 1.1; }
   .c-play .g-panel { padding: 10px 12px; }
-  .c-play .g-adapt { padding: 7px 10px; margin-bottom: 9px; font-size: 13.5px; line-height: 1.35; }
+  .c-play .g-adapt, .c-play .g-why, .c-play .c-fb { padding: 7px 10px; margin-bottom: 9px; font-size: 13.5px; line-height: 1.38; }
+  .c-play .c-replay { width: auto; margin: 6px 0 2px; padding: 4px 11px; min-height: 0; font-size: 14px; }
   .c-play .g-look { position: relative; padding: 9px 12px; margin-bottom: 9px; }
   .c-play .g-look small { line-height: 2.6; }
   .c-play .g-tipbtn { position: absolute; top: 6px; right: 7px; margin: 0; } /* neben „Du siehst“, spart eine Zeile */

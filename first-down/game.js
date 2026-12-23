@@ -4,14 +4,15 @@
 //  Idee nach Four Verts (Football-Play-Calling). Du callst Offense
 //  oder Defense in einem echten Spiel dieser Woche, die CPU antwortet
 //  mit den Saison-Tendenzen des Gegners (data/nfl-week.js, automatisch
-//  erzeugt). Den Read macht hier der QB selbst.
+//  erzeugt). Die Reads triffst du wie in der Karriere (reads.js)
+//  oder überlässt sie dem QB; die CPU liest immer selbst.
 //  Ausgang = Modell aus model.js plus Zuschläge aus dem Teamprofil,
 //  keine echte Prognose. Feld und Animation: viewer.js.
 // ============================================================
 (function () {
   'use strict';
   const { OPLAYS, DCALLS, buildSim, staticSim, readOptions, TopView, formOf } = window.FDSIM;
-  const FM = window.FDMODEL, FV = window.FDVIEW;
+  const FM = window.FDMODEL, FV = window.FDVIEW, RD = window.FDREADS;
   const { AIR, clamp, pickW, scoreRead, cpuPick, lookOf, formTxt } = FM;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -112,7 +113,7 @@
     else if (mode === 'def') order = [cpu];
     else { const first = rnd() < 0.5 ? user : cpu, second = first === user ? cpu : user; order = [first, second, first, second, first, second]; }
     if (window.FDAUDIO) FDAUDIO.start();
-    G = { user, cpu, mode, order, drives: order.length, idx: -1, teams: teams || [user, cpu], score: { [user]: 0, [cpu]: 0 }, log: [], stats: { [user]: { yds: 0, plays: 0 }, [cpu]: { yds: 0, plays: 0 } }, good: 0, total: 0, mine: { off: [], def: [], first: [] } };
+    G = { user, cpu, mode, order, drives: order.length, idx: -1, teams: teams || [user, cpu], score: { [user]: 0, [cpu]: 0 }, log: [], stats: { [user]: { yds: 0, plays: 0 }, [cpu]: { yds: 0, plays: 0 } }, good: 0, total: 0, readGood: 0, readTotal: 0, mine: { off: [], def: [], first: [] } };
     nextDrive();
   }
   // Overtime nur im ganzen Spiel: bei Gleichstand je ein Drive ab der Mittellinie, höchstens zwei Runden
@@ -123,7 +124,7 @@
     if (G.idx >= G.order.length) { G.idx--; if (!canOT()) return endGame(); G.idx++; G.order.push(G.cpu, G.user); }
     const off = G.order[G.idx], ot = G.idx >= G.drives;
     G.st = { offTeam: off, defTeam: off === G.user ? G.cpu : G.user, yl: ot ? 50 : 25, down: 1, toGo: 10, plays: 0 };
-    G.phase = 'call'; G.pending = null; G.sub = null; G.showTip = false; G.goForIt = false; G.last = null; G.lastWhy = null;
+    G.phase = 'call'; G.pending = null; G.sub = null; G.showTip = false; G.goForIt = false; G.last = null; G.lastWhy = null; G.best = null;
     G.log.unshift({ head: true, text: `${driveName()}: ${TEAMS[off].full} ${ot ? 'ab der Mittellinie' : 'ab der eigenen 25'}` });
     renderAll();
   }
@@ -132,21 +133,42 @@
 
   // ---------- Spielzug ----------
   const ctxOf = st => ({ yl: st.yl, toGo: st.toGo, offTeam: TEAMS[st.offTeam], defTeam: TEAMS[st.defTeam] });
+  // Wer liest bei deiner Offense? tip = du mit 💡-Tipp, me = du ohne Hilfe, qb = der QB selbst (so wie bei der CPU)
+  const RKEY = 'mfhfb:fd-nfl-reads', READS = ['tip', 'me', 'qb']; let reads = 'tip';
+  try { const v = localStorage.getItem(RKEY); if (READS.indexOf(v) >= 0) reads = v; } catch (e) {}
   function runPlay(o, d) {
-    if (!userOnOffense()) G.mine.def.push(d); else { G.mine.off.push(o); if (G.st.down === 1) G.mine.first.push(o); }
-    const st = G.st, pd = G.pending, seed = pd.seed, r = resolve(o, d, st, readOptions(o, d, seed));
-    const sim = buildSim(o, d, r.dec, st.yl, Object.assign({ seed }, !r.pick ? {} : r.ro.kind === 'run' ? { lane: r.pick.x } : { target: r.pick.id }));
-    const e = userOnOffense() ? null : FM.expect(offMix(st), o);
-    // Der QB liest selbst: sein Blick läuft im Bild mit, beim Run die Gaps rund um den Handoff
-    const E = window.FDJOBS.eyes(o, r.ro, r.pick, sim), ctx = ctxOf(st);
-    if (E.looks) ctx.looks = E.looks;
+    const st = G.st, pd = G.pending, seed = pd.seed, me = userOnOffense(), adj = adjOf(st), ctx = ctxOf(st), before = { mine: { off: G.mine.off.slice(), def: G.mine.def.slice(), first: G.mine.first.slice() }, last: G.last, best: G.best, pending: pd, goForIt: G.goForIt };
+    const L = G.last = { o, d, seed, look: pd.look, e: me ? null : FM.expect(offMix(st), o), ctx };
+    if (!me) G.mine.def.push(d); else { G.mine.off.push(o); if (st.down === 1) G.mine.first.push(o); }
     if (pd.look && pd.look !== d) ctx.shown = staticSim(o, pd.look, seed).frames[0].P; // Disguise: Die Defense verschiebt sich vor dem Snap
-    if (r.ro && r.ro.kind === 'run') Object.assign(ctx, { gaps: r.ro, gapHint: true, gapFade: true, readT: r.ro.tDec, readRun: true });
-    G.pending = null; G.sub = null; G.showTip = false; G.goForIt = false; G.phase = 'anim';
-    G.last = { o, d, sim, look: pd.look, e, ctx, eyes: E.text, pick: r.pick };
+    G.pending = null; G.sub = null; G.showTip = false; G.goForIt = false; G.best = null; G.phase = 'anim';
     renderCalls();
     V.cancel(); FV.playing(true); AU('snap');
-    V.play(sim, G.last.ctx, 0, null, () => { FV.playing(false); applyResult(o, d, sim); });
+    // Ausgang bauen und zeigen, nach deinem Read ab Bild `from`. G.quit: Wer mittendrin zum Quiz wechselt, bekommt sofort das Ergebnis
+    const finish = (dec, ro, pick, from, prep) => {
+      const sim = L.sim = buildSim(o, d, dec, st.yl, RD.aim(ro, pick, seed)), end = () => { G.quit = null; FV.playing(false); applyResult(o, d, sim); };
+      if (prep) prep(sim);
+      G.quit = end; V.play(sim, ctx, from, null, end);
+    };
+    if (me && reads !== 'qb') {
+      if (FM.sackRoll(o, d, adj)) return finish({ type: 'sack' }, null, null, 0);
+      const ro = scoreRead(readOptions(o, d, seed), st, o, d);
+      if (!ro) return finish(FM.resolve(o, d, st, null, adj), null, null, 0); // Screen: Da gibt es nichts zu lesen
+      G.quit = () => { Object.assign(G, before, { quit: null, phase: 'call' }); renderAll(); showIdle(); }; // noch vor dem Read: Der Spielzug zählt nicht
+      return RD.snap(V, { o, d, ro, st, seed, ctx, help: reads === 'tip' }, (pick, fi) => {
+        Object.assign(L, { ro, pick, mine: true });
+        if (!pick && ro.kind === 'pass') return finish({ type: 'sack' }, ro, null, fi); // zu lange gewartet
+        const use = pick || ro.opts.find(x => x.id === 'M') || ro.opts[0];
+        finish(FM.resolve(o, d, st, use, adj), ro, use, fi);
+      });
+    }
+    // Der QB liest selbst: sein Blick läuft im Bild mit, beim Run die Gaps rund um den Handoff
+    const r = resolve(o, d, st, readOptions(o, d, seed));
+    finish(r.dec, r.ro, r.pick, 0, sim => {
+      const E = window.FDJOBS.eyes(o, r.ro, r.pick, sim); L.eyes = E.text; L.pick = r.pick;
+      if (E.looks) ctx.looks = E.looks;
+      if (r.ro && r.ro.kind === 'run') Object.assign(ctx, { gaps: r.ro, gapHint: true, gapFade: true, readT: r.ro.tDec, readRun: true });
+    });
   }
   // War dein Call gut? Gleiche Bewertung wie in der Karriere
   const ALL = Object.keys(OPLAYS);
@@ -158,13 +180,19 @@
       text = `${dis ? `Disguise! Gezeigt hat die Defense „${lookOf(L.look).title}“, gespielt hat sie ${DCALLS[d].name}. ` : ''}${dis && ok && !j.ok ? 'Zu dem, was du gesehen hast, war dein Call richtig.' : FM.callText(j, o, d, st)}`;
     } else { const good = FM.goodDefs(L.e.mix, st); ok = good.indexOf(d) >= 0; text = FM.defText(ok, good, L.e, o, d, st); }
     G.total++; if (ok) G.good++;
-    return `${ok ? '✅' : '❌'} ${text}`;
+    return `${ok ? '✅' : '❌'} ${L.mine ? '<b>Call:</b> ' : ''}${text}`;
   }
   function applyResult(o, d, sim) {
     const st = G.st, before = Object.assign({}, st);
     st.plays++; G.stats[st.offTeam].plays++;
     let text = `${TEAMS[st.offTeam].name}: <b>${OPLAYS[o].name}</b> gegen <b>${DCALLS[d].name}</b> → `;
-    const why = verdict(o, d, before) + (sim.type === 'sack' && st.offTeam === G.user ? '<br>' + FM.sackText(o, d, adjOf(before)) : '');
+    const L = G.last, mine = st.offTeam === G.user, late = L.mine && !L.pick, fb = []; // fb: Rückmeldung zum Read
+    if (L.mine) {
+      const ok = FM.goodRead(L.ro, L.pick); G.readTotal++; if (ok) G.readGood++; else G.best = { o, d, ro: L.ro, st: before, seed: L.seed };
+      fb.push(`${ok ? '✅' : '❌'} <b>Read:</b> ${RD.feedback(L.ro, L.pick, before)}`, RD.luck(L.ro, L.pick, sim, before));
+    }
+    if (mine && reads !== 'qb') fb.push(RD.inc(sim)); else fb.push(...window.FDJOBS.after(o, L.eyes, L.pick, sim).map(window.FDJOBS.plain));
+    const why = verdict(o, d, before) + (sim.type === 'sack' && mine && !late ? '<br>' + FM.sackText(o, d, adjOf(before)) : '');
     let end = null;
     if (sim.type === 'int') { text += '<b>Interception!</b>'; end = 'turnover'; }
     else if (sim.type === 'fumble') { text += `<b>Fumble!</b> Ballverlust nach ${sim.yards} Yards`; end = 'turnover'; }
@@ -178,8 +206,8 @@
       if (y >= st.toGo) { st.down = 1; st.toGo = Math.min(10, 100 - st.yl); text += ' · <b>First Down!</b>'; setTimeout(() => AU('firstdown'), 250); }
       else { st.down++; st.toGo -= y; if (st.down > 4) { text += ' · Turnover on Downs'; end = 'downs'; } }
     }
-    G.log.unshift({ text: `<span class="dd">${ordinal(before.down)} & ${before.toGo}</span> ${text}<br><small>${why}</small>` });
-    G.lastWhy = { text, why: [why].concat(window.FDJOBS.after(o, G.last.eyes, G.last.pick, sim).map(window.FDJOBS.plain)).join('<br>'), end };
+    G.log.unshift({ text: `<span class="dd">${ordinal(before.down)} & ${before.toGo}</span> ${text}<br><small>${why}${L.mine ? '<br>' + fb[0] : ''}</small>` });
+    G.lastWhy = { text, why: [why].concat(fb.filter(Boolean)).join('<br>') + (G.best ? RD.BTN : ''), end };
     if (end === 'td' && st.offTeam === G.user) { G.phase = 'pat'; G.driveEnd = end; }
     else if (end) { G.phase = 'driveover'; G.driveEnd = end; }
     else G.phase = 'call';
@@ -251,7 +279,7 @@
       const verdict = G.mode === 'game' ? (u > c ? 'Gewonnen! 🎉' : u < c ? 'Verloren.' : 'Unentschieden.') : G.mode === 'off' ? `Dein Drive: ${u} Punkte.` : `Gegner-Drive: ${c} Punkte zugelassen.`;
       p.innerHTML = `<h3>${verdict}</h3>
         <p>${G.teams.filter(k => G.stats[k].plays).map(k => `${TEAMS[k].name} ${G.stats[k].yds} Yards in ${G.stats[k].plays} Spielzügen`).join(' · ')}.</p>
-        ${G.total ? `<p>Gute Calls: <b>${Math.round(G.good / G.total * 100)} %</b> (${G.good} von ${G.total}).</p>` : ''}${FM.tendencies(G.mine)}
+        ${G.total ? `<p>Gute Calls: <b>${Math.round(G.good / G.total * 100)} %</b> (${G.good} von ${G.total}).${G.readTotal ? ` Gute Reads: <b>${Math.round(G.readGood / G.readTotal * 100)} %</b> (${G.readGood} von ${G.readTotal}).` : ''}</p>` : ''}${FM.tendencies(G.mine)}
         <div class="g-row"><button class="fd-btn fd-play" data-act="again">Nochmal</button><button class="fd-btn" data-act="setup">Anderes Team / Modus</button></div>`;
       return;
     }
@@ -477,9 +505,10 @@
       G.phase = 'driveover'; renderAll();
     }
     else if (t.dataset.act === 'replay' && G && G.last && G.phase !== 'anim') { V.cancel(); FV.playing(true); AU('snap'); V.play(G.last.sim, G.last.ctx, 0, null, () => { FV.playing(false); if (G && G.phase === 'call') showIdle(); }); }
+    else if (t.dataset.act === 'bestread' && G && G.best && G.phase !== 'anim' && !V.replaying) RD.replay(V, G.best, ctxOf(G.best.st), () => { if (G && G.phase === 'call') showIdle(); });
     else if (t.dataset.act === 'again') newGame(G.user, G.cpu, G.mode, G.teams);
     else if (t.dataset.act === 'setup') { V.cancel(); G = null; renderAll(); scrollTo({ top: 0 }); }
-    else if (t.dataset.act === 'start') { const gm = setupGames()[SET.gi]; const team = document.querySelector('input[name=team]:checked').value; const mode = document.querySelector('input[name=mode]:checked').value; newGame(team, team === gm.away ? gm.home : gm.away, mode, [gm.away, gm.home]); }
+    else if (t.dataset.act === 'start') { const gm = setupGames()[SET.gi]; const team = document.querySelector('input[name=team]:checked').value; const mode = document.querySelector('input[name=mode]:checked').value; newGame(team, team === gm.away ? gm.home : gm.away, mode, [gm.away, gm.home]); scrollTo({ top: 0 }); FV.dock(); }
     else if (t.dataset.gi != null) { SET.gi = +t.dataset.gi; renderSetup(); }
     else if (t.dataset.act === 'sim') { runSimUI(); }
     else if (t.dataset.a != null && t.classList.contains('q-opt')) answer(+t.dataset.a);
@@ -494,12 +523,16 @@
     const [page, mode] = h.split('/'), quiz = page === 'quiz'; // #/quiz/cover öffnet direkt eine Übung
     document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === (quiz ? 'quiz' : 'spiel')));
     $('#spielArea').hidden = quiz; $('#quiz').hidden = !quiz;
-    if (quiz) V.cancel(); // laufendes Spiel bleibt stehen, wo es ist
+    if (quiz) { V.cancel(); if (G && G.quit) G.quit(); } // laufendes Spiel bleibt stehen, wo es ist
     if (quiz && (!Q || (QZ.MODES[mode] && mode !== Q.mode))) startQuiz(QZ.MODES[mode] ? mode : 'mix');
     if (!quiz) V.redraw(); // war das Feld ausgeblendet, stimmt jetzt erst seine Größe
   }
 
   renderSetup();
+  document.querySelectorAll('input[name=reads]').forEach(i => {
+    i.checked = i.value === reads;
+    i.addEventListener('change', () => { reads = i.value; try { localStorage.setItem(RKEY, reads); } catch (e) {} });
+  });
   window.addEventListener('hashchange', route);
   route();
   window.__fdgame = { resolve, TEAMS, cpuDefense, cpuOffense, simGame, get G() { return G; } };

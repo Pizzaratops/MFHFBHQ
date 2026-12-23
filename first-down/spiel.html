@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>First Down · NFL-Woche &amp; Quiz</title>
-<meta name="description" content="First Down NFL-Woche: Du callst Offense oder Defense in den echten NFL-Spielen dieser Woche, die CPU antwortet mit den Saison-Tendenzen des Gegners. Dazu das Quiz „Was jetzt?“.">
+<meta name="description" content="First Down NFL-Woche: Du callst Offense oder Defense in den echten NFL-Spielen dieser Woche und triffst nach dem Snap die Reads, die CPU antwortet mit den Saison-Tendenzen des Gegners. Dazu das Quiz „Was jetzt?“.">
 <meta name="theme-color" content="#13294b">
 <link rel="icon" type="image/png" href="../icons/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fd.css?v=20261223h">
+<link rel="stylesheet" href="fd.css?v=20261223i">
 <script>
   try { var t = localStorage.getItem('mfhfb:theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
@@ -38,7 +38,7 @@
   <div id="spielArea">
     <section id="setup" class="g-setup">
       <h1 class="g-h1">Spiele der Woche</h1>
-      <p>Du bist der Play Caller. Mit dem Ball callst du die Offense, ohne Ball die Defense. Wähle ein echtes NFL-Spiel dieser Woche. Die CPU callt mit den echten Saison-Tendenzen des Gegners (Laufquote je Situation, Play-Action, Screens, Passtiefe, Blitz- und Box-Rate), und die EPA-Werte beider Teams beeinflussen den Ausgang. Machst du oft dasselbe, stellt sie sich darauf ein (📣).</p>
+      <p>Du bist der Play Caller. Mit dem Ball callst du die Offense und triffst nach dem Snap den Read, ohne Ball callst du die Defense. Wähle ein echtes NFL-Spiel dieser Woche. Die CPU callt mit den echten Saison-Tendenzen des Gegners (Laufquote je Situation, Play-Action, Screens, Passtiefe, Blitz- und Box-Rate), und die EPA-Werte beider Teams beeinflussen den Ausgang. Machst du oft dasselbe, stellt sie sich darauf ein (📣).</p>
       <h4>Spiel wählen</h4>
       <div id="setupGames"></div>
       <h4>Dein Team</h4>
@@ -50,6 +50,12 @@
         <label><input type="radio" name="mode" value="game" checked><span><b>Ganzes Spiel</b> Je 3 Drives, abwechselnd Offense und Defense</span></label>
         <label><input type="radio" name="mode" value="off"><span><b>Ein Drive Offense</b> Schaffst du den Touchdown?</span></label>
         <label><input type="radio" name="mode" value="def"><span><b>Ein Drive Defense</b> Kannst du den Gegner stoppen?</span></label>
+      </div>
+      <h4>Wer macht die Reads bei deiner Offense?</h4>
+      <div class="g-modes">
+        <label><input type="radio" name="reads" value="tip" checked><span><b>Du, mit 💡-Tipp</b> Das Bild friert ein: Welcher Receiver, welche Gap? 12 Sekunden Zeit</span></label>
+        <label><input type="radio" name="reads" value="me"><span><b>Du, ohne Hilfe</b> 7 Sekunden, wie in der Karriere ab Woche 4</span></label>
+        <label><input type="radio" name="reads" value="qb"><span><b>Der QB</b> Du callst nur und siehst, wohin er schaut</span></label>
       </div>
       <button class="fd-btn fd-play g-start" data-act="start">Kickoff ▶</button>
       <p class="g-note">Jeder Drive startet an der eigenen 25 (keine Spieluhr). Der Ausgang ist ein vereinfachtes Modell mit Zufall: Welche Calls gut zusammenpassen, ist an echte Football-Logik angelehnt, die Teamprofile kommen aus nflverse-Play-by-Play und FTN-Charting (FTN Data via nflverse, CC-BY-SA 4.0). Wie oft ein Team 2026 Man oder Zone Coverage spielt, ist nicht öffentlich verfügbar: Hier gilt für alle dieselbe Mischung. Keine Prognose.</p>
@@ -78,16 +84,17 @@
 </footer>
 
 <script src="data/nfl-week.js"></script>
-<script src="theme.js?v=20261223h"></script>
-<script src="tree.js?v=20261223h"></script>
-<script src="playbook.js?v=20261223h"></script>
-<script src="sim.js?v=20261223h"></script>
-<script src="model.js?v=20261223h"></script>
-<script src="mini.js?v=20261223h"></script>
-<script src="jobs.js?v=20261223h"></script>
-<script src="quiz.js?v=20261223h"></script>
-<script src="viewer.js?v=20261223h"></script>
-<script src="music.js?v=20261223h"></script>
-<script src="game.js?v=20261223h"></script>
+<script src="theme.js?v=20261223i"></script>
+<script src="tree.js?v=20261223i"></script>
+<script src="playbook.js?v=20261223i"></script>
+<script src="sim.js?v=20261223i"></script>
+<script src="model.js?v=20261223i"></script>
+<script src="mini.js?v=20261223i"></script>
+<script src="jobs.js?v=20261223i"></script>
+<script src="quiz.js?v=20261223i"></script>
+<script src="viewer.js?v=20261223i"></script>
+<script src="reads.js?v=20261223i"></script>
+<script src="music.js?v=20261223i"></script>
+<script src="game.js?v=20261223i"></script>
 </body>
 </html>

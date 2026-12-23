@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   const { OPLAYS, DCALLS, buildSim, staticSim, readOptions, TopView, baseOf } = window.FDSIM;
-  const FM = window.FDMODEL, FV = window.FDVIEW;
+  const FM = window.FDMODEL, FV = window.FDVIEW, RD = window.FDREADS, aim = RD.aim;
   const { AIR, clamp, pickW, scoreRead, bestOf, goodRead, cpuPick, goodDefs, lookOf, formTxt, callText, defText } = FM;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -61,8 +61,6 @@
   const INC = FM.INC;
   const sackRoll = (o, d, off, def) => FM.sackRoll(o, d, adjOf(off, def));
   function resolvePlay(o, d, st, off, def, pick) { const r = FM.resolve(o, d, st, pick, adjOf(off, def)); if (r.why) r.label = INC[r.why][0]; return r; }
-  // Ziel im Bild: Lücke beim Run, Receiver beim Pass
-  const aim = (ro, pick, seed) => Object.assign({ seed }, !ro || !pick ? {} : ro.kind === 'run' ? { lane: pick.x } : { target: pick.id });
   function situation(st) { return st.toGo <= 2 ? 'short' : (st.toGo >= 7 && st.down >= 2) ? 'long' : 'normal'; }
   const FIRST = { yl: 25, down: 1, toGo: 10 }; // neutrale Situation
   function defMix(team, st) {
@@ -83,53 +81,8 @@
   const fgProb = d => d <= 30 ? 0.97 : d <= 40 ? 0.9 : d <= 50 ? 0.75 : d <= 55 ? 0.55 : 0.3;
   const autoFourth = st => { const dist = 100 - st.yl + 17; if (st.toGo <= 1 && st.yl >= 50) return 'go'; if (dist <= 47) return 'fg'; return 'punt'; };
 
-  // ---------- Read: Beschriftung, Overlay, Rückmeldung ----------
-  // Mehrere WR eindeutig benennen: von der Seite gesehen oben/unten, sonst links/rechts; auf einer Seite außen/Mitte/innen
-  function nameOpts(ro) {
-    if (!ro || ro.kind !== 'pass') return ro;
-    const side = FV.view === 'pixel' ? ['oben', 'unten'] : ['links', 'rechts'];
-    ro.opts.forEach(x => { x.pos = x.pos || x.lab; x.lab = x.pos === 'WR' ? `WR ${side[x.at[0] < 26.65 ? 0 : 1]}` : x.pos; });
-    side.forEach(sd => {
-      const g = ro.opts.filter(x => x.lab === `WR ${sd}`).sort((a, b) => Math.abs(b.at[0] - 26.65) - Math.abs(a.at[0] - 26.65));
-      if (g.length > 1) g.forEach((x, i) => { x.lab += i === 0 ? ' außen' : i === g.length - 1 ? ' innen' : ' Mitte'; });
-    });
-    return ro;
-  }
-  function askRead(ro, ctx, frame, help, onPick) {
-    nameOpts(ro);
-    R.V.ask(ro, ctx, frame, {
-      hint: ro.kind === 'run' ? 'Welche Gap?' : 'Wohin wirfst du?', tip: help ? '💡 Tipp' : null, time: help ? 12 : 7,
-      button: x => ro.kind === 'run' ? `<span>${x.name}</span><small${x.nDef ? '' : ' class="free"'}>${x.nDef} DEF</small>` : `<span>${x.pos}</span>`,
-    }, onPick);
-  }
-  // Snap mit Read: Bild läuft bis zum Read, dann wird gefragt; then(pick, Bildnummer)
-  function snapRead(o, d, ro, st, seed, ctx, help, then) {
-    const pre = buildSim(o, d, OPLAYS[o].kind === 'run' ? { type: 'run', yards: 0 } : { type: 'inc' }, st.yl, { seed });
-    FV.playing(true); ctx.focus = ro.opts.map(x => x.id);
-    R.V.play(pre, ctx, 0, ro.tDec, fi => askRead(ro, ctx, pre.frames[fi], help, pick => then(pick, fi)));
-  }
-  // Entscheidung ≠ Ergebnis: erklärt Glück und Pech
-  function luckLine(ro, pick, sim, st) {
-    if (!ro) return '';
-    const okR = goodRead(ro, pick), r5 = v => Math.round(v * 20) * 5, pct = pick && pick.pc != null ? r5(pick.pc) : null, best = bestOf(ro), bpct = best && best.pc != null ? r5(best.pc) : null;
-    const gotIt = sim.td || (['inc', 'int', 'sack', 'fumble'].indexOf(sim.type) < 0 && sim.yards >= st.toGo);
-    const flop = sim.type === 'inc' || sim.type === 'int' || (ro.kind === 'run' && sim.yards <= 0);
-    if (ro.kind === 'pass') {
-      if (okR && flop && pct != null) return `🎲 <b>Pech:</b> Die Fangchance lag bei etwa ${pct} %. Die Entscheidung war trotzdem richtig – auf Dauer zahlt sie sich aus.`;
-      if (!okR && pick && gotIt && pct != null) return pct < bpct ? `🍀 <b>Glück gehabt:</b> Die Fangchance lag bei etwa ${pct} %, beim besten Read bei ${bpct} %. Auf Dauer kostet so ein Wurf Punkte.`
-        : '🍀 <b>Hat geklappt</b> – aber der beste Read bringt im Schnitt mehr Raumgewinn. Auf Dauer zählt die Entscheidung.';
-    } else {
-      if (okR && flop) return '🎲 <b>Pech:</b> Gute Gap, aber ein Verteidiger hat sich losgerissen. Richtig entschieden war es trotzdem.';
-      if (!okR && pick && sim.yards >= 8) return '🍀 <b>Glück gehabt:</b> Trotz zugestellter Gap ging es weit. Darauf kann man sich nicht verlassen.';
-    }
-    return '';
-  }
-  const incLine = sim => sim.type === 'inc' && sim.why ? `🏈 <b>Warum incomplete?</b> ${INC[sim.why][1]}` : '';
-  const replayBtn = '<button class="fd-btn c-replay" data-act="replay">▶ Zeig mir den besten Read</button>';
-  function replayBest(rp, ctx, onEnd) {
-    nameOpts(rp.ro); const b = bestOf(rp.ro);
-    R.V.replay(Object.assign({ ctx, onEnd, hint: `▶ Bester Read: ${rp.ro.kind === 'run' ? b.name : `${b.lab} · Fangchance ~${Math.round(b.pc * 20) * 5} %`}` }, rp));
-  }
+  // ---------- Read (Overlay, Texte und Wiederholung: reads.js) ----------
+  const snapRead = (o, d, ro, st, seed, ctx, help, then) => RD.snap(R.V, { o, d, ro, st, seed, ctx, help }, then);
   // ---------- App-Zustand ----------
   let R = { screen: S ? 'hub' : 'start' };
   const app = $('#cApp');
@@ -278,9 +231,9 @@
         snapRead(dr.o, dr.d, ro, st, seed, ctx, true, (pick, fi) => {
           const ok = goodRead(ro, pick), use = pick || bestOf(ro);
           const fin = buildSim(dr.o, dr.d, resolvePlay(dr.o, dr.d, st, neutral, neutral, use), st.yl, aim(ro, use, seed));
-          const extra = [incLine(fin), luckLine(ro, pick, fin, st)].filter(Boolean).map(x => `<p class="c-luck">${x}</p>`).join('') + (ok ? '' : replayBtn);
+          const extra = [RD.inc(fin), RD.luck(ro, pick, fin, st)].filter(Boolean).map(x => `<p class="c-luck">${x}</p>`).join('') + (ok ? '' : RD.BTN);
           R.replay = ok ? null : { o: dr.o, d: dr.d, ro, st, seed, offTeam: ctx.offTeam, defTeam: ctx.defTeam };
-          V.play(fin, ctx, fi, null, () => { FV.playing(false); done(ok, readFeedback(ro, pick, st), extra); });
+          V.play(fin, ctx, fi, null, () => { FV.playing(false); done(ok, RD.feedback(ro, pick, st), extra); });
         });
       };
       return;
@@ -306,24 +259,6 @@
   }
   // Typische Offense für die Defense-Drills
   const DRILL_MIX = { iz: 2, oz: 1.2, power: 1.5, iso: 1.5, quick: 1.5, mid: 1.5, deep: 0.8, screen: 0.8, pa: 1, draw: 0.4 };
-  function readFeedback(ro, pick, st) {
-    const sep = o => { const v = Math.round(o.sep * 2) / 2; return v < 0.5 ? 'kein Platz' : `${v >= 15 ? '15+' : String(v).replace('.', ',')} ${v === 1 ? 'Yard' : 'Yards'} Platz`; };
-    const dep = o => { const v = Math.max(0, Math.round(o.depth)); return `${v} ${v === 1 ? 'Yard' : 'Yards'} tief`; };
-    if (ro.kind === 'run') {
-      const best = bestOf(ro), df = x => x.nDef === 0 ? 'kein freier Verteidiger' : x.nDef === 1 ? 'ein freier Verteidiger' : `${x.nDef} freie Verteidiger`;
-      if (!pick) return `Zu lange gezögert! Die beste Gap war ${best.name} (${df(best)}).`;
-      if (pick.open >= 0.9) return `Gute Gap: ${pick.name} (${df(pick)}).`;
-      if (pick.nDef === best.nDef && best.aim > pick.aim + 0.4) return `${best.name} war besser: ${(ro.leads || []).length ? 'Dorthin gehen deine Lead Blocker' : 'Dorthin blocken deine Leute, siehe RUN-Pfeil'}.`;
-      return pick.nDef === best.nDef ? `${best.name} war freier: Vor ${pick.name} standen die Verteidiger näher.` : `${best.name} war freier (${df(best)}). In ${pick.name} ${pick.nDef === 1 ? 'stand' : 'standen'} ${df(pick)}.`;
-    }
-    nameOpts(ro); const best = bestOf(ro);
-    if (!pick) return `Zu lange gezögert! Die beste Wahl war ${best.lab} (${sep(best)}, ${dep(best)}).`;
-    if (goodRead(ro, pick)) return `Guter Read: ${pick.lab} hatte ${sep(pick)} und war ${dep(pick)}${pick.gain >= st.toGo ? ', genug für den First Down' : ''}.`;
-    if (pick.open >= best.open - 0.05 && pick.depth < best.depth) return `${pick.lab} war frei, aber nur ${dep(pick)}${st.toGo > pick.gain ? ` – du brauchtest ${st.toGo}` : ''}. Mehr gebracht hätte ${best.lab} (${sep(best)}, ${dep(best)}).`;
-    if (pick.open >= 0.5) return `${pick.lab} war erreichbar (${sep(pick)}, ${dep(pick)}). Mehr gebracht hätte im Schnitt ${best.lab} (${sep(best)}, ${dep(best)}).`;
-    if (pick.depth > best.depth + 4) return `${pick.lab} war tief, aber zu eng gedeckt (${sep(pick)}). Sicherer und besser: ${best.lab} (${sep(best)}, ${dep(best)}).`;
-    return `${pick.lab} war zu eng gedeckt (${sep(pick)}). Besser: ${best.lab} (${sep(best)}, ${dep(best)}).`;
-  }
 
   // ---------- Spiel ----------
   const DRIVES = 6; // je 3 Drives, danach bei Gleichstand höchstens zwei Overtime-Runden
@@ -332,7 +267,7 @@
     const w = CAREER_WEEKS[n - 1];
     R = { screen: 'game', week: n, G: { opp: w.opp, us: 0, them: 0, order: ['me', 'op', 'me', 'op', 'me', 'op'], idx: -1, log: [], good: 0, total: 0, st: null, phase: 'intro', mine: { off: [], def: [], first: [] } } };
     if (window.FDAUDIO) FDAUDIO.start();
-    render();
+    render(); scrollTo({ top: 0 }); FV.dock();
   }
   function offRatings() { return S.ratings; }
   function renderGame() {
@@ -538,17 +473,17 @@
       fb.push(`${good ? '✅' : '❌'} <b>Call:</b> ${dis ? `Disguise! Gezeigt hat die Defense „${lookOf(pd.look).title}“, gespielt hat sie ${DCALLS[d].name}. ` : ''}${dis && good && !j.ok ? 'Zu dem, was du gesehen hast, war dein Call richtig.' : callText(j, o, d, before)}`);
       if (ro) {
         const okR = goodRead(ro, pick); G.total++; if (okR) G.good++;
-        fb.push(`${okR ? '✅' : '❌'} <b>Read:</b> ${readFeedback(ro, pick, before)}`);
-        const ll = luckLine(ro, pick, sim, before); if (ll) fb.push(ll);
+        fb.push(`${okR ? '✅' : '❌'} <b>Read:</b> ${RD.feedback(ro, pick, before)}`);
+        const ll = RD.luck(ro, pick, sim, before); if (ll) fb.push(ll);
         if (!okR) G.replay = { o, d, ro, st: before, seed: pd.seed, offTeam: myTeam(), defTeam: oppTeam(R.week) };
       }
       else if (sim.type === 'sack') fb.push(FM.sackText(o, d, adjOf(offRatings(), oppRatings(R.week))));
-      const il = incLine(sim); if (il) fb.push(il);
+      const il = RD.inc(sim); if (il) fb.push(il);
     } else {
       const e = expect(oppTeam(R.week).off, o, before), g = goodDefs(e.mix, before), good = g.indexOf(d) >= 0; G.total++; if (good) G.good++;
       fb.push(`${good ? '✅' : '❌'} <b>Call:</b> ${defText(good, g, e, o, d, before)}`, ...(G.eyes || []));
     }
-    G.fb = fb.join('<br>') + (G.replay ? replayBtn : '');
+    G.fb = fb.join('<br>') + (G.replay ? RD.BTN : '');
     FV.playing(false);
     G.log.unshift({ t: `<span class="dd">${ordinal(before.down)} & ${before.toGo}</span> ${esc(asDef ? DCALLS[d].name + ' vs ' + OPLAYS[o].name : OPLAYS[o].name + ' vs ' + DCALLS[d].name)} → ${res}` });
     G.pending = null; G.sub = null; G.showTip = false;
@@ -612,9 +547,9 @@
     else if (a === 'snap' && R.onSnap) { AU('snap'); R.onSnap(); }
     else if (t.dataset.dpick && R.onDPick) { document.querySelectorAll('[data-dpick]').forEach(b => { b.disabled = true; }); R.onDPick(t.dataset.dpick); R.onDPick = null; }
     else if (a === 'dnext') { R.di++; renderDrill(); scrollTo({ top: 0 }); }
-    else if (a === 'replay') {
+    else if (a === 'bestread') {
       const G = R.G, rp = G ? G.replay : R.replay;
-      if (rp && R.V && !R.V.replaying && !(G && G.phase === 'anim')) replayBest(rp, { yl: rp.st.yl, toGo: rp.st.toGo, offTeam: rp.offTeam, defTeam: rp.defTeam }, () => { if (G && G.phase === 'call') showPre(); });
+      if (rp && R.V && !R.V.replaying && !(G && G.phase === 'anim')) RD.replay(R.V, rp, { yl: rp.st.yl, toGo: rp.st.toGo, offTeam: rp.offTeam, defTeam: rp.defTeam }, () => { if (G && G.phase === 'call') showPre(); });
     }
     else if (a === 'redrill') go('drill', { week: R.week });
     else if (a === 'startgame') startGame(R.week);

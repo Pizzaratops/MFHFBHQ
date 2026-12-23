@@ -20,13 +20,14 @@
 //  12. Rat an die Defense: Wo fast sicher ein Pass kommt, steht „8 in der Box“ nie an erster Stelle; gegen reine Runs immer
 //  13. Tendencies (FDMODEL.adaptD/adaptO): Wer dasselbe callt, wird laut Modell schlechter, der Konter aus dem Hinweis besser
 //  14. Quiz (quiz.js): Fragen vollständig, die richtige Antwort ist laut Modell gut, die falschen sind es nicht
+//  15. Reads (reads.js): Rückmeldung zu jeder Auswahl ohne Lücken, und sie passt zum Urteil ✅ oder ❌
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DIR = path.join(__dirname, '../../../first-down');
 const names = ['FD_NODES', 'FD_OFF', 'FD_GLOSSARY', 'FD_PLAYBOOK', 'FD_FIT', 'FD_COVER', 'FD_AIM', 'FD_SHOW', 'FD_KEY', 'FD_KEYBEST'];
-const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js', 'quiz.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
-const win = {}, ctx = vm.createContext({ window: win, document: { createElement: () => ({}) }, console, setTimeout: () => 0 });
+const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js', 'quiz.js', 'reads.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
+const win = { FDVIEW: { view: 'top' } }, ctx = vm.createContext({ window: win, document: { createElement: () => ({}) }, console, setTimeout: () => 0 });
 vm.runInContext(code, ctx, { filename: 'first-down' });
 const { FDSIM: S, FDMODEL: M, FDJOBS: J, X } = win, plays = Object.keys(S.OPLAYS), defs = Object.keys(S.DCALLS), st = { down: 1, toGo: 10 };
 let bad = 0; const err = m => { bad++; console.log('✗ ' + m); };
@@ -178,5 +179,15 @@ Array.from(new Set(plays.map(o => S.formOf(o)))).forEach(f => [{ down: 1, toGo: 
     }
   }); } });
 }
+// 15. Reads: jede Auswahl in jeder Kombination
+plays.forEach(o => defs.forEach(d => [1, 2, 3].forEach(k => {
+  const seed = k * 6151 + 5, s2 = [{ down: 1, toGo: 10, yl: 40 }, { down: 3, toGo: 4, yl: 40 }, { down: 3, toGo: 12, yl: 40 }][k - 1], ro = M.scoreRead(S.readOptions(o, d, seed), s2, o, d), R = win.FDREADS; if (!ro) return;
+  ro.opts.concat(null).forEach(p => {
+    const ok = M.goodRead(ro, p), text = R.feedback(ro, p, s2), run = ro.kind === 'run', t = `Read ${o}/${d} #${k} ${p ? p.id : 'zu spät'}`;
+    const all = [text, R.luck(ro, p, { type: 'inc', yards: 0 }, s2), R.luck(ro, p, { type: run ? 'run' : 'comp', yards: 14 }, s2), R.luck(ro, p, { type: 'run', yards: -1 }, s2)].join(' ');
+    if (/undefined|NaN|null|Infinity/.test(all)) err(`${t}: Lücke im Text (${all.slice(0, 140)})`);
+    if (/^Gute/.test(text) !== ok) err(`${t}: Urteil ${ok ? 'gut' : 'schlecht'}, Text „${text}“`);
+  });
+})));
 console.log(bad ? `${bad} Fehler` : `✓ ${plays.length} Plays, ${defs.length} Coverages, ${Object.keys(N).length} Seiten: alles in Ordnung`);
 process.exit(bad ? 1 : 0);
