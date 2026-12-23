@@ -87,7 +87,7 @@ def t_routen_trainer(pw, url):
     """Jeder Routen-Trainer lässt sich ansprechen, spielen und besiegen."""
     g = Game(pw, url)
     maps = g.js("Object.entries(__bm.MAPS).filter(([k])=>/^route/.test(k)).flatMap(([k,m])=>m.ents.filter(e=>/routeTrainer/.test(String(e.talk))).map(e=>[k,e.id]))")
-    g.close(); assert len(maps) >= 10, maps
+    g.close(); assert len(maps) >= 16, maps
     for mp, eid in maps:
         g = Game(pw, url, make_save(siegel=7, k2=1, ms=True, sc=1, sh=1, ne=1, hs=1, hf=1, party=[mon(i, 70, 90) for i in range(6)], **spot_next_to(pw, url, mp, eid)))
         g.start(); g.wait('__bm.mode==="map"'); g.auto(); g.page.keyboard.press('Enter'); g.idle(1000)
@@ -170,6 +170,45 @@ def t_tasten(pw, url):
     g.js("""async()=>{const K=__bm.K30,k=x=>dispatchEvent(new KeyboardEvent('keydown',{key:x,bubbles:true})),R=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
       for(let i=0;i<60000&&window.__r===undefined;i++){if(document.getElementById('teamOv').classList.contains('on')){k('x');await 0}else if(K.menue&&!__bm.ch){for(let j=0;j<3;j++)k(R[Math.floor(Math.random()*4)]);k('Enter');window.__n++}else k('Enter');await new Promise(r=>setTimeout(r,1))}}""")
     assert g.js('window.__r') in (1, 0, -1), 'Kampf hängt'; assert g.js('window.__n') > 10; eq(g.errors, [], 'Fehler'); g.close()
+
+
+PALUS = dict(siegel=7, ne=1, sc=2, sh=2, k2=1, ms=True, hs=1, hf=1, hl=1, ol=1, oi=1, tr=dict(zahra=1, mags=1, hank=1, karim=1), rec=[7, 2])
+# läuft zu Fuß zu einem Feld (kürzester Weg), damit auch Übergänge geprüft werden
+LAUF = """async([tx,ty])=>{const b=__bm,KEY={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'},D={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},M=b.MAPS[b.cur],karte=b.cur;
+  const ok=(x,y)=>{const t=(M.g[y]||[])[x];return t!==undefined&&!M.solid.includes(t)&&!M.ents.some(e=>e.visible&&e.x===x&&e.y===y)};const q=[[b.P.x,b.P.y,[]]],seen=new Set([b.P.x+','+b.P.y]);let path=null;
+  while(q.length){const[x,y,p]=q.shift();if(x===tx&&y===ty){path=p;break}for(const d in D){const nx=x+D[d][0],ny=y+D[d][1],k=nx+','+ny;if(!seen.has(k)&&ok(nx,ny)){seen.add(k);q.push([nx,ny,p.concat(d)])}}}
+  if(!path)return'kein Weg';for(const d of path){const x0=b.P.x,y0=b.P.y;dispatchEvent(new KeyboardEvent('keydown',{key:KEY[d]}));for(let i=0;i<400&&b.P.x===x0&&b.P.y===y0&&b.cur===karte&&b.mode==='map';i++)await new Promise(r=>setTimeout(r,5));dispatchEvent(new KeyboardEvent('keyup',{key:KEY[d]}));while(b.P.moving)await new Promise(r=>setTimeout(r,5));if(b.cur!==karte||b.mode!=='map')break}return b.cur}"""
+
+
+def t_palus_wege(pw, url):
+    """Zu Fuß von Oleum über Route 8 nach Palus und zurück. Ohne sieben Siegel bleibt das Tor zu, ohne Doc der Weg zur Lichtung."""
+    g = offen(pw, url, **{**PALUS, 'siegel': 6}, party=[mon(0, 40)], map='oleum', x=20, y=8, dir='right'); g.auto(); g.js(LAUF, [23, 8]); g.idle(500); eq(g.js('[__bm.cur,__bm.P.x]'), ['oleum', 22], 'Tor zu'); g.close()
+    g = offen(pw, url, **PALUS, party=[mon(0, 40)], map='oleum', x=20, y=8, dir='right'); g.auto(); g.js("()=>{Math.random0=Math.random}")
+    g.js(LAUF, [23, 8]); g.wait('__bm.cur==="route8"'); g.idle(500); g.js("()=>{Math.random=()=>.9}"); eq(g.js(LAUF, [29, 6]), 'palus', 'Route 8'); g.idle(700); assert g.js('__bm.F.palus') == 1, 'Ankunftsszene'
+    for x, y, was in ((5, 6, 'Hütte'), (17, 16, 'Stadion'), (4, 14, 'altes Haus'), (17, 6, 'Fenster'), (19, 17, 'Schild')):
+        assert g.js(LAUF, [x, y]) != 'kein Weg', was
+        eq(g.js('[__bm.P.x,__bm.P.y]'), [x, y], was)
+    g.js(LAUF, [11, 0]); g.idle(500); eq(g.js('[__bm.cur,__bm.P.y]'), ['palus', 1], 'Nebel'); g.js(LAUF, [0, 8]); g.wait('__bm.cur==="route8"'); g.idle(300); g.js(LAUF, [0, 6]); g.wait('__bm.cur==="oleum"'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_palus_doc(pw, url):
+    """Docs Kampf läuft rückwärts, das Siegel gibt es immer, danach die Lichtung. Mit schwacher Bindung schickt er einen weg."""
+    ort = spot_next_to(pw, url, 'palus', 'doc')
+    g = offen(pw, url, **PALUS, pa=1, party=[mon(i, 40, 30) for i in range(3)], **ort); g.auto(); g.page.keyboard.press('Enter'); g.idle(); eq(g.js('__bm.F.siegel'), 7, 'Bindung zu klein'); assert 'Siccum' in g.log(); g.close()
+    g = offen(pw, url, **PALUS, pa=1, party=[mon(i, 42, 85) for i in range(6)], **ort); g.auto(tempo=.01)
+    g.js("()=>{window.__st=[];const h=setInterval(()=>{const G=__bm.K30.G;if(G){const k=[G.stufe,G.uhr!=null,!!__bm.K30.B.tafel];const a=window.__st.at(-1);if(!a||a[0]!==k[0])window.__st.push(k)}},1)}")
+    g.page.keyboard.press('Enter'); g.wait('__bm.F.licht===1', 120000); g.idle(); d = g.saved(); eq(g.errors, [], 'Fehler')
+    eq([d['siegel'], d['tr'].get('doc'), d['rec'], d['li']], [8, 1, [7, 2], 1], 'Stand danach'); eq([x[0] for x in g.js('window.__st')], [7, 5, 3, 0], 'Regeln fallen weg')
+    L = g.log(); assert all(t in L for t in ('Bin ich wieder der Ball?', 'Wer denn sonst.', 'Keiner weiß es mehr', 'KARTE: Moor-Siegel', 'Football habt ihr daraus gemacht')), L[-1500:]
+    eq(g.js('__bm.cur'), 'lichtung'); g.js(LAUF, [8, 12]); g.wait('__bm.cur==="palus"'); g.close()
+
+
+def t_palus_danach(pw, url):
+    """Mit acht Siegeln: Mags erzählt den Rest, besiegte Trainer spielen noch einmal ohne Ergebnis."""
+    P8 = {**PALUS, 'siegel': 8, 'li': 1, 'tr': {**PALUS['tr'], 'doc': 1, 'beau': 1}}
+    g = offen(pw, url, **P8, party=[mon(i, 42, 85) for i in range(3)], **spot_next_to(pw, url, 'glacies', 'mags')); g.auto(); g.page.keyboard.press('Enter'); g.idle(); assert 'bis heute nicht fertig' in g.log(); eq(g.saved()['mr'], 1); eq(g.errors, [], 'Mags'); g.close()
+    g = offen(pw, url, **P8, party=[mon(i, 42, 60) for i in range(3)], **spot_next_to(pw, url, 'route8', 'beau')); g.auto(); r = g.js('__bm.F.rec'); g.page.keyboard.press('Enter'); g.idle(); d = g.saved()
+    eq([d['party'][0]['bind'], d['rec']], [63, r], 'freies Spiel zählt nicht'); eq(g.errors, [], 'Beau'); g.close()
 
 
 RICH = dict(name='Bäyaz ★', siegel=7, rec=[7, 3], kap=12, tr=dict(hilde=1, zahra=1), zd=1, we=1, hf=1, hs=1, ne=1,
