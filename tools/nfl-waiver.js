@@ -172,7 +172,10 @@
     if (dyn) groups = R.rows.filter(r => r.worth).sort((a, b) => b.gain - a.gain).slice(0, 3).map(r => [r]);
     const row = l => {
       const r = l[0], ev = dyn || mode === 'rest' ? '' : early(B, r.p, mode), swap = r.p.pos === 'K' || r.p.pos === 'DST';
-      const drop = R.N.drop, give = dyn || swap || !drop ? '' : drop.room ? 'Du hast noch einen Platz frei.' : `Abgeben am ehesten: ${e(label(drop.p))}${drop.p.v ? ` (Trade-Wert ${f0(drop.p.v)})` : ''}.`;
+      // Kicker und Defense tauscht man eins zu eins, außer der alte ist nächste Woche wieder der bessere
+      const nx = swap && !dyn && mode !== 'rest' && r.rep.p ? B.weeks.find(x => x > Number(mode)) : null, at = p => (p.pr ? B.PR.inWeek(p.pr, nx) || 0 : 0);
+      const hold = nx && at(r.rep.p) - at(r.p) >= WORTH[r.p.pos] ? `${e(short(r.rep.p))} trotzdem behalten, in Woche ${nx} besser (${f1(at(r.rep.p))} gegen ${f1(at(r.p))}). ` : '';
+      const drop = R.N.drop, give = dyn || (swap && !hold) || !drop ? '' : hold + (drop.room ? 'Du hast noch einen Platz frei.' : `Abgeben am ehesten: ${e(label(drop.p))}${drop.p.v ? ` (Trade-Wert ${f0(drop.p.v)})` : ''}.`);
       return `<div class="wb-tip"><span class="pos pos-${r.p.pos}">${r.p.pos}</span><div><b>${e(label(r.p))}</b> <span class="muted">${r.rep.empty ? (dyn ? 'für einen freien Keeper-Platz' : 'für den leeren Platz') : `statt ${e(label(r.rep.p))}`}${dyn && B.keepers && !r.rep.empty ? ` (dein Keeper Nr. ${B.keepers})` : ''}</span>
         <small>${[dyn ? `Wert ${f0(r.v)}${r.rep.empty ? '' : ` gegen ${f0(r.rep.v)}`}` : `${f1(r.v)}${r.rep.empty || !r.rep.v ? '' : ` gegen ${f1(r.rep.v)}`} Punkte${unit}${r.rep.p && !r.rep.v ? `, ${e(short(r.rep.p))} spielt nicht` : ''}`, ev && `spielt schon ${ev}`, l.length > 1 && `auch gut: ${l.slice(1, 3).map(x => `${e(label(x.p))} ${signed(mode, x.gain)}`).join(', ')}`].filter(Boolean).join(' · ')}${give ? `<br>${give}` : ''}</small></div>
         <strong class="up">${signed(mode, r.gain)}</strong></div>`;
@@ -202,11 +205,12 @@
     const total = list.length, shown = grouped ? list : list.slice(0, st.n);
     if (!total) return ctx.ui.empty('Keine Treffer', 'Filter oder Suche anpassen.', '🔎');
     const cols = dyn ? ['Wert', 'Alter', 'Ø'] : rest ? ['Ø', 'Ø Ist'] : [`W${w}`, ...(next ? [`W${next}`] : []), 'Ø'];
+    const tight = team && next && !rest ? 'wb-wide' : ''; // am Handy ist neben „Für dich“ kein Platz für Ø
     const cells = r => {
       const p = r.p, lv = p.pr ? B.PR.perGame(p.pr) : null, num = (v, s, c) => `<td class="num${s ? ' strong' : ''}${c ? ` ${c}` : ''}">${v == null ? '–' : f1(v)}</td>`;
       if (dyn) return `<td class="num strong">${f0(p.v)}</td><td class="num">${p.age ? Math.floor(p.age) : '–'}</td>${num(lv, 0, 'wb-wide')}`;
       if (rest) { const s = stats.get(p.k + '|' + p.pos); return num(r.v, 1) + num(s && s.gamesPlayed ? s.avgPoints : null); }
-      return num(r.v, 1) + (next ? num(B.PR.inWeek(p.pr, next) || 0) : '') + num(lv);
+      return num(r.v, 1) + (next ? num(B.PR.inWeek(p.pr, next) || 0) : '') + num(lv, 0, tight);
     };
     const gain = r => {
       if (!team) return '';
@@ -222,7 +226,7 @@
     };
     let lastPos = '';
     const body = shown.map(r => { const h = grouped && r.p.pos !== lastPos ? `<tr class="dna-sep"><td colspan="${cols.length + 1}">${{ QB: 'Quarterbacks', RB: 'Running Backs', WR: 'Wide Receiver', TE: 'Tight Ends', K: 'Kicker', DST: 'Defenses' }[r.p.pos]}</td></tr>` : ''; lastPos = r.p.pos; return h + line(r); }).join('');
-    return `<div class="table-wrap"><table class="table compact wb-table"><thead><tr><th>${ctx.ui.tip('Spieler', TEXT.role)}</th>${cols.map(c => `<th class="num${dyn && c === 'Ø' ? ' wb-wide' : ''}">${c}</th>`).join('')}${team ? '<th class="num">Für dich</th>' : ''}</tr></thead><tbody>${body}</tbody></table></div>
+    return `<div class="table-wrap"><table class="table compact wb-table"><thead><tr><th>${ctx.ui.tip('Spieler', TEXT.role)}</th>${cols.map(c => `<th class="num${(dyn || tight) && c === 'Ø' ? ' wb-wide' : ''}">${c}</th>`).join('')}${team ? '<th class="num">Für dich</th>' : ''}</tr></thead><tbody>${body}</tbody></table></div>
       ${total > shown.length ? `<div class="wb-more"><button type="button" class="seg-btn" data-more>Weitere ${Math.min(PAGE, total - shown.length)} von ${total - shown.length} anzeigen</button></div>` : ''}`;
   }
 
