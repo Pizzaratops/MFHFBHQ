@@ -334,6 +334,8 @@ span.pos.pos-K, span.pos.pos-DST, span.pos.pos-DEF { background: var(--surface2)
 /* ---------- Bump-Chart ---------- */
 .bump-card { position: relative; padding: 10px 6px 8px; margin-bottom: 8px; overflow: visible; }
 .bump-wrap { width: 100%; overflow: hidden; }
+.bump-names { display: none; padding: 4px 8px 8px; } /* schmal stehen die Namen nicht im Diagramm (fit in core/charts.js) */
+@media (max-width: 680px) { .bump-names { display: block; } }
 /* Vollbild: gemeinsames Vollbild aus core/share.js; Umschalter ziehen in die Leiste (data-fs-tools) */
 .fs-tools { display: none; }
 .fs-on .bump-hint { display: none; }

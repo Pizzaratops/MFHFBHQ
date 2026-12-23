@@ -262,6 +262,7 @@ th.punted, td.punted { opacity: .35; }
 .nba-rr .dna-chip { margin-right: 6px; }
 
 /* ---------- NBA: Dynasty Rankings ---------- */
+.dyn-note { margin: 2px 0 12px; }
 .dyn-movers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 .dyn-movers .card { padding: 12px 16px; }
 .dyn-movers h3 { margin: 0 0 6px; font-size: 14px; }

@@ -62,7 +62,7 @@ leagues/funkytown/          Repo-Layout von Citizens-of-Funkytown gespiegelt
 ### Liga-eigen (`leagues/<liga>/data/`)
 - **beide:** teams-rosters, rosters-live, team-analytics, best-available-board, stats.js, draft-results-*
   (Projections + last-season-stats-2025-26 seit 15.10.2026 sportweit, s. oben)
-- **TTHQ:** rankings, hashtag, dynasty-live, dynasty-rolling, picks, picks-live, trade-history,
+- **TTHQ:** rankings, hashtag, dynasty-live, dynasty-rolling, dynasty-state.json, picks, picks-live, trade-history,
   fantasy-power-score, season-matchups (seit 16.10.2026), season-2021-22 … 2025-26
 - **Funkytown:** players, season-history, season-matchups, league-dues
 
@@ -81,7 +81,7 @@ nba-sync.yml  (halbstündlich 06–22 Uhr Berlin, :07/:37)
           prune-raw-data (CSV 400 d, games.json 120 d)               fetch-draft-results-espn --auto
           update-all-aggregates (week, month, season)                build-team-analytics ◄─ live-projections (sport)
           build-offseason-rankings ─► build-postdraft-board          build-best-available-board ◄─ season, aggregate, …
-          build-rolling-archive                                      build-dynasty-live ◄─ season vs. Opening-Night-Snapshot
+          build-rolling-archive                                      dynasty-ranks, build-dynasty-live ◄─ season vs. Snapshot
           build-live-projections (sportweit) ◄─ Roh-CSVs, aliases    build-fantasy-power-score ◄─ live-projections
           (09/21 Uhr: build-nba-power-rankings/-score)          ──► funkytown (leagues/funkytown)
                                                                      sync-espn-rosters, sync-espn-matchups,
@@ -151,8 +151,31 @@ cd leagues/funkytown && node scripts/build-live-projections.js --league=nba
 ```
 Manuelle Liga-Tools (unverändert, nur Pfade): import-projections-baseline,
 build-consensus-projections (rosters-data.js als 3. Argument, `projections/` ist nicht
-umgezogen), blend-dynasty-with-external, build-dynasty-rolling,
-import-dynasty-rolling-snapshot (TTHQ); `convert-bbm-last-season.py` (sportweit).
+umgezogen); `convert-bbm-last-season.py` (sportweit). Dynasty-Listen (TTHQ): siehe unten.
+
+## Dynasty-Ränge Taco Tuesday (seit 23.12.2026 automatisch)
+
+Mittel aus drei Listen: MFHFB (Beyaz), Hashtag Basketball, Matt Lawson (9-Cat). **Neu gemischt wird dreimal
+pro Saison** (Wunsch Beyaz): Beginn, Mitte und Ende der Regular Season, montags vormittags. Termine rechnet
+`leagues/tthq/scripts/lib/dynasty-files.js` selbst (2026/27: 29.10. · 18.01. · 12.04., 2027/28 ab 18.10.).
+
+- `leagues/tthq/scripts/dynasty-ranks.js` läuft im TTHQ-Sync jede Stunde mit. Kein Termin → nur NBA-Teams
+  (aus `nba-rosters.js`) und neue Spieler hinten. Termin → Hashtag frisch holen, mischen, Punkt im Verlauf.
+  Verpasst → bis zu 21 Tage lang jede Stunde ein neuer Versuch. Von Hand: `dynasty-ranks.js start|mitte|ende`,
+  mit `--probe` ohne zu schreiben.
+- **Vor dem Mischen kommen alle Listen auf denselben Tag**: Wer seit dem Stand einer Liste besser oder schlechter
+  spielt als erwartet, rückt darin um die Live-Form weiter. **Danach zählt die Live-Form ab dem Tag des Mischens**,
+  sonst stünde sie doppelt in Rang und Trade-Wert. Gemessen an Hashtags Listen vom 27.10., 7.11. und 1.12.:
+  Bewegung = 0,94 × unsere Form (Top 100); Abstand zur Dezember-Liste (Top 50) 14,3 statt 15,3 (nur Mittelwert)
+  bzw. 15,5 (Mittelwert plus ganze Live-Form).
+- **Neue Datei von Matt oder eine neue eigene Liste:** `npm i --no-save xlsx`, dann
+  `node leagues/tthq/scripts/import-dynasty-list.js matt|mfhfb <datei.xlsx>`, committen. Bis 21 Tage nach einem Termin
+  mischt der nächste Sync denselben Punkt neu, sonst zählt sie beim nächsten Termin. Die xlsx nie ins Repo legen.
+  Alte Liste nur für den Verlauf: `import-dynasty-list.js verlauf <datei> --date=… --phase=start|mitte|ende`.
+- Zustand: `leagues/tthq/data/dynasty-state.json` (MFHFB und Matt, fortgeschrieben bis `asOf`; `fixed` = feste Plätze,
+  gelten nur, solange der Spieler kein NBA-Team hat). Nicht von Hand in `rankings.js` ändern, das überschreibt der Sync.
+- Erwartung für die Live-Form: `snapshots/projections-<saison>-opening-night.js`. Ab 2027/28 legt
+  `build-dynasty-live.js` sie nach dem ersten Spieltag selbst an, wenn die Projektionen vom selben Herbst sind.
 
 ## Änderungen an Scripts (alle mit `MFHFB HQ` kommentiert)
 
@@ -274,7 +297,7 @@ Ab dem ersten Spieltag läuft alles ohne Handgriff (nba-sync halbstündlich → 
 | Weekly / Monthly | update-all-aggregates → livescores-aggregate | Live Scores, Player Rankings (7/30 Tage), Planner (30 Tage) |
 | Season | update-all-aggregates → livescores-season | Live Scores „Season“, Player Rankings „Saison“ mit Δ-Rang zum Vortag, Planner-Quelle, Rolling-Archiv (eosRank), Best Available |
 | Projections | build-live-projections (Consensus + echte Spiele, gedämpftes Delta je Kategorie) | Projections-Seite („Saison live“), Planner, Cat Web, Team Analytics, Waiver, Power Score, US-Manager, Funkytown-Board |
-| Dynasty | build-dynasty-live: Saison-Rang gegen Rang im Opening-Night-Snapshot, Shrinkage n/(n+20), Alter, nur signifikant (≥ 8 Spiele) | Dynasty Rankings „Live“, Trade Analyzer + Trade Finder („📈 Live-Form“, Standard an) |
+| Dynasty | build-dynasty-live: Saison-Rang gegen Rang im Opening-Night-Snapshot, seit dem letzten Mischen der Ränge, Shrinkage n/(n+20), Alter, nur signifikant (≥ 8 Spiele) | Dynasty Rankings „Live“, Trade Analyzer + Trade Finder („📈 Live-Form“, Standard an) |
 
 - Best Available (beide Ligen): `currentSeason` = 60 % Saison + 40 % 30 Tage, Gewicht wächst mit den
   Spielen (voll ab 20); Off-Season-Signal fällt bis 10 Spiele weg, Vorjahr halbiert sich bis 20.

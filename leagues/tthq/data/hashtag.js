@@ -2,8 +2,10 @@
 //  HASHTAG_RANKINGS — Hashtag Basketball Dynasty Rankings (9-Cat)
 //  AUTO-GENERIERT von leagues/tthq/scripts/sync-hashtag.js
 //  Stand Hashtag: 01 December 2026 · 400 Einträge · geholt 2026-12-14
-//  MATT_RANKS weiter unten: Matt Lawson, über blend-dynasty-with-external.js
+//  MATT_RANKS weiter unten: Matt Lawson, über import-dynasty-list.js
 // ============================================================
+const HASHTAG_META = {"date":"2026-12-01"};
+
 const HASHTAG_RANKINGS = [
   [1,"Victor Wembanyama","SA","C"],
   [2,"Luka Doncic","LAL","PG,SG"],
@@ -407,6 +409,8 @@ const HASHTAG_RANKINGS = [
   [400,"Cole Anthony","PHO","PG"]
 ];
 
+
+const MATT_META = {"date":"2026-10-23"};
 
 const MATT_RANKS = {
   "Victor Wembanyama":1,

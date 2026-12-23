@@ -51,8 +51,7 @@
     const P = periods(S, view);
     const chosen = sel.map(id => S.players[+id]).filter(Boolean);
     const rs = chosen.map((p, i) => ({ id: String(sel[i]), name: p.name, ranks: P.map(x => rankAt(p, view, x.key)), tips: P.map(x => { const r = rankAt(p, view, x.key); return r == null ? '' : `${p.name} · ${x.label}: Rang ${r}`; }) }));
-    const max = Math.max(10, ...rs.flatMap(r => r.ranks.filter(v => v != null)));
-    return MFHFB.charts.bump({ cols: P.map(x => x.label), rows: rs, sel: rs.map(r => r.id), width, maxRank: max, label: 'Rangverlauf' });
+    return MFHFB.charts.bump({ cols: P.map(x => x.label), rows: rs, sel: rs.map(r => r.id), width, fit: true, label: 'Rangverlauf' });
   }
 
   function tbody(ctx, S, view, st) {
@@ -90,7 +89,7 @@
         <div class="seg" role="group">${[['all', 'Alle'], ['free', 'Frei'], ['owned', 'Gerostert']].map(([k, l]) => `<button type="button" class="seg-btn${st.own === k ? ' active' : ''}" data-own="${k}">${l}</button>`).join('')}</div>
         <input type="search" class="search" placeholder="Spieler oder Fantasy-Team …" value="${e(st.q)}" data-q aria-label="Suchen">
         ${st.sel.length ? '<button type="button" class="seg-btn mp-btn" data-clear>✕ Auswahl leeren</button>' : ''}</div>
-      ${st.sel.length ? `<div class="card bump-card"><div class="bump-wrap" data-bump>${chart(S, view, st.sel, 900)}</div><div class="bump-tip" hidden></div></div>` : ''}
+      ${st.sel.length ? `<div class="card bump-card"><div class="bump-names">${MFHFB.charts.chips(st.sel.map(id => S.players[+id]).filter(Boolean).map(p => p.name))}</div><div class="bump-wrap" data-bump>${chart(S, view, st.sel, 900)}</div><div class="bump-tip" hidden></div></div>` : ''}
       <div class="table-wrap"><table class="table compact nba-rr"><thead><tr>${th('name', 'Spieler', 'nba-sticky')}${th('eos', sk === '2026' ? 'Saison' : 'EOS', 'num', S.eosTitle)}${P.map(x => th(x.key, x.label, 'num')).join('')}</tr></thead>
         <tbody data-body>${tbody(ctx, S, view, st)}</tbody></table></div>`;
   }

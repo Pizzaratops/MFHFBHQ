@@ -321,6 +321,10 @@ MFHFB.nba = (function () {
     (data.DYNASTY_PLAYERS || []).forEach(p => { if (!m.has(key(p[1]))) m.set(key(p[1]), { rank: p[0], name: p[1], team: p[2], pos: p[3], dob: p[4] }); });
     return name => m.get(key(name)) || null;
   }
+  // Live-Form (DYNASTY_LIVE) in Worten: vor dem ersten Mischen der Saison gegen die Erwartung, danach gegen den Tag des Mischens
+  const formText = lv => (lv.mixGames == null ? `Saison-Rang ${lv.seasonRank} statt erwartet ${lv.expRank} (${lv.games} Spiele)`
+    : lv.mixRank == null ? `Saison-Rang ${lv.seasonRank} nach ${lv.games} Spielen, beim Mischen waren es erst ${lv.mixGames}`
+      : `Saison-Rang ${lv.seasonRank}, beim Mischen ${lv.mixRank} (${lv.games} Spiele, davon ${lv.games - lv.mixGames} seither)`);
   // Stammdaten mit Geburtsdatum: DYNASTY_PLAYERS (TTHQ) bzw. PLAYER_DB (Funkytown)
   function dobIndex(data) {
     const m = new Map();
@@ -387,7 +391,7 @@ MFHFB.nba = (function () {
   };
 
   const api = {
-    ESPN_PRO, canonTeam, NBA_ABBRS, CATS, Z_KEYS, MP_WEIGHTS, init, key, teamName, TEAM_NAMES, leagueTeams, roster, ownerIndex, preDraft, unicorn, unicornBadge, record, initials, teamColor, injury,
+    ESPN_PRO, canonTeam, formText, NBA_ABBRS, CATS, Z_KEYS, MP_WEIGHTS, init, key, teamName, TEAM_NAMES, leagueTeams, roster, ownerIndex, preDraft, unicorn, unicornBadge, record, initials, teamColor, injury,
     tcStyle, picks, openPicks, nextDraftYear, lastDraftDone, projRanks, dynastyIndex, dobIndex, age, teamAge, periodDays, rankTier, rankBadge,
     MODES, getMode, setMode, modeControl, bindModeControl, fromCatZ, fmtScore, scorePositive, scoreLabel, percentileOf, heat,
   };

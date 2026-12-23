@@ -61,6 +61,7 @@ const JOBS = {
   'nba-sync': { name: 'NBA Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['tthq'], via: 'nba-sync', part: 'sport', inputs: { fanout: 'false' }, what: 'Box Scores, Saison-Stats, Rollen und Live Projections' },
   'tthq-sync': { name: 'Taco Tuesday Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['tthq'], via: 'nba-sync', part: 'tthq / sync', what: 'Kader, Trades, Picks, Ergebnisse und Auswertungen' },
   'tthq-hashtag': { name: 'Hashtag-Rangliste', every: 'montags', plan: [{ bd: [1], bh: [11] }], late: 7 * 24 + 12, alarm: 10 * 24, leagues: ['tthq'], what: 'Dynasty-Rangliste von Hashtag Basketball' },
+  'nba-rosters': { name: 'NBA-Kader', every: '12 Uhr', plan: [{ bh: [12] }], late: 28, alarm: 5 * 24, leagues: ['tthq'], what: 'NBA-Teams der Spieler in den Dynasty Rankings' },
   'nba-openrapm': { name: 'OpenRAPM', every: '14 und 20 Uhr', plan: [{ bh: [14, 20] }], late: 28, alarm: 5 * 24, leagues: ['tthq'], what: 'Impact-Werte in den Dynasty Rankings' },
   'nba-prospect-board': { name: 'NBA Prospect Board', every: 'dienstags', plan: [{ bd: [2], bh: [10] }], late: 8 * 24, alarm: 11 * 24, leagues: ['tthq'], what: 'Konsens-Board und Statistiken internationaler Talente' },
 };
@@ -297,9 +298,19 @@ function nbaChecks(check, safe) {
     if (!on) { check('tthq-ergebnisse', true, 'Pause bis zum Saisonstart', {}); return; }
     check('tthq-ergebnisse', have >= Math.min(want, M.regularSeasonWeeks || want) && old(W.updated) < 1.3, `Woche ${W.current}`, { job: 'tthq-sync', leagues, grace: 36, title: 'Taco Tuesday: Ergebnisse hängen', text: `Es läuft Woche ${W.current}, in der Tabelle steht Woche ${have}. Wochen-Stats vom ${fmt(W.updated)}.` });
   });
-  safe('tthq-dynasty', () => { // nur eine Info: gemischt wird von Hand (blend-three-sources.js)
-    const mixed = (head('leagues/tthq/data/rankings.js').match(/Zuletzt gemischt: (\d{4}-\d\d-\d\d)/) || [])[1];
-    check('tthq-dynasty', true, mixed ? `zuletzt gemischt am ${day(at(mixed))}` : '', { at: mixed && at(mixed).toISOString() });
+  safe('tthq-dynasty', () => { // dreimal pro Saison im TTHQ-Sync (leagues/tthq/scripts/dynasty-ranks.js). next bleibt stehen, bis gemischt ist
+    const M = TT('rankings', 'DYNASTY_META') || {}, due = new Date(`${M.next}T08:00:00Z`);
+    check('tthq-dynasty', (NOW - due) / DAY < 1.5, `${M.label}, gemischt am ${de(at(M.date))}`, { job: null, leagues, grace: 5 * 24, at: at(M.date).toISOString(), next: due.toISOString(), title: 'Dynasty-Ränge nicht neu gemischt', text: `Fällig war der ${day(due)}, die Liste steht noch auf dem ${day(at(M.date))}. Der Grund steht im TTHQ-Sync, Schritt „Dynasty-Ränge“. Meist antwortet Hashtag Basketball nicht, oder eine Liste passt nicht zur letzten.` });
+  });
+  safe('tthq-listen', () => { // nur Info: von wann sind die drei Listen?
+    const L = JSON.parse(fs.readFileSync(path.join(HUB, 'leagues/tthq/data/dynasty-state.json'), 'utf8')).lists;
+    const when = s => de(at(s)) + (old(at(s)) > 300 ? s.slice(0, 4) : '');
+    check('tthq-listen', true, `Hashtag ${when(TT('hashtag', 'HASHTAG_META').date)}, Matt ${when(L.matt.date)}, MFHFB ${when(L.mfhfb.date)}`, {});
+  });
+  safe('nba-kader', () => {
+    // Irgendein Spieler hat fast jeden Tag Geburtstag oder wechselt. Steht die Datei länger, speichert der Lauf nicht (so passiert vom 29.10. bis 23.12.2026)
+    const R = NB('nba-rosters', 'NBA_ROSTERS') || {}, n = Object.values(R.teams || {}).reduce((x, l) => x + l.length, 0);
+    check('nba-kader', n >= 350 && old(R.updated) < 6, `${n} Spieler, Stand ${de(R.updated)}`, { job: 'nba-rosters', leagues, grace: 72, title: 'NBA-Kader veraltet', text: `${n} Spieler, Stand ${day(new Date(R.updated))}. Betroffen sind die NBA-Teams in den Dynasty Rankings.` });
   });
   safe('nba-boxscores', () => {
     last = top((NB('livescores-daily', 'LIVESCORES_DAILY') || {}).nba);

@@ -16,7 +16,7 @@
 //   - Konsolidierung: KTC-Raw-Adjustment (compareVals) statt Paket-Abschlag
 //   - Urteil: < 5 %-Punkte von 50/50 fair, < 12 leicht, sonst deutlich
 //
-//  Neu (16.10.2026): „Live-Form“ — mit DYNASTY_LIVE (Saison gegen Erwartung)
+//  Neu (16.10.2026): „Live-Form“ — mit DYNASTY_LIVE (Form seit dem letzten Mischen)
 //  zählt bei deutlich über-/unterperformenden Spielern der Live-Rang statt des
 //  Dynasty-Rangs (Schalter, Standard an; Trade-Historie bleibt eingefroren).
 //  Nicht übernommen: Share-Bild (html2canvas) → „Als Text kopieren“;
@@ -29,14 +29,14 @@
   const N = () => MFHFB.nba;
   const APPLIES = { sport: ['nba'], keepers: [true] };
   const DATA = ['teams', '?rosters-live', '?sport:aliases', 'rankings', '?hashtag', '?picks', '?picks-live', '?dynasty-live', '?season-matchups', '?./sports/nba/data/prospect-board-nba'];
-  // Live-Form (seit 16.10.2026): Live-Rang aus DYNASTY_LIVE (Saison gegen Erwartung, nur
+  // Live-Form (seit 16.10.2026): Live-Rang aus DYNASTY_LIVE (Form seit dem letzten Mischen, nur
   // signifikante Abweichungen) ersetzt den Dynasty-Rang für den Wert. Ligaweiter Schalter.
   const liveOn = ctx => ctx.store.getJSON('dynlive', true) !== false;
   const hasLive = data => Array.isArray(data.DYNASTY_LIVE) && data.DYNASTY_LIVE.length > 0;
   function liveToggle(ctx) {
     if (!hasLive(ctx.data)) return '';
     const on = liveOn(ctx), n = ctx.data.DYNASTY_LIVE.length;
-    return `<label class="tr-nba-cb tr-nba-live" title="Spieler, die in dieser Saison deutlich besser oder schlechter spielen als erwartet, werden mit ihrem Live-Rang bewertet (${n} Spieler, siehe Dynasty Rankings → Spalte Live)."><input type="checkbox" data-live${on ? ' checked' : ''}> 📈 Live-Form einrechnen <small class="muted">(${n} Spieler)</small></label>`;
+    return `<label class="tr-nba-cb tr-nba-live" title="Spieler, die deutlich besser oder schlechter spielen als ${(ctx.data.DYNASTY_LIVE_META || {}).since ? 'beim letzten Mischen der Rangliste' : 'vor der Saison erwartet'}, werden mit ihrem Live-Rang bewertet (${n} Spieler, siehe Dynasty Rankings → Spalte Live)."><input type="checkbox" data-live${on ? ' checked' : ''}> 📈 Live-Form einrechnen <small class="muted">(${n} Spieler)</small></label>`;
   }
 
   // Trade values from MFHFBs spreadsheet (rank → value lookup) — wörtlich aus trade-analyzer.js
@@ -317,7 +317,7 @@
   const esc = s => MFHFB.ui.esc(s);
   // MFHFB-Rang + (falls Live-Form aktiv und signifikant) Live-Rang, dazu Matt/Hashtag
   function rankBadges(m, p) {
-    const lv = p.live ? `<span class="nba-rk ${N().rankTier(p.rank)} tr-nba-lv ${p.live.delta > 0 ? 'up' : 'down'}" title="Live-Form: Saison-Rang ${p.live.seasonRank} statt erwartet ${p.live.expRank} (${p.live.games} Spiele)">Live #${p.rank} ${p.live.delta > 0 ? '▲' : '▼'}${Math.abs(p.live.delta)}</span>` : '';
+    const lv = p.live ? `<span class="nba-rk ${N().rankTier(p.rank)} tr-nba-lv ${p.live.delta > 0 ? 'up' : 'down'}" title="Live-Form: ${N().formText(p.live)}">Live #${p.rank} ${p.live.delta > 0 ? '▲' : '▼'}${Math.abs(p.live.delta)}</span>` : '';
     return `${badge('MFHFB', p.baseRank ?? p.rank)}${lv}${badge('Matt', m.mattRank(p.name))}${badge('#️⃣', m.hashRank(p.name))}`;
   }
   function badge(label, r) {
@@ -510,7 +510,7 @@
         <div class="tr-nba-vs">vs</div>
         ${breakdownSide(m, selB, 'Seite B', c.sumB, c.adjB, mode)}
       </div>
-      <div class="tr-nba-explain"><b>${MODES.find(x => x.key === mode).label.replace(/^\S+\s/, '')}: so wird gerechnet.</b> Jeder Spieler bekommt den Wert seines MFHFB-Dynasty-Rangs (Kurve aus Matt-Sheet × historischem Backtest, Ränge 1–${Object.keys(TRADE_VALUE_TABLE).length}, danach 0)${selA.concat(selB).some(p => p.live) ? ' — bei „Live #“ zählt der Live-Rang (Saison-Form gegen Erwartung)' : ''}. ${ageNote} Picks: Wert je Slot aus dem Backtest (was NBA-Picks dieser Position historisch wert wurden), ×0,9 je Jahr bis zum Draft. Ohne festen Slot zählt der Erwartungswert über die TTHQ-Lottery (Letzter wählt zuerst ein NBA-Team); für den nächsten Draft (${NEXT}) aus der aktuellen Tabelle hochgerechnet. Konsolidierung nach KTC: Die Seite mit dem besten Asset bekommt einen Star-Ausgleich — mehrere Mittelklasse-Assets ergeben keinen Star. Hintergrund: Projekt-Doc „trade-values-research“.</div>
+      <div class="tr-nba-explain"><b>${MODES.find(x => x.key === mode).label.replace(/^\S+\s/, '')}: so wird gerechnet.</b> Jeder Spieler bekommt den Wert seines MFHFB-Dynasty-Rangs (Kurve aus Matt-Sheet × historischem Backtest, Ränge 1–${Object.keys(TRADE_VALUE_TABLE).length}, danach 0)${selA.concat(selB).some(p => p.live) ? ' — bei „Live #“ zählt der Live-Rang (Form seit dem letzten Mischen)' : ''}. ${ageNote} Picks: Wert je Slot aus dem Backtest (was NBA-Picks dieser Position historisch wert wurden), ×0,9 je Jahr bis zum Draft. Ohne festen Slot zählt der Erwartungswert über die TTHQ-Lottery (Letzter wählt zuerst ein NBA-Team); für den nächsten Draft (${NEXT}) aus der aktuellen Tabelle hochgerechnet. Konsolidierung nach KTC: Die Seite mit dem besten Asset bekommt einen Star-Ausgleich — mehrere Mittelklasse-Assets ergeben keinen Star. Hintergrund: Projekt-Doc „trade-values-research“.</div>
       <div class="tr-nba-actions"><button type="button" class="seg-btn" data-copy>📋 Als Text kopieren</button><button type="button" class="seg-btn" data-reset>↺ Neuer Trade</button></div>
     </div>`;
   }

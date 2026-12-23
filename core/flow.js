@@ -20,6 +20,8 @@
 //  main: { id: [seiten] } für Karten, die fast jede Seite nebenbei lädt (Kader für die
 //  Besitzer-Kürzel): Linien nur zu den Seiten, auf denen sie die Hauptsache sind.
 //  next: [[Workflow oder Fahrplan, was dann neu ist, Prüfung?], …] füllt „Als Nächstes“.
+//  Fester Termin statt Fahrplan: plan: null und in next [null, Text, Prüfung], der Termin
+//  kommt dann aus next der Prüfung (Dynasty-Ränge: dreimal pro Saison).
 //
 //  Lämpchen, Zeiten und Fahrplan kommen vom Wächter (automation/waechter.js,
 //  Branch „status“). Ist eine Quelle nicht aktuell, färbt das alles mit, was daran hängt.
@@ -110,7 +112,8 @@ MFHFB.flow = (function () {
       const inherited = up && RANK[up.s] > 0 && RANK[up.s] >= RANK[o], blind = !(n.jobs || []).length && !(n.checks || []).length && n.from.every(x => memo[x].state === 'none'); // nichts Messbares davor (von Hand)
       // at: von wann die Daten sind. Weiß eine Prüfung es genauer als der letzte Lauf, zählt sie
       const F = facts(n), wait = F.map(f => f.next).filter(Boolean).sort().pop(), after = wait ? new Date(wait).getTime() : undefined;
-      const next = Math.min(...(n.plan ? [n.plan] : jobs(n).map(j => j.plan)).map(p => nextRun(p, after) || after || Infinity));
+      const plans = n.plan === null ? [] : n.plan ? [n.plan] : jobs(n).map(j => j.plan); // plan: null = nur der Termin aus der Prüfung zählt
+      const next = plans.length ? Math.min(...plans.map(p => nextRun(p, after) || after || Infinity)) : after || Infinity;
       return (memo[id] = { state: blind ? 'none' : inherited ? up.s : o, because: inherited ? memo[up.x].because || up.x : null, // die eigentliche Ursache, nicht nur die Karte davor
         at: oldest(F.map(f => f.at)) || oldest(jobs(n).map(j => j.ok)), next: Number.isFinite(next) ? next : null, note: F.map(f => f.text).filter(Boolean)[0] || '' });
     };
@@ -218,7 +221,9 @@ MFHFB.flow = (function () {
     chart.addEventListener('click', ev => { const b = ev.target.closest('[data-n]'); if (b) show(b.dataset.n); });
     panel.addEventListener('click', ev => { const g = ev.target.closest('[data-go]'); if (g) show(g.dataset.go); else if (ev.target.closest('.fl-x')) show(sel); });
     if (window.matchMedia('(hover: hover)').matches) {
-      chart.addEventListener('mouseover', ev => { const b = ev.target.closest('[data-n]'); if (b && !sel) mark(b.dataset.n); });
+      // Nur nebeneinander: Untereinander klappt mark() Karten weg, dann rutscht das Ziel unter dem Finger davon
+      // (schmales Fenster am PC, Handys, die sich als Mausgerät melden)
+      chart.addEventListener('mouseover', ev => { const b = ev.target.closest('[data-n]'); if (b && !sel && chart.classList.contains('wide')) mark(b.dataset.n); });
       chart.addEventListener('mouseleave', () => { if (!sel) mark(null); });
     }
     box.addEventListener('toggle', draw);

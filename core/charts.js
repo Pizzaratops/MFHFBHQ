@@ -86,17 +86,28 @@ MFHFB.charts = (function () {
   //  fx (optional): Effekte über den Linien, z. B. für große Sprünge
   //    [{ id, kind: 'rocket'|'chute'|'hot', i: Ziel-Spalte, from: Start-Spalte, badge, tip }]
   //    rocket = 🚀 mit Kondensstreifen, chute = 🪂 mit Abwärtsspur, hot = 🔥-Glut-Spur
-  function bump({ cols, rows, sel = [], width = 900, maxRank, label = 'Rangverlauf', fx = [] }) {
+  //  fit: feste Höhe mit Rang-Achse statt einer Zeile je Rang. Für einzelne Spieler aus langen Listen
+  //    (Rang 150 war sonst 4.500 Pixel hoch). Schmal stehen die Namen nicht im Bild, dafür chips() darüber.
+  function bump({ cols, rows, sel = [], width = 900, maxRank, label = 'Rangverlauf', fx = [], fit = false }) {
     const e = MFHFB.ui.esc;
     const n = maxRank || Math.max(1, ...rows.flatMap(r => r.ranks.filter(x => x != null)));
     const W = cols.length;
     const narrow = width < 640;
     const rowH = narrow ? 28 : 30;
-    const padL = narrow ? 34 : 232, padR = narrow ? 150 : 232, top = 30, bottom = 8;
-    const height = top + n * rowH + bottom;
+    const padL = fit ? 58 : narrow ? 34 : 232, padR = fit && narrow ? 26 : narrow ? 150 : 232, bottom = fit && narrow ? 36 : 8; // unten rechts liegt der Vollbild-Knopf
     const innerW = Math.max(40, width - padL - padR);
+    const two = fit && W > 1 && innerW / (W - 1) < 76 && cols.some(c => String(c).includes(' ')), top = two ? 44 : 30; // enge Spalten: Beschriftung zweizeilig
+    const seen = rows.flatMap(r => r.ranks.filter(v => v != null)), plot = narrow ? 260 : 320;
+    const air = Math.max(2, Math.round((Math.max(...seen) - Math.min(...seen)) * 0.07)), lo = Math.max(1, Math.min(...seen) - air), hi = Math.max(...seen) + air;
+    const height = top + (fit ? plot : n * rowH) + bottom;
     const x = i => (W === 1 ? padL + innerW / 2 : padL + (i * innerW) / (W - 1));
-    const y = r => top + (r - 1) * rowH + rowH / 2;
+    const y = fit ? r => top + ((r - lo) / (hi - lo)) * plot : r => top + (r - 1) * rowH + rowH / 2;
+    // Namen am rechten Rand auseinanderschieben, wenn zwei Spieler dicht beieinander enden
+    const push = {};
+    if (fit && !narrow) {
+      const ends = rows.map(r => { const i = r.ranks.map((v, k) => (v == null ? -1 : k)).filter(k => k >= 0).pop(); return i === W - 1 ? { id: r.id, y: y(r.ranks[i]) } : null; }).filter(Boolean).sort((a, b) => a.y - b.y);
+      ends.forEach((p, k) => { push[p.id] = k ? Math.max(p.y, push[ends[k - 1].id] + 17) : p.y; });
+    }
     const maxLen = narrow ? 13 : 21;
     const short = name => (name.length > maxLen ? name.slice(0, maxLen - 1).trimEnd() + '…' : name);
     const selIdx = id => sel.indexOf(id);
@@ -127,13 +138,16 @@ MFHFB.charts = (function () {
       const rk = r.ranks[i], k = selIdx(r.id);
       // Nur an den Rändern beschriften; Linien, die mittendrin enden, bekommen ein kurzes Label am Punkt
       const edge = side === 'l' ? i === 0 : i === W - 1;
-      if (!edge && side === 'l') return '';
+      if ((!edge && side === 'l') || (fit && (narrow || side === 'l'))) return '';
       const tx = edge ? (side === 'l' ? padL - 14 : x(W - 1) + 14) : x(i) + 9;
       const dot = k > -1 ? `<tspan class="bump-dot ${SEL[k]}">● </tspan>` : '';
       if (!edge) return `<text class="bump-label end${k > -1 ? ' on' : ''}" x="${f1(tx)}" y="${y(rk) + 4}" text-anchor="start" data-team="${e(r.id)}">${e(r.emoji || '')}${narrow ? '' : ' ' + e(short(r.name))}</text>`;
       if (side === 'l' && narrow) return `<text class="bump-label${k > -1 ? ' on' : ''}" x="${tx}" y="${y(rk) + 4}" text-anchor="end" data-team="${e(r.id)}">${rk}</text>`;
-      return `<text class="bump-label${k > -1 ? ' on' : ''}" x="${f1(tx)}" y="${y(rk) + 4}" text-anchor="${side === 'l' ? 'end' : 'start'}" data-team="${e(r.id)}">${side === 'l' ? `${rk}. ` : dot}${r.emoji ? e(r.emoji) + ' ' : ''}${e(short(r.name))}${side === 'l' && k > -1 ? ` <tspan class="bump-dot ${SEL[k]}">●</tspan>` : ''}</text>`;
+      return `<text class="bump-label${k > -1 ? ' on' : ''}" x="${f1(tx)}" y="${(push[r.id] || y(rk)) + 4}" text-anchor="${side === 'l' ? 'end' : 'start'}" data-team="${e(r.id)}">${side === 'l' ? `${rk}. ` : dot}${r.emoji ? e(r.emoji) + ' ' : ''}${e(short(r.name))}${side === 'l' && k > -1 ? ` <tspan class="bump-dot ${SEL[k]}">●</tspan>` : ''}</text>`;
     };
+    const step = [1, 2, 5, 10, 20, 25, 50, 100].find(s => (hi - lo) / s <= 6) || 200, ticks = [lo];
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) if (v - lo >= step / 2) ticks.push(v);
+    const axis = !fit ? '' : ticks.map(v => `<line class="lc-grid" x1="${padL - 16}" x2="${width - padR + 10}" y1="${f1(y(v))}" y2="${f1(y(v))}"/><text class="lc-tick" x="${padL - 22}" y="${f1(y(v) + 4)}" text-anchor="end">#${v}</text>`).join('');
     // ---------- Effekte (Raketen, Fallschirme, heißer Lauf) ----------
     const byId = {}; rows.forEach(r => { byId[r.id] = r; });
     const seg = (r, a, b) => path({ ranks: r.ranks.map((rk, i) => (i >= a && i <= b ? rk : null)) });
@@ -170,10 +184,13 @@ MFHFB.charts = (function () {
 
     const tight = W > 1 && innerW / (W - 1) < 38; // eng: Jahreszahlen kürzen (2019 → '19)
     const colLabel = (c, i) => (!tight ? c : /^\d{4}$/.test(c) ? "'" + c.slice(2) : i > 0 && /^W\d+$/.test(c) ? c.slice(1) : c); // eng: W1 2 3 …
+    // „Start 25/26“ in schmalen Spalten zweizeilig; wird es noch enger, nur jede zweite (dritte …) Spalte, die letzte immer
+    const every = fit && W > 1 ? Math.ceil((two ? 36 : 22) / (innerW / (W - 1))) : 1;
+    const head = (c, i) => { const t = String(c), at = t.indexOf(' '); return !two || at < 0 ? e(colLabel(c, i)) : `<tspan x="${f1(x(i))}" dy="-13">${e(t.slice(0, at))}</tspan><tspan x="${f1(x(i))}" dy="13">${e(t.slice(at + 1))}</tspan>`; };
     const grid = cols.map((c, i) => `<line class="bump-grid" x1="${x(i)}" x2="${x(i)}" y1="${top - 6}" y2="${height - bottom}"/>
-      <text class="bump-week" x="${x(i)}" y="${top - 12}" text-anchor="middle">${e(colLabel(c, i))}</text>`).join('');
+      ${(W - 1 - i) % every ? '' : `<text class="bump-week" x="${x(i)}" y="${top - 12}" text-anchor="middle">${head(c, i)}</text>`}`).join('');
     return `<svg class="bump" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${e(label)}">
-      ${grid}${lines}${fxSvg ? `<g class="bump-fx">${fxSvg}</g>` : ''}${rows.map(r => lbl(r, 'l')).join('')}${rows.map(r => lbl(r, 'r')).join('')}</svg>`;
+      ${axis}${grid}${lines}${fxSvg ? `<g class="bump-fx">${fxSvg}</g>` : ''}${rows.map(r => lbl(r, 'l')).join('')}${rows.map(r => lbl(r, 'r')).join('')}</svg>`;
   }
 
   // Hover-Tooltip + Hervorheben + Klick (onPick(id)) für ein gezeichnetes Bump-Chart.

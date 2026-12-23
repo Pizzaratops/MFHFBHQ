@@ -12,8 +12,10 @@ name: TTHQ Sync (Taco Tuesday)
 #   2b. sync-espn-matchups.js        -> season-matchups.js (Tabellenverlauf, seit 16.10.2026)
 #   3. build-team-analytics.js       -> team-analytics.js (braucht 1 + sportweite live-projections.js)
 #   (Live Projections + Projections-Dateien sind seit 15.10.2026 sportweit, s. nba-sync.yml)
+#   4. dynasty-ranks.js              -> rankings.js (NBA-Teams aktuell; dreimal pro Saison neu gemischt), dynasty-rolling.js,
+#                                       dynasty-state.json, zum Mischen auch hashtag.js (seit 23.12.2026)
 #   5. build-best-available-board.js -> best-available-board.js
-#   6. build-dynasty-live.js         -> dynasty-live.js (Saison-Form vs. Erwartung → Live-Rang im Trade Analyzer)
+#   6. build-dynasty-live.js         -> dynasty-live.js (Saison-Form seit dem Mischen → Live-Rang im Trade Analyzer)
 #   7. build-fantasy-power-score.js  -> fantasy-power-score.js (Kader × Saison-/Vorjahres-Stats)
 #
 # Keine Secrets nötig (ESPN öffentlich).
@@ -81,6 +83,13 @@ jobs:
         continue-on-error: true
         run: node scripts/build-team-analytics.js
 
+      # Seit 23.12.2026 (Wunsch Beyaz): Dynasty-Ränge dreimal pro Saison neu mischen, zu Beginn, zur Mitte und
+      # am Ende der Regular Season (montags vormittags, Termine rechnet das Script). Sonst nur NBA-Teams.
+      - name: Dynasty-Ränge (NBA-Teams, Mischen zu den drei Terminen)
+        id: dynranks
+        continue-on-error: true
+        run: node scripts/dynasty-ranks.js
+
       - name: Best Available Board
         id: bestavail
         continue-on-error: true
@@ -110,7 +119,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/
+          git add data/ ../../sports/nba/data/snapshots/   # Snapshot: einmal pro Saison (build-dynasty-live.js)
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -127,7 +136,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.weekstats.outcome == 'failure' || steps.draftres.outcome == 'failure' || steps.rosters.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.matchups.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.bestavail.outcome == 'failure' || steps.dynlive.outcome == 'failure' || steps.powerscore.outcome == 'failure'
+        if: steps.dynranks.outcome == 'failure' || steps.weekstats.outcome == 'failure' || steps.draftres.outcome == 'failure' || steps.rosters.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.matchups.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.bestavail.outcome == 'failure' || steps.dynlive.outcome == 'failure' || steps.powerscore.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden trotzdem gespeichert."
           exit 1

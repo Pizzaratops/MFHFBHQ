@@ -6,9 +6,11 @@
 //  Port von js/rankings-ui.js + js/dynasty-rolling-ui.js (nur TTHQ,
 //  applies keepers). Daten (je Liga):
 //  - DYNASTY_PLAYERS [rank, name, team, pos, dob]   (data/rankings.js)
-//  - DYNASTY_ROLLING [{date, label, ranks:{name:rank}}] Snapshots
+//    DYNASTY_META {date, label, next, lists:[[Name, Stand]]}: gemischt wird dreimal
+//    pro Saison (leagues/tthq/scripts/dynasty-ranks.js)
+//  - DYNASTY_ROLLING [{date, label, season, phase, ranks:{name:rank}}] Snapshots
 //  - DYNASTY_LIVE    [{name, baseRank, liveRank, delta, games, expRank, seasonRank}]
-//                    Saison-Form gegen Erwartung (nur signifikante Bewegungen,
+//                    Saison-Form seit dem letzten Mischen (nur signifikante Bewegungen,
 //                    s. leagues/tthq/scripts/build-dynasty-live.js); fließt im
 //                    Trade Analyzer/Finder in den Wert ein (Schalter „Live-Form“)
 //  - HASHTAG_RANKINGS [rank, name, team, pos] + MATT_RANKS {name: rank}
@@ -57,9 +59,7 @@
     return dlt > 0 ? ` <small class="up" title="Seit ${prev.label}: ${dlt} Plätze nach oben">▲${dlt}</small>` : ` <small class="down" title="Seit ${prev.label}: ${-dlt} Plätze nach unten">▼${-dlt}</small>`;
   }
 
-  const liveTip = lv => (lv.games != null
-    ? `${lv.delta > 0 ? 'Besser' : 'Schlechter'} als erwartet: Saison-Rang ${lv.seasonRank} statt erwartet ${lv.expRank} (${lv.games} Spiele) → Live-Rang ${lv.liveRank}. Zählt im Trade Analyzer, wenn „Live-Form“ an ist.`
-    : `Live-Rang ${lv.liveRank}`);
+  const liveTip = lv => `${lv.delta > 0 ? 'Besser' : 'Schlechter'} als ${lv.mixGames == null ? 'erwartet' : 'beim letzten Mischen'}: ${N().formText(lv)} → Live-Rang ${lv.liveRank}. Zählt im Trade Analyzer, wenn „Live-Form“ an ist.`;
 
   // OpenRAPM: laufende Saison ab 1.000 Possessions, sonst Vorsaison
   const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(1).replace('.', ',');
@@ -107,9 +107,9 @@
   function liveNote(d) {
     const M = d.DYNASTY_LIVE_META;
     if (!M) return '';
-    if (M.mode !== 'season') return '<p class="muted small">📈 Die Spalte „Live“ füllt sich ab Saisonstart: Wer nach mind. 8 Spielen deutlich besser oder schlechter spielt als erwartet, bekommt einen Live-Rang.</p>';
+    if (M.mode !== 'season') return '<p class="muted small dyn-note">📈 Die Spalte „Live“ füllt sich ab Saisonstart: Wer nach mind. 8 Spielen deutlich besser oder schlechter spielt als erwartet, bekommt einen Live-Rang.</p>';
     const n = (d.DYNASTY_LIVE || []).length;
-    return `<p class="muted small">📈 Live-Rang: Saison bis ${ctx_date(M.date)} gegen die Erwartung vor der Saison · ${n} Spieler mit deutlicher Abweichung · zählt im Trade Analyzer/Finder („Live-Form“).</p>`;
+    return `<p class="muted small dyn-note">📈 Live-Rang: Form bis ${ctx_date(M.date)} ${M.since ? `gegen den Stand beim Mischen am ${ctx_date(M.since)}` : 'gegen die Erwartung vor der Saison'} · ${n} Spieler mit deutlicher Abweichung · zählt im Trade Analyzer/Finder („Live-Form“).</p>`;
   }
   const ctx_date = s => (s ? s.split('-').reverse().join('.') : '');
 
@@ -120,7 +120,7 @@
     return `<details class="note rapm-note"><summary>📊 <b>Impact</b> und <b>Minuten-Pfeil</b> – was ist das?</summary>
       <p><b>Impact</b> ist <a href="https://openrapm.com/" target="_blank" rel="noopener">OpenRAPM</a> von Nathan Walker: Wie viele Punkte pro 100 Ballbesitze ein Team mit dem Spieler auf dem Feld besser (+) oder schlechter (−) ist als mit einem Durchschnittsspieler – bereinigt um Mit- und Gegenspieler. Er misst echten Basketball-Wert, <i>nicht</i> Fantasy-Stats. Angezeigt wird die laufende Saison ${yr(M.cur)}, sobald ein Spieler 1.000 Ballbesitze hat, sonst ${yr(M.prev)} (mit *). Antippen zeigt Offense/Defense.</p>
       <p><b>↑ / ↓ Minuten-Pfeil</b> (nur Spieler unter 24 MPG): Bankspieler mit starker Offensiv-Wirkung bekommen erfahrungsgemäß im Folgejahr mehr Minuten, schwache weniger – im Schnitt etwa ±1 MPG, unabhängig davon, wie gut ihre Fantasy-Stats schon sind. Für den Fantasy-Wert selbst bringt RAPM dagegen kaum etwas, deshalb ändert die Spalte <b>keine</b> Ränge. Der Pfeil ist eine Tendenz, keine Garantie (Backtest 2004–2024: 36 % der ↑-Spieler legten 3+ MPG zu, sonst 28–32 %).</p>
-      <p class="muted small">OpenRAPM-Stand ${ctx_date(M.built)} · täglich aktualisiert · Daten MIT-lizenziert (github.com/bbstats/openrapm).</p>
+      <p class="muted small dyn-note">OpenRAPM-Stand ${ctx_date(M.built)} · täglich aktualisiert · Daten MIT-lizenziert (github.com/bbstats/openrapm).</p>
     </details>`;
   }
 
@@ -134,14 +134,13 @@
       ${liveNote(d)}
       ${rapmNote(d)}
       <div class="table-wrap"><table class="table compact"><thead><tr><th class="num">MFHFB</th><th class="nba-sticky">Spieler</th><th>NBA</th><th>Pos</th><th class="num">Alter</th><th>Fantasy-Team</th>
-        <th class="num" title="Live-Rang: Saison-Form gegen die Erwartung vor der Saison (nur deutliche Abweichungen ab 8 Spielen; ändert die Rangliste nicht, zählt aber im Trade Analyzer)">Live</th><th class="num" title="OpenRAPM-Impact (Punkte pro 100 Possessions); ↑/↓ = Minuten-Tendenz für Spieler unter 24 MPG">Impact</th><th class="num">Matt</th><th class="num">#️⃣ Hashtag</th></tr></thead>
+        <th class="num" title="Live-Rang: Form seit dem letzten Mischen der Rangliste (nur deutliche Abweichungen ab 8 Spielen; ändert die Rangliste nicht, zählt aber im Trade Analyzer)">Live</th><th class="num" title="OpenRAPM-Impact (Punkte pro 100 Possessions); ↑/↓ = Minuten-Tendenz für Spieler unter 24 MPG">Impact</th><th class="num">Matt</th><th class="num">#️⃣ Hashtag</th></tr></thead>
         <tbody data-body>${listRows(ctx, st)}</tbody></table></div>`;
   }
 
   function historyChart(snaps, sel, width) {
     const rows = sel.map(n => ({ id: n, name: n, ranks: snaps.map(s => s.ranks[n] ?? null), tips: snaps.map(s => (s.ranks[n] == null ? '' : `${n} · ${s.label}: #${s.ranks[n]}`)) }));
-    const max = Math.max(10, ...rows.flatMap(r => r.ranks.filter(v => v != null)));
-    return MFHFB.charts.bump({ cols: snaps.map(s => s.label), rows, sel, width, maxRank: max, label: 'Dynasty-Rangverlauf' });
+    return MFHFB.charts.bump({ cols: snaps.map(s => s.label), rows, sel, width, fit: true, label: 'Dynasty-Rangverlauf' });
   }
 
   function historyView(ctx, st) {
@@ -157,9 +156,9 @@
     const mv = (x, cls) => `<li><button type="button" class="linklike" data-pickname="${e(x.n)}">${e(x.n)}</button> <span class="${cls}">${x.d > 0 ? '▲' : '▼'}${Math.abs(x.d)}</span> <small class="muted">→ #${last.ranks[x.n]}</small></li>`;
     return `<div class="dyn-movers"><div class="card"><h3>🚀 Aufsteiger seit ${e(first.label)}</h3><ol>${up.map(x => mv(x, 'up')).join('')}</ol></div>
         <div class="card"><h3>📉 Absteiger seit ${e(first.label)}</h3><ol>${down.map(x => mv(x, 'down')).join('')}</ol></div></div>
-      ${sel.length ? `<div class="card bump-card"><div class="bump-wrap" data-bump>${historyChart(snaps, sel, 900)}</div><div class="bump-tip" hidden></div></div>` : '<p class="muted small">Bis zu 3 Spieler in der Tabelle antippen, um ihren Verlauf zu sehen.</p>'}
+      ${sel.length ? `<div class="card bump-card"><div class="bump-names">${MFHFB.charts.chips(sel)}</div><div class="bump-wrap" data-bump>${historyChart(snaps, sel, 900)}</div><div class="bump-tip" hidden></div></div>` : '<p class="muted small dyn-note">Bis zu 3 Spieler in der Tabelle antippen, um ihren Verlauf zu sehen.</p>'}
       <div class="controls"><input type="search" class="search" placeholder="Spieler …" value="${e(st.q)}" data-q aria-label="Suchen">${sel.length ? '<button type="button" class="seg-btn mp-btn" data-clear>✕ Auswahl leeren</button>' : ''}</div>
-      <div class="table-wrap"><table class="table compact nba-rr"><thead><tr><th class="nba-sticky">Spieler</th>${snaps.map(s => `<th class="num">${e(s.label)}</th>`).join('')}<th class="num">Δ gesamt</th></tr></thead>
+      <div class="table-wrap"><table class="table compact nba-rr"><thead><tr><th class="nba-sticky">Spieler</th>${snaps.map(s => `<th class="num" title="Stand ${ctx_date(s.date)}">${e(s.label)}</th>`).join('')}<th class="num">Δ gesamt</th></tr></thead>
         <tbody>${names.slice(0, 300).map(n => { const k = sel.indexOf(n); const d0 = first.ranks[n], d1 = last.ranks[n]; const dd = d0 != null && d1 != null ? d0 - d1 : null; return `<tr class="clickable${k > -1 ? ' row-' + MFHFB.charts.SEL[k] : ''}" data-pickname="${e(n)}">
           <td class="nba-sticky strong">${k > -1 ? `<span class="dna-chip ${MFHFB.charts.SEL[k]}"><i></i></span>` : ''}${e(n)}</td>
           ${snaps.map(s => `<td class="num">${nba.rankBadge(s.ranks[n] ?? null)}</td>`).join('')}
@@ -171,13 +170,14 @@
     const q = st.q.toLowerCase().trim();
     const list = (d.HASHTAG_RANKINGS || []).filter(p => !q || [p[1], p[2], p[3]].some(x => String(x).toLowerCase().includes(q)));
     return `<div class="controls"><input type="search" class="search" placeholder="Spieler, Team, Position …" value="${e(st.q)}" data-q aria-label="Suchen"></div>
+      <p class="muted small dyn-note">Hashtag Basketball Dynasty Rankings (9-Cat)${(d.HASHTAG_META || {}).date ? ` · Stand ${ctx_date(d.HASHTAG_META.date)}` : ''} · mit Platzhaltern für künftige Picks</p>
       <div class="table-wrap"><table class="table compact"><thead><tr><th class="num">#</th><th>Spieler</th><th>Team</th><th>Pos</th><th>Fantasy-Team</th></tr></thead><tbody>
       ${list.map(p => { const o = owner(p[1]); return `<tr><td class="num">${nba.rankBadge(p[0])}</td><td class="strong">${e(p[1])}</td><td>${e(p[2])}</td><td class="muted">${e(p[3])}</td><td>${o ? `<a class="nba-tlink mp-tc" style="${nba.tcStyle(o)}" href="${ctx.href('teams', o.id)}"><span class="nba-tdot"></span>${e(o.name)}</a>` : '<span class="nba-tag fa">frei</span>'}</td></tr>`; }).join('')}
       </tbody></table></div>`;
   }
 
   // Matt-Lawson-Rangliste (MATT_RANKS {name: rank}); Team/Pos/Alter aus DYNASTY_PLAYERS
-  // (jeder Matt-Spieler steht durch blend-dynasty-with-external.js auch dort).
+  // (jeder Matt-Spieler steht seit dem Mischen auch dort).
   function mattView(ctx, st) {
     const d = ctx.data, e = ctx.ui.esc, nba = N(), I = indexes(ctx);
     const dp = new Map((d.DYNASTY_PLAYERS || []).map(p => [nba.key(p[1]), p]));
@@ -187,13 +187,21 @@
     if (!list.length) return ctx.ui.empty('Keine Matt-Rangliste', 'MATT_RANKS fehlt oder kein Treffer.', '📋');
     const diff = (a, b) => (a == null || b == null || a === b ? '' : ` <small class="${b < a ? 'up' : 'down'}">${b < a ? '▲' : '▼'}${Math.abs(a - b)}</small>`);
     return `<div class="controls"><input type="search" class="search" placeholder="Spieler, Team, Position …" value="${e(st.q)}" data-q aria-label="Suchen"></div>
-      <p class="muted small">Matt Lawson Dynasty Rankings (9-Cat, Tab „Categories“) · ${list.length} Spieler · ▲/▼ = MFHFB sieht den Spieler höher/tiefer als Matt</p>
+      <p class="muted small dyn-note">Matt Lawson Dynasty Rankings (9-Cat, Tab „Categories“)${(d.MATT_META || {}).date ? ` · Stand ${ctx_date(d.MATT_META.date)}` : ''} · ${list.length} Spieler · ▲/▼ = MFHFB sieht den Spieler höher/tiefer als Matt</p>
       <div class="table-wrap"><table class="table compact"><thead><tr><th class="num">Matt</th><th>Spieler</th><th>NBA</th><th>Pos</th><th class="num">Alter</th><th>Fantasy-Team</th><th class="num">MFHFB</th><th class="num">#️⃣ Hashtag</th></tr></thead><tbody>
       ${list.map(x => { const o = I.owner(x.n), p = x.p, k = nba.key(x.n); return `<tr><td class="num">${nba.rankBadge(x.r)}</td><td class="strong">${e(x.n)}</td>
         <td>${p ? `<a class="nba-team-link" href="${ctx.href('nbateams', nba.canonTeam(p[2]))}">${e(p[2])}</a>` : '—'}</td><td class="muted">${p ? e(p[3]) : ''}</td><td class="num">${p ? nba.age(p[4]) ?? '—' : '—'}</td>
         <td>${o ? `<a class="nba-tlink mp-tc" style="${nba.tcStyle(o)}" href="${ctx.href('teams', o.id)}"><span class="nba-tdot"></span>${e(o.name)}</a>` : '<span class="nba-tag fa">frei</span>'}</td>
         <td class="num">${nba.rankBadge(p ? p[0] : null)}${diff(x.r, p ? p[0] : null)}</td><td class="num">${nba.rankBadge(I.hash.get(k) ?? null)}</td></tr>`; }).join('')}
       </tbody></table></div>`;
+  }
+
+  // „gemischt am 29.10., wieder am 18.01.“ + woraus und warum so selten (Tooltip)
+  const dm = (s, ref = s) => (s.slice(0, 4) === ref.slice(0, 4) ? ctx_date(s).slice(0, 6) : ctx_date(s)); // Jahr nur, wenn es nicht das des Mischens ist
+  function mixLine(d, snaps) {
+    const e = MFHFB.ui.esc, M = d.DYNASTY_META;
+    if (!M) return snaps.length ? 'letztes Update ' + e(snaps[snaps.length - 1].label) : '';
+    return `gemischt am ${dm(M.date)}${M.next ? `, wieder am ${dm(M.next)}` : ''}<span class="explain"> · Durchschnitt aus ${M.lists.map(l => `${e(l[0])} (${dm(l[1], M.date)})`).join(', ').replace(/, ([^,]*)$/, ' und $1')}. Neu gemischt wird dreimal pro Saison: zu Beginn, zur Mitte und am Ende der Regular Season. Ältere Listen rücken vorher mit der Form seit ihrem Stand auf denselben Tag. Was zwischen zwei Terminen passiert, zeigt die Spalte „Live“. NBA-Teams sind immer aktuell.</span>`;
   }
 
   function render(ctx) {
@@ -205,7 +213,7 @@
     const tabs = `<div class="seg" role="tablist">${[['liste', '🏆 MFHFB-Rangliste'], ['verlauf', '📉 Verlauf'], ['matt', '📋 Matt'], ['hashtag', '#️⃣ Hashtag']].map(([k, l]) => `<a class="seg-btn${view === k ? ' active' : ''}" href="${ctx.href('dynrank', ...(k === 'liste' ? [] : [k]))}">${l}</a>`).join('')}</div>`;
     const snaps = snapsOf(data);
     return `<div class="page-head"><h1 class="page-title display">🏆 Dynasty Rankings</h1>
-        <div class="page-sub">${data.DYNASTY_PLAYERS.length} Spieler · ${snaps.length ? 'letztes Update ' + ui.esc(snaps[snaps.length - 1].label) : ''}<span class="explain"> · Vergleich mit Matt und Hashtag Basketball</span></div></div>
+        <div class="page-sub">${data.DYNASTY_PLAYERS.length} Spieler · ${mixLine(data, snaps)}</div></div>
       <div class="controls">${tabs}</div>
       ${view === 'verlauf' ? historyView(ctx, st) : view === 'hashtag' ? hashtagView(ctx, st) : view === 'matt' ? mattView(ctx, st) : rankingsView(ctx, st)}`;
   }

@@ -12,13 +12,14 @@
 //  ohne Schreiben. Seite liefert „Updated: <Datum>“ → steht im Dateikopf.
 //
 //  Usage: node leagues/tthq/scripts/sync-hashtag.js   (HASHTAG_HTML=datei = lokaler Test)
-//  Workflow: .github/workflows/tthq-hashtag.yml (wöchentlich + manuell)
+//  Workflow: .github/workflows/tthq-hashtag.yml (wöchentlich + manuell), dazu
+//  dynasty-ranks.js direkt vor jedem Mischen
 // ============================================================
 
 const fs = require('fs');
 const path = require('path');
 
-const OUT = path.join(__dirname, '..', 'data', 'hashtag.js');
+const OUT = path.join(process.env.DYN_DATA || path.join(__dirname, '..', 'data'), 'hashtag.js');
 const URL = 'https://hashtagbasketball.com/fantasy-basketball-dynasty-rankings';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
@@ -61,10 +62,11 @@ function parse(html) {
 //  HASHTAG_RANKINGS — Hashtag Basketball Dynasty Rankings (9-Cat)
 //  AUTO-GENERIERT von leagues/tthq/scripts/sync-hashtag.js
 //  Stand Hashtag: ${updated || 'unbekannt'} · ${rows.length} Einträge · geholt ${new Date().toISOString().slice(0, 10)}
-//  MATT_RANKS weiter unten: Matt Lawson, über blend-dynasty-with-external.js
+//  MATT_RANKS weiter unten: Matt Lawson, über import-dynasty-list.js
 // ============================================================
 `;
-  const block = 'const HASHTAG_RANKINGS = [\n' + rows.map(r => '  ' + JSON.stringify(r)).join(',\n') + '\n];';
+  const t = Date.parse(`${updated} UTC`), date = Number.isNaN(t) ? null : new Date(t).toISOString().slice(0, 10);
+  const block = `const HASHTAG_META = ${JSON.stringify({ date })};\n\nconst HASHTAG_RANKINGS = [\n` + rows.map(r => '  ' + JSON.stringify(r)).join(',\n') + '\n];';
   const rest = src.slice(b + 3);
   fs.writeFileSync(OUT, head + block + rest, 'utf8');
   console.log(`Geschrieben: ${rows.length} Hashtag-Einträge (Stand ${updated}).`);
