@@ -31,7 +31,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { cfbdGet: cfbd, quotaReset, mayFetch } = require('./lib/cfbd');
+const { cfbdGet: cfbd, budget, quotaReset, mayFetch } = require('./lib/cfbd');
 
 const OUT = path.join(__dirname, '..', 'data', 'college-recruiting.js');
 const API_KEY = (process.env.CFBD_API_KEY || '').trim();
@@ -67,11 +67,10 @@ async function main() {
   const done = new Set(cache && cache.meta && cache.meta.classes || []);
   const old = (cache && cache.meta) || {}, now = new Date(), want = [];
   for (let y = FIRST_CLASS; y <= cur + 1; y++) want.push(y);
-  const missing = want.some(y => !done.has(y)), paused = old.quotaUntil && now < new Date(old.quotaUntil);
-  if (paused || (!missing && !mayFetch(old, true, now))) {
-    console.log(paused ? `Kontingent der Quelle aufgebraucht, nächster Abruf ab ${old.quotaUntil}.` : `Recruiting schon geholt (${old.lastSync}), nächster Abruf dienstags.`);
-    return;
-  }
+  const missing = want.some(y => !done.has(y)), paused = !!old.quotaUntil && now < new Date(old.quotaUntil);
+  if (!paused && !missing && !mayFetch(old, true, now)) { console.log(`Recruiting schon geholt (${old.lastSync}), nächster Abruf dienstags.`); return; }
+  const need = 2 * want.filter(y => !done.has(y) || y >= cur - 1).length, { left, reset } = await budget(API_KEY);
+  if (left == null ? paused : left < need) { console.log(`Kontingent der Quelle aufgebraucht, Recruiting folgt ab ${reset || old.quotaUntil || quotaReset(null, now)}. Der alte Stand bleibt.`); return; }
   // Je Jahrgang entweder komplett neu oder komplett der alte Stand
   const byClass = {};
   if (cache) {
@@ -94,7 +93,7 @@ async function main() {
       byClass[y] = fresh; done.add(y); fetched++;
     } catch (e) {
       failed++;
-      if (e.quota) quotaUntil = quotaReset(now);
+      if (e.quota) quotaUntil = quotaReset(reset, now);
       console.log(`${y}: ${e.message}${byClass[y] ? ', der alte Stand bleibt' : ''}`);
     }
   }

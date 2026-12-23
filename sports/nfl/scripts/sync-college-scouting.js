@@ -75,7 +75,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const https = require('https');
-const { cfbdGet: cfbd, quotaReset, playing, mayFetch } = require('./lib/cfbd');
+const { cfbdGet: cfbd, budget, quotaReset, playing, mayFetch } = require('./lib/cfbd');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'college-scouting.js');
@@ -517,12 +517,13 @@ async function main() {
   const cache = REBUILD ? null : loadCache();
   const seasonsData = (cache && cache.seasons) ? { ...cache.seasons } : {};
   const old = (cache && cache.meta) || {}, now = new Date();
-  const fetchNow = REBUILD || mayFetch(old, !playing(now), now);
+  // Erst fragen, ob das Kontingent reicht, dann holen. Eine Pause endet, sobald wieder genug frei ist.
+  const need = 6 * (REBUILD ? ALL_YEARS.length : 1), paused = !!old.quotaUntil && now < new Date(old.quotaUntil), due = REBUILD || paused || mayFetch(old, !playing(now), now);
+  const { left, reset } = due ? await budget(API_KEY) : {}, fetchNow = due && (left == null ? !paused : left >= need);
   let lastSync = old.lastSync || null, quotaUntil = null;
-  if (!fetchNow) {
-    quotaUntil = old.quotaUntil && now < new Date(old.quotaUntil) ? old.quotaUntil : null;
-    console.log(quotaUntil ? `Kontingent der Quelle aufgebraucht, nächster Abruf ab ${quotaUntil}. Stand der Zahlen: ${lastSync}.` : `Zahlen schon geholt (${lastSync}), kein neuer Abruf.`);
-  }
+  if (REBUILD && !fetchNow) throw new Error(`Der Neuaufbau braucht ${need} Abrufe, frei sind nur ${left}.`);
+  if (due && !fetchNow) { quotaUntil = reset || (paused ? old.quotaUntil : quotaReset(null, now)); console.log(`Kontingent der Quelle aufgebraucht, nächster Abruf ab ${quotaUntil}. Stand der Zahlen: ${lastSync}.`); }
+  if (!due) console.log(`Zahlen schon geholt (${lastSync}), kein neuer Abruf.`);
 
   for (const year of ALL_YEARS) {
     const isCurrent = year === CURRENT;
@@ -530,8 +531,11 @@ async function main() {
       console.log(`${year}: aus Cache uebernommen (${seasonsData[year].WR.length} WR, ${seasonsData[year].TE.length} TE, ${seasonsData[year].RB.length} RB, ${(seasonsData[year].QB || []).length} QB).`);
       continue;
     }
-    if (isCurrent && !fetchNow) continue;
+    if (!fetchNow && (isCurrent || quotaUntil)) continue;
     process.stdout.write(`${year}: lade 6 Endpunkte ... `);
+    // Usage, PPA und Größe dürfen bei alten Jahrgängen fehlen. In der laufenden Saison gilt: alles oder nichts,
+    // sonst stünden bis zum nächsten Abruf alle Spieler ohne PPA da (Draft Range, Comps).
+    const soft = e => { if (e.quota || isCurrent) throw e; return []; };
     try {
       // Sequenziell statt Promise.all (siehe Kommentar bei cfbdGet oben --
       // CFBD limitiert gleichzeitige Requests pro Endpunkt).
@@ -541,23 +545,24 @@ async function main() {
       await sleep(400);
       const receivingRaw = await cfbdGet(`/stats/player/season?year=${year}&category=receiving`);
       await sleep(400);
-      const usageRaw = await cfbdGet(`/player/usage?year=${year}`).catch(() => []);
+      const usageRaw = await cfbdGet(`/player/usage?year=${year}`).catch(soft);
       await sleep(400);
-      const ppaRaw = await cfbdGet(`/ppa/players/season?year=${year}`).catch(() => []);
+      const ppaRaw = await cfbdGet(`/ppa/players/season?year=${year}`).catch(soft);
       await sleep(400);
       // roster: Groesse/Gewicht -- nur fuer das spaetere NFL Profile Comp
       // gebraucht, deshalb weich fehlschlagend (leeres Array statt Abbruch,
       // falls CFBD hier mal einen Ausfall hat -- Production Comp bleibt
       // davon unberuehrt).
-      const rosterRaw = await cfbdGet(`/roster?year=${year}`).catch(() => []);
+      const rosterRaw = await cfbdGet(`/roster?year=${year}`).catch(soft);
       const built = buildYearRecords(year, passingRaw, rushingRaw, receivingRaw, usageRaw, ppaRaw, rosterRaw);
       seasonsData[year] = built;
       if (isCurrent) lastSync = new Date().toISOString();
       console.log(`${built.WR.length} WR, ${built.TE.length} TE, ${built.RB.length} RB, ${built.QB.length} QB.`);
     } catch (e) {
       console.log(`FEHLER: ${e.message} -- Jahr uebersprungen (${seasonsData[year] ? 'alter Cache-Stand bleibt' : 'komplett fehlend'}).`);
-      if (e.quota) { quotaUntil = quotaReset(now); console.log(`::warning title=College-Zahlen::Monatskontingent aufgebraucht, nächster Abruf ab ${quotaUntil}. Der Stand vom ${lastSync} bleibt.`); if (REBUILD) throw e; break; }
-      if (isCurrent) currentError = e.message;
+      if (e.quota) { quotaUntil = quotaReset(reset, now); console.log(`::warning title=College-Zahlen::Monatskontingent aufgebraucht, nächster Abruf ab ${quotaUntil}. Der Stand vom ${lastSync} bleibt.`); if (REBUILD) throw e; break; }
+      if (REBUILD && isCurrent) throw e; // sonst fiele die laufende Saison ganz aus der Datei
+      if (isCurrent) currentError = e;
     }
   }
 
@@ -630,10 +635,13 @@ const COLLEGE_SCOUTING = ${JSON.stringify(output, null, 2)};
   const before = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
   if (before === body) console.log('\nKeine Aenderungen.');
   else { fs.writeFileSync(OUT, body, 'utf8'); console.log(`\n✅ ${OUT} geschrieben (${Math.round(body.length / 1024)} KB).`); }
-  // Laufende Saison nicht geholt: alter Stand bleibt, aber der Schritt gilt als gescheitert.
-  // Sonst fällt es niemandem auf (so passiert im November 2026, ungültiger API-Key).
-  // Nur solange gespielt wird: Davor und danach gibt es keine neuen Zahlen.
-  if (currentError && playing(now)) throw new Error(`Laufende Saison nicht geholt (${currentError}).`);
+  // Laufende Saison nicht geholt: Der alte Stand bleibt, der nächste Lauf versucht es wieder, und nach zwei
+  // Tagen meldet sich der Wächter (nfl-college). Rot wird der Lauf nur bei einem ungültigen API-Key, den kann
+  // allein Beyaz erneuern (so passiert im November 2026, damals fiel es niemandem auf).
+  if (currentError && playing(now)) {
+    if ([401, 403].includes(currentError.status)) throw new Error(`Laufende Saison nicht geholt, der API-Key wird abgelehnt (${currentError.message}).`);
+    console.log(`::warning title=College-Zahlen::Laufende Saison nicht geholt (${currentError.message}). Der Stand vom ${lastSync} bleibt, der nächste Lauf versucht es wieder.`);
+  }
 }
 
 if (require.main === module) {
