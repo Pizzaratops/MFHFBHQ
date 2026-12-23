@@ -1,4 +1,6 @@
-# Ball-Mon
+# Ball-Mon (erste Fassung, v29.1)
+
+Weiterentwickelt wird [Ball-Mon 2.0](../ballmon2/). Die Sprite-Skripte in `kitbash/` gelten für beide Fassungen.
 
 Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eigen). Monster spielen Football statt zu kämpfen.
 

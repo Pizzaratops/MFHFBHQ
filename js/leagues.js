@@ -432,4 +432,15 @@ const HUB_TOOLS = [
     accent: '#f28a1a',
     accent2: '#24326e',
   },
+  {
+    // Ball-Mon 2.0: neues Kampfsystem, Football wächst mit jeder Stadt, Prolog bis Palus (seit 23.12.2026), Ordner ballmon2/, eigener Spielstand
+    key: 'ballmon2',
+    name: 'Ball-Mon 2.0',
+    short: 'Football wächst mit jeder Stadt',
+    emoji: '🦎',
+    href: 'ballmon2/',
+    chips: ['Acht Siegel', 'Neue Kämpfe', 'Ball-Dex'],
+    accent: '#3fae6a',
+    accent2: '#24326e',
+  },
 ];
