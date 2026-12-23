@@ -384,81 +384,67 @@
     out.innerHTML = `<p class="muted">Rechne ${N} Spiele …</p>`; setTimeout(step, 30);
   }
 
-  // ---------- Quiz ----------
-  const QUIZ = [
-    { q: '1st & 10. Die Defense zieht einen Safety nach vorne: 8 in der Box, nur einer tief. Was callst du?', look: ['iz', 'box'], st: [1, 10], side: 'off',
-      opts: ['Inside Zone', 'Play-Action', 'Iso mit Fullback'], a: 1, play: ['iz', 'pa', 'iso'],
-      why: 'Acht Mann gegen sechs Blocker: Ein Lauf wird schwer. Aber hinten steht nur ein Safety. Play-Action lässt die Box auf den Lauf reinfallen und wirft dahinter. Genau deshalb konnten die Packers gegen Bagent (kein tiefer Ball) so spielen und Detroit gegen Caleb Williams nicht.' },
-    { q: '3rd & 8. Linebacker und Nickelback stehen direkt an der Line: Die Defense will blitzen. Was callst du?', look: ['quick', 'blitz'], st: [3, 8], side: 'off',
-      opts: ['Deep Pass', 'Screen', 'Power'], a: 1, play: ['deep', 'screen', 'power'],
-      why: 'Sechs Rusher heißt: Der QB hat keine Zeit für lange Routen. Ein Screen lässt die Blitzer durch und wirft den Ball genau dorthin, wo sie fehlen. Ein kurzer Pass zur Hot Route wäre auch richtig.' },
-    { q: '2nd & 10. Zwei Safeties stehen tief (Cover 2). Welcher Pass hat die besten Chancen?', look: ['mid', 'c2'], st: [2, 10], side: 'off',
-      opts: ['Go (ganz tief)', 'Dig (12 Yards, dann quer)', 'Hitch (5 Yards)'], a: 1, play: ['deep', 'mid', 'quick'],
-      why: 'Die Tiefe ist durch zwei Safeties zu, kurz außen lauern die Cornerbacks. Die Lücke der Cover 2 liegt zwischen Linebackern und Safeties, genau dort landet der Dig.' },
-    { q: 'Du bist die Defense. 3rd & 1, die Offense kommt mit Fullback in der I-Formation. Was callst du?', look: ['iso', 'c2'], st: [3, 1], side: 'def',
-      opts: ['Cover 2', '8 in der Box', 'Prevent: alle tief'], a: 1, play: ['c2', 'box'],
-      why: 'Fullback, kurze Distanz: Fast sicher kommt ein Lauf. Mehr Verteidiger als Blocker in der Box ist die Antwort.' },
-    { q: 'Du bist die Defense. 3rd & 12. Was ist das Wichtigste?', look: ['mid', 'c2'], st: [3, 12], side: 'def',
-      opts: ['Alles nach vorne, Run stoppen', 'Den Ball vor sich halten und vor der First-Down-Linie tackeln', 'Jeden Spieler blitzen'], a: 1,
-      why: 'Bei Third-and-long reicht der Defense ein Tackle vor der gelben Linie. Zone Coverage mit Safeties tief verhindert den großen Gewinn. Danach muss die Offense punten.' },
-    { q: 'Wer darf keinen Vorwärtspass fangen?', opts: ['Der Tight End', 'Der Center', 'Der Halfback'], a: 1,
-      why: 'Die fünf Offensive Linemen sind keine erlaubten Passempfänger. TE, HB, FB und WR dürfen fangen.' },
-    { q: 'Was heißt „11 Personnel“?', opts: ['1 Running Back, 1 Tight End, also 3 Wide Receiver', '11 Spieler auf dem Feld', '1 Wide Receiver und 1 Tight End'], a: 0,
-      why: 'Erste Ziffer = Running Backs, zweite = Tight Ends. Der Rest der fünf Ballträger-Positionen sind Wide Receiver.' },
-    { q: 'Was passiert nach einem Incomplete-Pass?', opts: ['Der Ball liegt da, wo er auf den Boden fiel', 'Der Ball geht zurück an die alte Stelle, ein Down ist verbraucht', 'Die Defense bekommt den Ball'], a: 1,
-      why: 'Kein Raumgewinn, aber ein Versuch weniger. Außerdem stoppt die Uhr.' },
-    { q: 'Ein Guard verlässt seinen Platz, läuft hinter der Line zur anderen Seite und blockt dort vorneweg. Wie heißt das?', opts: ['Pull (typisch für Power)', 'Blitz', 'Screen'], a: 0,
-      why: 'Beim Power-Lauf „pullt“ der Guard und steht an der Lücke als Extra-Blocker.' },
-    { q: 'Bears @ Lions (Thanksgiving 2026): Warum ist Detroits Plan „erst eng decken, dann Druck“ gegen Caleb Williams riskant?', opts: ['Williams kann nicht tief werfen', 'Hutchinson fehlt als Finisher, und Williams verlängert Spielzüge wie kaum ein anderer', 'Detroit hat keine Cornerbacks'], a: 1,
-      why: 'Die Coverage nimmt die ersten Optionen weg, der Druck soll spät kommen. Ohne Hutchinson (und vielleicht ohne Wonnum) fehlt der Spieler, der den QB am Ende erreicht. Williams hält den Ball im Schnitt 3,27 Sekunden.' },
-    { q: 'Bears @ Lions (Thanksgiving 2026): Was ermöglicht Jeffery Simmons der Bears-Defense?', opts: ['Mehr Blitzes', 'Druck schon mit vier Rushern, sieben bleiben in der Deckung', 'Er deckt den Slot'], a: 1,
-      why: 'In seinen ersten zwei Spielen kamen 5 von 7 Sacks mit vier oder weniger Rushern. Die Blitz-Rate fiel von 38 % auf 19 %.' },
-    { q: 'Bears @ Lions (Thanksgiving 2026): Wie will Detroit die beste Third-Down-Defense der Liga umgehen?', opts: ['Viele tiefe Pässe auf Third Down', 'Mit Gibbs auf First und Second Down Raum gewinnen, damit es kein Third-and-long gibt', 'Immer auf Fourth Down ausspielen'], a: 1,
-      why: 'Gegner verwandeln gegen die Bears nur 22,8 % der Third Downs. Läuft Gibbs auf Early Downs für 4 bis 6 Yards, kann Goff aus Play-Action werfen statt in Third-and-long.' },
-  ];
+  // ---------- Quiz (die Fragen baut quiz.js) ----------
+  const QZ = window.FDQUIZ, QKEY = 'mfhfb:fd-quiz', RING = '#ffd84d'; // QKEY: Bestwerte je Übung, nur auf diesem Gerät
+  const QMODE = { cover: 'cover', call: 'call', defense: 'call', form: 'form', route: 'form', nfl: 'nfl' }; // zu welcher Übung gehört die Frage?
   let Q = null;
-  function startQuiz() {
-    const order = QUIZ.map((_, i) => i).sort(() => rnd() - 0.5);
-    Q = { order, i: 0, right: 0, answered: false };
+  const quizBest = v => { try { const b = JSON.parse(localStorage.getItem(QKEY) || '{}'), old = b[Q.mode] || 0; if (v > old) { b[Q.mode] = v; localStorage.setItem(QKEY, JSON.stringify(b)); } return old; } catch (e) { return 0; } };
+  function startQuiz(mode) {
+    if (Q) cancelAnimationFrame(Q.raf);
+    mode = mode || (Q ? Q.mode : 'mix');
+    Q = { mode, list: QZ.round(mode, rnd, NFL), i: 0, right: 0, miss: {}, answered: false };
     renderQuiz();
   }
-  const quizCtx = q => ({ yl: 25, toGo: q.st[1], offTeam: TEAMS.CHI, defTeam: TEAMS.DET });
+  const quizCtx = q => ({ yl: 25, toGo: q.st ? q.st[1] : 10, offTeam: TEAMS.CHI, defTeam: TEAMS.DET });
+  // Bild zur Frage; nach der Antwort mit Ringen um die Figuren, auf die es ankommt
+  function quizPic(q, done) {
+    const sim = staticSim(q.look[0], q.look[1], q.seed), ctx = quizCtx(q), P = sim.frames[0].P;
+    if (q.route) { const s = buildSim(q.look[0], q.look[1], { type: 'inc' }, 25, { seed: q.seed }); sim.routes = s.routes.filter(r => r.id === q.route).map(r => Object.assign({}, r, done ? {} : { name: '' })); sim.tRoutes = s.tRoutes; }
+    if (done || q.route) { ctx.rings = {}; (q.rings || []).forEach(id => { if (P[id]) ctx.rings[id] = RING; }); }
+    Q.tv.draw(sim, 0, ctx);
+  }
   function renderQuiz() {
     cancelAnimationFrame(Q.raf); // laufenden Spielzug der letzten Frage anhalten
-    const box = $('#quiz');
-    if (Q.i >= Q.order.length) {
-      box.innerHTML = `<div class="q-card"><h3>Fertig: ${Q.right} von ${Q.order.length} richtig ${Q.right >= 10 ? '🏆' : Q.right >= 7 ? '👍' : '📚'}</h3>
-        <div class="g-row"><button class="fd-btn fd-play" data-q="restart">Nochmal</button><a class="fd-btn" href="index.html">Im Lernbereich nachlesen</a></div></div>`;
+    const box = $('#quiz'), n = Q.list.length;
+    const modes = `<div class="fd-seg q-modes" role="group" aria-label="Was willst du üben?">${Object.keys(QZ.MODES).map(m => `<button type="button" data-qmode="${m}" class="${m === Q.mode ? 'on' : ''}" aria-pressed="${m === Q.mode}">${QZ.MODES[m].name}</button>`).join('')}</div>`;
+    if (Q.i >= n) {
+      const old = quizBest(Q.right), weak = Object.keys(Q.miss).sort((a, b) => Q.miss[b] - Q.miss[a]), go = weak.map(k => QMODE[k]).find(m => m && m !== Q.mode);
+      box.innerHTML = `${modes}<div class="q-card"><h3>Fertig: ${Q.right} von ${n} richtig ${Q.right >= n * 0.8 ? '🏆' : Q.right >= n * 0.55 ? '👍' : '📚'}</h3>
+        <p>${Q.right > old ? (old ? `Neuer Bestwert! Bisher waren es ${old}.` : 'Dein erster Bestwert.') : `Dein Bestwert: ${old} von ${n}.`}</p>
+        ${weak.length ? `<p>Daneben lagst du bei: ${weak.map(k => `${QZ.NAMES[k]}${Q.miss[k] > 1 ? ` (${Q.miss[k]}-mal)` : ''}`).join(', ')}.</p>` : ''}
+        <div class="g-row"><button class="fd-btn fd-play" data-q="restart">Neue Runde</button>${go ? `<button class="fd-btn" data-qmode="${go}">${QZ.MODES[go].name} üben</button>` : ''}<a class="fd-btn" href="index.html">Im Lernbereich nachlesen</a></div></div>`;
       return;
     }
-    const q = QUIZ[Q.order[Q.i]];
-    box.innerHTML = `<div class="q-card">
-      <div class="q-top"><span>Frage ${Q.i + 1}/${Q.order.length}</span><span>${Q.right} richtig</span></div>
+    const q = Q.list[Q.i];
+    box.innerHTML = `${modes}<div class="q-card${q.look ? ' pic' : ''}">
+      <div class="q-top"><span>Frage ${Q.i + 1}/${n}</span><span>${Q.right} richtig</span></div>
       ${q.look ? '<canvas id="qCanvas" class="q-canvas"></canvas>' : ''}
       <h3>${esc(q.q)}</h3>
       <div class="q-opts">${q.opts.map((o, i) => `<button class="q-opt" data-a="${i}">${esc(o)}</button>`).join('')}</div>
       <div id="qAfter"></div></div>`;
-    if (q.look) { Q.seed = Math.floor(rnd() * 1e9); TopView($('#qCanvas')).draw(staticSim(q.look[0], q.look[1], Q.seed), 0, quizCtx(q)); }
+    Q.tv = null; if (Q.i) { const y = box.getBoundingClientRect().top; if (y < 0) scrollTo({ top: scrollY + y - 8 }); } // nächste Frage: wieder von oben
+    if (q.look) { Q.tv = TopView($('#qCanvas')); quizPic(q, false); }
   }
   function answer(i) {
     if (Q.answered) return;
     Q.answered = true;
-    const q = QUIZ[Q.order[Q.i]];
-    const ok = i === q.a;
-    if (ok) Q.right++;
+    const q = Q.list[Q.i], ok = i === q.a;
+    if (ok) Q.right++; else Q.miss[q.kind] = (Q.miss[q.kind] || 0) + 1;
     if (window.FDAUDIO) FDAUDIO.start();
     AU(ok ? 'right' : 'wrong');
     document.querySelectorAll('.q-opt').forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === q.a); b.classList.toggle('wrong', k === i && !ok); });
-    const canTry = q.play && q.play[i];
-    $('#qAfter').innerHTML = `<p class="q-res ${ok ? 'ok' : 'no'}">${ok ? 'Richtig!' : 'Nicht ganz.'}</p><p>${esc(q.why)}</p>
-      <div class="g-row">${canTry ? `<button class="fd-btn" data-q="try" data-k="${i}">▶ Deinen Call im Spiel ausprobieren</button>` : ''}<button class="fd-btn fd-play" data-q="next">Weiter →</button></div>`;
+    if (q.look) quizPic(q, true);
+    $('#qAfter').innerHTML = `<p class="q-res ${ok ? 'ok' : 'no'}">${ok ? 'Richtig!' : 'Nicht ganz.'}</p><p>${q.whys[i]}</p>
+      <div class="g-row">${q.play ? `<button class="fd-btn" data-q="try" data-k="${i}">▶ Deinen Call ausprobieren</button>` : ''}<button class="fd-btn fd-play" data-q="next">${Q.i + 1 < Q.list.length ? 'Weiter →' : 'Zum Ergebnis →'}</button></div>`;
     $('.q-top span:last-child').textContent = `${Q.right} richtig`;
+    // Handy: Das Bild klebt oben (fd.css), darunter rücken Antwort und Begründung ins Bild
+    const e = $('#qAfter'); if (e.getBoundingClientRect().bottom > innerHeight - 8) e.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function tryCall(i) {
-    const q = QUIZ[Q.order[Q.i]], ctx = quizCtx(q), st = { offTeam: 'CHI', defTeam: 'DET', yl: 25, down: q.st[0], toGo: q.st[1] };
+    const q = Q.list[Q.i], ctx = quizCtx(q), st = { offTeam: 'CHI', defTeam: 'DET', yl: 25, down: q.st[0], toGo: q.st[1] };
     const o = q.side === 'off' ? q.play[i] : q.look[0], d = q.side === 'off' ? q.look[1] : q.play[i];
-    const r = resolve(o, d, st, readOptions(o, d, Q.seed)), sim = buildSim(o, d, r.dec, 25, Object.assign({ seed: Q.seed }, !r.pick ? {} : r.ro.kind === 'run' ? { lane: r.pick.x } : { target: r.pick.id }));
-    const tv = TopView($('#qCanvas')); let fi = 0, last = 0, acc = 0; AU('snap');
+    const r = resolve(o, d, st, readOptions(o, d, q.seed)), sim = buildSim(o, d, r.dec, 25, Object.assign({ seed: q.seed }, !r.pick ? {} : r.ro.kind === 'run' ? { lane: r.pick.x } : { target: r.pick.id }));
+    const tv = Q.tv; let fi = 0, last = 0, acc = 0; AU('snap');
     const step = ts => {
       if (!last) last = ts; acc += Math.min((ts - last) / 1000, 0.25); last = ts;
       while (acc >= sim.dt && fi < sim.frames.length - 1) { fi++; acc -= sim.dt; }
@@ -499,16 +485,17 @@
     else if (t.dataset.a != null && t.classList.contains('q-opt')) answer(+t.dataset.a);
     else if (t.dataset.q === 'next') { Q.i++; Q.answered = false; renderQuiz(); }
     else if (t.dataset.q === 'restart') startQuiz();
+    else if (t.dataset.qmode) { AU('click'); startQuiz(t.dataset.qmode); }
     else if (t.dataset.q === 'try') { t.disabled = true; tryCall(+t.dataset.k); }
   });
 
   function route() {
     const h = location.hash.replace(/^#\/?/, '') || 'spiel';
-    const quiz = h === 'quiz';
+    const [page, mode] = h.split('/'), quiz = page === 'quiz'; // #/quiz/cover öffnet direkt eine Übung
     document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === (quiz ? 'quiz' : 'spiel')));
     $('#spielArea').hidden = quiz; $('#quiz').hidden = !quiz;
     if (quiz) V.cancel(); // laufendes Spiel bleibt stehen, wo es ist
-    if (quiz && !Q) startQuiz();
+    if (quiz && (!Q || (QZ.MODES[mode] && mode !== Q.mode))) startQuiz(QZ.MODES[mode] ? mode : 'mix');
     if (!quiz) V.redraw(); // war das Feld ausgeblendet, stimmt jetzt erst seine Größe
   }
 

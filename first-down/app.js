@@ -613,6 +613,8 @@
     document.querySelectorAll('[data-side-btn]').forEach(b => b.classList.toggle('on', b.dataset.sideBtn === n.side));
     $('#crumbs').innerHTML = crumbs(id).map((c, i, a) => i === a.length - 1
       ? `<span class="on">${esc(shortTitle(c))}</span>` : `<a href="#/${c}">${esc(shortTitle(c))}</a>`).join('<i>›</i>');
+    // Passende Übung im Quiz (spiel.html#/quiz/…)
+    const drill = n.forms ? ['form', 'Formationen und Routen'] : n.cover || n.table === 'cover' || id === 'd-disguise' ? ['cover', 'Coverages erkennen'] : n.play || n.matrix || id === 'o-concepts' ? ['call', 'der richtige Call'] : null;
     const seeLab = n.side === 'off' ? '🛡️ Was sieht die Defense dabei?' : '🏈 Was macht die Offense dagegen?';
     $('#card').innerHTML = `
       <div class="fd-kicker">${esc(n.kicker || '')}</div>
@@ -632,6 +634,7 @@
         <a class="fd-choice${c.ghost ? ' ghost' : ''}${parent[c.to] === id ? ' fwd' : ''}${picOf(c, id) ? ' pic' : ''}" href="#/${c.to}">${picOf(c, id)}<b>${esc(c.label)}</b><span>${esc(c.sub || '')}</span></a>`).join('')}
       </div>
       ${n.see ? `<a class="fd-see" href="#/${n.see}">${seeLab}</a>` : ''}
+      ${drill ? `<a class="fd-see" href="spiel.html#/quiz/${drill[0]}">❔ Üben: ${drill[1]}</a>` : ''}
       ${id === 'o-start' || id === 'd-start' ? '<div><a class="fd-cta" href="karriere.html">🏆 Karriere starten</a><a class="fd-cta" href="spiel.html#/spiel">🎮 NFL-Woche</a><a class="fd-cta" href="spiel.html#/quiz">❔ Quiz</a></div>' : ''}`;
     const bar = barOf(n), vs = $('#vs');
     vs.hidden = !bar; vs.innerHTML = bar ? barHTML(bar) : '';

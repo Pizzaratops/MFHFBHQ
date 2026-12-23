@@ -19,12 +19,13 @@
 //  11. Blick des QB (FDJOBS.eyes): Texte ohne Lücken, die Blicke folgen lückenlos aufeinander und enden beim Ziel
 //  12. Rat an die Defense: Wo fast sicher ein Pass kommt, steht „8 in der Box“ nie an erster Stelle; gegen reine Runs immer
 //  13. Tendencies (FDMODEL.adaptD/adaptO): Wer dasselbe callt, wird laut Modell schlechter, der Konter aus dem Hinweis besser
+//  14. Quiz (quiz.js): Fragen vollständig, die richtige Antwort ist laut Modell gut, die falschen sind es nicht
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DIR = path.join(__dirname, '../../../first-down');
 const names = ['FD_NODES', 'FD_OFF', 'FD_GLOSSARY', 'FD_PLAYBOOK', 'FD_FIT', 'FD_COVER', 'FD_AIM', 'FD_SHOW', 'FD_KEY', 'FD_KEYBEST'];
-const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
+const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js', 'quiz.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
 const win = {}, ctx = vm.createContext({ window: win, document: { createElement: () => ({}) }, console, setTimeout: () => 0 });
 vm.runInContext(code, ctx, { filename: 'first-down' });
 const { FDSIM: S, FDMODEL: M, FDJOBS: J, X } = win, plays = Object.keys(S.OPLAYS), defs = Object.keys(S.DCALLS), st = { down: 1, toGo: 10 };
@@ -160,6 +161,22 @@ Array.from(new Set(plays.map(o => S.formOf(o)))).forEach(f => [{ down: 1, toGo: 
   test('Man', M.adaptO(['man', 'press', 'man', 'man'], WO), 'man', WO, vO, ['man'], null, -1);
   [['iz', 'quick', 'pa', 'mid', 'power'], ['iz', 'quick', 'iz']].forEach(h => { const A = M.adaptD(h, WD); if (A) err(`Tendencies: ${h.join(', ')} ist gemischt oder zu kurz, trotzdem Reaktion ${A.key}`); });
   [['c3', 'box', 'c2', 'blitz', 'man'], ['c3', 'c3', 'c3', 'c3']].forEach(h => { const A = M.adaptO(h, WO); if (A) err(`Tendencies: ${h.join(', ')}, trotzdem Reaktion ${A.key}`); });
+}
+// 14. Quiz: 60 Runden je Übung mit festem Zufall
+{
+  let s = 4711; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, Q = win.FDQUIZ, file = path.join(DIR, 'data/nfl-week.js');
+  let nfl = null; try { nfl = vm.runInNewContext(fs.readFileSync(file, 'utf8') + '\n;FD_NFL'); } catch (e) { err('Quiz: data/nfl-week.js nicht lesbar'); }
+  Object.keys(Q.MODES).forEach(m => { for (let k = 0; k < 60; k++) { const L = Q.round(m, rnd, nfl); if (L.length !== 12) err(`Quiz ${m}: ${L.length} Fragen`); L.forEach(q => {
+    const t = `Quiz ${q.kind} „${q.q}“ (${q.opts.join(' / ')})`, all = [q.q].concat(q.opts, q.whys).join(' ');
+    if (/undefined|NaN|null|Infinity/.test(all)) err(`${t}: Lücke im Text`);
+    if (q.opts.length !== 3 || new Set(q.opts).size !== 3 || !q.opts[q.a] || q.whys.length !== 3 || q.whys.some(w => !w)) err(`${t}: Antworten oder Begründungen unvollständig`);
+    if (q.kind === 'cover' && q.opts[q.a] !== S.DCALLS[q.look[1]].name) err(`${t}: falsche Lösung`);
+    if (q.kind === 'call' || q.kind === 'defense') {
+      const s2 = { down: q.st[0], toGo: q.st[1], yl: 35 }, good = q.kind === 'call' ? M.goodCalls(plays, q.look[1], s2) : null;
+      if (good) q.play.forEach((o, i) => { if (good.includes(o) !== (i === q.a)) err(`${t}: ${o} ist laut Modell ${good.includes(o) ? 'gut' : 'schlecht'}`); });
+      if (q.kind === 'defense' && /fast immer ein Pass/.test(q.whys[0]) && q.opts[q.a] === S.DCALLS.box.name) err(`${t}: 8 in der Box gegen einen sicheren Pass`);
+    }
+  }); } });
 }
 console.log(bad ? `${bad} Fehler` : `✓ ${plays.length} Plays, ${defs.length} Coverages, ${Object.keys(N).length} Seiten: alles in Ordnung`);
 process.exit(bad ? 1 : 0);
