@@ -22,6 +22,8 @@
 //  notes:       liga-spezifische Hinweistexte für einzelne Tools.
 //  dues:        Beitragsregeln (siehe tools/nfl-league.js).
 //  announcements: Aushänge auf der Seite "Regeln & Erklärung".
+//  entries:     was der Commish über „✍️ Eintragen“ selbst eintragen kann
+//               (Arten siehe core/entries.js, gespeichert in data/entries.js).
 //  countdowns:  zusätzliche Termine für die Übersicht [{ label, iso }].
 //  lineupSlots: Starter-Slots (Sleeper-Keys: QB, RB, WR, TE, FLEX, DEF, K,
 //               SUPER_FLEX …). Fehlt das Feld, nehmen die Tools die Slots
@@ -213,6 +215,7 @@ const LEAGUES = [
     // Andere Ligen zeigen unter Future Picks keine Reihenfolge, bis ihre Regel hier hinterlegt ist.
     draftOrder: 'reverse-champ-last',
     draftOrderFrom: { 2028: 'maxpf-champ-last' }, // ab dem Draft 2028 nach Max PF (Regelwerk Abschnitt 4)
+    entries: ['beitrag', 'trade', 'verwarnung', 'aushang', 'regel'], // ✍️ Eintragen (core/entries.js); Trades nur hier, Sleeper kennt sie selbst
     // Liga-Beiträge: unbezahlt in der laufenden Saison = "muss zahlen";
     // Zukunftsjahre ebenso, sobald das Team an einem Pick-Trade dieses Jahres beteiligt ist
     dues: { currentOwes: true, tradedPicksOwe: true },
@@ -255,6 +258,7 @@ const LEAGUES = [
     notes: {
       dues: '2026 ist von allen bezahlt.',
     },
+    entries: ['beitrag', 'verwarnung', 'aushang', 'regel'], // ✍️ Eintragen (core/entries.js)
     // Aushänge auf „Regeln & Erklärung“ — u. a. Wetten zwischen Ownern (Einsatz = Picks)
     announcements: [
       { title: '🤝 Wette um den 1st 2031 <small class="muted">· vereinbart 06.11.2026 im Gruppenchat</small>', highlight: true,

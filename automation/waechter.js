@@ -8,6 +8,7 @@
 //    2. Daten    Sind die Dateien lesbar, vollständig und auf dem Stand der Woche?
 //    3. Website  Ist der letzte Stand veröffentlicht?
 //    4. Takt     Startet cron-job.org noch zur vollen Stunde?
+//    5. Einträge Liegt ein „✍️ Eintragen“ des Commish noch unbearbeitet im Repo?
 //  Was hängt, startet er neu (höchstens MAX_RESTARTS je Workflow und Tag).
 //  Erst wenn das nicht hilft oder nur ein Mensch helfen kann (ESPN-Anmeldung,
 //  Token), öffnet er EIN Issue im Repo mit Anleitung. GitHub schickt dazu eine
@@ -220,6 +221,15 @@ function clockCheck() {
   return { last, ok: h < 3.2, problem: h < 3.2 ? null : { key: 'takt', job: null, leagues: ['bwp', 'dope'], grace: 4, title: 'Der Taktgeber steht', text: `cron-job.org hat seit ${last ? ago(last) : 'langem'} keinen Lauf mehr gestartet. Meist ist der GitHub-Token abgelaufen. Foodball und DOPE laufen weiter, nur unpünktlicher: Überfällige Läufe startet der Wächter selbst.` } };
 }
 
+// ---------- 5. Einträge ----------
+// Normal übernimmt eintragen.yml ein Issue in einer Minute. Liegt eins länger offen, holt ein Neustart es nach.
+function entryCheck() {
+  const open = (gh(`${API}/issues?state=open&creator=${OWNER}&per_page=50`, { optional: true }) || [])
+    .filter(i => !i.pull_request && String(i.title).startsWith('✍') && NOW - new Date(i.created_at) > 20 * 60e3).sort((a, b) => a.number - b.number);
+  const n = open.length, names = open.slice(0, 3).map(i => `#${i.number} „${i.title.replace(/^✍\uFE0F?\s*/, '')}“`).join(', ');
+  return { fact: { ok: !n, text: n ? `${n} offen` : 'nichts offen' }, problem: n ? { key: 'eintraege', job: 'eintragen', leagues: ['bwp', 'dope'], grace: 6, title: n === 1 ? 'Ein Eintrag wartet' : `${n} Einträge warten`, text: `Noch nicht übernommen: ${names}${n > 3 ? ' …' : ''}. Der älteste liegt seit ${ago(open[0].created_at)} da.`, url: open[0].html_url, urlText: 'Zum Eintrag' } : null };
+}
+
 // ESPN-Anmeldung direkt testen (nur wenn bei Foodball etwas hängt): true | false | null = ESPN antwortet nicht
 async function espnLogin() {
   if (FX) return FX.espnLogin === undefined ? true : FX.espnLogin;
@@ -249,6 +259,7 @@ const TODO = {
     'Bei https://console.cron-job.org den Job für den NBA Sync öffnen und im Header „Authorization“ den alten Token ersetzen.',
     'Dort „Testlauf“ starten. Kommt HTTP 204 zurück, läuft der Takt wieder. Den Token bitte nirgends sonst eintragen, auch nicht hier.',
   ],
+  eintraege: ['Den Lauf „Eintragen (Foodball + DOPE)“ auf ' + `https://github.com/${REPO}/actions/workflows/eintragen.yml` + ' ansehen, dort steht der Grund.', 'Eilt es nicht: Der Wächter versucht es einmal am Tag weiter.'],
   report: ['Hat jemand sein Team dort noch? Wenn nicht, kann die Liga aus `leagues/bwp/js/status-report-config.js` raus.', 'Bei Ligen von TeamBeermode sind oft seine Cookies abgelaufen: Secrets `ESPN_S2_FELIX` und `SWID_FELIX` erneuern.'],
   code: ['Hier hilft meist nur ein Blick ins Skript, oft hat die Quelle ihr Format geändert.', 'Am schnellsten: diesen Text in einen Claude-Chat im Projekt MFHFBHQ kopieren.'],
 };
@@ -261,8 +272,9 @@ const TODO = {
   const before = Object.fromEntries((old.problems || []).map(p => [p.key, p]));
   const restarts = {}; Object.entries(old.restarts || {}).forEach(([k, l]) => { const x = l.filter(t => NOW - new Date(t) < DAY); if (x.length) restarts[k] = x; });
 
-  const jobs = readJobs(), cal = calendar(), data = dataChecks(cal), site = siteCheck(), clock = clockCheck();
-  let problems = [...syntaxChecks(), ...data.problems, site.problem, clock.problem].filter(Boolean);
+  const jobs = readJobs(), cal = calendar(), data = dataChecks(cal), site = siteCheck(), clock = clockCheck(), entries = entryCheck();
+  data.facts.eintraege = entries.fact;
+  let problems = [...syntaxChecks(), ...data.problems, site.problem, clock.problem, entries.problem].filter(Boolean);
   Object.entries(jobs).filter(([, j]) => j.state !== 'ok').forEach(([key, j]) => problems.push({
     key: `lauf-${key}`, job: key, leagues: j.leagues, alarm: j.state === 'alarm', url: j.url, grace: Infinity,
     title: j.failed ? `${j.name} schlägt fehl` : `${j.name} ist überfällig`,
@@ -297,7 +309,7 @@ const TODO = {
 
   problems = problems.map(p => {
     const since = before[p.key] ? before[p.key].since : NOW.toISOString(), alarm = p.alarm || (NOW - new Date(since)) / H >= p.grace;
-    return { key: p.key, level: alarm ? 'alarm' : 'hinweis', leagues: p.leagues, title: p.title, text: p.text, since, job: p.job || undefined, url: p.url || undefined, todo: p.todo || (TODO[p.key] ? p.key : 'code') };
+    return { key: p.key, level: alarm ? 'alarm' : 'hinweis', leagues: p.leagues, title: p.title, text: p.text, since, job: p.job || undefined, url: p.url || undefined, urlText: p.urlText, todo: p.todo || (TODO[p.key] ? p.key : 'code') };
   });
   problems.forEach(p => console.log(`${p.level === 'alarm' ? '🔴' : '🟡'} ${p.title} (seit ${fmt(p.since)}): ${p.text}`));
   if (!problems.length) console.log(`🟢 Alles in Ordnung: ${Object.keys(jobs).length} Workflows, ${Object.keys(data.facts).length} Datenprüfungen, Website und Takt.`);
@@ -326,7 +338,7 @@ function report(alarms, info) {
   const steps = t => TODO[t].map((s, i) => `${i + 1}. ${s}`).join('\n');
   const body = [
     `@${OWNER} hier kommt der Wächter allein nicht weiter (${names}).`,
-    ...alarms.map(p => `### ${p.title}\n${p.text}\n\nSeit ${fmt(p.since)}.${p.url ? ` [Letzter fehlgeschlagener Lauf](${p.url})` : ''}\n\n**Was zu tun ist**\n${steps(p.todo)}`),
+    ...alarms.map(p => `### ${p.title}\n${p.text}\n\nSeit ${fmt(p.since)}.${p.url ? ` [${p.urlText || 'Letzter fehlgeschlagener Lauf'}](${p.url})` : ''}\n\n**Was zu tun ist**\n${steps(p.todo)}`),
     `---\nAutomatisch vom Wächter, Stand ${fmt(NOW)}. Das Issue schließt sich von selbst, sobald alles läuft.`, keys,
   ].join('\n\n');
   if (!open) {

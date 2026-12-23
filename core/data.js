@@ -83,7 +83,15 @@ MFHFB.data = (function () {
       if (missing.has(mk)) return {};
       return loadFile(league, name).catch(() => { missing.add(mk); return {}; });
     }));
-    return Object.assign({}, ...parts);
+    return withEntries(league, Object.assign({}, ...parts));
+  }
+
+  // Einträge des Commish (core/entries.js, 23.12.2026) in die geladenen Daten mischen:
+  // Beiträge, Trades, Verwarnungen, Aushänge, Nachträge. Nur Ligen mit league.entries.
+  async function withEntries(league, data) {
+    if (!league.entries || !MFHFB.entries) return data;
+    const [e, t] = await Promise.all([loadFile(league, 'entries').catch(() => ({})), data.LEAGUE_TEAMS ? data : loadFile(league, 'teams').catch(() => ({}))]);
+    return MFHFB.entries.apply(league, { LEAGUE_TEAMS: t.LEAGUE_TEAMS, ...data, LEAGUE_ENTRIES: e.LEAGUE_ENTRIES || [] });
   }
 
   function clear(leagueKey) {
@@ -91,5 +99,8 @@ MFHFB.data = (function () {
     for (const k of [...missing]) if (!leagueKey || k.startsWith(leagueKey + '|')) missing.delete(k);
   }
 
-  return { load, clear, _evaluate: evaluate };
+  // Frisch geholten Inhalt einsetzen (✍️ Eintragen: der neue Stand zählt sofort, auch wenn GitHub die Datei noch zwischenspeichert)
+  const put = (league, file, value) => cache.set(league.key + '|' + file, Promise.resolve(value));
+
+  return { load, clear, put, _evaluate: evaluate };
 })();

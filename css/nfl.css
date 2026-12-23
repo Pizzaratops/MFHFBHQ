@@ -426,6 +426,7 @@ td.rank small.up, td.rank small.down { font-size: 10px; font-weight: 800; margin
 .sr-league summary::before { content: '▸'; color: var(--muted); font-size: 12px; }
 .sr-league[open] summary::before { content: '▾'; }
 .sr-league[open] summary { border-bottom: 1px solid var(--border); }
+.do-pen { font-weight: 800; color: #e0a100; white-space: nowrap; }
 .sr-out { display: flex; align-items: center; gap: 10px; padding: 10px 14px; opacity: .6; }
 .sr-lemoji { font-size: 22px; }
 .sr-lhead { flex: 1; min-width: 0; display: flex; flex-direction: column; }

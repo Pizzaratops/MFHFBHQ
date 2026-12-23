@@ -1,0 +1,59 @@
+name: Eintragen (Foodball + DOPE)
+
+# Übernimmt, was der Commish im Hub unter „✍️ Eintragen“ ausfüllt: Beiträge,
+# Foodball-Trades mit Picks, Verwarnungen, Aushänge, Nachträge zum Regelwerk.
+# Weg: Formular im Hub → vorausgefülltes Issue → dieser Workflow → entries.js.
+# Einzelheiten: automation/eintragen.js und core/entries.js
+#
+# Nur Issues, die der Besitzer des Repos selbst angelegt hat und deren Titel mit
+# „✍“ beginnt. Alles andere wird nicht gelesen. Manuell starten holt offene
+# Einträge nach (macht der Wächter von selbst, wenn einer liegen bleibt).
+
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: eintragen
+  cancel-in-progress: false
+
+jobs:
+  eintragen:
+    if: github.event_name == 'workflow_dispatch' || (startsWith(github.event.issue.title, '✍') && github.event.issue.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            automation
+            core
+            js
+            leagues/bwp
+            leagues/dope
+
+      - name: Prüfen und eintragen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node automation/eintragen.js lesen
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add leagues/*/data/entries.js
+          if git diff --cached --quiet; then echo "Keine Änderungen."; exit 0; fi
+          git commit -m "Eintrag vom Commish"
+          for i in 1 2 3 4 5 6 7 8; do git push && exit 0; git fetch origin main; git rebase -X theirs origin/main || git rebase --abort; sleep $((RANDOM % 6 + 2)); done
+          exit 1
+
+      - name: Im Issue antworten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node automation/eintragen.js antworten

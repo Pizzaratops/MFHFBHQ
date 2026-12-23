@@ -90,7 +90,7 @@ MFHFB.flow = (function () {
         <div data-flmsgs></div>
         <div class="fl-chart" data-flchart><svg class="fl-lines" aria-hidden="true"></svg>
           ${STAGES.map(([k, l], i) => `<div class="fl-col fl-col-${k}"><h3><b>${i + 1}</b> ${l}</h3><div class="fl-cards">${cards(k)}</div></div>`).join('')}</div>
-        <div class="fl-foot">${(def.notes || []).map(([l, t]) => ctx.ui.tip(e(l), t)).join('')}</div>
+        <div class="fl-foot">${(def.notes || []).map(([l, t]) => ctx.ui.tip(e(l), t)).join('')}${MFHFB.entries && MFHFB.entries.switchHtml ? MFHFB.entries.switchHtml(ctx.league) : ''}</div>
         <div class="fl-panel" data-flpanel role="status" hidden></div>
       </div></details></section>`;
   }

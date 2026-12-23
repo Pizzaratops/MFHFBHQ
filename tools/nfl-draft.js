@@ -89,7 +89,7 @@
     const keepers = {}; d.teams.forEach(t => { keepers[t.team] = new Set((t.keepers || []).map(p => p.name)); });
     const n = cols.length;
     const slotOf = (round, i) => (d.type === 'snake' && round % 2 === 0 ? n - 1 - i : i);
-    const pickNo = (round, col) => `${round}.${String(col + 1).padStart(2, '0')}`;
+    const pickNo = (round, col) => { const x = auto.length ? O.list[col] : null, at = x && inRound(x, round).slots[0]; return `${round}.${String(at || col + 1).padStart(2, '0')}`; };
 
     const head = `<tr><th class="round-col">Rd.</th>${cols.map((c, i) => {
       const t = tByName[c] || {};
@@ -240,6 +240,17 @@
       }
       return c ? rev.concat(c) : rev;
     };
+    // Sanktionen (Tanking-Regel, 23.12.2026): Jeder Verstoß ab dem zweiten schiebt die eigenen Picks, die das
+    // Team noch hält, einen Platz nach hinten, in jeder Runde. Weggetradete Picks bleiben, wo sie sind.
+    // Kommt aus den Einträgen des Commish (✍️ Verwarnung, core/entries.js).
+    const pen = (data.DRAFT_PENALTIES || {})[season] || {}, nameOf = id => ((data.LEAGUE_TEAMS || []).find(t => t.id === id) || {}).name;
+    const gone = Object.keys(pen).length ? new Set((normalize(data).future[Number(season) + 1] || []).filter(p => p.owner !== p.from).map(p => `${p.from}|${parseInt(p.round, 10)}`)) : null;
+    function slide(o, r) {
+      if (!r || !gone) return o;
+      const a = o.slice();
+      o.filter(id => pen[id] && !gone.has(`${nameOf(id)}|${r}`)).reverse().forEach(id => { for (let k = 0, i = a.indexOf(id); k < pen[id] && i < a.length - 1; k++, i++) [a[i], a[i + 1]] = [a[i + 1], a[i]]; });
+      return a;
+    }
     // Gleicher Max PF (DOPE: Regel noch offen, Regelwerk Abschnitt 9)
     const sameMax = (a, b) => !!maxpf && inPO(a) === inPO(b) && Math.abs((maxpf[a] || 0) - (maxpf[b] || 0)) < 0.005;
     const rev = orderWith(champ);
@@ -247,25 +258,32 @@
     for (let i = 1; i < rev.length; i++) if (rev[i] !== champ && sameMax(rev[i - 1], rev[i])) ties.push([rev[i - 1], rev[i]]);
     // Mögliche Plätze: cases[team][platz] = Champions, bei denen es dieser Platz wird; p = Anteil der Fälle
     const alive = !done ? [] : champ ? [champ] : B ? aliveTeams(B) : [];
-    const cases = {}, share = {};
-    alive.forEach(c => {
-      const o = orderWith(c);
-      for (let i = 0; i < o.length;) {
-        let k = i + 1;
-        while (k < o.length && o[k] !== c && sameMax(o[k - 1], o[k])) k++; // Gleichstand: jeder Platz der Gruppe möglich
-        for (let t = i; t < k; t++) for (let x = i; x < k; x++) {
-          const cs = (cases[o[t]] = cases[o[t]] || {}), sh = (share[o[t]] = share[o[t]] || {});
-          (cs[x + 1] = cs[x + 1] || []).push(c);
-          sh[x + 1] = (sh[x + 1] || 0) + 1 / alive.length / (k - i);
+    // r = Runde mit Sanktionen, 0 = Grundreihenfolge
+    const spread = r => {
+      const cases = {}, share = {};
+      alive.forEach(c => {
+        const o = slide(orderWith(c), r);
+        for (let i = 0; i < o.length;) {
+          let k = i + 1;
+          while (k < o.length && o[k] !== c && sameMax(o[k - 1], o[k])) k++; // Gleichstand: jeder Platz der Gruppe möglich
+          for (let t = i; t < k; t++) for (let x = i; x < k; x++) {
+            const cs = (cases[o[t]] = cases[o[t]] || {}), sh = (share[o[t]] = share[o[t]] || {});
+            (cs[x + 1] = cs[x + 1] || []).push(c);
+            sh[x + 1] = (sh[x + 1] || 0) + 1 / alive.length / (k - i);
+          }
+          i = k;
         }
-        i = k;
-      }
-    });
+      });
+      return { cases, share };
+    };
+    const { cases, share } = spread(0), perRound = Object.keys(pen).length ? ROUND_LABELS.map((_, i) => spread(i + 1)) : null;
+    const slotsOf = c => Object.keys(c || {}).map(Number).sort((a, b) => a - b);
     const fmt = v => ui.num(v, 1);
     const list = rev.map(id => {
       const mp = maxpf ? ` · Max PF ${fmt(maxpf[id] || 0)}` : '';
-      const slots = Object.keys(cases[id] || {}).map(Number).sort((a, b) => a - b);
-      return { id, playoffs: inPO(id), champ: id === champ, slots, cases: cases[id] || {}, p: share[id] || {}, fixed: slots.length === 1, tie: ties.some(t => t.includes(id)), why: `${id === champ ? '🏆 Champion' : 'Platz ' + rank[id]}${mp}` };
+      const slots = slotsOf(cases[id]);
+      const rounds = perRound && perRound.map(q => { const l = slotsOf(q.cases[id]); return { slots: l, p: q.share[id] || {}, fixed: l.length === 1 }; });
+      return { id, rounds, pen: pen[id] || 0, playoffs: inPO(id), champ: id === champ, slots, cases: cases[id] || {}, p: share[id] || {}, fixed: slots.length === 1, tie: ties.some(t => t.includes(id)), why: `${id === champ ? '🏆 Champion' : 'Platz ' + rank[id]}${mp}` };
     });
     return { season, next: Number(season) + 1, done, list, rank, nP, champ, alive, rule, regEnd, ties };
   }
@@ -277,15 +295,17 @@
     const l = slots.map(x => `${parseInt(round, 10)}.${pad2(x)}`);
     return l.length > 1 ? `${l.slice(0, -1).join(', ')} oder ${l[l.length - 1]}` : l[0] || '';
   };
+  // Plätze in einer bestimmten Runde: nur mit Sanktionen anders als in der Grundreihenfolge
+  const inRound = (x, round) => (x.rounds && x.rounds[parseInt(round, 10) - 1]) || x;
   // Plätze der Picks im nächsten Draft für andere Seiten (Trade Analyzer, Trade History, Teams, Kader-Check).
-  // of(jahr, ursprungsteam) → { slots, p, fixed } oder null, solange die Hauptrunde läuft bzw. für spätere Jahre.
+  // of(jahr, ursprungsteam, runde) → { slots, p, fixed } oder null, solange die Hauptrunde läuft bzw. für spätere Jahre.
   function pickSlots(ctx) {
     const O = nextDraftOrder(ctx);
     if (!O || !O.done) return null;
     const key = s => String(s || '').trim();
     const by = new Map(), rows = new Map(O.list.map(x => [x.id, x]));
     (ctx.data.LEAGUE_TEAMS || []).forEach(t => { const x = rows.get(t.id); if (x && x.slots.length) by.set(key(t.name), x); });
-    return { year: O.next, open: O.list.some(x => !x.fixed), of: (year, name) => Number(year) === O.next ? by.get(key(name)) || null : null };
+    return { year: O.next, open: O.list.some(x => !x.fixed), of: (year, name, round) => { const x = Number(year) === O.next ? by.get(key(name)) : null; return x ? inRound(x, round) : null; } };
   }
   // Daten, die eine Seite dafür laden muss
   const SLOT_DATA = ['?weekly-scores', '?schedule', '?league-info', '?playoff-scores', '?sport:matchup-advantage', '?max-pf'];
@@ -309,13 +329,13 @@
       `• Pick ${n}: der Champion, in jeder Runde als Letzter. Alle Playoff-Teams hinter ihm rücken einen Platz vor.`,
       '• Max PF = bestmögliche Aufstellung jeder Woche, über die Regular Season summiert (wie bei Sleeper unter Standings → Details).',
       '• Der Draft ist linear: jede Runde in derselben Reihenfolge.',
-      '• Sanktionen aus der Tanking-Regel sind hier nicht eingerechnet.',
     ] : [
       '• Umgekehrte Abschlusstabelle der Regular Season: Der Letzte pickt zuerst.',
       `• Picks 1–${nNon}: Teams ohne Playoffs. Diese Picks stehen fest.`,
       `• Pick ${n}: der Champion, in jeder Runde als Letzter. Alle Teams hinter ihm rücken einen Platz vor.`,
       '• Der Draft ist linear: jede Runde in derselben Reihenfolge.',
     ];
+    if (ctx.league.entries) RULES.push('• Tanking-Regel: Ab dem 2. Verstoß rutschen die eigenen Picks, die das Team noch hält, je einen Platz nach hinten.');
     if (O.done && !O.champ) RULES.push('• „fix“ kann sich nicht mehr ändern. Bei den anderen Teams stehen die noch möglichen Picks da.');
     const names = l => { const n = l.map(id => (tById[id] || {}).name || id).map(v => v.trim()); return n.length > 1 ? `${n.slice(0, -1).join(', ')} oder ${n[n.length - 1]}` : n[0]; };
     const status = x => !O.done || !x.slots.length ? tip(['Noch offen: Die Hauptrunde läuft noch.'])
@@ -328,13 +348,13 @@
       const t = tById[x.id] || { name: x.id, emoji: '' };
       const cells = rounds.map((r, ri) => {
         const o = owner[`${t.name}|${r}`];
-        const pick = slotShort(ri + 1, x.slots.length ? x.slots : [i + 1]);
+        const at = inRound(x, r).slots, pick = slotShort(ri + 1, at.length ? at : [i + 1]);
         return o && o !== t.name
           ? `<td><div class="dcell traded"><small class="muted">${pick}</small> <span class="dname">${e((tByName[o] || {}).emoji || '')} ${e(o)}</span></div></td>`
           : `<td><div class="dcell open"><small class="muted">${pick}</small> <span class="dname">Own</span></div></td>`;
       }).join('');
       const cls = [x.champ && 'do-champ', i === nNon && 'do-cut'].filter(Boolean).join(' ');
-      return `<tr${cls ? ` class="${cls}"` : ''}><th class="num">${i + 1}</th><td data-sort-value="${e(t.name)}"><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span><span class="team-name">${e(t.name)}</span><span class="team-owner"><span class="do-st info-tip ${x.fixed ? 'in' : 'open'}" ${status(x)}>${x.fixed ? 'fix' : x.slots.length ? slotLong(1, x.slots) : 'vorläufig'}</span><span class="do-sep"> · </span>${e(x.why)}</span></span></span></td>${cells}</tr>`;
+      return `<tr${cls ? ` class="${cls}"` : ''}><th class="num">${i + 1}</th><td data-sort-value="${e(t.name)}"><span class="team-cell"><span class="team-emoji">${e(t.emoji || '')}</span><span><span class="team-name">${e(t.name)}</span><span class="team-owner"><span class="do-st info-tip ${x.fixed ? 'in' : 'open'}" ${status(x)}>${x.fixed ? 'fix' : x.slots.length ? slotLong(1, x.slots) : 'vorläufig'}</span><span class="do-sep"> · </span>${e(x.why)}${x.pen ? ` <span class="do-pen info-tip" ${tip([`${x.pen === 1 ? 'Ein Platz' : `${x.pen} Plätze`} nach hinten (Tanking-Regel, ab dem 2. Verstoß).`, 'Gilt für die eigenen Picks, die das Team noch hält. Weggetradete Picks bleiben an ihrem Platz.'])}>−${x.pen} ⚠️</span>` : ''}</span></span></span></td>${cells}</tr>`;
     }).join('');
     const ties = O.ties.length ? `<div class="card po-warn">⚠️ <b>Gleicher Max PF:</b> ${O.ties.map(([a, b]) => e((tById[a] || {}).name || a) + ' / ' + e((tById[b] || {}).name || b)).join(', ')}. Die Regel dafür ist noch offen (Regelwerk Abschnitt 9).</div>` : '';
     return `

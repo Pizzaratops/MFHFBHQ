@@ -224,7 +224,7 @@ MFHFB.pages.register({
     const head = `
       <div class="page-head">
         <h1 class="page-title display">${e(league.emoji)} ${e(league.name)}</h1>
-        <div class="page-sub">${e(league.platform)} · ${e(league.format)} · ${(data.LEAGUE_TEAMS || []).length} Teams${season ? ' · Saison ' + e(season) : ''}${weeks.length ? ' · Woche ' + weeks[weeks.length - 1] : ''} ${MFHFB.flow.jump(ctx)}</div>
+        <div class="page-sub">${e(league.platform)} · ${e(league.format)} · ${(data.LEAGUE_TEAMS || []).length} Teams${season ? ' · Saison ' + e(season) : ''}${weeks.length ? ' · Woche ' + weeks[weeks.length - 1] : ''} ${MFHFB.flow.jump(ctx)}${MFHFB.entries.button(league)}</div>
       </div>` + countdowns(data, e, league);
     if (!weeks.length) return head + ui.empty('Saison noch nicht gestartet', 'Sobald die ersten Ergebnisse da sind, erscheint hier die Übersicht.', '🏈') + MFHFB.flow.html(ctx);
     const st = nqState(ctx);

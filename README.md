@@ -20,6 +20,9 @@ core/charts.js        SVG-Radar, Bump-Chart, Modal
 core/espn.js          ESPN-Abruf im Browser über den eigenen Cloudflare-Worker (+ Fallback-Proxies)
 core/flow.js          „Unter der Haube“ auf der Startseite: Weg der Daten von der Quelle bis zur Seite, mit Lämpchen vom Wächter
                       (Inhalt je Sportart per MFHFB.flow.define, bisher sports/nfl/flow.js)
+core/entries.js       „✍️ Eintragen“: was ESPN und Sleeper nicht wissen (Beiträge, Foodball-Trades mit Picks, Verwarnungen, Aushänge,
+                      Nachträge zum Regelwerk). Prüft Einträge und mischt sie beim Laden in die Daten; läuft im Browser und in Node
+core/entries-form.js  die Formulare dazu, sichtbar nur im Commish-Modus (#/commish, je Gerät)
 core/share.js         Vollbild (Bühne + Leiste, passt sich ein) und „📸 Bild“: Bereiche mit data-share (+ alle Tabellen) als PNG teilen/speichern
 vendor/               html2canvas 1.4.1 (MIT), nur beim Teilen nachgeladen
 sports/nfl/           NFL-weit: Teams, Matchup-Engine, Matchup Advantage, Fantasy Units … + scripts/ + data/
@@ -46,7 +49,8 @@ ballmon2/             Ball-Mon 2.0 – neue Fassung mit eigenem Spielstand (Kach
 css/hub.css           Shell (MFHFB-Navy/Orange, Barlow Condensed, Hell/Dunkel)
 css/app.css           Basis der nativen Ansicht (Layout, Navigation, Tabellen, Karten, Charts, Teilen)
 css/nfl.css, nba.css, cbb.css, usm.css  sportspezifische Styles
-automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, startet neu, meldet per Issue), auto-lineup.js
+automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, startet neu, meldet per Issue),
+                      eintragen.js (übernimmt „✍️“-Issues des Repo-Besitzers in leagues/<liga>/data/entries.js), auto-lineup.js
 .github/workflows/    Sync-Workflows (nfl-*, bwp-*, dope-*, nba-*, tthq-*, funkytown-*)
 ```
 
@@ -55,6 +59,12 @@ automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, 
 2. In `index.html` vor `js/hub.js` einbinden.
 3. `applies` bestimmt, in welchen Ligen es erscheint (z. B. `{ sport: ['nba'], keepers: [true] }`); `when: league => …` für Sonderfälle (z. B. nur Ligen mit Saison-Archiv).
 4. Teilbare Bereiche mit `data-share="Titel"` markieren — der Hub hängt den „📸 Teilen“-Knopf automatisch an.
+
+### Einträge vom Handy (Foodball, DOPE)
+Formular im Hub → vorausgefülltes GitHub-Issue („✍️ …“) → `.github/workflows/eintragen.yml` prüft mit denselben Regeln wie das Formular, schreibt `leagues/<liga>/data/entries.js`, antwortet im Issue und schließt es → `core/data.js` mischt die Einträge auf allen Seiten ein. Bleibt eins liegen, startet der Wächter den Lauf neu.
+- Es zählen nur Issues des Repo-Besitzers. Der Commish-Modus blendet nur die Knöpfe ein, er schützt nichts.
+- Die von Hand gepflegten Dateien (`league-dues.js`, `trades.js`, `rulebook.js`, `teamNotes`) bleiben die Grundlage. Zurücknehmen löscht den Eintrag, der alte Stand ist wieder da.
+- Neue Art von Eintrag: `KINDS`, `FN`, `CHECK`, `FIELDS` und `describe` in `core/entries.js`, Formular in `core/entries-form.js`, freischalten über `entries: […]` der Liga in `js/leagues.js`.
 
 Modi pro Liga (`js/leagues.js`): `legacy` bettet die bisherige Seite ein; mit `nativePreview: true` gibt es den Button „✨ Neue Version“ (pro Liga im Browser gemerkt). `native` = neue Version für alle.
 

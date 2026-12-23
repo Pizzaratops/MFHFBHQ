@@ -18,6 +18,8 @@
 //      einem Pick-Trade beteiligt ist. DOPE: unbezahlt = "offen".
 //    notes.dues                             Hinweistext über der Tabelle
 //    announcements: [{ title, html, highlight }]  Aushänge auf der Erklärung-Seite
+//  Dazu kommt, was der Commish über „✍️ Eintragen“ einträgt (core/entries.js):
+//  Zahlungen, Aushänge, Verwarnungen, Nachträge – beim Laden schon eingemischt.
 // ============================================================
 
 (function () {
@@ -96,7 +98,7 @@
   function erklaerung(ctx) {
     const { league, ui } = ctx;
     const e = ui.esc;
-    const ann = league.announcements || [];
+    const ann = ctx.data.ANNOUNCEMENTS || league.announcements || []; // mit den Einträgen des Commish
     const nfl = league.sport === 'nfl' ? MFHFB.nfl || {} : {};
     const tools = [
       nfl.ma && ['⚔️ Matchup Advantage', nfl.ma.explainHtml()],
@@ -108,11 +110,11 @@
     const rb = ctx.data.RULEBOOK;
     const rulebook = rb && rb.sections && rb.sections.length ? `
       <h2 class="group-title">📕 ${e(rb.title || 'Regelwerk')}${rb.updated ? ` <small class="muted">· Stand ${new Date(rb.updated).toLocaleDateString('de-DE')}</small>` : ''}</h2>
-      <div class="lg-explain lg-rules">${rb.sections.map((s, i) => `<details class="card lg-det"${i === 0 ? ' open' : ''}><summary>${e(s.title)}</summary><div class="lg-body lg-rule">${s.html}</div></details>`).join('')}</div>` : '';
+      <div class="lg-explain lg-rules">${rb.sections.map((s, i) => `<details class="card lg-det"${i === 0 ? ' open' : ''}><summary>${e(s.title)}${s.added ? ' <span class="lg-new">Nachtrag</span>' : ''}</summary><div class="lg-body lg-rule">${s.html}</div></details>`).join('')}</div>` : '';
     return `
       <div class="page-head">
         <h1 class="page-title display">📜 Regeln & Erklärung</h1>
-        <div class="page-sub">${rulebook ? 'Regelwerk · ' : ''}${ann.length ? 'Aushänge der Liga · ' : ''}${settings ? 'Liga-Settings · ' : ''}<span class="explain">So funktionieren die Tools</span></div>
+        <div class="page-sub">${rulebook ? 'Regelwerk · ' : ''}${ann.length ? 'Aushänge der Liga · ' : ''}${settings ? 'Liga-Settings · ' : ''}<span class="explain">So funktionieren die Tools</span> ${MFHFB.entries.button(league, 'aushang', 'Aushang')}${MFHFB.entries.button(league, 'verwarnung', 'Verwarnung')}${MFHFB.entries.button(league, 'regel', 'Nachtrag')}</div>
       </div>
       ${rulebook}
       ${ann.length && rulebook ? '<h2 class="group-title">📌 Aushänge</h2>' : ''}
@@ -157,7 +159,7 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">💰 Liga-Beiträge</h1>
-        <div class="page-sub">Laufende Beitrags-Saison ${e(data.CURRENT_DUES_YEAR)}<span class="explain"> · von Hand gepflegt in data/league-dues.js</span></div>
+        <div class="page-sub">Laufende Beitrags-Saison ${e(data.CURRENT_DUES_YEAR)}<span class="explain"> · der Commish trägt Zahlungen selbst ein</span> ${MFHFB.entries.button(league, 'beitrag', 'Zahlung eintragen')}</div>
       </div>
       ${league.notes && league.notes.dues ? `<div class="note">${e(league.notes.dues)}</div>` : ''}
       <div class="dues-sum">${years.map(y => { const n = teams.filter(t => st[t.id][y] === 'paid').length; return `<div class="dues-tile${y === data.CURRENT_DUES_YEAR ? ' cur' : ''}"><small>${y}</small><b>${n}<span>/${teams.length}</span></b><i style="--p:${Math.round(n / Math.max(1, teams.length) * 100)}%"></i></div>`; }).join('')}</div>

@@ -77,16 +77,16 @@
       const v = table[year] ?? table[years[years.length - 1]];
       return v == null ? null : v * factor;
     };
-    const slotOf = (year, origin) => (slots && origin ? slots.of(year, origin) : null);
+    const slotOf = (year, origin, round) => (slots && origin ? slots.of(year, origin, round) : null);
     // origin = Ursprungsteam des Picks (für den Platz im nächsten Draft)
     const pickValue = (year, round, origin, src) => {
-      const s = slotOf(year, origin);
+      const s = slotOf(year, origin, round);
       const v = s ? s.slots.reduce((sum, x) => sum + slotValue(year, round, x, src) * s.p[x], 0) : slotValue(year, round, (teams + 1) / 2, src);
       const w = v || (src == null ? midValue(year, round) : null);
       return w == null ? null : Math.round(w);
     };
     // „1.08“ bzw. „1.10/11“, wenn der Platz (oder die möglichen Plätze) bekannt ist, sonst null
-    const pickLabel = (year, round, origin) => { const s = slotOf(year, origin); return s ? MFHFB.draft.slotShort(round, s.slots) : null; };
+    const pickLabel = (year, round, origin) => { const s = slotOf(year, origin, round); return s ? MFHFB.draft.slotShort(round, s.slots) : null; };
     const player = name => byName.get(name) || byKey.get(normKey(name)) || null;
     // Freitext-Asset aus der Historie ("2027 2nd (via X)" oder Spielername)
     // lastUsedYear = letzter Draft, der schon gelaufen ist → dessen Picks sind eingelöst
@@ -139,17 +139,17 @@
     // TRADES_ARCHIVE = frühere Sleeper-Saisons (jede hat ihre eigene Liga), gleiches Format wie TRADES
     const archived = Object.entries(data.TRADES_ARCHIVE || {}).flatMap(([y, l]) => l.map(t => ({ ...t, season: Number(y) })));
     const out = (data.TRADES || []).concat(archived).map(t => ({
-      season: t.season || seasonOf(t), date: t.date, week: t.week, current: true, note: t.note,
+      season: t.season || seasonOf(t), date: t.date, until: t.until, week: t.week, current: true, note: t.note,
       sides: t.multi ? t.multi.map(m => ({ team: m.team, gives: m.gives || [] }))
         : [{ team: t.teamA, gives: t.teamAGives || [] }, { team: t.teamB, gives: t.teamBGives || [] }],
     }));
     // Automatisch erkannte Trades (Foodball, data/trades-auto.js), außer sie stehen schon im Hand-Ledger
-    const manual = out.slice(), days = (a, b) => Math.abs(new Date(a) - new Date(b)) / 864e5;
+    const manual = out.slice();
     (data.TRADES_AUTO || []).forEach(t => {
       const sides = t.sides.map(s => ({ team: nameOf(s.team), gives: s.gives }));
-      const same = m => m.date && days(m.date, t.date) <= 10 && sides.every(s => m.sides.some(x => x.team === s.team))
+      const same = m => MFHFB.entries.sameTime(m, t.date) && sides.every(s => m.sides.some(x => x.team === s.team))
         && sides.some(s => s.gives.some(g => m.sides.some(x => x.team === s.team && x.gives.some(y => normKey(y) === normKey(g)))));
-      if (!manual.some(same)) out.push({ season: seasonOf(t), date: t.date, week: t.week, current: true, auto: true, note: sides.some(s => !s.gives.length) ? 'Für eine Seite kennt ESPN keinen Gegenwert. Künftige Picks führt ESPN nicht, sie müssen von Hand nachgetragen werden.' : undefined, sides });
+      if (!manual.some(same)) out.push({ season: seasonOf(t), date: t.date, week: t.week, current: true, auto: true, note: sides.some(s => !s.gives.length) ? 'Für eine Seite kennt ESPN keinen Gegenwert. Künftige Picks führt ESPN nicht, die trägt der Commish nach.' : undefined, sides });
     });
     out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     const hist = data.TRADES_HISTORY || [];
@@ -262,7 +262,7 @@
     return `
       <div class="page-head">
         <h1 class="page-title display">📜 Trade History</h1>
-        <div class="page-sub">${all.length} Trades<span class="explain"> · „Wert heute“ = aktueller Wert der abgegebenen Spieler und Picks, Mix aus ${val.sources.length} Quellen (siehe Trade Analyzer) (* = nicht alle Assets bewertbar)${slots ? ` · die Zahl hinter einem Pick ist sein Platz im Draft ${slots.year}, z. B. 1.08` : ''}</span></div>
+        <div class="page-sub">${all.length} Trades<span class="explain"> · „Wert heute“ = aktueller Wert der abgegebenen Spieler und Picks, Mix aus ${val.sources.length} Quellen (siehe Trade Analyzer) (* = nicht alle Assets bewertbar)${slots ? ` · die Zahl hinter einem Pick ist sein Platz im Draft ${slots.year}, z. B. 1.08` : ''}</span> ${MFHFB.entries.button(ctx.league, 'trade', 'Trade eintragen')}</div>
       </div>
       ${seasons.length > 1 ? `<div class="week-picker">
         <a class="week-btn done${sel === 'all' ? ' active' : ''}" href="${hrefH('all', selTeam && selTeam.id)}">Alle</a>
@@ -381,7 +381,7 @@
         const roster = ((data.ROSTERS_LIVE || {})[team.id] || [])
           .map(p => ({ name: p.name, pos: p.pos, v: (val.player(p.name) || {}).avg || 0, dyn: rk.of(p.name).dyn }))
           .sort((a, b) => b.v - a.v);
-        const first = p => { const s = val.slotOf(p.year, p.origin); return s ? s.slots[0] : 0; };
+        const first = p => { const s = val.slotOf(p.year, p.origin, p.round); return s ? s.slots[0] : 0; };
         const picks = futureYears.flatMap(y => MFHFB.draft.picksHeld(d, teams, team.name, y, rounds)
           .map(p => ({ kind: 'pick', year: y, round: p.round, origin: p.origin, name: `${p.origin} ${y} ${p.round}` }))
           .sort((a, b) => rounds.indexOf(a.round) - rounds.indexOf(b.round) || first(a) - first(b)));
