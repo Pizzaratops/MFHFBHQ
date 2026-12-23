@@ -9544,7 +9544,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-22": {
-      games: ["Toronto Raptors 102 @ Washington Wizards 109 (Final)","Detroit Pistons 127 @ Oklahoma City Thunder 117 (Final)","Dallas Mavericks @ Golden State Warriors (11:28 - 3rd)"],
+      games: ["Toronto Raptors 102 @ Washington Wizards 109 (Final)","Detroit Pistons 127 @ Oklahoma City Thunder 117 (Final)","Dallas Mavericks @ Golden State Warriors (14.6 - 4th)"],
       leagueAvg: { fg: 49.4, ft: 85.9 },
       players: [
         { rank: 1, name: "Collin Murray-Boyles", team: "TOR", min: 35, pts: 22, reb: 11, ast: 4, stl: 4, blk: 2, to: 0, tpm: 1, fgPct: 52.6, ftPct: 50, composite: 9.4, zScores: { pts: 1.2, reb: 2.14, ast: 0.489, stl: 3.683, blk: 1.775, tpm: -0.22, fgImpact: 0.36, ftImpact: -0.948, to: 0.921 } },
