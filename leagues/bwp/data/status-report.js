@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-23T18:03:40.188Z",
+  "generatedAt": "2026-12-23T18:52:53.241Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2269,7 +2269,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 13.3,
-          "projPoints": 12.1
+          "projPoints": 12
         },
         {
           "name": "Keenan Allen",
@@ -3595,7 +3595,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 7
+          "projPoints": 7.1
         },
         {
           "name": "Deebo Samuel Sr.",
