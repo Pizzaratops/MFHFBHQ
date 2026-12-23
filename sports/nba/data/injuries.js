@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T18:56:27.796Z",
+  "updated": "2026-12-23T19:15:28.875Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -54,9 +54,10 @@ const NBA_INJURIES = {
     "Jalen Smith": ["CHI","Out","OUT","2026-12-26","Calf",0,"2026-12-22"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
+    "Jamison Battle": ["TOR","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-23"],
     "Jase Richardson": ["ORL","Out","OUT","2026-12-26","Concussion",0,"2026-12-23"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
-    "Jaylen Wells": ["MEM","Day-To-Day","GTD","2026-12-23","Neck",0,"2026-12-22"],
+    "Jaylen Wells": ["MEM","Day-To-Day","GTD","2026-12-23","Neck",0,"2026-12-23"],
     "Jaylin Williams": ["OKC","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
     "Jaylon Tyson": ["CLE","Out","OUT","2026-12-31","Ankle",0,"2026-12-23"],
     "Jett Howard": ["DAL","Out","GTD","2026-12-23","Knee",0,"2026-12-22"],
@@ -121,7 +122,7 @@ const NBA_INJURIES = {
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-25","Thumb",0,"2026-12-23"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
-    "Tyler Herro": ["MIL","Out","GTD","2026-12-23","Back",0,"2026-12-22"],
+    "Tyler Herro": ["MIL","Out","OUT","2026-12-27","Back",0,"2026-12-22"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Zion Williamson": ["NO","Out","OUT","2026-12-26","Personal",0,"2026-12-23"]
