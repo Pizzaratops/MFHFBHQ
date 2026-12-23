@@ -16,6 +16,9 @@
 //
 //  Usage: node automation/eintragen.js lesen       (schreibt Dateien + Ergebnis)
 //         node automation/eintragen.js antworten   (erst nach dem Push)
+//         node automation/eintragen.js direkt '{"liga":"dope","art":"beitrag","paid":[["svennyg",2027]]}'
+//           trägt ohne Issue ein, mit derselben Prüfung. So macht es Claude, wenn Beyaz ihm etwas
+//           schickt: danach entries.js committen und pushen. Zurücknehmen geht wie sonst im Formular.
 //    EINTRAGEN_FIXTURE=x.json  Issues aus einer Datei, keine Antworten (Test)
 // ============================================================
 
@@ -46,17 +49,24 @@ const HEAD = `// ============================================================
 //  LEAGUE_ENTRIES — Einträge des Commish (✍️ Eintragen im Hub)
 // ============================================================
 //  AUTO-GENERIERT von automation/eintragen.js (Workflow eintragen.yml).
-//  Nicht von Hand ändern. nr = GitHub-Issue, aus dem der Eintrag kommt.
+//  Nicht von Hand ändern. nr = GitHub-Issue, aus dem der Eintrag kommt (große
+//  Zahl = von Claude eingetragen: node automation/eintragen.js direkt '…').
 //  Was die Felder bedeuten: core/entries.js.
 // ============================================================
 
 `;
+const FILES = ['teams', 'league-dues', 'trades', 'trades-auto', 'draft', 'rosters-live', 'rulebook', 'entries'];
+function save(L, list) {
+  fs.writeFileSync(path.join(HUB, `leagues/${L.key}/data/entries.js`), `${HEAD}const LEAGUE_ENTRIES = [${list.length ? `\n${list.map(e => `  ${JSON.stringify(e)}`).join(',\n')}\n` : ''}];\n`);
+  load(`leagues/${L.key}/data/entries.js`); // lässt sich lesen?
+  console.log(`${L.key}: ${list.length} ${list.length === 1 ? 'Eintrag' : 'Einträge'}`);
+}
 const plain = s => String(s).replace(/@/g, '@\u200b'); // niemanden aus Versehen anpingen
 
 function read() {
   const LEAGUES = load('js/leagues.js').LEAGUES.filter(l => l.entries), S = {};
   const stateOf = L => S[L.key] || (S[L.key] = (() => {
-    const base = Object.assign({}, ...['teams', 'league-dues', 'trades', 'trades-auto', 'draft', 'rosters-live', 'rulebook', 'entries'].map(f => load(`leagues/${L.key}/data/${f}.js`)));
+    const base = Object.assign({}, ...FILES.map(f => load(`leagues/${L.key}/data/${f}.js`)));
     return { L, base, list: base.LEAGUE_ENTRIES || [], changed: false };
   })());
   const data = s => { const b = { ...s.base, LEAGUE_ENTRIES: s.list }; return E.apply(s.L, b); };
@@ -83,15 +93,22 @@ function read() {
     return x.art === 'zurueck' ? { nr: i.number, ok: true, league: L.key, art, word: 'Zurückgenommen', text: d.title.replace(/^Zurücknehmen: /, ''), lines: [] } : { nr: i.number, ok: true, league: L.key, art, word: 'Eingetragen', text: d.title, lines: d.lines.concat(owes) };
   });
 
-  Object.values(S).filter(s => s.changed).forEach(s => {
-    const f = path.join(HUB, `leagues/${s.L.key}/data/entries.js`);
-    fs.writeFileSync(f, `${HEAD}const LEAGUE_ENTRIES = [${s.list.length ? `\n${s.list.map(e => `  ${JSON.stringify(e)}`).join(',\n')}\n` : ''}];\n`);
-    load(`leagues/${s.L.key}/data/entries.js`); // lässt sich lesen?
-    console.log(`${s.L.key}: ${s.list.length} Einträge`);
-  });
+  Object.values(S).filter(s => s.changed).forEach(s => save(s.L, s.list));
   fs.writeFileSync(RESULT, JSON.stringify(results));
   results.forEach(r => console.log(`#${r.nr} ${r.ok ? '✅' : '❌'} ${r.text}`));
   if (!results.length) console.log('Keine offenen Einträge.');
+}
+
+// Ohne Umweg über GitHub: ein Eintrag aus der Kommandozeile
+function direct(json) {
+  const raw = JSON.parse(json || 'null'), L = load('js/leagues.js').LEAGUES.find(l => l.entries && l.key === (raw || {}).liga);
+  if (!L) throw new Error('Feld „liga“ fehlt oder kennt keine Einträge (bwp, dope).');
+  const base = Object.assign({}, ...FILES.map(f => load(`leagues/${L.key}/data/${f}.js`))), list = base.LEAGUE_ENTRIES || [], x = E.clean(raw);
+  const now = l => E.apply(L, { ...base, LEAGUE_ENTRIES: l }), err = E.check(L, now(list), x);
+  if (err) throw new Error(`Nicht eingetragen: ${err}`);
+  const nr = Math.max(Math.floor(Date.now() / 1000), ...list.map(e => e.nr + 1)), d = E.describe(L, now(list), x);
+  save(L, x.art === 'zurueck' ? list.filter(e => e.nr !== x.ref) : list.concat({ nr, at: new Date().toISOString(), ...x }));
+  console.log(`✅ ${d.title}${d.lines.map(l => `\n   ${l}`).join('')}`);
 }
 
 function answer() {
@@ -106,5 +123,5 @@ function answer() {
   });
 }
 
-try { process.argv[2] === 'antworten' ? answer() : read(); }
+try { process.argv[2] === 'antworten' ? answer() : process.argv[2] === 'direkt' ? direct(process.argv[3]) : read(); }
 catch (e) { console.error(`::error::${e.message}`); process.exit(1); }

@@ -124,8 +124,8 @@ async function main() {
   const rosterLines = Object.keys(out.rosters).sort().map(tid =>
     `  "${tid}": [${out.rosters[tid].map(p => JSON.stringify(p)).join(', ')}]`);
   writeIfChanged(D('rosters-live.js'), header('ROSTERS_LIVE — volle Kader aus Sleeper', [
-    'slot: "TAXI" = Taxi Squad, "IR" = Reserve-Slot. isStarter = aktuelles Lineup.',
-  ]) + `const ROSTERS_LIVE = {\n${rosterLines.join(',\n')}\n};\n\nconst TEAM_RECORDS_LIVE = {\n  season: ${season},\n  records: ${JSON.stringify(out.records)},\n  detail: ${JSON.stringify(out.recordDetail)}\n};\n`);
+    'slot: "TAXI" = Taxi Squad, "IR" = Reserve-Slot. isStarter = aktuelles Lineup, lu = Startplatz.',
+  ]) + `const ROSTERS_LIVE = {\n${rosterLines.join(',\n')}\n};\n\n// Für welche NFL-Woche gilt die Aufstellung (isStarter, lu)?\nconst LINEUP_WEEK = ${JSON.stringify(raw.state && raw.state.season_type === 'regular' ? raw.state.week : null)};\n\nconst TEAM_RECORDS_LIVE = {\n  season: ${season},\n  records: ${JSON.stringify(out.records)},\n  detail: ${JSON.stringify(out.recordDetail)}\n};\n`);
 
   // ---- weekly-scores.js / schedule.js / position-points.js ----
   // Vorjahre bleiben erhalten (Sleeper-Liga-ID wechselt jede Saison).

@@ -686,3 +686,31 @@ td.rank small.up, td.rank small.down { font-size: 10px; font-weight: 800; margin
   .pk-bar { min-width: 0; }
 }
 .cs-board.mk { background: rgba(214,158,46,.2); color: #b7791f; margin-left: 2px; }
+
+/* 🩺 Aufstellungs-Check (Startseite, tools/nfl-lineup.js) */
+.lc-card { margin: 0 0 18px; padding: 12px 16px; }
+.lc-card.bad { border-color: color-mix(in srgb, #d93a3a 55%, var(--border)); }
+.lc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.lc-head h2 { margin: 0; font-size: 15.5px; }
+.lc-head small { color: var(--muted); }
+.lc-state { padding: 1px 9px; border-radius: 99px; font-size: 12.5px; font-weight: 700; }
+.lc-state.ok { background: color-mix(in srgb, #2e9d62 18%, var(--surface)); color: #2e9d62; }
+.lc-state.bad { background: color-mix(in srgb, #d93a3a 20%, var(--surface)); color: #e05252; }
+.lc-row { display: grid; grid-template-columns: 22px minmax(150px, auto) minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); font-size: 14.5px; line-height: 1.4; }
+.lc-row a { font-weight: 700; text-decoration: none; }
+.lc-what span { display: block; }
+.lc-what small { margin-left: 4px; color: var(--muted); }
+.lc-row.soft { color: var(--muted); font-size: 13.5px; }
+.lc-btn { display: flex; gap: 6px; }
+.lc-btn .en-btn { margin: 0; white-space: nowrap; }
+.lc-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.lc-act .seg-btn { border: 1px solid var(--border); border-radius: 99px; color: var(--text); text-decoration: none; }
+.lc-log { margin-top: 14px; font-size: 14px; }
+@media (max-width: 720px) {
+  .lc-card { padding: 11px 13px; }
+  .lc-row { grid-template-columns: 20px minmax(0, 1fr); }
+  .lc-ic { align-self: start; }
+  .lc-what, .lc-btn { grid-column: 2; }
+  .lc-what small { display: block; margin: 0; }
+  .lc-btn { margin-top: 5px; }
+}

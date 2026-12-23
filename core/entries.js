@@ -18,10 +18,12 @@
 //  Dieselbe Datei läuft im Browser (MFHFB.entries) und in Node (require), damit
 //  Formular und Workflow nach denselben Regeln prüfen.
 //
-//  Ein Eintrag: { nr: Issue-Nummer, at: ISO, id: zufällig, art, … }
+//  Ein Eintrag: { nr: Issue-Nummer (von Claude eingetragen: Zeitstempel), at: ISO, id: zufällig, art, … }
 //    beitrag     paid: [[teamId, jahr]], open: [[teamId, jahr]]
 //    trade       date, sides: [{ team, players: [name], picks: [[jahr, runde, vonTeamId]] } ×2], note
 //    verwarnung  team, season, week, no (wievielter Verstoß), text
+//    ausnahme    team, season, week, text: mit dem Commish abgesprochen, der
+//                Aufstellungs-Check (automation/aufstellung.js) warnt nicht mehr
 //    aushang     title, text, until (optional)
 //    regel       section („5“ oder „Anhang A“), text
 //    zurueck     ref: Nummer des Eintrags, der weg soll (wird nicht gespeichert)
@@ -38,6 +40,7 @@
     beitrag: { icon: '💰', label: 'Beitrag', page: 'dues', files: ['?league-dues'] },
     trade: { icon: '🔄', label: 'Trade', page: 'tradehistory', files: ['?trades', '?trades-auto', '?draft', 'rosters-live', '?league-dues'] },
     verwarnung: { icon: '⚠️', label: 'Verwarnung', page: 'erklaerung', files: [] },
+    ausnahme: { icon: '🤝', label: 'Ausnahme', page: 'home', files: [] },
     aushang: { icon: '📌', label: 'Aushang', page: 'erklaerung', files: [] },
     regel: { icon: '📕', label: 'Regel', page: 'erklaerung', files: ['?rulebook'] },
   };
@@ -95,13 +98,17 @@
         o.ROSTERS_LIVE = R;
       }
     },
+    // Verwarnungen verfallen zum Saisonende (Regelwerk Abschnitt 3, seit 23.12.2026). Eine Draftstrafe (ab dem
+    // 2. Verstoß) gilt für den nächsten Draft und steht deshalb bis September des Folgejahres.
     verwarnung(o, x) {
-      const more = x.no > 1, short = more ? `${x.no}. Verstoß` : 'Verwarnung';
-      const after = more ? 'Eigene Picks, die das Team noch hält, rutschen im nächsten Draft einen Platz nach hinten.' : 'Beim nächsten Verstoß rutscht das Team im nächsten Draft einen Spot nach hinten.';
-      const text = `${x.text.replace(/\.$/, '')}.`;
-      (o.TEAM_NOTES[x.team] = o.TEAM_NOTES[x.team] || []).push({ icon: '!', cls: 'warn', short, text: `${short} (Woche ${x.week}): ${text} ${after}`, page: 'erklaerung', season: x.season });
+      const more = x.no > 1, next = Number(x.season) + 1, over = today() >= `${next}-01-06`;
       if (more) { const P = o.DRAFT_PENALTIES[x.season] = o.DRAFT_PENALTIES[x.season] || {}; P[x.team] = (P[x.team] || 0) + 1; } // → Draft-Reihenfolge (tools/nfl-draft.js)
-      o._warn.push(`<li><b>${esc(nameOf(o, x.team))}</b> (${x.season}, Woche ${x.week}), ${short}: ${esc(text)}</li>`);
+      if (over && (!more || today() >= `${next}-09-15`)) return;
+      if (!over) o._old = false;
+      const short = over ? 'Draftstrafe' : more ? `${x.no}. Verstoß` : 'Verwarnung', text = `${x.text.replace(/\.$/, '')}.`;
+      const after = more ? `Eigene Picks, die das Team noch hält, rutschen im Draft ${next} einen Platz nach hinten.` : 'Beim nächsten Verstoß rutscht das Team im nächsten Draft einen Spot nach hinten.';
+      (o.TEAM_NOTES[x.team] = o.TEAM_NOTES[x.team] || []).push({ icon: '!', cls: 'warn', short, text: `${short} (${over ? `${x.season}, ` : ''}Woche ${x.week}): ${text} ${after}`, page: 'erklaerung', season: x.season });
+      o._warn.push(`<li><b>${esc(nameOf(o, x.team))}</b> (${over ? `${x.season}, ` : ''}Woche ${x.week}): ${esc(text)}${more ? ` ${short}.` : ''}</li>`);
     },
     aushang(o, x) {
       if (x.until && today() > x.until) return;
@@ -113,13 +120,13 @@
     },
   };
   function apply(league, data, list) {
-    const o = { ...data, TEAM_NOTES: {}, DRAFT_PENALTIES: {}, _ann: [], _warn: [] };
+    const o = { ...data, TEAM_NOTES: {}, DRAFT_PENALTIES: {}, _ann: [], _warn: [], _old: true };
     // Notiz mit while: [team, spieler] = vereinbarter Trade. Sie steht nur, solange der Spieler noch dort im Kader ist.
     const open = n => !n.while || !(data.ROSTERS_LIVE || {})[n.while[0]] || data.ROSTERS_LIVE[n.while[0]].some(p => key(p.name) === key(n.while[1]));
     Object.entries(league.teamNotes || {}).forEach(([k, l]) => { o.TEAM_NOTES[k] = l.filter(open); });
     (list || data.LEAGUE_ENTRIES || []).forEach(x => { if (FN[x.art]) FN[x.art](o, x); });
-    o.ANNOUNCEMENTS = o._ann.concat(o._warn.length ? [{ title: '🚫 Verwarnungen', highlight: true, html: `<ul>${o._warn.reverse().join('')}</ul>` }] : [], league.announcements || []);
-    delete o._ann; delete o._warn;
+    o.ANNOUNCEMENTS = o._ann.concat(o._warn.length ? [{ title: o._old ? '🚫 Draftstrafen für den nächsten Draft' : '🚫 Verwarnungen dieser Saison', highlight: true, html: `<ul>${o._warn.reverse().join('')}</ul>` }] : [], league.announcements || []);
+    delete o._ann; delete o._warn; delete o._old;
     Object.defineProperty(o, 'BASE', { value: data, enumerable: false }); // Stand ohne Einträge, fürs Zurücknehmen
     return o;
   }
@@ -175,6 +182,12 @@
       if (!int(x.season, 2026, new Date().getFullYear() + 1) || !int(x.week, 1, 18) || !int(x.no, 1, 9)) return 'Saison, Woche oder Verstoß passt nicht.';
       return str(x.text, 3, 300) ? '' : 'Bitte kurz den Grund angeben.';
     },
+    ausnahme(L, d, x) {
+      if (!teamOf(d, x.team)) return 'Bitte ein Team auswählen.';
+      if (!int(x.season, 2026, new Date().getFullYear() + 1) || !int(x.week, 1, 18)) return 'Saison oder Woche passt nicht.';
+      if ((d.LEAGUE_ENTRIES || []).some(e => e.art === 'ausnahme' && e.team === x.team && e.season === x.season && e.week === x.week)) return 'Für dieses Team steht in der Woche schon eine Ausnahme.';
+      return str(x.text, 3, 200) ? '' : 'Bitte kurz angeben, was abgesprochen ist.';
+    },
     aushang(L, d, x) {
       if (!str(x.title, 3, 90)) return 'Bitte eine Überschrift angeben (bis 90 Zeichen).';
       if (!str(x.text, 3, 2000)) return 'Bitte einen Text angeben (bis 2.000 Zeichen).';
@@ -200,7 +213,7 @@
     return CHECK[x.art](league, data, x);
   }
   // Nur bekannte Felder übernehmen
-  const FIELDS = { beitrag: ['paid', 'open'], trade: ['date', 'sides', 'note', 'until'], verwarnung: ['team', 'season', 'week', 'no', 'text'], aushang: ['title', 'text', 'until'], regel: ['section', 'text'], zurueck: ['ref'] };
+  const FIELDS = { beitrag: ['paid', 'open'], trade: ['date', 'sides', 'note', 'until'], verwarnung: ['team', 'season', 'week', 'no', 'text'], ausnahme: ['team', 'season', 'week', 'text'], aushang: ['title', 'text', 'until'], regel: ['section', 'text'], zurueck: ['ref'] };
   function clean(x) {
     const o = { art: x.art };
     (FIELDS[x.art] || []).forEach(f => { if (x[f] !== undefined && x[f] !== '' && x[f] !== null) o[f] = typeof x[f] === 'string' ? x[f].trim() : x[f]; });
@@ -221,9 +234,10 @@
       return { title: `Trade: ${n(x.sides[0].team)} ↔ ${n(x.sides[1].team)}`, lines: x.sides.map(s => `${n(s.team)} gibt: ${g(s)}`).concat(`Datum: ${day(x.date)}`, x.note ? `Notiz: ${x.note}` : []) };
     }
     if (x.art === 'verwarnung') return { title: `${x.no > 1 ? `${x.no}. Verstoß` : 'Verwarnung'}: ${n(x.team)}, Woche ${x.week}`, lines: [x.text] };
+    if (x.art === 'ausnahme') return { title: `Ausnahme: ${n(x.team)}, Woche ${x.week}`, lines: [x.text, 'Der Aufstellungs-Check warnt in dieser Woche nicht mehr.'] };
     if (x.art === 'aushang') return { title: `Aushang: ${x.title}`, lines: [x.text].concat(x.until ? `Sichtbar bis ${day(x.until)}` : []) };
     if (x.art === 'regel') return { title: `Nachtrag zu Abschnitt ${x.section}`, lines: [x.text] };
-    if (x.art === 'zurueck') { const e = (data.LEAGUE_ENTRIES || []).find(q => q.nr === x.ref); return { title: `Zurücknehmen: ${e ? describe(league, data, e).title : '#' + x.ref}`, lines: [`Eintrag #${x.ref} vom ${e ? day(e.at) : '?'} wird gelöscht.`] }; }
+    if (x.art === 'zurueck') { const e = (data.LEAGUE_ENTRIES || []).find(q => q.nr === x.ref); return { title: `Zurücknehmen: ${e ? describe(league, data, e).title : '#' + x.ref}`, lines: [`Der Eintrag vom ${e ? day(e.at) : '?'} wird gelöscht.`] }; }
     return { title: 'Unbekannter Eintrag', lines: [] };
   }
 

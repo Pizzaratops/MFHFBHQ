@@ -134,6 +134,9 @@ function dataChecks(cal) {
   const safe = (key, fn) => { try { fn(); } catch (e) { console.log(`   Prüfung ${key} übersprungen: ${e.message}`); } };
   const inSeason = cal.season && cal.weeks[1] && NOW > cal.weeks[1].first.getTime() - 14 * DAY && NOW < cal.weeks[Math.max(...Object.keys(cal.weeks).map(Number))].last.getTime() + 1 * DAY;
 
+  // Mittwoch 10 Uhr vor dem ersten Kickoff der Woche: Ab da laufen Vorab-Stand und Aufstellungs-Check
+  const wednesday = w => { const day = new Date(cal.weeks[w].first.getTime() - 6 * H); day.setUTCDate(day.getUTCDate() - (day.getUTCDay() - 3 + 7) % 7); return zoned(day.toISOString().slice(0, 10), '10:00', 'Europe/Berlin'); };
+
   for (const [lg, L] of Object.entries(LEAGUES)) {
     const D = (f, n) => load(`leagues/${lg}/data/${f}.js`, n), leagues = [lg], k = s => `${lg}-${s}`;
     safe(k('kader'), () => {
@@ -165,12 +168,18 @@ function dataChecks(cal) {
     safe(k('snapshot'), () => {
       const SCHED = (D('schedule', 'SCHEDULE') || {})[cal.season] || {}, w = cal.week;
       if (!w || !(SCHED[w] || []).length) return;
-      const day = new Date(cal.weeks[w].first.getTime() - 6 * H); day.setUTCDate(day.getUTCDate() - (day.getUTCDay() - 3 + 7) % 7);
-      const open = zoned(day.toISOString().slice(0, 10), '10:00', 'Europe/Berlin'), SN = ((D('matchup-snapshots', 'MATCHUP_SNAPSHOTS') || {})[cal.season] || {})[w];
+      const open = wednesday(w), SN = ((D('matchup-snapshots', 'MATCHUP_SNAPSHOTS') || {})[cal.season] || {})[w];
       if (NOW < open.getTime() + 3.5 * H || NOW > cal.weeks[w].first) { facts[k('snapshot')] = { ok: true, text: SN ? `Woche ${w}` : `Woche ${w} ab ${fmt(open)}` }; return; }
       check(k('snapshot'), SN && Object.keys(SN).length > 0, `Woche ${w}`, { job: L.live, leagues, grace: 12, title: `${L.name}: Projektion für Woche ${w} nicht gesichert`, text: `Bis zum Kickoff (${fmt(cal.weeks[w].first)}) muss der Vorab-Stand gespeichert sein, sonst fehlt „Projektion gegen Ergebnis“ für Woche ${w}.` });
     });
   }
+  for (const [lg, L] of Object.entries(LEAGUES)) safe(`${lg}-aufstellung`, () => {
+    const key = `${lg}-aufstellung`, w = cal.week, A = load(`leagues/${lg}/data/lineup-check.js`, 'LINEUP_CHECK') || {};
+    if (!w || !inSeason) { facts[key] = { ok: true, text: 'Pause bis zum Saisonstart' }; return; }
+    if (NOW < wednesday(w).getTime() + 3.5 * H) { facts[key] = { ok: true, text: `Woche ${w} ab ${fmt(wednesday(w))}` }; return; }
+    const n = (A.issues || []).filter(x => x.type !== 'wackelt' && !x.ok).length;
+    check(key, A.week === w && NOW - new Date(A.checked) < 6 * H, `Woche ${w}, ${n ? `${n} offen` : 'alles komplett'}`, { job: L.live, leagues: [lg], grace: 12, title: `${L.name}: Aufstellungs-Check steht`, text: `Letzter Check ${A.checked ? fmt(A.checked) : 'unbekannt'}, Woche ${A.week || '?'} (erwartet: Woche ${w}). Vor dem Kickoff kommt so keine Warnung bei leeren Plätzen, Bye oder Out.` });
+  });
   safe('bwp-report', () => {
     const S = load('leagues/bwp/data/status-report.js', 'STATUS_REPORT_DATA') || {}, stale = (S.leagues || []).filter(l => l.stale);
     if (!inSeason) { facts['bwp-report'] = { ok: true, text: 'Pause bis zum Saisonstart' }; return; }

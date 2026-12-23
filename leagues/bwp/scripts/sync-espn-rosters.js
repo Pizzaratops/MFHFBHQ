@@ -63,6 +63,9 @@ function loadLeagueTeams() {
   return sandbox.LEAGUE_TEAMS;
 }
 
+// lineupSlotId → Bezeichnung wie in js/leagues.js (lineupSlots)
+const LINEUP = { 0: 'QB', 2: 'RB', 3: 'FLEX', 4: 'WR', 5: 'FLEX', 6: 'TE', 7: 'SUPER_FLEX', 16: 'DEF', 17: 'K', 23: 'FLEX' };
+
 function normalizeName(s) {
   return (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
@@ -144,6 +147,7 @@ async function main() {
       const slot = entry.lineupSlotId;
       player.isStarter = slot != null ? ![20, 21].includes(slot) : null;
       if (slot === 21) player.slot = 'IR';
+      if (player.isStarter && LINEUP[slot]) player.lu = LINEUP[slot]; // Startplatz, für den Aufstellungs-Check (automation/aufstellung.js)
       const inj = p.injuryStatus;
       if (inj && inj !== 'ACTIVE') {
         player.status = inj === 'QUESTIONABLE' ? 'Q'
@@ -199,6 +203,9 @@ async function main() {
 const ROSTERS_LIVE = {
 ${rosterLines.join(',\n')}
 };
+
+// Für welche NFL-Woche gilt die Aufstellung (isStarter, lu)?
+const LINEUP_WEEK = ${JSON.stringify(data.scoringPeriodId || null)};
 
 const TEAM_RECORDS_LIVE = {
   season: ${cfg.ESPN_SEASON},

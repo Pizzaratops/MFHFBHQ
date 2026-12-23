@@ -127,6 +127,7 @@
       const t = byRoster[r.roster_id];
       if (!t) return;
       const starters = new Set(r.starters || []);
+      const slotOf = {}; (r.starters || []).forEach((pid, i) => { slotOf[pid] = ((raw.league || {}).roster_positions || [])[i]; }); // starters steht in der Reihenfolge der Startplätze
       const taxi = new Set(r.taxi || []);
       const reserve = new Set(r.reserve || []);
       rosters[t.id] = (r.players || []).map(pid => {
@@ -135,6 +136,7 @@
         const out = { name: d.name, pos: d.pos, nfl: d.nfl, isStarter: starters.has(pid) };
         const st = mapStatus(p && p.injury_status);
         if (st) out.status = st;
+        if (out.isStarter && slotOf[pid]) out.lu = slotOf[pid];
         if (reserve.has(pid)) { out.slot = 'IR'; if (!out.status) out.status = 'IR'; }
         if (taxi.has(pid)) out.slot = 'TAXI';
         if (p && p.years_exp === 0) out.rookie = true;

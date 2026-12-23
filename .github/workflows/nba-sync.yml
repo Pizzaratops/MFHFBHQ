@@ -167,6 +167,9 @@ jobs:
           go worldcup-sync.yml
           # alle zwei Stunden
           if [ $((10#$UH % 2)) -eq 0 ]; then go bwp-live.yml; go dope-sync.yml; fi
+          # Aufstellungs-Check eine Stunde vor den 19-Uhr-Spielen (Do bis So, US-Winterzeit): Die Inaktiven stehen dann fest.
+          # Im Sommer liegt 18 Uhr Berlin auf dem Zwei-Stunden-Takt, dann passt es ohnehin.
+          case "$UD" in 0|4|5|6) if uh 17; then go bwp-live.yml; go dope-sync.yml; fi ;; esac
           # täglich (Berlin)
           if bh 09 21; then go bwp-sync.yml; go nfl-sync.yml; fi
           if bh 10; then go nfl-college-scouting.yml; fi

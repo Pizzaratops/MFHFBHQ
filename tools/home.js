@@ -6,6 +6,7 @@
 //  und Draft Day aus der Draft-Datei, dazu der nächste NFL-Kickoff aus
 //  dem Matchup-Advantage-Spielplan (nflverse-Zeiten = US-Ostküste,
 //  hier in Ortszeit umgerechnet). Vergangene Termine werden ausgeblendet.
+//  Unter den Countdowns: 🩺 Aufstellungs-Check vor dem Kickoff (tools/nfl-lineup.js).
 //  Ganz unten: „Unter der Haube“ (core/flow.js), der Weg der Daten mit Lämpchen.
 // ============================================================
 
@@ -195,7 +196,7 @@ MFHFB.pages.register({
   label: 'Übersicht',
   icon: '🏠',
   applies: { scoring: ['points'] },
-  data: ['teams', 'weekly-scores', '?draft', '?sport:matchup-advantage', '?rosters-live', '?player-stats', '?position-points', '?schedule', '?max-pf', '?league-info', '?projections', '?playoff-scores'],
+  data: ['teams', 'weekly-scores', '?draft', '?sport:matchup-advantage', '?rosters-live', '?player-stats', '?position-points', '?schedule', '?max-pf', '?league-info', '?projections', '?playoff-scores', '?lineup-check'],
   mount(root, ctx) {
     const els = [...root.querySelectorAll('[data-cd]')];
     if (els.length) {
@@ -225,7 +226,7 @@ MFHFB.pages.register({
       <div class="page-head">
         <h1 class="page-title display">${e(league.emoji)} ${e(league.name)}</h1>
         <div class="page-sub">${e(league.platform)} · ${e(league.format)} · ${(data.LEAGUE_TEAMS || []).length} Teams${season ? ' · Saison ' + e(season) : ''}${weeks.length ? ' · Woche ' + weeks[weeks.length - 1] : ''} ${MFHFB.flow.jump(ctx)}${MFHFB.entries.button(league)}</div>
-      </div>` + countdowns(data, e, league);
+      </div>` + countdowns(data, e, league) + (MFHFB.lineupCheck ? MFHFB.lineupCheck(ctx) : '');
     if (!weeks.length) return head + ui.empty('Saison noch nicht gestartet', 'Sobald die ersten Ergebnisse da sind, erscheint hier die Übersicht.', '🏈') + MFHFB.flow.html(ctx);
     const st = nqState(ctx);
     const last = weeks[weeks.length - 1];

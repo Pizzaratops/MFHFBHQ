@@ -12,6 +12,8 @@
 //
 //  Knopf auf einer Seite: MFHFB.entries.button(league, 'beitrag', 'Zahlung eintragen')
 //  (leer, wenn der Modus aus ist oder die Liga das nicht kennt).
+//  Link in einer Mail: #/commish/<liga>/<art>/<team>/<woche>/<text> schaltet den
+//  Modus ein und öffnet das Formular vorausgefüllt (deepLink, aufgerufen in js/hub.js).
 // ============================================================
 
 (function () {
@@ -21,7 +23,8 @@
   const league = () => LEAGUES.find(l => l.key === document.body.getAttribute('data-league')) || null;
   const redraw = () => window.dispatchEvent(new Event('hashchange'));
 
-  const button = (l, kind, label) => (isOn() && (l.entries || []).length && (!kind || l.entries.includes(kind)) ? `<button type="button" class="en-btn no-share" data-enopen="${kind || ''}">✍️ ${label || 'Eintragen'}</button>` : '');
+  // fill = vorausgefüllte Felder, z. B. { team, week, text }
+  const button = (l, kind, label, fill) => (isOn() && (l.entries || []).length && (!kind || l.entries.includes(kind)) ? `<button type="button" class="en-btn no-share" data-enopen="${kind || ''}"${fill ? ` data-enfill="${e(JSON.stringify(fill))}"` : ''}>${/^\p{Extended_Pictographic}/u.test(label || '') ? '' : '✍️ '}${label || 'Eintragen'}</button>` : '');
   const switchHtml = l => ((l.entries || []).length ? `<button type="button" class="en-switch" data-enswitch aria-pressed="${isOn()}">✍️ Commish-Modus ${isOn() ? 'aus' : 'an'}schalten</button>` : '');
   function toast(msg) { document.querySelectorAll('.en-toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'fs-toast en-toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 6000); }
   function setOn(v) { LS.set('commish', v ? '1' : null); toast(v ? '✍️ Commish-Modus an: „Eintragen“ steht jetzt oben auf der Startseite von Foodball und DOPE.' : 'Commish-Modus aus.'); }
@@ -31,7 +34,7 @@
   const FILES = ['teams', 'rosters-live', '?league-dues', '?trades', '?trades-auto', '?draft', '?rulebook', '?league-info', '?weekly-scores'];
   const $ = q => S.el.querySelector(q);
 
-  async function open(l, kind) {
+  async function open(l, kind, fill) {
     if (!l || !(l.entries || []).length || S) return;
     const el = document.createElement('div'); el.className = 'en-back';
     el.innerHTML = '<div class="en-sheet" role="dialog" aria-modal="true" aria-label="Eintragen"><div class="native-loading"><div class="spinner"></div>Lade …</div></div>';
@@ -40,13 +43,21 @@
     S = { l, el, kind: l.entries.includes(kind) ? kind : l.entries[0] };
     try { S.data = await MFHFB.data.load(l, FILES); } catch (x) { close(); toast('Daten konnten nicht geladen werden: ' + x.message); return; }
     if (!S) return;
-    S.f = blank(); render();
+    S.f = blank(); Object.assign(S.f[S.kind], fill || {}); render();
+  }
+  // „#/commish/dope/verwarnung/r4xon/16/Text“ → Zielseite und Formular
+  function deepLink(hash) {
+    const [key, kind, team, week, text] = hash.replace(/^#\/?commish\/?/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch (y) { return x; } }), l = LEAGUES.find(x => x.key === key && (x.entries || []).length);
+    if (!l) return '#/';
+    const fill = {}; if (team) fill.team = team; if (Number(week)) fill.week = Number(week); if (text) fill.text = text;
+    if (kind) setTimeout(() => open(l, kind, fill), 400); // erst die Seite, dann das Fenster darüber
+    return `#/${l.key}`;
   }
   function close() { if (!S) return; clearTimeout(S.timer); S.el.remove(); S = null; document.body.classList.remove('en-open'); }
 
   const season = () => Number((S.data.LEAGUE_INFO || {}).season) || Math.max(0, ...Object.keys(S.data.WEEKLY_SCORES || {}).map(Number)) || new Date().getFullYear();
   const week = () => { const w = Math.max(1, ...Object.keys((S.data.WEEKLY_SCORES || {})[season()] || {}).map(Number)); return Math.min(18, Number((S.data.LEAGUE_INFO || {}).nflWeek) || w); };
-  const blank = () => ({ beitrag: { chg: {} }, trade: { a: '', b: '', pa: [], pb: [], ka: [], kb: [], date: E.today(), note: '' }, verwarnung: { team: '', week: week(), no: 0, text: '' }, aushang: { title: '', text: '', until: '' }, regel: { section: '', text: '' }, undo: null });
+  const blank = () => ({ beitrag: { chg: {} }, trade: { a: '', b: '', pa: [], pb: [], ka: [], kb: [], date: E.today(), note: '' }, verwarnung: { team: '', week: week(), no: 0, text: '' }, ausnahme: { team: '', week: week(), text: '' }, aushang: { title: '', text: '', until: '' }, regel: { section: '', text: '' }, undo: null });
   const teams = () => S.data.LEAGUE_TEAMS || [];
   const team = id => teams().find(t => t.id === id) || {};
   const strikes = id => ((S.data.TEAM_NOTES || {})[id] || []).filter(n => n.cls === 'warn' && (n.season || 2026) === season()).length;
@@ -60,6 +71,7 @@
     if (k === 'beitrag') { const l = v => Object.entries(f.chg).filter(x => x[1] === v).map(x => { const [t, y] = x[0].split('|'); return [t, Number(y)]; }); return { art: k, paid: l(true), open: l(false) }; }
     if (k === 'trade') { const side = (t, p, q) => ({ team: t, players: p, picks: q.map(x => { const [y, r, from] = x.split('|'); return [Number(y), Number(r), from]; }) }); return { art: k, date: f.date, sides: [side(f.a, f.pa, f.ka), side(f.b, f.pb, f.kb)], note: f.note, until: offUntil(f.date) }; }
     if (k === 'verwarnung') return { art: k, team: f.team, season: season(), week: Number(f.week), no: Number(f.no) || strikes(f.team) + 1, text: f.text };
+    if (k === 'ausnahme') return { art: k, team: f.team, season: season(), week: Number(f.week), text: f.text };
     return { art: k, ...f };
   }
 
@@ -98,10 +110,14 @@
       return `${teamSelect('team', f.team, 'Team')}
         <div class="en-two"><label class="en-f"><span>Woche</span><select data-in="week">${Array.from({ length: 18 }, (_, i) => opt(i + 1, `Woche ${i + 1}`, f.week)).join('')}</select></label>
         <label class="en-f"><span>Wievielter Verstoß?</span><select data-in="no">${[1, 2, 3, 4, 5].map(i => opt(i, i === 1 ? 'Verwarnung' : `${i}. Verstoß`, no)).join('')}</select></label></div>
-        ${f.team ? `<p class="en-hint">${n ? `Dieses Team hat ${season()} schon ${n === 1 ? 'eine Verwarnung' : `${n} Einträge`}. ` : `Noch keine Verwarnung ${season()}. `}${no > 1 ? 'Ab dem 2. Verstoß rutschen die eigenen Picks im nächsten Draft nach hinten.' : ''}</p>` : ''}
+        ${f.team ? `<p class="en-hint">${n ? `Dieses Team hat in dieser Saison schon ${n === 1 ? 'eine Verwarnung' : `${n} Einträge`}. ` : 'Noch keine Verwarnung in dieser Saison. '}${no > 1 ? 'Ab dem 2. Verstoß rutschen die eigenen Picks im nächsten Draft nach hinten.' : ''}</p>` : ''}
         <label class="en-f"><span>Grund</span><textarea data-in="text" rows="3" maxlength="300" placeholder="z. B. Kicker in der Bye-Woche gestartet">${e(f.text)}</textarea></label>
         <div class="en-chips">${['Leerer Startplatz', 'Spieler mit Bye gestartet', 'Spieler mit Status Out gestartet', 'Spieler auf IR gestartet'].map(t => `<button type="button" class="en-chip" data-fill="${e(t)}">${e(t)}</button>`).join('')}</div>`;
     },
+    ausnahme: f => `<p class="en-hint">Mit dir abgesprochen, zum Beispiel weil alle RBs verletzt sind. Der Aufstellungs-Check warnt dann in dieser Woche nicht mehr.</p>
+        ${teamSelect('team', f.team, 'Team')}
+        <label class="en-f"><span>Woche</span><select data-in="week">${Array.from({ length: 18 }, (_, i) => opt(i + 1, `Woche ${i + 1}`, f.week)).join('')}</select></label>
+        <label class="en-f"><span>Was ist abgesprochen?</span><textarea data-in="text" rows="3" maxlength="200" placeholder="z. B. alle RBs verletzt, kein Drop">${e(f.text)}</textarea></label>`,
     aushang: f => `<label class="en-f"><span>Überschrift</span><input type="text" data-in="title" maxlength="90" value="${e(f.title)}"></label>
         <label class="en-f"><span>Text</span><textarea data-in="text" rows="6" maxlength="2000" placeholder="Leerzeile = neuer Absatz, „- “ am Zeilenanfang = Liste">${e(f.text)}</textarea></label>
         <label class="en-f"><span>Sichtbar bis (leer = immer)</span><input type="date" data-in="until" value="${e(f.until)}" min="${E.today()}"></label>`,
@@ -175,7 +191,7 @@
   document.addEventListener('click', ev => {
     const t = ev.target, q = s => t.closest(s);
     if (!S) {
-      const o = q('[data-enopen]'); if (o) { open(league(), o.dataset.enopen); return; }
+      const o = q('[data-enopen]'); if (o) { open(league(), o.dataset.enopen, o.dataset.enfill ? JSON.parse(o.dataset.enfill) : null); return; }
       if (q('[data-enswitch]')) { setOn(!isOn()); redraw(); }
       return;
     }
@@ -204,5 +220,5 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S && S.sent && !S.sent.done) { clearTimeout(S.timer); poll(); } });
   window.addEventListener('hashchange', () => { if (S && league() !== S.l) close(); });
 
-  Object.assign(E, { isOn, setOn, button, switchHtml, open: k => open(league(), k) });
+  Object.assign(E, { isOn, setOn, button, switchHtml, deepLink, toast, open: k => open(league(), k) });
 })();

@@ -50,7 +50,9 @@ css/hub.css           Shell (MFHFB-Navy/Orange, Barlow Condensed, Hell/Dunkel)
 css/app.css           Basis der nativen Ansicht (Layout, Navigation, Tabellen, Karten, Charts, Teilen)
 css/nfl.css, nba.css, cbb.css, usm.css  sportspezifische Styles
 automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, startet neu, meldet per Issue),
-                      eintragen.js (übernimmt „✍️“-Issues des Repo-Besitzers in leagues/<liga>/data/entries.js), auto-lineup.js
+                      aufstellung.js (Foodball + DOPE: leerer Startplatz, Bye oder Out vor dem Kickoff → Karte auf der Startseite und Mail),
+                      eintragen.js (übernimmt „✍️“-Issues des Repo-Besitzers in leagues/<liga>/data/entries.js), auto-lineup.js,
+                      lib/hub.js (Daten laden, Rechenlogik der Website in Node, GitHub-API, Push)
 .github/workflows/    Sync-Workflows (nfl-*, bwp-*, dope-*, nba-*, tthq-*, funkytown-*)
 ```
 
@@ -64,6 +66,8 @@ automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, 
 Formular im Hub → vorausgefülltes GitHub-Issue („✍️ …“) → `.github/workflows/eintragen.yml` prüft mit denselben Regeln wie das Formular, schreibt `leagues/<liga>/data/entries.js`, antwortet im Issue und schließt es → `core/data.js` mischt die Einträge auf allen Seiten ein. Bleibt eins liegen, startet der Wächter den Lauf neu.
 - Es zählen nur Issues des Repo-Besitzers. Der Commish-Modus blendet nur die Knöpfe ein, er schützt nichts.
 - Die von Hand gepflegten Dateien (`league-dues.js`, `trades.js`, `rulebook.js`, `teamNotes`) bleiben die Grundlage. Zurücknehmen löscht den Eintrag, der alte Stand ist wieder da.
+- Schickt Beyaz etwas an Claude: `node automation/eintragen.js direkt '{"liga":"dope","art":"beitrag","paid":[["svennyg",2027]]}'`, danach `entries.js` committen. Gleiche Prüfung, lässt sich genauso zurücknehmen.
+- Verwarnungen verfallen am 6. Januar nach der Saison von selbst, Draftstrafen stehen bis nach dem Draft.
 - Neue Art von Eintrag: `KINDS`, `FN`, `CHECK`, `FIELDS` und `describe` in `core/entries.js`, Formular in `core/entries-form.js`, freischalten über `entries: […]` der Liga in `js/leagues.js`.
 
 Modi pro Liga (`js/leagues.js`): `legacy` bettet die bisherige Seite ein; mit `nativePreview: true` gibt es den Button „✨ Neue Version“ (pro Liga im Browser gemerkt). `native` = neue Version für alle.

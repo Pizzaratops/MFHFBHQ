@@ -74,6 +74,15 @@
 
     const players = opts.loadPlayers ? await opts.loadPlayers() : {};
 
+    // players/nfl kommt höchstens einmal am Tag (5 MB). Verletzungsstatus und Team ändern sich schneller,
+    // die Wochenprojektionen liefern beides frisch mit (3.300 Spieler, geprüft 23.12.2026).
+    if (Object.keys(players).length && state.season_type === 'regular' && state.week >= 1) {
+      const rows = await getJson(`${API2}/projections/nfl/${state.season}/${state.week}?season_type=regular&${posQuery()}`).catch(e => { log(`⚠️ Status-Abgleich: ${e.message}`); return []; });
+      let n = 0;
+      rows.forEach(x => { const p = players[x.player_id], q = x.player; if (!p || !q) return; if ((p.injury_status || null) !== (q.injury_status || null)) n++; p.injury_status = q.injury_status || null; if (q.team) p.team = q.team; });
+      log(`Status-Abgleich: ${rows.length} Spieler, ${n} geändert.`);
+    }
+
     const raw = { state, league, users, rosters, tradedPicks, drafts, draftPicks, matchupsByWeek, winnersBracket, losersBracket, transactions, players };
 
     if (opts.withStats) {

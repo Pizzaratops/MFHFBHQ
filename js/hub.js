@@ -4,7 +4,8 @@
 //  Routen (hash-basiert, wie in den bisherigen Seiten):
 //    #/                 → Landing mit den Liga-Kacheln
 //    #/<liga>           → Liga-Ansicht
-//    #/commish          → „✍️ Eintragen“ auf diesem Gerät einschalten
+//    #/commish          → „✍️ Eintragen“ auf diesem Gerät einschalten; mit /<liga>/<art>/… dahinter
+//                         öffnet sich gleich das Formular (Links in den Mails des Aufstellungs-Checks)
 //    #/<liga>/<rest>    → Liga-Ansicht, <rest> wird als Hash an die
 //                         eingebettete Seite durchgereicht (Deep-Links,
 //                         Reload bleibt auf derselben Unterseite).
@@ -59,7 +60,7 @@
 
   function route() {
     // #/commish: ✍️ Eintragen auf diesem Gerät einschalten (core/entries-form.js)
-    if (/^#\/?commish$/.test(location.hash)) { MFHFB.entries.setOn(true); history.replaceState(null, '', '#/'); }
+    if (/^#\/?commish(\/|$)/.test(location.hash)) { MFHFB.entries.setOn(true); history.replaceState(null, '', MFHFB.entries.deepLink(location.hash)); }
     const { league, sub } = parseRoute();
     closeMenu();
     if (!league) {

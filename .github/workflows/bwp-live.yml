@@ -2,6 +2,7 @@ name: BWP Live (Kader, Trades, Projektionen, Status Report)
 
 # Bear Witch Project (ESPN 91260355), alle 2 Stunden + manuell startbar:
 #   sync-espn-rosters.js     -> rosters-live.js, neu erkannte Trades -> trades-auto.js
+#   aufstellung.js bwp       -> lineup-check.js, am Spieltag Mail (Issue) mit Lücken in der Aufstellung
 #   sync-projections.js bwp  -> projections.js (Sleeper + ESPN, Liga-Scoring)
 #   snapshot-matchups.js bwp -> matchup-snapshots.js (nur Mi 10 Uhr bis Kickoff)
 #   sync-status-report.js    -> status-report.js
@@ -18,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # Aufstellungs-Check
 
 concurrency:
   group: bwp-data
@@ -58,6 +60,16 @@ jobs:
           SWID: ${{ secrets.SWID }}
         run: node scripts/sync-espn-rosters.js
 
+      # leerer Platz, Bye, Out/IR in der Startaufstellung → Karte auf der Startseite, am Spieltag Mail an Beyaz
+      - name: Aufstellungs-Check
+        id: lineup
+        if: steps.rosters.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node ../../automation/aufstellung.js bwp
+
       - name: Live-Projektionen
         id: proj
         continue-on-error: true
@@ -97,7 +109,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add js/espn-sync.js data/rosters-live.js data/trades-auto.js data/status-report.js data/projections.js data/matchup-snapshots.js
+          git add js/espn-sync.js data/rosters-live.js data/trades-auto.js data/status-report.js data/projections.js data/matchup-snapshots.js data/lineup-check.js
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -114,7 +126,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.rosters.outcome == 'failure' || steps.status.outcome == 'failure' || steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure'
+        if: steps.rosters.outcome == 'failure' || steps.status.outcome == 'failure' || steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure' || steps.lineup.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben)."
           exit 1

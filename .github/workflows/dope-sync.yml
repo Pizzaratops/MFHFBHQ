@@ -4,7 +4,8 @@ name: DOPE Sync (Sleeper)
 # öffentlichen Sleeper-API (Teams, Kader, Scores, Spielplan inkl. Playoffs,
 # Rookie Draft, Trades, Picks, Stats, Settings, Positions-Punkte) nach
 # leagues/dope/data/, danach Live-Projektionen (Sleeper + ESPN), Matchup-
-# Snapshots (nur Mi 10 Uhr bis Kickoff), Fantasy Power Score und Max PF.
+# Snapshots (nur Mi 10 Uhr bis Kickoff), Fantasy Power Score, Max PF und der
+# Aufstellungs-Check (automation/aufstellung.js, am Spieltag mit Mail).
 # Keine Secrets nötig.
 # Alle 2 Stunden (Minute 15) + manuell startbar.
 
@@ -15,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # Aufstellungs-Check
 
 concurrency:
   group: dope-data
@@ -59,6 +61,15 @@ jobs:
           SLEEPER_PLAYERS_CACHE_PATH: /tmp/sleeper-players-slim.json
         run: node scripts/sync-sleeper.js
 
+      # leerer Platz, Bye, Out/IR in der Startaufstellung → Karte auf der Startseite, am Spieltag Mail an Beyaz
+      - name: Aufstellungs-Check
+        id: lineup
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node ../../automation/aufstellung.js dope
+
       - name: Live-Projektionen
         id: proj
         continue-on-error: true
@@ -99,7 +110,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure' || steps.maxpf.outcome == 'failure'
+        if: steps.proj.outcome == 'failure' || steps.snap.outcome == 'failure' || steps.roll.outcome == 'failure' || steps.maxpf.outcome == 'failure' || steps.lineup.outcome == 'failure'
         run: |
-          echo "::error::Saisonwechsel, Projektionen, Snapshots oder Max PF: ein Schritt ist fehlgeschlagen oder eine Quelle fehlte (siehe oben). Die übrigen Daten wurden gespeichert."
+          echo "::error::Saisonwechsel, Projektionen, Snapshots, Max PF oder Aufstellungs-Check: ein Schritt ist fehlgeschlagen oder eine Quelle fehlte (siehe oben). Die übrigen Daten wurden gespeichert."
           exit 1
