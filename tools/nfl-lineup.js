@@ -35,7 +35,7 @@
       ${rows(hard, 'bad', '🔴', W.limit, x => btn('ausnahme', '🤝 abgesprochen', x))}
       ${rows(soft.filter(x => x.ok), 'soft', '🤝', x => `abgesprochen: ${e(x.ok)}`)}
       ${rows(soft.filter(x => !x.ok), 'soft', '🟡', W.limit)}
-      ${on && hard.length ? `<div class="lc-act"><a class="seg-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(W.chat(S, hard, name))}">💬 In WhatsApp schicken</a><button type="button" class="seg-btn" data-lccopy="${e(W.chat(S, hard, name))}">📋 Text kopieren</button></div>` : ''}
+      ${on && hard.length ? `<div class="lc-act"><a class="seg-btn" target="_blank" rel="noopener" href="${W.whatsapp(W.chat(S, hard, name))}">💬 In WhatsApp schicken</a><button type="button" class="seg-btn" data-lccopy="${e(W.chat(S, hard, name))}">📋 Text kopieren</button></div>` : ''}
       ${log.length ? `<div class="lc-log"><b>Beim Kickoff noch drin</b>${rows(log, 'soft', '⚠️', null, (x, own) => btn('verwarnung', '⚠️ Verwarnung', { ...x, text: own.map(W.fault).join(', ') }) + btn('ausnahme', '🤝 abgesprochen', x))}</div>` : ''}
     </section>`;
   };

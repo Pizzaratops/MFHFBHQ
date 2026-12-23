@@ -7,6 +7,7 @@
 //    limit(fall)       „Kickoff So 19:00 Uhr“ bzw. „bis So 19:00 Uhr“ (leerer Platz, Bye)
 //    chat(check, fälle, teamname) → fertiger Text für WhatsApp oder den Sleeper-Chat
 //    fault(fall)       „Chuba Hubbard trotz Out gestartet“, Grund für eine Verwarnung
+//    whatsapp(text)    Link, der WhatsApp mit diesem Text öffnet (Gruppe wählt man dort)
 // ============================================================
 
 (function (factory) {
@@ -28,5 +29,8 @@
   // Begründung für eine Verwarnung: „Chuba Hubbard trotz Out gestartet“
   const HOW = { IR: 'von der IR', PUP: 'von der PUP-Liste', SUSP: 'trotz Sperre', SUSPENSION: 'trotz Sperre' };
   const fault = x => (x.type === 'leer' || !x.player ? x.text.replace(' ist leer', ' leer') : `${x.player} ${x.type === 'bye' ? 'mit Bye' : x.type === 'frei' ? 'ohne NFL-Team' : HOW[x.status] || 'trotz Out'} gestartet`);
-  return { when, limit, byLimit, teams, chat, fault, hour: d => parts(d).h };
+  // Für Links in Markdown: auch Klammern und Apostroph kodieren, sonst bricht der Link daran ab
+  const enc = s => encodeURIComponent(s).replace(/[()'!*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+  const whatsapp = s => `https://wa.me/?text=${enc(s)}`;
+  return { when, limit, byLimit, teams, chat, fault, enc, whatsapp, hour: d => parts(d).h };
 });

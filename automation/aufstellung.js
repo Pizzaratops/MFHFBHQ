@@ -27,6 +27,7 @@
 //  Usage: node automation/aufstellung.js bwp|dope
 //    NOW=2026-12-24T12:00:00Z   Uhrzeit für Tests
 //    AUFSTELLUNG_DRY=1          schreibt die Datei, zeigt nur, was an GitHub ginge
+//    AUFSTELLUNG_TEST=1         schickt nur eine Beispiel-Mail (Workflow „DOPE Sync“, Haken „testwarnung“)
 //    AUFSTELLUNG_ISSUE=x.json   offenes Issue aus einer Datei (Test)
 //    HUB_ROOT=…                 anderer Hub-Ordner (Test)
 // ============================================================
@@ -38,7 +39,7 @@ const W = require('../sports/nfl/lineup-text.js'), { when, hour } = W;
 
 const lg = process.argv[2];
 if (!['bwp', 'dope'].includes(lg)) { console.error('Usage: aufstellung.js bwp|dope'); process.exit(1); }
-const NOW = process.env.NOW ? new Date(process.env.NOW) : new Date(), DRY = process.env.AUFSTELLUNG_DRY === '1';
+const NOW = process.env.NOW ? new Date(process.env.NOW) : new Date(), DRY = process.env.AUFSTELLUNG_DRY === '1', TEST = process.env.AUFSTELLUNG_TEST === '1';
 const MIN = 60e3, H = 60 * MIN;
 const FIRST = 15 * H, LAST_CALL = 155 * MIN; // erste Mail vor der Frist · letzte Erinnerung
 const FILE = `leagues/${lg}/data/lineup-check.js`;
@@ -96,7 +97,7 @@ function run() {
   const ids = [...new Set(pairs.flatMap(g => [g.home, g.away]))], same = Number(old.season) === season && old.week === week;
   const log = Number(old.season) === season ? { ...(old.log || {}) } : {};
   const rosters = D('rosters-live', 'ROSTERS_LIVE') || {}, lineupWeek = D('rosters-live', 'LINEUP_WEEK');
-  const S = { season, week, round: playoffs && pairs[0] ? pairs[0].label : undefined, checked: NOW.toISOString(), main: C.main.toISOString(), last: C.last.toISOString(), teams: ids, issues: [], log };
+  const S = { season, week, round: playoffs && pairs[0] ? pairs[0].label : undefined, checked: NOW.toISOString(), main: C.main.toISOString(), last: C.last.toISOString(), teams: ids, issues: [], log, mail: old.mail };
   if (lineupWeek !== week) { // ESPN bzw. Sleeper steht schon oder noch auf einer anderen Woche
     console.log(`Aufstellungen gelten für Woche ${lineupWeek}, geprüft wird Woche ${week}: Stand bleibt.`);
     return { S: { ...S, checked: same ? old.checked : S.checked, issues: same ? (old.issues || []).filter(x => new Date(x.frist) > NOW) : [] } };
@@ -118,8 +119,9 @@ function run() {
 const mark = `aufstellung:${lg}`;
 function readMark(body) { try { return JSON.parse((String(body || '').match(new RegExp(`<!-- ${mark} (.*) -->`)) || [])[1]); } catch (e) { return null; } }
 
+// → Nummer des offenen Issues oder undefined
 function warn({ S }) {
-  if (!isDay()) { console.log('Nachts keine Mails.'); return; }
+  if (!TEST && !isDay()) { console.log('Nachts keine Mails.'); return S.mail; }
   const hard = S.issues.filter(x => x.type !== 'wackelt' && !x.ok), left = x => new Date(x.frist) - NOW, log = S.log[S.week] || [];
   const due = hard.filter(x => left(x) <= FIRST), later = hard.filter(x => left(x) > FIRST);
   const call = x => left(x) <= LAST_CALL || (hour(x.frist) < 6 && hour(NOW) >= 21); // Nachtspiel: letzte Erinnerung ab 21 Uhr
@@ -128,18 +130,23 @@ function warn({ S }) {
     console.log(`   [Test] ${method} ${url}${body.title ? `\n      Titel: ${body.title}` : ''}${body.body ? `\n${body.body.replace(/^/gm, '      ')}` : ''}${body.state ? `\n      → ${body.state}` : ''}`);
     return { number: 0, html_url: '' };
   };
-  let open = process.env.AUFSTELLUNG_ISSUE ? JSON.parse(fs.readFileSync(process.env.AUFSTELLUNG_ISSUE, 'utf8')) : DRY ? null : (gh('/issues?labels=aufstellung&state=open&per_page=20') || []).find(i => !i.pull_request && readMark(i.body)) || null;
-  let m = open ? readMark(open.body) : null;
-  if (open && m.week !== S.week) { api(`/issues/${open.number}`, 'PATCH', { state: 'closed', state_reason: 'completed' }); open = m = null; }
+  // Offenes Issue suchen. Die Liste hinkt nach dem Anlegen ein paar Sekunden hinterher, deshalb zusätzlich über die gemerkte Nummer.
+  const mine = i => i && !i.pull_request && i.state !== 'closed' && readMark(i.body);
+  const found = process.env.AUFSTELLUNG_ISSUE ? [JSON.parse(fs.readFileSync(process.env.AUFSTELLUNG_ISSUE, 'utf8'))] : DRY || TEST ? [] : (gh('/issues?labels=aufstellung&state=open&per_page=20') || []).filter(mine);
+  if (!found.length && S.mail && !DRY) { try { found.push(...[gh(`/issues/${S.mail}`)].filter(mine)); } catch (e) { /* gelöscht */ } }
+  const close = i => api(`/issues/${i.number}`, 'PATCH', { state: 'closed', state_reason: 'completed' });
+  let open = found.sort((a, b) => b.number - a.number)[0] || null, m = open ? readMark(open.body) : null;
+  found.slice(1).forEach(close); // doppelt angelegt
+  if (open && m.week !== S.week) { close(open); open = m = null; }
 
   // ---------- Texte ----------
   const byTeam = W.teams, label = id => `${team(id).emoji || ''} ${team(id).name}`.trim();
   const listing = l => byTeam(l).map(id => `**${label(id)}**\n${W.byLimit(l.filter(x => x.team === id)).map(([k, g]) => g.map(x => `- ${x.text}, ${k}`).join('\n')).join('\n')}`).join('\n\n');
   const chat = l => W.chat(S, l, label);
-  const chatBlock = l => `**Text für den Chat** ([in WhatsApp öffnen](https://wa.me/?text=${encodeURIComponent(chat(l))}))\n\`\`\`\n${chat(l)}\n\`\`\``;
-  const title = l => `⏰ ${L.short} Woche ${S.week}: ${l.length === 1 ? `${team(l[0].team).name}, ${l[0].text}` : byTeam(l).length === 1 ? `${team(l[0].team).name}, ${l.length} Lücken in der Aufstellung` : `${byTeam(l).length} Teams mit Lücken in der Aufstellung`}`;
+  const chatBlock = l => `**Text für den Chat** ([in WhatsApp öffnen](${W.whatsapp(chat(l))}))\n\`\`\`\n${chat(l)}\n\`\`\``;
+  const title = l => `⏰ ${TEST ? 'Nur ein Test: ' : ''}${L.short} Woche ${S.week}: ${l.length === 1 ? `${team(l[0].team).name}, ${l[0].text}` : byTeam(l).length === 1 ? `${team(l[0].team).name}, ${l.length} Lücken in der Aufstellung` : `${byTeam(l).length} Teams mit Lücken in der Aufstellung`}`;
   const body = (l, marks) => [
-    `@${OWNER} vor dem Kickoff ist in ${L.short} noch etwas offen.`, listing(l), chatBlock(l),
+    TEST ? `@${OWNER} so sieht die Warnung vor dem Kickoff aus. Das ist nur ein Test, Team und Spieler sind erfunden.` : `@${OWNER} vor dem Kickoff ist in ${L.short} noch etwas offen.`, listing(l), chatBlock(l),
     later.some(x => !l.includes(x)) && `**Später in der Woche**\n\n${listing(later.filter(x => !l.includes(x)))}`,
     `Mit dir abgesprochen? Ausnahme eintragen für ${byTeam(l).map(id => `[${team(id).name}](${SITE}commish/${lg}/ausnahme/${id}/${S.week})`).join(' · ')}`,
     `Stand ${when(NOW)}. Aktualisiert und schließt sich von selbst.`, `<!-- ${mark} ${JSON.stringify(marks)} -->`,
@@ -147,12 +154,13 @@ function warn({ S }) {
 
   // ---------- Erste Warnung ----------
   if (!open) {
-    if (!due.length) return;
+    if (!due.length) return undefined;
     try { api('/labels', 'POST', { name: 'aufstellung', color: '0e8a16', description: 'Aufstellungs-Check vor dem Kickoff' }); } catch (e) { /* gibt es schon */ }
     const i = api('/issues', 'POST', { title: title(due), body: body(due, { week: S.week, keys: due.map(x => x.key), last: due.filter(call).map(x => x.key), done: [] }), labels: ['aufstellung'] });
     console.log(`Issue #${i.number} geöffnet: ${title(due)}`);
     push(title(due), chat(due), i.html_url);
-    return;
+    if (TEST) close(i);
+    return i.number;
   }
   // ---------- Danach nur, wenn etwas neu ist, drängt oder nicht mehr gewechselt wurde ----------
   const fresh = due.filter(x => !m.keys.includes(x.key)), last = due.filter(x => !fresh.includes(x) && call(x) && !m.last.includes(x.key));
@@ -163,30 +171,39 @@ function warn({ S }) {
     fresh.length && `**Neu dazugekommen**\n\n${listing(fresh)}`,
     last.length && `**Gleich ist Kickoff, noch nicht gewechselt**\n\n${listing(last)}`,
     news.length && chatBlock(news),
-    faults.length && `**Beim Kickoff noch drin**\n\n${byTeam(faults).map(id => { const own = faults.filter(x => x.team === id); return `- ${team(id).name}: ${own.map(x => x.text).join(', ')}. [Verwarnung eintragen](${SITE}commish/${lg}/verwarnung/${id}/${S.week}/${encodeURIComponent(own.map(W.fault).join(', '))})`; }).join('\n')}\n\nVon selbst passiert hier nichts, das entscheidest du.`,
+    faults.length && `**Beim Kickoff noch drin**\n\n${byTeam(faults).map(id => { const own = faults.filter(x => x.team === id); return `- ${team(id).name}: ${own.map(x => x.text).join(', ')}. [Verwarnung eintragen](${SITE}commish/${lg}/verwarnung/${id}/${S.week}/${W.enc(own.map(W.fault).join(', '))})`; }).join('\n')}\n\nVon selbst passiert hier nichts, das entscheidest du.`,
     missed.length > faults.length && `**Kein Verstoß**, weil es erst kurz vor dem Kickoff feststand\n\n${missed.filter(x => x.late).map(x => `- ${team(x.team).name}: ${x.text}`).join('\n')}`,
     !waiting.length && !missed.length && '✅ Alles geklärt.',
   ].filter(Boolean).join('\n\n');
   if (note) api(`/issues/${open.number}/comments`, 'POST', { body: note });
   if (news.length) push(title(news), chat(news), open.html_url);
-  api(`/issues/${open.number}`, 'PATCH', waiting.length ? { title: title(waiting), body: body(waiting, marks) } : { state: 'closed', state_reason: 'completed' });
+  if (!waiting.length) { close(open); return undefined; }
+  api(`/issues/${open.number}`, 'PATCH', { title: title(waiting), body: body(waiting, marks) });
+  return open.number;
 }
 
+if (TEST) {
+  TEAMS.push({ id: 'test', name: 'Testteam', emoji: '🧪' });
+  const frist = new Date(+NOW + 9 * H).toISOString(), x = (key, more) => ({ key, team: 'test', frist, ...more });
+  warn({ S: { week: running || 1, log: {}, issues: [x('a', { type: 'out', player: 'Max Muster', status: 'O', kickoff: frist, text: 'Max Muster (RB) ist Out' }), x('b', { type: 'leer', text: 'TE-Platz ist leer' })] } });
+  process.exit(0);
+}
 const r = run();
 if (r) {
   const { S } = r, list = S.issues.filter(x => x.type !== 'wackelt');
+  console.log(`${L.short} Woche ${S.week}${S.round ? ` (${S.round})` : ''}: ${S.teams.length} Teams geprüft, ${list.length ? `${list.length} ${list.length === 1 ? 'Lücke' : 'Lücken'}` : 'alles komplett'}${(S.log[S.week] || []).some(x => !x.late) ? `, ${S.log[S.week].filter(x => !x.late).length} beim Kickoff noch drin` : ''}.`);
+  S.issues.forEach(x => console.log(`  ${x.type === 'wackelt' ? '🟡' : x.ok ? '🤝' : '🔴'} ${team(x.team).name}: ${x.text} (${W.limit(x)})`));
+  try { S.mail = warn(r); } catch (e) { console.error(`::error::Warnung ließ sich nicht verschicken: ${e.message}`); process.exitCode = 1; }
   fs.writeFileSync(path.join(HUB, FILE), `// ============================================================
 //  LINEUP_CHECK — Aufstellungs-Check vor dem Kickoff
 // ============================================================
 //  AUTO-GENERIERT von automation/aufstellung.js (nach jedem Kader-Abruf).
 //  issues = offen vor dem Kickoff (type leer | bye | out | frei | wackelt),
 //  frist = so lange lässt sich noch wechseln, ok = mit dem Commish abgesprochen,
-//  log[woche] = beim Kickoff noch drin (late = stand erst kurz vorher fest, kein Verstoß).
+//  log[woche] = beim Kickoff noch drin (late = stand erst kurz vorher fest, kein
+//  Verstoß), mail = Nummer des offenen GitHub-Issues mit der Warnung.
 // ============================================================
 
 const LINEUP_CHECK = ${JSON.stringify(S, null, 1)};
 `, 'utf8');
-  console.log(`${L.short} Woche ${S.week}${S.round ? ` (${S.round})` : ''}: ${S.teams.length} Teams geprüft, ${list.length ? `${list.length} ${list.length === 1 ? 'Lücke' : 'Lücken'}` : 'alles komplett'}${(S.log[S.week] || []).some(x => !x.late) ? `, ${S.log[S.week].filter(x => !x.late).length} beim Kickoff noch drin` : ''}.`);
-  S.issues.forEach(x => console.log(`  ${x.type === 'wackelt' ? '🟡' : x.ok ? '🤝' : '🔴'} ${team(x.team).name}: ${x.text} (${W.limit(x)})`));
-  try { warn(r); } catch (e) { console.error(`::error::Warnung ließ sich nicht verschicken: ${e.message}`); process.exitCode = 1; }
 }

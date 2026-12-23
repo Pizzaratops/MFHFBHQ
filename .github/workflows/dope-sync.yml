@@ -12,7 +12,12 @@ name: DOPE Sync (Sleeper)
 on:
   schedule:
     - cron: "15 */2 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      testwarnung:
+        description: 'Nur eine Beispiel-Mail des Aufstellungs-Checks schicken (erfundenes Team)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -68,6 +73,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          AUFSTELLUNG_TEST: ${{ github.event.inputs.testwarnung == 'true' && '1' || '' }}
         run: node ../../automation/aufstellung.js dope
 
       - name: Live-Projektionen
