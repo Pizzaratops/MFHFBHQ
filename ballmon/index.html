@@ -1104,7 +1104,7 @@ function interact(){
   const[dx,dy]=DV[P.dir],tx=P.x+dx,ty=P.y+dy;
   const n=entAt(tx,ty,P);
   if(n){runScript(async()=>{if(n.kind==='char')n.dir=OPP[P.dir];else n.dir=dx>0?'left':dx<0?'right':'down';if(n.talk)await n.talk()});return}
-  if(follower&&follower.map===cur&&follower.x===tx&&follower.y===ty){runScript(async()=>{sfxPop();const L=P.party[0]||{sid:F.starter,bind:F.bind};await say('',L.bind<50?sName()+' hält etwas Abstand zu dir.':sName()+' '+(STARTERS[L.sid].happy||'schaut dich neugierig an.'))});return}
+  if(follower&&follower.map===cur&&follower.x===tx&&follower.y===ty){runScript(async()=>{sfxPop();const L=P.party[0]||{sid:F.starter,bind:F.bind};const rg=K30.raenge(L),ernst=!F.licht&&(F.regel||0)>=5&&rg.R+rg.S+rg.P>=4&&Math.random()<.45;await say('',L.bind<50?sName()+' hält etwas Abstand zu dir.':sName()+' '+(ernst?['schaut kurz hoch, ob irgendwo eine Tafel hängt.','geht in Position. Dabei wolltest du nur Hallo sagen.','macht drei Aufwärmübungen und wartet auf ein Kommando.'][Math.floor(Math.random()*3)]:STARTERS[L.sid].happy||'schaut dich neugierig an.'))});return}
   if(cur==='hall'){const pi=PODS.findIndex(p=>p.x===tx&&p.y===ty&&!p.taken);if(pi>=0){runScript(()=>podTalk(pi));return}
     if(tileAt(tx,ty)==='Q'){const n2=entAt(tx+dx,ty+dy,P);if(n2){runScript(async()=>{n2.dir=OPP[P.dir];if(n2.talk)await n2.talk()});return}}}
   if(cur==='town'&&tx===5&&ty===7&&F.prologue){runScript(()=>rehaTalk('Reha-Center','Willkommen! Wir päppeln deine Ballmons wieder auf. Und wir verwalten deine Box.'));return}
@@ -1365,7 +1365,7 @@ SONGDEF.wiese={E:60/128/4,swing:.12,inst:'flute',bass:'boom',bb:38,comp:['stab']
     lead2:['D5 . B4 . G4 . B4 . D5 . B4 . G4 . B4 .','D5 . A4 . F#4 . A4 . D5 . A4 . F#4 . A4 .','E5 . B4 . G4 . B4 . E5 . B4 . G4 . B4 .','E5 . C#5 . A4 . C#5 . E5 . C#5 . A4 . C#5 .','D5 . B4 . G4 . B4 . D5 . B4 . G4 . B4 .','D5 . A4 . F#4 . A4 . D5 . A4 . F#4 . A4 .','E5 . B4 . G4 . B4 . E5 . C#5 . A4 . C#5 .','D5 . A4 . F#4 . A4 . D5 - - - . . . .'],inst2:'bell',
     first:['x.......k.k.....','....c.......c...','..h...h...h...h.'],dr:['k.......k.k.....','....c.......c...','h.h.h.h.h.h.h.h.'],fill:['k.......k.k.....','....c...c.c.cccc','h.h.h.h.........']}}};
 /* Lautstärke je Lied, gemessen: alle liegen gleich auf */
-const VOL={"oleum": 0.52, "heist": 0.59, "neonis": 0.55, "glacies": 0.55, "siccum": 0.8, "fornax": 0.21, "portus": 0.63, "altus": 0.49, "champ": 0.22, "messis": 0.67, "town": 0.46, "hall": 0.47, "route": 0.46, "wild": 0.43, "battle": 0.24, "dream": 0.43, "wiese": 0.59};
+const VOL={"oleum": 0.52, "heist": 0.59, "neonis": 0.55, "glacies": 0.55, "siccum": 0.8, "fornax": 0.21, "portus": 0.63, "altus": 0.49, "champ": 0.22, "messis": 0.67, "town": 0.46, "hall": 0.47, "route": 0.46, "wild": 0.43, "battle": 0.24, "dream": 0.43, "wiese": 0.59, "palus": 0.52};
 /* Palus: langsamer Shuffle, als würde jemand auf einem Steg Klavier spielen */
 SONGDEF.palus={E:60/88/4,swing:.36,inst:'epiano',bass:'walk',bb:33,comp:['pad'],dv:.42,form:['A','A','B'],sec:{
  A:{ch:['Am7','Am7','Dm7','Am7','F7','E7','Am7','E7'],lv:1.25,
@@ -2709,7 +2709,7 @@ async function kadeSpiel(){
 /* Routen-Trainer, die noch nach den alten Regeln spielen. Danach gibt es EP, egal wie es ausging */
 async function wiesenTrainer(T){
   const fit=healthy();if(!fit.length)return-1;await rein_('wiese');TR=T;
-  G=neuesSpiel({stufe:0,me:seiteAus([fit[0]],2),foe:seiteAus([{sid:sidOf(T.team[0][0]),lvl:T.team[0][1],hp:null}],2)});G.me.zf*=.62;B.stufe=0;const[th,ku]=SZENE[T.tr]||['wiese','wiese'];B.thema=th;B.kulisse=ku;if(T.team[1])B.gaeste=[[sidOf(T.team[1][0]),128,.4]];setzSeite('me',G.me);setzSeite('foe',G.foe);stelle();B.richtung=0;
+  G=neuesSpiel({stufe:0,me:seiteAus([fit[0]],2),foe:seiteAus([{sid:sidOf(T.team[0][0]),lvl:T.team[0][1],hp:null}],2)});G.me.zf*=.62;if(T.frei)for(const f of[G.me,G.foe])f.rang={R:0,S:0,P:0};B.stufe=0;const[th,ku]=SZENE[T.tr]||['wiese','wiese'];B.thema=th;B.kulisse=ku;if(T.team[1])B.gaeste=[[sidOf(T.team[1][0]),128,.4]];setzSeite('me',G.me);setzSeite('foe',G.foe);stelle();B.richtung=0;
   if(['moor','moorwiese'].includes(B.thema)){B.thema='moorwiese';B.nebel=.3;B.glueh=8}
   await fade(0);await trainerRein(T.tr);await sag('',T.opp+(T.frei?' hat Zeit. Und keine Kreide dabei.':' will spielen!'));await monsRein(`${kurz(T)} schickt ${B.foe.name} auf die Wiese!`,`Los, ${B.me.name}!`);kasten2(G);zeigeKaesten(true);await oviRein();
   await runde0({});await hinlegen();gibZurueck(G.me);if(G.me.mons[0].mon.hp<1)G.me.mons[0].mon.hp=1;
@@ -2739,13 +2739,13 @@ async function wild(w){
   let e,zuege_=0,erg=null;
   for(;;){
     e=await runde0({});
-    if(e.winken){await liesZeile(`Du winkst ${N} zu und gehst weiter.`);erg='weg';break}
+    if(e.winken){F.gewinkt=(F.gewinkt||0)+1;await liesZeile(`Du winkst ${N} zu und gehst weiter.`);erg='weg';break}
     if(e.kapsel){if(await kapselWurf()){erg='mit';break}continue}
     break}
   if(!erg){await hinlegen();
     while(F.kap>0&&!erg){const a=await frag('',`${N} liegt zufrieden im Gras. Spaß: ${Math.round(G.spass)} %.`,[`Kapsel anbieten (${Math.round(fangP()*100)} %)`,'Winken und weitergehen']);if(a===1)break;if(await kapselWurf())erg='mit';else if(Z()<.3){await liesZeile(`${N} schüttelt den Kopf, rollt sich herum und schläft ein.`);break}}
     if(!erg){erg='gespielt';await liesZeile(F.kap>0?`${N} winkt dir hinterher.`:`Keine Kapsel mehr. ${N} winkt dir hinterher.`)}}
-  zuege_=G.zug;gibZurueck(G.me);const M=G.me.mons[0].mon;if(M.hp<1)M.hp=1;
+  if(erg!=='weg')F.gespielt=(F.gespielt||0)+1;zuege_=G.zug;gibZurueck(G.me);const M=G.me.mons[0].mon;if(M.hp<1)M.hp=1;
   if(zuege_>1&&erg!=='weg'||zuege_>4){M.bind=Math.min(100,(M.bind||50)+2);await erfahrung([M],Math.round(w.lvl*9*Math.min(1,zuege_/5)))}
   await raus_();save()}
 async function kapselWurf(){
@@ -2853,9 +2853,9 @@ async function moorSpiel(T){
   B.ball.frei=true;B.ball.x=120;B.ball.y=66;await lauf(700,k=>{B.ball.x=120+k*150;B.ball.y=66-Math.abs(Math.sin(k*9))*7;B.ball.rot=k*14});B.ball.an=false;B.ball.frei=false;B.ball.rot=0;
   const rest=['me2','me3','foe2','foe3'].filter(k=>B[k].an&&B[k].sid!=null);await lauf(420,k=>{for(const q of rest){B[q].dy=-Math.abs(Math.sin(k*9))*5;B[q].alpha=1-k}});
   B.gaeste=[...T.team.slice(1,4).map(([n],i)=>[sidOf(n),[126,150,232][i],i*1.3]),...G.me.mons.slice(1).map((m,i)=>[m.sid,[208,188][i],.6+i])];
-  const me=seiteAus([lead],2),fo=seiteAus([{sid:sidOf(fl[0]),lvl:fl[1],hp:null}],2);G=neuesSpiel({stufe:0,me,foe:fo,moor:4});me.hp=Math.max(me.max*.62,me.hp,me.max*mP/100);fo.hp=fo.max*.8;me.zf*=.66;fo.zf*=.9;
+  const me=seiteAus([lead],2),fo=seiteAus([{sid:sidOf(fl[0]),lvl:fl[1],hp:null}],2);G=neuesSpiel({stufe:0,me,foe:fo,moor:4});for(const f of[me,fo])f.rang={R:0,S:0,P:0};me.hp=Math.max(me.max*.62,me.hp,me.max*mP/100);fo.hp=fo.max*.8;me.zf*=.66;fo.zf*=.9;
   B.stufe=0;B.thema='moorwiese';B.glueh=16;setzSeite('me',me);setzSeite('foe',fo);B.me.an=B.foe.an=true;stelle();B.richtung=0;for(const k of['me','foe'])heim(k);kasten2(G);
-  await sag('Ovi','Bin ich wieder der Ball?');await sag(T.opp,'Wer denn sonst.');playSong('wiese',true);setMusLevel();zeigeKaesten(true);await oviRein(null);
+  await sag('Ovi','Bin ich wieder der Ball?');await sag(T.opp,'Wer denn sonst.');await sag('',`Und auf einmal weiß ${B.me.name} wieder, wie ein Purzelbaum geht.`);playSong('wiese',true);setMusLevel();zeigeKaesten(true);await oviRein(null);
   await runde0({});await hinlegen();gibZurueck(me);if(lead.hp<1)lead.hp=1;
   await lauf(900,k=>{B.nebel=lerp(.62,.3,k)});await sag('','Keiner pfeift. Irgendwo quakt der Frosch aus der Uhr.');
   const a=await frag(T.opp,'Willst du wissen, wie es stand?',['Ja','Nein']);F.moorFrage=a;
@@ -3049,8 +3049,8 @@ async function kinderTalk(){
   if(!F.kinder){await say('Junge','Willst du mitspielen? Wir haben keinen Ball. Wir nehmen den Stein da.');await say('Ovi','Einen STEIN?! ... Nehmt mich.');
     await say('Mädchen','Der kann reden! Also: Wer dich hat, rennt ans andere Ende.');await say('Ovi','... Wer hat euch das beigebracht?');await say('Mädchen','Keiner. Das weiß man doch.')}
   else await say('Junge','Nochmal?');
-  if(await choose(['Mitspielen','Heute nicht'])!==0){await say('Junge','Wir sind eh immer hier.');return}
-  const m=await K30.kinderSpiel();if(!m){await say('Mädchen','Deine sind ja alle müde. Frag die Frau mit den kalten Händen.');return}
+  if(await choose(['Mitspielen','Heute nicht'])!==0){F.gewinkt=(F.gewinkt||0)+1;await say('Junge','Wir sind eh immer hier.');return}
+  const m=await K30.kinderSpiel();if(m)F.gespielt=(F.gespielt||0)+1;if(!m){await say('Mädchen','Deine sind ja alle müde. Frag die Frau mit den kalten Händen.');return}
   const s=STARTERS[m.sid].name,r=K30.raenge(m);
   if(!F.kinder){F.kinder=1;await say('Junge','Das war gut! Nochmal?');await say('','Keiner fragt, wer gewonnen hat. '+s+' liegt im Staub und kichert.');
     if(r.P>0){await say('Mädchen','Du? Deiner macht ja gar keinen Purzelbaum.');await say('Ovi','Hat er mal. Früher.')}else await say('Mädchen','Deiner kann den Purzelbaum noch! Die aus der Stadt können den alle nicht mehr.')}
@@ -3199,6 +3199,7 @@ async function lichtungSzene(){const D='Doc Thibodeaux';
   await say('Ovi','Kein Vertrag, kein Buch. Ein Haufen Ballmons auf einer Wiese. Und ich.');
   await say('Kade','Moment. IHR habt Football erfunden?');
   await say('Ovi','Wir haben gespielt. Football habt ihr daraus gemacht.');
+  {const j=F.gespielt||0,n=F.gewinkt||0;if(j+n>=3)await say('Ovi',n>j?'Unterwegs haben sie dich ständig gefragt, ob du mitspielst. '+n+' Mal hast du nur gewinkt. Ich hab mitgezählt. Ausnahmsweise.':'Und du bist unterwegs '+j+' Mal stehen geblieben und hast mitgespielt. Das merken die sich, weißt du?')}
   await say(D,'Acht Städte, acht Regeln. Jede hat es ein bisschen fairer gemacht. Oder schneller. Oder größer.');
   await say(D,'Und jede hat ein bisschen Spaß gekostet. Gemerkt hat es keiner. Es war ja immer nur ein bisschen.');
   hideTB();const c=await choose(['Dann geben wir es ihnen zurück.','Kann man das rückgängig machen?']);
@@ -3217,9 +3218,9 @@ async function pInesTalk(){
 /* Siegel 8: Alle, gegen die man schon gespielt hat, spielen gern noch einmal. Ohne Linien */
 const FREITEXT=['Wer hat jetzt eigentlich ... ach, egal.','Meine hat gelacht! Habt ihr das gehört? Die hat noch nie gelacht!','Nochmal? Nein, wirklich: nochmal?','Komisch. Ich bin gar nicht wütend.','Das müssten wir öfter machen. Einfach so.'];
 async function freiFrage(T){
-  if((F.siegel||0)<8)return;if(await choose(['Einfach so spielen','Weitergehen'])!==0)return;
+  if((F.siegel||0)<8)return;if(await choose(['Einfach so spielen','Weitergehen'])!==0){F.gewinkt=(F.gewinkt||0)+1;return}
   if(!firstHealthy()){await say(T.opp,'Deine schlafen ja schon. Morgen, ja?');return}
-  await K30.freiSpiel(T);await say(T.opp,FREITEXT[Math.floor(Math.random()*FREITEXT.length)]);save()}
+  F.gespielt=(F.gespielt||0)+1;await K30.freiSpiel(T);await say(T.opp,FREITEXT[Math.floor(Math.random()*FREITEXT.length)]);save()}
 /* Mags schuldet uns den Rest der Geschichte */
 async function magsRest(){F.magsRest=1;const M='Mags Lindqvist';
   await say(M,'Alle acht. Na gut. Setz dich, das Eis hält.');
@@ -3504,11 +3505,11 @@ function pickTeam(i){const m=P.party[i];if(!m||!teamRes)return;if(teamMode==='ba
 function closeTeam(){if(!teamRes)return;const r=teamRes;teamRes=null;teamOv.classList.remove('on');r(null)}
 teamOv.addEventListener('click',e=>{if(e.target===teamOv)closeTeam()});
 const SKEY='mfhfb:ballmon:save2';
-const snapshot=()=>({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},sh:F.siccumHint||0,ol:F.oleum||0,zd:F.zahraDoubt||0,we:F.wells||0,oi:F.oInes||0,ne:F.neon||0,ka:F.kadeAlly||0,hi:F.heistIn||0,hl:F.ledger||0,hf:F.heistFree||0,hs:F.heist||0,rp:F.refproof||0,nl:F.neonLow||0,hh:F.heistHint||0,tm:F.traded||null,sc:F.siccum||0,sb:F.siccumBall||0,siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],rg:F.regel||0,wr:F.wer==null?null:F.wer,ta:F.tafelAus||0,wt:F.wildTold||0,dt:F.dunkelTold||0,pz:F.purzelTold||0,kz:F.kinder||0,pa:F.palus||0,mf:F.moorFrage==null?null:F.moorFrage,nt:F.nebelTold||0,li:F.licht||0,mr:F.magsRest||0,pi:F.palusInes||0,ks:F.klSpiel||0,map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir});
+const snapshot=()=>({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},sh:F.siccumHint||0,ol:F.oleum||0,zd:F.zahraDoubt||0,we:F.wells||0,oi:F.oInes||0,ne:F.neon||0,ka:F.kadeAlly||0,hi:F.heistIn||0,hl:F.ledger||0,hf:F.heistFree||0,hs:F.heist||0,rp:F.refproof||0,nl:F.neonLow||0,hh:F.heistHint||0,tm:F.traded||null,sc:F.siccum||0,sb:F.siccumBall||0,siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],rg:F.regel||0,wr:F.wer==null?null:F.wer,ta:F.tafelAus||0,wt:F.wildTold||0,dt:F.dunkelTold||0,pz:F.purzelTold||0,kz:F.kinder||0,pa:F.palus||0,mf:F.moorFrage==null?null:F.moorFrage,nt:F.nebelTold||0,li:F.licht||0,mr:F.magsRest||0,pi:F.palusInes||0,gj:F.gespielt||0,gn:F.gewinkt||0,ks:F.klSpiel||0,map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir});
 let lastSave=null,saveLock=false;
 function save(){if(!F.prologue||saveLock)return;const t=JSON.stringify(snapshot());lastSave=t;try{localStorage.setItem(SKEY,t)}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
-function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siccumHint=d.sh||0;F.oleum=d.ol||0;F.zahraDoubt=d.zd||0;F.wells=d.we||0;F.oInes=d.oi||0;F.neon=d.ne||0;F.kadeAlly=d.ka||0;F.heistIn=d.hi||0;F.ledger=d.hl||0;F.heistFree=d.hf||0;F.heist=d.hs||0;heistSetup();F.refproof=d.rp||0;F.neonLow=d.nl||0;F.heistHint=d.hh||0;F.traded=d.tm||null;if(F.neon){['nvarga','nsloane'].forEach(i=>{const v=ent(i);if(v)v.visible=false})}F.siccum=d.sc||0;F.siccumBall=d.sb||0;if(F.siccum){const v=ent('svarga');if(v)v.visible=false}F.siegel=d.siegel||0;F.regel=d.rg==null?F.siegel:d.rg;F.wer=d.wr==null?null:d.wr;F.tafelAus=d.ta||0;F.wildTold=d.wt||0;F.dunkelTold=d.dt||0;F.purzelTold=d.pz||0;F.kinder=d.kz||0;F.palus=d.pa||0;F.moorFrage=d.mf==null?null:d.mf;F.nebelTold=d.nt||0;F.licht=d.li||0;F.toll=F.licht;F.magsRest=d.mr||0;F.palusInes=d.pi||0;F.klSpiel=d.ks||0;F.minekey=d.mk||0;F.mine=d.mine||0;F.kade2=d.k2||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;F.rec=d.rec||[0,0];ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
+function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siccumHint=d.sh||0;F.oleum=d.ol||0;F.zahraDoubt=d.zd||0;F.wells=d.we||0;F.oInes=d.oi||0;F.neon=d.ne||0;F.kadeAlly=d.ka||0;F.heistIn=d.hi||0;F.ledger=d.hl||0;F.heistFree=d.hf||0;F.heist=d.hs||0;heistSetup();F.refproof=d.rp||0;F.neonLow=d.nl||0;F.heistHint=d.hh||0;F.traded=d.tm||null;if(F.neon){['nvarga','nsloane'].forEach(i=>{const v=ent(i);if(v)v.visible=false})}F.siccum=d.sc||0;F.siccumBall=d.sb||0;if(F.siccum){const v=ent('svarga');if(v)v.visible=false}F.siegel=d.siegel||0;F.regel=d.rg==null?F.siegel:d.rg;F.wer=d.wr==null?null:d.wr;F.tafelAus=d.ta||0;F.wildTold=d.wt||0;F.dunkelTold=d.dt||0;F.purzelTold=d.pz||0;F.kinder=d.kz||0;F.palus=d.pa||0;F.moorFrage=d.mf==null?null:d.mf;F.nebelTold=d.nt||0;F.licht=d.li||0;F.toll=F.licht;F.magsRest=d.mr||0;F.palusInes=d.pi||0;F.gespielt=d.gj||0;F.gewinkt=d.gn||0;F.klSpiel=d.ks||0;F.minekey=d.mk||0;F.mine=d.mine||0;F.kade2=d.k2||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;F.rec=d.rec||[0,0];ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
   F.prologue=true;F.hallSeen=true;PODS.forEach(p=>{if(p.sid===F.starter||p.sid===COUNTER[F.starter])p.taken=true});
   cur=MAPS[d.map]?d.map:'town';P.x=d.x;P.y=d.y;P.dir=d.dir||'down';P.px=P.x*16;P.py=P.y*16;
   follower=mkEnt({id:'mon',kind:'mon',leader:P,map:cur});placeFollower();playSong(songFor(cur))}

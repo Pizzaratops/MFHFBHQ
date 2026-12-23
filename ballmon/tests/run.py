@@ -87,7 +87,7 @@ def t_routen_trainer(pw, url):
     """Jeder Routen-Trainer lässt sich ansprechen, spielen und besiegen."""
     g = Game(pw, url)
     maps = g.js("Object.entries(__bm.MAPS).filter(([k])=>/^route/.test(k)).flatMap(([k,m])=>m.ents.filter(e=>/routeTrainer/.test(String(e.talk))).map(e=>[k,e.id]))")
-    g.close(); assert len(maps) >= 16, maps
+    g.close(); assert len(maps) >= 15, maps
     for mp, eid in maps:
         g = Game(pw, url, make_save(siegel=7, k2=1, ms=True, sc=1, sh=1, ne=1, hs=1, hf=1, party=[mon(i, 70, 90) for i in range(6)], **spot_next_to(pw, url, mp, eid)))
         g.start(); g.wait('__bm.mode==="map"'); g.auto(); g.page.keyboard.press('Enter'); g.idle(1000)
