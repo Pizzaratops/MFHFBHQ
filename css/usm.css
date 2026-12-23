@@ -153,23 +153,30 @@
 .usm-ch-lab { font-size: 11px; }
 .usm-ch-lab.top { fill: #f5c542; font-weight: 600; } .usm-ch-lab.me { fill: var(--league-accent); font-weight: 700; } .usm-ch-lab.perf { fill: var(--text, #ddd); }
 
-/* Erklärungs-Popup + schmale Tabellen (Gehälter, 20.12.2026) */
-.usm-info { position: relative; display: inline-block; margin-left: 8px; }
-.usm-info > summary { list-style: none; cursor: pointer; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border); color: var(--muted);
-  font: 700 12px/20px Georgia, serif; font-style: italic; text-align: center; user-select: none; }
-.usm-info > summary::-webkit-details-marker { display: none; }
-.usm-info[open] > summary, .usm-info > summary:hover { color: var(--league-accent); border-color: var(--league-accent); }
-.usm-info-pop { position: absolute; right: 0; top: 28px; z-index: 50; width: min(340px, calc(100vw - 40px)); padding: 12px 14px; border-radius: 10px;
+/* Erklärungs-Popup + schmale Tabellen (20.12.2026, Hover-Fix 23.12.) */
+.usm-info { position: relative; display: inline-block; margin-left: 8px; flex: none; }
+.usm-info-b { display: block; cursor: pointer; width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--muted);
+  font: italic 700 12px/22px Georgia, serif; text-align: center; }
+.usm-info:hover > .usm-info-b, .usm-info:focus-within > .usm-info-b { color: var(--league-accent); border-color: var(--league-accent); }
+.usm-info-pop { display: none; position: absolute; right: 0; top: 24px; z-index: 50; width: min(340px, calc(100vw - 44px)); padding: 12px 14px; border-radius: 10px;
   background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 28px #0007; font-size: 13px; line-height: 1.5; font-weight: 400;
-  letter-spacing: 0; text-transform: none; color: var(--text); }
-@media (hover: hover) { .usm-info:hover > .usm-info-pop { display: block; } .usm-info:not([open]):hover > .usm-info-pop { display: block; } }
-.usm-info:not([open]) > .usm-info-pop { display: none; }
-@media (hover: hover) { .usm-info:not([open]):hover > .usm-info-pop { display: block; } }
+  letter-spacing: 0; text-transform: none; text-align: left; color: var(--text); }
+.usm-info:hover > .usm-info-pop, .usm-info:focus-within > .usm-info-pop { display: block; }
 .usm-fit { width: 100%; table-layout: auto; }
 .usm-fit td, .usm-fit th { padding-left: 8px; padding-right: 8px; }
+@media (max-width: 380px) { .usm-fit td, .usm-fit th { padding-left: 5px; padding-right: 5px; } .usm-fit td.usm-mv { overflow-wrap: anywhere; } }
 .usm-fit td.usm-mv { white-space: normal; min-width: 0; }
 .usm-sub { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 2px; white-space: normal; }
 .usm-sub .usm-tag { margin-left: 0; }
 .usm-h3 { padding: 10px 14px 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .card:has(> .card-head .usm-info) { overflow: visible; }
 .card-head:has(.usm-info) { align-items: center; }
+
+/* Plan: erledigte Schritte eingeklappt, lange Begründungen umbrechen (23.12.2026) */
+.usm-pf-tr .usm-m { white-space: normal; }
+details.usm-plan-step > summary { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; }
+details.usm-plan-step > summary::-webkit-details-marker { display: none; }
+details.usm-plan-step > summary::after { content: '▾'; margin-left: auto; color: var(--muted); }
+details.usm-plan-step[open] > summary::after { content: '▴'; }
+.usm-plan-sum { min-width: 0; font-size: 14px; }
+.usm-plan-sum .usm-sub { display: block; }

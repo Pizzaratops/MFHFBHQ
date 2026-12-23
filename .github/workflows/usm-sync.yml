@@ -5,8 +5,8 @@ name: US-Manager Sync (basketball.de)
 # basketball.de aktualisiert die Fantasy-Punkte täglich um 12:00 → Lauf um
 # 12:35 Berlin. Beide Crons stehen für Sommer-/Winterzeit im Plan; das Skript
 # überspringt Läufe vor 12:00 Berlin selbst (manuell: immer).
-# Montags zusätzlich Gehalts-Snapshot (nach dem Sonntags-Update) → usm-snapshots.js
-# und „Perfekter Verlauf“ (leagues/usm/scripts/build-hindsight.js → usm-hindsight.js).
+# Sonntags ab 22:00 zusätzlich Gehalts-Snapshot (Reserve: montags) → usm-snapshots.js,
+# montags „Perfekter Verlauf“ (leagues/usm/scripts/build-hindsight.js → usm-hindsight.js).
 #
 # Secrets (legt Beyaz selbst an, Repo → Settings → Secrets and variables → Actions):
 #   USM_USER  Benutzername bei basketball.de
@@ -18,6 +18,9 @@ on:
     - cron: '35 11 * * *'   # 12:35 Berlin (Winter) / 13:35 Berlin (Sommer, harmlos: gleicher Tag wird überschrieben)
     - cron: '5 13 * * *'    # Reserve 14:05 Berlin (GitHub lässt geplante Läufe manchmal ausfallen)
     - cron: '5 16 * * *'    # Reserve 17:05 Berlin
+    - cron: '20 21 * * 0'   # So 22:20 Berlin (Winter): neue Gehälter + Trades von 22:00
+    - cron: '20 20 * * 0'   # So 22:20 Berlin (Sommer; im Winter 21:20: normaler Lauf ohne Snapshot)
+    - cron: '10 23 * * 0'   # Reserve Mo 00:10 Berlin (zählt noch als Sonntag)
   workflow_dispatch:
     inputs:
       snapshot:

@@ -9,8 +9,8 @@
 //    /app/usmanager/team         eigener Kader (Gehalt, Spiele, FP LS, FP G, FP PS),
 //                                Trades übrig, Restbudget
 //    /app/usmanager/ranking?p=N  komplette Manager-Rangliste (30 je Seite)
-//    /app/usmanager/top-spieler  nur montags (bzw. --snapshot): Gehalts-Snapshot
-//                                nach dem Sonntags-Update → usm-snapshots.js
+//    /app/usmanager/top-spieler  So ab 22:00 (Reserve: montags, bzw. --snapshot):
+//                                Gehalts-Snapshot nach dem Sonntags-Update → usm-snapshots.js
 //
 //  Schreibt:
 //    leagues/usm/data/usm-live.js     USM_LIVE (aktueller Stand) + USM_HISTORY (je Tag)
@@ -20,6 +20,11 @@
 //  Tagesrang = Rang nach „Punkte letztes Spiel“ unter allen Managern (die
 //  Spieltagssieger-Seite ist Premium). Spielerpunkte des Tages = Differenz der
 //  Saison-FP zum Vortag (FP LS als Fallback am ersten Tag).
+//
+//  Sonntagabend (Lauf ab 22:00, auch wenn GitHub ihn erst nach Mitternacht startet): Die neuen
+//  Gehälter sind da, die FP der Seite reichen noch bis Samstag – genau der Stand, mit dem
+//  basketball.de die Gehälter gerechnet hat. Der Montagslauf holt den Snapshot nur nach, wenn
+//  der vom Sonntag fehlt (dann inkl. Sonntagsspiele; das Tool rechnet sie heraus).
 //
 //  Aufruf: node leagues/usm/scripts/sync-usm.js [--force] [--snapshot] [--dry]
 //    --force     auch vor 12:00 Berlin laufen (manueller Start)
@@ -205,14 +210,29 @@ function appendSnapshot(date, through, players) {
   return true;
 }
 
+const weekdayOf = iso => new Date(iso + 'T12:00:00Z').getUTCDay(); // 0 = Sonntag
+const sundayOf = iso => addDays(iso, -weekdayOf(iso));              // letzter Sonntag (oder derselbe Tag)
+// Gehälter, die an einem Trade-Tag bis 22:00 galten: letzter Snapshot, dessen Gehalts-Sonntag vor dem Tag liegt
+function priceBefore(day) {
+  const snaps = (readConst('usm-snapshots.js', 'USM_SNAPSHOTS') || []).filter(s => sundayOf(s.date) < day);
+  const last = snaps[snaps.length - 1];
+  return new Map(last ? last.players.map(p => [p[0], p[3]]) : []);
+}
+
 // ---------- Hauptlauf ----------
 (async () => {
-  const now = berlinParts();
-  if (now.hour < 12 && !ARGS.has('--force')) {
-    console.log(`Berlin ${now.hour} Uhr: vor dem 12:00-Update von basketball.de — übersprungen.`);
+  const clock = berlinParts();
+  // Bis zum FP-Update um 12:00 gehört alles noch zum Vortag (der Sonntagslauf startet oft erst nach Mitternacht)
+  const early = clock.hour < 12, now = { ...clock, date: early ? addDays(clock.date, -1) : clock.date };
+  // Neue Gehälter: Sonntag ab 22:00 bis Montag 12:00
+  const sundayNight = weekdayOf(now.date) === 0 && (early || clock.hour >= 22);
+  if (early && !sundayNight && !ARGS.has('--force')) {
+    console.log(`Berlin ${clock.hour} Uhr: vor dem 12:00-Update von basketball.de — übersprungen.`);
     return;
   }
   const gameday = addDays(now.date, -1); // FP-Update 12:00 enthält die US-Spiele der Nacht
+  // Trades wirken 22:00: abends (und bis Mittag danach) sieht man die von heute, tagsüber die von gestern
+  const tradeDay = early || clock.hour >= 22 ? now.date : gameday;
   const teamHtml = await login();
   const team = parseTeam(teamHtml);
   if (!team.roster.length) throw new Error('Kader nicht gefunden (Seitenaufbau geändert?)');
@@ -237,8 +257,14 @@ function appendSnapshot(date, through, players) {
     const now = new Set(players.map(p => p.name)), before = Object.keys(prev.roster);
     const outs = before.filter(n => !now.has(n)), ins = players.filter(p => !prev.roster[p.name]);
     const salOf = n => { const s = team.sold.find(x => x.name === n); return s ? s.sal : (prev.roster[n][2] ?? null); };
-    moves = ins.map((p, i) => ({ out: outs[i] || null, outSal: outs[i] ? salOf(outs[i]) : null, in: p.name, inSal: p.sal }));
-    outs.slice(ins.length).forEach(n => moves.push({ out: n, outSal: salOf(n), in: null, inSal: null }));
+    // Kaufpreis = Gehalt vor dem Trade. Zwischen Trade und Lauf kann das Sonntags-Update liegen → aus dem Snapshot der Vorwoche.
+    const before2 = priceBefore(tradeDay);
+    // Paarung: teuerster Abgang zu teuerstem Zugang usw. (die Seite verrät nicht, wer für wen kam)
+    const O = outs.map(n => ({ n, s: salOf(n) })).sort((a, b) => (b.s ?? 0) - (a.s ?? 0));
+    const I = ins.map(p => ({ n: p.name, s: before2.get(p.name) ?? p.sal })).sort((a, b) => b.s - a.s);
+    for (let i = 0; i < Math.max(O.length, I.length); i++) {
+      moves.push({ date: tradeDay, out: O[i] ? O[i].n : null, outSal: O[i] ? O[i].s : null, in: I[i] ? I[i].n : null, inSal: I[i] ? I[i].s : null });
+    }
   }
   const watch = (CONFIG.watch || []).map(t => ranking.find(r => r.team === t)).filter(Boolean);
   const live = {
@@ -267,12 +293,18 @@ function appendSnapshot(date, through, players) {
   moves.forEach(m => console.log(`  Trade: ${m.out} → ${m.in}`));
   players.forEach(p => console.log(`  ${p.pos} ${p.name.padEnd(26)} LS ${String(p.last).padStart(6)}  heute ${p.today == null ? '–' : p.today}`));
 
-  // Montags (nach dem Sonntags-Gehaltsupdate) Snapshot der Gehälter
+  // Snapshot der Gehälter: Sonntagnacht, montags nur wenn der vom Sonntag fehlt
   let snap = false;
-  if (now.weekday === 'Mon' || ARGS.has('--snapshot')) {
+  const snaps = readConst('usm-snapshots.js', 'USM_SNAPSHOTS') || [], lastSnap = snaps[snaps.length - 1];
+  const haveWeek = lastSnap && lastSnap.date >= sundayOf(now.date);
+  if (ARGS.has('--snapshot') || ((sundayNight || weekdayOf(now.date) === 1) && !haveWeek)) {
     const top = await fetchTopPlayers();
-    if (top.length > 500 && !ARGS.has('--dry')) snap = appendSnapshot(now.date, gameday, top);
-    console.log(`Snapshot: ${top.length} Spieler${snap ? ' angehängt' : ' (schon vorhanden oder Testlauf)'}`);
+    // Schutz: Sind kaum Gehälter anders als im letzten Snapshot, ist das Sonntags-Update noch nicht durch
+    const old = new Map(((lastSnap && lastSnap.players) || []).map(p => [p[0] + '|' + p[1], p[3]]));
+    const changed = top.filter(p => old.has(p[0] + '|' + p[1]) && Math.abs(old.get(p[0] + '|' + p[1]) - p[3]) > 0.004).length;
+    const ready = changed >= 100 || !lastSnap || ARGS.has('--snapshot');
+    if (top.length > 500 && ready && !ARGS.has('--dry')) snap = appendSnapshot(now.date, gameday, top);
+    console.log(`Snapshot: ${top.length} Spieler, ${changed} Gehälter neu${snap ? ' → angehängt' : ready ? ' (schon vorhanden oder Testlauf)' : ' → Update noch nicht durch, nächster Lauf holt es nach'}`);
   }
 
   if (ARGS.has('--dry')) { console.log('--dry: nichts geschrieben'); return; }

@@ -143,7 +143,14 @@
     const out = [], seen = new Set();
     const add = t => { const k = t.date + '|' + t.out + '|' + t.in; if (seen.has(k)) return; seen.add(k); out.push(t); };
     (data.USM_TRADES || []).forEach(add);
-    (data.USM_HISTORY || []).forEach(h => (h.moves || []).forEach(m => add({ date: h.g, auto: true, ...m })));
+    // Der Sync sieht nur „wer ist weg, wer ist neu“ – bei zwei Trades am selben Tag kann die Paarung falsch sein.
+    // Gibt es für den Tag (±1) einen nachgetragenen Trade mit demselben Zugang oder Abgang, gilt der.
+    const near = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) <= 864e5 * 1.5;
+    (data.USM_HISTORY || []).forEach(h => (h.moves || []).forEach(m => {
+      const date = m.date || h.g;
+      if ((data.USM_TRADES || []).some(t => near(t.date, date) && (t.in === m.in || t.out === m.out))) return;
+      add({ auto: true, ...m, date });
+    }));
     // Nachgetragene und erkannte Trades mit gleichem Spielerpaar nur einmal zeigen
     const pair = new Map();
     out.forEach(t => { const k = t.out + '|' + t.in; if (!pair.has(k) || !t.auto) pair.set(k, t); });
@@ -157,6 +164,10 @@
   // Grenzwert (Gehalt pro FP/G) bei typischem Spieler (~20 FP/G) für die Marktwert-Gewichtung
   SAL_FIT.slope = SAL_FIT.b + 2 * SAL_FIT.c * 20;
   const targetSal = (fit, fpg) => Math.max(SAL_MIN, fit.a + fit.b * fpg + fit.c * fpg * fpg, fit.la != null ? fit.la + fit.lb * fpg : -Infinity);
+  // Kauf-Zuschlag: Wer vor dem Update einen großen Sprung vor sich hat, wird massenhaft gekauft und landet über Formel + Rest.
+  // Gemessen an 1.401 Neubewertungen (22.11.–20.12.2026), je Woche fast gleich (Faktor 0,10–0,15): Sprung 0,8 → +0,04,
+  // 1,2 → +0,11, 1,8 → +0,28. Fehler bei Sprüngen ≥ 0,5: 0,073 → 0,053 (Kreuzvalidierung). Braucht keine Transferlisten.
+  const buyUp = jump => Math.min(0.35, 0.108 * Math.max(0, jump - 0.2) ** 2);
   // Nächstes Gehalts-Update: sonntags 22:00. Es zählen die FP vom täglichen 12:00-Update,
   // also Spiele bis Samstagnacht (US) → Stichzeit Sonntag 11:00 UTC.
   function nextUpdateCutoff(now = new Date()) {
@@ -170,6 +181,7 @@
   // des Abrufs (FP-Update täglich 12:00) → spätere Boxscore-Tage zählen dazu.
   // Nur komplett beendete Spieltage. Fouls stehen nicht im Boxscore → PF/Min je Position geschätzt.
   // Rückgabe: { from: Zeitpunkt, ab dem der Spielplan wieder "Zukunft" ist, last, by: key → [FP ohne Fouls, Minuten, Spiele] }
+  const boxFp = b => b.pts + b.reb + 1.5 * b.ast + 2 * b.stl + 2 * b.blk - 2 * (b.to || 0) - 0.5 * ((b.fga || 0) - (b.fgm || 0)) - 0.5 * ((b.fta || 0) - (b.ftm || 0));
   function boxSince(data, snap) {
     const day = 864e5, at11 = iso => new Date(iso + 'T11:00:00Z');
     const through = snap.through || new Date(at11(snap.date).getTime() - day).toISOString().slice(0, 10);
@@ -182,11 +194,33 @@
       if (!games.length || !games.every(g => g.completed && /final/i.test(g.statusText || ''))) break;
       games.forEach(g => [g.away, g.home].forEach(t => (t.players || []).forEach(b => {
         if (!(b.min > 0)) return;
-        const fp = b.pts + b.reb + 1.5 * b.ast + 2 * b.stl + 2 * b.blk - 2 * (b.to || 0) - 0.5 * ((b.fga || 0) - (b.fgm || 0)) - 0.5 * ((b.fta || 0) - (b.ftm || 0));
+        const fp = boxFp(b);
         const k = squash(nkey(b.name)), a = res.by.get(k) || [0, 0, 0];
         a[0] += fp; a[1] += b.min; a[2]++; res.by.set(k, a);
       })));
       res.last = date; res.from = new Date(at11(date).getTime() + day);
+    }
+    return res;
+  }
+  // Gehälter gelten ab So 22:00 und rechnen mit den FP bis Samstagnacht (US). Ein Snapshot von Montag oder später enthält
+  // aber schon die Sonntagsspiele. Für den Transfer-Rest (Preis − Formel) müssen genau diese Spiele wieder heraus,
+  // sonst sieht ein starkes Sonntagsspiel wie ein Massenverkauf aus (21.12.2026: Murray-Boyles −0,62 statt −0,15).
+  // Rückgabe: key → [FP ohne Fouls, Minuten, Spiele] nach dem Stichtag, aber schon im Snapshot; null = Boxscore fehlt.
+  function boxAfterCutoff(data, snap) {
+    const res = new Map(), d = new Date(snap.date + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() - d.getUTCDay() - 1); // Samstag vor dem letzten Gehalts-Sonntag
+    const sat = d.toISOString().slice(0, 10);
+    if (!snap.through || snap.through <= sat) return res;
+    const nba = data.LIVESCORES_BOXSCORES && data.LIVESCORES_BOXSCORES.nba;
+    if (!nba) return null;
+    for (d.setUTCDate(d.getUTCDate() + 1); d.toISOString().slice(0, 10) <= snap.through; d.setUTCDate(d.getUTCDate() + 1)) {
+      const day = nba[d.toISOString().slice(0, 10)];
+      if (!day) return null;
+      (day.games || []).forEach(g => [g.away, g.home].forEach(t => (t.players || []).forEach(b => {
+        if (!(b.min > 0)) return;
+        const k = squash(nkey(b.name)), a = res.get(k) || [0, 0, 0];
+        a[0] += boxFp(b); a[1] += b.min; a[2]++; res.set(k, a);
+      })));
     }
     return res;
   }
@@ -250,7 +284,8 @@
     if (p.tgtF == null || Math.abs(p.dem || 0) < 0.005) return '';
     const parts = [`Formel ${f1(p.tgtF, 2)}`];
     if (Math.abs(p.carry || 0) >= 0.005) parts.push(`${sg2(p.carry)} Transfer-Effekt (bleibt aus letztem Update stehen)`);
-    if (p.dnew) parts.push(`${sg2(p.dnew)} erwarteter Massenverkauf (frisch Out)`);
+    if (p.dup >= 0.005) parts.push(`${sg2(p.dup)} erwartete Käufe (Sprung-Ziel)`);
+    if (p.dnew) parts.push(`${sg2(p.dnew)} erwartete Verkäufe (frisch Out)`);
     return ` title="${e(parts.join(' '))}"`;
   }
   const demArrow = p => Math.abs(p.dem || 0) >= 0.05 ? (p.dem > 0 ? '↑' : '↓') : '';
@@ -268,7 +303,7 @@
     const projIdx = obj => { const m = new Map(); Object.entries(obj || {}).forEach(([n, p]) => m.set(squash(nkey(n)), p)); return m; };
     const live = projIdx(data.LIVE_PROJECTIONS), cons = projIdx(data.PROJECTIONS_CONSENSUS);
     const inj = projIdx(data.NBA_INJURIES && data.NBA_INJURIES.players);
-    const ovr = S.ovr(st), fit = SAL_FIT, upd = nextUpdateCutoff(), box = boxSince(data, cur);
+    const ovr = S.ovr(st), fit = SAL_FIT, upd = nextUpdateCutoff(), box = boxSince(data, cur), late = boxAfterCutoff(data, cur), tgAll = teamGames(data);
 
     const out = new Map();
     for (const row of cur.players) {
@@ -301,6 +336,14 @@
         if (rookie) av = Math.min(av, 0.88);
       }
       const abbr = TEAM_ABBR[team] || team;
+      // Verfügbarkeit lernt aus der laufenden Saison: Vorsaison-Schätzung zählt wie 30 Spiele, dazu die echte Quote.
+      // Test 23.12.2026 (242 Rotationsspieler, Quote nach 10/15/20 Spielen → Rest): Fehler je ~4–5 % kleiner als nur mit
+      // der Schätzung; nur die Saisonquote allein ist schlechter. Beispiel Flagg 0,73 → 0,84 (26 von 27 Spielen).
+      const seen = tgAll && tgAll[abbr] ? tgAll[abbr].filter(x => x < box.from).length : 0;
+      if (seen >= 5) {
+        const bg = box.by.get(k), played = (fpgSnap > 0 && fpSnap > 0 ? Math.round(fpSnap / fpgSnap) : 0) + (bg ? bg[2] : 0);
+        av = Math.max(0.5, Math.min(0.97, (av * 30 + Math.min(played, seen)) / (30 + seen)));
+      }
       const sd = STATUS[MFHFB.nba.key(short)];
       if (sd) { av = Math.min(av, sd[0]); status = sd[1]; }
       else {
@@ -326,22 +369,26 @@
       // Transfer-Effekt (Backtest 22.11.→29.11., 277 Spieler: RMSE 0,081 → 0,045, 98 % innerhalb ±0,10):
       // Der Abstand Preis − Formel aus dem letzten Update (Käufe − Verkäufe, kumuliert seit 15.11.) bleibt voll stehen,
       // solange die Transfers sich nicht umdrehen (~0,1 Mio je 100 Netto-Transfers). Nur wenn im Snapshot ≥ 6 Spiele.
-      // Neue Nachfrage ist ohne Transferlisten nicht messbar; einzige Heuristik: frisch verletzte Stammspieler
-      // (Out über das nächste Update, gemeldet seit dem letzten Gehalts-Update) werden massenhaft abgestoßen → −0,3.
-      // (Die alte „Wertsprung-Ziele +0,15…0,3“-Heuristik bringt im Backtest nichts und ist raus.)
-      const carry = gpSnap >= MIN_GAMES && fpgSnap > 0 ? sal - targetSal(fit, fpgSnap) : 0;
+      // Dazu die Nachfrage der laufenden Woche: Kauf-Zuschlag für Sprung-Ziele (buyUp) und ein Abschlag für frisch
+      // verletzte Stammspieler (Out über das nächste Update, gemeldet seit dem letzten Gehalts-Update). Der Abschlag war
+      // im November −0,4…−0,5 (3 Start-Trades je Manager), im Dezember nur noch −0,04…−0,12 → −0,1.
+      const lt = late && late.get(k), gpCut = gpSnap - (lt ? lt[2] : 0);
+      const fpgCut = lt && gpCut > 0 ? (fpSnap - (lt[0] - 0.5 * pfm * lt[1])) / gpCut : fpgSnap;
+      const carry = late && gpCut >= MIN_GAMES && fpgCut > 0 ? sal - targetSal(fit, fpgCut) : 0;
       let dnew = 0;
       if (tgtF != null && !frozen && gp >= MIN_GAMES - 1) {
         const ij = inj.get(k);
         if (ij && /out/i.test(ij[1] || '') && ij[3] && new Date(ij[3] + 'T12:00:00Z') > upd && ij[6]
-          && Date.parse(ij[6] + 'T12:00:00Z') >= Date.parse(cur.date + 'T12:00:00Z') - 864e5 && fpgAct >= 15 && sal >= 4) dnew = -0.3;
+          && Date.parse(ij[6] + 'T12:00:00Z') >= Date.parse(cur.date + 'T12:00:00Z') - 864e5 && fpgAct >= 15 && sal >= 4) dnew = -0.1;
       }
-      const dem = tgtF == null || frozen ? 0 : carry + dnew;
+      const dup = tgtF == null || frozen ? 0 : buyUp(tgtF + carry - sal);
+      const dem = tgtF == null || frozen ? 0 : carry + dnew + dup;
       const tgt = tgtF == null ? null : Math.max(0.5, tgtF + dem);
       const now = gp > 0 ? (gp < MIN_GAMES ? sal : targetSal(fit, fpgAct)) : null;
       // Gehalt, wenn das Update jetzt wäre: echte FP (ohne Projection) + Transfer-Rest. Zwischen Stichtag (So 11:00 UTC)
       // und So 22:00 ist das genau das Gehalt von heute Abend.
-      const nowSal = gp >= MIN_GAMES && fpgAct > 0 ? Math.max(SAL_MIN, targetSal(fit, fpgAct) + carry) : sal;
+      const nowF = gp >= MIN_GAMES && fpgAct > 0 ? targetSal(fit, fpgAct) + carry : null;
+      const nowSal = nowF == null ? sal : Math.max(SAL_MIN, nowF + buyUp(nowF - sal));
       const gap = tgt == null ? 0 : tgt - sal, next = frozen || tgt == null ? sal : tgt;
       const ng = horizon === 'game' ? null : gamesIn(data, abbr, horizon);
       const ev = ng == null ? evg : evg * ng;
@@ -350,7 +397,7 @@
         fpm, src, min, minSet: o.min != null, av, avSet: o.av != null, status, fpg, evg, ng, ev, value: sal > 0 ? ev / sal : 0,
         gp, fpgAct: fpgAct || 0, prevSal: prevSal.has(k) ? prevSal.get(k) : null, firstSal: firstSal.has(k) ? firstSal.get(k) : null,
         fp26: s26 && s26[0] ? s26[2] / s26[0] : null,
-        tgt, tgtF, dem, carry, dnew, gap, frozen, next, eg, fpgN, now, nowSal, gpSnap,
+        tgt, tgtF, dem, carry, dnew, dup, gap, frozen, next, eg, fpgN, now, nowSal, gpSnap, gpCut, fpgCut,
       });
     }
     const withG = [...out.values()].filter(p => p.ng != null && p.team !== 'Free Agents');
@@ -359,8 +406,9 @@
       injDate: data.NBA_INJURIES && data.NBA_INJURIES.updated };
   }
 
-  // Erklärung als Popup (Tippen/Klick, am Desktop auch Hover)
-  const infoPop = html => `<details class="usm-info"><summary aria-label="Erklärung" title="Erklärung">i</summary><div class="usm-info-pop">${html}</div></details>`;
+  // Erklärung als Popup: Hover am Rechner, Antippen am Handy (Fokus), woanders tippen schließt.
+  // Kein <details>: Chrome blendet dessen Inhalt zugeklappt immer aus, Hover blieb dort wirkungslos.
+  const infoPop = html => `<div class="usm-info"><button type="button" class="usm-info-b" aria-label="Erklärung">i</button><div class="usm-info-pop" role="tooltip">${html}</div></div>`;
   // ---------------- Sprung-Radar ----------------
   // Spieler unter 6 Spielen behalten ihr Startgehalt; mit dem 6. Spiel vor dem Stichtag (So ~11:00 UTC) werden sie
   // am Sonntag 22:00 auf den Formelwert gesetzt → Sprung nach oben oder unten (Barlow, Kawhi, Ingram …).
@@ -423,7 +471,7 @@
       : '<p class="usm-pad muted">Keine.</p>';
     return `<section class="card"><div class="card-head"><h2>Riser &amp; Faller ${pend ? '· heute 22:00' : '· Update jetzt'}</h2>${infoPop(`
       ${pend ? '<b>Stichtag vorbei – die FP stehen fest.</b> So ändern sich die Gehälter heute um 22:00. Wer vorher kauft, nimmt den Sprung mit; wer vorher verkauft, entgeht dem Fall.' : 'Gehalt, wenn das Update jetzt wäre (nur echte FP bis gestern). Die Spalte „Neu (So)“ unten rechnet dagegen bis zum nächsten Stichtag mit Projection.'}<br><br>
-      Formel + Transfer-Rest der Vorwoche; neue Käufe/Verkäufe dieser Woche fehlen (~0,1 Mio je 100 Netto-Transfers).<br><br>
+      Formel + Transfer-Rest der Vorwoche + Kauf-Zuschlag für große Sprünge (+0,1 ab ~1,2 Mio Sprung, aus allen Updates seit 22.11. gemessen). Verkaufswellen der laufenden Woche fehlen (~0,1 Mio je 100 Netto-Verkäufe).<br><br>
       Nur Spieler mit ≥ ${MIN_GAMES} Spielen – darunter siehe Sprung-Radar. Fallen: ab 3 Mio oder eigenes Team.<br><br>
       Spalten: neu = Gehalt ab Update, darunter aktuelles · Δ = Änderung.`)}</div>
       <h3 class="usm-h3">Steigen</h3>${tb(up)}<h3 class="usm-h3">Fallen</h3>${tb(dn)}</section>`;
@@ -507,16 +555,28 @@
   // Marktwert-Potenzial eines Spielers: Lücke zum Ziel-Gehalt (wer am nächsten Update noch unter 6 Spielen liegt: halb gewichtet)
   const mwOf = p => p.tgt == null ? 0 : (p.frozen ? 0.5 : 1) * p.gap;
   // mwW = FP-Wert von 1 Mio Marktwert im Zeitraum (0 = nur Punkte)
-  function findTrades(pool, team, cash, minMin, mwW = 0) {
+  // have = Trades auf dem Konto. Fehlt einer, kostet er TRADE_COST – und das Geld muss beim Kaufen schon da sein.
+  function findTrades(pool, team, cash, minMin, mwW = 0, have = 2) {
+    const fee1 = have >= 1 ? 0 : TRADE_COST, fee2 = TRADE_COST * Math.max(0, 2 - have);
     const tk = new Set(team.map(p => p.key));
     const cand = pool.filter(p => !tk.has(p.key) && p.team !== 'Free Agents' && p.ev > 0 && p.min >= minMin && p.src === 'proj');
     const mk = (out, inn, cashAfter) => {
       const gain = sum(inn, p => p.ev) - sum(out, p => p.ev), dmw = sum(inn, mwOf) - sum(out, mwOf);
       return { out, in: inn, gain, dmw, score: gain + mwW * dmw, cashAfter };
     };
+    // Zweiten Trade kaufen: entweder reicht das Cash sofort, oder der erste Tausch macht genug frei
+    const canBuySecond = (o1, o2, x, y, rest) => {
+      if (cash >= fee2 - 1e-9) return true;
+      if (cash < fee1 - 1e-9) return false;
+      return [[o1, o2, x], [o1, o2, y], [o2, o1, x], [o2, o1, y]].some(([o, stay, i]) => {
+        const c = cash - fee1 + o.sal - i.sal;
+        return c >= TRADE_COST - 1e-9 && validFull([...rest, stay, i]);
+      });
+    };
     const singles = [];
     for (const out of team) {
-      const avail = cash + out.sal, rest = team.filter(p => p !== out);
+      if (cash < fee1 - 1e-9) break;
+      const avail = cash + out.sal - fee1, rest = team.filter(p => p !== out);
       for (const inn of cand) {
         if (inn.sal > avail + 1e-9) continue;
         const t = mk([out], [inn], avail - inn.sal);
@@ -530,7 +590,7 @@
     for (const t of singles) { const n = cnt.get(t.out[0].key) || 0; if (n < 3) { cnt.set(t.out[0].key, n + 1); s1.push(t); } if (s1.length >= 20) break; }
     const top = cand.slice().sort((a, b) => (b.ev + mwW * mwOf(b)) - (a.ev + mwW * mwOf(a))).slice(0, 160), doubles = [];
     for (let i = 0; i < team.length; i++) for (let j = i + 1; j < team.length; j++) {
-      const o1 = team[i], o2 = team[j], avail = cash + o1.sal + o2.sal, rest = team.filter(p => p !== o1 && p !== o2);
+      const o1 = team[i], o2 = team[j], avail = cash + o1.sal + o2.sal - fee2, rest = team.filter(p => p !== o1 && p !== o2);
       const oScore = o1.ev + o2.ev + mwW * (mwOf(o1) + mwOf(o2));
       let best = null;
       for (let a = 0; a < top.length; a++) {
@@ -541,6 +601,7 @@
           const score = x.ev + y.ev + mwW * (mwOf(x) + mwOf(y)) - oScore;
           if (best && score <= best.score) continue;
           if (!validFull([...rest, x, y])) continue;
+          if (fee2 && !canBuySecond(o1, o2, x, y, rest)) continue;
           best = mk([o1, o2], [x, y], avail - x.sal - y.sal);
         }
       }
@@ -796,26 +857,34 @@
         ? `Kader und Restbudget von basketball.de (Sync ${new Date(team.synced).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })})`
         : `Im Tool geändertes Team <button type="button" class="usm-btn" id="usmTeamReset">Zurück zum basketball.de-Kader</button>`;
       const tradeCard = trades.length ? `<section class="card usm-mt"><div class="card-head"><h2>Trades</h2><span class="muted usm-small">${trades.length} bisher</span></div>
-          <div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>wirksam</th><th>Raus</th><th class="num">Gehalt</th><th>Rein</th><th class="num">Gehalt</th><th class="num">Δ Cash</th><th>Notiz</th></tr></thead><tbody>
-          ${trades.map(t => `<tr><td>${fmtDate(t.date).slice(0, 6)}</td><td class="strong">${e(t.out)}</td><td class="num">${f1(t.outSal, 2)}</td><td class="strong">${e(t.in)}</td><td class="num">${f1(t.inSal, 2)}</td>
-            <td class="num">${t.outSal != null && t.inSal != null ? `<span class="${t.outSal - t.inSal >= 0 ? 'up' : 'down'}">${t.outSal - t.inSal >= 0 ? '+' : ''}${f1(t.outSal - t.inSal, 2)}</span>` : '–'}</td>
-            <td class="muted usm-small">${e(t.note || (t.auto ? 'vom Sync erkannt' : ''))}</td></tr>`).join('')}
+          <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>wirksam</th><th>Raus → Rein</th><th class="num">Δ Cash</th></tr></thead><tbody>
+          ${trades.map(t => `<tr><td class="num">${fmtDate(t.date).slice(0, 6)}</td><td class="usm-mv"><span class="strong">${e(flip(t.out || '–'))}</span> <span class="usm-m">${f1(t.outSal, 2)}</span> → <span class="strong">${e(flip(t.in || '–'))}</span> <span class="usm-m">${f1(t.inSal, 2)}</span>
+              ${t.note || t.auto ? `<div class="usm-sub">${e(t.note || 'vom Sync erkannt')}</div>` : ''}</td>
+            <td class="num">${t.outSal != null && t.inSal != null ? `<span class="${t.outSal - t.inSal >= 0 ? 'up' : 'down'}">${t.outSal - t.inSal >= 0 ? '+' : ''}${f1(t.outSal - t.inSal, 2)}</span>` : '–'}</td></tr>`).join('')}
           </tbody></table></div></section>` : '';
       return head('Mein Team &amp; Trades', `Gehälter vom ${fmtDate(pool.date)} · ${pool.snapshots.length} Snapshot${pool.snapshots.length > 1 ? 's' : ''} · ${srcNote}`)
         + `<div class="stat-row usm-row">${stat('Teamwert', f1(val, 2))}${stat('Δ seit Start', `<span class="${dv >= 0 ? 'up' : 'down'}">${dv >= 0 ? '+' : ''}${f1(dv, 2)}</span>`)}${stat('Gehälter', f1(salSum, 2))}${stat('Restbudget', f1(cash, 2))}${stat(pool.unit, f1(sum(ps, p => p.ev)))}${stat('Δ Ziel (Kader)', dc(sum(ps, p => p.frozen ? 0 : p.gap)))}</div>`
         + horizonSeg(store) + `
         <section class="card" data-share="Mein US-Manager-Team">
-          <div class="card-head"><h2>Kader</h2><label class="muted usm-small">Restbudget <input type="number" class="usm-ovr usm-cash" id="usmCash" step="0.01" value="${f1(cash, 2)}"></label></div>
-          <div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Pos</th><th>Spieler</th><th>Team</th><th class="num">Gehalt</th><th class="num">Δ Woche</th><th class="num">Δ Start</th><th class="num">GP</th><th class="num">FP/G real</th><th class="num" title="Erwartetes Gehalt beim nächsten Update (Formel mit echten FP + Projection bis dahin)">Neu (So)</th><th class="num">Δ neu</th><th class="num">FP/G proj</th>${pool.horizon === 'game' ? '' : '<th class="num">Sp.</th>'}<th class="num">EV</th><th class="num">FP/Mio</th></tr></thead><tbody>
-          ${ps.slice().sort((a, b) => a.pos.localeCompare(b.pos) || b.sal - a.sal).map(p => `<tr><td>${p.pos}</td><td class="strong usm-name">${e(p.short)}${tags(p)}</td><td>${p.abbr}</td>
-            <td class="num">${f1(p.sal, 2)}</td><td class="num">${dc(p.prevSal != null ? p.sal - p.prevSal : null)}</td><td class="num">${dc(p.firstSal != null ? p.sal - p.firstSal : null)}</td>
-            <td class="num">${p.gp || '–'}</td><td class="num">${p.fpgAct ? f1(p.fpgAct) : '–'}</td><td class="num"${demTip(p)}>${p.tgt == null ? '–' : f1(p.tgt, 2) + demArrow(p)}</td><td class="num">${zc(p)}</td><td class="num">${f1(p.fpg)}</td>${pool.horizon === 'game' ? '' : `<td class="num">${p.ng ?? '–'}</td>`}<td class="num">${f1(p.ev)}</td><td class="num strong" style="${valueStyle(p.value, pool)}">${f1(p.value)}</td></tr>`).join('')}
-          ${miss ? `<tr><td colspan="13" class="down">${miss} Spieler fehlen im aktuellen Snapshot.</td></tr>` : ''}</tbody></table></div>
-          <p class="muted usm-small usm-pad">Ziel = erwartetes Gehalt beim nächsten Update (Stichzeit ${pool.upd.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}): max(0,5; ${f1(pool.fit.a, 3)} + ${f1(pool.fit.b, 4)}·x + ${f1(pool.fit.c, 6)}·x²), x = FP pro gespieltem Spiel (echte FP + Projection für die Spiele bis dahin). Jede Woche komplette Neuberechnung, das alte Gehalt spielt keine Rolle; Verletzte behalten ihren Wert. * = dann noch unter ${MIN_GAMES} Spielen, Gehalt bleibt vorerst. ${pool.boxLast ? `GP und FP/G real enthalten die Boxscores bis ${fmtDate(pool.boxLast)} (Fouls geschätzt, FP-Korrekturen von basketball.de fehlen) – aktualisiert sich jeden Morgen.` : `GP und FP/G real: Stand Snapshot ${fmtDate(pool.date)}.`} Formel am Update vom 15.11.2026 gelöst (364 Spieler, mittlerer Fehler 0,08 Mio).${pool.injDate ? ` Verletzungen: ESPN, Stand ${new Date(pool.injDate).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.` : ''}</p>
+          <div class="card-head"><h2>Kader</h2><label class="muted usm-small">Restbudget <input type="number" class="usm-ovr usm-cash" id="usmCash" step="0.01" value="${f1(cash, 2)}"></label>${infoPop(`
+            <b>Gehalt</b> = aktuell, darunter Änderung zur Vorwoche (Tooltip: seit Start). <b>Neu</b> = erwartetes Gehalt beim nächsten Update (Stichzeit ${pool.upd.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}), darunter Δ. * = dann noch unter ${MIN_GAMES} Spielen, Gehalt bleibt vorerst.<br><br>
+            Formel: max(0,5; ${f1(pool.fit.a, 3)} + ${f1(pool.fit.b, 4)}·x + ${f1(pool.fit.c, 6)}·x²; ${f1(pool.fit.la, 3)} + ${f1(pool.fit.lb, 3)}·x), x = FP pro gespieltem Spiel (echte FP + Projection bis dahin), plus Transfer-Rest der Vorwoche und Kauf-Zuschlag für große Sprünge. Verletzte behalten ihren Wert. Am 20.12. lagen 97 % der Vorhersagen innerhalb ±0,10 Mio.<br><br>
+            <b>${e(pool.unit)}</b> = erwartete Punkte im gewählten Zeitraum (Projection × Spiele × Verfügbarkeit), darunter Punkte je Mio Gehalt.<br><br>
+            ${pool.boxLast ? `Spiele und FP/G enthalten die Boxscores bis ${fmtDate(pool.boxLast)} (Fouls geschätzt).` : `Spiele und FP/G: Stand Snapshot ${fmtDate(pool.date)}.`}${pool.injDate ? ` Verletzungen: ESPN, Stand ${new Date(pool.injDate).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}.` : ''}`)}</div>
+          <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Spieler</th><th class="num">FP/G</th><th class="num">Gehalt</th><th class="num">Neu</th><th class="num" title="${e(pool.unit)}">EV</th></tr></thead><tbody>
+          ${ps.slice().sort((a, b) => a.pos.localeCompare(b.pos) || b.sal - a.sal).map(p => `<tr><td class="usm-mv"><span class="strong">${e(p.short)}</span>${tags(p)}<div class="usm-sub" title="Team, Position, Spiele im Zeitraum, projizierte FP/G">${p.abbr} ${p.pos} · ${pool.horizon === 'game' || p.ng == null ? `${p.gp || 0} Sp.` : `noch ${p.ng}`} · proj ${f1(p.fpg)}</div></td>
+            <td class="num" title="${p.gp || 0} Spiele">${p.fpgAct ? f1(p.fpgAct) : '–'}</td>
+            <td class="num"><span title="seit Start ${p.firstSal != null ? (p.sal - p.firstSal > 0 ? '+' : '') + f1(p.sal - p.firstSal, 2) : '–'}">${f1(p.sal, 2)}</span><div class="usm-sub">${dc(p.prevSal != null ? p.sal - p.prevSal : null)}</div></td>
+            <td class="num"${demTip(p)}>${p.tgt == null ? '–' : f1(p.tgt, 2) + demArrow(p)}<div class="usm-sub">${zc(p)}</div></td>
+            <td class="num">${f1(p.ev, pool.horizon === 'game' ? 1 : 0)}<div class="usm-sub" style="${valueStyle(p.value, pool)}">${f1(p.value)}</div></td></tr>`).join('')}
+          ${miss ? `<tr><td colspan="5" class="down">${miss} Spieler fehlen im aktuellen Snapshot.</td></tr>` : ''}</tbody></table></div>
         </section>
         <section class="card usm-mt">
-          <div class="card-head"><h2>Trade-Finder</h2><span class="usm-opts usm-inline"><label>Min. Minuten <input type="number" id="usmTrMin" value="14" min="0" max="40"></label><label class="usm-small"><input type="checkbox" id="usmTrMw" checked> Marktwert einbeziehen</label><button class="usm-btn primary" id="usmTrBtn">Trades suchen</button></span></div>
-          <div class="usm-pad"><p class="explain">Δ = Gewinn an erwarteten Punkten im gewählten Zeitraum (${HORIZONS[pool.horizon].label}), inkl. Spielplan und ESPN-Verletzungen. ΔMW = erwarteter Marktwert-Gewinn beim nächsten Update (Ziel-Gehalt rein minus raus; wer dann noch unter 6 Spielen liegt, halb gewichtet). Mit „Marktwert einbeziehen“ zählt 1 Mio ΔMW wie ${f1(0.5 / pool.fit.slope * (pool.horizon === 'game' ? 1 : pool.scale), 1)} ${pool.unit}. Der <b>Helpside Trade</b> ist gratis (1×, verfällt nicht); in der Trade-Phase 3 Start-Trades + 1 gratis pro Sonntag, jeder weitere kostet ${TRADE_COST} Mio. „Ausführen“ trägt den Trade nur hier ein – auf basketball.de musst du ihn selbst bestätigen.</p><div id="usmTrOut" class="muted usm-small">„Trades suchen“ antippen.</div></div>
+          <div class="card-head"><h2>Trade-Finder</h2>${infoPop(`
+            <b>Δ</b> = Gewinn an erwarteten Punkten im gewählten Zeitraum (${HORIZONS[pool.horizon].label}), inkl. Spielplan und ESPN-Verletzungen. <b>ΔMW</b> = Marktwert-Gewinn beim nächsten Update (rein minus raus; unter 6 Spielen halb gewichtet). Mit „Marktwert einbeziehen“ zählt 1 Mio ΔMW wie ${f1(0.5 / pool.fit.slope * (pool.horizon === 'game' ? 1 : pool.scale), 1)} ${e(pool.unit)}.<br><br>
+            Positionen dürfen wechseln, solange 5 G / 5 F / 2 C stehen. Fehlt für 2-für-2 ein Trade, sind die ${f1(TRADE_COST, 1)} Mio schon abgezogen – und nur Wege dabei, bei denen das Geld zum Kaufen rechtzeitig da ist.<br><br>
+            „Ausführen“ trägt den Trade nur hier ein – auf basketball.de musst du ihn selbst bestätigen.`)}</div>
+          <div class="usm-pad"><div class="usm-opts usm-inline"><label>Min. Minuten <input type="number" id="usmTrMin" value="14" min="0" max="40"></label><label class="usm-small"><input type="checkbox" id="usmTrMw" checked> Marktwert einbeziehen</label><button class="usm-btn primary" id="usmTrBtn">Trades suchen</button></div><div id="usmTrOut" class="muted usm-small usm-mt">„Trades suchen“ antippen.</div></div>
         </section>` + tradeCard;
     },
     mount(root, ctx) {
@@ -832,9 +901,11 @@
         const b = ev.currentTarget; b.disabled = true; b.textContent = 'Suche…';
         setTimeout(() => {
           const pool = buildPool(ctx.data, st), ps = team.keys.map(k => pool.byKey.get(k)).filter(Boolean);
+          const LT = ctx.data.USM_LIVE && ctx.data.USM_LIVE.team, haveTr = LT && LT.trades != null ? LT.trades : 1;
           const mwW = root.querySelector('#usmTrMw').checked ? 0.5 / pool.fit.slope * (pool.horizon === 'game' ? 1 : pool.scale) : 0;
-          const r = findTrades(pool.players, ps, team.cash || 0, +root.querySelector('#usmTrMin').value || 0, mwW);
+          const r = findTrades(pool.players, ps, team.cash || 0, +root.querySelector('#usmTrMin').value || 0, mwW, haveTr);
           last = [...r.singles, ...r.doubles];
+          const feeTxt = have2 => have2 > 0 ? ` · inkl. ${f1(have2, 1)} Mio für ${have2 > TRADE_COST ? '2 Trades' : '1 Trade'}` : '';
           const rg = remainingGames();
           const block = (title, l, off) => `<div class="group-title">${title}</div>` + (l.length ? l.map((t, i) => `<div class="usm-trade">
               <div><div class="usm-lbl">Raus</div>${t.out.map(p => `${p.pos} ${e(p.short)} <span class="usm-m">${f1(p.sal, 2)} · ${f1(p.ev)}</span>`).join('<br>')}</div>
@@ -842,7 +913,7 @@
               <div class="usm-gain">${t.gain >= 0 ? '+' : ''}${f1(t.gain)} ${pool.unit}<br><span class="usm-m">ΔMW ${t.dmw >= 0 ? '+' : ''}${f1(t.dmw, 2)} · ${pool.horizon === 'game' ? `≈ +${Math.round(t.gain * rg)} Saison · ` : ''}Rest ${f1(t.cashAfter, 2)}</span></div>
               <div><button class="usm-btn" data-apply="${off + i}">Ausführen</button></div></div>`).join('') : '<div class="muted usm-small">Keine Verbesserung gefunden.</div>');
           root.querySelector('#usmTrOut').className = '';
-          root.querySelector('#usmTrOut').innerHTML = block('1-für-1', r.singles, 0) + block('2-für-2 (2 Trades)', r.doubles, r.singles.length);
+          root.querySelector('#usmTrOut').innerHTML = block(`1-für-1 <span class="muted">(du hast ${haveTr} Trade${haveTr === 1 ? '' : 's'}${feeTxt(TRADE_COST * Math.max(0, 1 - haveTr))})</span>`, r.singles, 0) + block(`2-für-2 <span class="muted">(braucht 2 Trades${feeTxt(TRADE_COST * Math.max(0, 2 - haveTr))})</span>`, r.doubles, r.singles.length);
           b.disabled = false; b.textContent = 'Trades suchen';
         }, 20);
       });
@@ -872,9 +943,9 @@
           ${pool.snapshots.length < 2 ? '<p class="muted usm-small">Veränderungen gibt es ab dem zweiten Snapshot (Import nach dem Update am 15.11.).</p>' : ''}</div></section>
         <section class="card usm-mt"><div class="card-head"><h2>Alle Spieler</h2>${infoPop(`
           <b>Gehalt</b> = aktuell, darunter die Änderung zur Vorwoche (Tooltip: Vorwoche, Start und Δ seit Start).<br><br>
-          <b>Neu</b> = erwartetes Gehalt beim nächsten Update (Sonntag 22:00): Formel + Transfer-Rest der Vorwoche. Nach dem Stichtag (So 12:00) rechnet die Spalte schon bis zum folgenden Sonntag inkl. Projection – für heute Abend gilt dann „Riser &amp; Faller“ oben.<br><br>
+          <b>Neu</b> = erwartetes Gehalt beim nächsten Update (Sonntag 22:00): Formel + Transfer-Rest der Vorwoche + Kauf-Zuschlag für große Sprünge. Nach dem Stichtag (So 12:00) rechnet die Spalte schon bis zum folgenden Sonntag inkl. Projection – für heute Abend gilt dann „Riser &amp; Faller“ oben.<br><br>
           Darunter Δ neu; * = am nächsten Update noch unter ${MIN_GAMES} Spielen, Gehalt bleibt vorerst. Pfeil/Tooltip am Wert = Zuschlag/Abschlag (Transfer-Rest, Ausfall).<br><br>
-          Unter dem Namen: Team, Position, Spiele, projizierte FP/G. Transfers dieser Woche fehlen (~0,1 Mio je 100 Netto-Transfers).`)}</div><div class="usm-pad"><div class="usm-filters">
+          Unter dem Namen: Team, Position, Spiele, projizierte FP/G. Käufe von Sprung-Zielen sind geschätzt, Verkaufswellen dieser Woche fehlen (~0,1 Mio je 100).`)}</div><div class="usm-pad"><div class="usm-filters">
           <input type="search" class="usm-input" id="usmSalQ" placeholder="Spieler suchen…">
           <label class="usm-small"><input type="checkbox" id="usmSalMine"> nur mein Team</label>
           <select class="usm-input usm-sel" id="usmSalSort"><option value="d1">Δ letzte Woche ↓</option><option value="d1a">Δ letzte Woche ↑</option><option value="d0">Δ seit Start ↓</option><option value="gap">Δ Ziel ↓ (steigt eher)</option><option value="gapa">Δ Ziel ↑ (fällt eher)</option><option value="sal">Gehalt</option></select>
@@ -951,11 +1022,13 @@
     return `<div class="usm-ch-wrap"><div><div class="usm-ch-h">Tagespunkte <span class="muted">· Linie = Ø aller Manager</span></div>${c1}</div><div><div class="usm-ch-h">Gesamtrang <span class="muted">· oben = besser</span></div>${c2}</div></div>`;
   }
 
+  const teamAb = t => TEAM_ABBR[t] || t || '';
   const rankRow = (r, me, watch) => {
     const cls = r.team === me ? ' class="usm-me"' : watch.has(r.team) ? ' class="usm-watch"' : '';
-    return `<tr${cls}><td class="num">${r.rank}</td><td class="num">${arrow(r.diff)}</td><td class="strong">${e(r.team)}</td><td class="muted">${e(r.mgr)}</td><td class="num">${de(r.pts)}</td><td class="num">${sgn(r.day)}</td><td class="num">${deInt(r.dayRank)}</td></tr>`;
+    return `<tr${cls}><td class="num">${r.rank}<div class="usm-sub">${arrow(r.diff)}</div></td><td class="usm-mv"><span class="strong">${e(r.team)}</span><div class="usm-sub">${e(r.mgr)}${r.avg ? ` · Ø ${de(r.avg, 2)}` : ''}</div></td>
+      <td class="num">${de(r.pts)}</td><td class="num">${sgn(r.day)}<div class="usm-sub" title="Tagesrang">#${deInt(r.dayRank)}</div></td></tr>`;
   };
-  const rankHead = '<thead><tr><th class="num">Rang</th><th class="num">+/-</th><th>Team</th><th>Manager</th><th class="num">Punkte</th><th class="num">Spieltag</th><th class="num">Tagesrang</th></tr></thead>';
+  const rankHead = '<thead><tr><th class="num">#</th><th>Team</th><th class="num">Punkte</th><th class="num">Spieltag</th></tr></thead>';
 
   MFHFB.pages.register({
     id: 'usmlive', section: 'home', label: 'Übersicht', icon: '🏠', applies: { sport: ['nba'] },
@@ -988,10 +1061,10 @@
       const pRows = players.map(p => {
         const notPlayed = haveToday && (p.played === 0);
         const today = p.today == null ? `<span class="muted" title="Erster Tag: Punkte des letzten Spiels">${de(p.last)}*</span>` : notPlayed ? '<span class="muted">–</span>' : `<b>${de(p.today)}</b>`;
-        return `<tr><td>${p.pos}</td><td class="strong usm-name">${e(p.name)}${p.rookie ? ' <span class="usm-tag r">R</span>' : ''}</td><td class="muted">${e(p.team)}</td>
-          <td class="num">${today}</td><td class="num">${de(p.last)}</td><td class="num">${de(p.fpg, 2)}</td><td class="num">${p.gp}</td><td class="num">${de(p.fp)}</td><td class="num">${de(p.sal, 2)}</td></tr>`;
+        return `<tr><td class="usm-mv"><span class="strong">${e(flip(p.name))}</span>${p.rookie ? ' <span class="usm-tag r">R</span>' : ''}<div class="usm-sub">${e(teamAb(p.team))} ${p.pos} · ${p.gp} Sp. · ${de(p.sal, 2)} Mio</div></td>
+          <td class="num">${today}</td><td class="num">${de(p.last)}</td><td class="num" title="${de(p.fp)} FP in ${p.gp} Spielen">${de(p.fpg)}</td></tr>`;
       }).join('');
-      const soldRows = (L.sold || []).map(p => `<tr class="muted"><td>–</td><td class="usm-name">${e(p.name)} <span class="usm-tag est">verkauft</span></td><td>${e(p.team)}</td><td class="num">–</td><td class="num">${de(p.last)}</td><td class="num">${de(p.fpg, 2)}</td><td class="num">${p.gp}</td><td class="num">${de(p.fp)}</td><td class="num">${de(p.sal, 2)}</td></tr>`).join('');
+      const soldRows = (L.sold || []).map(p => `<tr class="muted"><td class="usm-mv">${e(flip(p.name))} <span class="usm-tag est">verkauft</span><div class="usm-sub">${e(teamAb(p.team))} · ${de(p.sal, 2)} Mio</div></td><td class="num">–</td><td class="num">${de(p.last)}</td><td class="num">${de(p.fpg)}</td></tr>`).join('');
       const pFoot = haveToday
         ? `Spieler zusammen ${de(sumToday)} FP, Team am Spieltag ${de(teamDay)} FP${Math.abs(sumToday - teamDay) > 0.6 ? ' (Unterschied: Punkte von Spielern, die am Spieltag noch bzw. nicht mehr im Kader waren, oder nachträgliche Korrekturen)' : ''}.`
         : '* Erster Tag mit Daten: Spalte zeigt die Punkte des letzten Spiels. Ab morgen stehen hier die Punkte des Spieltags.';
@@ -1009,23 +1082,23 @@
         + stats
         + `<div class="usm-grid usm-live-grid">
           <section class="card usm-main"><div class="card-head"><h2>Spielerpunkte am Spieltag</h2><span class="muted usm-small">${L.team.name}</span></div>
-            <div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Pos</th><th>Spieler</th><th>NBA-Team</th><th class="num">Spieltag</th><th class="num">letztes Spiel</th><th class="num">FP/G</th><th class="num">GP</th><th class="num">FP ges.</th><th class="num">Wert</th></tr></thead>
+            <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Spieler</th><th class="num">Spieltag</th><th class="num" title="Punkte im letzten Spiel">letztes</th><th class="num">FP/G</th></tr></thead>
             <tbody>${pRows}${soldRows}</tbody></table></div>
             <div class="usm-pad"><p class="muted usm-small">${pFoot}</p></div></section>
           <section class="card"><div class="card-head"><h2>Tagesranking</h2><span class="muted usm-small">${fmtDate(L.gameday)}</span></div>
-            <div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th class="num">#</th><th>Team</th><th class="num">Spieltag</th><th class="num">Gesamt</th></tr></thead><tbody>
-            ${dayTop.map(r => `<tr${r.team === me.team ? ' class="usm-me"' : watch.has(r.team) ? ' class="usm-watch"' : ''}><td class="num">${r.dayRank}</td><td class="strong">${e(r.team)}</td><td class="num">${sgn(r.day)}</td><td class="num">${r.rank}</td></tr>`).join('')}
-            ${dayTop.some(r => r.team === me.team) ? '' : `<tr class="usm-gap"><td colspan="4">…</td></tr><tr class="usm-me"><td class="num">${deInt(myDay.dayRank)}</td><td class="strong">${e(me.team)}</td><td class="num">${sgn(me.day)}</td><td class="num">${me.rank}</td></tr>`}
-            ${(L.watch || []).filter(w => !dayTop.some(r => r.team === w.team)).map(w => `<tr class="usm-watch"><td class="num">${deInt(w.dayRank)}</td><td class="strong">${e(w.team)}</td><td class="num">${sgn(w.day)}</td><td class="num">${w.rank}</td></tr>`).join('')}
+            <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th class="num">#</th><th>Team</th><th class="num">Spieltag</th></tr></thead><tbody>
+            ${dayTop.map(r => `<tr${r.team === me.team ? ' class="usm-me"' : watch.has(r.team) ? ' class="usm-watch"' : ''}><td class="num">${r.dayRank}</td><td class="usm-mv"><span class="strong">${e(r.team)}</span> <span class="usm-sub">gesamt #${r.rank}</span></td><td class="num">${sgn(r.day)}</td></tr>`).join('')}
+            ${dayTop.some(r => r.team === me.team) ? '' : `<tr class="usm-gap"><td colspan="3">…</td></tr><tr class="usm-me"><td class="num">${deInt(myDay.dayRank)}</td><td class="usm-mv"><span class="strong">${e(me.team)}</span> <span class="usm-sub">gesamt #${me.rank}</span></td><td class="num">${sgn(me.day)}</td></tr>`}
+            ${(L.watch || []).filter(w => !dayTop.some(r => r.team === w.team)).map(w => `<tr class="usm-watch"><td class="num">${deInt(w.dayRank)}</td><td class="usm-mv"><span class="strong">${e(w.team)}</span> <span class="usm-sub">gesamt #${w.rank}</span></td><td class="num">${sgn(w.day)}</td></tr>`).join('')}
             </tbody></table></div>
             <div class="usm-pad"><p class="muted usm-small">Ø aller ${deInt(L.managers)} Manager: ${de(avgDay)} FP${prev ? ` · Vortag du: ${sgn(prev.day)} (Tagesrang ${deInt(prev.dayRank)})` : ''}</p></div></section>
         </div>
         <section class="card usm-mt"><div class="card-head"><h2>Verlauf</h2></div><div class="usm-pad">${liveCharts(H)}</div></section>
         <section class="card usm-mt"><div class="card-head"><h2>Tabelle</h2><span class="muted usm-small">${deInt(L.managers)} Manager</span></div>
-          <div class="usm-tbl"><table class="table compact usm-table">${rankHead}<tbody>
+          <div class="usm-tbl"><table class="table compact usm-table usm-fit">${rankHead}<tbody>
             ${tableTop.map(r => rankRow(r, me.team, watch)).join('')}
-            ${showAround ? '<tr class="usm-gap"><td colspan="7">…</td></tr>' + around.filter(r => r.rank > 10).map(r => rankRow(r, me.team, watch)).join('') : ''}
-            ${watchRows.length ? '<tr class="usm-gap"><td colspan="7">…</td></tr>' + watchRows.map(r => rankRow(r, me.team, watch)).join('') : ''}
+            ${showAround ? '<tr class="usm-gap"><td colspan="4">…</td></tr>' + around.filter(r => r.rank > 10).map(r => rankRow(r, me.team, watch)).join('') : ''}
+            ${watchRows.length ? '<tr class="usm-gap"><td colspan="4">…</td></tr>' + watchRows.map(r => rankRow(r, me.team, watch)).join('') : ''}
           </tbody></table></div>
           <div class="usm-pad"><div class="usm-filters"><input type="search" class="usm-input" id="usmRkQ" placeholder="Team oder Manager in der ganzen Rangliste suchen…"></div><div id="usmRkHits"></div>
           <p class="muted usm-small">Hervorgehoben: dein Team und Vergleichs-Teams (leagues/usm/usm-config.json). Spieltag = Punkte des letzten Spieltags, Tagesrang = Platz nach diesen Punkten unter allen Managern.</p></div></section>`;
@@ -1039,7 +1112,7 @@
         if (s.length < 2) { out.innerHTML = ''; return; }
         const hits = R.rows.filter(r => (r[2] + ' ' + r[3]).toLowerCase().includes(s)).slice(0, 15)
           .map(r => ({ rank: r[0], diff: r[1], team: r[2], mgr: r[3], pts: r[4], day: r[5], dayRank: r[7] }));
-        out.innerHTML = hits.length ? `<div class="usm-tbl"><table class="table compact usm-table">${rankHead}<tbody>${hits.map(r => rankRow(r, L.me.team, watch)).join('')}</tbody></table></div>` : '<p class="muted usm-small">Kein Treffer.</p>';
+        out.innerHTML = hits.length ? `<div class="usm-tbl"><table class="table compact usm-table usm-fit">${rankHead}<tbody>${hits.map(r => rankRow(r, L.me.team, watch)).join('')}</tbody></table></div>` : '<p class="muted usm-small">Kein Treffer.</p>';
       });
     },
   });
@@ -1049,8 +1122,8 @@
   // Status je Schritt gegen den echten Kader aus usm-live.js: erledigt / nächster / offen.
   MFHFB.pages.register({
     id: 'usmplan', section: 'home', label: 'Plan', icon: '🗺️', applies: { sport: ['nba'] },
-    when: l => l.key === 'usm', data: ['?usm-plan', '?usm-live'],
-    render({ data }) {
+    when: l => l.key === 'usm', data: ['?usm-plan', '?usm-live', ...DATA],
+    render({ data, store }) {
       const P = data.USM_PLAN, L = data.USM_LIVE;
       if (!P) return head('Plan', 'Trade-Plan für die nächsten Wochen') + MFHFB.ui.empty('Noch kein Plan', 'leagues/usm/data/usm-plan.js fehlt.', '🗺️');
       const roster = new Set(((L && L.players) || []).map(p => p.name));
@@ -1063,10 +1136,7 @@
       const sg = (x, d = 0) => `<span class="${x >= 0 ? 'up' : 'down'}">${x >= 0 ? '+' : ''}${de(x, d)}</span>`;
       const E = P.ergebnis, B = P.basis;
 
-      const stepCards = steps.map((s, i) => `
-        <section class="card usm-plan-step ${s.st}">
-          <div class="card-head"><h2>${i + 1}. ${e(s.label)}</h2>${stLabel[s.st]}</div>
-          <div class="usm-pad">
+      const stepBody = s => `<div class="usm-pad">
             <div class="usm-plan-trade">
               <div><div class="usm-lbl">Raus</div><b>${e(flip(s.out))}</b> <span class="usm-m">${de(s.outSal, 2)}</span></div>
               <div class="usm-plan-arrow">→</div>
@@ -1080,8 +1150,11 @@
               <dt>Alternativen</dt><dd>${e(s.alternativen)}</dd>
               <dt>Risiko</dt><dd>${e(s.risiko)}</dd>
             </dl>
-          </div>
-        </section>`).join('');
+          </div>`;
+      // Erledigte Schritte eingeklappt (antippen zeigt die Begründung), offene als Karte
+      const stepCards = steps.map((s, i) => s.st === 'done'
+        ? `<details class="card usm-plan-step done"><summary><span class="usm-plan-st done">✓</span> <span class="usm-plan-sum"><b>${e(flip(s.out))} → ${e(flip(s.in))}</b><span class="usm-sub">${i + 1}. ${e(s.label)}</span></span></summary>${stepBody(s)}</details>`
+        : `<section class="card usm-plan-step ${s.st}"><div class="card-head"><h2>${i + 1}. ${e(s.label)}</h2>${stLabel[s.st]}</div>${stepBody(s)}</section>`).join('');
 
       const R = P.road;
       const roadCard = () => {
@@ -1118,20 +1191,31 @@
               <div><div class="usm-lbl">Was laufen muss</div><ul class="usm-plan-ul">${R.bedingungen.map(x => `<li>${e(x)}</li>`).join('')}</ul></div>
             </div>
             <div class="usm-lbl usm-mt">Szenarien bis Saisonende (11.04.)</div>
-            <div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Annahme</th><th>Überholen</th><th class="num">du</th><th class="num">Platz 1</th><th class="num">Abstand</th></tr></thead><tbody>
-              ${R.szenarien.map(s => `<tr${s.ziel ? ' class="usm-me"' : ''}><td>${e(s.name)}</td><td>${e(s.ueber)}</td><td class="num">${deInt(s.me)}</td><td class="num">${deInt(s.top)}</td><td class="num">${sg(s.me - s.top)}</td></tr>`).join('')}
+            <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Annahme</th><th class="num">du</th><th class="num">Platz 1</th><th class="num">Abstand</th></tr></thead><tbody>
+              ${R.szenarien.map(s => `<tr${s.ziel ? ' class="usm-me"' : ''}><td class="usm-mv">${e(s.name)}<div class="usm-sub">überholt: ${e(s.ueber)}</div></td><td class="num">${deInt(s.me)}</td><td class="num">${deInt(s.top)}</td><td class="num">${sg(s.me - s.top)}</td></tr>`).join('')}
             </tbody></table></div>
             <p class="muted usm-small">Hervorgehoben = Grundlage des Soll-Pfads. ${e(R.grenzen)}</p>
           </div></section>`;
       };
-      const V = P.werte;
-      const valTable = `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Spieler</th><th>Pos</th><th>Team</th><th class="num">FP/G real</th><th class="num">Proj.</th>${V.tage.map(t => `<th class="num">${t}</th>`).join('')}<th class="num">Δ</th><th>Hinweis</th></tr></thead><tbody>
-        ${V.spieler.map(p => `<tr><td class="strong">${e(p.name)}</td><td>${p.pos}</td><td>${p.team}</td><td class="num">${p.real == null ? '–' : de(p.real)}</td><td class="num">${de(p.proj)}</td>
-          ${p.val.map(v => `<td class="num">${de(v, 2)}</td>`).join('')}<td class="num">${sg(p.val[p.val.length - 1] - p.val[0], 2)}</td><td class="muted usm-small">${e(p.inj)}</td></tr>`).join('')}
-        </tbody></table></div>`;
+      // Werte live aus dem Pool (Kader + Kandidaten des Plans) – veraltet nicht mehr zwischen den Plan-Updates
+      const pool = data.USM_BASE ? buildPool(data, store) : null, pend = pendingUpdate();
+      const keyOf = n => squash(nkey(n.includes(',') ? flip(n) : n));
+      const newSal = p => pend ? p.nowSal : p.next;
+      const updLab = pend ? 'heute 22:00' : pool ? `So ${fmtDate(pool.upd.toISOString().slice(0, 10)).slice(0, 6)}` : '';
+      const valTable = () => {
+        if (!pool) return '<p class="usm-pad muted">Keine Spielerdaten.</p>';
+        const mineK = ((L && L.players) || []).map(p => keyOf(p.name)), candK = (P.kandidaten || []).map(keyOf).filter(k => !mineK.includes(k));
+        const get = ks => ks.map(k => pool.byKey.get(k)).filter(Boolean).sort((x, y) => (newSal(y) - y.sal) - (newSal(x) - x.sal));
+        const row = p => `<tr><td class="usm-mv"><span class="strong">${e(p.short)}</span>${p.status ? ` <span class="usm-tag inj">${e(p.status)}</span>` : ''}${roleTag(p)}<div class="usm-sub">${e(p.abbr)} ${e(p.pos)} · ${p.gp || 0} Sp. · proj ${f1(p.fpg)}</div></td>
+          <td class="num">${p.fpgAct ? de(p.fpgAct) : '–'}</td><td class="num">${de(p.sal, 2)}</td><td class="num"${demTip(p)}>${de(newSal(p), 2)}<div class="usm-sub">${sg(newSal(p) - p.sal, 2)}</div></td></tr>`;
+        const m = get(mineK), c = get(candK), sumA = sum(m, p => p.sal), sumB = sum(m, newSal);
+        return `<div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Spieler</th><th class="num">FP/G</th><th class="num">jetzt</th><th class="num">${updLab}</th></tr></thead><tbody>
+          ${m.map(row).join('')}<tr class="usm-me"><td>Kader gesamt</td><td></td><td class="num">${de(sumA, 2)}</td><td class="num">${de(sumB, 2)}<div class="usm-sub">${sg(sumB - sumA, 2)}</div></td></tr>
+          ${c.length ? `<tr class="usm-gap"><td colspan="4">Kandidaten</td></tr>${c.map(row).join('')}` : ''}</tbody></table></div>`;
+      };
 
-      const scen = `<div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Szenario</th><th class="num">FP bis ${P.bis || '20.12.'}</th><th class="num">FP danach</th><th class="num">Teamwert</th><th class="num">Cash</th><th class="num">gekauft</th><th>Trades</th><th>Urteil</th></tr></thead><tbody>
-        ${P.szenarien.map(s => `<tr${/Plan/.test(s.name) ? ' class="usm-me"' : ''}><td class="strong">${e(s.name)}</td><td class="num">${sg(s.fp)}</td><td class="num">${sg(s.rest)}</td><td class="num">${sg(s.wert, 2)}</td><td class="num">${de(s.cash, 2)}</td><td class="num">${s.gekauft}</td><td class="usm-small">${e(s.trades)}</td><td class="muted usm-small">${e(s.urteil)}</td></tr>`).join('')}
+      const scen = `<div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Szenario</th><th class="num" title="Punkte bis Saisonende gegenüber keine Trades">FP</th><th class="num">Wert</th><th class="num">Cash</th></tr></thead><tbody>
+        ${P.szenarien.map(s => `<tr${/Plan/.test(s.name) ? ' class="usm-me"' : ''}><td class="usm-mv"><span class="strong">${e(s.name)}</span><div class="usm-sub">${e(s.trades)}${s.gekauft ? ` · ${s.gekauft} gekauft` : ''}</div><div class="usm-sub">${e(s.urteil)}</div></td><td class="num">${sg(s.fp + s.rest)}<div class="usm-sub" title="davon bis ${e(P.bis || '20.12.')}">${s.fp >= 0 ? '+' : ''}${de(s.fp, 0)} bis ${e(P.bis || '20.12.')}</div></td><td class="num">${sg(s.wert, 2)}</td><td class="num">${de(s.cash, 2)}</td></tr>`).join('')}
         </tbody></table></div>`;
 
       const BIS = P.bis || '20.12.';
@@ -1147,8 +1231,7 @@
           ${stepCards}
           ${roadCard()}
           <section class="card usm-mt"><div class="card-head"><h2>Szenarien</h2><span class="muted usm-small">Δ gegenüber „keine Trades“</span></div>${scen}</section>
-          <section class="card usm-mt"><div class="card-head"><h2>Werte-Verlauf</h2><span class="muted usm-small">erwartetes Gehalt ab So 22:00</span></div>${valTable}
-            <p class="muted usm-small usm-pad">Spieler unter 6 Spielen bleiben beim Startgehalt, bis sie 6 Spiele haben. Werte nach Formel + Transfer-Rest mit echten FP + Projection; Formel-Ungenauigkeit ±0,1–0,2.</p></section>
+          <section class="card usm-mt"><div class="card-head"><h2>Werte: Kader &amp; Kandidaten</h2>${infoPop(`Rechnet live mit den aktuellen Boxscores: Gehalt jetzt und erwartetes Gehalt ab ${updLab}${pend ? '' : ' 22:00'} (Formel + Transfer-Rest + Kauf-Zuschlag). Spieler unter ${MIN_GAMES} Spielen behalten ihr Startgehalt. Am 20.12. lagen 97 % innerhalb ±0,10 Mio, sobald die Spiele gespielt waren.`)}</div>${valTable()}</section>
           <div class="usm-grid usm-live-grid usm-mt">
             <section class="card"><div class="card-head"><h2>Beobachten</h2></div><div class="usm-pad"><ul class="usm-plan-ul">${P.beobachten.map(x => `<li>${e(x)}</li>`).join('')}</ul></div></section>
             <section class="card"><div class="card-head"><h2>Regeln</h2></div><div class="usm-pad"><ul class="usm-plan-ul">${P.regeln.map(x => `<li>${e(x)}</li>`).join('')}</ul><p class="muted usm-small">${e(P.next)}</p></div></section>
@@ -1234,8 +1317,8 @@
           <section class="card"><div class="card-head"><h2>Verlauf</h2><span class="muted usm-small">kumulierte Punkte · blaue Linie = perfekt, blaue Punkte = Trades · 👑 Platz 1, du, Mücke, Dan, Hoopies · Hover zeigt Werte · % = Anteil am perfekten Wert bis ${fmtDate(gd).slice(0, 6)} (${deInt(perfAt)})</span></div><div class="usm-pad">${chart}</div></section>
           <div class="usm-grid usm-live-grid usm-mt">
             <section class="card usm-main"><div class="card-head"><h2>Perfekter Draft</h2><span class="muted usm-small">Startgehälter · Punkte bis ${fmtDate(H.through).slice(0, 6)}</span></div>
-              <div class="usm-tbl"><table class="table compact usm-table"><thead><tr><th>Pos</th><th>Spieler</th><th>Team</th><th class="num">Startgehalt</th><th class="num">Verkauft für</th><th class="num">Spiele</th><th class="num">FP/G</th><th class="num">FP</th></tr></thead><tbody>
-              ${H.draft.map(p => `<tr><td>${p.pos}</td><td class="strong">${e(flip(p.name))}${mark(p.name)}</td><td class="muted">${e(p.team)}</td><td class="num">${de(p.sal, 2)}</td><td class="num">${sold(p.name)}</td><td class="num">${p.gp}</td><td class="num">${de(p.fpg)}</td><td class="num">${deInt(p.fp)}</td></tr>`).join('')}
+              <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Spieler</th><th class="num" title="darunter: verkauft für">Start</th><th class="num">FP/G</th><th class="num">FP</th></tr></thead><tbody>
+              ${H.draft.map(p => `<tr><td class="usm-mv"><span class="strong">${e(flip(p.name))}</span>${mark(p.name)}<div class="usm-sub">${e(teamAb(p.team))} ${p.pos} · ${p.gp} Sp. · ${soldMap.has(p.name) ? 'verkauft für ' : ''}${sold(p.name)}</div></td><td class="num">${de(p.sal, 2)}</td><td class="num">${de(p.fpg)}</td><td class="num">${deInt(p.fp)}</td></tr>`).join('')}
               </tbody></table></div></section>
             <section class="card"><div class="card-head"><h2>Perfekte Trades</h2><span class="muted usm-small">${H.trades.length}</span></div>
               <div class="usm-pad">${H.trades.length ? H.trades.map(t => `<div class="usm-pf-tr"><div class="usm-lbl">${fmtDate(t.date).slice(0, 6)} · ${e(t.type)}</div>
