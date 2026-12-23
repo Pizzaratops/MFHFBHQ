@@ -6,6 +6,7 @@
 //   simScene():   Play gegen Coverage aus der Simulation (sim.js), für die Leiste unter dem Feld
 //   keyScene():   dasselbe, aber der Key-Verteidiger bekommt eine feste Aufgabe (FD_KEY in lernen.js)
 //  Spieler antippen: Texte in jobs.js. Löcher der Coverage: FD_COVER.holes in lernen.js.
+//  Liga-Zahlen („NFL aktuell“): liga.js + data/nfl-week.js.
 //  Adresse: #/seite oder #/seite/knopf (z. B. #/o-pass-smash/c2, #/o-pass-smash/key1, #/d-c3/holes)
 // ============================================================
 (function () {
@@ -14,7 +15,7 @@
   const W = 53.3, TOP = 26, H = 36;           // sichtbar: d = +26 … −10
   const Y = d => TOP - d;
   const $ = s => document.querySelector(s);
-  const SIM = window.FDSIM, FM = window.FDMODEL, JOBS = window.FDJOBS;
+  const SIM = window.FDSIM, FM = window.FDMODEL, JOBS = window.FDJOBS, LIGA = window.FDLIGA, NFL = typeof FD_NFL === 'undefined' ? null : FD_NFL;
   const small = () => window.innerWidth < 700 || window.innerHeight < 480; // Handy: Figuren und Schrift im Feld größer
 
   const SPEED = { T: 2.6, G: 2.6, C: 2.6, QB: 3.2, HB: 6.5, FB: 5.5, TE: 6, WR: 7.2, DE: 4, DT: 3.6, LB: 5, CB: 6.6, NB: 6.6, S: 6.6 };
@@ -628,6 +629,7 @@
       ${block('Risiko', 'risk', n.risk)}
       ${n.example ? `<div class="fd-ex"><h4>🐻 vs 🧀 Beispiel aus 2026 <small>${esc(FD_STAND)}</small></h4><p>${rich(n.example)}</p></div>` : ''}
       ${n.nfl ? `<div class="fd-ex"><h4>🏈 Aus der NFL</h4><p>${rich(n.nfl)}</p></div>` : ''}
+      ${live(id)}
       ${n.result ? `<p class="fd-result">📏 ${rich(n.result)}</p>` : ''}
       ${n.ask ? `<p class="fd-ask">${rich(n.ask)}</p>` : ''}
       <div class="fd-choices">${(n.choices || []).map(c => `
@@ -640,6 +642,11 @@
     vs.hidden = !bar; vs.innerHTML = bar ? barHTML(bar) : '';
     if (n.wide) { stop(); clearTimeout(renderScene.h); scene = null; cur = { id, key: '' }; } else show(id, key);
     if (window.innerWidth < 900) window.scrollTo({ top: 0 });
+  }
+  // „NFL aktuell“: Liga-Zahlen zum Thema der Seite, mit jedem Datenlauf neu (liga.js)
+  function live(id) {
+    const l = LIGA && LIGA.line(id, NFL);
+    return l ? `<div class="fd-blk live"><h4>📊 NFL aktuell <small>Stand ${l.asof}</small></h4><p>${rich(l.text)}</p>${l.duel ? `<p class="duel">🐻 ${l.duel}</p>` : ''}</div>` : '';
   }
   function route() { const [id, key] = location.hash.replace(/^#\/?/, '').split('/'); render(id || 'o-start', key); }
 

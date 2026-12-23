@@ -142,6 +142,8 @@ const FD_GLOSSARY = {
   'Ballbesitzzeit': 'Wie lange ein Team im Spiel den Ball hat. Viel Laufspiel lässt die Uhr laufen.',
   'EPA': 'Expected Points Added: wie viele Punkte ein Spielzug im Schnitt mehr (oder weniger) wert gemacht hat als erwartet. Plus ist gut für die Offense.',
   // --- Begriffe aus Karriere und NFL-Woche (22.12.2026) ---
+  'Motion': 'Ein Spieler der Offense wechselt vor dem Snap den Platz. Läuft ihm ein Verteidiger hinterher, ist es meistens Man Coverage.',
+  'Passes Defended': 'Abgewehrte Pässe: Der Verteidiger ist am Ball und verhindert den Catch, oder er fängt ihn selbst ab.',
   'Key': 'Der Verteidiger, auf den der QB nach dem Snap schaut. Was er macht, entscheidet, wohin der Ball geht.',
   'Read': 'Was der QB nach dem Snap abliest, um zu entscheiden: Welcher Receiver ist frei? Beim Run: Welche Gap ist offen?',
   'Cover 0': 'Kein Safety tief: sechs Rusher, dahinter nur Man Coverage. Viel Druck, aber hinten hilft niemand.',
@@ -182,7 +184,7 @@ const FD_NODES = {
     side: 'off', title: '1st & 10: Was jetzt?', kicker: 'Die Situation',
     text: 'Die Offense hat den Ball an der eigenen 25-Yard-Linie. {1st & 10} heißt: Sie hat vier {Down|Versuche}, um 10 {Yard|Yards} zu schaffen. In der Skizze ist die blaue Linie die {Line of Scrimmage}, die gelbe die {First-Down-Linie}.',
     why: 'Vor jedem Spielzug sagt der {Play Caller} ein Play an. Die erste und wichtigste Frage: laufen oder werfen?',
-    example: 'Auf beiden Seiten sagt der Head Coach die Plays selbst an: Ben Johnson bei den Bears, Matt LaFleur bei den Packers. Bei {1st & 10} lassen beide in etwa der Hälfte der Fälle laufen (Bears 49 %, Packers 51 %). Für die Defense ist das ein Münzwurf.',
+    example: 'Auf beiden Seiten sagt der Head Coach die Plays selbst an: Ben Johnson bei den Bears, Matt LaFleur bei den Packers. Bei {1st & 10} lassen beide in knapp der Hälfte der Fälle laufen (Bears 46 %, Packers 48 %). Für die Defense ist das ein Münzwurf.',
     diagram: { off: 'gun11', def: 'nickel', caption: 'Vor dem Snap: Orange = Offense (11 Personnel), Navy = Defense (Nickel). Tippe einen Spieler an: Was ist sein Job?' },
     choices: [
       { to: 'o-run', label: 'Run', sub: 'Laufen: sicher, kleiner Gewinn' },
@@ -365,7 +367,7 @@ const FD_NODES = {
     who: 'Ziel: meistens die {WR}, oft im {Slot}. Der {HB} bleibt zum Blocken drin.',
     why: 'Der Ball ist weg, bevor die Defense am QB ist. Fast so sicher wie ein Lauf, und die beste Antwort auf einen {Blitz}.',
     risk: 'Kleiner Gewinn. Lauert ein Verteidiger auf der Route, droht eine {Interception}.',
-    example: 'Kein Team wird öfter geblitzt als die Bears (bei 40 % der {Dropback|Dropbacks}), und Green Bay blitzt viel. Schnelle, kurze Pässe sind die Gegenwaffe. Gegen die Packers lohnen sie sich: Bei Würfen über 1 bis 9 Yards gehört ihre Defense zu den schwächsten der Liga (Platz 30 nach {EPA}).',
+    example: 'Kein Team wird öfter geblitzt als die Bears (bei 41 % der {Dropback|Dropbacks}), und Green Bay blitzt viel. Schnelle, kurze Pässe sind die Gegenwaffe. Gegen die Packers lohnen sie sich: Bei Würfen über 1 bis 9 Yards gehört ihre Defense zu den schwächsten der Liga (Platz 27 nach {EPA}).',
     result: 'Typisch: 5–7 Yards → 2nd & 3 bis 5.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -391,7 +393,7 @@ const FD_NODES = {
     who: 'Ziel: {WR} und {TE}. Der TE ist hier wertvoll, weil Linebacker ihn decken müssen und meist langsamer sind.',
     why: 'Mit einem Pass ist der First Down geschafft. Das ist das Brot-und-Butter-Passspiel.',
     risk: 'Die Line muss knapp 3 Sekunden halten. Wirft der QB in die Mitte und ein Linebacker steht im Weg, kommt es zur {Interception}.',
-    example: 'Genau hier ist Green Bays Defense stark: Bei Würfen über 10 bis 19 Yards kommt nicht einmal jeder zweite an (47 %), nach {EPA} ist das Platz 2 der Liga. Den Bears könnte {TE} Colston Loveland helfen. Er trainiert nach seiner Knieverletzung von Thanksgiving wieder voll.',
+    example: 'Genau hier ist Green Bays Defense stark: Bei Würfen über 10 bis 19 Yards kommt nicht einmal jeder zweite an (47 %), nach {EPA} ist das Platz 3 der Liga. Den Bears könnte {TE} Colston Loveland helfen. Er trainiert nach seiner Knieverletzung von Thanksgiving wieder voll.',
     result: 'Typisch: 12–15 Yards → neuer 1st & 10.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -472,7 +474,7 @@ const FD_NODES = {
     who: 'Ziel: {WR} oder {TE} hinter den Linebackern. Der {HB} läuft nach dem Fake weiter, damit die Defense ihm folgt.',
     why: 'Die {LB|Linebacker} machen beim Lauf einen Schritt nach vorne. Genau dieser Schritt öffnet den Raum hinter ihnen.',
     risk: 'Funktioniert nur, wenn die Defense mit einem Lauf rechnen muss. Bei 3rd & 15 fällt niemand darauf rein, und der QB verliert durch den Fake wertvolle Zeit.',
-    example: 'Ein starkes Laufspiel braucht man dafür nicht. Kein Team läuft für weniger Yards als die Packers, trotzdem holt kaum eines mehr aus Play-Action heraus (+0,36 {EPA} pro {Dropback}). Sie nutzen es nur selten (21 %, Platz 24). Die Bears greifen so oft dazu wie kein anderes Team (33 %).',
+    example: 'Ein starkes Laufspiel braucht man dafür nicht. Kein Team läuft für weniger Yards als die Packers, trotzdem holt kaum eines mehr aus Play-Action heraus (+0,25 {EPA} pro {Dropback}). Sie nutzen es nur selten (20 %, Platz 24). Die Bears greifen so oft dazu wie kein anderes Team (33 %).',
     result: 'Typisch: 15+ Yards, wenn die Linebacker anbeißen.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -531,7 +533,7 @@ const FD_NODES = {
     text: 'Ein {S|Safety} rückt vor dem Snap nach vorne, gegen drei Receiver auch der {NB|Nickelback}. Jetzt stehen acht Verteidiger in der {Box}, gegen nur sechs Blocker. Hinten bleibt nur ein Safety tief ({1-High}).',
     why: 'Mehr Verteidiger als Blocker heißt: Einer ist immer frei und stoppt den Läufer.',
     risk: 'Hinten fehlt ein Mann. Die {CB|Cornerbacks} stehen allein gegen die Receiver, ein tiefer Pass oder {Play-Action} kann sofort ein Touchdown sein.',
-    example: 'Die Bears-Offense kennt das: Bei 12 % ihrer Läufe stehen acht oder mehr Verteidiger in der Box, öfter als bei den meisten Teams. Green Bay greift selten dazu. Im Hinspiel waren es nur 4 von 69 Spielzügen, obwohl bei den Bears der Ersatz-QB spielte.',
+    example: 'Die Bears-Offense kennt das: Bei 10 % ihrer Läufe stehen acht oder mehr Verteidiger in der Box, öfter als bei den meisten Teams. Green Bay greift selten dazu. Im Hinspiel waren es nur 4 von 69 Spielzügen, obwohl bei den Bears der Ersatz-QB spielte.',
     result: 'Gegen den Lauf: oft 0–2 Yards. Gegen einen Pass: offene Tiefe.',
     diagram: {
       off: 'gun11', def: 'nickel', snap: 1.4,
@@ -621,7 +623,7 @@ const FD_NODES = {
     side: 'def', title: 'Pass Rush', kicker: 'Pass Rush',
     text: 'Wie viele Verteidiger greifen den QB an? Normalerweise vier (die Defensive Line). Kommen mehr dazu, ist es ein {Blitz}.',
     why: 'Jeder zusätzliche Angreifer erhöht den Druck, fehlt aber hinten in der Deckung. Das ist der ewige Tausch.',
-    example: 'Zwei Teams, zwei Wege: Gemessen in {EPA} pro {Dropback} ist die Bears-Defense seit Week 8 ohne {Blitz} die Nummer 3 der Liga, mit Blitz nur die Nummer 21. Bei Green Bay ist es genau umgekehrt: mit Blitz Nummer 3, ohne nur Nummer 27.',
+    example: 'Zwei Teams, zwei Wege: Gemessen in {EPA} pro {Dropback} ist die Bears-Defense seit Week 8 ohne {Blitz} die Nummer 4 der Liga, mit Blitz nur die Nummer 20. Bei Green Bay ist es genau umgekehrt: mit Blitz Nummer 5, ohne nur Nummer 26.',
     diagram: { off: 'gun11', def: 'nickel', focusDef: true, caption: 'Vier an der Line greifen immer an. Die Frage ist, ob Linebacker oder Nickelback mitkommen.' },
     choices: [
       { to: 'd-four', label: 'Four-Man Rush', sub: 'Vier jagen, sieben decken' },
@@ -637,7 +639,7 @@ const FD_NODES = {
     text: 'Nur die vier Spieler der Defensive Line greifen an. Sieben Verteidiger bleiben in der Deckung.',
     why: 'Das Beste aus beiden Welten, wenn die vier gut genug sind: Druck auf den QB und trotzdem volle Deckung hinten.',
     risk: 'Gewinnt keiner der vier sein Duell, hat der QB ewig Zeit. Dann findet er irgendwann einen freien Mann.',
-    example: 'Seit {DT} Jeffery Simmons in Week 8 nach Chicago kam, blitzen die Bears nur noch bei 26 % der {Dropback|Dropbacks} statt bei 41 %. Der Druck kommt trotzdem: 13 ihrer 21 {Sack|Sacks} seitdem gelangen mit höchstens vier Pass Rushern. Simmons allein hat in sieben Spielen sechs geholt.',
+    example: 'Seit {DT} Jeffery Simmons in Week 8 nach Chicago kam, blitzen die Bears nur noch bei 28 % der {Dropback|Dropbacks} statt bei 41 %. Der Druck kommt trotzdem: 13 ihrer 21 {Sack|Sacks} seitdem gelangen mit höchstens vier Pass Rushern. Simmons allein hat in sieben Spielen sechs geholt.',
     result: 'Gelingt es: Sack oder überhasteter Wurf, ohne dass hinten jemand fehlt.',
     diagram: {
       off: 'gun11', def: 'nickel',
@@ -664,7 +666,7 @@ const FD_NODES = {
     text: 'Zu den vier Linemen kommen ein {LB|Linebacker} oder der {NB|Nickelback} dazu. Jetzt greifen sechs an, gegen sechs Blocker (5 Linemen plus HB). Jeder Blocker muss sein Duell gewinnen, ein einziger Fehler und der QB wird getroffen.',
     why: 'Schneller, garantierter Druck. Der QB muss sofort werfen oder wird gesackt.',
     risk: 'Hinten fehlen zwei Verteidiger. Wirft der QB schnell zur {Hot Route} oder per {Screen}, ist der Receiver allein auf weiter Flur.',
-    example: 'Green Bay blitzt viel: bei 39 % der {Dropback|Dropbacks} (Platz 4), in New Orleans sogar bei 63 %. Es kommt aber auf den Spielstand an. Im Hinspiel gegen die Bears blitzten die Packers in den ersten drei Vierteln siebenmal, im vierten beim Stand von 31:7 gar nicht mehr. Wer klar führt, muss hinten nichts riskieren.',
+    example: 'Green Bay blitzt viel: bei 39 % der {Dropback|Dropbacks} (Platz 4), in New Orleans sogar bei 19 von 30. Es kommt aber auf den Spielstand an. Im Hinspiel gegen die Bears blitzten die Packers in den ersten drei Vierteln siebenmal, im vierten beim Stand von 31:7 gar nicht mehr. Wer klar führt, muss hinten nichts riskieren.',
     result: 'Gelingt es: Sack oder Fehlwurf. Sonst: ein freier Receiver und ein großer Gewinn.',
     diagram: {
       off: 'gun11', def: 'nickel',

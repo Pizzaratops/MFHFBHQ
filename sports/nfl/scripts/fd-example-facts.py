@@ -9,8 +9,9 @@ bei build-fd-profiles.js. Braucht pandas. [ab_week] teilt die Blitz-Zahlen (Vorg
 Jede Zahl steht zweimal da: alle Spielzüge | ohne Garbage Time (Win Probability 5 bis 95 %).
 Liegen die Ränge weit auseinander, im Text lieber „gehört zu den …“ schreiben als „Platz x“.
 Platz 1 ist immer der beste bzw. höchste Wert; bei zugelassenen Werten ist wenig gut.
-Raten, die auch in der NFL-Woche stehen (Blitz, Play-Action, Screens, 8+ Box), aus
-first-down/data/nfl-week.js nehmen, damit beide Seiten dasselbe sagen.
+Zählt wie build-fd-profiles.js (Dropback = pass, auch mit Strafe). Was unter „NFL aktuell“
+oder in der NFL-Woche steht, im Text genauso angeben: Quoten und EPA ohne Garbage Time,
+Third Down, Kurzdistanz, Yards und Big Plays mit allen Spielzügen.
 """
 import sys
 import warnings
@@ -29,11 +30,11 @@ TIGHT = ALL[ALL.wp.between(.05, .95)]
 
 
 def dropbacks(m):
-    return m[(m.qb_dropback == 1) & (m.qb_spike != 1)]
+    return m[(m['pass'] == 1) & (m.qb_spike != 1) & m.down.notna() & m.epa.notna()]
 
 
 def runs(m):  # geplante Läufe, ohne Scrambles und Knien
-    return m[(m.rush == 1) & (m.qb_scramble != 1) & (m.qb_kneel != 1) & (m.qb_dropback != 1)]
+    return m[(m.rush == 1) & (m['pass'] != 1) & (m.qb_kneel != 1) & m.down.notna() & m.epa.notna()]
 
 
 def rushed(m):  # Dropbacks mit gezählten Pass Rushern, b = Blitz (5 oder mehr)
@@ -68,8 +69,8 @@ def head(page):
 print(f"{A} und {B}, Regular Season bis Week {int(ALL.week.max())}   (alle Spielzüge | ohne Garbage Time)")
 
 head('o-start')
-f = lambda m: ((x := m[(m.down == 1) & (m.ydstogo == 10) & ((m.qb_dropback == 1) | (m.rush == 1)) & (m.qb_kneel != 1) & (m.qb_spike != 1)]).assign(v=(x.qb_dropback != 1)), 'v')
-line('Run bei 1st & 10', f, 'posteam')
+both = lambda m: pd.concat([dropbacks(m).assign(v=0), runs(m).assign(v=1)])
+line('Run bei 1st & 10', lambda m: ((x := both(m))[(x.down == 1) & (x.ydstogo == 10)], 'v'), 'posteam')
 
 head('o-positions')
 rec = ALL[ALL.complete_pass == 1].groupby(['posteam', 'receiver_player_name']).receiving_yards.sum().sort_values(ascending=False)

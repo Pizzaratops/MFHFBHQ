@@ -21,12 +21,13 @@
 //  13. Tendencies (FDMODEL.adaptD/adaptO): Wer dasselbe callt, wird laut Modell schlechter, der Konter aus dem Hinweis besser
 //  14. Quiz (quiz.js): Fragen vollständig, die richtige Antwort ist laut Modell gut, die falschen sind es nicht
 //  15. Reads (reads.js): Rückmeldung zu jeder Auswahl ohne Lücken, und sie passt zum Urteil ✅ oder ❌
+//  16. „NFL aktuell“ (liga.js): Jede Zeile hat eine Seite, Zahlen in data/nfl-week.js und die richtige Reihenfolge; bei Bye, Saisonbeginn oder ohne Daten bleibt sie heil oder weg
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DIR = path.join(__dirname, '../../../first-down');
 const names = ['FD_NODES', 'FD_OFF', 'FD_GLOSSARY', 'FD_PLAYBOOK', 'FD_FIT', 'FD_COVER', 'FD_AIM', 'FD_SHOW', 'FD_KEY', 'FD_KEYBEST'];
-const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js', 'quiz.js', 'reads.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
+const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js', 'quiz.js', 'reads.js', 'liga.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
 const win = { FDVIEW: { view: 'top' } }, ctx = vm.createContext({ window: win, document: { createElement: () => ({}) }, console, setTimeout: () => 0 });
 vm.runInContext(code, ctx, { filename: 'first-down' });
 const { FDSIM: S, FDMODEL: M, FDJOBS: J, X } = win, plays = Object.keys(S.OPLAYS), defs = Object.keys(S.DCALLS), st = { down: 1, toGo: 10 };
@@ -189,5 +190,20 @@ plays.forEach(o => defs.forEach(d => [1, 2, 3].forEach(k => {
     if (/^Gute/.test(text) !== ok) err(`${t}: Urteil ${ok ? 'gut' : 'schlecht'}, Text „${text}“`);
   });
 })));
+// 16. „NFL aktuell“: Zeilen aus den Wochendaten
+const G = win.FDLIGA, W = require(path.join(DIR, 'data/nfl-week.js')), HOLE = /undefined|NaN|null|Infinity|\[object/, bye = Object.assign({}, W, { games: [] });
+Object.keys(G.LINES).concat(Object.keys(G.STARS)).forEach(id => {
+  const t = `NFL aktuell ${id}`, l = G.line(id, W), P = G.LINES[id]; if (!N[id]) return err(`${t}: Seite gibt es nicht`);
+  if (G.line(id, null) || G.line(id, { teams: W.teams })) err(`${t}: Zeile ohne Daten`);
+  if (!l) { if (W.week > 7) err(`${t}: keine Zeile trotz Daten`); return; } // am Saisonanfang fehlen Zeilen mit Absicht
+  glossary(t, l.text); if (HOLE.test(l.text + l.duel)) err(`${t}: Lücke im Text (${l.text} ${l.duel})`);
+  const off = G.line(id, bye).duel; if (/gegen/.test(off) || !/Bears/.test(off)) err(`${t}: Bye Week („${off}“)`);
+  if (!P) return;
+  const s = W.liga[P[1]], v = Object.values(s.v), top = v.slice().sort((x, y) => P[3] ? x - y : y - x)[0];
+  if (!(s.avg > Math.min(...v) && s.avg < Math.max(...v))) err(`${t}: Ligaschnitt ${s.avg} liegt nicht zwischen den Teams`);
+  if (!l.text.includes(`: <b>${W.teams[Object.keys(s.v).find(k => s.v[k] === top)].nick}</b>`)) err(`${t}: Falsches Team vorne (${l.text})`);
+  const few = Object.assign({}, W, { liga: Object.assign({}, W.liga, { [P[1]]: { avg: s.avg, v: Object.fromEntries(Object.entries(s.v).slice(0, 10)) } }) }); if (G.line(id, few)) err(`${t}: Zeile mit nur zehn Teams`);
+});
+Object.keys(W.liga || {}).forEach(k => { if (!Object.values(G.LINES).some(P => P[1] === k)) err(`nfl-week.js: liga.${k} braucht keine Seite`); });
 console.log(bad ? `${bad} Fehler` : `✓ ${plays.length} Plays, ${defs.length} Coverages, ${Object.keys(N).length} Seiten: alles in Ordnung`);
 process.exit(bad ? 1 : 0);

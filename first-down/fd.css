@@ -235,6 +235,8 @@ body[data-side="def"] .fd-kicker { color: #3b82f6; }
 .fd-ex { margin: 14px 0 10px; padding: 12px 14px; border-radius: 10px; background: rgba(19, 41, 75, .06); border: 1px solid var(--line); }
 :root[data-theme="dark"] .fd-ex { background: rgba(255, 255, 255, .04); }
 .fd-ex h4 small { display: block; font: 600 12px 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.fd-blk.live h4 small { margin-left: 4px; font: 600 12px 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+.fd-blk.live .duel { margin-top: 4px; }
 .fd-result { margin: 10px 0; font-weight: 700; }
 .fd-ask { margin: 16px 0 6px; font-weight: 700; color: var(--muted); }
 .fd-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }

@@ -9,6 +9,8 @@
 //   - nflverse schedules/games.csv (Spielplan, Ergebnisse, Head Coaches)
 //   - nflverse teams_colors_logos.csv (nur Name + Farben, keine Logos)
 //  Ausgabe: first-down/data/nfl-week.js (FD_NFL)
+//   - teams/league/games: NFL-Woche und Quiz (seit 26.11.2026)
+//   - liga: Zahlen für „NFL aktuell“ auf den Lernseiten (liga.js, seit 23.12.2026)
 //  Ohne npm-Dependencies. Lokal testbar mit LOCAL_DIR=/pfad (pbp.csv.gz,
 //  ftn.csv, games.csv, teams.csv).
 // ============================================================
@@ -70,15 +72,17 @@ function readCsv(text, cols) {
 }
 const num = v => (v === '' || v === 'NA' || v == null ? null : +v);
 const mean = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
-const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
+const r4 = v => v == null || isNaN(v) ? null : Math.round(v * 10000) / 10000; // vier Stellen: Die Seiten zeigen ganze Prozent, bei drei Stellen würde doppelt gerundet
 
 (async () => {
   // Von März bis Anfang September gibt es für die neue Saison noch keine Daten: alte Datei behalten, nicht als Fehler melden
   const pbpBuf = await load('pbp').catch(e => { if (/HTTP 404/.test(e.message)) { console.log(`Noch keine Play-by-Play-Daten für ${SEASON}: Datei bleibt unverändert.`); process.exit(0); } throw e; });
   const [ftnBuf, gamesBuf, teamsBuf] = await Promise.all([load('ftn').catch(e => { console.warn('FTN fehlt:', e.message); return Buffer.from(''); }), load('games'), load('teams')]);
-  const pbp = readCsv(zlib.gunzipSync(pbpBuf).toString('utf8'), ['game_id', 'play_id', 'season_type', 'week', 'game_date', 'posteam', 'defteam', 'down', 'ydstogo', 'play_type', 'pass', 'rush', 'sack', 'interception', 'epa', 'success', 'wp', 'shotgun', 'air_yards', 'run_location', 'run_gap', 'two_point_attempt', 'qb_spike', 'qb_kneel']);
+  const pbp = readCsv(zlib.gunzipSync(pbpBuf).toString('utf8'), ['game_id', 'play_id', 'season_type', 'week', 'game_date', 'posteam', 'defteam', 'down', 'ydstogo', 'play_type', 'pass', 'rush', 'sack', 'interception', 'epa', 'success', 'wp', 'shotgun', 'air_yards', 'run_location', 'run_gap', 'two_point_attempt', 'qb_spike', 'qb_kneel',
+    'yards_gained', 'yards_after_catch', 'complete_pass', 'third_down_converted', 'third_down_failed', 'fourth_down_converted', 'fourth_down_failed', 'rushing_yards', 'receiving_yards', 'passing_yards',
+    ...['passer', 'receiver', 'rusher', 'interception', 'sack', 'half_sack_1', 'half_sack_2', 'pass_defense_1', 'pass_defense_2'].flatMap(k => [k + '_player_id', k + '_player_name'])]);
   let ftnRows = [];
-  try { ftnRows = readCsv(ftnBuf.toString('utf8'), ['nflverse_game_id', 'nflverse_play_id', 'week', 'is_play_action', 'is_screen_pass', 'n_pass_rushers', 'n_defense_box']); } catch (e) { console.warn('FTN fehlt:', e.message); }
+  try { ftnRows = readCsv(ftnBuf.toString('utf8'), ['nflverse_game_id', 'nflverse_play_id', 'week', 'is_play_action', 'is_screen_pass', 'n_pass_rushers', 'n_defense_box', 'n_offense_backfield', 'qb_location', 'is_motion', 'read_thrown']); } catch (e) { console.warn('FTN fehlt:', e.message); }
   const ftn = new Map(ftnRows.map(r => [r.nflverse_game_id + '|' + r.nflverse_play_id, r]));
   const games = readCsv(gamesBuf.toString('utf8'), ['game_id', 'season', 'game_type', 'week', 'gameday', 'gametime', 'away_team', 'home_team', 'away_score', 'home_score', 'away_coach', 'home_coach', 'stadium', 'roof']).filter(g => +g.season === SEASON);
   const teamsMeta = readCsv(teamsBuf.toString('utf8'), ['team_abbr', 'team_name', 'team_nick', 'team_color', 'team_color2', 'team_conf', 'team_division']);
@@ -87,13 +91,35 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
   const team = k => (T[k] = T[k] || { o: { sit: { normal: [0, 0], short: [0, 0], long: [0, 0] }, runIn: 0, runOut: 0, ucIn: 0, inAll: 0, gunRun: 0, runs: 0, dropbacks: 0, sacks: 0, ints: 0, att: 0, pa: 0, screen: 0, ftnAtt: 0, depth: { quick: 0, mid: 0, deep: 0 }, epaRun: [], epaPass: [], sucRun: [], sucPass: [] },
     d: { epaRun: [], epaPass: [], dropbacks: 0, sacks: 0, ftnDb: 0, blitz: 0, ftnPlays: 0, box8: 0 } });
   const L = { epaRun: [], epaPass: [], sacks: 0, dropbacks: 0, ints: 0, att: 0, runs: 0, plays: 0, pass: 0, blitz: 0, ftnDb: 0, box8: 0, ftnPlays: 0, pa: 0, screen: 0, ftnAtt: 0 };
+  // Zahlen für die Lernseiten: X[Schlüssel][Team] = [Summe, Anzahl], '*' = ganze Liga. PL: Saisonsummen je Spieler (nur Regular Season)
+  const X = {}, PL = {}, played = {}, yes = v => v === 'TRUE' || v === '1';
+  const add = (key, k, v) => { const m = X[key] = X[key] || {}; for (const t of [k, '*']) { const a = m[t] = m[t] || [0, 0]; a[0] += +v; a[1]++; } };
+  const credit = (key, p, who, v, side) => { const id = p[who + '_player_id']; if (p.season_type !== 'REG' || !id || id === 'NA' || !v) return; const m = PL[key] = PL[key] || {}, a = m[id] = m[id] || { v: 0 }; a.v += v; a.name = p[who + '_player_name']; a.team = p[side]; };
   let asof = '';
   for (const p of pbp) {
     if (p.season_type !== 'REG' && p.season_type !== 'POST') continue;
+    // Wie in der offiziellen Statistik: alle Spielzüge, auch Garbage Time, Knien und Scrambles
+    if (p.posteam && p.posteam !== 'NA' && p.two_point_attempt !== '1') {
+      for (const t of [p.posteam, p.defteam]) if (t && t !== 'NA') (played[t] = played[t] || new Set()).add(p.game_id);
+      if (num(p.rushing_yards) != null) add('rushYds', p.posteam, p.rushing_yards);
+      if (p.third_down_converted === '1' || p.third_down_failed === '1') { add('third', p.defteam, p.third_down_converted); if (+p.ydstogo >= 4 && +p.ydstogo <= 6) add('third46', p.posteam, p.third_down_converted); }
+      credit('pass', p, 'passer', num(p.passing_yards), 'posteam'); credit('rush', p, 'rusher', num(p.rushing_yards), 'posteam'); credit('rec', p, 'receiver', num(p.receiving_yards), 'posteam');
+      if (p.interception === '1') { add('int', p.defteam, 1); credit('ints', p, 'interception', 1, 'defteam'); }
+      if (p.sack === '1') { credit('sacks', p, 'sack', 1, 'defteam'); credit('sacks', p, 'half_sack_1', 0.5, 'defteam'); credit('sacks', p, 'half_sack_2', 0.5, 'defteam'); }
+      credit('pd', p, 'pass_defense_1', 1, 'defteam'); credit('pd', p, 'pass_defense_2', 1, 'defteam');
+    }
     const isPass = p.pass === '1', isRun = p.rush === '1' && !isPass;
     if (!isPass && !isRun) continue;
     if (p.two_point_attempt === '1' || p.qb_spike === '1' || p.qb_kneel === '1') continue;
-    const down = num(p.down), togo = num(p.ydstogo), wp = num(p.wp), epa = num(p.epa);
+    const down = num(p.down), togo = num(p.ydstogo), wp = num(p.wp), epa = num(p.epa), air = num(p.air_yards);
+    if (isRun && down >= 3 && togo <= 2) { const ok = p.third_down_converted === '1' || p.fourth_down_converted === '1'; if (ok || p.third_down_failed === '1' || p.fourth_down_failed === '1') add('short', p.posteam, ok); }
+    if (isRun && p.run_gap === 'end') add('wide', p.posteam, num(p.yards_gained) || 0);
+    if (isPass && p.sack !== '1' && air != null) {
+      const got = p.complete_pass === '1';
+      add('compD', p.defteam, got); if (air >= 20) add('deepD', p.defteam, got);
+      if (got && num(p.yards_after_catch) != null) add('yac', p.posteam, p.yards_after_catch);
+      if (got && num(p.yards_gained) >= 20) { add('big', p.posteam, 1); add('bigD', p.defteam, 1); }
+    }
     if (!down || epa == null) continue;
     if (wp != null && (wp < 0.05 || wp > 0.95)) continue; // Garbage Time raus
     if (p.game_date > asof) asof = p.game_date;
@@ -102,12 +128,16 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
     o.sit[sit][isPass ? 1 : 0]++;
     L.plays++; if (isPass) L.pass++;
     const f = ftn.get(p.game_id + '|' + p.play_id);
+    if (down === 1 && togo === 10) add('run10', p.posteam, isRun);
+    if (down === 3 && togo >= 7) add('run7', p.posteam, isRun);
+    if (f) { add('back2', p.posteam, num(f.n_offense_backfield) >= 2); add('under', p.posteam, f.qb_location === 'U'); add('motion', p.posteam, yes(f.is_motion)); }
     // Volle Box nur bei 1st und 2nd Down (Kurzdistanz bei 3rd/4th würde den Wert verfälschen). Bis 23.12.2026 zählten im Nenner alle Downs mit, die Quote war dadurch zu klein.
     if (f && down <= 2) { d.ftnPlays++; L.ftnPlays++; if (num(f.n_defense_box) >= 8) { d.box8++; L.box8++; } }
     if (isRun) {
       o.runs++; L.runs++;
       const inside = p.run_location === 'middle' || p.run_gap === 'guard';
       if (inside) { o.runIn++; o.inAll++; if (p.shotgun === '0') o.ucIn++; } else if (p.run_location) o.runOut++;
+      if (inside || p.run_location) { add('inside', p.posteam, inside); add('outside', p.posteam, !inside); }
       if (p.shotgun === '1') o.gunRun++;
       o.epaRun.push(epa); o.sucRun.push(+p.success || 0); d.epaRun.push(epa); L.epaRun.push(epa);
     } else {
@@ -115,18 +145,25 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
       o.epaPass.push(epa); o.sucPass.push(+p.success || 0); d.epaPass.push(epa); L.epaPass.push(epa);
       if (p.sack === '1') { o.sacks++; d.sacks++; L.sacks++; }
       if (f) { d.ftnDb++; L.ftnDb++; if (num(f.n_pass_rushers) >= 5) { d.blitz++; L.blitz++; } }
-      const air = num(p.air_yards);
+      add('passO', p.posteam, epa); add('passD', p.defteam, epa); add('sack', p.defteam, p.sack === '1');
+      if (f) {
+        const n = num(f.n_pass_rushers); add('blitz', p.defteam, n >= 5); add('six', p.defteam, n >= 6);
+        if (n >= 5) add('blitzEpa', p.defteam, epa); else if (n >= 1) add('four', p.defteam, p.sack === '1');
+        if (yes(f.is_play_action)) add('paEpa', p.posteam, epa);
+      }
       if (p.sack !== '1' && air != null) {
         o.att++; L.att++; if (p.interception === '1') { o.ints++; L.ints++; }
         let scr = false;
         if (f) { o.ftnAtt++; L.ftnAtt++; if (f.is_play_action === 'TRUE' || f.is_play_action === '1') { o.pa++; L.pa++; } if (f.is_screen_pass === 'TRUE' || f.is_screen_pass === '1') { o.screen++; L.screen++; scr = true; } }
         if (!scr) o.depth[air <= 5 ? 'quick' : air <= 15 ? 'mid' : 'deep']++;
+        add('inter', p.posteam, air >= 10 && air <= 19); add('deep', p.posteam, air >= 20);
+        if (f) { add('pa', p.posteam, yes(f.is_play_action)); add('screen', p.posteam, scr); add('quick', p.posteam, !scr && air <= 7); if (['1', '2', 'CHK', 'SD'].includes(f.read_thrown)) add('read1', p.posteam, f.read_thrown === '1'); }
       }
     }
   }
   const lg = {
-    epaRun: r3(mean(L.epaRun)), epaPass: r3(mean(L.epaPass)), sackRate: r3(L.sacks / L.dropbacks), intRate: r3(L.ints / L.att), passRate: r3(L.pass / L.plays),
-    blitz: r3(L.ftnDb ? L.blitz / L.ftnDb : null), box8: r3(L.ftnPlays ? L.box8 / L.ftnPlays : null), pa: r3(L.ftnAtt ? L.pa / L.ftnAtt : null), screen: r3(L.ftnAtt ? L.screen / L.ftnAtt : null),
+    epaRun: r4(mean(L.epaRun)), epaPass: r4(mean(L.epaPass)), sackRate: r4(L.sacks / L.dropbacks), intRate: r4(L.ints / L.att), passRate: r4(L.pass / L.plays),
+    blitz: r4(L.ftnDb ? L.blitz / L.ftnDb : null), box8: r4(L.ftnPlays ? L.box8 / L.ftnPlays : null), pa: r4(L.ftnAtt ? L.pa / L.ftnAtt : null), screen: r4(L.ftnAtt ? L.screen / L.ftnAtt : null),
   };
   // Bilanzen + aktueller Coach aus dem Spielplan
   const rec = {}, coach = {};
@@ -141,24 +178,41 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
   const out = {};
   Object.keys(T).sort().forEach(k => {
     const { o, d } = T[k], m = meta[k] || {};
-    const rate = s => { const [r, p] = o.sit[s]; return r + p ? r3(p / (r + p)) : null; };
+    const rate = s => { const [r, p] = o.sit[s]; return r + p ? r4(p / (r + p)) : null; };
     const dep = o.depth.quick + o.depth.mid + o.depth.deep;
     out[k] = {
       name: m.team_name || k, nick: m.team_nick || k, color: m.team_color || '#444444', color2: m.team_color2 || '#cccccc', conf: m.team_conf || '', div: m.team_division || '',
       coach: coach[k] || '', record: rec[k] || [0, 0, 0],
       off: {
         passRate: { normal: rate('normal'), short: rate('short'), long: rate('long') },
-        insideRun: r3((o.runIn) / Math.max(1, o.runIn + o.runOut)), ucInside: r3(o.ucIn / Math.max(1, o.inAll)), gunRun: r3(o.gunRun / Math.max(1, o.runs)),
-        pa: o.ftnAtt ? r3(o.pa / o.ftnAtt) : null, screen: o.ftnAtt ? r3(o.screen / o.ftnAtt) : null,
-        depth: { quick: r3(o.depth.quick / Math.max(1, dep)), mid: r3(o.depth.mid / Math.max(1, dep)), deep: r3(o.depth.deep / Math.max(1, dep)) },
-        epaRun: r3(mean(o.epaRun)), epaPass: r3(mean(o.epaPass)), sucRun: r3(mean(o.sucRun)), sucPass: r3(mean(o.sucPass)),
-        sackRate: r3(o.sacks / Math.max(1, o.dropbacks)), intRate: r3(o.ints / Math.max(1, o.att)), plays: o.runs + o.dropbacks,
+        insideRun: r4((o.runIn) / Math.max(1, o.runIn + o.runOut)), ucInside: r4(o.ucIn / Math.max(1, o.inAll)), gunRun: r4(o.gunRun / Math.max(1, o.runs)),
+        pa: o.ftnAtt ? r4(o.pa / o.ftnAtt) : null, screen: o.ftnAtt ? r4(o.screen / o.ftnAtt) : null,
+        depth: { quick: r4(o.depth.quick / Math.max(1, dep)), mid: r4(o.depth.mid / Math.max(1, dep)), deep: r4(o.depth.deep / Math.max(1, dep)) },
+        epaRun: r4(mean(o.epaRun)), epaPass: r4(mean(o.epaPass)), sucRun: r4(mean(o.sucRun)), sucPass: r4(mean(o.sucPass)),
+        sackRate: r4(o.sacks / Math.max(1, o.dropbacks)), intRate: r4(o.ints / Math.max(1, o.att)), plays: o.runs + o.dropbacks,
       },
       def: {
-        epaRun: r3(mean(d.epaRun)), epaPass: r3(mean(d.epaPass)), sackRate: r3(d.sacks / Math.max(1, d.dropbacks)),
-        blitz: d.ftnDb ? r3(d.blitz / d.ftnDb) : null, box8: d.ftnPlays ? r3(d.box8 / d.ftnPlays) : null,
+        epaRun: r4(mean(d.epaRun)), epaPass: r4(mean(d.epaPass)), sackRate: r4(d.sacks / Math.max(1, d.dropbacks)),
+        blitz: d.ftnDb ? r4(d.blitz / d.ftnDb) : null, box8: d.ftnPlays ? r4(d.box8 / d.ftnPlays) : null,
       },
     };
+  });
+  // „NFL aktuell“ (liga.js): je Schlüssel Liga-Schnitt und Wert je Team. Unter der Mindestzahl bleibt das Team weg, damit im September nichts Zufälliges oben steht.
+  const MIN = { run10: 40, run7: 25, inside: 40, outside: 40, wide: 15, short: 8, back2: 100, under: 100, motion: 100, passO: 60, passD: 60, sack: 60, blitz: 60, six: 60, blitzEpa: 20, four: 50, paEpa: 25, pa: 60, screen: 60, quick: 60, inter: 60, deep: 60, read1: 50, third: 25, third46: 12, yac: 40, compD: 60, deepD: 10, box8: 50 };
+  const PER_GAME = ['rushYds', 'big', 'bigD'], TOTAL = ['int'], teamsOf = Object.keys(out), nGames = k => (played[k] ? played[k].size : 0), liga = {};
+  X.box8 = { '*': [L.box8, L.ftnPlays] }; teamsOf.forEach(k => { X.box8[k] = [T[k].d.box8, T[k].d.ftnPlays]; });
+  Object.keys(X).sort().forEach(key => {
+    const m = X[key], v = {}, perGame = PER_GAME.includes(key), total = TOTAL.includes(key);
+    teamsOf.forEach(k => { const a = m[k] || [0, 0]; if (perGame || total) { if (nGames(k) >= 3) v[k] = total ? a[0] : r4(a[0] / nGames(k)); } else if (a[1] >= MIN[key]) v[k] = r4(a[0] / a[1]); });
+    const all = m['*'], g = teamsOf.reduce((n, k) => n + nGames(k), 0);
+    liga[key] = { avg: r4(perGame ? all[0] / g : total ? all[0] / teamsOf.length : all[0] / all[1]), v };
+  });
+  // Beste Spieler: top = Ligaspitze [Name, Team, Wert], v = Bester je Team [Namen, Wert] (Gleichstand: alle Namen). Wer das Team gewechselt hat, zählt mit der ganzen Saison beim neuen Team.
+  const short = n => n.replace(/^(\w+\.)(?=\S)/, '$1 '), best = {};
+  Object.keys(PL).sort().forEach(key => {
+    const list = Object.values(PL[key]).filter(a => T[a.team]).sort((a, b) => b.v - a.v || a.name.localeCompare(b.name)), v = {};
+    list.forEach(a => { const b = v[a.team]; if (!b) v[a.team] = [[short(a.name)], a.v]; else if (b[1] === a.v) b[0].push(short(a.name)); });
+    best[key] = { top: list.slice(0, 5).map(a => [short(a.name), a.team, a.v]), v };
   });
   // Ränge (1 = Ligaspitze in dieser Kategorie)
   const rankBy = (get, desc) => { const ks = Object.keys(out).filter(k => get(out[k]) != null).sort((a, b) => desc ? get(out[b]) - get(out[a]) : get(out[a]) - get(out[b])); ks.forEach((k, i) => { (out[k].rank = out[k].rank || {})[get.key] = i + 1; }); };
@@ -173,7 +227,7 @@ const r3 = v => v == null || isNaN(v) ? null : Math.round(v * 1000) / 1000;
   const week = open.length ? Math.min(...open) : Math.max(...all.map(g => +g.week));
   const wkGames = all.filter(g => +g.week === week).sort((a, b) => (a.gameday + a.gametime).localeCompare(b.gameday + b.gametime)), round = (wkGames[0] && ROUND[wkGames[0].game_type]) || null;
   const wk = wkGames.map(g => ({ id: g.game_id, day: g.gameday, time: g.gametime, away: g.away_team, home: g.home_team, as: num(g.away_score), hs: num(g.home_score), stadium: g.stadium, roof: g.roof }));
-  const data = { season: SEASON, week, round, asof, built: new Date().toISOString(), league: lg, ftnWeek: ftnRows.reduce((m, r) => Math.max(m, +r.week || 0), 0), teams: out, games: wk,
+  const data = { season: SEASON, week, round, asof, built: new Date().toISOString(), league: lg, ftnWeek: ftnRows.reduce((m, r) => Math.max(m, +r.week || 0), 0), teams: out, games: wk, liga, best,
     source: 'nflverse play-by-play + schedules (nflverse), FTN Data via nflverse (CC-BY-SA 4.0)' };
   // Nur schreiben, wenn sich außer dem Zeitstempel etwas geändert hat (der Job läuft mehrmals am Tag)
   const core = t => t.replace(/"built":"[^"]*",/, ''), body = JSON.stringify(data);
