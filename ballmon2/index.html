@@ -3820,7 +3820,7 @@ const legHoch=e=>new Promise(r=>{hideTB();const h0=e.hoch,t0=performance.now(),D
 const legLauf=(e,x,spd)=>new Promise(r=>{hideTB();e.links=x<e.x;e.fx=e.x;e.fy=e.y;e.x=x;e.t=0;e.moving=true;e.spd=spd;e.done=r});
 const salto=e=>new Promise(r=>{hideTB();const t0=performance.now(),D=reduced?1:760;K30.ton('rolle');const f=n=>{const k=Math.min(1,(n-t0)/D);e.salto=k<1?k:0;k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
 const LEG={
-  bracho:{n:'Brachosaur',map:'messis',x:7,y:17,br:2,lvl:36,art:'lass',szene:['wiese','korn'],hoch:.36,ab:()=>siegel(5)&&spielt(6),
+  bracho:{n:'Brachosaur',map:'messis',x:7,y:18,br:2,lvl:36,art:'lass',szene:['wiese','korn'],hoch:.36,ab:()=>siegel(5)&&spielt(6),
     async vor(e){await say('','Das Feld bewegt sich. Dabei weht kein Wind.');await legHoch(e);await say('Ovi','... Das kenne ich. Das lag hier schon, als wir hier gespielt haben. Damals hieß es noch nicht Feld.');await say('','Um den Hals hängt ein Schild: „Eigentum von Verdant. Betreten verboten.“')},
     wieder:'hebt den Kopf aus dem Weizen.',froh:['Brachosaur legt den Kopf in den Nacken und brummt. Im ganzen Tal wackeln die Halme.'],nach:['Das Feld steht noch. Ein Wächter kann an zwei Orten sein, sagt Ovi. Das Land ist ja auch überall.']},
   atlan:{n:'Atlantang',map:'portus',x:8,y:18,ox:8,oy:12,br:2,lvl:38,art:'lass',szene:['strand','strand'],hoch:.5,nass:1,ab:()=>siegel(6)&&spielt(9),

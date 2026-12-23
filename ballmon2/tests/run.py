@@ -360,7 +360,7 @@ def t_handy_layout(pw, url):
 
 ALLES = dict(k2=1, sh=2, sc=2, ne=1, ka=1, hi=1, hl=1, hf=1, hs=1, rp=1, ol=1, oi=1, pa=1, li=1, nt=1)  # Story bis Palus erledigt
 CHAMPS_DA = {k: 1 for k in ('hilde', 'sora', 'marlo', 'bruno', 'mags', 'vince', 'zahra', 'doc')}
-VOR_LEG = dict(bracho=('messis', 10, 17, 'left'), atlan=('portus', 11, 18, 'left'), vulkan=('altus', 14, 17, 'down'), quetz=('oleum', 10, 15, 'left'), rennahn=('route3', 7, 13, 'left'),
+VOR_LEG = dict(bracho=('messis', 10, 18, 'left'), atlan=('portus', 11, 18, 'left'), vulkan=('altus', 14, 17, 'down'), quetz=('oleum', 10, 15, 'left'), rennahn=('route3', 7, 13, 'left'),
                schubahn=('route2', 17, 8, 'down'), purzahn=('siccum', 10, 13, 'left'), optimat=('katak', 14, 3, 'right'), penum=('town', 16, 3, 'right'))
 # spielt so, wie Ovi es erklärt: mitmachen, gewinnen lassen, auf den Himmel schauen, überraschen
 KENNT = """(G,p)=>{const X=__bm.K30.regeln,g=G.leg;if(!g)return null;const o=p.haltung.o,r=Math.random;let k;
