@@ -456,20 +456,32 @@ const SCHEDULE = {
   ],
   "16": [
    {
-    "home": "r4xon",
-    "away": "milchreis"
+    "home": "milchreis",
+    "away": "r4xon"
    },
    {
     "home": "dickvanhurik",
     "away": "giantmarv"
    },
    {
-    "home": "unicornsruegen",
-    "away": "dseinn"
+    "home": "dseinn",
+    "away": "unicornsruegen"
    },
    {
-    "home": "danfre",
-    "away": "bomba12"
+    "home": "bomba12",
+    "away": "danfre"
+   },
+   {
+    "home": "lovethecheesehead",
+    "away": "americagrizlies"
+   },
+   {
+    "home": "svennyg",
+    "away": "jiggydee2312"
+   },
+   {
+    "home": "teambeermode",
+    "away": "angryducks"
    }
   ]
  }
