@@ -114,7 +114,9 @@
   };
   function apply(league, data, list) {
     const o = { ...data, TEAM_NOTES: {}, DRAFT_PENALTIES: {}, _ann: [], _warn: [] };
-    Object.entries(league.teamNotes || {}).forEach(([k, l]) => { o.TEAM_NOTES[k] = l.slice(); });
+    // Notiz mit while: [team, spieler] = vereinbarter Trade. Sie steht nur, solange der Spieler noch dort im Kader ist.
+    const open = n => !n.while || !(data.ROSTERS_LIVE || {})[n.while[0]] || data.ROSTERS_LIVE[n.while[0]].some(p => key(p.name) === key(n.while[1]));
+    Object.entries(league.teamNotes || {}).forEach(([k, l]) => { o.TEAM_NOTES[k] = l.filter(open); });
     (list || data.LEAGUE_ENTRIES || []).forEach(x => { if (FN[x.art]) FN[x.art](o, x); });
     o.ANNOUNCEMENTS = o._ann.concat(o._warn.length ? [{ title: '🚫 Verwarnungen', highlight: true, html: `<ul>${o._warn.reverse().join('')}</ul>` }] : [], league.announcements || []);
     delete o._ann; delete o._warn;
