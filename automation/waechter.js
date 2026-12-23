@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // ============================================================
-//  WÄCHTER (seit 22.12.2026): Foodball, DOPE und Taco Tuesday laufen ohne Aufsicht
+//  WÄCHTER (seit 22.12.2026): Die Ligen laufen ohne Aufsicht
 // ============================================================
+//  Foodball, DOPE, Taco Tuesday, Funkytown, Banana Boat Crew und US-Manager.
 //  Startet nach jedem NBA-Sync (rund stündlich) und zusätzlich nach eigenem
 //  Zeitplan (.github/workflows/waechter.yml). Jeder Lauf prüft:
 //    1. Läufe    Ist der letzte erfolgreiche Lauf jedes Workflows jung genug?
@@ -41,12 +42,13 @@ const H = 3600e3, DAY = 24 * H;
 const MAX_RESTARTS = 4, RESTART_GAP = 50 * 60e3; // je Workflow in 24 Stunden · Mindestabstand
 
 // Workflow → Name, Rhythmus, ab wann (Stunden seit dem letzten Erfolg) neu gestartet bzw. gemeldet wird
-//  due   Wochentag (0 = So) und Stunde in Berlin: Die Stunden zählen ab dem letzten Termin, der ohne Erfolg blieb
+//  due   Wochentag (0 = So) und Stunde in Berlin: Die Stunden zählen ab dem ersten Termin, der seit dem letzten Erfolg verpasst wurde
 //  via   Kette in einem größeren Workflow: part = Name des Jobs darin, der zählt
 //  plan  Fahrplan für „Als Nächstes“ im Flow-Chart (core/flow.js). Muss zum Job „fanout“ in nba-sync.yml passen:
 //        bh/uh = Stunden in Berlin/UTC, bd = Berliner Wochentage (1 = Mo), ud = UTC-Wochentage (0 = So),
 //        even = jede gerade UTC-Stunde, min = Minuten danach, {} = jede Stunde
-const LIVE_PLAN = [{ even: 1 }, { ud: [0, 5, 6], uh: [17] }];
+//  nur   'usm' = zählt nur, solange der US-Manager läuft (usmSeason), sonst ist Pause
+const LIVE_PLAN = [{ even: 1 }, { ud: [0, 5, 6], uh: [17] }], EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 const JOBS = {
   'bwp-live': { name: 'Foodball Live', every: 'alle 2 Stunden', plan: LIVE_PLAN, late: 3.5, alarm: 12, leagues: ['bwp'], what: 'Kader, Trades, Projektionen und Status Report' },
   'bwp-sync': { name: 'Foodball Sync', every: '9 und 21 Uhr', plan: [{ bh: [9, 21] }], late: 14, alarm: 30, leagues: ['bwp'], what: 'Ergebnisse, Spielerstatistiken, Max PF und Fantasy Power Score' },
@@ -57,16 +59,19 @@ const JOBS = {
   'bwp-archive': { name: 'Foodball Archiv', every: 'mittwochs', plan: [{ bd: [3], bh: [11] }], late: 8 * 24, alarm: 15 * 24, leagues: ['bwp'], what: 'League History' },
   'dope-archive': { name: 'DOPE Archiv', every: 'mittwochs', plan: [{ bd: [3], bh: [11] }], late: 8 * 24, alarm: 15 * 24, leagues: ['dope'], what: 'League History' },
   'aufstellung-mail': { name: 'Aufstellungs-Mail', every: 'dienstags 10 Uhr und donnerstags 18:30 Uhr', plan: [{ bd: [2], bh: [10] }, { bd: [4], bh: [18], min: 30 }], due: [[2, 10], [4, 18]], late: 1, alarm: 24, leagues: ['bwp', 'dope'], what: 'Mail bei Lücken in der Aufstellung', until: 'So lange kommt keine Mail.' },
-  // Taco Tuesday (seit 23.12.2026). Der NBA Sync läuft jede Stunde: erst der Sport-Teil, dann die Ligen
-  'nba-sync': { name: 'NBA Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['tthq'], via: 'nba-sync', part: 'sport', inputs: { fanout: 'false' }, what: 'Box Scores, Saison-Stats, Rollen und Live Projections' },
+  // Basketball (seit 23.12.2026). Der NBA Sync läuft jede Stunde: erst der Sport-Teil, dann die Ligen
+  'nba-sync': { name: 'NBA Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['tthq', 'funkytown', 'bbc', 'usm'], via: 'nba-sync', part: 'sport', inputs: { fanout: 'false' }, what: 'Box Scores, Saison-Stats, Rollen und Live Projections' },
   'tthq-sync': { name: 'Taco Tuesday Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['tthq'], via: 'nba-sync', part: 'tthq / sync', what: 'Kader, Trades, Picks, Ergebnisse und Auswertungen' },
+  'funkytown-sync': { name: 'Funkytown Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['funkytown'], via: 'nba-sync', part: 'funkytown / sync', what: 'Kader, Ergebnisse, Team Analytics und Best Available' },
+  'bbc-sync': { name: 'Banana Boat Crew Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['bbc'], via: 'nba-sync', part: 'bbc / sync', what: 'Kader, Matchups, Transaktionen und Fantasy-Punkte' },
+  'usm-sync': { name: 'US-Manager Sync', every: 'täglich 12:35 Uhr und sonntags 22:20 Uhr', plan: [{ bh: [12], min: 35 }, { bd: [7], bh: [22], min: 20 }], due: [...EVERY_DAY.map(d => [d, 12]), [0, 22]], late: 1.6, alarm: 26, leagues: ['usm'], nur: 'usm', what: 'Kader, Rangliste, Gehälter, Spielplan und Rollen', todo: 'usm' },
   'tthq-hashtag': { name: 'Hashtag-Rangliste', every: 'montags', plan: [{ bd: [1], bh: [11] }], late: 7 * 24 + 12, alarm: 10 * 24, leagues: ['tthq'], what: 'Dynasty-Rangliste von Hashtag Basketball' },
   'nba-rosters': { name: 'NBA-Kader', every: '12 Uhr', plan: [{ bh: [12] }], late: 28, alarm: 5 * 24, leagues: ['tthq'], what: 'NBA-Teams der Spieler in den Dynasty Rankings' },
   'nba-openrapm': { name: 'OpenRAPM', every: '14 und 20 Uhr', plan: [{ bh: [14, 20] }], late: 28, alarm: 5 * 24, leagues: ['tthq'], what: 'Impact-Werte in den Dynasty Rankings' },
   'nba-prospect-board': { name: 'NBA Prospect Board', every: 'dienstags', plan: [{ bd: [2], bh: [10] }], late: 8 * 24, alarm: 11 * 24, leagues: ['tthq'], what: 'Konsens-Board und Statistiken internationaler Talente' },
 };
 const LEAGUES = { bwp: { name: 'Foodball', teams: 12, live: 'bwp-live', scores: 'bwp-sync' }, dope: { name: 'DOPE', teams: 14, live: 'dope-sync', scores: 'dope-sync' } }; // Football
-const NAMES = { bwp: 'Foodball', dope: 'DOPE', tthq: 'Taco Tuesday' }, ALL = Object.keys(NAMES);
+const NAMES = { bwp: 'Foodball', dope: 'DOPE', tthq: 'Taco Tuesday', funkytown: 'Funkytown', bbc: 'Banana Boat Crew', usm: 'US-Manager' }, ALL = Object.keys(NAMES);
 const list = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} und ${l[l.length - 1]}` : l[0] || '');
 
 // ---------- kleine Helfer ----------
@@ -100,11 +105,11 @@ function gh(url, { method = 'GET', body = null, optional = false } = {}) {
 }
 
 // ---------- 1. Läufe ----------
-// letzter Termin eines Workflows mit festen Zeiten, z. B. [[2, 10], [4, 18]] = Di 10 Uhr, Do 18 Uhr
-function lastDue(list) {
+// Termine der letzten acht Tage bei festen Zeiten, z. B. [[2, 10], [4, 18]] = Di 10 Uhr, Do 18 Uhr (ältester zuerst)
+function dues(list) {
   const berlin = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d), at = [];
   for (let i = 0; i < 8; i++) { const day = berlin(NOW - i * DAY), wd = new Date(`${day}T12:00:00Z`).getUTCDay(); list.filter(x => x[0] === wd).forEach(x => at.push(zoned(day, `${x[1]}:00`, 'Europe/Berlin'))); }
-  return at.filter(d => d <= NOW).sort((a, b) => b - a)[0];
+  return at.filter(d => d <= NOW).sort((a, b) => a - b);
 }
 // Letzter Erfolg einer Kette in einem größeren Workflow. Viele geplante NBA-Läufe enden nach Sekunden
 // (falsches Zeitfenster), dann hat die Kette nicht gearbeitet: Die zählen weder als Erfolg noch als Fehler.
@@ -140,10 +145,11 @@ function readJobs() {
     if (K && K.oldest && good && at(good) < at(K.oldest)) good = null;
     const ok = good ? good.run_started_at || good.created_at : null, age = ok ? (NOW - new Date(ok)) / H : K && K.oldest ? (NOW - at(K.oldest)) / H : Infinity;
     // Was jede Stunde läuft, darf einmal danebengehen
-    const failed = !!last && last.conclusion !== 'success' && (!K || age > 1.4), term = J.due ? lastDue(J.due) : null, behind = !J.due ? age : ok && new Date(ok) >= term ? 0 : (NOW - term) / H;
+    const failed = !!last && last.conclusion !== 'success' && (!K || age > 1.4), missed = J.due ? dues(J.due).find(d => !ok || d > new Date(ok)) : null, behind = !J.due ? age : missed ? (NOW - missed) / H : 0;
+    const pause = J.nur === 'usm' && !usmSeason();
     // läuft ohnehin jede Stunde: ein Neustart lohnt nur, wenn der Takt ausbleibt
     const soon = !!K && !!K.newest && NOW - at(K.newest) < 75 * 60e3;
-    jobs[key] = { ...J, ok, age, failed, running: !!running, soon, url: failed ? last.html_url : null, state: failed || behind > J.late ? (behind > J.alarm ? 'alarm' : 'late') : 'ok' };
+    jobs[key] = { ...J, ok, age, failed, running: !!running, soon, url: failed ? last.html_url : null, state: !pause && (failed || behind > J.late) ? (behind > J.alarm ? 'alarm' : 'late') : 'ok' };
   }
   return jobs;
 }
@@ -168,7 +174,8 @@ function calendar() {
 // Jede Datendatei muss sich laden lassen (kaputte Datei = leere Seite)
 function syntaxChecks() {
   const out = [];
-  for (const [dir, job, leagues] of [['leagues/bwp/data', 'bwp-sync', ['bwp']], ['leagues/dope/data', 'dope-sync', ['dope']], ['sports/nfl/data', 'nfl-sync', ['bwp', 'dope']], ['leagues/tthq/data', 'tthq-sync', ['tthq']], ['sports/nba/data', 'nba-sync', ['tthq']]]) {
+  for (const [dir, job, leagues] of [['leagues/bwp/data', 'bwp-sync', ['bwp']], ['leagues/dope/data', 'dope-sync', ['dope']], ['sports/nfl/data', 'nfl-sync', ['bwp', 'dope']], ['leagues/tthq/data', 'tthq-sync', ['tthq']],
+    ['leagues/funkytown/data', 'funkytown-sync', ['funkytown']], ['leagues/bbc/data', 'bbc-sync', ['bbc']], ['leagues/usm/data', 'usm-sync', ['usm']], ['sports/nba/data', 'nba-sync', ['tthq', 'funkytown', 'bbc', 'usm']]]) {
     fs.readdirSync(path.join(HUB, dir)).filter(f => f.endsWith('.js')).forEach(f => {
       try { new Function(fs.readFileSync(path.join(HUB, dir, f), 'utf8')); }
       catch (e) { out.push({ key: `datei-${dir.split('/')[1]}-${f}`, job, leagues, grace: 2, title: `Datei ${f} ist beschädigt`, text: `${dir}/${f} lässt sich nicht laden (${e.message}). Seiten, die sie brauchen, bleiben leer.` }); }
@@ -281,70 +288,139 @@ function dataChecks(cal) {
   return { problems: out, facts, inSeason: !!inSeason };
 }
 
-// Taco Tuesday und die NBA-Daten dahinter
+// Spielzeit der NBA (Hauptrunde). Rund um das All-Star-Wochenende kommen ein paar Tage keine Spiele (gap)
+function nbaSeason() {
+  const m = NOW.getUTCMonth() + 1, d = NOW.getUTCDate();
+  return { m, d, on: m >= 11 || m <= 3 || (m === 10 && d >= 26) || (m === 4 && d <= 10), gap: m === 2 && d >= 11 && d <= 24 ? 6 : 0 };
+}
+
+// Der US-Manager beginnt jeden Herbst neu. Solange die Startgehälter der neuen Saison fehlen (usm-base.js), ist hier Pause
+function usmSeason() {
+  const { m, on } = nbaSeason();
+  try { return on && load('leagues/usm/data/usm-base.js', 'USM_BASE').date >= `${NOW.getUTCFullYear() - (m < 8 ? 1 : 0)}-08-01`; } catch (e) { return on; }
+}
+
+// Basketball: erst die NBA-Daten für alle, dann die einzelnen Ligen
 function nbaChecks(check, safe) {
-  const TT = (f, n) => load(`leagues/tthq/data/${f}.js`, n), NB = (f, n) => load(`sports/nba/data/${f}.js`, n), leagues = ['tthq'];
-  const head = f => fs.readFileSync(path.join(HUB, f), 'utf8').slice(0, 3000), top = o => Object.keys(o || {}).sort().pop() || '';
+  const data = lg => (f, n) => load(`leagues/${lg}/data/${f}.js`, n), NB = (f, n) => load(`sports/nba/data/${f}.js`, n), CAT9 = ['tthq', 'funkytown'], NBA = [...CAT9, 'bbc', 'usm'];
+  const head = f => fs.readFileSync(path.join(HUB, f), 'utf8').slice(0, 3000), top = o => Object.keys(o || {}).sort().pop() || '', sum = o => Object.values(o || {}).reduce((x, l) => x + l.length, 0);
   const at = day => new Date(`${day}T12:00:00Z`), old = d => (NOW - new Date(d)) / DAY, de = d => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit' }).format(new Date(d));
-  // Spielzeit der NBA (Hauptrunde). Rund um das All-Star-Wochenende kommen ein paar Tage keine Spiele
-  const m = NOW.getUTCMonth() + 1, d = NOW.getUTCDate(), on = m >= 11 || m <= 3 || (m === 10 && d >= 26) || (m === 4 && d <= 10), gap = m === 2 && d >= 11 && d <= 24 ? 6 : 0;
+  const { m, d, on, gap } = nbaSeason();
   let last = ''; // letzter Spieltag in den Daten
-  safe('tthq-kader', () => {
-    const R = TT('rosters-live', 'ROSTERS_LIVE') || {}, n = Object.keys(R).length, players = Object.values(R).reduce((x, r) => x + r.length, 0);
-    check('tthq-kader', n === 12 && (!on || players >= 200), `${players} Spieler, ${n} Teams`, { job: 'tthq-sync', leagues, title: 'Taco Tuesday: Kader unvollständig', text: `Nur ${players} Spieler in ${n} von 12 Teams.` });
-  });
-  safe('tthq-ergebnisse', () => {
-    const W = TT('week-stats', 'WEEK_STATS') || {}, M = (TT('season-matchups', 'SEASON_MATCHUPS') || []).find(x => x.current) || {}, have = Math.max(0, ...Object.keys(M.weeks || {}).map(Number)), want = Math.max(0, (W.current || 1) - 1);
-    if (!on) { check('tthq-ergebnisse', true, 'Pause bis zum Saisonstart', {}); return; }
-    check('tthq-ergebnisse', have >= Math.min(want, M.regularSeasonWeeks || want) && old(W.updated) < 1.3, `Woche ${W.current}`, { job: 'tthq-sync', leagues, grace: 36, title: 'Taco Tuesday: Ergebnisse hängen', text: `Es läuft Woche ${W.current}, in der Tabelle steht Woche ${have}. Wochen-Stats vom ${fmt(W.updated)}.` });
-  });
-  safe('tthq-dynasty', () => { // dreimal pro Saison im TTHQ-Sync (leagues/tthq/scripts/dynasty-ranks.js). next bleibt stehen, bis gemischt ist
-    const M = TT('rankings', 'DYNASTY_META') || {}, due = new Date(`${M.next}T08:00:00Z`);
-    check('tthq-dynasty', (NOW - due) / DAY < 1.5, `${M.label}, gemischt am ${de(at(M.date))}`, { job: null, leagues, grace: 5 * 24, at: at(M.date).toISOString(), next: due.toISOString(), title: 'Dynasty-Ränge nicht neu gemischt', text: `Fällig war der ${day(due)}, die Liste steht noch auf dem ${day(at(M.date))}. Der Grund steht im TTHQ-Sync, Schritt „Dynasty-Ränge“. Meist antwortet Hashtag Basketball nicht, oder eine Liste passt nicht zur letzten.` });
-  });
-  safe('tthq-listen', () => { // nur Info: von wann sind die drei Listen?
-    const L = JSON.parse(fs.readFileSync(path.join(HUB, 'leagues/tthq/data/dynasty-state.json'), 'utf8')).lists;
-    const when = s => de(at(s)) + (old(at(s)) > 300 ? s.slice(0, 4) : '');
-    check('tthq-listen', true, `Hashtag ${when(TT('hashtag', 'HASHTAG_META').date)}, Matt ${when(L.matt.date)}, MFHFB ${when(L.mfhfb.date)}`, {});
-  });
+
+  // ----- NBA-Daten -----
   safe('nba-kader', () => {
     // Irgendein Spieler hat fast jeden Tag Geburtstag oder wechselt. Steht die Datei länger, speichert der Lauf nicht (so passiert vom 29.10. bis 23.12.2026)
-    const R = NB('nba-rosters', 'NBA_ROSTERS') || {}, n = Object.values(R.teams || {}).reduce((x, l) => x + l.length, 0);
-    check('nba-kader', n >= 350 && old(R.updated) < 6, `${n} Spieler, Stand ${de(R.updated)}`, { job: 'nba-rosters', leagues, grace: 72, title: 'NBA-Kader veraltet', text: `${n} Spieler, Stand ${day(new Date(R.updated))}. Betroffen sind die NBA-Teams in den Dynasty Rankings.` });
+    const R = NB('nba-rosters', 'NBA_ROSTERS') || {}, n = sum(R.teams);
+    check('nba-kader', n >= 350 && old(R.updated) < 6, `${n} Spieler, Stand ${de(R.updated)}`, { job: 'nba-rosters', leagues: ['tthq'], grace: 72, title: 'NBA-Kader veraltet', text: `${n} Spieler, Stand ${day(new Date(R.updated))}. Betroffen sind die NBA-Teams in den Dynasty Rankings.` });
   });
-  safe('nba-boxscores', () => {
+  safe('nba-boxscores', () => { // Tageswerte und die ausführlichen Box Scores entstehen in zwei Schritten, der ältere Stand zählt
     last = top((NB('livescores-daily', 'LIVESCORES_DAILY') || {}).nba);
-    check('nba-boxscores', !on || old(at(last)) < 2.6 + gap, on ? `Spiele bis ${de(at(last))}` : 'Pause bis zum Saisonstart', { job: 'nba-sync', leagues, grace: 48, title: 'Box Scores fehlen', text: `Der letzte Spieltag in den Daten ist der ${day(at(last))}. Betroffen sind Live Scores, Rankings, Live Projections und Waiver.` });
+    const full = top((NB('livescores-boxscores', 'LIVESCORES_BOXSCORES') || {}).nba), have = full < last ? full : last;
+    check('nba-boxscores', !on || old(at(have)) < 2.6 + gap, on ? `Spiele bis ${de(at(have))}` : 'Pause bis zum Saisonstart', { job: 'nba-sync', leagues: NBA, grace: 48, title: 'Box Scores fehlen', text: `Der letzte Spieltag in den Daten ist der ${have ? day(at(have)) : '–'}. Betroffen sind alle Statistiken, Rankings und Live Projections.` });
   });
   safe('nba-saison', () => {
     const have = top(((NB('livescores-season', 'LIVESCORES_SEASON') || {}).season || {}).nba);
-    check('nba-saison', !on || !last || at(last) - at(have) < 1.5 * DAY, on ? `Stand ${de(at(have))}` : 'Saison abgeschlossen', { job: 'nba-sync', leagues, grace: 36, title: 'Saison-Stats hängen', text: `Box Scores gibt es bis ${de(at(last))}, die Saison-Stats enden am ${day(at(have))}.` });
+    check('nba-saison', !on || !last || at(last) - at(have) < 1.5 * DAY, on ? `Stand ${de(at(have))}` : 'Saison abgeschlossen', { job: 'nba-sync', leagues: CAT9, grace: 36, title: 'Saison-Stats hängen', text: `Box Scores gibt es bis ${de(at(last))}, die Saison-Stats enden am ${day(at(have))}.` });
   });
   safe('nba-live', () => {
     const f = 'sports/nba/data/live-projections.js', built = (head(f).match(/Zuletzt gebaut: (\d{4}-\d\d-\d\d)/) || [])[1], n = Object.keys(NB('live-projections', 'LIVE_PROJECTIONS') || {}).length;
-    check('nba-live', (!on || old(at(built)) < 2.6 + gap) && n >= 350, `${n} Spieler`, { job: 'nba-sync', leagues, grace: 36, title: 'Live Projections veraltet', text: `Zuletzt gerechnet am ${built ? de(at(built)) : 'unbekannt'}, ${n} Spieler. Betroffen sind Matchup-Planer, Team Analytics, Waiver und Power Score.` });
+    check('nba-live', (!on || old(at(built)) < 2.6 + gap) && n >= 350, `${n} Spieler`, { job: 'nba-sync', leagues: NBA, grace: 36, title: 'Live Projections veraltet', text: `Zuletzt gerechnet am ${built ? de(at(built)) : 'unbekannt'}, ${n} Spieler. Betroffen ist alles, was in die Zukunft schaut: Planer, Waiver, Trades und Team Analytics.` });
   });
   safe('nba-projektionen', () => {
     // BBM und Hashtag brauchen ein Login, das Update macht Claude sonntags über den Browser. Erst nach zwei verpassten Sonntagen kommt eine Mail
     const iso = (head('sports/nba/data/projections-consensus.js').match(/Quellen-Update (\d{4}-\d\d-\d\d)/) || [])[1], when = `${iso}T19:40:00Z`;
-    check('nba-projektionen', !on || old(when) < 8.5, `Stand ${de(when)}`, { job: null, leagues, grace: 7 * 24, at: when, title: 'Wochen-Update der Projektionen fehlt', text: `Basketball Monster und Hashtag stehen auf dem ${day(when)}. Das Update macht Claude sonntags über den Browser am PC. So lange zählen die alten Projektionen, die Spiele der Saison fließen weiter jeden Tag ein.`, todo: 'projektionen' });
+    check('nba-projektionen', !on || old(when) < 8.5, `Stand ${de(when)}`, { job: null, leagues: NBA, grace: 7 * 24, at: when, title: 'Wochen-Update der Projektionen fehlt', text: `Basketball Monster und Hashtag stehen auf dem ${day(when)}. Das Update macht Claude sonntags über den Browser am PC. So lange zählen die alten Projektionen, die Spiele der Saison fließen weiter jeden Tag ein.`, todo: 'projektionen' });
   });
   safe('nba-pbp', () => {
     const M = (NB('pbp-insights', 'PBP_INSIGHTS') || {}).meta || {};
-    check('nba-pbp', !on || !last || at(last) - at(M.through) < 4.5 * DAY, `Spiele bis ${de(at(M.through))}`, { job: null, leagues, grace: Infinity, at: M.assetUpdated && new Date(M.assetUpdated).toISOString(), title: 'Play-by-Play macht Pause', text: `Ramiro Bentes hat seit dem ${day(at(M.through))} keine neuen Spiele veröffentlicht. Rollen, Profiteure und Team-Profile bleiben so lange auf diesem Stand, zu tun ist nichts.` });
+    check('nba-pbp', !on || !last || at(last) - at(M.through) < 4.5 * DAY, `Spiele bis ${de(at(M.through))}`, { job: null, leagues: [...CAT9, 'bbc'], grace: Infinity, at: M.assetUpdated && new Date(M.assetUpdated).toISOString(), title: 'Play-by-Play macht Pause', text: `Ramiro Bentes hat seit dem ${day(at(M.through))} keine neuen Spiele veröffentlicht. Rollen, Profiteure und Team-Profile bleiben so lange auf diesem Stand, zu tun ist nichts.` });
   });
   safe('nba-teams', () => {
     // Endet die jüngste Woche vor mehr als vier Tagen, stimmt die Zuordnung der Wochen nicht (so passiert vom 8.11. bis 23.12.2026)
     const P = NB('nba-power-rankings', 'NBA_POWER_RANKINGS') || {}, w = (P.weeks || []).slice(-1)[0] || {};
-    check('nba-teams', !on || m === 4 || (old(P.generatedAt) < 2.2 && old(at(w.throughDate)) < 4.5 + gap), `${w.label || '–'}, bis ${w.throughDate ? de(at(w.throughDate)) : '–'}`, { job: null, leagues, grace: 72, at: P.generatedAt, title: 'NBA-Teams veraltet', text: `Bilanz und Ratings reichen nur bis ${w.throughDate ? de(at(w.throughDate)) : 'unbekannt'}, gerechnet am ${fmt(P.generatedAt)}.` });
+    check('nba-teams', !on || m === 4 || (old(P.generatedAt) < 2.2 && old(at(w.throughDate)) < 4.5 + gap), `${w.label || '–'}, bis ${w.throughDate ? de(at(w.throughDate)) : '–'}`, { job: null, leagues: [...CAT9, 'bbc'], grace: 72, at: P.generatedAt, title: 'NBA-Teams veraltet', text: `Bilanz und Ratings reichen nur bis ${w.throughDate ? de(at(w.throughDate)) : 'unbekannt'}, gerechnet am ${fmt(P.generatedAt)}.` });
+  });
+  safe('nba-verletzte', () => { // geschrieben wird nur, wenn sich etwas ändert, in der Saison mehrmals am Tag
+    const I = NB('injuries', 'NBA_INJURIES') || {}, n = Object.keys(I.players || {}).length;
+    check('nba-verletzte', !on || (n >= 20 && old(I.updated) < 2.6 + gap), `${n} Spieler, Stand ${de(I.updated)}`, { job: 'nba-sync', leagues: ['usm'], grace: 48, title: 'Verletzungsliste steht still', text: `Letzte Änderung am ${day(new Date(I.updated))}, ${n} Spieler. Betroffen sind Gehälter, Plan und Trade-Finder.` });
   });
   safe('nba-board', () => {
     const B = NB('prospect-board-nba', 'PROSPECT_BOARD_NBA') || {}, bad = Object.values(B.sources || {}).filter(x => x && x.stale).length;
-    check('nba-board', (m > 6 && m < 11) || old(at(B.asof)) < 17, `Board vom ${de(at(B.asof))}${bad ? `, ${bad} Quellen ohne neuen Stand` : ''}`, { job: 'nba-prospect-board', leagues, grace: 96, title: 'Konsens-Board der Prospects steht still', text: `Letzte Änderung am ${de(at(B.asof))}, sonst jeden Dienstag.` });
+    check('nba-board', (m > 6 && m < 11) || old(at(B.asof)) < 17, `Board vom ${de(at(B.asof))}${bad ? `, ${bad} Quellen ohne neuen Stand` : ''}`, { job: 'nba-prospect-board', leagues: ['tthq'], grace: 96, title: 'Konsens-Board der Prospects steht still', text: `Letzte Änderung am ${de(at(B.asof))}, sonst jeden Dienstag.` });
   });
   safe('nba-college', () => {
     const M = (load('sports/cbb/data/college-prospects.js', 'COLLEGE_PROSPECTS') || {}).meta || {}, when = M.statsAt || M.built, season = m >= 11 || m <= 3;
-    check('nba-college', !season || (m === 11 && d < 12) || old(when) < 2.6, `Statistiken vom ${de(when)}`, { job: null, leagues, grace: Infinity, at: when, title: 'College-Statistiken machen Pause', text: `Barttorvik antwortet seit dem ${day(when)} nicht. Prospects und Draft Range bleiben so lange auf diesem Stand, zu tun ist nichts.` });
+    check('nba-college', !season || (m === 11 && d < 12) || old(when) < 2.6, `Statistiken vom ${de(when)}`, { job: null, leagues: ['tthq'], grace: Infinity, at: when, title: 'College-Statistiken machen Pause', text: `Barttorvik antwortet seit dem ${day(when)} nicht. Prospects und Draft Range bleiben so lange auf diesem Stand, zu tun ist nichts.` });
+  });
+
+  // ----- Taco Tuesday und Funkytown (neun Kategorien, gleiche Skripte) -----
+  for (const [lg, teams, min] of [['tthq', 12, 200], ['funkytown', 10, 120]]) {
+    const D = data(lg), name = NAMES[lg], job = `${lg}-sync`, leagues = [lg];
+    safe(`${lg}-kader`, () => {
+      // Antwortet ESPN nicht, bleibt der Lauf trotzdem grün: Dann verrät nur der Zeitstempel, dass die Kader stehen
+      const R = D('rosters-live', 'ROSTERS_LIVE') || {}, n = Object.keys(R).length, players = sum(R), when = (head(`leagues/${lg}/data/rosters-live.js`).match(/Zuletzt synchronisiert: (\S+)/) || [])[1], full = n === teams && (!on || players >= min);
+      check(`${lg}-kader`, full && old(when) < 0.5, `${players} Spieler, ${n} Teams`, { job, leagues, grace: full ? 12 : 24, at: when, title: `${name}: Kader ${full ? 'veraltet' : 'unvollständig'}`, text: full ? `Der letzte Abruf bei ESPN hat am ${fmt(when)} geklappt.` : `Nur ${players} Spieler in ${n} von ${teams} Teams.` });
+    });
+    safe(`${lg}-ergebnisse`, () => {
+      const W = D('week-stats', 'WEEK_STATS') || {}, M = (D('season-matchups', 'SEASON_MATCHUPS') || []).find(x => x.current) || {}, have = Math.max(0, ...Object.keys(M.weeks || {}).map(Number)), want = Math.max(0, (W.current || 1) - 1);
+      if (!on) { check(`${lg}-ergebnisse`, true, 'Pause bis zum Saisonstart', {}); return; }
+      check(`${lg}-ergebnisse`, have >= Math.min(want, M.regularSeasonWeeks || want) && old(W.updated) < 1.3, `Woche ${W.current}`, { job, leagues, grace: 36, title: `${name}: Ergebnisse hängen`, text: `Es läuft Woche ${W.current}, in der Tabelle steht Woche ${have}. Wochen-Stats vom ${fmt(W.updated)}.` });
+    });
+    safe(`${lg}-waiver`, () => {
+      const f = `leagues/${lg}/data/best-available-board.js`, when = (head(f).match(/Zuletzt aktualisiert: (\d{4}-\d\d-\d\d)/) || [])[1];
+      check(`${lg}-waiver`, old(at(when)) < 2.1, `Stand ${de(at(when))}`, { job, leagues, grace: 36, title: `${name}: Best Available veraltet`, text: `Zuletzt gerechnet am ${day(at(when))}. Betroffen sind Waiver und Cat Web.` });
+    });
+  }
+  safe('tthq-dynasty', () => { // dreimal pro Saison im TTHQ-Sync (leagues/tthq/scripts/dynasty-ranks.js). next bleibt stehen, bis gemischt ist
+    const M = data('tthq')('rankings', 'DYNASTY_META') || {}, due = new Date(`${M.next}T08:00:00Z`);
+    check('tthq-dynasty', (NOW - due) / DAY < 1.5, `${M.label}, gemischt am ${de(at(M.date))}`, { job: null, leagues: ['tthq'], grace: 5 * 24, at: at(M.date).toISOString(), next: due.toISOString(), title: 'Dynasty-Ränge nicht neu gemischt', text: `Fällig war der ${day(due)}, die Liste steht noch auf dem ${day(at(M.date))}. Der Grund steht im TTHQ-Sync, Schritt „Dynasty-Ränge“. Meist antwortet Hashtag Basketball nicht, oder eine Liste passt nicht zur letzten.` });
+  });
+  safe('tthq-listen', () => { // nur Info: von wann sind die drei Listen?
+    const L = JSON.parse(fs.readFileSync(path.join(HUB, 'leagues/tthq/data/dynasty-state.json'), 'utf8')).lists;
+    const when = s => de(at(s)) + (old(at(s)) > 300 ? s.slice(0, 4) : '');
+    check('tthq-listen', true, `Hashtag ${when(data('tthq')('hashtag', 'HASHTAG_META').date)}, Matt ${when(L.matt.date)}, MFHFB ${when(L.mfhfb.date)}`, {});
+  });
+
+  // ----- Banana Boat Crew (Points) -----
+  const BB = data('bbc'), bbc = { job: 'bbc-sync', leagues: ['bbc'] };
+  safe('bbc-kader', () => {
+    const R = BB('rosters-live', 'ROSTERS_LIVE') || {}, I = BB('league-info', 'LEAGUE_INFO') || {}, n = Object.keys(R).length, players = sum(R), full = n >= 10 && (!on || players >= 90);
+    check('bbc-kader', full && old(I.syncedAt) < 0.5, `${players} Spieler, ${n} Teams`, { ...bbc, grace: full ? 12 : 24, at: I.syncedAt, title: `Banana Boat Crew: Kader ${full ? 'veraltet' : 'unvollständig'}`, text: full ? `Der letzte Abruf bei ESPN hat am ${fmt(I.syncedAt)} geklappt.` : `Nur ${players} Spieler in ${n} von 10 Teams.` });
+  });
+  safe('bbc-ergebnisse', () => {
+    const I = BB('league-info', 'LEAGUE_INFO') || {}, W = BB('week-stats', 'WEEK_STATS') || {}, M = I.matchups || [], want = Math.max(0, (I.currentPeriod || 1) - 1);
+    if (!on) { check('bbc-ergebnisse', true, 'Pause bis zum Saisonstart', {}); return; }
+    const have = Math.max(0, ...M.filter(x => x.winner && x.winner !== 'UNDECIDED').map(x => x.p));
+    check('bbc-ergebnisse', have >= want && old(W.updated) < 1.3, `Woche ${I.currentPeriod}`, { ...bbc, grace: 36, title: 'Banana Boat Crew: Ergebnisse hängen', text: `Es läuft Woche ${I.currentPeriod}, entschieden ist Woche ${have}. Wochen-Stats vom ${fmt(W.updated)}.` });
+  });
+  safe('bbc-punkte', () => {
+    const M = (BB('points', 'POINTS') || {}).meta || {};
+    check('bbc-punkte', !on || (M.players >= 350 && (!last || at(last) - at(M.through) < 1.5 * DAY)), on ? `${M.players} Spieler, Spiele bis ${de(at(M.through))}` : 'Pause bis zum Saisonstart', { ...bbc, grace: 36, title: 'Banana Boat Crew: Fantasy-Punkte hängen', text: `Box Scores gibt es bis ${last ? de(at(last)) : '–'}, die Fantasy-Punkte enden am ${M.through ? day(at(M.through)) : '–'}. Betroffen sind Rankings, Waiver, Planer und Trade Analyzer.` });
+  });
+
+  // ----- US-Manager (basketball.de rechnet täglich um 12 Uhr ab, sonntags um 22 Uhr kommen die neuen Gehälter) -----
+  const US = data('usm'), usm = { job: 'usm-sync', leagues: ['usm'], todo: 'usm' }, berlin = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d), back = n => berlin(NOW - n * DAY);
+  const passed = (iso, time) => NOW >= zoned(iso, time, 'Europe/Berlin'), play = usmSeason(), pause = key => check(key, true, 'Pause bis zum Saisonstart', {});
+  safe('usm-stand', () => {
+    if (!play) { pause('usm-stand'); return; }
+    const L = US('usm-live', 'USM_LIVE') || {}, want = passed(back(0), '13:40') ? back(0) : back(1);
+    check('usm-stand', L.date >= want && (L.players || []).length >= 12, `Spieltag ${de(at(L.gameday))}`, { ...usm, at: L.updated, title: 'US-Manager: Kader und Rangliste veraltet', text: `Letzter Stand vom ${fmt(L.updated)}. basketball.de rechnet jeden Tag um 12 Uhr ab. Betroffen sind Übersicht, Plan und Mein Team.` });
+  });
+  safe('usm-gehaelter', () => {
+    if (!play || m === 10 || (m === 11 && d < 23)) { pause('usm-gehaelter'); return; } // erste neue Gehälter Mitte November
+    const S = US('usm-snapshots', 'USM_SNAPSHOTS') || [], have = (S[S.length - 1] || {}).date || '';
+    let sun = 0; while (at(back(sun)).getUTCDay()) sun++;
+    if (!passed(berlin(at(back(sun)).getTime() + DAY), '13:40')) sun += 7; // Reserve ist der Montagslauf um 12:35 Uhr
+    check('usm-gehaelter', have >= back(sun), `Preise vom ${de(at(have))}`, { ...usm, at: have ? at(have).toISOString() : undefined, title: 'US-Manager: neue Gehälter fehlen', text: `Die Gehälter stehen auf dem ${day(at(have))}, neue gab es am ${day(at(back(sun)))} um 22 Uhr. Betroffen sind Gehälter, Plan und Trade-Finder.` });
+  });
+  safe('usm-spielplan', () => {
+    const P = US('usm-schedule', 'USM_SCHEDULE') || {}, R = US('usm-roles', 'USM_ROLES') || {}, when = new Date(Math.min(at(P.fetched), new Date(R.updated)));
+    check('usm-spielplan', !play || old(when) < 2.6, `Stand ${de(when)}`, { ...usm, grace: 48, at: old(when) > 1.5 ? when.toISOString() : undefined, title: 'US-Manager: Spielplan oder Rollen veraltet', text: `Spielplan vom ${de(at(P.fetched))}, Rollen vom ${de(R.updated)}, sonst jeden Tag. Betroffen sind Plan und Trade-Finder.` });
+  });
+  safe('usm-perfekt', () => { // montags, mit den Spielen bis Sonntag
+    const P = US('usm-hindsight', 'USM_HINDSIGHT') || {};
+    check('usm-perfekt', !play || m === 10 || old(at(P.through)) < 9.5, `Spiele bis ${de(at(P.through))}`, { ...usm, grace: 72, at: P.updated, title: 'US-Manager: Perfekter Verlauf veraltet', text: `Gerechnet mit den Spielen bis ${de(at(P.through))}, sonst jeden Montag.` });
   });
 }
 
@@ -376,7 +452,7 @@ function entryCheck() {
   return { fact: { ok: !n, text: n ? `${n} offen` : 'nichts offen' }, problem: n ? { key: 'eintraege', job: 'eintragen', leagues: ['bwp', 'dope'], grace: 6, title: n === 1 ? 'Ein Eintrag wartet' : `${n} Einträge warten`, text: `Noch nicht übernommen: ${names}${n > 3 ? ' …' : ''}. Der älteste liegt seit ${ago(open[0].created_at)} da.`, url: open[0].html_url, urlText: 'Zum Eintrag' } : null };
 }
 
-// ESPN-Anmeldung direkt testen (nur wenn bei Foodball etwas hängt): true | false | null = ESPN antwortet nicht
+// ESPN-Anmeldung direkt testen (nur wenn bei einer privaten ESPN-Liga etwas hängt): true | false | null = ESPN antwortet nicht
 async function espnLogin() {
   if (FX) return FX.espnLogin === undefined ? true : FX.espnLogin;
   if (!process.env.ESPN_S2 || !process.env.SWID) return process.env.GITHUB_ACTIONS ? false : null;
@@ -406,6 +482,7 @@ const TODO = {
     'Dort „Testlauf“ starten. Kommt HTTP 204 zurück, läuft der Takt wieder. Den Token bitte nirgends sonst eintragen, auch nicht hier.',
   ],
   eintraege: ['Den Lauf „Eintragen (Foodball + DOPE)“ auf ' + `https://github.com/${REPO}/actions/workflows/eintragen.yml` + ' ansehen, dort steht der Grund.', 'Eilt es nicht: Der Wächter versucht es einmal am Tag weiter.'],
+  usm: ['Den Link oben öffnen und im Lauf auf den roten Schritt schauen (ohne Link: ' + `https://github.com/${REPO}/actions/workflows/usm-sync.yml` + ').', `Steht dort „Falsche Logindaten“: Passwort bei basketball.de prüfen und auf https://github.com/${REPO}/settings/secrets/actions die Secrets \`USM_USER\` und \`USM_PASS\` erneuern.`, 'Sonst hat basketball.de meist die Seite umgebaut. Dann diesen Text in einen Claude-Chat im Projekt MFHFBHQ kopieren.'],
   report: ['Hat jemand sein Team dort noch? Wenn nicht, kann die Liga aus `leagues/bwp/js/status-report-config.js` raus.', 'Bei Ligen von TeamBeermode sind oft seine Cookies abgelaufen: Secrets `ESPN_S2_FELIX` und `SWID_FELIX` erneuern.'],
   projektionen: ['Am PC die Claude-App öffnen, im Projekt MFHFBHQ einen neuen Chat starten und schreiben: „Mach bitte das Projections-Update (BBM + Hashtag) aus sports/nba/README.md“.', 'Eilt es nicht: Die Seiten laufen mit dem letzten Stand weiter.'],
   code: ['Hier hilft meist nur ein Blick ins Skript, oft hat die Quelle ihr Format geändert.', 'Am schnellsten: diesen Text in einen Claude-Chat im Projekt MFHFBHQ kopieren.'],
@@ -425,16 +502,19 @@ const TODO = {
   Object.entries(jobs).filter(([, j]) => j.state !== 'ok').forEach(([key, j]) => problems.push({
     key: `lauf-${key}`, job: key, leagues: j.leagues, alarm: j.state === 'alarm', url: j.url, grace: Infinity,
     title: j.failed ? `${j.name} schlägt fehl` : `${j.name} ist überfällig`,
-    text: `${j.what}: letzter erfolgreicher Lauf ${j.ok ? `${fmt(j.ok)} (vor ${ago(j.ok)})` : Number.isFinite(j.age) ? `vor über ${Math.floor(j.age)} Stunden` : 'unbekannt'}, sonst ${j.every}. ${j.until || 'Die Seite zeigt so lange den letzten Stand.'}`,
+    text: `${j.what}: letzter erfolgreicher Lauf ${j.ok ? `${fmt(j.ok)} (vor ${ago(j.ok)})` : Number.isFinite(j.age) ? `vor über ${Math.floor(j.age)} Stunden` : 'unbekannt'}, sonst ${j.every}. ${j.until || 'Die Seite zeigt so lange den letzten Stand.'}`, todo: j.todo,
   }));
 
-  // ESPN-Anmeldung: nur prüfen, wenn bei Foodball etwas hängt oder sie zuletzt abgelaufen war
-  const bwpTrouble = problems.some(p => ['bwp-live', 'bwp-sync', 'bwp-archive'].includes(p.job));
+  // Eine Ursache, eine Meldung: Fehlt der Lauf selbst, ist alles, was er liefern sollte, nur eine Folge davon
+  problems = problems.filter(p => /^(lauf|datei)-/.test(p.key) || !jobs[p.job] || jobs[p.job].state === 'ok');
+
+  // ESPN-Anmeldung (Foodball und Banana Boat Crew sind privat): nur prüfen, wenn dort etwas hängt oder sie zuletzt abgelaufen war
+  const PRIVATE = ['bwp-live', 'bwp-sync', 'bwp-archive', 'bbc-sync'], bwpTrouble = problems.some(p => PRIVATE.includes(p.job));
   const login = bwpTrouble || before['espn-login'] ? await espnLogin() : true;
   if (login === false) {
     // eine Ursache, eine Meldung: die Folgefehler fallen weg
-    problems = problems.filter(p => !['bwp-live', 'bwp-sync', 'bwp-archive'].includes(p.job));
-    problems.unshift({ key: 'espn-login', job: null, leagues: ['bwp'], grace: 0, title: 'ESPN-Anmeldung abgelaufen', text: 'ESPN lehnt die hinterlegte Anmeldung ab. Foodball bekommt deshalb keine neuen Kader, Trades, Ergebnisse und Statistiken, auch Status Report und Banana Boat Crew sind betroffen. DOPE und Taco Tuesday laufen weiter.' });
+    problems = problems.filter(p => !PRIVATE.includes(p.job));
+    problems.unshift({ key: 'espn-login', job: null, leagues: ['bwp', 'bbc'], grace: 0, title: 'ESPN-Anmeldung abgelaufen', text: 'ESPN lehnt die hinterlegte Anmeldung ab. Foodball und Banana Boat Crew bekommen deshalb keine neuen Kader, Ergebnisse und Statistiken, auch der Status Report ist betroffen. Alle anderen Ligen laufen weiter.' });
   }
 
   // Neustarts

@@ -165,6 +165,10 @@ jobs:
           if bh 09 21; then go bwp-sync.yml; go nfl-sync.yml; fi
           if bh 10; then go nfl-college-scouting.yml; fi
           if bh 12; then go nba-rosters.yml; fi
+          # US-Manager: basketball.de rechnet um 12 Uhr ab, sonntags um 22 Uhr kommen neue Gehälter und Trades.
+          # Der Lauf wartet selbst bis 12:35 bzw. 22:20 Uhr. Bis 23.12.2026 lief er nur nach GitHubs Zeitplan,
+          # Stunden zu spät und oft vor 12 Uhr, dann fehlte der Tag im Verlauf ganz (23.11. bis 14.12.: acht Tage)
+          if bh 12 || { [ "$BD" = 7 ] && bh 22; }; then go usm-sync.yml -f takt=true; fi
           if bh 14 20; then go nba-openrapm.yml; fi
           # wöchentlich (Berlin)
           if [ "$BD" = 1 ] && bh 11; then go tthq-hashtag.yml; fi

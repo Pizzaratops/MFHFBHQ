@@ -2,14 +2,14 @@
 // ============================================================
 //  US-Manager (basketball.de) — tägliche Übersicht
 // ============================================================
-//  Läuft per GitHub Action (usm-sync.yml) täglich 12:30 Berlin, also kurz
+//  Läuft per GitHub Action (usm-sync.yml) täglich 12:35 Berlin, also kurz
 //  nach dem offiziellen FP-Update von basketball.de (12:00). Loggt mit den
 //  Repo-Secrets USM_USER / USM_PASS ein (legt Beyaz selbst an) und liest:
 //
 //    /app/usmanager/team         eigener Kader (Gehalt, Spiele, FP LS, FP G, FP PS),
 //                                Trades übrig, Restbudget
 //    /app/usmanager/ranking?p=N  komplette Manager-Rangliste (30 je Seite)
-//    /app/usmanager/top-spieler  So ab 22:00 (Reserve: montags, bzw. --snapshot):
+//    /app/usmanager/top-spieler  So ab 22:00 (Reserve: jeder Lauf danach, bzw. --snapshot):
 //                                Gehalts-Snapshot nach dem Sonntags-Update → usm-snapshots.js
 //
 //  Schreibt:
@@ -23,8 +23,11 @@
 //
 //  Sonntagabend (Lauf ab 22:00, auch wenn GitHub ihn erst nach Mitternacht startet): Die neuen
 //  Gehälter sind da, die FP der Seite reichen noch bis Samstag – genau der Stand, mit dem
-//  basketball.de die Gehälter gerechnet hat. Der Montagslauf holt den Snapshot nur nach, wenn
-//  der vom Sonntag fehlt (dann inkl. Sonntagsspiele; das Tool rechnet sie heraus).
+//  basketball.de die Gehälter gerechnet hat. Fehlt der vom Sonntag, holt ihn der nächste Lauf ab
+//  Montag nach (dann inkl. der Spiele seit Samstag; das Tool rechnet sie heraus).
+//
+//  Läuft das Skript vor 12:00 Berlin, steht auf der Seite noch der Stand vom Vortag. Fehlt der
+//  Vortag im Verlauf (Lauf ausgefallen oder zu spät gestartet), wird er damit nachgetragen.
 //
 //  Aufruf: node leagues/usm/scripts/sync-usm.js [--force] [--snapshot] [--dry]
 //    --force     auch vor 12:00 Berlin laufen (manueller Start)
@@ -185,7 +188,7 @@ const jsonLine = v => JSON.stringify(v);
 
 function writeLive(live, history) {
   const head = '// US-Manager (basketball.de) — tägliche Übersicht, erzeugt von leagues/usm/scripts/sync-usm.js\n'
-    + '// (GitHub Action usm-sync.yml, täglich 12:30 Berlin nach dem FP-Update von basketball.de). Nicht von Hand bearbeiten.\n';
+    + '// (GitHub Action usm-sync.yml, täglich 12:35 Berlin nach dem FP-Update von basketball.de). Nicht von Hand bearbeiten.\n';
   const src = head
     + 'const USM_LIVE = ' + JSON.stringify(live, null, 1) + ';\n'
     + 'const USM_HISTORY = [\n' + history.map(h => ' ' + jsonLine(h)).join(',\n') + '\n];\n';
@@ -226,8 +229,8 @@ function priceBefore(day) {
   const early = clock.hour < 12, now = { ...clock, date: early ? addDays(clock.date, -1) : clock.date };
   // Neue Gehälter: Sonntag ab 22:00 bis Montag 12:00
   const sundayNight = weekdayOf(now.date) === 0 && (early || clock.hour >= 22);
-  if (early && !sundayNight && !ARGS.has('--force')) {
-    console.log(`Berlin ${clock.hour} Uhr: vor dem 12:00-Update von basketball.de — übersprungen.`);
+  if (early && !sundayNight && !ARGS.has('--force') && (readConst('usm-live.js', 'USM_HISTORY') || []).some(h => h.d === now.date)) {
+    console.log(`Berlin ${clock.hour} Uhr: vor dem 12:00-Update von basketball.de, ${now.date} ist schon da — übersprungen.`);
     return;
   }
   const gameday = addDays(now.date, -1); // FP-Update 12:00 enthält die US-Spiele der Nacht
@@ -293,11 +296,12 @@ function priceBefore(day) {
   moves.forEach(m => console.log(`  Trade: ${m.out} → ${m.in}`));
   players.forEach(p => console.log(`  ${p.pos} ${p.name.padEnd(26)} LS ${String(p.last).padStart(6)}  heute ${p.today == null ? '–' : p.today}`));
 
-  // Snapshot der Gehälter: Sonntagnacht, montags nur wenn der vom Sonntag fehlt
+  // Snapshot der Gehälter: Sonntagnacht, danach nur wenn der vom Sonntag fehlt
   let snap = false;
   const snaps = readConst('usm-snapshots.js', 'USM_SNAPSHOTS') || [], lastSnap = snaps[snaps.length - 1];
-  const haveWeek = lastSnap && lastSnap.date >= sundayOf(now.date);
-  if (ARGS.has('--snapshot') || ((sundayNight || weekdayOf(now.date) === 1) && !haveWeek)) {
+  const haveWeek = lastSnap && lastSnap.date >= sundayOf(now.date), wd = weekdayOf(now.date);
+  const missed = wd > 1 && lastSnap && Date.parse(now.date) - Date.parse(lastSnap.date) < 14 * 864e5; // nach der Saison ändert sich nichts mehr
+  if (ARGS.has('--snapshot') || ((sundayNight || wd === 1 || missed) && !haveWeek)) {
     const top = await fetchTopPlayers();
     // Schutz: Sind kaum Gehälter anders als im letzten Snapshot, ist das Sonntags-Update noch nicht durch
     const old = new Map(((lastSnap && lastSnap.players) || []).map(p => [p[0] + '|' + p[1], p[3]]));

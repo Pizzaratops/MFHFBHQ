@@ -1033,8 +1033,8 @@
   MFHFB.pages.register({
     id: 'usmlive', section: 'home', label: 'Übersicht', icon: '🏠', applies: { sport: ['nba'] },
     when: l => l.key === 'usm', data: ['?usm-live', '?usm-ranking'],
-    render({ data }) {
-      const L = data.USM_LIVE, H = data.USM_HISTORY || [];
+    render(ctx) {
+      const data = ctx.data, L = data.USM_LIVE, H = data.USM_HISTORY || [];
       if (!L) {
         return head('Übersicht', 'Tabelle, Tagespunkte und Spielerpunkte – täglich um 12:35 aus basketball.de')
           + `<section class="card"><div class="usm-pad"><p>Noch keine Daten. Die Übersicht füllt sich nach dem ersten Lauf der GitHub Action <b>usm-sync.yml</b>.</p>
@@ -1077,8 +1077,8 @@
       const myDay = { ...me };
       const dayTop = (L.dayTop || []).slice(0, 10);
 
-      return head('Übersicht', `Spieltag ${fmtDate(L.gameday)} (Nacht auf ${fmtDate(L.date)}) · aktualisiert ${upd} · täglich 12:35 nach dem basketball.de-Update`)
-        + (stale ? '<div class="usm-warn">Die Daten sind älter als 36 Stunden – die GitHub Action <b>usm-sync.yml</b> ist vermutlich fehlgeschlagen.</div>' : '')
+      return head('Übersicht', `Spieltag ${fmtDate(L.gameday)} (Nacht auf ${fmtDate(L.date)}) · aktualisiert ${upd} · täglich 12:35 nach dem basketball.de-Update ${MFHFB.flow.jump(ctx)}`)
+        + (stale ? '<div class="usm-warn">Die Daten sind älter als 36 Stunden. Woran es liegt, steht unten unter „Unter der Haube“.</div>' : '')
         + stats
         + `<div class="usm-grid usm-live-grid">
           <section class="card usm-main"><div class="card-head"><h2>Spielerpunkte am Spieltag</h2><span class="muted usm-small">${L.team.name}</span></div>
@@ -1101,9 +1101,11 @@
             ${watchRows.length ? '<tr class="usm-gap"><td colspan="4">…</td></tr>' + watchRows.map(r => rankRow(r, me.team, watch)).join('') : ''}
           </tbody></table></div>
           <div class="usm-pad"><div class="usm-filters"><input type="search" class="usm-input" id="usmRkQ" placeholder="Team oder Manager in der ganzen Rangliste suchen…"></div><div id="usmRkHits"></div>
-          <p class="muted usm-small">Hervorgehoben: dein Team und Vergleichs-Teams (leagues/usm/usm-config.json). Spieltag = Punkte des letzten Spieltags, Tagesrang = Platz nach diesen Punkten unter allen Managern.</p></div></section>`;
+          <p class="muted usm-small">Hervorgehoben: dein Team und Vergleichs-Teams (leagues/usm/usm-config.json). Spieltag = Punkte des letzten Spieltags, Tagesrang = Platz nach diesen Punkten unter allen Managern.</p></div></section>`
+        + MFHFB.flow.html(ctx);
     },
     mount(root, ctx) {
+      MFHFB.flow.mount(root, ctx); // 🔧 Unter der Haube (sports/nba/flow.js)
       const R = ctx.data.USM_RANKING, L = ctx.data.USM_LIVE;
       const q = root.querySelector('#usmRkQ'); if (!q || !R || !L) return;
       const watch = new Set((L.watch || []).map(w => w.team));

@@ -177,7 +177,7 @@
   function head(ctx, icon, title, sub) {
     return `<div class="page-head"><h1 class="page-title display">${icon} ${title}</h1>${sub ? `<div class="page-sub">${sub}</div>` : ''}</div>`;
   }
-  function noData(ctx) { return ctx.ui.empty('Noch keine Liga-Daten', 'Der Liga-Sync (bbc-sync) läuft halbstündlich – gleich nochmal vorbeischauen.', '🍌'); }
+  function noData(ctx) { return ctx.ui.empty('Noch keine Liga-Daten', 'Der Liga-Sync (bbc-sync) läuft jede Stunde – gleich nochmal vorbeischauen.', '🍌'); }
 
   // ---------- Übersicht ----------
   function home(ctx) {
@@ -191,7 +191,7 @@
     const tx = (ctx.data.TRANSACTIONS || []).slice(0, 8);
     const myT = M.tById.get(my);
     const myRow = st.find(r => r.t.id === my);
-    return `${head(ctx, '🍌', e(I.name || ctx.league.name), `H2H Points · Redraft · ${M.teams.length} Teams · ${weekName(M, cur)} (${weekRange(M, cur)})`)}
+    return `${head(ctx, '🍌', e(I.name || ctx.league.name), `H2H Points · Redraft · ${M.teams.length} Teams · ${weekName(M, cur)} (${weekRange(M, cur)}) ${MFHFB.flow.jump(ctx)}`)}
       ${myT && myRow ? `<div class="pt-mine" style="${N().tcStyle(myT)}"><div><div class="pt-mine-name">${e(myT.name)}</div><div class="muted small">${e(myT.owner || '')}</div></div>
         <div class="pt-mine-stats"><span><b>${myRow.w}-${myRow.l}${myRow.tie ? '-' + myRow.tie : ''}</b><small>Bilanz</small></span><span><b>${myRow.rank}.</b><small>Platz</small></span><span><b>${f0(myRow.pf)}</b><small>Punkte</small></span><span><b>${myRow.apPct != null ? pctTxt(myRow.apPct) : '—'}</b><small title="Siegquote, wenn du jede Woche gegen alle gespielt hättest">All-Play</small></span></div></div>` : ''}
       <h2 class="pt-h2">⚔️ ${weekName(M, cur)} live</h2><div class="pt-cards">${cards || ctx.ui.empty('Keine Matchups', '', '⚔️')}</div>
@@ -201,7 +201,7 @@
         <section><h2 class="pt-h2">🔥 Top letzte 7 Tage</h2><div class="table-wrap"><table class="table compact"><thead><tr><th>Spieler</th><th>Team</th><th class="num">FP/Sp.</th><th class="num">Sp.</th></tr></thead><tbody>
           ${P.map(s => `<tr><td class="strong">${e(s.name)} <span class="muted small">${e(s.team || '')}</span></td><td>${ownerChip(ctx, M, s.name)}</td><td class="num strong">${f1(s.l7)}</td><td class="num">${s.l7g}</td></tr>`).join('')}</tbody></table></div>
           ${tx.length ? `<h2 class="pt-h2">🔁 Letzte Transaktionen</h2>${txList(ctx, M, tx)}` : ''}</section>
-      </div>`;
+      </div>${MFHFB.flow.html(ctx)}`;
   }
   // ---------- 👑 Royal Rumble (Points): ein Team gegen die ganze Liga in einer Woche ----------
   //  Punkte je Team aus den Matchups (ESPN), Kategorien aus WEEK_STATS (gezählte Stats
@@ -564,7 +564,8 @@
     };
   }
 
-  MFHFB.pages.register({ id: 'ptshome', section: 'home', label: 'Übersicht', icon: '🏠', applies: A, data: DATA, render: home, mount: mountCommon });
+  MFHFB.pages.register({ id: 'ptshome', section: 'home', label: 'Übersicht', icon: '🏠', applies: A, data: DATA, render: home,
+    mount(root, ctx) { mountCommon(root, ctx); MFHFB.flow.mount(root, ctx); } }); // 🔧 Unter der Haube (sports/nba/flow.js)
   MFHFB.pages.register({ id: 'ptsstand', section: 'standings', label: 'Tabelle', icon: '📈', applies: A, data: DATA, render: standPage });
   MFHFB.pages.register({ id: 'ptsrolling', section: 'standings', label: 'Rolling Rankings', icon: '📊', applies: A, data: DATA, render: rollingPage, mount: rollingMount });
   MFHFB.pages.register({ id: 'ptsmatch', section: 'matchups', label: 'Matchups', icon: '⚔️', applies: A, data: DATA, render: matchups,

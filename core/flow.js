@@ -29,7 +29,7 @@
 //  Einbau: MFHFB.flow.html(ctx) in render(), MFHFB.flow.mount(root, ctx) in mount(),
 //  dazu nach Wunsch MFHFB.flow.jump(ctx) im Seitenkopf (Lämpchen, springt zum Flow-Chart).
 //  Die kleinen Flow-Charts hängt js/hub.js selbst an (MFHFB.flow.foot).
-//  Direkter Link: #/<liga>/home/haube
+//  Direkter Link: #/<liga>/home/haube (bzw. die Startseite der Liga: ptshome, usmlive)
 // ============================================================
 
 window.MFHFB = window.MFHFB || {};
@@ -42,6 +42,8 @@ MFHFB.flow = (function () {
 
   const define = (sport, fn) => { defs[sport] = fn; };
   const defOf = league => (league && defs[league.sport] ? defs[league.sport](league) : null);
+  // Startseite der Liga wie in js/hub.js: „home“ oder die erste eigene Seite (Banana Boat Crew, US-Manager)
+  const homeOf = league => (MFHFB.pages.find(league, 'home') || ((MFHFB.pages.forLeague(league)[0] || {}).pages || [])[0] || { id: 'home' }).id;
 
   function loadStatus() {
     if (!cache || Date.now() - cache.at > 5 * 60e3) cache = { at: Date.now(), p: fetch(`${STATUS}?t=${Math.floor(Date.now() / 300e3)}`).then(r => (r.ok ? r.json() : null)).catch(() => null) };
@@ -101,7 +103,7 @@ MFHFB.flow = (function () {
   function states(G, S) {
     const level = Object.fromEntries((S.problems || []).map(p => [p.key, p.level])), memo = {}, facts = n => (n.checks || []).map(c => (S.data || {})[c]).filter(Boolean), jobs = n => (n.jobs || []).map(j => (S.jobs || {})[j]).filter(Boolean);
     const own = n => {
-      const l = (n.jobs || []).map(j => { const J = (S.jobs || {})[j]; return level['espn-login'] && /^bwp-/.test(j) ? 'alarm' : J ? J.state : 'ok'; })
+      const l = (n.jobs || []).map(j => { const J = (S.jobs || {})[j]; return level['espn-login'] && /^(bwp|bbc)-/.test(j) ? 'alarm' : J ? J.state : 'ok'; })
         .concat((n.checks || []).map(c => { const D = (S.data || {})[c]; return D && !D.ok ? (level[c] === 'alarm' ? 'alarm' : 'late') : 'ok'; }));
       return l.reduce((a, b) => (RANK[b] > RANK[a] ? b : a), 'ok');
     };
@@ -274,7 +276,7 @@ MFHFB.flow = (function () {
 
   // ---------- Kleines Flow-Chart unter jeder Seite ----------
   function foot(root, ctx, page) {
-    const def = page && page.id !== 'home' ? defOf(ctx.league) : null;
+    const def = page && page.id !== homeOf(ctx.league) ? defOf(ctx.league) : null;
     if (!def || root.querySelector('.fl-src')) return;
     const e = ctx.ui.esc, G = graph(ctx.league, def, id => ctx.href(id)), me = 'p:' + page.id, n = G.by[me];
     if (!n || !n.from.length) return;
@@ -292,7 +294,7 @@ MFHFB.flow = (function () {
     });
     box.addEventListener('toggle', () => {
       if (!box.open || W) return;
-      box.querySelector('.fl-src-b').innerHTML = `${chartHtml(e, G, G.above(me))}${panelHtml}<a class="fl-open" href="${e(ctx.href('home', 'haube'))}">Ganzes Flow-Chart →</a>`;
+      box.querySelector('.fl-src-b').innerHTML = `${chartHtml(e, G, G.above(me))}${panelHtml}<a class="fl-open" href="${e(ctx.href(homeOf(ctx.league), 'haube'))}">Ganzes Flow-Chart →</a>`;
       W = wire(box, ctx, G);
       status.then(x => { if (x) W.paint(x.S, x.ST); });
     });

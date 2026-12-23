@@ -230,7 +230,7 @@
     root.querySelectorAll('[data-bestown]').forEach(b => b.addEventListener('click', () => save({ bestOwn: b.dataset.bestown })));
     N().bindModeControl(root, ctx.refresh);
     if (MFHFB.ui.mountCountdowns) MFHFB.ui.mountCountdowns(root);
-    MFHFB.flow.mount(root, ctx); // 🔧 Unter der Haube (Ligen mit Flow-Chart: sports/nba/flow.js)
+    MFHFB.flow.mount(root, ctx); // 🔧 Unter der Haube (Inhalt: sports/nba/flow.js)
   }
 
   MFHFB.pages.register({

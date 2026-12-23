@@ -2,9 +2,12 @@ name: US-Manager Sync (basketball.de)
 
 # Tägliche Übersicht für den basketball.de US-Manager (Kenora Hoops):
 # Kader mit Spielerpunkten, komplette Manager-Rangliste, Tagesrang, Verlauf.
-# basketball.de aktualisiert die Fantasy-Punkte täglich um 12:00 → Lauf um
-# 12:35 Berlin. Beide Crons stehen für Sommer-/Winterzeit im Plan; das Skript
-# überspringt Läufe vor 12:00 Berlin selbst (manuell: immer).
+# basketball.de aktualisiert die Fantasy-Punkte täglich um 12:00 → Lauf um 12:35 Berlin.
+#
+# Start seit 23.12.2026: Taktgeber (nba-sync.yml, Job „fanout“) um 12 Uhr, sonntags auch um
+# 22 Uhr. Der Lauf wartet dann bis 12:35 bzw. 22:20 Uhr. Bleibt er aus, startet ihn der Wächter.
+# GitHubs eigener Zeitplan unten ist nur noch der Rückfall, er kommt 3–12 Stunden zu spät.
+# Läufe vor 12:00 Berlin holen den Vortag nach, falls er fehlt, sonst tun sie nichts.
 # Sonntags ab 22:00 zusätzlich Gehalts-Snapshot (Reserve: montags) → usm-snapshots.js,
 # montags „Perfekter Verlauf“ (leagues/usm/scripts/build-hindsight.js → usm-hindsight.js).
 #
@@ -27,6 +30,10 @@ on:
         description: 'Gehalts-Snapshot erzwingen'
         type: boolean
         default: false
+      takt:
+        description: 'Vom Taktgeber gestartet: wartet auf das Update von basketball.de (für Handstarts aus lassen)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,12 +41,23 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 55
     concurrency:
       group: usm-data
       cancel-in-progress: false
     steps:
+      - name: Auf das Update von basketball.de warten (12:35 bzw. sonntags 22:20 Uhr)
+        if: ${{ inputs.takt }}
+        env:
+          TZ: Europe/Berlin
+        run: |
+          ziel=12:35; if [ "$(date +%H)" -ge 20 ]; then ziel=22:20; fi
+          rest=$(( $(date -d "$ziel" +%s) - $(date +%s) ))
+          if [ "$rest" -gt 0 ] && [ "$rest" -le 2400 ]; then echo "Warte bis $ziel Uhr."; sleep "$rest"; else echo "Kein Warten nötig."; fi
+
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }} # Stand nach dem Warten
 
       - uses: actions/setup-node@v4
         with:
@@ -51,13 +69,13 @@ jobs:
           USM_PASS: ${{ secrets.USM_PASS }}
         run: |
           ARGS=""
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then ARGS="--force"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.takt }}" != "true" ]; then ARGS="--force"; fi
           if [ "${{ inputs.snapshot }}" = "true" ]; then ARGS="$ARGS --snapshot"; fi
           node leagues/usm/scripts/sync-usm.js $ARGS
 
       - name: Perfekter Verlauf (montags oder manuell)
         run: |
-          if [ "$(TZ=Europe/Berlin date +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$(TZ=Europe/Berlin date +%u)" = "1" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.takt }}" != "true" ]; }; then
             node leagues/usm/scripts/build-hindsight.js || echo "Perfekter Verlauf fehlgeschlagen (nicht kritisch)"
           fi
 
