@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T19:15:28.875Z",
+  "updated": "2026-12-23T19:33:11.071Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -76,6 +76,7 @@ const NBA_INJURIES = {
     "Keaton Wagler": ["LAC","Out","OUT","2026-12-26","Groin",0,"2026-12-23"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-27","Ankle",0,"2026-12-23"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
+    "Kelly Oubre Jr.": ["IND","Day-To-Day","GTD","2026-12-23","Illness",0,"2026-12-23"],
     "Koa Peat": ["PHX","Out","OUT","2026-12-26","Ankle",0,"2026-12-23"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-29","Hamstring",0,"2026-12-20"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
@@ -122,7 +123,7 @@ const NBA_INJURIES = {
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-25","Thumb",0,"2026-12-23"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2026-12-26","Hip",0,"2026-12-02"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
-    "Tyler Herro": ["MIL","Out","OUT","2026-12-27","Back",0,"2026-12-22"],
+    "Tyler Herro": ["MIL","Out","OUT","2026-12-27","Back",0,"2026-12-23"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Zion Williamson": ["NO","Out","OUT","2026-12-26","Personal",0,"2026-12-23"]
