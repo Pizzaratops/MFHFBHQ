@@ -3655,9 +3655,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910169",
-      line: "Toronto Raptors @ Washington Wizards (7:23 - 1st)",
+      line: "Toronto Raptors @ Washington Wizards (1.7 - 1st)",
       completed: false,
-      statusText: "7:23 - 1st",
+      statusText: "1.7 - 1st",
       away: {
         abbr: "TOR", name: "Toronto Raptors", score: null,
         players: [
