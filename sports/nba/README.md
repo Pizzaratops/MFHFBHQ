@@ -161,8 +161,8 @@ pro Saison** (Wunsch Beyaz): Beginn, Mitte und Ende der Regular Season, montags 
 
 - `leagues/tthq/scripts/dynasty-ranks.js` läuft im TTHQ-Sync jede Stunde mit. Kein Termin → nur NBA-Teams
   (aus `nba-rosters.js`) und neue Spieler hinten. Termin → Hashtag frisch holen, mischen, Punkt im Verlauf.
-  Verpasst → bis zu 21 Tage lang jede Stunde ein neuer Versuch. Von Hand: `dynasty-ranks.js start|mitte|ende`,
-  mit `--probe` ohne zu schreiben.
+  Verpasst → bis zu 21 Tage lang jede Stunde ein neuer Versuch. Von Hand: Actions → „TTHQ Sync“ → Run workflow →
+  `dynasty` = start, mitte oder ende (bis 60 Tage um den Termin), `probe` rechnet nur und zeigt die Sprünge im Log.
 - **Vor dem Mischen kommen alle Listen auf denselben Tag**: Wer seit dem Stand einer Liste besser oder schlechter
   spielt als erwartet, rückt darin um die Live-Form weiter. **Danach zählt die Live-Form ab dem Tag des Mischens**,
   sonst stünde sie doppelt in Rang und Trade-Wert. Gemessen an Hashtags Listen vom 27.10., 7.11. und 1.12.:

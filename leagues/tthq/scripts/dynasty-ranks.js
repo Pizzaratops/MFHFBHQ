@@ -29,7 +29,8 @@
 //  Usage (im TTHQ-Sync ohne Argument):
 //    node leagues/tthq/scripts/dynasty-ranks.js                    Teams + mischen, wenn fällig
 //    node leagues/tthq/scripts/dynasty-ranks.js start|mitte|ende   sofort (bis 60 Tage um den Termin)
-//    --probe = nur rechnen und die größten Sprünge zeigen, nichts schreiben
+//    --probe = nur rechnen und die größten Sprünge zeigen, nichts schreiben (allein: nächstgelegener Termin)
+//  Auf GitHub: Actions → „TTHQ Sync“ → Run workflow → dynasty = probe, start, mitte oder ende.
 // ============================================================
 
 const fs = require('fs');
@@ -66,7 +67,8 @@ const teamOf = (key, old) => (!teamsOk ? old : roster.has(key) ? roster.get(key)
 
 // ---------- Ist ein Termin fällig? ----------
 let target = null, why = '';
-if (mode === 'auto') {
+if (mode === 'auto' && probe) target = cal.slice().sort((a, b) => Math.abs(now - a.at) - Math.abs(now - b.at))[0];
+else if (mode === 'auto') {
   target = due;
   if (target && isDone(target)) {
     const fresh = Object.keys(state.lists).filter(id => state.lists[id].date !== state.mix.used[id]);
@@ -80,15 +82,17 @@ if (mode === 'auto') {
 
 const waited = target ? now - target.at : 0;
 const wait = msg => { console.log(`${D.label(target)} ist fällig, ${msg} Nächster Versuch in einer Stunde.`); target = null; };
-if (target && mode === 'auto' && target.phase !== 'start') {
+if (target && mode === 'auto' && !probe && target.phase !== 'start') {
   const last = F.gameDays().pop() || '';
   if (last < iso(target.at - 3 * DAY) && waited < 5 * DAY) wait(`die Spiele reichen aber erst bis ${last || '?'}.`);
 }
+const saved = probe ? fs.readFileSync(D.FILE.hashtag, 'utf8') : null;
 if (target && !process.env.DYN_OFFLINE) {
   const r = spawnSync(process.execPath, [path.join(__dirname, 'sync-hashtag.js')], { stdio: 'inherit', timeout: 120000 });
   if (r.status !== 0 && mode === 'auto' && waited < 3 * DAY) wait('Hashtag Basketball antwortet aber nicht.');
 }
 if (!target) refreshTeams(); else mix(target);
+if (saved != null) fs.writeFileSync(D.FILE.hashtag, saved, 'utf8');
 
 // ---------- Kein Termin: nur Teams ----------
 function refreshTeams() {

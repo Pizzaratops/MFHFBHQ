@@ -22,7 +22,13 @@ name: TTHQ Sync (Taco Tuesday)
 
 on:
   workflow_call: {}
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      dynasty:
+        description: 'Dynasty-Ränge (auto = nur zu den drei Terminen, probe = nur rechnen und im Log zeigen)'
+        type: choice
+        options: [auto, probe, start, mitte, ende]
+        default: auto
 
 permissions:
   contents: write
@@ -88,7 +94,10 @@ jobs:
       - name: Dynasty-Ränge (NBA-Teams, Mischen zu den drei Terminen)
         id: dynranks
         continue-on-error: true
-        run: node scripts/dynasty-ranks.js
+        env:
+          MODE: ${{ inputs.dynasty || 'auto' }}
+        run: |
+          if [ "$MODE" = probe ]; then node scripts/dynasty-ranks.js --probe; else node scripts/dynasty-ranks.js "$MODE"; fi
 
       - name: Best Available Board
         id: bestavail
