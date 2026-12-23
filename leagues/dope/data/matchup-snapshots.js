@@ -1,21 +1,15 @@
 // ============================================================
 //  MATCHUP_SNAPSHOTS — serverseitig gesicherte Vorab-Projektionen
 // ============================================================
-//  AUTO-GENERIERT von scripts/snapshot-projections.js über die GitHub
-//  Action ".github/workflows/snapshot-projections.yml". Nicht von Hand
-//  editieren — läuft automatisch einmal pro Woche (Mittwoch) und
-//  schreibt NUR neue, noch nicht gespielte Wochen dazu. Einmal gesetzte
-//  Einträge werden nie überschrieben, damit sie eine echte "vorher"-
-//  Momentaufnahme bleiben.
-//  Zuletzt synchronisiert: 2026-12-16T19:17:19.540Z
+//  AUTO-GENERIERT von sports/nfl/scripts/snapshot-matchups.js (läuft in jedem
+//  2-Stunden-Lauf mit, schreibt nur Mittwoch 10 Uhr bis Kickoff). Nicht von
+//  Hand editieren, vorhandene Einträge werden nie überschrieben.
+//  Zuletzt geändert: 2026-12-23T09:01:26.115Z
 //
-//  Struktur: MATCHUP_SNAPSHOTS[season][week][teamId] = {
+//  MATCHUP_SNAPSHOTS[season][week][teamId] = {
 //    capturedAt, lineup, mode, teamMean, starters: [{slot,name,pos,mean}]
 //  }
-//
-//  Fallback: bevor der erste Lauf passiert ist (oder für Wochen, die er
-//  noch nicht erreicht hat), nutzt die Seite ergänzend lokale Snapshots
-//  aus dem Browser-localStorage (siehe js/app.js, loadMatchupSnapshot).
+//  Ergänzend nutzt die Seite lokale Snapshots aus dem Browser (localStorage).
 // ============================================================
 
 const MATCHUP_SNAPSHOTS = {
@@ -11434,6 +11428,1044 @@ const MATCHUP_SNAPSHOTS = {
       "name": "Vikings D/ST",
       "pos": "D/ST",
       "mean": 9.9
+     }
+    ]
+   }
+  },
+  "16": {
+   "milchreis": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 151.6,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Caleb Williams",
+      "pos": "QB",
+      "mean": 19.5
+     },
+     {
+      "slot": "RB",
+      "name": "Blake Corum",
+      "pos": "RB",
+      "mean": 14.8
+     },
+     {
+      "slot": "RB",
+      "name": "Sean Tucker",
+      "pos": "RB",
+      "mean": 11
+     },
+     {
+      "slot": "WR",
+      "name": "Jaxon Smith-Njigba",
+      "pos": "WR",
+      "mean": 21.8
+     },
+     {
+      "slot": "WR",
+      "name": "Chris Olave",
+      "pos": "WR",
+      "mean": 15.1
+     },
+     {
+      "slot": "WR",
+      "name": "Luther Burden III",
+      "pos": "WR",
+      "mean": 13.6
+     },
+     {
+      "slot": "TE",
+      "name": "Brock Bowers",
+      "pos": "TE",
+      "mean": 17.2
+     },
+     {
+      "slot": "FLEX",
+      "name": "Rome Odunze",
+      "pos": "WR",
+      "mean": 13.5
+     },
+     {
+      "slot": "FLEX",
+      "name": "Cam Skattebo",
+      "pos": "RB",
+      "mean": 10.5
+     },
+     {
+      "slot": "K",
+      "name": "Tyler Bass",
+      "pos": "K",
+      "mean": 8.3
+     },
+     {
+      "slot": "DST",
+      "name": "Broncos D/ST",
+      "pos": "D/ST",
+      "mean": 6.4
+     }
+    ]
+   },
+   "r4xon": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 139.2,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Brock Purdy",
+      "pos": "QB",
+      "mean": 19.9
+     },
+     {
+      "slot": "RB",
+      "name": "Chuba Hubbard",
+      "pos": "RB",
+      "mean": 19.3
+     },
+     {
+      "slot": "RB",
+      "name": "Ashton Jeanty",
+      "pos": "RB",
+      "mean": 17.1
+     },
+     {
+      "slot": "WR",
+      "name": "Parker Washington",
+      "pos": "WR",
+      "mean": 15.8
+     },
+     {
+      "slot": "WR",
+      "name": "Garrett Wilson",
+      "pos": "WR",
+      "mean": 13.4
+     },
+     {
+      "slot": "WR",
+      "name": "Stefon Diggs",
+      "pos": "WR",
+      "mean": 11.1
+     },
+     {
+      "slot": "TE",
+      "name": "Tyler Higbee",
+      "pos": "TE",
+      "mean": 5.3
+     },
+     {
+      "slot": "FLEX",
+      "name": "Jaylen Warren",
+      "pos": "RB",
+      "mean": 13.3
+     },
+     {
+      "slot": "FLEX",
+      "name": "Tyler Allgeier",
+      "pos": "RB",
+      "mean": 9.4
+     },
+     {
+      "slot": "K",
+      "name": "Trey Smack",
+      "pos": "K",
+      "mean": 6.9
+     },
+     {
+      "slot": "DST",
+      "name": "Buccaneers D/ST",
+      "pos": "D/ST",
+      "mean": 7.7
+     }
+    ]
+   },
+   "dickvanhurik": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 153.8,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Kirk Cousins",
+      "pos": "QB",
+      "mean": 15.9
+     },
+     {
+      "slot": "RB",
+      "name": "Kenneth Walker III",
+      "pos": "RB",
+      "mean": 19.8
+     },
+     {
+      "slot": "RB",
+      "name": "Tony Pollard",
+      "pos": "RB",
+      "mean": 19.1
+     },
+     {
+      "slot": "WR",
+      "name": "CeeDee Lamb",
+      "pos": "WR",
+      "mean": 19.7
+     },
+     {
+      "slot": "WR",
+      "name": "Ja'Marr Chase",
+      "pos": "WR",
+      "mean": 19.6
+     },
+     {
+      "slot": "WR",
+      "name": "DJ Moore",
+      "pos": "WR",
+      "mean": 13.2
+     },
+     {
+      "slot": "TE",
+      "name": "Harold Fannin Jr.",
+      "pos": "TE",
+      "mean": 11.8
+     },
+     {
+      "slot": "FLEX",
+      "name": "Rico Dowdle",
+      "pos": "RB",
+      "mean": 9.7
+     },
+     {
+      "slot": "FLEX",
+      "name": "Emanuel Wilson",
+      "pos": "RB",
+      "mean": 7.4
+     },
+     {
+      "slot": "K",
+      "name": "Will Reichard",
+      "pos": "K",
+      "mean": 9.5
+     },
+     {
+      "slot": "DST",
+      "name": "Seahawks D/ST",
+      "pos": "D/ST",
+      "mean": 8.1
+     }
+    ]
+   },
+   "giantmarv": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 143.3,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "C.J. Stroud",
+      "pos": "QB",
+      "mean": 17.7
+     },
+     {
+      "slot": "RB",
+      "name": "James Cook III",
+      "pos": "RB",
+      "mean": 16.8
+     },
+     {
+      "slot": "RB",
+      "name": "Rhamondre Stevenson",
+      "pos": "RB",
+      "mean": 15.1
+     },
+     {
+      "slot": "WR",
+      "name": "DeVonta Smith",
+      "pos": "WR",
+      "mean": 14.7
+     },
+     {
+      "slot": "WR",
+      "name": "George Pickens",
+      "pos": "WR",
+      "mean": 14.7
+     },
+     {
+      "slot": "WR",
+      "name": "Khalil Shakir",
+      "pos": "WR",
+      "mean": 11.3
+     },
+     {
+      "slot": "TE",
+      "name": "George Kittle",
+      "pos": "TE",
+      "mean": 12.8
+     },
+     {
+      "slot": "FLEX",
+      "name": "Jonah Coleman",
+      "pos": "RB",
+      "mean": 14.3
+     },
+     {
+      "slot": "FLEX",
+      "name": "Travis Kelce",
+      "pos": "TE",
+      "mean": 12
+     },
+     {
+      "slot": "K",
+      "name": "Jason Sanders",
+      "pos": "K",
+      "mean": 7.3
+     },
+     {
+      "slot": "DST",
+      "name": "Steelers D/ST",
+      "pos": "D/ST",
+      "mean": 6.8
+     }
+    ]
+   },
+   "dseinn": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 154.1,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Jordan Love",
+      "pos": "QB",
+      "mean": 19.2
+     },
+     {
+      "slot": "RB",
+      "name": "Jahmyr Gibbs",
+      "pos": "RB",
+      "mean": 26.6
+     },
+     {
+      "slot": "RB",
+      "name": "Bijan Robinson",
+      "pos": "RB",
+      "mean": 17.7
+     },
+     {
+      "slot": "WR",
+      "name": "Nico Collins",
+      "pos": "WR",
+      "mean": 13.7
+     },
+     {
+      "slot": "WR",
+      "name": "Jalen Coker",
+      "pos": "WR",
+      "mean": 11.6
+     },
+     {
+      "slot": "WR",
+      "name": "Jaylen Waddle",
+      "pos": "WR",
+      "mean": 10.1
+     },
+     {
+      "slot": "TE",
+      "name": "Isaiah Likely",
+      "pos": "TE",
+      "mean": 13.7
+     },
+     {
+      "slot": "FLEX",
+      "name": "D'Andre Swift",
+      "pos": "RB",
+      "mean": 14.7
+     },
+     {
+      "slot": "FLEX",
+      "name": "RJ Harvey",
+      "pos": "RB",
+      "mean": 10.8
+     },
+     {
+      "slot": "K",
+      "name": "Evan McPherson",
+      "pos": "K",
+      "mean": 9.8
+     },
+     {
+      "slot": "DST",
+      "name": "Chiefs D/ST",
+      "pos": "D/ST",
+      "mean": 6.3
+     }
+    ]
+   },
+   "unicornsruegen": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 112.3,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Joe Burrow",
+      "pos": "QB",
+      "mean": 21.5
+     },
+     {
+      "slot": "RB",
+      "name": "Jacory Croskey-Merritt",
+      "pos": "RB",
+      "mean": 9.5
+     },
+     {
+      "slot": "RB",
+      "name": "Justice Hill",
+      "pos": "RB",
+      "mean": 9.5
+     },
+     {
+      "slot": "WR",
+      "name": "Tre Tucker",
+      "pos": "WR",
+      "mean": 9.6
+     },
+     {
+      "slot": "WR",
+      "name": "Carnell Tate",
+      "pos": "WR",
+      "mean": 9
+     },
+     {
+      "slot": "WR",
+      "name": "Ted Hurst III",
+      "pos": "WR",
+      "mean": 8.6
+     },
+     {
+      "slot": "TE",
+      "name": "T.J. Hockenson",
+      "pos": "TE",
+      "mean": 11.5
+     },
+     {
+      "slot": "FLEX",
+      "name": "Woody Marks",
+      "pos": "RB",
+      "mean": 9.4
+     },
+     {
+      "slot": "FLEX",
+      "name": "Brenton Strange",
+      "pos": "TE",
+      "mean": 8.8
+     },
+     {
+      "slot": "K",
+      "name": "Spencer Shrader",
+      "pos": "K",
+      "mean": 9.1
+     },
+     {
+      "slot": "DST",
+      "name": "Commanders D/ST",
+      "pos": "D/ST",
+      "mean": 5.8
+     }
+    ]
+   },
+   "bomba12": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 136.9,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Sam Darnold",
+      "pos": "QB",
+      "mean": 14.8
+     },
+     {
+      "slot": "RB",
+      "name": "Javonte Williams",
+      "pos": "RB",
+      "mean": 15.7
+     },
+     {
+      "slot": "RB",
+      "name": "Jawhar Jordan",
+      "pos": "RB",
+      "mean": 8
+     },
+     {
+      "slot": "WR",
+      "name": "Amon-Ra St. Brown",
+      "pos": "WR",
+      "mean": 18.8
+     },
+     {
+      "slot": "WR",
+      "name": "Christian Watson",
+      "pos": "WR",
+      "mean": 16.5
+     },
+     {
+      "slot": "WR",
+      "name": "Tee Higgins",
+      "pos": "WR",
+      "mean": 15.5
+     },
+     {
+      "slot": "TE",
+      "name": "Pat Freiermuth",
+      "pos": "TE",
+      "mean": 7.9
+     },
+     {
+      "slot": "FLEX",
+      "name": "Tetairoa McMillan",
+      "pos": "WR",
+      "mean": 14.8
+     },
+     {
+      "slot": "FLEX",
+      "name": "KC Concepcion",
+      "pos": "WR",
+      "mean": 11.4
+     },
+     {
+      "slot": "K",
+      "name": "Brandon Aubrey",
+      "pos": "K",
+      "mean": 9.2
+     },
+     {
+      "slot": "DST",
+      "name": "Giants D/ST",
+      "pos": "D/ST",
+      "mean": 4.4
+     }
+    ]
+   },
+   "danfre": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 114.8,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Cam Ward",
+      "pos": "QB",
+      "mean": 19.1
+     },
+     {
+      "slot": "RB",
+      "name": "Christian McCaffrey",
+      "pos": "RB",
+      "mean": 19.5
+     },
+     {
+      "slot": "RB",
+      "name": "Jonathan Taylor",
+      "pos": "RB",
+      "mean": 17
+     },
+     {
+      "slot": "WR",
+      "name": "Jakobi Meyers",
+      "pos": "WR",
+      "mean": 10.3
+     },
+     {
+      "slot": "WR",
+      "name": "Harrison Wallace III",
+      "pos": "WR",
+      "mean": 10.2
+     },
+     {
+      "slot": "WR",
+      "name": "Reggie Virgil",
+      "pos": "WR",
+      "mean": 8
+     },
+     {
+      "slot": "TE",
+      "name": "Sam LaPorta",
+      "pos": "TE",
+      "mean": 10.5
+     },
+     {
+      "slot": "FLEX",
+      "name": "Chase Brown",
+      "pos": "RB",
+      "mean": 8.7
+     },
+     {
+      "slot": "FLEX",
+      "name": "Raheim Sanders",
+      "pos": "RB",
+      "mean": 4.2
+     },
+     {
+      "slot": "K",
+      "name": "Drew Stevens",
+      "pos": "K",
+      "mean": 0
+     },
+     {
+      "slot": "DST",
+      "name": "Jets D/ST",
+      "pos": "D/ST",
+      "mean": 7.4
+     }
+    ]
+   },
+   "lovethecheesehead": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 108.1,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Justin Herbert",
+      "pos": "QB",
+      "mean": 17.8
+     },
+     {
+      "slot": "RB",
+      "name": "Braelon Allen",
+      "pos": "RB",
+      "mean": 10.9
+     },
+     {
+      "slot": "RB",
+      "name": "Audric Estime",
+      "pos": "RB",
+      "mean": 6.8
+     },
+     {
+      "slot": "WR",
+      "name": "Matthew Golden",
+      "pos": "WR",
+      "mean": 16.8
+     },
+     {
+      "slot": "WR",
+      "name": "Denzel Boston",
+      "pos": "WR",
+      "mean": 10.7
+     },
+     {
+      "slot": "WR",
+      "name": "Caleb Douglas",
+      "pos": "WR",
+      "mean": 10.6
+     },
+     {
+      "slot": "TE",
+      "name": "Eli Raridon",
+      "pos": "TE",
+      "mean": 6.2
+     },
+     {
+      "slot": "FLEX",
+      "name": "Marvin Harrison Jr.",
+      "pos": "WR",
+      "mean": 7.9
+     },
+     {
+      "slot": "FLEX",
+      "name": "Mike Washington Jr.",
+      "pos": "RB",
+      "mean": 6.6
+     },
+     {
+      "slot": "K",
+      "name": "Cameron Dicker",
+      "pos": "K",
+      "mean": 7.5
+     },
+     {
+      "slot": "DST",
+      "name": "Packers D/ST",
+      "pos": "D/ST",
+      "mean": 6.2
+     }
+    ]
+   },
+   "americagrizlies": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 132.3,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Josh Allen",
+      "pos": "QB",
+      "mean": 22.6
+     },
+     {
+      "slot": "RB",
+      "name": "Zach Charbonnet",
+      "pos": "RB",
+      "mean": 13.4
+     },
+     {
+      "slot": "RB",
+      "name": "Samaje Perine",
+      "pos": "RB",
+      "mean": 11.3
+     },
+     {
+      "slot": "WR",
+      "name": "Justin Jefferson",
+      "pos": "WR",
+      "mean": 18.4
+     },
+     {
+      "slot": "WR",
+      "name": "Mike Evans",
+      "pos": "WR",
+      "mean": 13.4
+     },
+     {
+      "slot": "WR",
+      "name": "Jordyn Tyson",
+      "pos": "WR",
+      "mean": 8.2
+     },
+     {
+      "slot": "TE",
+      "name": "Hunter Henry",
+      "pos": "TE",
+      "mean": 8.4
+     },
+     {
+      "slot": "FLEX",
+      "name": "Saquon Barkley",
+      "pos": "RB",
+      "mean": 10.5
+     },
+     {
+      "slot": "FLEX",
+      "name": "DeMario Douglas",
+      "pos": "WR",
+      "mean": 7.7
+     },
+     {
+      "slot": "K",
+      "name": "Cam Little",
+      "pos": "K",
+      "mean": 10
+     },
+     {
+      "slot": "DST",
+      "name": "Vikings D/ST",
+      "pos": "D/ST",
+      "mean": 8.5
+     }
+    ]
+   },
+   "svennyg": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 99.1,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Dak Prescott",
+      "pos": "QB",
+      "mean": 19.2
+     },
+     {
+      "slot": "RB",
+      "name": "Omarion Hampton",
+      "pos": "RB",
+      "mean": 13.2
+     },
+     {
+      "slot": "RB",
+      "name": "Josh Williams",
+      "pos": "RB",
+      "mean": 5.1
+     },
+     {
+      "slot": "WR",
+      "name": "Josh Downs",
+      "pos": "WR",
+      "mean": 9.1
+     },
+     {
+      "slot": "WR",
+      "name": "Mack Hollins",
+      "pos": "WR",
+      "mean": 8.4
+     },
+     {
+      "slot": "WR",
+      "name": "Devaughn Vele",
+      "pos": "WR",
+      "mean": 8
+     },
+     {
+      "slot": "TE",
+      "name": "Gunnar Helm",
+      "pos": "TE",
+      "mean": 8.3
+     },
+     {
+      "slot": "FLEX",
+      "name": "Cade Otton",
+      "pos": "TE",
+      "mean": 7.5
+     },
+     {
+      "slot": "FLEX",
+      "name": "Xavier Worthy",
+      "pos": "WR",
+      "mean": 5.7
+     },
+     {
+      "slot": "K",
+      "name": "Jason Myers",
+      "pos": "K",
+      "mean": 8.1
+     },
+     {
+      "slot": "DST",
+      "name": "Jaguars D/ST",
+      "pos": "D/ST",
+      "mean": 6.6
+     }
+    ]
+   },
+   "jiggydee2312": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 83.1,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Fernando Mendoza",
+      "pos": "QB",
+      "mean": 19.1
+     },
+     {
+      "slot": "RB",
+      "name": "Chris Rodriguez Jr.",
+      "pos": "RB",
+      "mean": 2.9
+     },
+     {
+      "slot": "RB",
+      "name": "Salvon Ahmed",
+      "pos": "RB",
+      "mean": 1.2
+     },
+     {
+      "slot": "WR",
+      "name": "Jameson Williams",
+      "pos": "WR",
+      "mean": 13.7
+     },
+     {
+      "slot": "WR",
+      "name": "Cooper Kupp",
+      "pos": "WR",
+      "mean": 6.7
+     },
+     {
+      "slot": "WR",
+      "name": "Anthony Gould",
+      "pos": "WR",
+      "mean": 6.5
+     },
+     {
+      "slot": "TE",
+      "name": "Chig Okonkwo",
+      "pos": "TE",
+      "mean": 7.2
+     },
+     {
+      "slot": "FLEX",
+      "name": "Konata Mumpfield",
+      "pos": "WR",
+      "mean": 6.2
+     },
+     {
+      "slot": "FLEX",
+      "name": "Michael Pittman Jr.",
+      "pos": "WR",
+      "mean": 3.9
+     },
+     {
+      "slot": "K",
+      "name": "Jake Bates",
+      "pos": "K",
+      "mean": 9
+     },
+     {
+      "slot": "DST",
+      "name": "Bengals D/ST",
+      "pos": "D/ST",
+      "mean": 6.7
+     }
+    ]
+   },
+   "teambeermode": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 97.3,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Malik Willis",
+      "pos": "QB",
+      "mean": 16.1
+     },
+     {
+      "slot": "RB",
+      "name": "Travis Etienne Jr.",
+      "pos": "RB",
+      "mean": 13.1
+     },
+     {
+      "slot": "RB",
+      "name": "Ty Johnson",
+      "pos": "RB",
+      "mean": 5
+     },
+     {
+      "slot": "WR",
+      "name": "Deebo Samuel Sr.",
+      "pos": "WR",
+      "mean": 10.4
+     },
+     {
+      "slot": "WR",
+      "name": "Jordan Addison",
+      "pos": "WR",
+      "mean": 10.4
+     },
+     {
+      "slot": "WR",
+      "name": "Xavier Restrepo",
+      "pos": "WR",
+      "mean": 8.8
+     },
+     {
+      "slot": "TE",
+      "name": "Tommy Tremble",
+      "pos": "TE",
+      "mean": 7.5
+     },
+     {
+      "slot": "FLEX",
+      "name": "Jahan Dotson",
+      "pos": "WR",
+      "mean": 6.9
+     },
+     {
+      "slot": "FLEX",
+      "name": "Alvin Kamara",
+      "pos": "RB",
+      "mean": 4.2
+     },
+     {
+      "slot": "K",
+      "name": "Ka'imi Fairbairn",
+      "pos": "K",
+      "mean": 8.4
+     },
+     {
+      "slot": "DST",
+      "name": "49ers D/ST",
+      "pos": "D/ST",
+      "mean": 6.5
+     }
+    ]
+   },
+   "angryducks": {
+    "capturedAt": "2026-12-23T09:01:26.115Z",
+    "lineup": "current",
+    "mode": "mix",
+    "teamMean": 129.9,
+    "starters": [
+     {
+      "slot": "QB",
+      "name": "Jared Goff",
+      "pos": "QB",
+      "mean": 18.1
+     },
+     {
+      "slot": "RB",
+      "name": "Kyle Monangai",
+      "pos": "RB",
+      "mean": 10.5
+     },
+     {
+      "slot": "RB",
+      "name": "Kaytron Allen",
+      "pos": "RB",
+      "mean": 2.8
+     },
+     {
+      "slot": "WR",
+      "name": "Malik Nabers",
+      "pos": "WR",
+      "mean": 15.3
+     },
+     {
+      "slot": "WR",
+      "name": "Zay Flowers",
+      "pos": "WR",
+      "mean": 15.1
+     },
+     {
+      "slot": "WR",
+      "name": "Drake London",
+      "pos": "WR",
+      "mean": 14.8
+     },
+     {
+      "slot": "TE",
+      "name": "Tyler Warren",
+      "pos": "TE",
+      "mean": 10.9
+     },
+     {
+      "slot": "FLEX",
+      "name": "Ladd McConkey",
+      "pos": "WR",
+      "mean": 13.6
+     },
+     {
+      "slot": "FLEX",
+      "name": "Pat Bryant",
+      "pos": "WR",
+      "mean": 12.7
+     },
+     {
+      "slot": "K",
+      "name": "Matt Gay",
+      "pos": "K",
+      "mean": 9.5
+     },
+     {
+      "slot": "DST",
+      "name": "Lions D/ST",
+      "pos": "D/ST",
+      "mean": 6.7
      }
     ]
    }
