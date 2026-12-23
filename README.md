@@ -50,7 +50,8 @@ css/hub.css           Shell (MFHFB-Navy/Orange, Barlow Condensed, Hell/Dunkel)
 css/app.css           Basis der nativen Ansicht (Layout, Navigation, Tabellen, Karten, Charts, Teilen)
 css/nfl.css, nba.css, cbb.css, usm.css  sportspezifische Styles
 automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, startet neu, meldet per Issue),
-                      aufstellung.js (Foodball + DOPE: leerer Startplatz, Bye oder Out vor dem Kickoff → Karte auf der Startseite und Mail),
+                      aufstellung.js (Foodball + DOPE: leerer Startplatz, Bye oder Out → Karte auf der Startseite),
+                      aufstellung-mail.js (dazu Do 18:30 Uhr und Di 10 Uhr eine Mail, nur wenn es etwas gibt),
                       eintragen.js (übernimmt „✍️“-Issues des Repo-Besitzers in leagues/<liga>/data/entries.js), auto-lineup.js,
                       lib/hub.js (Daten laden, Rechenlogik der Website in Node, GitHub-API, Push)
 .github/workflows/    Sync-Workflows (nfl-*, bwp-*, dope-*, nba-*, tthq-*, funkytown-*)

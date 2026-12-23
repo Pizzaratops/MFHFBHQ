@@ -60,7 +60,7 @@
 
   function route() {
     // #/commish: ✍️ Eintragen auf diesem Gerät einschalten (core/entries-form.js)
-    if (/^#\/?commish(\/|$)/.test(location.hash)) { MFHFB.entries.setOn(true); history.replaceState(null, '', MFHFB.entries.deepLink(location.hash)); }
+    if (/^#\/?commish(\/|$)/.test(location.hash)) { MFHFB.entries.setOn(true); history.replaceState(null, '', '#/'); }
     const { league, sub } = parseRoute();
     closeMenu();
     if (!league) {

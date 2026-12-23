@@ -703,8 +703,6 @@ td.rank small.up, td.rank small.down { font-size: 10px; font-weight: 800; margin
 .lc-row.soft { color: var(--muted); font-size: 13.5px; }
 .lc-btn { display: flex; gap: 6px; }
 .lc-btn .en-btn { margin: 0; white-space: nowrap; }
-.lc-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.lc-act .seg-btn { border: 1px solid var(--border); border-radius: 99px; color: var(--text); text-decoration: none; }
 .lc-log { margin-top: 14px; font-size: 14px; }
 @media (max-width: 720px) {
   .lc-card { padding: 11px 13px; }

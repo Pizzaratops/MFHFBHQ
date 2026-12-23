@@ -156,6 +156,10 @@ jobs:
           if [ "$AL" = lineup ]; then PAUSE=0 go auto-lineup.yml -f dry=false -f report=false -f waivers=false; fi
           if [ "$AL" = waivers ]; then PAUSE=0 go auto-lineup.yml -f dry=false -f report=false -f waivers=true; fi
 
+          # Aufstellungs-Mail an Beyaz (Berliner Zeit): Do 18:30 Uhr, wer hat noch Lücken (der Lauf wartet die halbe Stunde
+          # ab und holt die Kader kurz vorher frisch), Di 10 Uhr Auswertung der Woche. Nur wenn es etwas gibt.
+          if { [ "$BD" = 4 ] && bh 18; } || { [ "$BD" = 2 ] && bh 10; }; then PAUSE=0 go aufstellung-mail.yml; fi
+
           # Erst die NBA-Kette dieses Laufs pushen lassen (Sport + drei Ligen, ~80 s)
           sleep 80
 
@@ -167,9 +171,9 @@ jobs:
           go worldcup-sync.yml
           # alle zwei Stunden
           if [ $((10#$UH % 2)) -eq 0 ]; then go bwp-live.yml; go dope-sync.yml; fi
-          # Aufstellungs-Check eine Stunde vor den 19-Uhr-Spielen (Do bis So, US-Winterzeit): Die Inaktiven stehen dann fest.
-          # Im Sommer liegt 18 Uhr Berlin auf dem Zwei-Stunden-Takt, dann passt es ohnehin.
-          case "$UD" in 0|4|5|6) if uh 17; then go bwp-live.yml; go dope-sync.yml; fi ;; esac
+          # Aufstellungs-Check für die Startseite eine Stunde vor den 19-Uhr-Spielen (Fr bis So, US-Winterzeit), donnerstags
+          # übernimmt das die Aufstellungs-Mail. Im Sommer liegt 18 Uhr Berlin ohnehin auf dem Zwei-Stunden-Takt.
+          case "$UD" in 0|5|6) if uh 17; then go bwp-live.yml; go dope-sync.yml; fi ;; esac
           # täglich (Berlin)
           if bh 09 21; then go bwp-sync.yml; go nfl-sync.yml; fi
           if bh 10; then go nfl-college-scouting.yml; fi

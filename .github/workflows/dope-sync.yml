@@ -5,23 +5,17 @@ name: DOPE Sync (Sleeper)
 # Rookie Draft, Trades, Picks, Stats, Settings, Positions-Punkte) nach
 # leagues/dope/data/, danach Live-Projektionen (Sleeper + ESPN), Matchup-
 # Snapshots (nur Mi 10 Uhr bis Kickoff), Fantasy Power Score, Max PF und der
-# Aufstellungs-Check (automation/aufstellung.js, am Spieltag mit Mail).
+# Aufstellungs-Check (automation/aufstellung.js, Mail dazu: aufstellung-mail.yml).
 # Keine Secrets nötig.
 # Alle 2 Stunden (Minute 15) + manuell startbar.
 
 on:
   schedule:
     - cron: "15 */2 * * *"
-  workflow_dispatch:
-    inputs:
-      testwarnung:
-        description: 'Nur eine Beispiel-Mail des Aufstellungs-Checks schicken (erfundenes Team)'
-        type: boolean
-        default: false
+  workflow_dispatch: {}
 
 permissions:
   contents: write
-  issues: write   # Aufstellungs-Check
 
 concurrency:
   group: dope-data
@@ -66,14 +60,10 @@ jobs:
           SLEEPER_PLAYERS_CACHE_PATH: /tmp/sleeper-players-slim.json
         run: node scripts/sync-sleeper.js
 
-      # leerer Platz, Bye, Out/IR in der Startaufstellung → Karte auf der Startseite, am Spieltag Mail an Beyaz
+      # leerer Platz, Bye, Out/IR in der Startaufstellung → Karte auf der Startseite
       - name: Aufstellungs-Check
         id: lineup
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          AUFSTELLUNG_TEST: ${{ github.event.inputs.testwarnung == 'true' && '1' || '' }}
         run: node ../../automation/aufstellung.js dope
 
       - name: Live-Projektionen

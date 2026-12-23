@@ -1,0 +1,66 @@
+name: Aufstellungs-Mail (Foodball + DOPE)
+
+# Zwei Mails pro Woche an Beyaz, nur wenn es etwas gibt (automation/aufstellung-mail.js):
+#   Do 18:30 Uhr  Wer hat noch einen leeren Platz oder jemanden mit Bye oder Out aufgestellt?
+#   Di 10 Uhr     Auswertung der Woche: Wer stand beim Kickoff so da?
+#
+# Start: Taktgeber (nba-sync.yml, Job „fanout“) zur vollen Stunde. Donnerstags wartet der
+# Lauf bis 18:30 Uhr und holt um 18:20 Uhr die Kader beider Ligen noch einmal frisch.
+# Bleibt ein Start aus, holt ihn der Wächter nach (automation/waechter.js). Doppelte
+# Mails gibt es nicht, das Skript merkt sich die Woche.
+
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: 'Nur eine Beispiel-Mail schicken (Teams und Spieler erfunden)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write   # Kader vorher frisch holen
+  issues: write    # Mail
+
+concurrency:
+  group: aufstellung-mail
+  cancel-in-progress: false
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Donnerstags bis 18:30 Uhr warten
+        if: ${{ !inputs.probe }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TZ: Europe/Berlin
+        run: |
+          ziel=$(date -d '18:30' +%s)
+          rest() { echo $((ziel - $(date +%s))); }
+          if [ "$(date +%u)" != 4 ] || [ "$(rest)" -le 0 ] || [ "$(rest)" -gt 2700 ]; then echo "Kein Warten nötig."; exit 0; fi
+          if [ "$(rest)" -gt 600 ]; then sleep $(($(rest) - 600)); fi
+          for w in bwp-live dope-sync; do gh workflow run $w.yml --ref main || echo "::warning::$w ließ sich nicht starten, es gilt der letzte Stand."; done
+          if [ "$(rest)" -gt 0 ]; then sleep "$(rest)"; fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            automation
+            js
+            leagues/bwp
+            leagues/dope
+            sports/nfl
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Mail
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUFSTELLUNG_PROBE: ${{ inputs.probe && '1' || '' }}
+        run: node automation/aufstellung-mail.js

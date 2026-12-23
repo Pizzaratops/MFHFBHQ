@@ -12,8 +12,6 @@
 //
 //  Knopf auf einer Seite: MFHFB.entries.button(league, 'beitrag', 'Zahlung eintragen')
 //  (leer, wenn der Modus aus ist oder die Liga das nicht kennt).
-//  Link in einer Mail: #/commish/<liga>/<art>/<team>/<woche>/<text> schaltet den
-//  Modus ein und öffnet das Formular vorausgefüllt (deepLink, aufgerufen in js/hub.js).
 // ============================================================
 
 (function () {
@@ -44,14 +42,6 @@
     try { S.data = await MFHFB.data.load(l, FILES); } catch (x) { close(); toast('Daten konnten nicht geladen werden: ' + x.message); return; }
     if (!S) return;
     S.f = blank(); Object.assign(S.f[S.kind], fill || {}); render();
-  }
-  // „#/commish/dope/verwarnung/r4xon/16/Text“ → Zielseite und Formular
-  function deepLink(hash) {
-    const [key, kind, team, week, text] = hash.replace(/^#\/?commish\/?/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch (y) { return x; } }), l = LEAGUES.find(x => x.key === key && (x.entries || []).length);
-    if (!l) return '#/';
-    const fill = {}; if (team) fill.team = team; if (Number(week)) fill.week = Number(week); if (text) fill.text = text;
-    if (kind) setTimeout(() => open(l, kind, fill), 400); // erst die Seite, dann das Fenster darüber
-    return `#/${l.key}`;
   }
   function close() { if (!S) return; clearTimeout(S.timer); S.el.remove(); S = null; document.body.classList.remove('en-open'); }
 
@@ -220,5 +210,5 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S && S.sent && !S.sent.done) { clearTimeout(S.timer); poll(); } });
   window.addEventListener('hashchange', () => { if (S && league() !== S.l) close(); });
 
-  Object.assign(E, { isOn, setOn, button, switchHtml, deepLink, toast, open: k => open(league(), k) });
+  Object.assign(E, { isOn, setOn, button, switchHtml, open: k => open(league(), k) });
 })();

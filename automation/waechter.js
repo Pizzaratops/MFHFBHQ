@@ -41,6 +41,7 @@ const H = 3600e3, DAY = 24 * H;
 const MAX_RESTARTS = 4, RESTART_GAP = 50 * 60e3; // je Workflow in 24 Stunden · Mindestabstand
 
 // Workflow → Name, Rhythmus, ab wann (Stunden seit dem letzten Erfolg) neu gestartet bzw. gemeldet wird
+// Mit due (Wochentag 0 = So, Stunde in Berlin) zählen die Stunden ab dem letzten Termin, der ohne Erfolg blieb
 const JOBS = {
   'bwp-live': { name: 'Foodball Live', every: 'alle 2 Stunden', late: 3.5, alarm: 12, leagues: ['bwp'], what: 'Kader, Trades, Projektionen und Status Report' },
   'bwp-sync': { name: 'Foodball Sync', every: '9 und 21 Uhr', late: 14, alarm: 30, leagues: ['bwp'], what: 'Ergebnisse, Spielerstatistiken, Max PF und Fantasy Power Score' },
@@ -50,6 +51,7 @@ const JOBS = {
   'nfl-college-scouting': { name: 'College Scouting', every: 'täglich 10 Uhr', late: 28, alarm: 96, leagues: ['bwp', 'dope'], what: 'College Scouting und Konsens-Board' },
   'bwp-archive': { name: 'Foodball Archiv', every: 'mittwochs', late: 8 * 24, alarm: 15 * 24, leagues: ['bwp'], what: 'League History' },
   'dope-archive': { name: 'DOPE Archiv', every: 'mittwochs', late: 8 * 24, alarm: 15 * 24, leagues: ['dope'], what: 'League History' },
+  'aufstellung-mail': { name: 'Aufstellungs-Mail', every: 'dienstags 10 Uhr und donnerstags 18:30 Uhr', due: [[2, 10], [4, 18]], late: 1, alarm: 24, leagues: ['bwp', 'dope'], what: 'Mail bei Lücken in der Aufstellung', until: 'So lange kommt keine Mail.' },
 };
 const LEAGUES = { bwp: { name: 'Foodball', teams: 12, live: 'bwp-live', scores: 'bwp-sync' }, dope: { name: 'DOPE', teams: 14, live: 'dope-sync', scores: 'dope-sync' } };
 
@@ -83,6 +85,12 @@ function gh(url, { method = 'GET', body = null, optional = false } = {}) {
 }
 
 // ---------- 1. Läufe ----------
+// letzter Termin eines Workflows mit festen Zeiten, z. B. [[2, 10], [4, 18]] = Di 10 Uhr, Do 18 Uhr
+function lastDue(list) {
+  const berlin = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d), at = [];
+  for (let i = 0; i < 8; i++) { const day = berlin(NOW - i * DAY), wd = new Date(`${day}T12:00:00Z`).getUTCDay(); list.filter(x => x[0] === wd).forEach(x => at.push(zoned(day, `${x[1]}:00`, 'Europe/Berlin'))); }
+  return at.filter(d => d <= NOW).sort((a, b) => b - a)[0];
+}
 function readJobs() {
   const jobs = {};
   for (const [key, J] of Object.entries(JOBS)) {
@@ -92,8 +100,8 @@ function readJobs() {
     const last = runs.find(r => r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion)) || null;
     const running = runs.find(r => r.status !== 'completed' && NOW - new Date(r.created_at) < 3 * H) || null;
     const ok = good ? good.run_started_at || good.created_at : null, age = ok ? (NOW - new Date(ok)) / H : Infinity;
-    const failed = !!last && last.conclusion !== 'success';
-    jobs[key] = { ...J, ok, age, failed, running: !!running, url: failed ? last.html_url : null, state: failed || age > J.late ? (age > J.alarm ? 'alarm' : 'late') : 'ok' };
+    const failed = !!last && last.conclusion !== 'success', term = J.due ? lastDue(J.due) : null, behind = !J.due ? age : ok && new Date(ok) >= term ? 0 : (NOW - term) / H;
+    jobs[key] = { ...J, ok, age, failed, running: !!running, url: failed ? last.html_url : null, state: failed || behind > J.late ? (behind > J.alarm ? 'alarm' : 'late') : 'ok' };
   }
   return jobs;
 }
@@ -178,7 +186,7 @@ function dataChecks(cal) {
     if (!w || !inSeason) { facts[key] = { ok: true, text: 'Pause bis zum Saisonstart' }; return; }
     if (NOW < wednesday(w).getTime() + 3.5 * H) { facts[key] = { ok: true, text: `Woche ${w} ab ${fmt(wednesday(w))}` }; return; }
     const n = (A.issues || []).filter(x => x.type !== 'wackelt' && !x.ok).length;
-    check(key, A.week === w && NOW - new Date(A.checked) < 6 * H, `Woche ${w}, ${n ? `${n} offen` : 'alles komplett'}`, { job: L.live, leagues: [lg], grace: 12, title: `${L.name}: Aufstellungs-Check steht`, text: `Letzter Check ${A.checked ? fmt(A.checked) : 'unbekannt'}, Woche ${A.week || '?'} (erwartet: Woche ${w}). Vor dem Kickoff kommt so keine Warnung bei leeren Plätzen, Bye oder Out.` });
+    check(key, A.week === w && NOW - new Date(A.checked) < 6 * H, `Woche ${w}, ${n ? `${n} offen` : 'alles komplett'}`, { job: L.live, leagues: [lg], grace: 12, title: `${L.name}: Aufstellungs-Check steht`, text: `Letzter Check ${A.checked ? fmt(A.checked) : 'unbekannt'}, Woche ${A.week || '?'} (erwartet: Woche ${w}). Leere Plätze, Bye oder Out fallen so nicht auf.` });
   });
   safe('bwp-report', () => {
     const S = load('leagues/bwp/data/status-report.js', 'STATUS_REPORT_DATA') || {}, stale = (S.leagues || []).filter(l => l.stale);
@@ -287,7 +295,7 @@ const TODO = {
   Object.entries(jobs).filter(([, j]) => j.state !== 'ok').forEach(([key, j]) => problems.push({
     key: `lauf-${key}`, job: key, leagues: j.leagues, alarm: j.state === 'alarm', url: j.url, grace: Infinity,
     title: j.failed ? `${j.name} schlägt fehl` : `${j.name} ist überfällig`,
-    text: `${j.what}: letzter erfolgreicher Lauf ${j.ok ? `${fmt(j.ok)} (vor ${ago(j.ok)})` : 'unbekannt'}, sonst ${j.every}. Die Seite zeigt so lange den letzten Stand.`,
+    text: `${j.what}: letzter erfolgreicher Lauf ${j.ok ? `${fmt(j.ok)} (vor ${ago(j.ok)})` : 'unbekannt'}, sonst ${j.every}. ${j.until || 'Die Seite zeigt so lange den letzten Stand.'}`,
   }));
 
   // ESPN-Anmeldung: nur prüfen, wenn bei Foodball etwas hängt oder sie zuletzt abgelaufen war
