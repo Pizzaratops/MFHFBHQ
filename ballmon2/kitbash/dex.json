@@ -1069,27 +1069,27 @@
   "karten": [
    {
     "farbe": "#1a7ab0",
-    "ort": "Route 1 und Route 3, erst nach dem Coup",
+    "ort": "Route 1 und Route 3, erst nach dem Heist",
     "stufen": [
      [
       "Tukani",
-      "nach dem Coup"
+      "nach dem Heist"
      ],
      [
       "Tukanone",
       "Lv 34"
      ]
     ],
-    "text": "Kam in einer Kiste nach Neonis und ist nach dem Coup einfach losgeflogen. Den Arm hatte es schon vorher.",
+    "text": "Kam in einer Kiste nach Neonis und ist nach dem Heist einfach losgeflogen. Den Arm hatte es schon vorher.",
     "basis": "toucanary/raptoucan-Linie"
    },
    {
     "farbe": "#b0a020",
-    "ort": "Route 2 und Route 4, erst nach dem Coup",
+    "ort": "Route 2 und Route 4, erst nach dem Heist",
     "stufen": [
      [
       "Zitteraff",
-      "nach dem Coup"
+      "nach dem Heist"
      ],
      [
       "Voltdrill",
@@ -1235,7 +1235,7 @@
    },
    {
     "farbe": "#4a9ae0",
-    "ort": "Unter der Thorne Arena, nach dem Coup. Frag Kade",
+    "ort": "Unter der Thorne Arena, nach dem Heist. Frag Kade",
     "stufen": [
      [
       "Optimat",
@@ -1271,7 +1271,7 @@
    },
    {
     "farbe": "#c8a020",
-    "ort": "In Praetempus, nur in der Dämmerung, nach dem Coup",
+    "ort": "In Praetempus, nur in der Dämmerung, nach dem Heist",
     "stufen": [
      [
       "Penumbra",

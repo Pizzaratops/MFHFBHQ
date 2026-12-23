@@ -386,7 +386,7 @@ def t_neue_alle_vollstaendig(pw, url):
 
 
 def t_neue_fundorte(pw, url):
-    """Jede Route hat Neue im Gras. Free Agents kommen erst nach dem Coup, Legendäre nie."""
+    """Jede Route hat Neue im Gras. Free Agents kommen erst nach dem Heist, Legendäre nie."""
     da = dict(route='Purzelwurm Ferkelei Vielper', route2='Heiterling Steinhauer Vielper', route3='Koiling Piksel Schmollfisch', route4='Ziegelwicht Stibitz', route5='Kohlrabibber Graupelkatz Büffalo', route6='Steckling Türchen', route7='Kaktini Emsling Baobaby', route8='Quappling')
     for heist in (0, 1):
         for m, n in da.items():

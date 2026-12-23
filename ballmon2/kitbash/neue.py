@@ -142,7 +142,7 @@ NEU = [
     ('steckl', 'pythwire', kabel()), ('kurz', 'sockeserp', kabel()), ('ourov', 'ouroboutlet', kabel()), ('tuerch', 'woodoor', baender(NE, (19, 44, 12), (0, 63, 20))), ('tuerst', 'blasdoor', beide(lambda x, y, p: (H('#ff6ad8') if hsv(p)[2] > .7 else H('#c02a98')) if 20 < hsv(p)[0] < 60 and hsv(p)[1] > .5 else H('#30d8f0') if hsv(p)[1] > .5 and (hsv(p)[0] < 20 or hsv(p)[0] > 340) else None)),
     # Route 7
     ('kakt', 'hoodoll', baender(OL, (16, 48, 23), (0, 63, 42))), ('sagur', 'wolololl', baender(OL, (28, 45, 24), None)), ('ems', 'scarlant', None), ('ameis', 'shull', None), ('amaj', 'myrmison', None), ('baob', 'baoby', None), ('giraf', 'baobaraffe', None),
-    # Free Agents: seit dem Coup unterwegs
+    # Free Agents: seit dem Heist unterwegs
     ('tukan', 'toucanary', None), ('tukano', 'raptoucan', None), ('zitter', 'tetrchimp', None), ('volt', 'apeoro', None),
     # Vielper und was daraus wird
     ('vielp', 'vivipere', baender(RED, (24, 42, 25), (2, 60, 34))), ('staubv', 'vividactil', baender(RED, (15, 32, 43), None)), ('flutv', 'vivisource', baender(HAF, (30, 41, 34), None)), ('stahlv', 'viviteel', baender(FUR, (35, 52, 25), None)), ('frostv', 'vivitrans', baender(NL, (31, 45, 31), None)),
