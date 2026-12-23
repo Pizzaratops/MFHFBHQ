@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T16:50:09.109Z",
+  "updated": "2026-12-23T17:31:19.127Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -53,10 +53,11 @@ const NBA_INJURIES = {
     "Jalen Smith": ["CHI","Out","OUT","2026-12-26","Calf",0,"2026-12-22"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
+    "Jase Richardson": ["ORL","Out","OUT","2026-12-26","Concussion",0,"2026-12-23"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jaylen Wells": ["MEM","Day-To-Day","GTD","2026-12-23","Neck",0,"2026-12-22"],
     "Jaylin Williams": ["OKC","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
-    "Jaylon Tyson": ["CLE","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-22"],
+    "Jaylon Tyson": ["CLE","Day-To-Day","OUT","2026-12-31","Ankle",0,"2026-12-22"],
     "Jett Howard": ["DAL","Out","GTD","2026-12-23","Knee",0,"2026-12-22"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2026-12-25","Knee",0,"2026-12-16"],
@@ -84,6 +85,7 @@ const NBA_INJURIES = {
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-27","Lower Leg",0,"2026-12-22"],
     "Marcus Smart": ["HOU","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
+    "Miles Bridges": ["PHX","Day-To-Day","GTD","2026-12-23","Foot",0,"2026-12-23"],
     "Miles McBride": ["NY","Out","OUT","2026-12-25","Groin",0,"2026-12-22"],
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-25","Calf",0,"2026-12-18"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
@@ -102,7 +104,7 @@ const NBA_INJURIES = {
     "Peyton Watson": ["CLE","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-22"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","OUT","2026-12-26","Ankle",0,"2026-12-22"],
-    "Rayan Rupert": ["PHI","Day-To-Day","GTD","2026-12-23","Personal",0,"2026-12-22"],
+    "Rayan Rupert": ["PHI","Day-To-Day","GTD","2026-12-23","Personal",0,"2026-12-23"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-23","Knee",0,"2026-12-22"],
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
@@ -112,7 +114,7 @@ const NBA_INJURIES = {
     "Tari Eason": ["HOU","Day-To-Day","GTD","2026-12-23","Toe",0,"2026-12-22"],
     "Tarik Biberovic": ["DAL","Out","GTD","2026-12-23","Heel",0,"2026-12-22"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
-    "Terrence Shannon Jr.": ["MIN","Day-To-Day","GTD","2026-12-23","Wrist",0,"2026-12-22"],
+    "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-25","Wrist",0,"2026-12-23"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-28","Ankle",0,"2026-12-21"],
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-25","Thumb",0,"2026-12-23"],
