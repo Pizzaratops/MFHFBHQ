@@ -17,6 +17,7 @@
 //   9. Spieler antippen (jobs.js): Jeder Spieler hat in jedem Spielzug einen Satz zum Job und zu dem, was er gerade tut
 //  10. Kleine Bilder der Plays und Coverages (mini.js) sind vollständig
 //  11. Blick des QB (FDJOBS.eyes): Texte ohne Lücken, die Blicke folgen lückenlos aufeinander und enden beim Ziel
+//  12. Tendencies (FDMODEL.adaptD/adaptO): Wer dasselbe callt, wird laut Modell schlechter, der Konter aus dem Hinweis besser
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -128,5 +129,30 @@ plays.forEach(o => defs.forEach(d => [1, 2, 3, 4].forEach(k => {
   if (!run && !sack && (!L.length || L[L.length - 1].id !== s.target)) err(`${t}: Der Blick endet nicht beim Ziel des Wurfs`);
   if (run && !E.text) err(`${t}: Text zur Gap fehlt`);
 })));
+// 12. Tendencies: der Gegner stellt sich auf dich ein
+{
+  const WD = { box: 1, c2: 1, man: 1, blitz: 1, c3: 0.2, c4: 0.15, press: 0.15, fire: 0.1, c0: 0.05 }, WO = {}; plays.forEach(o => { WO[o] = 1; });
+  const mean = (w, f) => { const k = Object.keys(w), sum = k.reduce((a, x) => a + w[x], 0); return k.reduce((a, x) => a + w[x] * f(x), 0) / sum; }, isRun = o => S.OPLAYS[o].kind === 'run', runs = plays.filter(isRun);
+  // Wert der Calls ks gegen die Auswahl des Gegners, nachher minus vorher (aus Sicht der Offense)
+  const diff = (A, w, ks, v) => { const w2 = M.shift(Object.assign({}, w), A); return ks.reduce((a, k) => a + mean(w2, x => v(k, x)) - mean(w, x => v(k, x)), 0) / ks.length; };
+  const vD = (o, d) => M.callValue(o, d, st), vO = (d, o) => M.callValue(o, d, st);
+  const test = (name, A, key, w, v, worse, better, sign) => {
+    if (!A || A.key.split(':')[0] !== key) return err(`Tendencies ${name}: Reaktion ${A ? A.key : 'fehlt'}, erwartet ${key}`);
+    glossary(`Tendencies ${name}`, A.text + A.tip); if (/undefined|NaN/.test(A.text + A.tip)) err(`Tendencies ${name}: Lücke im Text`);
+    if (sign * diff(A, w, worse, v) > -0.01) err(`Tendencies ${name}: ${worse.join(', ')} wird nicht schlechter`);
+    if (better && sign * diff(A, w, better, v) < 0.01) err(`Tendencies ${name}: Der Konter ${better.join(', ')} wird nicht besser`);
+  };
+  test('Run', M.adaptD(['iz', 'oz', 'power', 'iso', 'iz'], WD), 'run', WD, vD, runs, ['pa', 'pa13'], 1);
+  test('tief', M.adaptD(['deep', 'iz', 'verts', 'mid', 'deep'], WD), 'deep', WD, vD, ['deep'], runs, 1);
+  test('kurz', M.adaptD(['quick', 'stick', 'iz', 'screen', 'quick', 'stick'], WD), 'short', WD, vD, ['quick', 'stick', 'screen'], ['mid', 'flood'].concat(runs), 1);
+  test('nur Pass', M.adaptD(['mid', 'smash', 'quick', 'flood', 'deep', 'mesh'], WD), 'pass', WD, vD, ['deep'], runs, 1);
+  plays.forEach(o => { const a = isRun(o) ? 'mid' : 'iz', b = o === 'deep' ? 'smash' : 'flood'; test(`dreimal ${o}`, M.adaptD([o, a, o, o === 'flood' ? 'smash' : b, o], WD), 'same', WD, vD, [o], null, 1); });
+  test('Box', M.adaptO(['box', 'c2', 'box', 'box'], WO), 'box', WO, vO, ['box'], null, -1);
+  test('Blitz', M.adaptO(['blitz', 'c2', 'c0', 'fire'], WO), 'blitz', WO, vO, ['blitz', 'c0', 'fire'], null, -1);
+  test('zwei tief', M.adaptO(['c2', 'c4', 'c2', 'c2'], WO), 'two', WO, vO, ['c2', 'c4'], ['box'], -1);
+  test('Man', M.adaptO(['man', 'press', 'man', 'man'], WO), 'man', WO, vO, ['man'], null, -1);
+  [['iz', 'quick', 'pa', 'mid', 'power'], ['iz', 'quick', 'iz']].forEach(h => { const A = M.adaptD(h, WD); if (A) err(`Tendencies: ${h.join(', ')} ist gemischt oder zu kurz, trotzdem Reaktion ${A.key}`); });
+  [['c3', 'box', 'c2', 'blitz', 'man'], ['c3', 'c3', 'c3', 'c3']].forEach(h => { const A = M.adaptO(h, WO); if (A) err(`Tendencies: ${h.join(', ')}, trotzdem Reaktion ${A.key}`); });
+}
 console.log(bad ? `${bad} Fehler` : `✓ ${plays.length} Plays, ${defs.length} Coverages, ${Object.keys(N).length} Seiten: alles in Ordnung`);
 process.exit(bad ? 1 : 0);

@@ -150,6 +150,7 @@ const FD_GLOSSARY = {
   'Press Man': 'Man Coverage, bei der die Cornerbacks direkt vor den Receivern stehen und sie beim Loslaufen stören.',
   'Fire Zone': 'Blitz mit Zone Coverage dahinter: Fünf greifen an, ein Defensive End lässt sich fallen, sechs decken (drei tief, drei kurz).',
   'Disguise': 'Die Defense zeigt vor dem Snap eine andere Coverage, als sie danach spielt.',
+  'Tendency': 'Was ein Team in einer Situation am häufigsten macht. Gegner erkennen das im Video und stellen sich darauf ein.',
   'Draw': 'Run, der wie ein Pass beginnt: Der QB geht zurück und gibt den Ball dann doch dem HB. Stark gegen den Blitz.',
   'Toss': 'Run nach außen: Der QB wirft dem HB den Ball kurz zu, statt ihn zu übergeben.',
   'Passkonzept': 'Zwei bis vier Routen, die zusammen einen bestimmten Verteidiger in Not bringen: Deckt er die eine, ist die andere frei.',

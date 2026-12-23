@@ -92,10 +92,11 @@ const CAREER_WEEKS = [
   },
   {
     n: 5, title: 'Play-Action und Power', opp: 'yetis', unlock: ['pa', 'power', 'iso', 'iz13', 'pa13', 'toss20'], help: false, defense: false,
-    goal: 'Play-Action gegen eine Box, die auf den Run wartet, und Power-Runs bei kurzer Distanz.',
+    goal: 'Play-Action gegen eine Box, die auf den Run wartet, und Power-Runs bei kurzer Distanz. Ab jetzt stellt sich der Gegner auf deine {Tendency|Tendencies} ein.',
     lesson: [
       { t: 'Play-Action', x: 'Der QB macht einen Handoff-Fake. Die Linebacker machen einen Schritt nach vorne, und hinter ihnen wird es frei. Das klappt am besten, wenn die Defense den Run fürchtet, also gegen 8 in der Box.', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 5 } }, more: 'o-pass-pa' },
       { t: 'Power und Iso', x: 'Bei 3rd & 1 brauchst du Power: Beim {Pull} zieht ein Guard auf die andere Seite und blockt vorneweg, beim Iso räumt der {FB} den Linebacker weg. Lauf dorthin, wo die {Lead Blocker} hingehen. Wen sie gleich umräumen, siehst du im Standbild gelb. Der zählt nicht mit.', demo: { o: 'power', d: 'man', lane: 'best', dec: { type: 'run', yards: 4 } }, more: 'o-run-power' },
+      { t: 'Tendencies: Der Gegner merkt sich deine Calls', x: 'Callst du oft dasselbe, stellt sich die Defense darauf ein ({Tendency}). Läufst du ständig, stehen bald 8 Mann in der {Box}. Das kannst du ausnutzen: erst ein paar Runs, dann {Play-Action}. Reagiert dein Gegner, steht im Spiel ein Hinweis mit 📣.', demo: { o: 'pa13', d: 'box', target: 'best', dec: { type: 'comp', yac: 15 } }, more: 'o-pass-pa13' },
     ],
     tip: 'Merksatz: Die Box beißt an, dahinter ist Platz. Kurze Distanz = Power.',
     drills: [{ type: 'call', look: 'box' }, { type: 'read', o: 'pa', d: 'box' }, { type: 'call', look: 'c2', st: { down: 3, toGo: 1 } }],
@@ -106,7 +107,7 @@ const CAREER_WEEKS = [
     lesson: [
       { t: 'Was die Formation verrät', x: 'Kommt die Offense mit {FB|Fullback} in der I-Formation, wird meist gelaufen: Stell 8 in die Box. Aus der {Shotgun} mit drei Receivern kommt öfter ein Pass.', demo: { o: 'power', d: 'box', dec: { type: 'run', yards: 0 } }, more: 'd-start' },
       { t: 'Pass Defense', x: 'Erwartest du einen Pass, wähle eine Coverage: {Cover 2} und {Cover 4} halten den Ball vor dir und verhindern lange Pässe, {Man Coverage} macht die schnellen Optionen zu.', demo: { o: 'deep', d: 'c2', dec: { type: 'inc' } }, more: 'd-coverage' },
-      { t: 'Blitz als Waffe', x: 'Ein {Blitz} bringt schnellen Druck, aber gegen einen Screen oder Quick Pass bist du hinten dünn. Am besten bei langen Distanzen, wenn die Offense werfen muss.', demo: { o: 'mid', d: 'blitz', dec: { type: 'sack' } }, more: 'd-blitz' },
+      { t: 'Blitz als Waffe', x: 'Ein {Blitz} bringt schnellen Druck, aber gegen einen Screen oder Quick Pass bist du hinten dünn. Am besten bei langen Distanzen, wenn die Offense werfen muss. Blitzt du ständig, wird die Offense den Ball schneller los: Auch du hast {Tendency|Tendencies}.', demo: { o: 'mid', d: 'blitz', dec: { type: 'sack' } }, more: 'd-blitz' },
     ],
     tip: 'Merksatz: Fullback und kurze Distanz = Run stoppen. Viele Yards nötig = Pass Defense.',
     drills: [{ type: 'dcall', o: 'iso', st: { down: 3, toGo: 1 } }, { type: 'dcall', o: 'mid', st: { down: 3, toGo: 9 } }, { type: 'dcall', o: 'iz', st: { down: 1, toGo: 10 } }],

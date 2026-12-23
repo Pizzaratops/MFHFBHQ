@@ -64,12 +64,14 @@
   function situation(st) { return st.toGo <= 2 ? 'short' : (st.toGo >= 7 && st.down >= 2) ? 'long' : 'normal'; }
   // Grund-Call nach Situation und Teamprofil, dann die genaue Coverage (die Datei kennt nur Blitz- und Box-Quote)
   const SPLIT = { c2: { c2: 0.4, c3: 0.4, c4: 0.2 }, man: { man: 0.65, press: 0.35 }, blitz: { blitz: 0.55, fire: 0.3, c0: 0.15 }, box: { box: 1 } };
-  function cpuDefense(st) {
+  function defMix(st) {
     const s = situation(st), T = TEAMS[st.defTeam];
     const w = s === 'short' ? { box: 0.5, man: 0.2, blitz: 0.15, c2: 0.15 } : s === 'long' ? { c2: 0.4, man: 0.25, blitz: 0.28, box: 0.07 } : { box: 0.25, c2: 0.3, man: 0.27, blitz: 0.18 };
     if (T.prof) { const d = T.prof.def; w.box *= clamp((d.box8 || LG.box8) / LG.box8, 0.4, 2.5); w.blitz *= clamp((d.blitz || LG.blitz) / LG.blitz, 0.5, 1.8); }
-    return pickW(SPLIT[pickW(w)]);
+    const all = {}; Object.keys(w).forEach(g => Object.keys(SPLIT[g]).forEach(d => { all[d] = w[g] * SPLIT[g][d]; }));
+    return FM.shift(all, G && st === G.st ? G.adD : null); // adD, adO: stellt sich auf deine letzten Calls ein (Tendencies, siehe model.js)
   }
+  const cpuDefense = st => pickW(defMix(st));
   // Tendenzen der Offense in dieser Situation als Gewichte je Play (für die CPU und für die Bewertung deines Defense-Calls)
   const split = (w, key, v, parts) => { w[key] = v; Object.keys(parts).forEach(k => { const x = v * parts[k]; w[k] = (w[k] || 0) + x; w[key] -= x; }); };
   function offMix(st) {
@@ -85,7 +87,7 @@
     split(w, 'quick', rest * dp.quick, { stick: 0.3, mesh: 0.15 });
     split(w, 'mid', rest * dp.mid * (s === 'long' ? 1.3 : 1), { smash: 0.25, flood: 0.25 });
     split(w, 'deep', rest * dp.deep, { verts: 0.35 });
-    return w;
+    return FM.shift(w, G && st === G.st ? G.adO : null);
   }
   const cpuOffense = st => pickW(offMix(st));
   function cpuFourth(st) {
@@ -110,7 +112,7 @@
     else if (mode === 'def') order = [cpu];
     else { const first = rnd() < 0.5 ? user : cpu, second = first === user ? cpu : user; order = [first, second, first, second, first, second]; }
     if (window.FDAUDIO) FDAUDIO.start();
-    G = { user, cpu, mode, order, drives: order.length, idx: -1, teams: teams || [user, cpu], score: { [user]: 0, [cpu]: 0 }, log: [], stats: { [user]: { yds: 0, plays: 0 }, [cpu]: { yds: 0, plays: 0 } }, good: 0, total: 0 };
+    G = { user, cpu, mode, order, drives: order.length, idx: -1, teams: teams || [user, cpu], score: { [user]: 0, [cpu]: 0 }, log: [], stats: { [user]: { yds: 0, plays: 0 }, [cpu]: { yds: 0, plays: 0 } }, good: 0, total: 0, mine: { off: [], def: [], first: [] } };
     nextDrive();
   }
   // Overtime nur im ganzen Spiel: bei Gleichstand je ein Drive ab der Mittellinie, höchstens zwei Runden
@@ -131,6 +133,7 @@
   // ---------- Spielzug ----------
   const ctxOf = st => ({ yl: st.yl, toGo: st.toGo, offTeam: TEAMS[st.offTeam], defTeam: TEAMS[st.defTeam] });
   function runPlay(o, d) {
+    if (!userOnOffense()) G.mine.def.push(d); else { G.mine.off.push(o); if (G.st.down === 1) G.mine.first.push(o); }
     const st = G.st, pd = G.pending, seed = pd.seed, r = resolve(o, d, st, readOptions(o, d, seed));
     const sim = buildSim(o, d, r.dec, st.yl, Object.assign({ seed }, !r.pick ? {} : r.ro.kind === 'run' ? { lane: r.pick.x } : { target: r.pick.id }));
     const e = userOnOffense() ? null : FM.expect(offMix(st), o);
@@ -213,8 +216,11 @@
   const FORM_DESC = { i21: '2 Running Backs, 1 Tight End, QB direkt hinter dem Center.', gun11: '1 Running Back, 1 Tight End, QB 5 Yards hinter dem Center.', h13: 'Drei Tight Ends und nur ein WR: sehr schwer, sehr nah an der Line.', p20: 'Zwei Running Backs neben dem QB, kein Tight End.', trips: 'Drei Receiver stehen zusammen auf einer Seite.', bunch: 'Drei Receiver eng im Dreieck: unangenehm für Press Man.' };
   function prepareCall() {
     if (G.pending) return;
-    const seed = Math.floor(rnd() * 1e9);
-    if (userOnOffense()) {
+    const seed = Math.floor(rnd() * 1e9), me = userOnOffense();
+    const first = Object.assign({}, G.st, { down: 1, toGo: 10 }); // seine Gewichte bei 1st & 10
+    G.adD = me ? FM.adaptD(G.mine.off, defMix(first)) : null; G.adO = me ? null : FM.adaptO(G.mine.def, offMix(first));
+    const key = (G.adD || G.adO || {}).key; G.adNew = key !== G.adKey; G.adKey = key;
+    if (me) {
       const d = cpuDefense(G.st), keys = Object.keys(DCALLS).filter(k => k !== d);
       G.pending = { d, look: rnd() < 0.15 ? keys[Math.floor(rnd() * keys.length)] : d, seed };
       FM.warm(ALL, [d]);
@@ -244,7 +250,7 @@
       const verdict = G.mode === 'game' ? (u > c ? 'Gewonnen! 🎉' : u < c ? 'Verloren.' : 'Unentschieden.') : G.mode === 'off' ? `Dein Drive: ${u} Punkte.` : `Gegner-Drive: ${c} Punkte zugelassen.`;
       p.innerHTML = `<h3>${verdict}</h3>
         <p>${G.teams.filter(k => G.stats[k].plays).map(k => `${TEAMS[k].name} ${G.stats[k].yds} Yards in ${G.stats[k].plays} Spielzügen`).join(' · ')}.</p>
-        ${G.total ? `<p>Gute Calls: <b>${Math.round(G.good / G.total * 100)} %</b> (${G.good} von ${G.total}).</p>` : ''}
+        ${G.total ? `<p>Gute Calls: <b>${Math.round(G.good / G.total * 100)} %</b> (${G.good} von ${G.total}).</p>` : ''}${FM.tendencies(G.mine)}
         <div class="g-row"><button class="fd-btn fd-play" data-act="again">Nochmal</button><button class="fd-btn" data-act="setup">Anderes Team / Modus</button></div>`;
       return;
     }
@@ -279,7 +285,7 @@
       return;
     }
     prepareCall();
-    const pend = G.pending;
+    const pend = G.pending, note = FM.adaptNote(G);
     const tipBtn = G.showTip ? '' : '<button class="g-tipbtn" data-act="tip">💡 Tipp</button>';
     if (userOnOffense()) {
       const L = lookOf(pend.look);
@@ -291,7 +297,7 @@
           <button class="g-cat" data-cat="pa"><b>🎭 Play-Action</b><span>Run-Fake, dann werfen</span></button></div>`;
       else body = `<p class="g-q">${G.sub === 'run' ? 'Welcher Run?' : G.sub === 'pa' ? 'Welche Play-Action?' : 'Welcher Pass?'} <button class="g-back" data-act="back">← zurück</button></p>
           <div class="g-calls pics">${({ run: ['iz', 'oz', 'power', 'iso', 'iz13', 'toss20', 'draw'], pass: ['quick', 'stick', 'mesh', 'mid', 'smash', 'flood', 'deep', 'verts', 'screen'], pa: ['pa', 'pa13'] }[G.sub]).filter(k => OPLAYS[k]).map(k => window.FDMINI.card('o', k)).join('')}</div>`;
-      p.innerHTML = `${lastLine}${head}${body}${replayBtn}`;
+      p.innerHTML = `${lastLine}${note}${head}${body}${replayBtn}`;
     } else {
       const head = `<div class="g-look"><small>Du siehst</small><b>${formTxt(pend.o)}</b><span>${FORM_DESC[formOf(pend.o)] || ''}</span>${G.showTip ? `<em>💡 ${FM.defTip(FM.expect(offMix(st), pend.o).run)}</em>` : tipBtn}</div>`;
       let body;
@@ -301,7 +307,7 @@
           <button class="g-cat" data-cat="blitzes"><b>⚡ Blitz</b><span>Mehr Leute auf den QB</span></button></div>`;
       else body = `<p class="g-q">${G.sub === 'blitzes' ? 'Welcher Blitz?' : 'Welche Coverage?'} <button class="g-back" data-act="back">← zurück</button></p>
           <div class="g-calls pics">${(G.sub === 'blitzes' ? ['blitz', 'c0', 'fire'] : ['c2', 'c3', 'c4', 'man', 'press']).filter(k => DCALLS[k]).map(k => window.FDMINI.card('d', k)).join('')}</div>`;
-      p.innerHTML = `${lastLine}${head}${body}${replayBtn}`;
+      p.innerHTML = `${lastLine}${note}${head}${body}${replayBtn}`;
     }
   }
 

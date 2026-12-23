@@ -161,6 +161,51 @@
     return ds.filter((d, i) => v[i] <= best + TOL_D).sort((a, b) => v[ds.indexOf(a)] - v[ds.indexOf(b)]);
   }
 
+  // ---------- Tendencies: Der Gegner stellt sich auf dich ein ----------
+  // last = deine Calls in diesem Spiel (neueste zuletzt), w = seine Gewichte bei 1st & 10. Machst du oft dasselbe, nimmt er
+  // die Calls in up öfter: Ihre Chancen steigen auf das ADAPT-Fache (1 = aus). Ergebnis { key, up, text, tip } oder null.
+  const ADAPT = 3, NEUTRAL = { down: 1, toGo: 10, yl: 35 };
+  const isRun = o => OPLAYS[o].kind === 'run', up = (l, f) => l.reduce((m, k) => { m[k] = f || 1; return m; }, {});
+  const shift = (w, A) => { if (A) Object.keys(A.up).forEach(k => { if (w[k]) w[k] *= 1 + (ADAPT - 1) * A.up[k]; }); return w; };
+  const part = (w, u) => { let a = 0, s = 0; Object.keys(w).forEach(k => { s += w[k]; if (u[k]) a += w[k]; }); return s ? a / s : 0; };
+  // Nur melden, was man auch merkt: Zusammen müssen diese Calls um mindestens 10 Prozentpunkte häufiger werden
+  const react = (w, key, u, text, tip) => { const A = { key, up: u, text, tip }; return part(shift(Object.assign({}, w), A), u) - part(w, u) >= 0.1 ? A : null; };
+  const often = (l, n) => l.find(k => l.filter(x => x === k).length >= n);
+  function adaptD(last, w) { // Defense gegen deine Offense
+    const c = last.slice(-6), n = c.length, cnt = l => c.filter(k => l.indexOf(k) >= 0).length; if (n < 4) return null;
+    const runs = c.filter(isRun).length, same = often(c.slice(-5), 3);
+    if (runs >= n - 1) return react(w, 'run', { box: 1 }, 'Du läufst fast jedes Mal. Die Defense stellt jetzt öfter 8 Mann in die Box.', 'Konter: Play-Action.');
+    if (same) { // dreimal dasselbe Play: Es kommen öfter die Coverages, gegen die es schlecht aussieht
+      const ds = Object.keys(DCALLS), v = ds.map(d => callValue(same, d, NEUTRAL)), avg = v.reduce((a, b) => a + b, 0) / v.length;
+      return react(w, 'same:' + same, up(ds.filter((d, i) => v[i] < avg - 0.05)), `Schon wieder ${OPLAYS[same].name}. Darauf stellt sich die Defense jetzt ein.`, 'Überrasch sie mit etwas anderem.');
+    }
+    if (cnt(['deep', 'verts', 'pa13']) >= 3) return react(w, 'deep', { c4: 1, c2: 1 }, 'Du wirfst oft tief. Die Defense lässt jetzt öfter beide Safeties hinten.', 'Konter: ein Run.');
+    if (cnt(['quick', 'stick', 'screen']) >= 4) return react(w, 'short', { c2: 1, press: 2.5 }, 'Du wirfst fast nur kurz. Die Cornerbacks lauern jetzt öfter vorne (Cover 2, Press).', 'Konter: ein Run oder ein Pass dahinter.');
+    if (!runs && n >= 5) return react(w, 'pass', { c4: 1, c2: 1 }, 'Du bist lange nicht mehr gelaufen. Die Defense lässt jetzt öfter beide Safeties hinten.', 'Konter: ein Run.');
+    return null;
+  }
+  function adaptO(last, w) { // Offense gegen deine Defense
+    const c = last.slice(-5), n = c.length, cnt = l => c.filter(k => l.indexOf(k) >= 0).length; if (n < 4) return null;
+    if (cnt(['box']) >= 3) return react(w, 'box', up(['pa', 'pa13', 'mid', 'smash', 'flood', 'deep', 'verts']), 'Du stellst ständig 8 Mann in die Box. Die Offense wirft jetzt öfter.', 'Rechne mit Pässen hinter die Linebacker.');
+    if (cnt(['blitz', 'c0', 'fire']) >= 3) return react(w, 'blitz', up(['quick', 'stick', 'screen', 'draw']), 'Du blitzt oft. Die Offense wird den Ball jetzt schneller los.', 'Rechne mit kurzen, schnellen Pässen.');
+    if (cnt(['c2', 'c4']) >= 4) return react(w, 'two', up(Object.keys(OPLAYS).filter(isRun)), 'Bei dir stehen fast immer zwei Safeties tief. Die Offense läuft jetzt öfter.', 'Stell auch mal 8 Mann in die Box.');
+    if (cnt(['man', 'press']) >= 4) return react(w, 'man', up(['mesh', 'smash'], 1.5), 'Du spielst fast nur Man Coverage. Die Offense lässt ihre Receiver jetzt öfter kreuzen.', 'Misch Zone Coverage dazu.');
+    return null;
+  }
+  // Hinweis im Panel: beim ersten Mal ganz, danach nur noch der Rat
+  const adaptNote = G => { const A = G.adD || G.adO; return A && !G.sub ? `<p class="g-adapt">📣 ${G.adNew ? A.text + ' ' : ''}<b>${A.tip}</b></p>` : ''; };
+
+  // Nach dem Spiel: Was konnte der Gegner aus deinen Calls lernen? mine = { off, def, first: Calls auf 1st Down }
+  function tendencies(mine) {
+    const out = [], top = l => { const k = l.slice().sort((a, b) => cnt(l, b) - cnt(l, a))[0]; return [k, cnt(l, k)]; }, cnt = (l, k) => l.filter(x => x === k).length;
+    if (mine.off.length >= 8) {
+      const n = mine.off.length, r = mine.off.filter(isRun).length, [k, m] = top(mine.off), f = mine.first.length < 5 ? 0.5 : mine.first.filter(isRun).length / mine.first.length;
+      out.push(`${r} ${r === 1 ? 'Run' : 'Runs'}, ${n - r} ${n - r === 1 ? 'Pass' : 'Pässe'}, am häufigsten ${OPLAYS[k].name}: ${m}-mal.${f >= 0.8 ? ' Auf 1st Down läufst du fast immer.' : f <= 0.2 ? ' Auf 1st Down wirfst du fast immer.' : ''}`);
+    }
+    if (mine.def.length >= 8) { const [k, m] = top(mine.def); out.push(`In der Defense am häufigsten ${DCALLS[k].name}: ${m} von ${mine.def.length}.`); }
+    return out.length ? `<p class="g-tend">📊 <b>Deine Tendencies:</b> ${out.join(' ')}</p>` : '';
+  }
+
   // ---------- Erklärtexte ----------
   // Suche vom Genauen zum Allgemeinen: dieses Play → Grund-Play → Run/Pass
   const whyOf = (o, d) => { const w = PB.why[d]; return w[o] || w[baseOf(o)] || w[OPLAYS[o].kind === 'run' ? 'run' : 'pass']; };
@@ -190,5 +235,5 @@
     return `${formTxt(o)} bei ${dn(st.down)} &amp; ${st.toGo}: ${what}.${ok ? '' : ` <b>Besser:</b> ${good.slice(0, 2).map(k => DCALLS[k].name).join(' oder ')}.`} Gespielt wurde <b>${OPLAYS[o].name}</b>: ${whyOf(o, d)}`;
   }
 
-  window.FDMODEL = { MODEL, AIR, ADULT, KIDS, clamp, gauss, pickW, chance, yacF, scoreRead, bestOf, goodRead, cpuPick, runMean, sackRoll, sackText, INC, resolve, reads, callStats, callValue, goodCalls, goodDefs, judge, warm, needOf, whyOf, lookOf, formTxt, callText, expect, defTip, defText };
+  window.FDMODEL = { MODEL, AIR, ADULT, KIDS, clamp, gauss, pickW, chance, yacF, scoreRead, bestOf, goodRead, cpuPick, runMean, sackRoll, sackText, INC, resolve, reads, callStats, callValue, goodCalls, goodDefs, judge, adaptD, adaptO, adaptNote, tendencies, shift, warm, needOf, whyOf, lookOf, formTxt, callText, expect, defTip, defText };
 })();

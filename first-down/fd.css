@@ -332,6 +332,8 @@ body.kids .g-label small { font-family: 'Fredoka', sans-serif; }
 .g-call b { font: 800 19px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
 .g-call span { font-size: 12.5px; color: var(--muted); }
 .g-call:hover { border-color: var(--orange); transform: translateY(-1px); }
+.g-adapt { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; border-left: 4px solid #f5b800; background: rgba(245, 184, 0, .14); font-size: 14px; }
+.g-tend { margin: 0 0 12px; font-size: 14px; }
 .g-why { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: rgba(22, 163, 74, .1); font-size: 14px; }
 .g-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .g-mini { margin-top: 10px; font-size: 13px; }
@@ -629,6 +631,7 @@ canvas[hidden] + canvas.fd-hud { display: none; }
   .c-play .g-ctrl { order: 3; margin: 0; }
   .c-play .k-score .sb-team b { font-size: 17px; } .c-play .k-score .sb-team span { font-size: 12.5px; line-height: 1.1; }
   .c-play .g-panel { padding: 10px 12px; }
+  .c-play .g-adapt { padding: 7px 10px; margin-bottom: 9px; font-size: 13.5px; line-height: 1.35; }
   .c-play .g-look { position: relative; padding: 9px 12px; margin-bottom: 9px; }
   .c-play .g-look small { line-height: 2.6; }
   .c-play .g-tipbtn { position: absolute; top: 6px; right: 7px; margin: 0; } /* neben „Du siehst“, spart eine Zeile */

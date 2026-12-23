@@ -64,17 +64,19 @@
   // Ziel im Bild: Lücke beim Run, Receiver beim Pass
   const aim = (ro, pick, seed) => Object.assign({ seed }, !ro || !pick ? {} : ro.kind === 'run' ? { lane: pick.x } : { target: pick.id });
   function situation(st) { return st.toGo <= 2 ? 'short' : (st.toGo >= 7 && st.down >= 2) ? 'long' : 'normal'; }
-  function cpuD(team, st) {
+  const FIRST = { yl: 25, down: 1, toGo: 10 }; // neutrale Situation
+  function defMix(team, st) {
     const w = Object.assign({ box: 0.1, c2: 0.1, man: 0.1, blitz: 0.1, c3: 0.22, c4: 0.12, press: 0.14, fire: 0.1, c0: 0.06 }, team.def), s = situation(st);
     Object.keys(w).forEach(d => { if (!DCALLS[d] || defsFor(R.week || 8).indexOf(d) < 0) w[d] = 0; });
     if (s === 'short') { w.box *= 2.5; w.c2 *= 0.4; w.c4 *= 0.3; w.c0 *= 2; w.press *= 1.5; } else if (s === 'long') { w.box *= 0.3; w.c2 *= 1.5; w.c4 *= 1.6; w.blitz *= 1.4; w.fire *= 1.5; w.c0 *= 0.6; }
-    return pickW(w);
+    return FM.shift(w, R.G && R.G.adD);
   }
+  const cpuD = (team, st) => pickW(defMix(team, st));
   // Tendenzen der Offense in dieser Situation (für die CPU und für die Bewertung deines Defense-Calls)
   function offMix(weights, st) {
     const w = Object.assign({}, weights), s = situation(st);
     Object.keys(w).forEach(k => { const run = OPLAYS[k].kind === 'run', b = baseOf(k); if (s === 'short') w[k] *= run || b === 'pa' ? 1.8 : 0.6; if (s === 'long') w[k] *= k === 'draw' ? 0.8 : run ? 0.25 : b === 'mid' || b === 'quick' ? 1.6 : 1; });
-    return w;
+    return FM.shift(w, R.G && R.G.adO);
   }
   const cpuO = (team, st) => pickW(offMix(team.off, st));
   const expect = (weights, o, st) => FM.expect(offMix(weights, st), o); // { mix, run: Anteil Run }
@@ -328,7 +330,7 @@
   function startGame(n) {
     halt();
     const w = CAREER_WEEKS[n - 1];
-    R = { screen: 'game', week: n, G: { opp: w.opp, us: 0, them: 0, order: ['me', 'op', 'me', 'op', 'me', 'op'], idx: -1, log: [], good: 0, total: 0, st: null, phase: 'intro' } };
+    R = { screen: 'game', week: n, G: { opp: w.opp, us: 0, them: 0, order: ['me', 'op', 'me', 'op', 'me', 'op'], idx: -1, log: [], good: 0, total: 0, st: null, phase: 'intro', mine: { off: [], def: [], first: [] } } };
     if (window.FDAUDIO) FDAUDIO.start();
     render();
   }
@@ -406,8 +408,12 @@
   const DISGUISE = w => w < 4 ? 0 : w < 6 ? 0.1 : 0.16;
   function prepare() {
     const G = R.G; if (G.pending) return;
-    const st = G.st, opp = oppTeam(R.week), seed = Math.floor(rnd() * 1e9);
-    if (st.off === 'me') {
+    const st = G.st, opp = oppTeam(R.week), seed = Math.floor(rnd() * 1e9), me = st.off === 'me';
+    // Ab Woche 5 stellt sich der Gegner auf deine letzten Calls ein (Tendencies, siehe model.js)
+    G.adD = G.adO = null;
+    if (R.week >= 5) { if (me) G.adD = FM.adaptD(G.mine.off, defMix(opp, FIRST)); else G.adO = FM.adaptO(G.mine.def, offMix(opp.off, FIRST)); }
+    const key = (G.adD || G.adO || {}).key; G.adNew = key !== G.adKey; G.adKey = key;
+    if (me) {
       const d = cpuD(opp, st), others = defsFor(R.week).filter(k => k !== d);
       G.pending = { d, look: rnd() < DISGUISE(R.week) ? others[Math.floor(rnd() * others.length)] : d, seed };
       FM.warm(offPlays(R.week), [d]);
@@ -443,7 +449,7 @@
       else { fourth(c, st.off === 'me'); return; }
     }
     prepare();
-    const pd = G.pending;
+    const pd = G.pending, note = FM.adaptNote(G);
     const tipBtn = G.showTip ? '' : '<button class="g-tipbtn" data-act="tip">💡 Tipp</button>';
     if (st.off === 'me') {
       const L = lookOf(pd.look), plays = offPlays(R.week);
@@ -455,7 +461,7 @@
         <button class="g-cat" ${passes.length === 1 ? `data-o="${passes[0]}"` : 'data-cat="pass"'}><b>🎯 Pass</b><span>${passes.length === 1 ? OPLAYS[passes[0]].name : 'Kurz bis tief'}</span></button>
         ${pas.length ? `<button class="g-cat" ${pas.length === 1 ? `data-o="${pas[0]}"` : 'data-cat="pa"'}><b>🎭 Play-Action</b><span>Fake, dann werfen</span></button>` : ''}</div>`;
       else body = `<p class="g-q">${G.sub === 'run' ? 'Welcher Run?' : G.sub === 'pa' ? 'Welche Play-Action?' : 'Welcher Pass?'} <button class="g-back" data-act="back">← zurück</button></p><div class="g-calls pics">${(G.sub === 'run' ? runs : G.sub === 'pa' ? pas : passes).map(k => window.FDMINI.card('o', k)).join('')}</div>`;
-      p.innerHTML = `${last}${head}${body}`;
+      p.innerHTML = `${last}${note}${head}${body}`;
     } else {
       const tip = FM.defTip(expect(oppTeam(R.week).off, pd.o, st).run);
       const head = `<div class="g-look"><small>Du siehst</small><b>${formTxt(pd.o)}</b><span>${ordinal(st.down)} &amp; ${st.toGo} für ${esc(oppTeam(R.week).name)}.</span>${G.showTip ? `<em>💡 ${tip}</em>` : tipBtn}</div>`;
@@ -464,7 +470,7 @@
         <button class="g-cat" data-cat="cover"><b>🕸️ Pass Defense</b><span>Man oder Zone</span></button>
         <button class="g-cat" data-cat="blitzes"><b>⚡ Blitz</b><span>Mehr Leute auf den QB</span></button></div>`
         : `<p class="g-q">${G.sub === 'blitzes' ? 'Welcher Blitz?' : 'Welche Coverage?'} <button class="g-back" data-act="back">← zurück</button></p><div class="g-calls pics">${(G.sub === 'blitzes' ? ['blitz', 'c0', 'fire'] : ['c2', 'c3', 'c4', 'man', 'press']).filter(k => DCALLS[k]).map(k => window.FDMINI.card('d', k)).join('')}</div>`;
-      p.innerHTML = `${last}${head}${body}`;
+      p.innerHTML = `${last}${note}${head}${body}`;
     }
   }
   function fourth(c, auto) {
@@ -481,6 +487,7 @@
   // ----- Spielzug mit Read (eigene Offense) -----
   function offPlay(o) {
     const G = R.G, st = G.st, pd = G.pending, d = pd.d, seed = pd.seed, ctx = ctxOf(), my = offRatings(), oR = oppRatings(R.week);
+    G.mine.off.push(o); if (st.down === 1) G.mine.first.push(o);
     begin(`${OPLAYS[o].icon} ${OPLAYS[o].name} gegen ${DCALLS[d].icon} ${DCALLS[d].name}${pd.look !== d ? ' (Disguise!)' : ''}`);
     const show = (dec, use, from, ro, pick) => { FV.playing(true); const sim = buildSim(o, d, dec, st.yl, aim(ro, use, seed)); R.V.play(sim, ctx, from, null, () => applyPlay(o, d, sim, ro, pick)); };
     if (sackRoll(o, d, my, oR)) return show({ type: 'sack' }, null, 0, null, null);
@@ -496,6 +503,7 @@
   // ----- Spielzug als Defense -----
   function defPlay(d) {
     const G = R.G, st = G.st, pd = G.pending, o = pd.o, ctx = ctxOf(), oR = oppRatings(R.week), my = offRatings();
+    G.mine.def.push(d);
     begin(`${DCALLS[d].icon} ${DCALLS[d].name} gegen ${OPLAYS[o].icon} ${OPLAYS[o].name}`);
     const sack = sackRoll(o, d, oR, my), ro = scoreRead(readOptions(o, d, pd.seed), st, o, d), pick = sack ? null : cpuPick(ro, oR.qb);
     const sim = buildSim(o, d, sack ? { type: 'sack' } : resolvePlay(o, d, st, oR, my, pick), st.yl, aim(ro, pick, pd.seed));
@@ -579,7 +587,8 @@
     app.innerHTML = `<section class="q-card c-mid">
       <div class="q-top"><span>Woche ${n} · Auswertung</span><span>${esc(w.title)}</span></div>
       <h3>${win ? 'Sieg' : G.us < G.them ? 'Niederlage' : 'Unentschieden'} ${G.us}:${G.them} gegen ${esc(oppTeam(n).name)}</h3>
-      <ul class="c-stars"><li>${st.drill ? '★' : '☆'} Drill bestanden</li><li>${st.win ? '★' : '☆'} Spiel gewonnen</li><li>${st.reads ? '★' : '☆'} Gute Entscheidungen (≥ 75 %): ${pct} %</li></ul>
+      <ul class="c-stars"><li>${st.drill ? '★' : '☆'} Drill bestanden</li><li>${st.win ? '★' : '☆'} Spiel gewonnen</li><li>${st.reads ? '★' : '☆'} Gute Entscheidungen (≥&nbsp;75&nbsp;%): ${pct}&nbsp;%</li></ul>
+      ${n >= 5 ? FM.tendencies(G.mine) : ''}
       <p>${gained ? `+${gained} Coach-Punkt${gained > 1 ? 'e' : ''}! Verteile sie im Büro auf deine Spieler.` : 'Keine neuen Sterne diesmal.'}</p>
       ${n === 8 ? '<p class="c-tip">🏆 Du hast alle 8 Lernwochen geschafft! Du kannst jede Woche wiederholen und Sterne sammeln.</p>' : nxt ? `<p>Als Nächstes: <b>Woche ${n + 1}: ${esc(nxt.title)}</b> gegen ${CAREER_TEAMS[nxt.opp].emoji} ${esc(CAREER_TEAMS[nxt.opp].city + ' ' + CAREER_TEAMS[nxt.opp].name)}.</p>` : ''}
       <div class="g-row"><button class="fd-btn fd-play" data-act="hub">Ins Büro →</button><button class="fd-btn" data-week="${n}">Woche wiederholen</button></div></section>`;
