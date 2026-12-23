@@ -1,7 +1,7 @@
 // ============================================================
 //  TEAMS — FBI World Cup [WEST], Division Seattle (Fantrax), AUTO-GENERIERT von
 //  leagues/worldcup/scripts/sync-fantrax.js. IDs/Farben: TEAM_META im Script.
-//  Stand: 2026-12-23T08:02:57.118Z
+//  Stand: 2026-12-23T09:03:15.802Z
 // ============================================================
 
 const TEAMS = [
