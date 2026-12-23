@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T17:31:19.127Z",
+  "updated": "2026-12-23T17:51:06.331Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -9,6 +9,7 @@ const NBA_INJURIES = {
     "Al Horford": ["GS","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
     "Alex Caruso": ["OKC","Out","GTD","2026-12-23","Ankle",0,"2026-12-21"],
     "Amari Williams": ["BOS","Out","OUT","2026-12-25","Teeth",0,"2026-12-23"],
+    "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
     "Anthony Edwards": ["MIN","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -57,7 +58,7 @@ const NBA_INJURIES = {
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jaylen Wells": ["MEM","Day-To-Day","GTD","2026-12-23","Neck",0,"2026-12-22"],
     "Jaylin Williams": ["OKC","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-23"],
-    "Jaylon Tyson": ["CLE","Day-To-Day","OUT","2026-12-31","Ankle",0,"2026-12-22"],
+    "Jaylon Tyson": ["CLE","Out","OUT","2026-12-31","Ankle",0,"2026-12-23"],
     "Jett Howard": ["DAL","Out","GTD","2026-12-23","Knee",0,"2026-12-22"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2026-12-25","Knee",0,"2026-12-16"],
@@ -122,6 +123,7 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyler Herro": ["MIL","Out","GTD","2026-12-23","Back",0,"2026-12-22"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
-    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"]
+    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
+    "Zion Williamson": ["NO","Out","OUT","2026-12-26","Personal",0,"2026-12-23"]
   }
 };
