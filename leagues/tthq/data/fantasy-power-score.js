@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-23T02:01:37.898Z",
+  "generatedAt": "2026-12-23T03:01:41.850Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 32 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -66,14 +66,14 @@ const FANTASY_POWER_SCORE = {
       "name": "Fighting Illini",
       "owner": "Kong Power",
       "values": {
-        "pts": 433.1,
+        "pts": 433.4,
         "reb": 162.8,
-        "ast": 104,
+        "ast": 104.1,
         "stl": 27.32,
-        "blk": 18.62,
+        "blk": 18.64,
         "tpm": 39.5,
-        "to": 54.3,
-        "fgPct": 47.9,
+        "to": 54.4,
+        "fgPct": 48,
         "ftPct": 78.9
       },
       "rank": {
@@ -81,7 +81,7 @@ const FANTASY_POWER_SCORE = {
         "reb": 1,
         "ast": 1,
         "stl": 1,
-        "blk": 1,
+        "blk": 2,
         "tpm": 4,
         "fgPct": 1,
         "ftPct": 4,
@@ -98,12 +98,12 @@ const FANTASY_POWER_SCORE = {
       "owner": "Möwe",
       "values": {
         "pts": 318,
-        "reb": 112.4,
+        "reb": 112.5,
         "ast": 73.8,
-        "stl": 23.66,
-        "blk": 13.22,
-        "tpm": 40,
-        "to": 39.8,
+        "stl": 23.7,
+        "blk": 13.24,
+        "tpm": 39.9,
+        "to": 39.7,
         "fgPct": 46.5,
         "ftPct": 79.4
       },
@@ -128,13 +128,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Neukoelln Hustlers",
       "owner": "Timo Xtremo",
       "values": {
-        "pts": 347.1,
-        "reb": 116.1,
+        "pts": 346.7,
+        "reb": 116.2,
         "ast": 79.4,
-        "stl": 25.13,
-        "blk": 11.79,
+        "stl": 25.17,
+        "blk": 11.78,
         "tpm": 46.3,
-        "to": 38.4,
+        "to": 38.5,
         "fgPct": 45.1,
         "ftPct": 78.1
       },
@@ -159,13 +159,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Leaveland Cavaliers",
       "owner": "Sven",
       "values": {
-        "pts": 371.3,
-        "reb": 127.3,
-        "ast": 83.3,
-        "stl": 24.17,
-        "blk": 12.45,
+        "pts": 371.5,
+        "reb": 127.4,
+        "ast": 83.5,
+        "stl": 24.21,
+        "blk": 12.48,
         "tpm": 47.5,
-        "to": 44.1,
+        "to": 44.2,
         "fgPct": 45.8,
         "ftPct": 81.1
       },
@@ -177,7 +177,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 8,
         "tpm": 1,
         "fgPct": 11,
-        "ftPct": 2,
+        "ftPct": 1,
         "to": 9
       },
       "includedCount": 28,
@@ -193,12 +193,12 @@ const FANTASY_POWER_SCORE = {
         "pts": 315.7,
         "reb": 114.3,
         "ast": 73.1,
-        "stl": 21.48,
-        "blk": 12.43,
+        "stl": 21.46,
+        "blk": 12.42,
         "tpm": 37.5,
         "to": 37.6,
         "fgPct": 46,
-        "ftPct": 81.2
+        "ftPct": 81.1
       },
       "rank": {
         "pts": 8,
@@ -208,7 +208,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 9,
         "tpm": 6,
         "fgPct": 10,
-        "ftPct": 1,
+        "ftPct": 2,
         "to": 4
       },
       "includedCount": 28,
@@ -221,12 +221,12 @@ const FANTASY_POWER_SCORE = {
       "name": "3-POINT MAFIA",
       "owner": "Patrick & Bennet",
       "values": {
-        "pts": 278.7,
+        "pts": 278.4,
         "reb": 113.3,
         "ast": 58.5,
-        "stl": 19.7,
+        "stl": 19.68,
         "blk": 14.23,
-        "tpm": 35.7,
+        "tpm": 35.6,
         "to": 35.2,
         "fgPct": 46.8,
         "ftPct": 76.6
@@ -254,11 +254,11 @@ const FANTASY_POWER_SCORE = {
       "name": "Always Money In The BananaStand",
       "owner": "KraftPaket Knödel",
       "values": {
-        "pts": 346.4,
-        "reb": 148.5,
-        "ast": 83.3,
-        "stl": 24.06,
-        "blk": 18.62,
+        "pts": 346.1,
+        "reb": 148.6,
+        "ast": 83.2,
+        "stl": 24.03,
+        "blk": 18.65,
         "tpm": 34.8,
         "to": 44.6,
         "fgPct": 47.4,
@@ -269,7 +269,7 @@ const FANTASY_POWER_SCORE = {
         "reb": 2,
         "ast": 4,
         "stl": 4,
-        "blk": 2,
+        "blk": 1,
         "tpm": 8,
         "fgPct": 3,
         "ftPct": 12,
@@ -349,15 +349,15 @@ const FANTASY_POWER_SCORE = {
       "name": "S-Town Grizzlies",
       "owner": "Jan Schattschneider",
       "values": {
-        "pts": 304.8,
-        "reb": 116.2,
-        "ast": 68.9,
+        "pts": 306.4,
+        "reb": 116.4,
+        "ast": 69.1,
         "stl": 22.29,
-        "blk": 15.09,
-        "tpm": 34.3,
-        "to": 38.1,
+        "blk": 15.15,
+        "tpm": 34.4,
+        "to": 38.2,
         "fgPct": 46.7,
-        "ftPct": 78.3
+        "ftPct": 78.4
       },
       "rank": {
         "pts": 10,
