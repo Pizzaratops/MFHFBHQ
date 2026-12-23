@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T22:01:11.719Z",
+  "updated": "2026-12-23T22:08:50.192Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -31,7 +31,7 @@ const NBA_INJURIES = {
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-30","Groin",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","OUT","2026-12-25","Knee",0,"2026-12-23"],
-    "Dereck Lively II": ["DAL","Out","OUT","2026-12-26","Foot",0,"2026-12-21"],
+    "Dereck Lively II": ["DAL","Out","OUT","2026-12-29","Foot",0,"2026-12-21"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-26","Knee",0,"2026-12-23"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
     "Draymond Green": ["GS","Out","GTD","2026-12-23","Abdomen",0,"2026-12-23"],
@@ -100,7 +100,7 @@ const NBA_INJURIES = {
     "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-23","Hip",0,"2026-12-23"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
-    "P.J. Washington": ["DAL","Out","OUT","2026-12-26","Finger",0,"2026-12-16"],
+    "P.J. Washington": ["DAL","Out","OUT","2026-12-29","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
     "Patrick Williams": ["CHI","Day-To-Day","GTD","2026-12-23","Hamstring",0,"2026-12-23"],
     "Peyton Watson": ["CLE","Day-To-Day","GTD","2026-12-23","Back",0,"2026-12-22"],
