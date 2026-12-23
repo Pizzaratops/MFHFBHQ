@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T18:01:13.085Z",
+  "updated": "2026-12-23T18:56:27.796Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -44,12 +44,12 @@ const NBA_INJURIES = {
     "Isaiah Jackson": ["LAC","Out","OUT","2026-12-26","Illness",0,"2026-12-23"],
     "Ivica Zubac": ["IND","Day-To-Day","GTD","2026-12-23","Ankle",0,"2026-12-23"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
-    "Ja Morant": ["POR","Day-To-Day","GTD","2026-12-23","Nose",0,"2026-12-22"],
+    "Ja Morant": ["POR","Out","OUT","2026-12-26","Nose",0,"2026-12-23"],
     "Jabari Smith Jr.": ["HOU","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
     "Jakob Poeltl": ["TOR","Day-To-Day","GTD","2026-12-23","Oblique",0,"2026-12-23"],
     "Jalen Brunson": ["NY","Day-To-Day","GTD","2026-12-23","Wrist",0,"2026-12-22"],
-    "Jalen Duren": ["DET","Out","GTD","2026-12-23","Hamstring",0,"2026-12-21"],
+    "Jalen Duren": ["DET","Out","OUT","2026-12-26","Hamstring",0,"2026-12-23"],
     "Jalen Johnson": ["ATL","Out","OUT","2026-12-26","Ankle",0,"2026-12-14"],
     "Jalen Smith": ["CHI","Out","OUT","2026-12-26","Calf",0,"2026-12-22"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
