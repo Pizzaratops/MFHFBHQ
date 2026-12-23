@@ -145,6 +145,22 @@ def t_heist(pw, url):
     eq(g.errors, [], 'Fehler'); g.close()
 
 
+def t_heist_zu_fuss(pw, url):
+    """Der ganze Heist zu Fuß: Kade ansprechen, an den Wachen vorbei oder durch, Terminal, Käfig 4, danach sofort Thorne."""
+    g = offen(pw, url, siegel=6, tr=dict(sora=1, marlo=1, bruno=1, mags=1, vince=1), hh=1, ne=1, sc=1, sh=2, k2=1, ms=True, tm=mon(1, 28, 60), party=[mon(i, 70, 90) for i in range(4)], **spot_next_to(pw, url, 'neonis', 'nkade'))
+    g.auto(); g.page.keyboard.press('Enter'); g.wait('__bm.cur==="katak"'); g.idle(800)
+
+    def hin(x, y, dreh, was, fertig):
+        for _ in range(12):  # wird man erwischt, spielt der Automat und läuft danach weiter
+            r = g.js(LAUF, [x, y]); assert r != 'kein Weg', was; g.idle(500)
+            if g.js('[__bm.cur,__bm.P.x,__bm.P.y]') == ['katak', x, y]: break
+        else: raise AssertionError('kommt nicht an: ' + was)
+        g.page.keyboard.press(dreh, delay=30); g.page.wait_for_timeout(150); g.page.keyboard.press('Enter'); g.idle(900, 90000); assert g.js(fertig), was + ': ' + g.log()[-500:]
+    hin(17, 6, 'ArrowRight', 'Terminal', '__bm.F.ledger===1'); assert 'LIBER LUDORUM' in g.log()
+    hin(21, 7, 'ArrowRight', 'Käfig 4', '__bm.F.heistFree===1'); assert any(m['sid'] == 1 and m['lvl'] == 28 for m in g.js('__bm.P.party')), 'getradetes Ballmon fehlt'
+    eq([g.js('__bm.cur'), g.js('__bm.F.heist'), g.errors], ['neonis', 1, []], 'Thorne und Flucht'); assert 'Zwölf Ballmons raus' in g.log(), g.log()[-600:]; g.close()  # Thorne wartet direkt hinter dem Käfig
+
+
 def t_siccum_kinder(pw, url):
     """Die Kinder in Siccum: mitspielen, Bindung steigt, Purzelbaum kommt zurück und bleibt nach dem Laden."""
     g = offen(pw, url, siegel=4, sh=2, sc=2, party=[mon(0, 26, 60)], **spot_next_to(pw, url, 'siccum', 'skj')); g.auto(tempo=.01)
