@@ -1,7 +1,7 @@
 // US-Manager — Trade-Plan (Plan-Seite usmplan). Von Claude gepflegt, Stand 23.12.2026.
 // Die Werte-Tabelle rechnet die Seite selbst (Kader + P.kandidaten), hier stehen nur Plan und Text.
 const USM_PLAN = {
- "stand": "2026-12-23T07:15:00+01:00",
+ "stand": "2026-12-23T05:42:07.490Z",
  "bis": "10.01.",
  "daten": "Rangliste und Kader 22.12. (Spieltag 21.12.), Gehälter vom 20.12., Boxscores bis 22.12., Verletzungen 23.12.",
  "ziel": "Maximale Fantasy-Punkte und Platz 1. Teamwert nur als Mittel. Immer 1 Trade als Reserve für Ausfälle halten (Beyaz, 12.12.).",
@@ -11,13 +11,14 @@ const USM_PLAN = {
   "wert": 108.56
  },
  "ergebnis": {
-  "fp": 3333,
-  "rest": 13428,
-  "wert": 109.28,
-  "cash": 0.49
+  "fp": 3314,
+  "rest": 13688,
+  "wert": 108.61,
+  "cash": 0.13
  },
  "steps": [
   {
+   "done": true,
    "date": "2026-12-20",
    "label": "So 20.12. vor 22:00 (gekaufter Trade)",
    "trade": "Trade gekauft (1,5)",
@@ -33,6 +34,7 @@ const USM_PLAN = {
    "risiko": "Flagg hatte in der Vorsaison längere Ausfälle."
   },
   {
+   "done": true,
    "date": "2026-12-20",
    "label": "So 20.12. vor 22:00 (Reserve-Trade)",
    "trade": "gehaltener Gratis-Trade",
@@ -51,63 +53,78 @@ const USM_PLAN = {
    "date": "2026-12-27",
    "label": "Sa 26.12. 22:00 bis So 27.12. 21:30",
    "trade": "gehaltener Gratis-Trade (neuer kommt So 22:00)",
-   "out": "Mitchell, Davion",
-   "outSal": 8.28,
-   "in": "Ball, LaMelo",
-   "inSal": 7.27,
-   "cashAfter": 1.22,
+   "out": "Shannon Jr., Terrence",
+   "outSal": 4.24,
+   "in": "Camara, Toumani",
+   "inSal": 4.42,
+   "cashAfter": 0.03,
    "wirksam": "So 27.12. 22:00",
-   "spiele": "Bis Sonntag spielen beide 2×, danach bis 10.01. MIN und MIA je 7×.",
-   "warum": "Ball 7,27 → ~7,80, Mitchell 8,28 → ~8,08: +0,7 Wert und +1,0 Cash für den nächsten Schritt. Der Tausch selbst bringt kaum Punkte (Projektion 25,7 gegen 24,3 FP/G, dafür mehr Ausfallrisiko) – er bezahlt den nächsten. Den Sprung gibt es nur an diesem Sonntag.",
-   "alternativen": "Mitchell → Ausar Thompson (+2,4 FP/G, aber kein Cash) · Shannon → Camara (sicherste Punkte, kein Cash). Endgültige Wahl erst So ab 12:00 mit festen FP.",
-   "risiko": "Ball: 7 Spiele Pause wegen Knöchel bis 14.12. Seine 38 FP/G seit der Rückkehr sind eine Serie, kein neues Niveau (Saison 23,6). Edwards kommt laut Shams Mitte bis Ende Januar zurück → vorher wieder verkaufen."
+   "spiele": "Bis Sonntag spielen beide noch 2× – Warten kostet nur ~10 FP und hält die Reserve für Ausfälle. Kommt der Weihnachts-Trade, sofort damit machen.",
+   "warum": "Shannon (15,0 FP/G in 25 Min) verliert Minuten, sobald DiVincenzo (~03.01.) und Edwards (Mitte bis Ende Januar) zurück sind. Camara ist Stammspieler mit 32 Min und hat alle 29 Spiele gemacht: ~+150 FP bis Saisonende, bei kleinerer Shannon-Rolle eher +230.",
+   "alternativen": "John Collins 4,31 (etwas mehr Wert, aber Duren und Cunningham kommen zurück) · Mitchell → LaMelo Ball (+0,7 Wert und +1,0 Cash, aber keine Punkte) · Mitchell → Naz Reid (macht 2,2 Mio frei).",
+   "risiko": "Danach nur 0,03 Cash. Lillard soll um den 02.01. zurückkommen, das kostet Camara eher Würfe als Minuten."
   },
   {
    "date": "2027-01-03",
-   "label": "Sa 02.01. 22:00 bis So 03.01. 21:30 (früher, falls ein Weihnachts-Trade kommt)",
+   "label": "Sa 02.01. 22:00 bis So 03.01. 21:30",
    "trade": "Gratis-Trade vom 27.12.",
    "out": "Missi, Yves",
    "outSal": 3.71,
-   "in": "Camara, Toumani",
-   "inSal": 4.44,
-   "cashAfter": 0.49,
+   "in": "Maluach, Khaman",
+   "inSal": 3.3,
+   "cashAfter": 0.44,
    "wirksam": "So 03.01. 22:00",
-   "spiele": "Camara: Stammspieler, 32 Min im Schnitt, alle Spiele gemacht. Missi: Ersatz-Center, ~19 Min, fehlte schon 11-mal.",
-   "warum": "Schwächsten Platz ersetzen: 14,4 → 17,2 FP/G und deutlich mehr Spiele (~+210 FP bis Saisonende). Das Geld kommt aus Mitchell → Ball.",
-   "alternativen": "Shannon statt Missi abgeben (DiVincenzo und Edwards kommen im Januar zurück) · Duncan Robinson, Mikel Brown Jr., Jaren Jackson Jr. (noch Minuten-Limit).",
-   "risiko": "Danach nur noch 2 Center im Kader (Minimum)."
+   "spiele": "Maluach: ~23 Min zuletzt, 29 Spiele. Missi: ~19 Min zuletzt, nur 19 Spiele.",
+   "warum": "Missi hat den niedrigsten Restwert im Kader. Der Tausch bringt ~+130 FP, vor allem durch mehr Spiele, und macht 0,4 Mio für Naz Reid frei.",
+   "alternativen": "Risacher, Shead, LaRavia (alle 3,4–3,8 Mio und ähnlich stark).",
+   "risiko": "Mark Williams (Schulter) soll Anfang Februar zurückkommen, dann weniger Minuten für Maluach."
+  },
+  {
+   "date": "2027-01-10",
+   "label": "Sa 09.01. 22:00 bis So 10.01. 21:30",
+   "trade": "Gratis-Trade vom 03.01.",
+   "out": "Suggs, Jalen",
+   "outSal": 5.84,
+   "in": "Reid, Naz",
+   "inSal": 6.16,
+   "cashAfter": 0.13,
+   "wirksam": "So 10.01. 22:00",
+   "spiele": "Reid: 36 Min zuletzt, 28 Spiele. Suggs: 20 Spiele.",
+   "warum": "Suggs nimmt am 27.12. noch den Sprung auf ~5,84 mit. Danach kommen Banchero und Wagner zurück (ESPN ~29.12.), dann bekommt er weniger Würfe. Reid: 21,8 FP/G Projektion und fast jedes Spiel, ~+180 FP.",
+   "alternativen": "Daniss Jenkins, Gobert (~5,7–5,8), falls Reid zu teuer wird.",
+   "risiko": "Fällt Suggs bis dahin unter ~5,7, reicht es nicht für Reid."
   }
  ],
  "szenarien": [
   {
-   "name": "Plan: Mitchell → Ball, dann Missi → Camara",
-   "fp": 21,
-   "rest": 192,
-   "wert": 0.72,
-   "cash": 0.49,
-   "gekauft": 0,
-   "trades": "27.12. + 03.01.",
-   "urteil": "Punkte und Geld; jeden Sonntag bleibt um 22:00 eine Reserve."
-  },
-  {
-   "name": "Nur Punkte: Shannon → Camara, dann Missi → Claxton",
-   "fp": 16,
-   "rest": 232,
+   "name": "Plan: Shannon → Camara, Missi → Maluach, Suggs → Naz Reid",
+   "fp": 2,
+   "rest": 452,
    "wert": 0.05,
-   "cash": 0.1,
+   "cash": 0.13,
    "gekauft": 0,
-   "trades": "27.12. + 03.01.",
-   "urteil": "Etwa gleich viele Punkte, aber kein Geld für spätere Schritte."
+   "trades": "27.12. · 03.01. · 10.01.",
+   "urteil": "Meiste Punkte, jeder Schritt lohnt sich auch allein. Jeden Sonntag bleibt eine Reserve."
   },
   {
-   "name": "Mitchell → Ausar Thompson, dann Missi → Claxton",
-   "fp": 37,
-   "rest": 180,
-   "wert": 0.25,
-   "cash": 0.17,
+   "name": "Mitchell → Naz Reid, Missi → Jenkins, Shannon → Camara",
+   "fp": 42,
+   "rest": 391,
+   "wert": 0.29,
+   "cash": 0.19,
    "gekauft": 0,
-   "trades": "27.12. + 03.01.",
-   "urteil": "Gleichwertig, wenn Ball sich verletzt oder schwach spielt."
+   "trades": "27.12. · 03.01. · 10.01.",
+   "urteil": "Fast gleich gut; Suggs bleibt im Kader."
+  },
+  {
+   "name": "Geld zuerst: Mitchell → LaMelo Ball, Missi → Camara, Suggs → Naz Reid",
+   "fp": 23,
+   "rest": 372,
+   "wert": 0.72,
+   "cash": 0.18,
+   "gekauft": 0,
+   "trades": "27.12. · 03.01. · 10.01.",
+   "urteil": "Mehr Teamwert, aber der erste Trade bringt keine Punkte. Lohnt sich erst, wenn Ball ~28 FP/G hält."
   },
   {
    "name": "Keine Trades",
@@ -130,7 +147,7 @@ const USM_PLAN = {
    "meFpg": 21.12,
    "topFpg": 21.73
   },
-  "kern": "Platz 1 (MortyJerks) ist 829 FP weg, am 12.12. waren es 547. Zwei Gründe: Er hat 27 Spiele mehr (97 % der möglichen, du 91 %) und 0,6 FP/G mehr. Dein Kader projiziert jetzt 23,2 FP/G statt der bisherigen 21,1. Das reicht zum Aufholen, aber nicht zum Überholen – dafür braucht es rund 24 FP/G und mindestens 92 % der Spiele.",
+  "kern": "Platz 1 (MortyJerks) ist 829 FP weg, am 12.12. waren es 547. Zwei Gründe: Er hat 27 Spiele mehr (97 % der möglichen, du 91 %) und 0,6 FP/G mehr. Dein Kader projiziert jetzt 23,2 FP/G statt der bisherigen 21,1, mit dem Plan 23,5. Das reicht zum Aufholen, aber noch nicht zum Überholen – dafür braucht es rund 24 FP/G und mindestens 92 % der Spiele.",
   "weg": [
    {
     "wann": "Jeden Sonntag 12:00–21:30",
@@ -138,14 +155,14 @@ const USM_PLAN = {
     "warum": "Die FP stehen fest, die Preise sind noch alt: Steiger kaufen, Faller verkaufen. Am 20.12. brachte das ~3,2 Mio Unterschied."
    },
    {
-    "wann": "Bis Mitte Januar",
-    "was": "Schwächste Plätze ersetzen (Missi, Shannon, Demin)",
-    "warum": "Jeder Schritt von ~14 auf ~17–18 FP/G bringt ~150–220 FP bis Saisonende."
+    "wann": "Bis 10.01.",
+    "was": "Shannon, Missi und Suggs ersetzen",
+    "warum": "Die drei Plätze mit den meisten Ausfällen bzw. schrumpfender Rolle: zusammen ~+450 FP bis Saisonende."
    },
    {
-    "wann": "Vor Edwards’ Rückkehr (Mitte/Ende Januar)",
-    "was": "Ball wieder verkaufen",
-    "warum": "Mit Edwards sinken Balls Würfe; vorher ist der Preis am höchsten."
+    "wann": "Danach",
+    "was": "Demin und einen der 8-Mio-Spieler verbessern",
+    "warum": "Demin (~11,6 FP/G) ist der nächste schwache Platz; Geld kommt aus den Sonntags-Sprüngen."
    },
    {
     "wann": "laufend",
@@ -239,12 +256,12 @@ const USM_PLAN = {
   "grenzen": "Kader der Spitze nicht einsehbar; gerechnet mit seinem FP/G-Schnitt und Anteil der gespielten Spiele. Die Führung wechselt oft (seit 12.12.: BW_Allstars, SuperTrooper, MortyJerks), der Rückstand kann also auch gegen einen anderen gelten."
  },
  "beobachten": [
-  "Weihnachts-Trade: 2023 gab es am 25.12. einen „Surprise Trade“, dieses Jahr sind zwei geheime Termine angekündigt. Kommt er, Mitchell → Ball sofort damit machen.",
+  "Weihnachts-Trade: 2023 gab es am 25.12. einen „Surprise Trade“, dieses Jahr sind zwei geheime Termine angekündigt. Kommt er, Shannon → Camara sofort damit machen.",
   "Sharpe (Hüfte) und Shannon (Handgelenk): beide fraglich für die Nacht auf Do.",
-  "Murray-Boyles: 37 FP/G in den letzten 4 Spielen, solange Barnes fehlt (Untersuchung ~27.12.). Behalten – auch seine Projektion (20,4) liegt über dem Preis; Minuten nach Barnes’ Rückkehr beobachten.",
+  "Murray-Boyles: 37 FP/G in den letzten 4 Spielen, solange Barnes fehlt (Untersuchung ~27.12.). Behalten – auch seine Projektion (20,4) liegt über dem Preis.",
   "Suggs: Banchero und Wagner laut ESPN ab ~29.12. zurück, dann weniger Würfe.",
-  "Shannon: DiVincenzo (~03.01.) und Edwards (Mitte/Ende Januar) kosten Minuten.",
-  "Randle: zuletzt 8 FP in 22 Min, fällt am Sonntag auf ~7,8."
+  "Randle: zuletzt 8 FP in 22 Min, fällt am Sonntag auf ~7,8.",
+  "LaMelo Ball: 38 FP/G seit der Rückkehr am 14.12. Hält er das bis Sonntag, wird Mitchell → Ball gleichwertig."
  ],
  "regeln": [
   "Trades wirken täglich 22:00; Gratis-Trade und neue Gehälter So 22:00.",
@@ -256,15 +273,15 @@ const USM_PLAN = {
  ],
  "next": "Nächster Termin: So 27.12. ab 12:00 – FP stehen fest, dann endgültige Wahl. Eintragen bis 21:30.",
  "kandidaten": [
-  "LaMelo Ball",
   "Toumani Camara",
-  "Ausar Thompson",
-  "Nicolas Claxton",
+  "Khaman Maluach",
   "Naz Reid",
-  "Mikel Brown Jr.",
-  "Duncan Robinson",
-  "Jaren Jackson Jr.",
-  "Ryan Rollins",
-  "Kingston Flemings"
+  "John Collins",
+  "LaMelo Ball",
+  "Daniss Jenkins",
+  "Ausar Thompson",
+  "Zaccharie Risacher",
+  "Jamal Shead",
+  "Rudy Gobert"
  ]
 };

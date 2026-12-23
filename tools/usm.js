@@ -1127,7 +1127,7 @@
       const P = data.USM_PLAN, L = data.USM_LIVE;
       if (!P) return head('Plan', 'Trade-Plan für die nächsten Wochen') + MFHFB.ui.empty('Noch kein Plan', 'leagues/usm/data/usm-plan.js fehlt.', '🗺️');
       const roster = new Set(((L && L.players) || []).map(p => p.name));
-      const status = s => (roster.has(s.in) && !roster.has(s.out)) ? 'done' : 'open';
+      const status = s => s.done || (roster.has(s.in) && !roster.has(s.out)) ? 'done' : 'open';
       let nextMarked = false;
       const steps = P.steps.map(s => { let st = status(s); if (st === 'open' && !nextMarked) { st = 'next'; nextMarked = true; } return { ...s, st }; });
       const stLabel = { done: '<span class="usm-plan-st done">✓ erledigt</span>', next: '<span class="usm-plan-st next">als Nächstes</span>', open: '<span class="usm-plan-st">offen</span>' };
