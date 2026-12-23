@@ -17,7 +17,7 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 - Ballmon-Skripte je Region liegen in `ballmon/kitbash/`, Palus dort in `palus.py`.
 - Figuren und Feinschliff liegen in `ballmon2/kitbash/`:
   - `figuren.py` färbt alle Trainer aus den Tuxemon-Vorlagen um. Karte und Kampf zeigen dieselbe Person.
-  - `schliff.py` macht den gemeinsamen Feinschliff (dunkle Kontur, höchstens 16 bis 20 Farben, keine Störpixel).
+  - `schliff.py` macht den gemeinsamen Feinschliff (dunkle Kontur, höchstens 16 Farben, keine Störpixel; bei Menschen mit `mensch=True` schonender, sonst verschwinden Finger).
   - `einsetzen.py` baut beides samt `atlas_roh.png` in `index.html` ein. Neue Ballmons kommen roh in `atlas_roh.png`.
 - Bildregel: Alles wird auf 240 x 160 gezeichnet und in ganzen Stufen vergrößert (`schirmMass`, `zeigen`). Figuren stehen in Originalgröße. Nie mit krummen Faktoren skalieren, dafür gibt es `passend` (kleiner, geduckt) und `verdreht` (gedreht).
 - Design-Docs (Story, Städte, Entwicklungen, Soundtrack) liegen im claude.ai-Projekt „Ball-Monster-Game“.

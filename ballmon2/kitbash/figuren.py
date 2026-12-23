@@ -36,31 +36,32 @@ def rechts(im): return im.crop((64, 0, 128, 64))
 FERTIG = {}
 def ab(k, kampfbild, kartenbild): FERTIG[k] = (kampfbild, kartenbild)
 
-# ---------------------------------------------------------------- Kade: rote Zacken, Sonnenbrille, Collegejacke, Football
+# ---------------------------------------------------------------- Kade. Hände nach zwei anderen Tuxemon-Figuren: Griff um den Ball vom Coach, zeigende Hand vom Bergmann
 F = dict(k='#14141c', s='#ffd1b5', d='#d99d72', m='#8a3f3f', b='#8a4a20', c='#c07838', B='#5a2a10', w='#ffffff', l='#6fb7e8', L='#2a3a55', g='#f2a83a', G='#c07a1c', n='#3f3a68', N='#2b2749', u='#221e3a', r='#741d0d', R='#c72a00')
 def kade_kampf():
+    """Rivale: rote Zacken, Sonnenbrille, Collegejacke mit K, zeigt auf dich, Football unterm Arm"""
     im = rechts(kampf('scientist_fiery')); p = im.load()
-    # Werkzeugtasche und Zopf an der Hüfte weg
-    setz(im, [(x, y) for y in range(27, 43) for x in range(20, 27) if p[x, y][3] and '%02x%02x%02x' % p[x, y][:3] in ('741d0d', 'c72a00', '614022', 'e58d3e', 'a9672c', 'c46817', 'd99d72', 'd0bf5f', 'fd893b', 'b47359') or (x, y) in ((23, 34),)], None)
-    rest = [(x, y) for y in range(27, 43) for x in range(20, 26) if p[x, y][3] and not (y > 38 and x > 22)]; setz(im, rest, None)
-    # Jacke: dunkler Rumpf, weiße Ärmel, goldene Bündchen, K auf der Brust
+    # Werkzeugtasche und Zopf an der Hüfte, Reagenzglas samt erhobenem Arm und der alte linke Arm fallen weg
+    setz(im, [(x, y) for y in range(27, 43) for x in range(20, 27) if p[x, y][3] and '%02x%02x%02x' % p[x, y][:3] in ('741d0d', 'c72a00', '614022', 'e58d3e', 'a9672c', 'c46817', 'd99d72', 'd0bf5f', 'fd893b', 'b47359') or (x, y) == (23, 34)], None)
+    setz(im, [(x, y) for y in range(27, 43) for x in range(20, 26) if not (y > 38 and x > 22)], None)
+    setz(im, [(x, y) for y in range(10, 29) for x in range(41, 60)] + [(x, y) for y in range(20, 29) for x in (39, 40)] + [(x, y) for y in range(20, 33) for x in range(8, 25)] + [(x, y) for y in range(26, 33) for x in (25,)], None)
+    # Jacke: dunkler Rumpf, goldene Knopfleiste und Bündchen
     rumpf = lambda x, y: 28 <= x <= 38 and 20 <= y <= 37 or 26 <= x <= 27 and 30 <= y <= 37
-    im = um(im, {'ffffff': F['n'], 'e3e3e3': F['N'], 'f3f3f3': F['n'], '707070': F['g'], 'a9672c': F['n'], 'a9832f': F['n']}, rumpf)
-    im = um(im, {'707070': '#4a4a5c'}); p = im.load()
+    im = um(im, {'ffffff': F['n'], 'e3e3e3': F['N'], 'f3f3f3': F['n'], '707070': F['g'], 'a9672c': F['n'], 'a9832f': F['n']}, rumpf); im = um(im, {'707070': '#4a4a5c'}); p = im.load()
     for y in (36, 37):
         for x in range(26, 39):
             if p[x, y][3] and '#%02x%02x%02x' % p[x, y][:3] in (F['n'], F['N'], F['g']): p[x, y] = h(F['g'] if y == 36 else F['G'])
-    bild(im, 34, 23, ['.wnnw', '.wnwn', '.wwnn', '.wnwn', '.wnnw'], F)
-    # Gesicht: Sonnenbrille statt Augen, glattes Kinn, schiefes Grinsen
+    bild(im, 29, 23, ['w..w', 'w.w.', 'ww..', 'w.w.', 'w..w'], F)
+    # Gesicht: Sonnenbrille, glattes Kinn, schiefes Grinsen
     bild(im, 31, 12, ['kkkkkkkkk', 'kklLkklLk', 'skkkskkkd', '.ssssssd.', 'rdsssdsdk', 'kdsssmmsk', '.kdddddk.'], F)
-    # Haarspitzen rechts kürzer, dort ist jetzt der Football
-    setz(im, [(x, y) for y in range(3, 20) for x in range(41, 49) if not (y > 15 and p[x, y][3])], None)
-    bild(im, 40, 3, ['...kkkkk...', '.kkccwccbk.', 'kbwcwwwcbwk', 'kbwbbwbbbwk', '.kBbbbbbBk.', '..kkBBBkk..'], F)
-    bild(im, 42, 9, ['.kssdk', 'ksssdk', 'ksssdk', 'kdssdk', 'kdddk.', 'kgggk.', 'kGGGk.'], F)
-    # Bündchen links
-    for y in range(26, 29):
-        for x in range(17, 23):
-            if p[x, y][3] and p[x, y][:3] == (255, 255, 255) and x + (y - 26) < 23 and y > 26: p[x, y] = h(F['g'])
+    # Haare: aus dem einen Horn werden drei Zacken
+    bild(im, 28, 0, ['.rr....r.......', '.rRr..rRr....rr', '.rRRrrROr..rrRr', '.rRRRROOrrrRORr', 'rRRROOOOOOOOOr_'], dict(F, O='#fd893b'))
+    setz(im, [(28, 20), (29, 20)], F['n']); setz(im, [(37, 19)], F['k'])
+    A = dict(F, v='#ffffff', o='#d3d9e8', q='#4a4a5c', S='#ffe6d6')
+    # Linke Hand zeigt auf dich
+    bild(im, 8, 20, ['.................qqq', '...............qqvvv', '..............qvvvvv', '............qqvvvvvv', '...........qvvvvvvvk', '..........qvvvvvokkq', '.........qvvvvokk...', '........kggvvok.....', '......kkssgGok......', '..kkkksssssGk.......', '.kssssssmssk........', '..kkkkdsmsdk........', '......kdssk.........', '.......kkk..........'], A)
+    # Football unterm Arm, vier Finger liegen darüber (Handhaltung nach dem Tuxemon-Coach)
+    bild(im, 36, 20, ['...kkk..........', '...vvvkk........', '...vvvvok.......', '...qvvvook......', '...qvvvvok......', '...qkvvvook.....', '...k.kvvvok.....', '...k.kvvvok.....', '...kkkvvvok.....', '...kkkvvookk....', '..kwbkgggGkbkk..', '.kbwckssSdkcbwk.', 'kbbwsssdsdkcbwbk', 'kbbwsdsdskcbbwbk', '.kbwkskSdkbbBwk.', '..kkBkBkkBBBkk..', '....kkkkkkkk....'], A)
     return im
 # Karte: zwölf Bilder (drei Schritte, vier Richtungen), hier nur die Zeilen, die sich ändern
 KADE = {(1, 0): {20: '..#qkkkkkkkkq#..', 21: '.#RrqklsslkqrR#.', 24: '.qsWWnnggnnWWdq.', 25: '.qss#nnggnn#ssq.', 26: '..q#NnnggnnN#q..', 27: '...#JJggggJJ#...'},
@@ -112,7 +113,12 @@ ab('bruno', rechts(kampf('firefighter')), karte('firefighter'))
 ab('hilde', rechts(kampf('picnicker')), karte('picnicker'))
 ab('mags', um(rechts(kampf('granny')), {'973e35': '5a5fd8', '672a23': '3a3da6', '7f322c': '4548b8', '352d29': '2b2a4a', '421c1b': '1f2060', 'ffd9a0': 'ffd9a0', 'e4cda0': 'eef2ff', 'cc9157': 'cc9157', '726655': '6a6c9a', '4d463d': '484a74', '341312': '1c1a3c', 'c5a87d': 'b8c4e4', 'cc9157': 'c49a78'}), karte('granny_blue'))
 VJ = {'dedcdb': 'e83fa8', 'f3f2f1': 'ff86cf', '94908f': 'a01f7a', '444241': '4a1040'}
-ab('vince', um(rechts(kampf('professor')), VJ, lambda x, y: y > 15 and not (x < 26 and 27 < y < 36 and x < 24)), um(karte('professor'), {'f7f7f7': 'f050b0', 'f6f6f6': 'f050b0', 'c0c0d1': 'b02a88', 'dbdbdb': 'ffb0e0', '4c4eb3': '3a3448', '444687': '2a2436', '4f52d2': '3a3448', '4143b5': '2a2436', '383838': '8a1a68', '4f4f4f': '8a1a68', '82828a': 'b02a88'}))
+def vince_kampf():
+    im = um(rechts(kampf('professor')), VJ, lambda x, y: y > 15 and not (x < 20 and 27 < y < 36))
+    # erhobene Hand mit drei klar getrennten Fingern und Daumen, in der Vorlage ist sie nur ein heller Block
+    bild(im, 43, 16, ['...k....', '.kkhkk..', 'khmhmhk.', 'khmhmhk.', 'kimimikk', 'kimimikik'[:8], 'iiiiiiik', 'iiiiiik.', 'iiiiik..'], {'k': '#26161a', 'h': '#ffe4c8', 'i': '#f3c6ad', 'm': '#a5674a'}); setz(im, [(50, 21)], '#f3c6ad'); setz(im, [(51, 21), (50, 22)], '#26161a')
+    return im
+ab('vince', vince_kampf(), um(karte('professor'), {'f7f7f7': 'f050b0', 'f6f6f6': 'f050b0', 'c0c0d1': 'b02a88', 'dbdbdb': 'ffb0e0', '4c4eb3': '3a3448', '444687': '2a2436', '4f52d2': '3a3448', '4143b5': '2a2436', '383838': '8a1a68', '4f4f4f': '8a1a68', '82828a': 'b02a88'}))
 def zahra_kampf():
     im = rechts(kampf('desert_female'))
     im = um(im, {'776155': '3a2844', 'a68568': '63486e', '9a8f6f': '3a2844'}, lambda x, y: y < 16 or 36 <= x <= 41 and y < 21)

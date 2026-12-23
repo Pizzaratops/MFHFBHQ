@@ -25,10 +25,10 @@ for k, (a, o) in figuren.FERTIG.items():
     if a is not None:
         if k == 'me': a = a.crop((0, 6, 64, 90))
         elif a.width == 128: a = a.crop((64, 0, 128, 64))
-        a = schliff(a, n=20, aufhellen=False); K[k] = a; b = a.getbbox(); CROP[k] = [b[0], b[2] - b[0]]
+        a = schliff(a, n=24, aufhellen=False, mensch=True); K[k] = a; b = a.getbbox(); CROP[k] = [b[0], b[2] - b[0]]
     if o is not None: O[k] = raster(o, 16, 32)
 # Odette behält ihr grünes Ölzeug aus der bisherigen Fassung
-t = Image.open(HIER / 'odette_kampf.png').convert('RGBA').crop((64, 0, 128, 64)); K['odette'] = schliff(t, aufhellen=False); b = K['odette'].getbbox(); CROP['odette'] = [b[0], b[2] - b[0]]; O['odette'] = raster(Image.open(HIER / 'odette_karte.png'), 16, 32)
+t = Image.open(HIER / 'odette_kampf.png').convert('RGBA').crop((64, 0, 128, 64)); K['odette'] = schliff(t, n=24, aufhellen=False, mensch=True); b = K['odette'].getbbox(); CROP['odette'] = [b[0], b[2] - b[0]]; O['odette'] = raster(Image.open(HIER / 'odette_karte.png'), 16, 32)
 def einsetzen(s):
     """Kartenfiguren, Trainerbilder und Ballmons im Quelltext s ersetzen"""
     L = s.split('\n'); a = next(i for i, l in enumerate(L) if l.startswith('const OWSRC={')); b = next(i for i, l in enumerate(L) if l.startswith('const TRCROP='))

@@ -46,8 +46,9 @@ def stoerpixel(g, von=26, bis=150):
                 c = max(set(v), key=lambda c: (v.count(c), -abstand(q, c)))
                 if v.count(c) >= 3: neu[y][x] = c
     return neu
-def kontur(g, ziel=(20, 38), mitte=True):
-    """Äußerster Ring: dunkel und leicht im Farbton der Fläche dahinter. Dünne Teile (Fühler, Blitze) behalten ihre Farbe."""
+def kontur(g, ziel=(20, 38), mitte=True, grenze=256):
+    """Äußerster Ring: dunkel und leicht im Farbton der Fläche dahinter. Dünne Teile (Fühler, Blitze) behalten ihre Farbe.
+    Bei Menschen (grenze=120) werden nur vorhandene dunkle Linien angeglichen. Sonst verschwinden schmale Finger in der Kontur."""
     H, W = len(g), len(g[0]); rand = [[bool(g[y][x]) and any(c is None and (0 <= a < W and 0 <= b < H or b < H and mitte) for a, b, c in nachbarn(g, x, y)) for x in range(W)] for y in range(H)]
     neu = [z[:] for z in g]
     for y in range(H):
@@ -55,7 +56,9 @@ def kontur(g, ziel=(20, 38), mitte=True):
             if not rand[y][x]: continue
             inn = [c for a, b, c in nachbarn(g, x, y, True) if c and not rand[b][a]]
             if not inn: continue
-            q = g[y][x]; b = max(inn + [q], key=lambda c: (max(c) - min(c)) * (.4 + hell(c) / 255)); hh, s, v = colorsys.rgb_to_hsv(*(k / 255 for k in b))
+            q = g[y][x]
+            if hell(q) > grenze: continue
+            b = max(inn + [q], key=lambda c: (max(c) - min(c)) * (.4 + hell(c) / 255)); hh, s, v = colorsys.rgb_to_hsv(*(k / 255 for k in b))
             L = min(ziel[1], max(ziel[0], hell(q)));   # schwarz wird angehoben, hell wird abgedunkelt
             t = colorsys.hsv_to_rgb(hh, min(.75, s * .9 + .12), 1); f = L / max(1, hell([k * 255 for k in t])); neu[y][x] = tuple(min(255, round(k * 255 * f)) for k in t)
     return neu
@@ -72,11 +75,11 @@ def tinte(g): return [[TINTE if q and hell(q) < 17 else q for q in z] for z in g
 def krumen(g):
     """Lose Einzelpixel ohne jeden Nachbarn weg."""
     return [[q if q and any(c for _, _, c in nachbarn(g, x, y, True)) else None for x, q in enumerate(z)] for y, z in enumerate(g)]
-def schliff(im, n=16, klein=False, aufhellen=True):
+def schliff(im, n=16, klein=False, aufhellen=True, mensch=False):
     g = lesen(im); g = krumen(g); g = farben_ordnen(g, n)
-    if not klein: g = stoerpixel(g)
+    if not klein and not mensch: g = stoerpixel(g)
     if aufhellen: g = umfang(g)
-    g = kontur(g); g = tinte(g); return malen(g)
+    g = kontur(g, grenze=120 if mensch else 256); g = tinte(g); return malen(g)
 def schliff_atlas(a):
     """Ballmon-Atlas: je Zeile vorn 64 x 64, hinten 64 x 64, zwei Symbole 24 x 24"""
     a = a.convert('RGBA'); z = Image.new('RGBA', a.size, (0, 0, 0, 0))
