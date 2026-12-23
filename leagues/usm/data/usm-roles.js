@@ -1,7 +1,7 @@
 // Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.
 // kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).
 const USM_ROLES = {
- "updated": "2026-12-23T19:32:08.165Z",
+ "updated": "2026-12-23T21:15:29.650Z",
  "players": {
   "Tolu Smith": [
    {
@@ -198,7 +198,7 @@ const USM_ROLES = {
     "mate": "CJ McCollum",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-26",
+    "ret": "2026-12-29",
     "with": {
      "g": 23,
      "min": 24.7,
@@ -216,7 +216,7 @@ const USM_ROLES = {
     "mate": "CJ McCollum",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-26",
+    "ret": "2026-12-29",
     "with": {
      "g": 21,
      "min": 24.5,
@@ -232,7 +232,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-26",
+    "ret": "2026-12-29",
     "with": {
      "g": 20,
      "min": 24.1,
@@ -250,7 +250,7 @@ const USM_ROLES = {
     "mate": "CJ McCollum",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-26",
+    "ret": "2026-12-29",
     "with": {
      "g": 18,
      "min": 14.9,
@@ -266,7 +266,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-26",
+    "ret": "2026-12-29",
     "with": {
      "g": 17,
      "min": 14.6,
@@ -284,7 +284,7 @@ const USM_ROLES = {
     "mate": "CJ McCollum",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-26",
+    "ret": "2026-12-29",
     "with": {
      "g": 19,
      "min": 14.7,
@@ -300,7 +300,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-26",
+    "ret": "2026-12-29",
     "with": {
      "g": 18,
      "min": 14.4,
@@ -370,7 +370,7 @@ const USM_ROLES = {
     "mate": "Darryn Peterson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-26",
+    "ret": "2026-12-30",
     "with": {
      "g": 26,
      "min": 34.4,
