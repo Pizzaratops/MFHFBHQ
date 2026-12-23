@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-22T22:18:36.873Z",
+  "generatedAt": "2026-12-23T00:03:27.596Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -89,7 +89,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "WSH",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 14.6,
           "last3AvgPoints": 4.9,
@@ -882,7 +882,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 6.6,
-          "projPoints": 9
+          "projPoints": 8.9
         },
         {
           "name": "Brian Robinson Jr.",
@@ -1005,7 +1005,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.4,
           "last3AvgPoints": 16.2,
-          "projPoints": 13.9
+          "projPoints": 13.8
         },
         {
           "name": "Brock Bowers",
@@ -1410,7 +1410,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "MIN",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 9.3,
           "last3AvgPoints": 11.9,
@@ -1942,11 +1942,11 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "WAS",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 14.6,
           "last3AvgPoints": 14.6,
-          "projPoints": 9.1
+          "projPoints": 9.3
         },
         {
           "name": "Nico Collins",
@@ -2032,7 +2032,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "HOU",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 4.4,
           "last3AvgPoints": 9.5,
@@ -2577,7 +2577,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "PHI",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 7.8,
           "last3AvgPoints": 6.3,
@@ -3683,7 +3683,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17,
           "last3AvgPoints": 16.9,
-          "projPoints": 9
+          "projPoints": 9.1
         },
         {
           "name": "Jahan Dotson",
@@ -3694,7 +3694,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18,
           "last3AvgPoints": 9.9,
-          "projPoints": 7
+          "projPoints": 6.9
         },
         {
           "name": "Malik Willis",
@@ -4063,7 +4063,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.4,
           "last3AvgPoints": 16.2,
-          "projPoints": 13.9
+          "projPoints": 13.8
         },
         {
           "name": "Ladd McConkey",
