@@ -3655,9 +3655,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910169",
-      line: "Toronto Raptors @ Washington Wizards (6:17 - 2nd)",
+      line: "Toronto Raptors @ Washington Wizards (1:11 - 3rd)",
       completed: false,
-      statusText: "6:17 - 2nd",
+      statusText: "1:11 - 3rd",
       away: {
         abbr: "TOR", name: "Toronto Raptors", score: null,
         players: [
@@ -3673,9 +3673,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910170",
-      line: "Detroit Pistons @ Oklahoma City Thunder (12/22 - 8:00 PM EST)",
+      line: "Detroit Pistons @ Oklahoma City Thunder (6:26 - 2nd)",
       completed: false,
-      statusText: "12/22 - 8:00 PM EST",
+      statusText: "6:26 - 2nd",
       away: {
         abbr: "DET", name: "Detroit Pistons", score: null,
         players: [
