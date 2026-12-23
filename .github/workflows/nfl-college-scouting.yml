@@ -19,7 +19,10 @@ name: NFL College Scouting Sync
 # Saisonwechsel: Die neue College-Saison gilt ab den ersten Zahlen Ende August,
 # der neue Draft-Jahrgang, sobald nflverse den Draft hat. Beides ohne Handgriff.
 #
-# Täglich 10 Uhr Berlin + manuell startbar. Voll-Neuaufbau: manuell mit
+# Kontingent: CFBD erlaubt 1.000 Abrufe im Monat. Die Skripte holen deshalb höchstens
+# einmal am Tag (Offseason und Recruiting: dienstags), egal wie oft dieser Lauf startet
+# (sports/nfl/scripts/lib/cfbd.js). Ist es leer, geht es am Monatsersten weiter.
+# Täglich 10 Uhr Berlin + manuell startbar. Voll-Neuaufbau (rund 85 Abrufe): manuell mit
 # COLLEGE_REBUILD (siehe Eingabe beim manuellen Start).
 
 on:

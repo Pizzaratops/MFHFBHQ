@@ -727,21 +727,31 @@
     if (!pl || pl.seasons.length < 2) return '';
     const e = ctx.ui.esc, C = ctx.data.COLLEGE_SCOUTING, cur = C.meta.currentSeason;
     const feats = (C.meta.features || {})[st.pos] || [];
+    const live = y => y === cur && MX.progress(C) < 1; // unfertige Saison (nach rund 13 Wochen ist das Volumen komplett)
     const asc = pl.seasons.map((s, i) => ({ s, w: pl.w[i] })).sort((a, b) => a.s.year - b.s.year);
-    const chips = [['mix', `Mix ${yrsLabel(pl)}`]].concat(asc.map(({ s }) => [String(s.year), String(s.year) + (s.year === cur ? '*' : '')]))
+    const chips = [['mix', `Mix ${yrsLabel(pl)}`]].concat(asc.map(({ s }) => [String(s.year), String(s.year) + (live(s.year) ? '*' : '')]))
       .map(([k, l]) => `<a class="seg-btn${(me.mix ? 'mix' : String(me.year)) === k ? ' active' : ''}" href="${ctx.href('collegescouting', st.pos, pl.rawId, k)}"${k === 'mix' ? ' title="Gewichteter Mix aller Saisons im gewählten Zeitraum (Gewichte siehe Tabelle)"' : ''}>${e(l)}</a>`).join('');
     const cols = STAT_LINE[st.pos];
     const pct = Math.round(MX.progress(C) * 100);
-    const row = (s, w, cls) => `<tr class="${cls || ''}"><td>${e(s.mix ? 'Mix' : s.year + (s.year === cur ? '*' : ''))}</td><td>${e(s.mix ? '' : s.team)}</td>
+    const row = (s, w, cls) => `<tr class="${cls || ''}"><td>${e(s.mix ? 'Mix' : s.year + (live(s.year) ? '*' : ''))}</td><td>${e(s.mix ? '' : s.team)}</td>
       ${cols.map(([k]) => `<td class="num">${s.mix || s[k] == null ? '—' : k === 'compPct' ? fmtFeat(k, s[k]) : Math.round(s[k]).toLocaleString('de-DE')}</td>`).join('')}
       ${feats.map(f => `<td class="num">${fmtFeat(f, s[f])}</td>`).join('')}
       <td class="num">${w != null ? Math.round(w * 100) + ' %' : ''}</td></tr>`;
     return `<div class="cs-seasons">
       <div class="seg" role="group" aria-label="Saison">${chips}</div>
-      <div class="cs-hist-wrap"><table class="table compact cs-hist" data-nosort><thead><tr><th>Saison</th><th>Team</th>${cols.map(([, l]) => `<th class="num">${e(l)}</th>`).join('')}${feats.map(f => `<th class="num">${e(FEATURE_LABELS[f] || f)}</th>`).join('')}<th class="num" title="Anteil am Mix: 50/30/20/10 % nach Aktualität${pl.seasons.some(s => s.year === cur) ? `, laufende Saison × ${pct} % Saisonfortschritt` : ''}">Anteil am Mix</th></tr></thead>
+      <div class="cs-hist-wrap"><table class="table compact cs-hist" data-nosort><thead><tr><th>Saison</th><th>Team</th>${cols.map(([, l]) => `<th class="num">${e(l)}</th>`).join('')}${feats.map(f => `<th class="num">${e(FEATURE_LABELS[f] || f)}</th>`).join('')}<th class="num" title="Anteil am Mix: 50/30/20/10 % nach Aktualität${pl.seasons.some(s => live(s.year)) ? `, laufende Saison × ${pct} % Saisonfortschritt` : ''}">Anteil am Mix</th></tr></thead>
       <tbody>${asc.map(({ s, w }) => row(s, w, !me.mix && s.year === me.year ? 'on' : '')).join('')}${pl.mix ? row(pl.mix, null, 'mix' + (me.mix ? ' on' : '')) : ''}</tbody></table></div>
-      ${pl.seasons.some(s => s.year === cur) ? `<div class="muted cs-hint">* laufende Saison (${pct} % gespielt) — Volumen noch unvollständig, Shares/PPA schon vergleichbar.</div>` : ''}
+      ${pl.seasons.some(s => live(s.year)) ? `<div class="muted cs-hint">* laufende Saison (${pct} % gespielt) — Volumen noch unvollständig, Shares/PPA schon vergleichbar.</div>` : ''}
     </div>`;
+  }
+
+  // Von wann sind die Zahlen? Das Kontingent der Quelle kann vor Monatsende leer sein (meta.quotaUntil)
+  function standTip(M) {
+    const day = iso => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' });
+    const pause = M.quotaUntil && new Date(M.quotaUntil) > new Date();
+    return tip(`Zahlen vom ${day(M.lastSync)}${pause ? ' ⏸️' : ''}`, pause
+      ? `Die Abrufe bei CollegeFootballData.com sind für diesen Monat aufgebraucht. Ab dem ${day(M.quotaUntil)} geht es weiter, dann werden alle Spiele nachgeholt.`
+      : 'Solange gespielt wird, kommen sie jeden Tag um 10 Uhr, auch aus Bowls und Playoffs. In der Offseason dienstags. Quelle: CollegeFootballData.com.');
   }
 
   function mainHtml(ctx, st, N) {
@@ -794,12 +804,12 @@
       return `
         <div class="page-head">
           <h1 class="page-title display">${tip('🎓 College Scouting', 'Bekannte Grenzen: CFBD erfasst keine Slot/Outside-Alignment- oder Route-Tree-Daten — zwei Receiver mit gleicher Target Share können völlig unterschiedliche NFL-Rollen bekommen. College Production Comp = reine Ähnlichkeit der Produktion. NFL Comps = gedraftete Spieler mit ähnlicher Entwicklung + Produktion samt ihrem NFL-Ausgang (Gewichte per Backtest gewählt) — Orientierung, keine Prognose. Quellen: CollegeFootballData, nflverse, FantasyPros (über DynastyProcess).')}</h1>
-          <div class="page-sub">Aktuelle College-Spieler (keine Draftees/UDFAs) · ${shown.length} ${st.pos}-Prospects mit Mindest-Volumen${nInact ? ` (${nInact} inaktive 💤 ausgeblendet)` : ''} · ${tip(st.only ? `Saison ${st.only}` : st.win > 1 ? `Saison-Mix ${years.join('/')}` : `Saison ${cur}`, 'Eine Zeile pro Spieler. Der Zeitraum bestimmt, welche Saisons in seinen Mix einfließen: Gewichte 50/30/20/10 % nach Aktualität, die laufende Saison anteilig nach Saisonfortschritt. Gemittelt werden Shares, PPA und Usage (keine Volumenwerte). Einzelne Saisons sind im Detailbereich umschaltbar.')}</div>
+          <div class="page-sub">Aktuelle College-Spieler (keine Draftees/UDFAs) · ${shown.length} ${st.pos}-Prospects mit Mindest-Volumen${nInact ? ` (${nInact} inaktive 💤 ausgeblendet)` : ''} · ${standTip(C.meta)} · ${tip(st.only ? `Saison ${st.only}` : st.win > 1 ? `Saison-Mix ${years.join('/')}` : `Saison ${cur}`, 'Eine Zeile pro Spieler. Der Zeitraum bestimmt, welche Saisons in seinen Mix einfließen: Gewichte 50/30/20/10 % nach Aktualität, die laufende Saison anteilig nach Saisonfortschritt. Gemittelt werden Shares, PPA und Usage (keine Volumenwerte). Einzelne Saisons sind im Detailbereich umschaltbar.')}</div>
         </div>
         <div class="controls">
           <div class="seg" role="group" aria-label="Position">${POS.map(p => `<a class="seg-btn${p === st.pos ? ' active' : ''}" href="${ctx.href('collegescouting', p)}">${p}</a>`).join('')}</div>
           <div class="seg" role="group" aria-label="Saisons">${WINDOWS.map(n => `<button type="button" class="seg-btn${!st.only && n === st.win ? ' active' : ''}" data-win="${n}">${winLabel(n, cur)}</button>`).join('')}</div>
-          <select class="select cs-year${st.only ? ' active' : ''}" data-only aria-label="Einzelnes Jahr" title="Nur eine einzelne Saison anzeigen (ohne Mix)"><option value="">Einzelnes Jahr …</option>${yOpts.map(y => `<option value="${y}"${st.only === y ? ' selected' : ''}>Nur ${y}${y === cur ? ' (läuft)' : ''}</option>`).join('')}</select>
+          <select class="select cs-year${st.only ? ' active' : ''}" data-only aria-label="Einzelnes Jahr" title="Nur eine einzelne Saison anzeigen (ohne Mix)"><option value="">Einzelnes Jahr …</option>${yOpts.map(y => `<option value="${y}"${st.only === y ? ' selected' : ''}>Nur ${y}${y === cur && MX.progress(C) < 1 ? ' (läuft)' : ''}</option>`).join('')}</select>
         </div>
         <div class="dna-layout">
           <aside class="card dna-side">

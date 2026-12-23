@@ -217,6 +217,15 @@ function dataChecks(cal) {
     const B = load('sports/nfl/data/prospect-board.js', 'PROSPECT_BOARD') || {}, m = NOW.getUTCMonth() + 1;
     check('nfl-konsens', (m > 4 && m < 9) || NOW - new Date(B.asof) < 35 * DAY, `Draft-Board vom ${String(B.asof).split('-').reverse().join('.')}`, { job: null, leagues: ['bwp', 'dope'], grace: 96, title: 'Konsens-Board steht still', text: `Letzte Änderung am ${String(B.asof).split('-').reverse().join('.')}. Die übrigen College-Daten sind davon nicht betroffen.` });
   });
+  safe('nfl-college', () => {
+    // Laufende College-Zahlen: solange gespielt wird, jeden Tag. Die Quelle erlaubt 1.000 Abrufe im Monat (lib/cfbd.js)
+    const M = (load('sports/nfl/data/college-scouting.js', 'COLLEGE_SCOUTING') || {}).meta || {}, { playing } = require('../sports/nfl/scripts/lib/cfbd'), leagues = ['bwp', 'dope'], stand = `Zahlen vom ${fmt(M.lastSync)}`;
+    if (M.quotaUntil && NOW < new Date(M.quotaUntil)) {
+      check('nfl-college', false, `${stand}, weiter ab ${fmt(M.quotaUntil)}`, { job: null, leagues, grace: Infinity, title: 'College-Zahlen pausieren', text: `Die Abrufe bei der Quelle sind für diesen Monat aufgebraucht. Ab ${fmt(M.quotaUntil)} holt der Lauf alles nach, zu tun ist nichts.` });
+      return;
+    }
+    check('nfl-college', !playing(NOW) || NOW - new Date(M.lastSync) < 50 * H, stand, { job: 'nfl-college-scouting', leagues, grace: 48, title: 'College-Zahlen veraltet', text: `Letzter Abruf ${fmt(M.lastSync)}, sonst jeden Tag um 10 Uhr.` });
+  });
   safe('nfl-modelle', () => {
     // Comps, Draft Range und Rookie-Kurve lernen im täglichen College-Lauf von selbst dazu, sobald ein Jahrgang fertig ist
     const open = require('../sports/nfl/scripts/college-models').due(NOW, HUB), late = open.filter(d => NOW - new Date(d.since) > 10 * DAY), names = l => l.map(d => d.title).join(', ');

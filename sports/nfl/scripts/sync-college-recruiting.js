@@ -16,8 +16,10 @@
 //      das Draft-Range-Modell (build-prospect-draft-model.py).
 //
 //  Cache: abgeschlossene Jahrgänge werden aus der bestehenden Datei
-//  übernommen; neu geholt werden fehlende Jahrgänge und die zwei jüngsten.
-//  ~2 Calls je Jahrgang. Braucht CFBD_API_KEY (Repo-Secret).
+//  übernommen; neu geholt werden fehlende Jahrgänge und die jüngsten drei,
+//  dienstags (je 2 Abrufe, Kontingent siehe lib/cfbd.js). Klappt ein
+//  Jahrgang nicht, bleibt sein alter Stand (bis 23.12.2026 fiel er dann ganz
+//  weg). Braucht CFBD_API_KEY (Repo-Secret).
 //
 //  Ausgabe: COLLEGE_RECRUITING = { meta, byId: { athleteId: rec }, noId: [rec] }
 //    rec = { n: Name, y: Jahrgang, t: 'HS'|'JUCO', p: Position, s: Stars,
@@ -29,7 +31,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const https = require('https');
+const { cfbdGet: cfbd, quotaReset, mayFetch } = require('./lib/cfbd');
 
 const OUT = path.join(__dirname, '..', 'data', 'college-recruiting.js');
 const API_KEY = (process.env.CFBD_API_KEY || '').trim();
@@ -42,27 +44,7 @@ function currentSeason() {
   return now.getUTCMonth() + 1 >= 7 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
 }
 
-function cfbdGet(pathAndQuery, attempt = 0) {
-  return new Promise((resolve, reject) => {
-    https.get({
-      hostname: 'api.collegefootballdata.com', path: pathAndQuery,
-      headers: { Authorization: `Bearer ${API_KEY}`, Accept: 'application/json', 'User-Agent': 'mfhfb-hq-bot' },
-    }, res => {
-      if (res.statusCode === 429 && attempt < 5) {
-        res.resume();
-        const wait = Math.min(2000 * 2 ** attempt, 20000);
-        sleep(wait).then(() => resolve(cfbdGet(pathAndQuery, attempt + 1)));
-        return;
-      }
-      let data = '';
-      res.on('data', c => { data += c; });
-      res.on('end', () => {
-        if (res.statusCode !== 200) return reject(new Error(`HTTP ${res.statusCode} ${pathAndQuery}: ${data.slice(0, 200)}`));
-        try { resolve(JSON.parse(data)); } catch (e) { reject(new Error(`JSON ${pathAndQuery}: ${e.message}`)); }
-      });
-    }).on('error', reject);
-  });
-}
+const cfbdGet = q => cfbd(q, API_KEY);
 
 function loadCache() {
   if (!fs.existsSync(OUT)) return null;
@@ -83,41 +65,45 @@ async function main() {
   const cur = currentSeason();
   const cache = loadCache();
   const done = new Set(cache && cache.meta && cache.meta.classes || []);
-  const byId = {}, noId = [];
-  // Alt-Daten übernehmen (nur Jahrgänge, die nicht neu geholt werden)
-  const refetch = y => !done.has(y) || y >= cur - 1;
-  if (cache) {
-    Object.entries(cache.byId || {}).forEach(([id, rec]) => { if (!refetch(rec.y)) byId[id] = rec; });
-    (cache.noId || []).forEach(rec => { if (!refetch(rec.y)) noId.push(rec); });
+  const old = (cache && cache.meta) || {}, now = new Date(), want = [];
+  for (let y = FIRST_CLASS; y <= cur + 1; y++) want.push(y);
+  const missing = want.some(y => !done.has(y)), paused = old.quotaUntil && now < new Date(old.quotaUntil);
+  if (paused || (!missing && !mayFetch(old, true, now))) {
+    console.log(paused ? `Kontingent der Quelle aufgebraucht, nächster Abruf ab ${old.quotaUntil}.` : `Recruiting schon geholt (${old.lastSync}), nächster Abruf dienstags.`);
+    return;
   }
-  const classes = [];
-  for (let y = FIRST_CLASS; y <= cur + 1; y++) {
-    classes.push(y);
-    if (!refetch(y)) continue;
-    for (const [cls, type] of [['HighSchool', 'HS'], ['JUCO', 'JUCO']]) {
-      try {
-        const list = await cfbdGet(`/recruiting/players?year=${y}&classification=${cls}`);
-        let n = 0;
-        list.forEach(x => {
-          if (!POS.has(x.position)) return;
-          const rec = compact(x, type); n++;
-          if (x.athleteId != null && x.athleteId !== '') {
-            const id = String(x.athleteId);
-            // HS-Eintrag hat Vorrang (bestimmt die Draft-Berechtigung)
-            if (!byId[id] || (byId[id].t === 'JUCO' && type === 'HS')) byId[id] = rec;
-          } else noId.push(rec);
-        });
-        console.log(`${y} ${cls}: ${list.length} Recruits, ${n} Skill-Positionen`);
-      } catch (e) {
-        console.log(`${y} ${cls}: FEHLER ${e.message}`);
-        if (type === 'HS') classes.pop();
-        break;
+  // Je Jahrgang entweder komplett neu oder komplett der alte Stand
+  const byClass = {};
+  if (cache) {
+    Object.entries(cache.byId || {}).forEach(([id, rec]) => { (byClass[rec.y] = byClass[rec.y] || []).push([id, rec]); });
+    (cache.noId || []).forEach(rec => { (byClass[rec.y] = byClass[rec.y] || []).push([null, rec]); });
+  }
+  let quotaUntil = null, fetched = 0, failed = 0;
+  for (const y of want) {
+    if (done.has(y) && y < cur - 1) continue;
+    if (quotaUntil) { failed++; continue; }
+    try {
+      const fresh = [];
+      for (const [cls, type] of [['HighSchool', 'HS'], ['JUCO', 'JUCO']]) {
+        const list = await cfbdGet(`/recruiting/players?year=${y}&classification=${cls}`), skill = list.filter(x => POS.has(x.position));
+        skill.forEach(x => fresh.push([x.athleteId != null && x.athleteId !== '' ? String(x.athleteId) : null, compact(x, type)]));
+        console.log(`${y} ${cls}: ${list.length} Recruits, ${skill.length} Skill-Positionen`);
+        await sleep(400);
       }
-      await sleep(400);
+      if (byClass[y] && fresh.length < byClass[y].length / 2) throw new Error(`nur ${fresh.length} statt ${byClass[y].length} Spieler`);
+      byClass[y] = fresh; done.add(y); fetched++;
+    } catch (e) {
+      failed++;
+      if (e.quota) quotaUntil = quotaReset(now);
+      console.log(`${y}: ${e.message}${byClass[y] ? ', der alte Stand bleibt' : ''}`);
     }
   }
+  if (quotaUntil) console.log(`::warning title=Recruiting::Monatskontingent aufgebraucht, nächster Abruf ab ${quotaUntil}.`);
+  // HS-Eintrag hat Vorrang vor JUCO (bestimmt die Draft-Berechtigung)
+  const byId = {}, noId = [], classes = want.filter(y => done.has(y));
+  classes.forEach(y => (byClass[y] || []).forEach(([id, rec]) => { if (id == null) noId.push(rec); else if (!byId[id] || (byId[id].t === 'JUCO' && rec.t === 'HS')) byId[id] = rec; }));
   const out = {
-    meta: { lastSync: new Date().toISOString(), classes, source: 'CollegeFootballData.com /recruiting/players (HighSchool + JUCO)' },
+    meta: { lastSync: fetched && !failed ? now.toISOString() : old.lastSync || null, ...(quotaUntil ? { quotaUntil } : {}), classes, source: 'CollegeFootballData.com /recruiting/players (HighSchool + JUCO)' },
     byId, noId,
   };
   const body = `// ============================================================

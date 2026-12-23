@@ -19,13 +19,13 @@
 //  Monat). Braucht CFBD_API_KEY als Env-Var (in GitHub Actions als
 //  Repo-Secret hinterlegen -- NIE in eine Datei schreiben).
 //
-//  RATE-LIMIT-STRATEGIE (wichtig!): Abgeschlossene Saisons aendern sich
-//  nicht mehr -> werden aus der bestehenden data/college-scouting.js
-//  uebernommen (0 API-Calls), neu geholt wird NUR die laufende Saison
-//  (6 Calls: stats/passing, stats/rushing, stats/receiving, player/usage,
-//  ppa/season, roster -- je EIN Call fuer die GESAMTE Liga, kein team-
-//  Parameter noetig). Calls laufen SEQUENZIELL (CFBD limitiert gleichzeitige
-//  Requests pro Endpunkt, siehe cfbdGet-Kommentar unten).
+//  KONTINGENT (wichtig, siehe lib/cfbd.js): Abgeschlossene Saisons aendern
+//  sich nicht mehr -> kommen aus der bestehenden data/college-scouting.js
+//  (0 Abrufe). Neu geholt wird NUR die laufende Saison (6 Abrufe:
+//  stats/passing, stats/rushing, stats/receiving, player/usage, ppa/season,
+//  roster -- je einer fuer die GESAMTE Liga), von Ende August bis Januar
+//  einmal am Tag, sonst dienstags. Weitere Laeufe am selben Tag rechnen
+//  nur mit den vorhandenen Zahlen.
 //  COLLEGE_REBUILD=1 holt alle Jahrgaenge neu (fuer Erst-Lauf oder wenn
 //  sich die Berechnung geaendert hat -- kostet dann ~85 Calls fuer
 //  2013-<laufende Saison>, weit unter dem Monatslimit).
@@ -75,12 +75,14 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const https = require('https');
+const { cfbdGet: cfbd, quotaReset, playing, mayFetch } = require('./lib/cfbd');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'college-scouting.js');
 // trim(): ein Zeilenumbruch im GitHub-Secret machte den Authorization-Header ungültig (11.11.2026)
 const API_KEY = (process.env.CFBD_API_KEY || '').trim();
 const REBUILD = process.env.COLLEGE_REBUILD === '1';
+const cfbdGet = q => cfbd(q, API_KEY);
 const HIST_START = 2013;
 
 // Normalisierter Name-Key -- identisch zur Logik in build-nfl-profile-comp.js
@@ -212,48 +214,8 @@ function currentSeason() {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// ---------------- CFBD HTTP ----------------
-// CFBD limitiert nicht nur Calls/Monat, sondern auch GLEICHZEITIGE Requests
-// pro Endpunkt ("Too many concurrent requests for this endpoint", HTTP 429)
-// -- bestaetigt 27.09.2026 (proto-college-qb-comps.js schlug ab Jahrgang
-// 2019 fehl, weil vier Endpunkte parallel per Promise.all gefeuert wurden).
-// Deshalb: (1) Calls sequenziell statt parallel (siehe fetchYearRaw unten),
-// (2) zusaetzlich Retry mit exponentiellem Backoff als Sicherheitsnetz.
-function cfbdGet(pathAndQuery, attempt = 0) {
-  return new Promise((resolve, reject) => {
-    const options = {
-      hostname: 'api.collegefootballdata.com',
-      path: pathAndQuery,
-      headers: {
-        'Authorization': `Bearer ${API_KEY}`,
-        'Accept': 'application/json',
-        'User-Agent': 'bear-witch-project-hq-bot',
-      },
-    };
-    https.get(options, res => {
-      if (res.statusCode === 429 && attempt < 5) {
-        res.resume();
-        const wait = Math.min(2000 * 2 ** attempt, 20000);
-        console.warn(`  (429 Too Many Requests fuer ${pathAndQuery} -- warte ${wait}ms, Versuch ${attempt + 1}/5)`);
-        sleep(wait).then(() => resolve(cfbdGet(pathAndQuery, attempt + 1)));
-        return;
-      }
-      if (res.statusCode !== 200) {
-        let body = '';
-        res.on('data', c => { body += c; });
-        res.on('end', () => reject(new Error(`HTTP ${res.statusCode} fuer ${pathAndQuery}: ${body.slice(0, 300)}`)));
-        return;
-      }
-      let data = '';
-      res.on('data', c => { data += c; });
-      res.on('end', () => {
-        try { resolve(JSON.parse(data)); }
-        catch (e) { reject(new Error(`JSON-Parse-Fehler fuer ${pathAndQuery}: ${e.message}`)); }
-      });
-    }).on('error', reject);
-  });
-}
-
+// Abrufe laufen über lib/cfbd.js (Kontingent, Wiederholung). SEQUENZIELL, nicht parallel: CFBD begrenzt auch
+// gleichzeitige Abrufe je Endpunkt.
 const num = v => (v === '' || v == null ? null : Number(v));
 const round = (x, d = 2) => (x == null ? null : Math.round(x * 10 ** d) / 10 ** d);
 
@@ -554,6 +516,13 @@ async function main() {
 
   const cache = REBUILD ? null : loadCache();
   const seasonsData = (cache && cache.seasons) ? { ...cache.seasons } : {};
+  const old = (cache && cache.meta) || {}, now = new Date();
+  const fetchNow = REBUILD || mayFetch(old, !playing(now), now);
+  let lastSync = old.lastSync || null, quotaUntil = null;
+  if (!fetchNow) {
+    quotaUntil = old.quotaUntil && now < new Date(old.quotaUntil) ? old.quotaUntil : null;
+    console.log(quotaUntil ? `Kontingent der Quelle aufgebraucht, nächster Abruf ab ${quotaUntil}. Stand der Zahlen: ${lastSync}.` : `Zahlen schon geholt (${lastSync}), kein neuer Abruf.`);
+  }
 
   for (const year of ALL_YEARS) {
     const isCurrent = year === CURRENT;
@@ -561,6 +530,7 @@ async function main() {
       console.log(`${year}: aus Cache uebernommen (${seasonsData[year].WR.length} WR, ${seasonsData[year].TE.length} TE, ${seasonsData[year].RB.length} RB, ${(seasonsData[year].QB || []).length} QB).`);
       continue;
     }
+    if (isCurrent && !fetchNow) continue;
     process.stdout.write(`${year}: lade 6 Endpunkte ... `);
     try {
       // Sequenziell statt Promise.all (siehe Kommentar bei cfbdGet oben --
@@ -582,9 +552,11 @@ async function main() {
       const rosterRaw = await cfbdGet(`/roster?year=${year}`).catch(() => []);
       const built = buildYearRecords(year, passingRaw, rushingRaw, receivingRaw, usageRaw, ppaRaw, rosterRaw);
       seasonsData[year] = built;
+      if (isCurrent) lastSync = new Date().toISOString();
       console.log(`${built.WR.length} WR, ${built.TE.length} TE, ${built.RB.length} RB, ${built.QB.length} QB.`);
     } catch (e) {
       console.log(`FEHLER: ${e.message} -- Jahr uebersprungen (${seasonsData[year] ? 'alter Cache-Stand bleibt' : 'komplett fehlend'}).`);
+      if (e.quota) { quotaUntil = quotaReset(now); console.log(`::warning title=College-Zahlen::Monatskontingent aufgebraucht, nächster Abruf ab ${quotaUntil}. Der Stand vom ${lastSync} bleibt.`); if (REBUILD) throw e; break; }
       if (isCurrent) currentError = e.message;
     }
   }
@@ -604,7 +576,8 @@ async function main() {
   const lastDraft = pro.lastDraft || (cache && cache.meta && cache.meta.lastDraft) || CURRENT;
   let proDepartedFiltered = 0;
   const output = {
-    meta: { lastSync: new Date().toISOString(), currentSeason: CURRENT, lastDraft, nextDraft: Math.max(CURRENT, lastDraft) + 1, years: ALL_YEARS, features: FEATURES },
+    // lastSync = letzter erfolgreicher Abruf der laufenden Saison (nicht: letzter Lauf)
+    meta: { lastSync, ...(quotaUntil ? { quotaUntil } : {}), currentSeason: CURRENT, lastDraft, nextDraft: Math.max(CURRENT, lastDraft) + 1, years: ALL_YEARS, features: FEATURES },
     seasons: seasonsData, // Cache-Grundlage FUER DIESES SCRIPT + vollstaendige Historie
     recent: {}, // kleine, direkt frontend-taugliche Teilmenge (nur die Draft-relevanten Prospects)
     comps: {},
@@ -654,14 +627,13 @@ async function main() {
 
 const COLLEGE_SCOUTING = ${JSON.stringify(output, null, 2)};
 `;
-  const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
-  if (old === body) console.log('\nKeine Aenderungen.');
+  const before = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
+  if (before === body) console.log('\nKeine Aenderungen.');
   else { fs.writeFileSync(OUT, body, 'utf8'); console.log(`\n✅ ${OUT} geschrieben (${Math.round(body.length / 1024)} KB).`); }
   // Laufende Saison nicht geholt: alter Stand bleibt, aber der Schritt gilt als gescheitert.
   // Sonst fällt es niemandem auf (so passiert im November 2026, ungültiger API-Key).
-  // Nur September bis Januar: Davor und danach gibt es keine neuen Zahlen.
-  const month = new Date().getUTCMonth() + 1;
-  if (currentError && (month >= 9 || month === 1)) throw new Error(`Laufende Saison nicht geholt (${currentError}).`);
+  // Nur solange gespielt wird: Davor und danach gibt es keine neuen Zahlen.
+  if (currentError && playing(now)) throw new Error(`Laufende Saison nicht geholt (${currentError}).`);
 }
 
 if (require.main === module) {
