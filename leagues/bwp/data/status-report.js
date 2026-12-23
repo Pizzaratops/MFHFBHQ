@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-23T06:03:47.763Z",
+  "generatedAt": "2026-12-23T08:03:32.672Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -838,7 +838,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.8,
           "last3AvgPoints": 8,
-          "projPoints": 6.9
+          "projPoints": 6.8
         },
         {
           "name": "Daniel Jones",
@@ -2702,7 +2702,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.2,
           "last3AvgPoints": 13.6,
-          "projPoints": 8.8
+          "projPoints": 8.7
         }
       ],
       "flaggedCount": 4
