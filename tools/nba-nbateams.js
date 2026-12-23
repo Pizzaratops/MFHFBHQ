@@ -29,6 +29,7 @@
   // ---------- Power Rankings ----------
   const prWeeks = d => (d.NBA_POWER_RANKINGS && d.NBA_POWER_RANKINGS.weeks) || [];
   const psWeeks = d => (d.NBA_POWER_SCORE && d.NBA_POWER_SCORE.weeks) || [];
+  const day = iso => String(iso).split('-').reverse().slice(0, 2).join('.') + '.'; // 2026-12-22 → 22.12.
   const defaults = { view: 'league', sort: 'record', week: null, scope: 'cumulative' };
   const getState = ctx => ({ ...defaults, ...ctx.store.getJSON('nbapr', {}) });
   const sortFns = {
@@ -70,7 +71,7 @@
       <div class="controls">
         <div class="seg" role="group">${[['league', 'Liga'], ['conference', 'Conference'], ['division', 'Division']].map(([k, l]) => `<button type="button" class="seg-btn${st.view === k ? ' active' : ''}" data-view="${k}">${l}</button>`).join('')}</div>
         <div class="seg" role="group">${[['record', 'Bilanz'], ['off', 'Offense'], ['def', 'Defense']].map(([k, l]) => `<button type="button" class="seg-btn${st.sort === k ? ' active' : ''}" data-sort="${k}">${l}</button>`).join('')}</div>
-        <select class="tr-select" data-week aria-label="Woche">${W.map((w, i) => `<option value="${i}"${i === wi ? ' selected' : ''}>${e(w.label)} (bis ${e(w.throughDate)})</option>`).join('')}</select>
+        <select class="tr-select" data-week aria-label="Woche">${W.map((w, i) => `<option value="${i}"${i === wi ? ' selected' : ''}>${e(w.label)} (bis ${e(day(w.throughDate))})</option>`).join('')}</select>
       </div>${body}${grid}`;
   }
 
@@ -119,12 +120,12 @@
       const wk = PS[PS.length - 1];
       const rows = wk[st.scope] || wk.cumulative || [];
       const me = rows.find(t => nba.canonTeam(t.abbr) === abbr);
-      if (me && me.rank) {
+      if (me) {
         const n = rows.length || 30;
-        radar = `<h2 class="group-title">Power Score <small class="muted">(${e(wk.label)})</small></h2>
+        radar = `<h2 class="group-title">Power Score <small class="muted">(${e(wk.label)}, bis ${e(day(wk.throughDate))})</small></h2>
           <div class="controls"><div class="seg" role="group">${[['cumulative', 'Saison kumuliert'], ['isolated', 'Nur diese Woche']].map(([k, l]) => `<button type="button" class="seg-btn${st.scope === k ? ' active' : ''}" data-scope="${k}">${l}</button>`).join('')}</div></div>
-          <div class="card nba-ps">${MFHFB.charts.radar({ axes: cats.map(c => ({ label: c.label })), series: [{ name: abbr, vals: cats.map(c => (me.rank[c.key] ? (n + 1 - me.rank[c.key]) / n : null)), tips: cats.map(c => `${c.label}: ${me.values[c.key]} (#${me.rank[c.key]})`) }], size: 280, label: 'Power Score' })}
-            <div class="table-wrap"><table class="table compact"><tbody>${cats.map(c => `<tr><td>${e(c.label)}${c.lowerIsBetter ? ' <small class="muted">(weniger = besser)</small>' : ''}</td><td class="num strong">${me.values[c.key]}</td><td class="num">#${me.rank[c.key]}</td></tr>`).join('')}</tbody></table></div></div>`;
+          ${!me.rank ? `<p class="muted">${e(abbr)} hat diese Woche noch nicht gespielt.</p>` : `<div class="card nba-ps">${MFHFB.charts.radar({ axes: cats.map(c => ({ label: c.label })), series: [{ name: abbr, vals: cats.map(c => (me.rank[c.key] ? (n + 1 - me.rank[c.key]) / n : null)), tips: cats.map(c => `${c.label}: ${me.values[c.key]} (#${me.rank[c.key]})`) }], size: 280, label: 'Power Score' })}
+            <div class="table-wrap"><table class="table compact"><tbody>${cats.map(c => `<tr><td>${e(c.label)}${c.lowerIsBetter ? ' <small class="muted">(weniger = besser)</small>' : ''}</td><td class="num strong">${me.values[c.key]}</td><td class="num">#${me.rank[c.key]}</td></tr>`).join('')}</tbody></table></div></div>`}`;
       }
     }
     return `<div class="nba-team-hero"><div class="nba-team-abbr">${e(abbr)}</div><div><h1 class="page-title display">${e(full(abbr))}</h1>

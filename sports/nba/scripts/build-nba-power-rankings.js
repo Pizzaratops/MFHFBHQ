@@ -26,7 +26,8 @@
 //  Liga übereinstimmen. Jede Woche = kumulativer Stand aller
 //  Spiele bis einschließlich des letzten Spieltags dieser Woche
 //  (kein "nur aktuelle Woche"-Ansatz -- bei jedem Lauf werden alle
-//  bisher abgeschlossenen Wochen komplett neu durchgerechnet).
+//  Wochen komplett neu durchgerechnet). Die laufende Woche steht mit
+//  dem Stand von gestern dabei (lib/matchup-weeks.js, 23.12.2026).
 //
 //  Usage:
 //    node scripts/build-nba-power-rankings.js
@@ -44,6 +45,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const https = require('https');
+const { matchupWeeks } = require('./lib/matchup-weeks');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'nba-power-rankings.js');
@@ -216,46 +218,21 @@ function todayET() {
   return fmt.format(new Date()); // YYYY-MM-DD
 }
 
-function addDaysToDateStr(dateStr, days) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d));
-  dt.setUTCDate(dt.getUTCDate() + days);
-  return dt.toISOString().slice(0, 10);
-}
-
 async function fetchMatchupWeeks() {
-  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mSettings&view=mStatus`;
+  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mSettings&view=mStatus&view=mMatchupScore`;
   const data = await httpsGetJson(url);
-  const matchupPeriods = data.settings?.scheduleSettings?.matchupPeriods || {};
-  if (!Object.keys(matchupPeriods).length) {
-    throw new Error('Keine scheduleSettings.matchupPeriods in der ESPN-Antwort -- Liga-ID/Saison prüfen.');
-  }
-
   // Anker: welches scoringPeriodId entspricht welchem Kalendertag?
   // NBA-Fantasy zählt scoringPeriodId als fortlaufenden Spieltag der
   // Saison (jeder Kalendertag = 1 Periode, anders als NFL-Wochen).
   // ESPN liefert dafür kein direktes Kalenderdatum -- als Anker nutzen
   // wir status.latestScoringPeriod (die zuletzt abgerechnete Periode)
-  // zusammen mit dem heutigen ET-Datum. Falls das mal einen Tag daneben
-  // liegt (z.B. kurz nach Mitternacht ET, bevor ESPN die Periode
-  // hochzählt), per --anchor-date/--anchor-period manuell übersteuern.
+  // zusammen mit dem heutigen ET-Datum. Einen Tag Versatz gleicht
+  // matchupWeeks() aus; Handbetrieb: --anchor-date/--anchor-period.
   const anchorDate = arg('anchor-date') || todayET();
-  const anchorPeriod = parseInt(arg('anchor-period') || data.status?.latestScoringPeriod || data.status?.currentMatchupPeriod, 10);
+  const anchorPeriod = parseInt(arg('anchor-period') || data.status?.latestScoringPeriod, 10);
   if (!anchorPeriod) throw new Error('Kein anchorPeriod ermittelbar (status.latestScoringPeriod fehlt) -- bitte --anchor-period manuell setzen.');
-
-  const scoringPeriodToDate = spId => addDaysToDateStr(anchorDate, spId - anchorPeriod);
-  const today = todayET();
-
-  const weeks = Object.entries(matchupPeriods)
-    .map(([id, scoringPeriods]) => {
-      const spList = (scoringPeriods || []).map(Number);
-      const lastSp = Math.max(...spList);
-      return { matchupPeriodId: parseInt(id, 10), throughDate: scoringPeriodToDate(lastSp) };
-    })
-    .filter(w => w.throughDate < today) // nur vollständig abgeschlossene Wochen
-    .sort((a, b) => a.matchupPeriodId - b.matchupPeriodId);
-
-  return weeks;
+  // Seit 23.12.2026 aus den echten Spieltagen der Matchups (vorher galt jeder Tag als Woche)
+  return matchupWeeks(data, { today: todayET(), anchorDate, anchorPeriod });
 }
 
 // ------------------------------------------------------------
@@ -439,7 +416,7 @@ async function main() {
     console.log('Noch keine abgeschlossene Matchup-Woche dieser Saison -- bewusst nichts geschrieben (Empty State auf der Seite).');
     return;
   }
-  console.log(`${weekMetas.length} abgeschlossene Matchup-Woche(n) gefunden (bis ${weekMetas[weekMetas.length - 1].throughDate}).`);
+  console.log(`${weekMetas.length} Matchup-Woche(n) gefunden (bis ${weekMetas[weekMetas.length - 1].throughDate}).`);
 
   // Schedule zuerst laden (existiert schon vor Saisonstart) und prüfen, ob
   // überhaupt schon gespielte Spiele vorliegen -- ERST DANACH die

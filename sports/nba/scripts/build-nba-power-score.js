@@ -82,6 +82,7 @@ const {
   fetchCsv, httpsGetJson, REPO_TRICODES, CONF_DIV,
   createTeamNormalizer, rankBy,
 } = require('./lib/nba-sportsdataverse');
+const { matchupWeeks } = require('./lib/matchup-weeks');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'nba-power-score.js');
@@ -133,33 +134,13 @@ function addDaysToDateStr(dateStr, days) {
 }
 
 async function fetchMatchupWeeks() {
-  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mSettings&view=mStatus`;
+  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mSettings&view=mStatus&view=mMatchupScore`;
   const data = await httpsGetJson(url);
-  const matchupPeriods = data.settings?.scheduleSettings?.matchupPeriods || {};
-  if (!Object.keys(matchupPeriods).length) {
-    throw new Error('Keine scheduleSettings.matchupPeriods in der ESPN-Antwort -- Liga-ID/Saison prüfen.');
-  }
-
   const anchorDate = arg('anchor-date') || todayET();
-  const anchorPeriod = parseInt(arg('anchor-period') || data.status?.latestScoringPeriod || data.status?.currentMatchupPeriod, 10);
+  const anchorPeriod = parseInt(arg('anchor-period') || data.status?.latestScoringPeriod, 10);
   if (!anchorPeriod) throw new Error('Kein anchorPeriod ermittelbar -- bitte --anchor-period manuell setzen.');
-
-  const scoringPeriodToDate = spId => addDaysToDateStr(anchorDate, spId - anchorPeriod);
-  const today = todayET();
-
-  const weeks = Object.entries(matchupPeriods)
-    .map(([id, scoringPeriods]) => {
-      const spList = (scoringPeriods || []).map(Number);
-      return {
-        matchupPeriodId: parseInt(id, 10),
-        fromDate: scoringPeriodToDate(Math.min(...spList)),
-        throughDate: scoringPeriodToDate(Math.max(...spList)),
-      };
-    })
-    .filter(w => w.throughDate < today)
-    .sort((a, b) => a.matchupPeriodId - b.matchupPeriodId);
-
-  return weeks;
+  // Seit 23.12.2026 aus den echten Spieltagen der Matchups (vorher galt jeder Tag als Woche)
+  return matchupWeeks(data, { today: todayET(), anchorDate, anchorPeriod });
 }
 
 // ------------------------------------------------------------
@@ -292,7 +273,7 @@ async function main() {
 
   const weekMetas = await fetchMatchupWeeks();
   if (!weekMetas.length) {
-    console.log('Noch keine abgeschlossene Matchup-Woche dieser Saison -- bewusst nichts geschrieben.');
+    console.log('Noch keine gespielte Matchup-Woche dieser Saison -- bewusst nichts geschrieben.');
     return;
   }
 

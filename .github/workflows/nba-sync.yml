@@ -193,6 +193,10 @@ jobs:
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then
             echo "Manueller Start, Zeit-Check wird übersprungen."
+            # Auch der Taktgeber (cron-job.org) startet so. Um 09 und 21 Uhr gehören die NBA-Teams
+            # dazu, bis 23.12.2026 kamen sie nur mit GitHubs eigenem Zeitplan, also Stunden später.
+            BH=$(TZ=Europe/Berlin date +%H)
+            if [ "$BH" = "09" ] || [ "$BH" = "21" ]; then IN_POWER=true; fi
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "date=${IN_DATE}" >> "$GITHUB_OUTPUT"
             echo "end=${IN_DATE}" >> "$GITHUB_OUTPUT"
