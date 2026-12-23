@@ -2,16 +2,13 @@
   "league": "ncaab",
   "date": "2026-12-22",
   "games": [
-    "Western Michigan Broncos @ USC Trojans (6:41 - 2nd)",
-    "Washington State Cougars @ Eastern Washington Eagles (2:25 - 2nd)",
-    "Cal Poly Mustangs @ UNLV Rebels (0:18 - 2nd)",
-    "Pacific Tigers 83 @ Sacramento State Hornets 75 (Final)",
-    "UC Davis Aggies 71 @ Seattle U Redhawks 85 (Final)",
+    "Alabama State Hornets @ Hawai'i Rainbow Warriors (Halftime)",
     "Louisiana Ragin' Cajuns 66 @ LSU Tigers 83 (Final)",
     "Oakland Golden Grizzlies 57 @ Michigan State Spartans 100 (Final)",
     "UC Riverside Highlanders 50 @ UCLA Bruins 82 (Final)",
     "Indiana State Sycamores 61 @ Kansas Jayhawks 91 (Final)",
     "Fairleigh Dickinson Knights 61 @ Indiana Hoosiers 92 (Final)",
+    "Western Michigan Broncos 62 @ USC Trojans 82 (Final)",
     "Southern Miss Golden Eagles 56 @ Ole Miss Rebels 85 (Final)",
     "Sacred Heart Pioneers 66 @ Kentucky Wildcats 91 (Final)",
     "Western Kentucky Hilltoppers 93 @ Tulane Green Wave 88 (Final)",
@@ -64,10 +61,13 @@
     "Southern Utah Thunderbirds 58 @ Utah Utes 68 (Final)",
     "La Salle Explorers 49 @ BYU Cougars 78 (Final)",
     "Harvard Crimson 72 @ Saint Mary's Gaels 87 (Final)",
-    "Alabama State Hornets @ Hawai'i Rainbow Warriors (12/22 - 11:59 PM EST)"
+    "Washington State Cougars 65 @ Eastern Washington Eagles 59 (Final)",
+    "Cal Poly Mustangs 89 @ UNLV Rebels 92 (Final)",
+    "Pacific Tigers 83 @ Sacramento State Hornets 75 (Final)",
+    "UC Davis Aggies 71 @ Seattle U Redhawks 85 (Final)"
   ],
   "leagueAvg": {
-    "fg": 47.2,
-    "ft": 74.3
+    "fg": 47,
+    "ft": 74.4
   }
 }
