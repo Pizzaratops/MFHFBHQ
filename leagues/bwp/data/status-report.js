@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-23T04:03:31.470Z",
+  "generatedAt": "2026-12-23T06:03:47.763Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -882,7 +882,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 6.6,
-          "projPoints": 8.9
+          "projPoints": 9
         },
         {
           "name": "Brian Robinson Jr.",
@@ -1005,7 +1005,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.4,
           "last3AvgPoints": 16.2,
-          "projPoints": 13.8
+          "projPoints": 13.9
         },
         {
           "name": "Brock Bowers",
@@ -4063,7 +4063,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.4,
           "last3AvgPoints": 16.2,
-          "projPoints": 13.8
+          "projPoints": 13.9
         },
         {
           "name": "Ladd McConkey",
