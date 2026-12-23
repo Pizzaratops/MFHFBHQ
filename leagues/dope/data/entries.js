@@ -6,6 +6,4 @@
 //  Was die Felder bedeuten: core/entries.js.
 // ============================================================
 
-const LEAGUE_ENTRIES = [
-  {"nr":3,"at":"2026-12-23T07:51:32Z","id":"1v514u2o2l","art":"aushang","title":"Testlauf","text":"Kurzer Test der neuen Formulare.\n\nDieser Aushang verschwindet gleich wieder.","until":"2026-12-23"}
-];
+const LEAGUE_ENTRIES = [];
