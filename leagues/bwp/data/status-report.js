@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-23T08:03:32.672Z",
+  "generatedAt": "2026-12-23T08:47:05.818Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2570,7 +2570,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
-          "projPoints": 11.1
+          "projPoints": 11
         },
         {
           "name": "Eli Stowers",
@@ -2795,17 +2795,6 @@ const STATUS_REPORT_DATA = {
           "projPoints": 17.9
         },
         {
-          "name": "DeMario Douglas",
-          "pos": "WR",
-          "nfl": "NE",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 4.5,
-          "last3AvgPoints": 8.4,
-          "projPoints": 7.5
-        },
-        {
           "name": "Caleb Douglas",
           "pos": "WR",
           "nfl": "MIA",
@@ -2861,17 +2850,6 @@ const STATUS_REPORT_DATA = {
           "projPoints": 16.7
         },
         {
-          "name": "Sione Vaki",
-          "pos": "RB",
-          "nfl": "DET",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 0,
-          "last3AvgPoints": 3.2,
-          "projPoints": 2.5
-        },
-        {
           "name": "Emanuel Wilson",
           "pos": "RB",
           "nfl": "SEA",
@@ -2903,6 +2881,28 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 4,
           "last3AvgPoints": 4,
           "projPoints": 8
+        },
+        {
+          "name": "Fernando Mendoza",
+          "pos": "QB",
+          "nfl": "LV",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 10.3,
+          "projPoints": 21.2
+        },
+        {
+          "name": "Elic Ayomanor",
+          "pos": "WR",
+          "nfl": "TEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 12
         }
       ],
       "flaggedCount": 0
@@ -3839,7 +3839,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
-          "projPoints": 11.1
+          "projPoints": 11
         },
         {
           "name": "Chris Boswell",
