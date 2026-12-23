@@ -81,7 +81,7 @@ const CAREER_WEEKS = [
   },
   {
     n: 4, title: 'Blitz!', opp: 'hornissen', unlock: ['screen', 'verts', 'draw'], help: false, defense: false,
-    goal: 'Erkenne einen Blitz vor dem Snap und lass ihn ins Leere laufen. Ab jetzt ohne 💡-Tipp beim Read, und die Defense blufft auch mal ({Disguise}).',
+    goal: 'Erkenne einen Blitz vor dem Snap und lass ihn ins Leere laufen. Ab jetzt ohne 💡-Tipp beim Read, und die Defense blufft auch mal ({Disguise}): Kurz vor dem Snap verschiebt sie sich noch.',
     lesson: [
       { t: 'So sieht ein Blitz aus', x: 'Stehen Linebacker oder der {NB|Nickelback} direkt an der Line, droht ein {Blitz}: Sechs Verteidiger kommen auf den QB. Lange Routen haben dann keine Zeit. Stehen dabei die Cornerbacks weit weg, ist es eine {Fire Zone}, steht gar kein Safety tief, ist es {Cover 0}.', demo: { o: 'deep', d: 'blitz', dec: { type: 'sack' } }, more: 'd-blitz' },
       { t: 'Hot Route', x: 'Wo ein Blitzer herkommt, fehlt hinten ein Verteidiger. Ein schneller Pass genau dorthin ({Hot Route}) ist die Antwort. Der Ball muss in einer Sekunde weg sein.', demo: { o: 'quick', d: 'blitz', target: 'best', dec: { type: 'comp', yac: 6 } }, more: 'o-pass-quick' },

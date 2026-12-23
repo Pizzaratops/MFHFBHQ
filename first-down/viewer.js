@@ -62,6 +62,22 @@
     return b;
   }
 
+  // Disguise: from = { id: [x, d] }, so stand die Defense im Bild vor dem Snap. Ergebnis: Bild n Sekunden nach dem Aufstellen,
+  // bis alle in der echten Coverage stehen (T). Jeder läuft zum nächsten Platz seiner Position (die beiden Safeties sehen gleich aus)
+  function disguise(sim, from) {
+    const to = sim.frames[0].P, d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, by = {}, A = {};
+    sim.actors.forEach(a => { if (a.side === 'def' && from[a.id]) (by[a.lab] = by[a.lab] || []).push(a.id); });
+    Object.keys(by).forEach(lab => {
+      const ids = by[lab]; let best = ids, cost = 1e9;
+      const go = (left, acc, c) => { if (c >= cost) return; if (!left.length) { cost = c; best = acc; return; } left.forEach(f => go(left.filter(x => x !== f), acc.concat(f), c + d2(from[f], to[ids[acc.length]]))); };
+      go(ids, [], 0); ids.forEach((id, i) => { A[id] = from[best[i]]; });
+    });
+    const T = clamp(Math.sqrt(Math.max(0, ...Object.keys(A).map(id => d2(A[id], to[id])))) / 6, 0.6, 1.7);
+    const at = t => { const k = clamp(t / T, 0, 1), e = k * k * (3 - 2 * k), P = Object.assign({}, to); Object.keys(A).forEach(id => { P[id] = [A[id][0] + (to[id][0] - A[id][0]) * e, A[id][1] + (to[id][1] - A[id][1]) * e]; }); return { t: 0, P, ball: sim.frames[0].ball }; };
+    const rings = {}; Object.keys(A).forEach(id => { if (d2(A[id], to[id]) > 9) rings[id] = '#ffd84d'; }); // wer mehr als 3 Yards läuft, bekommt einen Ring
+    return { T, rings, frames: t => { const n = Math.floor(t * 7) % 2 ? 6 : 2, F = sim.frames.slice(); F[n - 2] = F[n - 1] = at(t - 1 / 15); F[n] = at(t); return [F, n]; } }; // n = 2 oder 6: die Beine wechseln
+  }
+
   // o: { pace: Tempo-Faktor, lead: Sekunden Standbild vor dem Snap, label: sim => 'Text' oder 'Text|zweite Zeile' }
   function make(root, o) {
     o = o || {};
@@ -93,11 +109,17 @@
         const l = ctx.looks.find(x => t >= x.t0 && t < x.t1) || null; if (l === eye) return; eye = l;
         V.eyes.hidden = !l; if (l) { V.eyes.textContent = '👀 ' + l.text; V.eyes.className = 'c-eyes' + (l.open ? ' open' : ''); }
       };
-      let fi = from || 0, last = 0, acc = !from && sim.routes && ctx.routes !== false ? -(o.lead || 1.1) : 0, labeled = !!from && sim.frames[fi].t >= sim.labelAt;
+      const D = !from && ctx.shown ? disguise(sim, ctx.shown) : null, HOLD = 0.6; // ctx.shown: Die Defense hat etwas anderes gezeigt
+      const lead = D ? HOLD + D.T + 0.4 : !from && sim.routes && ctx.routes !== false ? o.lead || 1.1 : 0;
+      if (D) { V.eyes.textContent = '🎭 Disguise! Die Defense verschiebt sich.'; V.eyes.className = 'c-eyes'; V.eyes.hidden = false; }
+      ctx.rings = D && D.rings;
+      let fi = from || 0, last = 0, acc = -lead, labeled = !!from && sim.frames[fi].t >= sim.labelAt;
       const step = ts => {
         if (!last) last = ts;
         acc += Math.min((ts - last) / 1000, 0.25) * speed * (o.pace || 1) * (eye ? 0.7 : 1); last = ts; // nach einem Tab-Wechsel nicht vorspringen
         while (acc >= sim.dt && fi < sim.frames.length - 1) { if (stopT != null && sim.frames[fi + 1].t > stopT) break; fi++; acc -= sim.dt; }
+        if (D && acc < 0) { const [F, n] = D.frames(lead + acc - HOLD); V.draw(Object.assign({}, sim, { frames: F }), n, ctx); V.raf = requestAnimationFrame(step); return; }
+        if (D && ctx.rings) { ctx.rings = null; V.eyes.hidden = true; }
         V.draw(sim, fi, ctx); if (ctx.looks) look(sim.frames[fi].t);
         if (!labeled && sim.label && sim.frames[fi].t >= sim.labelAt) { labeled = true; showLabel(sim); }
         if (fi >= sim.frames.length - 1 || (stopT != null && sim.frames[fi + 1].t > stopT)) { V.raf = 0; if (done) done(fi); return; }

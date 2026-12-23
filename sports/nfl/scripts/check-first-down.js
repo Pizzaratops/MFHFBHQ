@@ -17,7 +17,8 @@
 //   9. Spieler antippen (jobs.js): Jeder Spieler hat in jedem Spielzug einen Satz zum Job und zu dem, was er gerade tut
 //  10. Kleine Bilder der Plays und Coverages (mini.js) sind vollständig
 //  11. Blick des QB (FDJOBS.eyes): Texte ohne Lücken, die Blicke folgen lückenlos aufeinander und enden beim Ziel
-//  12. Tendencies (FDMODEL.adaptD/adaptO): Wer dasselbe callt, wird laut Modell schlechter, der Konter aus dem Hinweis besser
+//  12. Rat an die Defense: Wo fast sicher ein Pass kommt, steht „8 in der Box“ nie an erster Stelle; gegen reine Runs immer
+//  13. Tendencies (FDMODEL.adaptD/adaptO): Wer dasselbe callt, wird laut Modell schlechter, der Konter aus dem Hinweis besser
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -129,7 +130,13 @@ plays.forEach(o => defs.forEach(d => [1, 2, 3, 4].forEach(k => {
   if (!run && !sack && (!L.length || L[L.length - 1].id !== s.target)) err(`${t}: Der Blick endet nicht beim Ziel des Wurfs`);
   if (run && !E.text) err(`${t}: Text zur Gap fehlt`);
 })));
-// 12. Tendencies: der Gegner stellt sich auf dich ein
+// 12. Rat an die Defense
+Array.from(new Set(plays.map(o => S.formOf(o)))).forEach(f => [{ down: 1, toGo: 10 }, { down: 2, toGo: 8 }, { down: 3, toGo: 12 }, { down: 3, toGo: 1 }].forEach(s => ['pass', 'run'].forEach(kind => {
+  const mix = {}; plays.filter(o => S.formOf(o) === f && S.OPLAYS[o].kind === kind).forEach(o => { mix[o] = 1; }); if (!Object.keys(mix).length) return;
+  const g = M.goodDefs(mix, s), t = `Defense gegen ${f} (${kind}) bei ${s.down} & ${s.toGo}`;
+  if (!g.length) err(`${t}: kein guter Call`); if (kind === 'pass' && g[0] === 'box') err(`${t}: Rat „8 in der Box“ trotz Pass`); if (kind === 'run' && !g.includes('box')) err(`${t}: „8 in der Box“ fehlt`);
+})));
+// 13. Tendencies: der Gegner stellt sich auf dich ein
 {
   const WD = { box: 1, c2: 1, man: 1, blitz: 1, c3: 0.2, c4: 0.15, press: 0.15, fire: 0.1, c0: 0.05 }, WO = {}; plays.forEach(o => { WO[o] = 1; });
   const mean = (w, f) => { const k = Object.keys(w), sum = k.reduce((a, x) => a + w[x], 0); return k.reduce((a, x) => a + w[x] * f(x), 0) / sum; }, isRun = o => S.OPLAYS[o].kind === 'run', runs = plays.filter(isRun);

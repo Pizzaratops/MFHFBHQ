@@ -488,6 +488,7 @@
   function offPlay(o) {
     const G = R.G, st = G.st, pd = G.pending, d = pd.d, seed = pd.seed, ctx = ctxOf(), my = offRatings(), oR = oppRatings(R.week);
     G.mine.off.push(o); if (st.down === 1) G.mine.first.push(o);
+    if (pd.look !== d) ctx.shown = staticSim(o, pd.look, seed).frames[0].P; // Disguise: Die Defense verschiebt sich vor dem Snap
     begin(`${OPLAYS[o].icon} ${OPLAYS[o].name} gegen ${DCALLS[d].icon} ${DCALLS[d].name}${pd.look !== d ? ' (Disguise!)' : ''}`);
     const show = (dec, use, from, ro, pick) => { FV.playing(true); const sim = buildSim(o, d, dec, st.yl, aim(ro, use, seed)); R.V.play(sim, ctx, from, null, () => applyPlay(o, d, sim, ro, pick)); };
     if (sackRoll(o, d, my, oR)) return show({ type: 'sack' }, null, 0, null, null);

@@ -868,7 +868,7 @@
         g.globalAlpha = 1;
       }
       // Gap-Anzeige: drei Bänder vor der Line (von der Seite liegt „Links“ oben)
-      const ringIds = {}, gA = gapAlpha(ctx, fr.t);
+      const ringIds = Object.assign({}, ctx.rings), gA = gapAlpha(ctx, fr.t); // ctx.rings: { id: Farbe }
       if (ctx.gaps && ctx.gaps.kind === 'run' && gA > 0.05) {
         const x0 = sx(yl - 0.6), x1 = sx(yl + 5.6);
         ctx.gaps.opts.forEach(o => {
@@ -1183,6 +1183,7 @@
         g.drawImage(sp.sh, x, y); g.drawImage(sp.cv, x, y);
       });
       if (ga > 0) gapRings(ctx, fr, ga, big);
+      if (ctx.rings) Object.keys(ctx.rings).forEach(id => { const p = fr.P[id], r = big ? 8 : 6; pixCircle(g, X(p[0]), Y(p[1]), r, '#101820'); pixCircle(g, X(p[0]), Y(p[1]), r - 1, ctx.rings[id]); });
       if (gz) { const p = fr.P[gz.id], r = big ? 8 : 6; pixCircle(g, X(p[0]), Y(p[1]), r, '#101820'); pixCircle(g, X(p[0]), Y(p[1]), r - 1, gz.col); }
       // Ball: beim Träger an der Seite, im Flug mit Schatten
       const b = fr.ball;
@@ -1293,7 +1294,7 @@
         g.globalAlpha = 1;
       }
       // Gap-Anzeige: drei Felder auf dem Boden vor der Line, freie Verteidiger darin bekommen einen roten Ring
-      const ringIds = {}, gA = gapAlpha(ctx, t), gz = gazeAt(ctx, fr, t);
+      const ringIds = Object.assign({}, ctx.rings), gA = gapAlpha(ctx, t), gz = gazeAt(ctx, fr, t);
       if (gz) { g.globalAlpha = 0.3; quad(gz.tri, gz.col); g.globalAlpha = 1; ringIds[gz.id] = gz.col; }
       if (ctx.gaps && ctx.gaps.kind === 'run' && gA > 0.05) ctx.gaps.opts.forEach(o => {
         const col = ctx.gapHint ? GAP_COL(o) : '#ffffff', x0 = o.x - 2.4, x1 = o.x + 2.4;

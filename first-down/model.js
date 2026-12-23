@@ -157,8 +157,12 @@
   // die daraus zu erwarten sind (mix = { play: gewicht }).
   function goodDefs(mix, st) {
     const ds = Object.keys(DCALLS), os = Object.keys(mix).filter(o => mix[o] > 0), sum = os.reduce((a, o) => a + mix[o], 0) || 1;
-    const v = ds.map(d => os.reduce((a, o) => a + mix[o] * callValue(o, d, st), 0) / sum), best = Math.min(...v);
-    return ds.filter((d, i) => v[i] <= best + TOL_D).sort((a, b) => v[ds.indexOf(a)] - v[ds.indexOf(b)]);
+    const v = ds.map(d => os.reduce((a, o) => a + mix[o] * callValue(o, d, st), 0) / sum);
+    // Kommt fast sicher ein Pass, ist „8 in der Box“ kein Maßstab: Gegen Mesh wäre das laut Modell zwar gut (die Linebacker
+    // stehen den Crossern im Weg), als Rat widerspräche es aber dem Tipp „Pass Defense“
+    const pass = os.reduce((a, o) => a + (OPLAYS[o].kind === 'run' ? mix[o] : 0), 0) / sum < 0.2, val = d => v[ds.indexOf(d)];
+    const best = Math.min(...v.filter((x, i) => !pass || ds[i] !== 'box'));
+    return ds.filter(d => val(d) <= best + TOL_D).sort((a, b) => (pass ? (a === 'box') - (b === 'box') : 0) || val(a) - val(b));
   }
 
   // ---------- Tendencies: Der Gegner stellt sich auf dich ein ----------

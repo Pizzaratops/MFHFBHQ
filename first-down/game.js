@@ -140,6 +140,7 @@
     // Der QB liest selbst: sein Blick läuft im Bild mit, beim Run die Gaps rund um den Handoff
     const E = window.FDJOBS.eyes(o, r.ro, r.pick, sim), ctx = ctxOf(st);
     if (E.looks) ctx.looks = E.looks;
+    if (pd.look && pd.look !== d) ctx.shown = staticSim(o, pd.look, seed).frames[0].P; // Disguise: Die Defense verschiebt sich vor dem Snap
     if (r.ro && r.ro.kind === 'run') Object.assign(ctx, { gaps: r.ro, gapHint: true, gapFade: true, readT: r.ro.tDec, readRun: true });
     G.pending = null; G.sub = null; G.showTip = false; G.goForIt = false; G.phase = 'anim';
     G.last = { o, d, sim, look: pd.look, e, ctx, eyes: E.text, pick: r.pick };
