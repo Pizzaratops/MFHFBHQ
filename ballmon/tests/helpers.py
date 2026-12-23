@@ -45,6 +45,7 @@ K.auto=opt.hand?null:(G,p)=>{const ich=G.hat==='me',n=X.bisLinie(G),M=X.zuege(G,
   const k=p.sicht===0?X.DREI[Math.floor(r()*3)]:r()<.3?X.mutig(p.haltung):X.sicher(p.haltung),sp=M.filter(z=>z.k===k&&z.sp&&geht(z));return{m:sp.length&&r()<.5?sp[0]:M.find(z=>z.k===k&&!z.sp)}};
 const klick=()=>{for(let n=0;n<6;n++){
   if($('nameBox').classList.contains('on')){$('nameIn').value='Test';$('nameForm').requestSubmit();return}
+  if($('pbook').classList.contains('on')){window.__log.push('BUCH: '+$('kbuch').innerText);key('Enter');return}
   if(K.siegelZu){window.__log.push('KARTE: '+$('ksName').textContent+' / '+$('ksText').textContent);K.siegelZu();return}
   if($('teamOv').classList.contains('on')){const q=[...document.querySelectorAll('#teamList button:not(:disabled)')];(q[0]||document.body).click();return}
   if(K.menue&&b.mode!=='battle')console.error('Kampfmenü außerhalb eines Kampfes: '+K.menue.liste.map(x=>x.t).join('|'));

@@ -120,6 +120,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 /* Handy quer: Im Kampf passt sich das Bild der Höhe an, damit nichts gescrollt werden muss */
 @media (orientation:landscape) and (max-height:560px){.wrap:has(.battle) .hd{display:none}.wrap:has(.battle){padding-top:4px}body:not(.fs) .screen.battle{width:min(100%,calc((100vh - 18px)*1.5));width:min(100%,calc((100dvh - 18px)*1.5));margin-inline:auto}}
 @media (prefers-reduced-motion:reduce){.kyd.an{opacity:1}}
+#kbuch .plan{list-style:none;padding:0;margin:1cqw 0;columns:2;column-gap:3%}#kbuch .plan li{display:flex;align-items:baseline;gap:.4em;margin:0;padding:.1em .35em;break-inside:avoid;border-radius:.3em;min-height:1.5em}#kbuch .plan i{font-style:normal;color:#687080;min-width:1.2em;text-align:right;font-size:.85em}#kbuch .plan b{white-space:nowrap}#kbuch .plan span{color:#687080;font-size:.85em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#kbuch .plan em{margin-left:auto;font-style:normal;white-space:nowrap;color:#687080}#kbuch .plan .s em{color:#1f7a3a}#kbuch .plan .n em{color:#b03040}#kbuch .plan .jetzt{background:#ffe89a}
+@container (max-width:560px){#kbuch .plan span{display:none}#kbuch .plan{column-gap:5%}}
 #nameBox form{background:#f8f8f8;border:.9cqw solid #58a0d8;border-radius:1.6cqw;padding:3cqw 4cqw;color:#383838;display:flex;flex-direction:column;gap:2cqw;width:70%}
 #nameBox label{font-size:4.2cqw}
 #nameBox input{font:inherit;font-size:16px;padding:10px 12px;border:3px solid #283870;border-radius:6px;text-align:center;background:#fff;color:#383838}
@@ -168,7 +170,7 @@ body.fs .bar2 button{min-height:38px;font-size:14px;padding:4px 12px;opacity:.85
 <div class="dpad"><button class="u" data-d="up" aria-label="Hoch">&#9650;</button><button class="l" data-d="left" aria-label="Links">&#9664;</button><button class="r" data-d="right" aria-label="Rechts">&#9654;</button><button class="d" data-d="down" aria-label="Runter">&#9660;</button></div>
 <div class="ab"><button class="b" data-k="b" aria-label="B-Knopf">B</button><button class="a" data-k="a" aria-label="A-Knopf">A</button></div>
 </div>
-<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller)</span><span style="display:flex;gap:8px"><button type="button" id="fsBtn">Vollbild (F)</button><button type="button" id="teamBtn">Team (T)</button><button type="button" id="codeBtn">Spielstand</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="pbBtn">Playbook</button><button type="button" id="tempoBtn">Kampf: normal</button><button type="button" id="mute">Musik: an</button></span></div>
+<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller)</span><span style="display:flex;gap:8px"><button type="button" id="fsBtn">Vollbild (F)</button><button type="button" id="teamBtn">Team (T)</button><button type="button" id="codeBtn">Spielstand</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="pbBtn">Playbook</button><button type="button" id="planBtn" hidden>Spielplan (P)</button><button type="button" id="tempoBtn">Kampf: normal</button><button type="button" id="mute">Musik: an</button></span></div>
 <style>
 .bar2>span:last-child{flex-wrap:wrap}
 #codeDlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:18px;border:3px solid #0c1018;border-radius:10px;background:#232d3e;color:var(--ink);font:16px/1.45 "Pixelify Sans",system-ui,sans-serif;font-variant-ligatures:none}
@@ -816,7 +818,7 @@ const MAPS={
     mkEnt({id:'bauer',x:13,y:34,look:'bauer',dir:'left',talk:async()=>{await say('Bauer','Messis bereitet sich auf die Saison vor. Hilde lässt erst ab Woche 1 Gäste rein.')}})]},
   messis:{w:SW,h:SH,g:SG,solid:'RTh|wBSy',cv:renderMessis(),ents:[
     mkEnt({id:'hilde',x:17,y:16,look:'hilde',dir:'down',talk:()=>hildeTalk()}),
-    mkEnt({id:'mbauer',x:7,y:9,look:'bauer',dir:'down',talk:async()=>{if(F.wells){await say('Bauer','Die Brunnen gehören wieder uns! Ein Bote aus Oleum hat die Nachricht gebracht. Zahra Benali persönlich hat unterschrieben.');await say('Bauer','Ich weiß nicht, was du da unten gemacht hast. Aber Hilde hat geweint. Vor Freude. Zum ersten Mal seit dreißig Jahren.');return}if(!F.siegel){await say('Bauer','Hilde? Die beste Trainerin der Liga. Ihr Team rennt dich einfach über den Haufen.');await say('Bauer','Tipp von mir: Wer Power-Läufe stoppen will, muss tacklen. Nicht lesen.')}else{await say('Bauer','Du hast Hilde geschlagen? Respekt!');await say('Bauer','Komisch ist nur: Meine Ernte ist schon verkauft. Für nächstes Jahr. Ich hab nie was unterschrieben.')}}}),
+    mkEnt({id:'mbauer',x:7,y:9,look:'bauer',dir:'down',talk:async()=>{if(F.wells){await say('Bauer','Die Brunnen gehören wieder uns! Ein Bote aus Oleum hat die Nachricht gebracht. Zahra Benali persönlich hat unterschrieben.');await say('Bauer','Ich weiß nicht, was du da unten gemacht hast. Aber Hilde hat geweint. Vor Freude. Zum ersten Mal seit dreißig Jahren.');return}if(!F.siegel){await say('Bauer','Hilde? Die beste Trainerin der Liga. Ihr Team rennt dich einfach über den Haufen.');await say('Bauer','Tipp von mir: Ihre schubsen am liebsten. Roll drunter durch, dann schubsen sie ins Leere.')}else{await say('Bauer','Du hast Hilde geschlagen? Respekt!');await say('Bauer','Komisch ist nur: Meine Ernte ist schon verkauft. Für nächstes Jahr. Ich hab nie was unterschrieben.')}}}),
     mkEnt({id:'moma',x:6,y:14,look:'oma',dir:'down',talk:async()=>{await say('Alte Frau','Siehst du den Himmel? Leer. Früher flogen hier im Herbst tausende Pusteballs.');await say('Alte Frau','Seit wir das Spiel gegen die Städter verloren haben, werden es jedes Jahr weniger.')}}),
     mkEnt({id:'agent',x:20,y:8,look:'agent',dir:'left',talk:async()=>{if(!F.siegel){await say('Mann im Anzug','Verdant Agrar. Wir sorgen dafür, dass Messis eine sichere Zukunft hat.');await say('Mann im Anzug','Viel Glück im Spiel, Rookie. Wir verfolgen alle Ergebnisse. Sehr genau.')}else{await say('Mann im Anzug','Ein Sieg gegen Hilde. Wie ... überraschend.');await say('Mann im Anzug','Grüß Coach Varga von uns. Er weiß schon, von wem.')}}})]},
   route2:{w:QW,h:QH,g:QG,solid:'RTh|wBSynkp',cv:renderTiles(QG,QW,QH),ents:[
@@ -1456,13 +1458,14 @@ function press(k){
   if(k==='t'){if(!busy()&&F.prologue&&!P.moving)runScript(async()=>{await openTeam('map');save()});return}
   if($('nameBox').classList.contains('on'))return;
   if(K30.siegelZu){if(k==='a'||k==='b')K30.siegelZu();return}
-  if(pbRes){if(k==='a'||k==='b')closePB();return}
+  if(pbRes){if(k==='a'||k==='b'||k==='p')closePB();return}
+  if(k==='p'){if(F.planDa&&!busy()&&mode==='map'&&!P.moving)openPlan();return}
   if(!dlg&&!ch&&K30.taste(k))return;
   if(ch){if(k==='a'||k==='b'){const r=ch.res,i=k==='b'?ch.opts.length-1:ch.i;ch=null;chBox.classList.remove('on');sfxBlip();r(i)}return}
   if(dlg){if(k==='a'||k==='b'){if(dlg.i<dlg.full.length){dlg.i=dlg.full.length;tbText.textContent=dlg.full;tbArrow.hidden=false}else if(k==='a'){const r=dlg.res;dlg=null;sfxBlip();r()}}return}
   if(k==='a'&&!busy()&&!P.moving)interact();
 }
-const KM={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',Enter:'a',' ':'a',z:'a',Z:'a',e:'a',E:'a',x:'b',X:'b',Escape:'b',Shift:'b',t:'t',T:'t'};
+const KM={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',Enter:'a',' ':'a',z:'a',Z:'a',e:'a',E:'a',x:'b',X:'b',Escape:'b',Shift:'b',t:'t',T:'t',p:'p',P:'p'};
 const isDir=k=>k==='up'||k==='down'||k==='left'||k==='right';
 window.addEventListener('keydown',e=>{if($('codeDlg').open)return;if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON'&&e.key==='Enter')return;const k=KM[e.key];if(!k)return;e.preventDefault();
   if(isDir(k)){if(!dirStack.includes(k))dirStack.push(k);if(teamRes&&!e.repeat){teamSel=cl(teamSel+(k==='down'?1:k==='up'?-1:0),0,P.party.length-1);drawTeam()}else if(mode==='battle'&&!ch&&!e.repeat)K30.taste(k);else if(ch&&!e.repeat&&(k==='up'||k==='down'))moveChoice(k)}
@@ -1480,7 +1483,7 @@ function fighter(sid){const s=STARTERS[sid];return{sid,name:s.name,type:s.type,s
 const screenEl=$('screen');
 let pbRes=null;const pbEl=$('pbook');
 function openPB(){if(pbRes)return;K30.playbook();pbEl.classList.add('on');pbRes=1}
-function closePB(){if(!pbRes)return;pbEl.classList.remove('on');pbRes=null;sfxBlip()}
+function closePB(){if(!pbRes)return;pbEl.classList.remove('on');pbRes=null;sfxBlip();if(planZu){const f=planZu;planZu=null;f()}}
 pbEl.addEventListener('click',closePB);
 const FNM={I:'I-Formation',S:'Shotgun',P:'Pistol',B:'Base 4-3',N:'Nickel'};
 /* ---------- Spielzug-Kamera: Vogelperspektive, 11 gegen 11, Zoom ins Matchup ---------- */
@@ -2610,7 +2613,7 @@ async function liga(T){
   setzSeite('me',G.me);setzSeite('foe',G.foe);$('kOpp').textContent=kurz(T).toUpperCase();
   const erst=st>(F.regel||0),K=kurz(T);
   await fade(0);await trainerRein(T.tr);
-  if(T.vor)await T.vor(T);else await sag('',T.opp+(T.champ?' fordert dich zum Division-Champion-Spiel heraus!':' will spielen!'));
+  if(T.vor)await T.vor(T);else{const wo=F.planDa&&GEZAEHLT.includes(T.tr)?(F.sn||{})[T.tr]?0:woche(T.tr):-1;await sag('',wo===0?`Noch ein Anlauf gegen ${T.opp}. ${T.gim==='flutlicht'&&F.sn.vince[3]?'Diesmal ohne gekaufte Pfiffe.':'Diesmal geht es nur ums Siegel.'}`:(wo>0?`Woche ${wo} im Spielplan. `:'')+T.opp+(T.champ?' fordert dich zum Division-Champion-Spiel heraus!':' will spielen!'))}
   // das Feld herrichten: beim ersten Mal in Ruhe, danach geübt
   if(!T.vor){B.linien=0;await lauf(260,k=>{B.leiste=weich(k)});for(let i=0;i<7;i++){B.kreide=i;if(i%2===0)kl('kreide');await lauf(70,k=>{B.linien=i+k})}B.kreide=null;B.linien=7;screenEl.classList.add('khud');await lauf(200,k=>{B.hud=weich(k)});if(st>=2&&!(erst&&LEHRE[st]&&st===2))B.pfosten=true;B.ovi=T.dunkel?null:OVI_ORT[st]}
   hudNeu(G);
@@ -2624,7 +2627,7 @@ async function liga(T){
   const r=aus==='sieg'?1:aus==='niederlage'?-1:Math.sign(G.pkt.me-G.pkt.foe);
   B.blase=null;B.tafel=null;B.korn=false;B.ziel=null;B.versuche=null;B.richtung=0;kl('pfiff');tusch(r>0?'sieg':'verloren');if(r>0&&st<6)B.konfetti=.8;
   await liesZeile(aus==='sieg'?`${K} hat keine fitten Ballmons mehr. Du gewinnst!`:aus==='niederlage'?`Dein Team kann nicht mehr. ${K} gewinnt.`:r>0?`Abpfiff! ${G.pkt.me} zu ${G.pkt.foe} für dich.`:r<0?`Abpfiff. ${G.pkt.me} zu ${G.pkt.foe}, ${K} gewinnt.`:`Abpfiff. ${G.pkt.me} zu ${G.pkt.foe}, unentschieden.`,900);B.konfetti=0;
-  gibZurueck(G.me);
+  gibZurueck(G.me);ergebnis(T,G.pkt.me,G.pkt.foe,r);
   if(r>0){const xp=Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*[1,1,.75,.5][G.me.n]);for(const m of G.me.mons)if(m.mon)m.mon.bind=Math.min(100,(m.mon.bind||50)+(G.an>4?0:3));await erfahrung(G.me.mons.map(m=>m.mon),xp)}
   await raus_();return r}
 /* Die Partie selbst. Gibt 'sieg' oder 'niederlage' zurück, wenn ein Team nicht mehr kann, sonst null */
@@ -2709,7 +2712,7 @@ async function kadeSpiel(){
 /* Routen-Trainer, die noch nach den alten Regeln spielen. Danach gibt es EP, egal wie es ausging */
 async function wiesenTrainer(T){
   const fit=healthy();if(!fit.length)return-1;await rein_('wiese');TR=T;
-  G=neuesSpiel({stufe:0,me:seiteAus([fit[0]],2),foe:seiteAus([{sid:sidOf(T.team[0][0]),lvl:T.team[0][1],hp:null}],2)});G.me.zf*=.62;if(T.frei)for(const f of[G.me,G.foe])f.rang={R:0,S:0,P:0};B.stufe=0;const[th,ku]=SZENE[T.tr]||['wiese','wiese'];B.thema=th;B.kulisse=ku;if(T.team[1])B.gaeste=[[sidOf(T.team[1][0]),128,.4]];setzSeite('me',G.me);setzSeite('foe',G.foe);stelle();B.richtung=0;
+  G=neuesSpiel({stufe:0,me:seiteAus([fit[0]],2),foe:seiteAus([{sid:sidOf(T.team[0][0]),lvl:T.team[0][1],hp:null}],2)});G.me.zf*=.62;if(T.frei)for(const f of[G.me,G.foe])f.rang={R:0,S:0,P:0};B.stufe=0;const[th,ku]=T.szene||SZENE[T.tr]||['wiese','wiese'];B.thema=th;B.kulisse=ku;if(T.team[1])B.gaeste=[[sidOf(T.team[1][0]),128,.4]];setzSeite('me',G.me);setzSeite('foe',G.foe);stelle();B.richtung=0;
   if(['moor','moorwiese'].includes(B.thema)){B.thema='moorwiese';B.nebel=.3;B.glueh=8}
   await fade(0);await trainerRein(T.tr);await sag('',T.opp+(T.frei?' hat Zeit. Und keine Kreide dabei.':' will spielen!'));await monsRein(`${kurz(T)} schickt ${B.foe.name} auf die Wiese!`,`Los, ${B.me.name}!`);kasten2(G);zeigeKaesten(true);await oviRein();
   await runde0({});await hinlegen();gibZurueck(G.me);if(G.me.mons[0].mon.hp<1)G.me.mons[0].mon.hp=1;
@@ -2863,7 +2866,8 @@ async function moorSpiel(T){
   const xp=Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*.5);for(const m of fit.slice(0,3))m.bind=Math.min(100,(m.bind||50)+5);await erfahrung(fit.slice(0,3),xp);for(const k of['me','foe'])await aufstehen(k);F.tafelAus=Taf;
   await raus_();return 1}
 /* Mit dem achten Siegel spielen alle noch einmal einfach so. Wer war, der weiß: Da zählt keiner */
-const freiSpiel=T=>wiesenTrainer(Object.assign({},T,{frei:1,dunkel:false,team:T.team.slice(0,2)}));
+const freiSpiel=T=>{const l=(firstHealthy()||P.party[0]).lvl,gross=n=>{for(let i=0;i<3;i++){const e=EVO[n];if(!e||l-1<e[1])break;n=e[0]}return n};   // die anderen sind auch gewachsen
+  return wiesenTrainer(Object.assign({},T,{frei:1,dunkel:false,team:T.team.slice(0,2).map(([n])=>[gross(n),Math.max(5,l-1)])}))};
 
 /* ---------- Kampf v30: Übertragung ----------
    Ab Fornax läuft eine Kamera mit (Beyaz' Spielzug-Kamera aus v17/v18): Würfe und große Züge sieht man dann von oben,
@@ -2884,7 +2888,7 @@ async function vonOben(st,e){
 async function kickVonOben(st,ok){BT=st;try{await kickCam(ok)}finally{BT=null;screenEl.classList.remove('fcam')}}
 
 const kampf=T=>T.st===0?wiesenTrainer(T):liga(T);
-return{kampf,wild,moorSpiel,freiSpiel,kichern:sid=>kl('kicher',sid),kinderSpiel,purzelTausch,kadeSpiel,traumSpiel,male,taste,nachSiegel,playbook,siegelKarte,LEHRE,SZENE,REGELN,B,ALLE,
+return{kampf,kurz,wild,moorSpiel,freiSpiel,kichern:sid=>kl('kicher',sid),kinderSpiel,purzelTausch,kadeSpiel,traumSpiel,male,taste,nachSiegel,playbook,siegelKarte,LEHRE,SZENE,REGELN,B,ALLE,
   hochkant:()=>hochkant.matches,steht:m=>!!G&&G.me.mons.some(q=>q.mon===m),tippen(){if(nadelStopp){nadelStopp();return true}if(schnell){const f=schnell;schnell=null;f();return true}return false},
   get siegelZu(){return siegelZu},get G(){return G},get menue(){return menue},get nadel(){return nadelStopp},set tempo(v){TEMPO=v},get tempo(){return TEMPO},set auto(f){autoWahl=f},get auto(){return autoWahl},set saat(v){saat=v},
   regeln:{plan,spiele,zuege,sicher,mutig,LOSES,BEATS,DREI,quote,empfehlung,kickChance,kannWerfen,kannDecken,hatForm,bisLinie,bisEnde,letzteChance,puste},hildeVor,raenge,zugName:(k,n)=>RANG[k][n][0],naechster:m=>{const g=raenge(m),x=LERNT.find(([k,n])=>g[k]<n);return x&&x[2]>m.lvl?x[2]:m.lvl<25?25:m.lvl<40?40:0},lernbar,lerne,entwickle,erfahrung,seiteAus,setzSeite,zeigeZug,sagAn(k){tastatur=k}}
@@ -2993,8 +2997,65 @@ TRAINERS.pit={opp:'Strandläufer Pit',tr:'pit',fmt:2,team:[['Muschelauge',16],['
     win:['Okay, okay. Du darfst die Muschel behalten.','Komisch, früher lagen hier viel mehr. Seit Aquila das Wasser abpumpt, liegt der Strand halb trocken.'],
     lose:['Ha! Noch eine für meine Sammlung.'],after:'Such dir lieber Muscheln als Ärger mit Aquila.'};
 const MARLO={opp:'Marlo Reyes',tr:'marlo',fmt:2,team:[['Krakenwurf',19],['Wogenwal',18],['Kreischmöwe',18],['Scherenblock',18]],rounds:3,gim:'wind',ai:'bomb',champ:true};
+/* ---------- Spielplan (v31) ----------
+   18 Wochen: acht Division Champions, neun freie Spiele, eine Pause. Das erste Ergebnis zählt, jede Wiederholung ist nur noch fürs Siegel.
+   F.sn = {id:[du, er, Ausgang, gekauft]} · F.frei = die drei Spiele am Ende, die keiner mitschreibt · F.nAlt = Niederlagen aus Spielständen vor v31 */
+const SAISON=[['kade','Kade','Praetempus'],['hilde','Hilde','Messis'],['sora','Sora','Altus'],['marlo','Marlo','Portus'],['ole','Ole','Route 4'],['bruno','Bruno','Fornax'],['','Pause','Siccum'],['mags','Mags','Glacies'],['vince','Vince','Neonis'],['hank','Hank','Route 7'],['karim','Karim','Route 7'],['zahra','Zahra','Oleum'],['beau','Beau','Route 8'],['odette','Odette','Route 8'],['doc','Doc','Palus'],['frei'],['frei'],['frei']];
+const GEZAEHLT=['hilde','sora','marlo','ole','bruno','mags','vince','hank','karim','zahra','beau','odette'],SIEGELFOLGE=['hilde','sora','marlo','bruno','mags','vince','zahra','doc'];
+const woche=id=>SAISON.findIndex(w=>w[0]===id)+1;
+let saisonNeu=0;                                       // 1 = das letzte Spiel steht jetzt im Plan, 2 = es ersetzt ein gekauftes, 0 = es war eine Wiederholung
+function ergebnis(T,me,foe,r){
+  saisonNeu=0;F.sn=F.sn||{};const id=T.tr;if(!GEZAEHLT.includes(id))return;const alt=F.sn[id];
+  if(alt&&!(alt[3]&&T.gim!=='refs'))return;
+  F.sn[id]=[me,foe,r].concat(T.gim==='refs'?1:[]);saisonNeu=alt?2:1;F.rec=bilanz()}
+function bilanz(){const v=Object.values(F.sn||{});return[v.filter(e=>e[2]>0).length,v.filter(e=>e[2]<=0).length+(F.nAlt||0)]}
+/* Die anderen 32 Teams spielen jede Woche mit. Team 5 ist Kade, der am Anfang gewinnt */
+const siege=(i,n)=>{if(i===5)return[1,1,0,1,1,0,1,1,1,0,1,1].slice(0,n).reduce((a,b)=>a+b,0);const q=.14+.7*((i*13)%32+.5)/32;let s=0;for(let k=0;k<n;k++)if(((i*7919+k*10473+i*k*131)%997)/997<q)s++;return s};
+function platz(w,n,ich){let p=1;for(let i=1;i<=32;i++){if(i===ich)continue;const a=siege(i,n);if(a>w||a===w&&i%4===1)p++}return p}
+function bilanzText(){const[w,l]=bilanz(),e=F.sn&&F.sn.vince;
+  return(saisonNeu===2?`Das gekaufte Spiel ist gestrichen. Im Spielplan steht jetzt ${e[0]} zu ${e[1]}. `:'')+`Bilanz: ${w} - ${l}. Platz ${platz(w,w+l)} von 33.`+(saisonNeu?'':' Im Spielplan steht weiter das erste Ergebnis. Dem Siegel ist das egal.')}
+function planSeite(){
+  const sn=F.sn||{},fr=F.frei||[],tr=F.tr||{},[w,l]=bilanz(),n=w+l,am=F.licht;let offen=true;const jetzt=()=>{if(!offen)return'';offen=false;return'jetzt'};
+  const z=SAISON.map(([id,nm,ort],i)=>{let k='',erg='',o=ort||'';
+    if(id==='frei'){const f=fr[i-15];nm=f||(am?'frei':'');if(f)erg='einfach so';else if(am)k=jetzt()}
+    else if(!id)o=F.siccum?ort:'';
+    else if(id==='kade')erg='– : –';
+    else if(id==='doc'){if(tr.doc)erg='? : ?';else k=jetzt()}
+    else if(sn[id]){const[a,b,r]=sn[id];erg=(r>0?'S':'N')+(a==null?'':` ${a} : ${b}`);k=r>0?'s':'n'}
+    else k=jetzt();
+    return`<li class="${k}"><i>${i+1}</i><b>${nm}</b><span>${o}</span><em>${erg}</em></li>`}).join('');
+  const kn=Math.min(n,F.kadeAlly?7:99),ks=siege(5,kn);
+  $('kbuch').innerHTML=`<h3>Spielplan</h3><p class="kbz">Bilanz ${w} - ${l}${n?` · Platz ${platz(w,n)} von 33`:''}</p><ol class="plan">${z}</ol>`+(n?`<p class="kbz">Kade ${ks} - ${kn-ks}${F.kadeAlly?' · tritt nicht mehr an':` · Platz ${platz(ks,kn,5)}`}</p>`:'')+(F.nAlt?`<p class="kbz">${F.nAlt===1?'Eine Niederlage stammt':F.nAlt+' Niederlagen stammen'} aus der Zeit vor dem Spielplan.</p>`:'')+'<div class="go">Tippen oder B schließt</div>'}
+let planZu=null;
+function openPlan(){if(pbRes)return;planSeite();pbEl.classList.add('on');pbRes=1}
+function zeigPlan(){hideTB();openPlan();return new Promise(r=>{planZu=r})}
+const planKnopf=()=>{$('planBtn').hidden=!F.planDa};
+/* Hilde gibt ihn dir nach dem ersten Spiel, das jemand mitgeschrieben hat */
+async function planVonHilde(){if(F.planDa)return;F.planDa=1;const H='Hilde Korn';
+  await say(H,'Ach, und der hier ist für dich. Dein Spielplan. Siebzehn Spiele, eine Pause.');await zeigPlan();planKnopf();
+  await say('Ovi','Die letzten drei Wochen sind leer.');await say(H,'Druckfehler, denk ich.')}
+/* Freie Spiele auf den Routen: kurz sagen, was jetzt im Plan steht */
+async function planZeile(T){if(!saisonNeu)return;const e=F.sn[T.tr],klar=e[2]>0?e[0]>e[1]:e[0]<e[1];
+  await say('',`Woche ${woche(T.tr)} im Spielplan: ${klar?`${e[0]} zu ${e[1]}`:e[2]>0?'Sieg':'Niederlage'} gegen ${K30.kurz(T)}. ${bilanzText()}`);saisonNeu=0;await saisonEnde()}
+async function freiEintrag(T){F.frei=F.frei||[];if(F.frei.length>=3||!F.licht)return;F.frei.push(K30.kurz(T));
+  await say('',`Woche ${15+F.frei.length} im Spielplan: ${K30.kurz(T)}. Kein Ergebnis.`);await saisonEnde()}
+/* Siebzehn Spiele sind voll: zwölf mit Ergebnis, fünf ohne */
+async function saisonEnde(){
+  if(F.saisonEnde||!(F.tr||{}).doc||(F.frei||[]).length<3||GEZAEHLT.some(k=>!(F.sn||{})[k]))return;F.saisonEnde=1;const[w,l]=bilanz();
+  await say('','Du schaust auf den Spielplan. Alle achtzehn Wochen sind voll.');await zeigPlan();
+  await say('',`Die Saison ist gespielt. Bilanz: ${w} - ${l}. Platz ${platz(w,w+l)} von 33. Fünf Spiele haben kein Ergebnis.`);
+  await say('Ovi','Komisch. Die fünf kann ich dir Zug für Zug erzählen. Bei den anderen müsste ich nachschlagen.');save()}
+/* Alte Spielstände: Was man schon gewonnen hat, steht im Plan, nur ohne Punkte */
+function saisonLaden(d){
+  F.sn=d.sn||null;F.frei=d.fr||[];F.saisonEnde=d.se||0;F.f8=d.f8||{};F.kadeFrei=d.kf||0;F.nAlt=d.na||0;
+  if(!F.sn){F.sn={};for(const k of GEZAEHLT){const n=SIEGELFOLGE.indexOf(k);if(n>=0?(d.siegel||0)>n:(d.tr||{})[k])F.sn[k]=[null,null,1]}F.nAlt=(d.rec||[0,0])[1]||0}
+  F.planDa=d.pd||((d.siegel||0)>0?2:0);F.rec=bilanz();planKnopf()}
+/* Mit acht Siegeln legt jeder Champion seine eigene Regel weg */
+const OHNE={hilde:'Ohne Linien? Kindchen, die Kreide ist sowieso alle.',sora:'Die Stange ist abgebaut. Oben sitzen jetzt wieder Vögel.',marlo:'Einfach so? Bei dem Wind? Dann aber barfuß!',bruno:'Weißt du was? Heute wird gejubelt.',vince:'Ich hab die Tafel abgehängt. Dahinter war ein Fenster.',zahra:'Heute treibt hier keiner irgendwen an. Auch ich nicht.'};
+async function ohneRegel(T){
+  await say(T.opp,(F.f8=F.f8||{})[T.tr]?'Noch eine Runde?':T.tr==='zahra'&&!F.zahraDoubt?'Ohne Zuschauer? Ohne Wetten? ... Na gut. Aber erzähl es keinem.':OHNE[T.tr]);F.f8[T.tr]=1;await freiFrage(T)}
 async function marloTalk(){F.tr=F.tr||{};
-  if(F.tr.marlo){await say('Marlo Reyes','Woche 7 ist Bye-Week, Rookie. Wenn du sehen willst, wohin das Wasser verschwindet: Ich fahr nach Siccum. Nachts.');return}
+  if(F.tr.marlo){if((F.siegel||0)>=8){await ohneRegel(MARLO);return}await say('Marlo Reyes','Woche 7 ist Bye-Week, Rookie. Wenn du sehen willst, wohin das Wasser verschwindet: Ich fahr nach Siccum. Nachts.');return}
   if((F.siegel||0)<2){await say('Marlo Reyes','Zwei Siegel, dann reden wir.');return}
   await say('Marlo Reyes','Marlo Reyes! Hafenkapitän, Quarterback, Division Champion. In der Reihenfolge.');
   await say('Marlo Reyes','In Portus gehört das Spiel denen, die werfen: zwei gegen zwei. Einer wirft, einer fängt.');
@@ -3003,15 +3064,15 @@ async function marloTalk(){F.tr=F.tr||{};
   await say('Marlo Reyes','Bereit für das Lakefront Stadium?');
   if(await choose(['Ja','Noch nicht'])!==0){await say('Marlo Reyes','Der See läuft nicht weg. Na ja. Fast nicht.');return}
   const r=await K30.kampf(MARLO);
-  if(r>0){F.tr.marlo=1;F.siegel=Math.max(F.siegel||0,3);F.rec=[((F.rec||[0,0])[0]||0)+1,(F.rec||[0,0])[1]||0];sfxTrain();
+  if(r>0){F.tr.marlo=1;F.siegel=Math.max(F.siegel||0,3);sfxTrain();
     await say('Marlo Reyes','HA! Was für ein Spiel! Ich hab seit Jahren nicht mehr so gelacht.');
     await say('','{N} erhält das WELLEN-SIEGEL! (Division-Siegel 3/8)');await K30.nachSiegel(3);
-    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'.');
+    await say('',bilanzText());
     await say('Marlo Reyes','Jetzt mal ernst. Aquila legt den Wasserpreis fest, für die ganze Region. Seit sie die Rechte haben, sinkt der See.');
     await say('Marlo Reyes','Ein Dorf im Süden, Siccum, hat vor zwei Jahren ein Spiel verloren. Seitdem kein Tropfen mehr. Ich fahr nachts Wasser hin.');
     await say('Marlo Reyes','Woche 7 ist Bye-Week. Komm mit, dann siehst du, was ein Ergebnis anrichten kann.');F.siccumHint=1;
     await say('Ovi','... Siccum. Da war ich schon mal. Ganz am Anfang.')}
-  else{F.rec=[(F.rec||[0,0])[0]||0,((F.rec||[0,0])[1]||0)+1];await say('Marlo Reyes','Kopf hoch, Rookie! Gegen den Wind verlieren ist keine Schande.');healAll();await say('','Marlo bringt dein Team ins Reha-Center. Alle sind wieder fit.')}
+  else{await say('Marlo Reyes','Kopf hoch, Rookie! Gegen den Wind verlieren ist keine Schande.');healAll();await say('','Marlo bringt dein Team ins Reha-Center. Alle sind wieder fit.');if(saisonNeu)await say('',bilanzText())}
   save()}
 TRAINERS.ole={opp:'Hochöfner Ole',tr:'ole',fmt:3,team:[['Schraubling',18],['Schmiedling',18],['Funkraupe',18]],rounds:2,
     pre:['In Fornax arbeitet keiner allein. Drei Mann an der Line, drei Mann am Ofen.','Drei gegen drei, Rookie!'],
@@ -3023,7 +3084,7 @@ TRAINERS.rita={opp:'Werkschützin Rita',tr:'rita',fmt:2,team:[['Kranling',19],['
     lose:['Zurück nach Portus mit dir.'],after:'Ich hab dich immer noch nicht gesehen.'};
 const BRUNO={opp:'Bruno Kessler',tr:'bruno',fmt:3,team:[['Ambossaurus',23],['Bolzkrabbe',22],['Kranotaur',22],['Schlotmolch',22],['Panzerpuppe',21],['Schmiedling',21]],rounds:3,gim:'laerm',ai:'wall',champ:true};
 async function brunoTalk(){F.tr=F.tr||{};
-  if(F.tr.bruno){await say('Bruno Kessler','...');await say('Bruno Kessler','Ferrum hat angerufen. Sie wollen Ambossaurus nach Neonis traden. Mitten in der Saison.');await say('Bruno Kessler','Nicht mit mir. Wenn du gegen die Konsortien spielst, steh ich an deiner Line.');return}
+  if(F.tr.bruno){if((F.siegel||0)>=8){await ohneRegel(BRUNO);return}await say('Bruno Kessler','...');await say('Bruno Kessler','Ferrum hat angerufen. Sie wollen Ambossaurus nach Neonis traden. Mitten in der Saison.');await say('Bruno Kessler','Nicht mit mir. Wenn du gegen die Konsortien spielst, steh ich an deiner Line.');return}
   if((F.siegel||0)<3){await say('Bruno Kessler','...');await say('Bruno Kessler','Drei Siegel. Dann reden wir.');return}
   await say('Bruno Kessler','Bruno Kessler. Center, vierzehn Jahre. Jetzt Champion.');
   await say('Bruno Kessler','Im Furnace spielen wir drei gegen drei. Eine Line ist nur so stark wie ihr schwächstes Glied.');
@@ -3033,15 +3094,15 @@ async function brunoTalk(){F.tr=F.tr||{};
   await say('Bruno Kessler','Bereit?');
   if(await choose(['Ja','Noch nicht'])!==0){await say('Bruno Kessler','Gut. Der Ofen wartet.');return}
   const r=await K30.kampf(BRUNO);
-  if(r>0){F.tr.bruno=1;F.siegel=Math.max(F.siegel||0,4);F.rec=[((F.rec||[0,0])[0]||0)+1,(F.rec||[0,0])[1]||0];sfxTrain();
+  if(r>0){F.tr.bruno=1;F.siegel=Math.max(F.siegel||0,4);sfxTrain();
     await say('Bruno Kessler','...');await say('Bruno Kessler','Saubere Arbeit. Ehrliche Arbeit.');
     await say('','{N} erhält das AMBOSS-SIEGEL! (Division-Siegel 4/8)');await K30.nachSiegel(4);
-    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'.');
+    await say('',bilanzText());
     await say('Bruno Kessler','Jedes Mal, wenn mein Team zu gut wird, tradet die Liga meine besten Leute weg. Ferrum entscheidet, wer gewinnen darf.');
     await say('Bruno Kessler','Ich hab das lang hingenommen. Heute nicht mehr.');
     await say('Bruno Kessler','Und noch was: Dein Coach, Varga. Der war gestern hier. Hat nach dem Weg nach Siccum gefragt. Sah nicht gut aus.');F.siccumHint=2;
     await say('Ovi','Siccum ... Wir sollten hin. Bye-Week hin oder her.')}
-  else{F.rec=[(F.rec||[0,0])[0]||0,((F.rec||[0,0])[1]||0)+1];await say('Bruno Kessler','Kopf hoch. Die Line wird besser, wenn sie zusammen verliert.');healAll();await say('','Bruno bringt dein Team ins Reha-Center. Alle sind wieder fit.')}
+  else{await say('Bruno Kessler','Kopf hoch. Die Line wird besser, wenn sie zusammen verliert.');healAll();await say('','Bruno bringt dein Team ins Reha-Center. Alle sind wieder fit.');if(saisonNeu)await say('',bilanzText())}
   save()}
 
 async function kinderTalk(){
@@ -3118,7 +3179,7 @@ async function oleumIntro(){F.oleum=1;
   if(c===1)await say('Kade','Weil eine Siegerin unantastbar ist. Wer will der besten Spielerin der Liga etwas vorwerfen?');
   await say('Kade','Pass auf. Sie spielt wie du, {N}. Gewinnen um jeden Preis. Nur dass ihr Preis ihre Ballmons sind.');
   await say('Ovi','...');save()}
-async function oKadeTalk(){if((F.tr||{}).zahra){await say('Kade','Zwei Siegel fehlen dir nicht mehr. Nur noch eins. Palus. Raus durchs Osttor, bis die Schuhe nass werden.');await say('Kade','Er versteckt Free Agents im Sumpf. Wenn einer weiß, wo die Ballmons aus Thornes Keller hin sind, dann er.');return}
+async function oKadeTalk(){if((F.tr||{}).zahra){await say('Kade','Nur noch ein Siegel. Palus. Raus durchs Osttor, bis die Schuhe nass werden.');await say('Kade','Zu Doc bringen wir die Ballmons aus Thornes Keller. Was er mit ihnen macht, hab ich nie gefragt.');return}
   await say('Kade','Sie treibt ihre Ballmons von der ersten Sekunde an. In der Hitze hält das keiner vier Viertel durch.');await say('Kade','Überleb die ersten beiden Viertel. Dann gehört das Spiel dir.')}
 async function oInesTalk(){
   if(F.oInes){await say('Ines','Pass auf dein Team auf. In dieser Hitze ist Bindung das Einzige, was nicht verdunstet.');return}
@@ -3130,7 +3191,7 @@ async function oInesTalk(){
   P.party.forEach(m=>{m.bind=Math.min(100,(m.bind||50)+3)});sfxTrain();
   await say('','Ines kühlt dein Team. Bindung aller Ballmons +3.');save()}
 async function zahraTalk(){F.tr=F.tr||{};
-  if(F.tr.zahra){await say('Zahra Benali',F.zahraDoubt?'Ich hab meinen Ballmons heute frei gegeben. Sie wissen nicht, was sie damit anfangen sollen. Ich auch nicht.':'Glück. Mehr war das nicht. Geh.');return}
+  if(F.tr.zahra){if((F.siegel||0)>=8){await ohneRegel(ZAHRA);return}await say('Zahra Benali',F.zahraDoubt?'Ich hab meinen Ballmons heute frei gegeben. Sie wissen nicht, was sie damit anfangen sollen. Ich auch nicht.':'Glück. Mehr war das nicht. Geh.');return}
   if((F.siegel||0)<6){await say('Zahra Benali','Sechs Siegel. Darunter rede ich nicht mal mit dir.');return}
   await say('Zahra Benali','Zahra Benali. Wide Receiver, Champion, Erbin. In dieser Reihenfolge.');
   await say('Zahra Benali','Du bist also der Rookie, der Thorne den Keller ausgeräumt hat. Niedlich.');
@@ -3139,10 +3200,10 @@ async function zahraTalk(){F.tr=F.tr||{};
   if(healthy().length<3){await say('Zahra Benali','Drei fitte Ballmons. Komm wieder, wenn du dir eine Show leisten kannst.');return}
   if(await choose(['Showtime','Noch nicht'])!==0){await say('Zahra Benali','Klug. Die Sonne geht hier nie unter.');return}
   const r=await K30.kampf(ZAHRA);
-  if(r>0){F.tr.zahra=1;F.siegel=Math.max(F.siegel||0,7);F.rec=[((F.rec||[0,0])[0]||0)+1,(F.rec||[0,0])[1]||0];sfxTrain();
+  if(r>0){F.tr.zahra=1;F.siegel=Math.max(F.siegel||0,7);sfxTrain();
     await say('Zahra Benali','... Das ... das kann nicht sein. Sie waren perfekt. Die ersten zwei Viertel waren perfekt.');
     await say('','{N} erhält das SONNEN-SIEGEL! (Division-Siegel 7/8)');await K30.nachSiegel(7);
-    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'.');
+    await say('',bilanzText());
     const hs=healthy().length?healthy():P.party,avg=hs.reduce((s,m)=>s+(m.bind||50),0)/Math.max(1,hs.length);
     if(avg>=85){F.zahraDoubt=1;
       await say('','Dein Team springt an dir hoch. Zahras Ballmons liegen erschöpft im Sand. Keines schaut zu ihr.');
@@ -3156,8 +3217,8 @@ async function zahraTalk(){F.tr=F.tr||{};
     else{await say('Zahra Benali','Glück. Mehr war das nicht. Meine Ballmons hatten einen schlechten Tag.');
       await say('Ovi','Sie hatten keinen schlechten Tag. Sie hatten zu viele schlechte Tage.');
       await say('Zahra Benali','... Palus. Da wartet das letzte Siegel. Viel Spaß im Sumpf.');
-      await say('','Ines flüstert dir zu: Mit noch mehr Bindung hättest du vielleicht zu ihr durchgedrungen.')}}
-  else{F.rec=[(F.rec||[0,0])[0]||0,((F.rec||[0,0])[1]||0)+1];await say('Zahra Benali','Siehst du? Gewinnen um jeden Preis. Ich zahle ihn. Du nicht.');healAll();await say('','Ines holt dein Team ins Reha-Center. Alle sind wieder fit.')}
+      await say('','Ines flüstert dir zu: Mit noch mehr Bindung wärst du vielleicht zu ihr durchgedrungen.')}}
+  else{await say('Zahra Benali','Siehst du? Gewinnen um jeden Preis. Ich zahle ihn. Du nicht.');healAll();await say('','Ines holt dein Team ins Reha-Center. Alle sind wieder fit.');if(saisonNeu)await say('',bilanzText())}
   save()}
 const MAGS={opp:'Mags Lindqvist',tr:'mags',fmt:2,team:[['Yetiback',26],['Nordwolf',25],['Frosthund',25],['Eisadler',24]],rounds:4,gim:'eis',ai:'power',champ:true};
 /* ---------- Palus (v31) ---------- */
@@ -3208,19 +3269,26 @@ async function lichtungSzene(){const D='Doc Thibodeaux';
   await say('Kade','Und wer alle acht Siegel hat, den müssen sie reinlassen.');
   await say('Ovi','Nehmt mich mit. Ich will Aurelian was fragen.');
   await say('Ovi','Er hat damals gefragt, wer gewonnen hat. Ich will wissen, warum.');
+  await say(D,'Vorher habt ihr noch Zeit. Drei Wochen in deinem Spielplan sind leer.');
+  if(F.planDa===1)await say('Ovi','Hilde sagt, das ist ein Druckfehler.');
+  await say(D,'Meine Cousine arbeitet in der Druckerei. Das ist kein Fehler.');
+  await say(D,'Such dir aus, mit wem. Und dann schreibt ihr nichts auf.');
   F.licht=1;save();
   await say('','– ENDE DES ACHTEN KAPITELS –');
   await say('','Acht von acht Siegeln. Das letzte Kapitel spielt in Aurum. Bis dahin: Überall, wo du schon gespielt hast, haben die Leute jetzt Zeit für ein Spiel ohne Ergebnis.')}
-async function lKadeTalk(){await say('Kade',F.magsRest?'Er ist bis heute nicht fertig ... Den Satz merk ich mir.':'Ich hab keinen davon je spielen sehen. Immer nur arbeiten.');await say('Kade',F.magsRest?'Dann machen wir es eben für ihn fertig.':'Fahr mal zu Mags. Du hast jetzt alle acht. Sie schuldet dir den Rest der Geschichte.')}
+async function lKadeTalk(){await say('Kade',F.magsRest?'Er ist bis heute nicht fertig ... Den Satz merk ich mir.':'Ich hab keinen davon je spielen sehen. Immer nur arbeiten.');await say('Kade',F.magsRest?'Dann machen wir es eben für ihn fertig.':'Fahr mal zu Mags. Du hast jetzt alle acht. Sie schuldet dir den Rest der Geschichte.');
+  await say('Kade',F.kadeFrei?'Nochmal? Ich hab eh nichts vor.':'Sag mal ... noch ein Spiel? Wie ganz am Anfang. Diesmal fragt keiner, wer gewonnen hat.');
+  await freiFrage({opp:'Kade',tr:'kade',kurz:'Kade',szene:['moorwiese','bayou'],team:[[STARTERS[COUNTER[F.starter]].name,43]]},async()=>{
+    if(F.kadeFrei){await say('Kade','Ich glaub, ich werde besser. Oder schlechter. Egal.');return}F.kadeFrei=1;await say('Kade','Ich hab verloren, oder?');await say('Ovi','Keine Ahnung.');await say('Kade','... Gut.')})}
 async function pInesTalk(){
   if(!F.palusInes){F.palusInes=1;await say('Ines','Doc hat mir alles beigebracht. Das Wichtigste war: erst hinsetzen, dann hinsehen.');await say('Ines','Hier wiegt sie keiner. Hier misst keiner den Puls. Und weißt du was? Sie werden schneller gesund.');P.party.forEach(m=>{m.bind=Math.min(100,(m.bind||50)+3)});sfxPop();await say('','Dein Team legt sich zu den anderen ins Moos. Bindung aller Ballmons +3.');save();return}
   await say('Ines',(F.siegel||0)>=8?'Ich bleibe hier. Jemand muss den Tee kochen.':'Rede mit Doc. Er steht vor dem Bayou und tut so, als würde er auf niemanden warten.')}
 /* Siegel 8: Alle, gegen die man schon gespielt hat, spielen gern noch einmal. Ohne Linien */
 const FREITEXT=['Wer hat jetzt eigentlich ... ach, egal.','Meine hat gelacht! Habt ihr das gehört? Die hat noch nie gelacht!','Nochmal? Nein, wirklich: nochmal?','Komisch. Ich bin gar nicht wütend.','Das müssten wir öfter machen. Einfach so.'];
-async function freiFrage(T){
+async function freiFrage(T,danach){
   if((F.siegel||0)<8)return;if(await choose(['Einfach so spielen','Weitergehen'])!==0){F.gewinkt=(F.gewinkt||0)+1;return}
   if(!firstHealthy()){await say(T.opp,'Deine schlafen ja schon. Morgen, ja?');return}
-  F.gespielt=(F.gespielt||0)+1;await K30.freiSpiel(T);await say(T.opp,FREITEXT[Math.floor(Math.random()*FREITEXT.length)]);save()}
+  F.gespielt=(F.gespielt||0)+1;await K30.freiSpiel(T);if(danach)await danach();else await say(T.opp,FREITEXT[Math.floor(Math.random()*FREITEXT.length)]);await freiEintrag(T);save()}
 /* Mags schuldet uns den Rest der Geschichte */
 async function magsRest(){F.magsRest=1;const M='Mags Lindqvist';
   await say(M,'Alle acht. Na gut. Setz dich, das Eis hält.');
@@ -3241,10 +3309,10 @@ async function magsTalk(){F.tr=F.tr||{};
   await say('Mags Lindqvist','Na? Traust du dich aufs Eis?');
   if(await choose(['Ja','Noch nicht'])!==0){await say('Mags Lindqvist','Kluge Entscheidung. Vorerst.');return}
   const r=await K30.kampf(MAGS);
-  if(r>0){F.tr.mags=1;F.siegel=Math.max(F.siegel||0,5);F.rec=[((F.rec||[0,0])[0]||0)+1,(F.rec||[0,0])[1]||0];sfxTrain();
+  if(r>0){F.tr.mags=1;F.siegel=Math.max(F.siegel||0,5);sfxTrain();
     await say('Mags Lindqvist','Hah! Seit dreißig Jahren hat mich keiner mehr so umgerannt.');
     await say('','{N} erhält das FROST-SIEGEL! (Division-Siegel 5/8)');await K30.nachSiegel(5);
-    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'.');
+    await say('',bilanzText());
     await say('Mags Lindqvist','Und jetzt zeig mal, wer da in deiner Tasche zappelt.');
     await say('Ovi','... Hallo, Mags.');
     await say('Mags Lindqvist','Ich wusste es. Ich wusste es! Du bist der Ball. Der aus dem ersten Spiel. Saison 1, Woche 1.');
@@ -3256,7 +3324,7 @@ async function magsTalk(){F.tr=F.tr||{};
     await say('Ovi','Mags. Bitte. Nicht jetzt.');
     await say('Mags Lindqvist','Schon gut, Kleiner. Aber irgendwann musst du es ihm sagen.');
     F.magsTold=1}
-  else{F.rec=[(F.rec||[0,0])[0]||0,((F.rec||[0,0])[1]||0)+1];await say('Mags Lindqvist','Aufstehen. Abklopfen. Nochmal. So haben wir das früher gemacht.');healAll();await say('','Mags bringt dein Team ins Reha-Center. Alle sind wieder fit.')}
+  else{await say('Mags Lindqvist','Aufstehen. Abklopfen. Nochmal. So haben wir das früher gemacht.');healAll();await say('','Mags bringt dein Team ins Reha-Center. Alle sind wieder fit.');if(saisonNeu)await say('',bilanzText())}
   save()}
 TRAINERS.lou={opp:'Highroller Lou',tr:'lou',fmt:2,team:[['Spielertaube',27],['Maskennatter',27]],rounds:2,
     pre:['Ich setz alles auf mich selbst. Zwei gegen zwei, doppelter Einsatz!'],
@@ -3309,7 +3377,7 @@ async function roccoTalk(){F.tr=F.tr||{};
   await say('Schiri Frank','Nimm die Seite mit. Wenn die Schiris wissen, dass du sie hast, pfeifen sie morgen fair. Versprochen.');
   F.refproof=1;await say('','{N} hat die Seite aus dem Wettbuch. Gegen Calloway gibt es jetzt keine gekauften Flaggen mehr.');save()}
 async function vinceTalk(){F.tr=F.tr||{};
-  if(F.tr.vince){await say('Vince Calloway','Hey, Champ. Ich bin nur noch das Gesicht auf dem Plakat. Die echte Show läuft unter der Arena.');return}
+  if(F.tr.vince){if((F.siegel||0)>=8){await ohneRegel(VINCE);return}await say('Vince Calloway','Hey, Champ. Ich bin nur noch das Gesicht auf dem Plakat. Die echte Show läuft unter der Arena.');return}
   if((F.siegel||0)<5){await say('Vince Calloway','Autogramme gibt es nur für Teams mit fünf Siegeln, Kleiner.');return}
   await say('Vince Calloway','Vince Calloway! Quarterback der Thorne Dynasty, neunmaliger Champion, Gesicht von Neonis.');
   await say('Vince Calloway','Bei mir wird zu dritt gespielt, unter Flutlicht, vor zwanzigtausend Fans. Und die Schiris ... lieben mich.');
@@ -3318,14 +3386,14 @@ async function vinceTalk(){F.tr=F.tr||{};
   if(await choose(['Ja','Noch nicht'])!==0){await say('Vince Calloway','Die Kameras warten nicht ewig.');return}
   const T=Object.assign({},VINCE,F.refproof?{gim:'flutlicht',refsOff:true}:{});
   const r=await K30.kampf(T);
-  if(r>0){F.tr.vince=1;F.siegel=Math.max(F.siegel||0,6);F.rec=[((F.rec||[0,0])[0]||0)+1,(F.rec||[0,0])[1]||0];sfxTrain();
+  if(r>0){F.tr.vince=1;F.siegel=Math.max(F.siegel||0,6);sfxTrain();
     await say('Vince Calloway','...');await say('Vince Calloway','Ich hab zu Hause noch nie verloren. Noch nie.');
     await say('','{N} erhält das NEON-SIEGEL! (Division-Siegel 6/8)');await K30.nachSiegel(6);
-    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'.');
+    await say('',bilanzText());
     await say('Vince Calloway','Schau dir meine Ballmons an. Siehst du die Augen? Thorne pumpt sie jede Woche mit Overdrive voll. Die halten keine Saison mehr durch.');
     F.heistHint=1;if(F.traded){const nm=STARTERS[F.traded.sid].name;await say('Vince Calloway','Dein '+nm+'? Ist heute Abend angekommen. Unter der Arena gibt es Ställe. Da kommen sie alle hin, bevor sie ... angepasst werden.');F.heistHint=1;
       await say('Ovi','Wir holen '+nm+' da raus. Irgendwie.')}
-  }else{F.rec=[(F.rec||[0,0])[0]||0,((F.rec||[0,0])[1]||0)+1];
+  }else{
     if(!F.refproof&&!F.neonLow){F.neonLow=1;
       await say('Vince Calloway','Tja. Primetime ist nicht für jeden.');
       await say('','Dein Handy vibriert. Eine Nachricht von Ines.');
@@ -3334,7 +3402,7 @@ async function vinceTalk(){F.tr=F.tr||{};
       await say('Ovi','Ein Spiel verloren, ein Dorf trocken. So steht es im Buch.');
       await say('Ovi','... Wenn die Schiris gekauft sind, muss es irgendwo einen Beweis geben. Der Türsteher am Casino bewacht doch irgendwas.')}
     else await say('Vince Calloway','Komm wieder, wenn du bereit für die große Bühne bist.');
-    healAll();await say('','Dein Team wird im Reha-Center versorgt. Alle sind wieder fit.')}
+    healAll();await say('','Dein Team wird im Reha-Center versorgt. Alle sind wieder fit.');if(saisonNeu)await say('',bilanzText())}
   save()}
 const VINCE={opp:'Vince Calloway',tr:'vince',fmt:3,team:[['Trojaner (Burnout)',30],['Nachtschwinge (Burnout)',29],['Laternenhai',29],['Croupierkauz',29],['Krakenwurf (Burnout)',28],['Maskennatter',30]],rounds:3,gim:'refs',ai:'bomb',champ:true};
 
@@ -3422,7 +3490,7 @@ async function thorneFight(){const Th=MAPS.katak.ents.find(e=>e.id==='kthorne');
   save()}
 const SORA={opp:'Sora Vehn',tr:'sora',team:[['Hasenpunt',13],['Gipfelbock',14]],rounds:3,gim:'luft',ai:'kick',champ:true,kick:true};
 async function soraTalk(){F.tr=F.tr||{};
-  if(F.tr.sora){await say('Sora Vehn','Du hast den Berg geschafft. Jetzt schaffe ich etwas: Ich rede. Über die Mine.');return}
+  if(F.tr.sora){if((F.siegel||0)>=8){await ohneRegel(SORA);return}await say('Sora Vehn','Du hast den Berg geschafft. Jetzt schaffe ich etwas: Ich rede. Über die Mine.');return}
   if((F.siegel||0)<1){await say('Sora Vehn','Ohne Siegel aus Messis spiele ich nicht gegen dich. Regeln sind Regeln.');return}
   await say('Sora Vehn','Sora Vehn. Division Champion von Altus.');
   await say('Sora Vehn','Hier oben entscheidet der Fuß. Die Luft ist dünn: Kicks fliegen weiter, aber deine Ballmons sind schneller aus der Puste.');
@@ -3431,24 +3499,24 @@ async function soraTalk(){F.tr=F.tr||{};
   await say('Sora Vehn','Bereit für das Summit Field?');
   if(await choose(['Ja','Noch nicht'])!==0){await say('Sora Vehn','Gut. Wer zögert, zielt besser.');return}
   const r=await K30.kampf(SORA);
-  if(r>0){F.tr.sora=1;F.siegel=Math.max(F.siegel||0,2);F.rec=[((F.rec||[0,0])[0]||0)+1,(F.rec||[0,0])[1]||0];sfxTrain();
+  if(r>0){F.tr.sora=1;F.siegel=Math.max(F.siegel||0,2);sfxTrain();
     await say('Sora Vehn','... Getroffen. Von dir.');
     await say('','{N} erhält das GIPFEL-SIEGEL! (Division-Siegel 2/8)');await K30.nachSiegel(2);
-    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'.');
+    await say('',bilanzText());
     await say('Sora Vehn','Ich schulde dir etwas. Die Wahrheit.');
     await say('Sora Vehn','In der Mine arbeiten Ballmons für Ferrum. Kieselköpfe, die ihren Kern verlieren. Ich habe weggesehen, weil mein Team von Ferrum bezahlt wird.');
     await say('Sora Vehn','Hier. Der Schlüssel für die Mine. Ich kann ihn nicht benutzen. Vielleicht kannst du es, irgendwann.');
     await say('','{N} erhält den MINENSCHLÜSSEL.');F.minekey=1;
     await say('Ovi','Erst die Felder, jetzt die Berge. Das ist kein Zufall, Rookie.')}
-  else{F.rec=[(F.rec||[0,0])[0]||0,((F.rec||[0,0])[1]||0)+1];await say('Sora Vehn','Zu hastig. Der Berg wartet. Ich auch.');healAll();await say('','Sora bringt dein Team ins Reha-Center. Alle sind wieder fit.')}
+  else{await say('Sora Vehn','Zu hastig. Der Berg wartet. Ich auch.');healAll();await say('','Sora bringt dein Team ins Reha-Center. Alle sind wieder fit.');if(saisonNeu)await say('',bilanzText())}
   save()}
 const HILDE={opp:'Hilde Korn',tr:'hilde',team:[['Kieselkopf',7],['Zahnlöwe',9]],rounds:3,gim:'korn',ai:'power',champ:true};
 
 async function rehaTalk(who,greet){
   await say(who,greet);
-  const c=await choose(['Heilen','Box','Tschüss']);
+  const c=await choose(['Heilen','Box'].concat(F.planDa?['Spielplan']:[],['Tschüss']));
   if(c===0){healAll();jingle();await wait(reduced?100:1200);await say('','Dein Team ist wieder topfit!');save()}
-  else if(c===1)await boxFlow();
+  else if(c===1)await boxFlow();else if(c===2&&F.planDa)await zeigPlan();
 }
 /* Stufe (Regeln der Region) und Können (Yards, per Simulation eingestellt) je Trainer */
 Object.entries({"mia":[0,0],"udo":[0,0],"moench":[2,0.8],"jana":[3,-0.1],"pit":[3,0.4],"ole":[4,1.5],"rita":[4,0.6],"mats":[5,0.7],"liv":[5,1.3],"lou":[6,1.8],"nina":[6,1.6],"rocco":[6,1.7],"guard1":[4,1],"guard2":[4,0.8],"guard3":[4,0.6],"hank":[7,3],"karim":[7,2.3]}).forEach(([k,[st,kl]])=>Object.assign(TRAINERS[k],{st,kl},/^guard/.test(k)?{dunkel:true}:{}));
@@ -3475,9 +3543,9 @@ async function routeTrainer(k){const T=TRAINERS[k];F.tr=F.tr||{};
   for(const l of T.pre)await say(T.opp,l);
   if(!firstHealthy()||((T.fmt||1)>=2&&healthy().length<T.fmt)){await say(T.opp,T.fmt===3?'Für drei gegen drei brauchst du drei fitte Ballmons!':T.fmt===2?'Für zwei gegen zwei brauchst du zwei fitte Ballmons!':'Dein Team ist ja völlig platt. Erst ausruhen!');return}
   const r=await K30.kampf(T);
-  if(r>0){F.tr[k]=1;for(const l of T.win)await say(T.opp,l)}else{for(const l of T.lose)await say(T.opp,l);if(!firstHealthy()){healAll();await say('',T.opp+' teilt seinen Proviant mit deinem Team. Alle sind wieder fit.')}}save()}
+  if(r>0){F.tr[k]=1;for(const l of T.win)await say(T.opp,l)}else{for(const l of T.lose)await say(T.opp,l);if(!firstHealthy()){healAll();await say('',T.opp+' teilt seinen Proviant mit deinem Team. Alle sind wieder fit.')}}await planZeile(T);save()}
 async function hildeTalk(){
-  if(F.siegel){await say('Hilde Korn','Na, Champion von morgen! Vergiss nicht: ehrlicher Football gewinnt am Ende.');return}
+  if(F.siegel){if(F.siegel>=8){await ohneRegel(HILDE);return}await say('Hilde Korn','Na, Champion von morgen! Vergiss nicht: ehrlicher Football gewinnt am Ende.');return}
   await say('Hilde Korn','Na, wen haben wir denn da? Der Rookie von Sol Varga!');
   await say('Hilde Korn','Ich bin Hilde. Division Champion von Messis. Hier spielen wir ehrlichen Football: eins gegen eins, Ballmon gegen Ballmon.');
   await say('Hilde Korn','Und das Korn steht hoch im Harvest Field. Manchmal sieht man nicht, was kommt. Bei mir ist das Absicht.');
@@ -3485,15 +3553,15 @@ async function hildeTalk(){
   await say('Hilde Korn','Bereit für das Harvest Field?');
   if(await choose(['Ja','Noch nicht'])!==0){await say('Hilde Korn','Recht so. Erst die Saat, dann die Ernte.');return}
   const r=await K30.kampf(HILDE);
-  if(r>0){F.siegel=1;F.rec=[((F.rec||[0,0])[0]||0)+1,(F.rec||[0,0])[1]||0];sfxTrain();
+  if(r>0){F.siegel=1;sfxTrain();
     await say('Hilde Korn','Hui! Das war ehrlicher Football. So spielt man in Messis!');
     await say('','{N} erhält das ÄHREN-SIEGEL! (Division-Siegel 1/8)');await K30.nachSiegel(1);
-    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'. Das erste Siegel gehört dir.');
+    await say('','Bilanz: '+F.rec[0]+' - '+F.rec[1]+'. Das erste Siegel gehört dir.');await planVonHilde();
     await say('Hilde Korn','Weißt du, was komisch ist? Meine Ernte für nächstes Jahr ist schon verkauft. An Verdant.');
     await say('Hilde Korn','Ich hab nie was unterschrieben. Und keiner kann mir sagen, wer.');
     await say('Ovi','(leise) ... das Buch. Es steht alles im Buch.');
     await say('Hilde Korn','Hm? Hat dein Ball gerade was gesagt?');await say('Ovi','Nö.')}
-  else{F.rec=[(F.rec||[0,0])[0],((F.rec||[0,0])[1]||0)+1];await say('Hilde Korn','Kopf hoch! Im Reha-Center päppeln sie dein Team auf. Und dann kommst du wieder.');healAll();await say('','Hilde bringt dein Team ins Reha-Center. Alle sind wieder fit.')}
+  else{await say('Hilde Korn','Kopf hoch! Im Reha-Center päppeln sie dein Team auf. Und dann kommst du wieder.');healAll();await say('','Hilde bringt dein Team ins Reha-Center. Alle sind wieder fit.');await planVonHilde()}
   save()}
 let teamRes=null,teamSel=0,teamMode='map';const teamOv=$('teamOv');
 function drawTeam(){const L=$('teamList');L.innerHTML='';P.party.forEach((m,i)=>{const f=fighterFrom(m),b=document.createElement('button');b.type='button';b.disabled=teamMode==='battle'&&(K30.steht(m)||f.hp<=0);if(i===teamSel)b.className='sel';
@@ -3505,11 +3573,11 @@ function pickTeam(i){const m=P.party[i];if(!m||!teamRes)return;if(teamMode==='ba
 function closeTeam(){if(!teamRes)return;const r=teamRes;teamRes=null;teamOv.classList.remove('on');r(null)}
 teamOv.addEventListener('click',e=>{if(e.target===teamOv)closeTeam()});
 const SKEY='mfhfb:ballmon:save2';
-const snapshot=()=>({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},sh:F.siccumHint||0,ol:F.oleum||0,zd:F.zahraDoubt||0,we:F.wells||0,oi:F.oInes||0,ne:F.neon||0,ka:F.kadeAlly||0,hi:F.heistIn||0,hl:F.ledger||0,hf:F.heistFree||0,hs:F.heist||0,rp:F.refproof||0,nl:F.neonLow||0,hh:F.heistHint||0,tm:F.traded||null,sc:F.siccum||0,sb:F.siccumBall||0,siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],rg:F.regel||0,wr:F.wer==null?null:F.wer,ta:F.tafelAus||0,wt:F.wildTold||0,dt:F.dunkelTold||0,pz:F.purzelTold||0,kz:F.kinder||0,pa:F.palus||0,mf:F.moorFrage==null?null:F.moorFrage,nt:F.nebelTold||0,li:F.licht||0,mr:F.magsRest||0,pi:F.palusInes||0,gj:F.gespielt||0,gn:F.gewinkt||0,ks:F.klSpiel||0,map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir});
+const snapshot=()=>({name:P.name,starter:F.starter,bind:F.bind,party:P.party,box:F.box,kap:F.kap,items:ITEMS.map(i=>i.taken),tr:F.tr||{},sh:F.siccumHint||0,ol:F.oleum||0,zd:F.zahraDoubt||0,we:F.wells||0,oi:F.oInes||0,ne:F.neon||0,ka:F.kadeAlly||0,hi:F.heistIn||0,hl:F.ledger||0,hf:F.heistFree||0,hs:F.heist||0,rp:F.refproof||0,nl:F.neonLow||0,hh:F.heistHint||0,tm:F.traded||null,sc:F.siccum||0,sb:F.siccumBall||0,siegel:F.siegel||0,mk:F.minekey||0,mine:F.mine||0,k2:F.kade2||0,ms:!!F.messisSeen,rec:F.rec||[0,0],sn:F.sn||{},fr:F.frei||[],pd:F.planDa||0,se:F.saisonEnde||0,f8:F.f8||{},kf:F.kadeFrei||0,na:F.nAlt||0,rg:F.regel||0,wr:F.wer==null?null:F.wer,ta:F.tafelAus||0,wt:F.wildTold||0,dt:F.dunkelTold||0,pz:F.purzelTold||0,kz:F.kinder||0,pa:F.palus||0,mf:F.moorFrage==null?null:F.moorFrage,nt:F.nebelTold||0,li:F.licht||0,mr:F.magsRest||0,pi:F.palusInes||0,gj:F.gespielt||0,gn:F.gewinkt||0,ks:F.klSpiel||0,map:cur==='hall'?'hall':cur,x:P.x,y:P.y,dir:P.dir});
 let lastSave=null,saveLock=false;
 function save(){if(!F.prologue||saveLock)return;const t=JSON.stringify(snapshot());lastSave=t;try{localStorage.setItem(SKEY,t)}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
-function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siccumHint=d.sh||0;F.oleum=d.ol||0;F.zahraDoubt=d.zd||0;F.wells=d.we||0;F.oInes=d.oi||0;F.neon=d.ne||0;F.kadeAlly=d.ka||0;F.heistIn=d.hi||0;F.ledger=d.hl||0;F.heistFree=d.hf||0;F.heist=d.hs||0;heistSetup();F.refproof=d.rp||0;F.neonLow=d.nl||0;F.heistHint=d.hh||0;F.traded=d.tm||null;if(F.neon){['nvarga','nsloane'].forEach(i=>{const v=ent(i);if(v)v.visible=false})}F.siccum=d.sc||0;F.siccumBall=d.sb||0;if(F.siccum){const v=ent('svarga');if(v)v.visible=false}F.siegel=d.siegel||0;F.regel=d.rg==null?F.siegel:d.rg;F.wer=d.wr==null?null:d.wr;F.tafelAus=d.ta||0;F.wildTold=d.wt||0;F.dunkelTold=d.dt||0;F.purzelTold=d.pz||0;F.kinder=d.kz||0;F.palus=d.pa||0;F.moorFrage=d.mf==null?null:d.mf;F.nebelTold=d.nt||0;F.licht=d.li||0;F.toll=F.licht;F.magsRest=d.mr||0;F.palusInes=d.pi||0;F.gespielt=d.gj||0;F.gewinkt=d.gn||0;F.klSpiel=d.ks||0;F.minekey=d.mk||0;F.mine=d.mine||0;F.kade2=d.k2||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;F.rec=d.rec||[0,0];ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
+function applySave(d){P.name=d.name;F.starter=d.starter;F.bind=d.bind;P.party=d.party;F.box=d.box||[];F.kap=d.kap||0;F.tr=d.tr||{};F.siccumHint=d.sh||0;F.oleum=d.ol||0;F.zahraDoubt=d.zd||0;F.wells=d.we||0;F.oInes=d.oi||0;F.neon=d.ne||0;F.kadeAlly=d.ka||0;F.heistIn=d.hi||0;F.ledger=d.hl||0;F.heistFree=d.hf||0;F.heist=d.hs||0;heistSetup();F.refproof=d.rp||0;F.neonLow=d.nl||0;F.heistHint=d.hh||0;F.traded=d.tm||null;if(F.neon){['nvarga','nsloane'].forEach(i=>{const v=ent(i);if(v)v.visible=false})}F.siccum=d.sc||0;F.siccumBall=d.sb||0;if(F.siccum){const v=ent('svarga');if(v)v.visible=false}F.siegel=d.siegel||0;F.regel=d.rg==null?F.siegel:d.rg;F.wer=d.wr==null?null:d.wr;F.tafelAus=d.ta||0;F.wildTold=d.wt||0;F.dunkelTold=d.dt||0;F.purzelTold=d.pz||0;F.kinder=d.kz||0;F.palus=d.pa||0;F.moorFrage=d.mf==null?null:d.mf;F.nebelTold=d.nt||0;F.licht=d.li||0;F.toll=F.licht;F.magsRest=d.mr||0;F.palusInes=d.pi||0;F.gespielt=d.gj||0;F.gewinkt=d.gn||0;F.klSpiel=d.ks||0;F.minekey=d.mk||0;F.mine=d.mine||0;F.kade2=d.k2||0;if(F.mine){const A=ent('aufseher');if(A)A.visible=false}F.messisSeen=!!d.ms;saisonLaden(d);ITEMS.forEach((it,i)=>it.taken=!!(d.items||[])[i]);
   F.prologue=true;F.hallSeen=true;PODS.forEach(p=>{if(p.sid===F.starter||p.sid===COUNTER[F.starter])p.taken=true});
   cur=MAPS[d.map]?d.map:'town';P.x=d.x;P.y=d.y;P.dir=d.dir||'down';P.px=P.x*16;P.py=P.y*16;
   follower=mkEnt({id:'mon',kind:'mon',leader:P,map:cur});placeFollower();playSong(songFor(cur))}
@@ -3548,7 +3616,7 @@ function loadCode(d){
   if(titleOn){SV=d;lastSave=t;codeDlg.close();start(false);return}
   if(!ok){$('codeMsg2').textContent='Dein Browser blockiert das Speichern. Lade die Seite neu und füge den Code im Titelbild ein.';return}
   saveLock=true;$('codeMsg2').textContent='Geladen. Falls das Titelbild nicht von selbst erscheint, lade die Seite neu.';location.reload()}
-$('ksOk').addEventListener('click',e=>{e.stopPropagation();if(K30.siegelZu)K30.siegelZu()});$('pbBtn').addEventListener('click',()=>{if(!titleOn&&!pbRes&&!teamRes)openPB();else closePB()});
+$('ksOk').addEventListener('click',e=>{e.stopPropagation();if(K30.siegelZu)K30.siegelZu()});$('pbBtn').addEventListener('click',()=>{if(!titleOn&&!pbRes&&!teamRes)openPB();else closePB()});$('planBtn').addEventListener('click',()=>press('p'));
 /* Tippen auf den Text oder ins Bild wirkt wie der A-Knopf */
 screenEl.addEventListener('click',e=>{if(titleOn||teamRes||pbRes||K30.siegelZu||e.target.closest('button,form'))return;if(mode==='battle'?!dlg&&K30.tippen():false)return;if(dlg)press('a')});
 $('codeBtn').addEventListener('click',openCode);$('codeClose').addEventListener('click',()=>codeDlg.close());

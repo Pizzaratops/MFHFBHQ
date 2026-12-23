@@ -198,7 +198,7 @@ def t_palus_doc(pw, url):
     g = offen(pw, url, **PALUS, pa=1, party=[mon(i, 42, 85) for i in range(6)], **ort); g.auto(tempo=.01)
     g.js("()=>{window.__st=[];const h=setInterval(()=>{const G=__bm.K30.G;if(G){const k=[G.stufe,G.uhr!=null,!!__bm.K30.B.tafel];const a=window.__st.at(-1);if(!a||a[0]!==k[0])window.__st.push(k)}},1)}")
     g.page.keyboard.press('Enter'); g.wait('__bm.F.licht===1', 120000); g.idle(); d = g.saved(); eq(g.errors, [], 'Fehler')
-    eq([d['siegel'], d['tr'].get('doc'), d['rec'], d['li']], [8, 1, [7, 2], 1], 'Stand danach'); eq([x[0] for x in g.js('window.__st')], [7, 5, 3, 0], 'Regeln fallen weg')
+    eq([d['siegel'], d['tr'].get('doc'), d['rec'], d['li']], [8, 1, [9, 2], 1], 'Stand danach'); eq([x[0] for x in g.js('window.__st')], [7, 5, 3, 0], 'Regeln fallen weg')
     L = g.log(); assert all(t in L for t in ('Bin ich wieder der Ball?', 'Wer denn sonst.', 'Keiner weiß es mehr', 'KARTE: Moor-Siegel', 'Football habt ihr daraus gemacht')), L[-1500:]
     eq(g.js('__bm.cur'), 'lichtung'); g.js(LAUF, [8, 12]); g.wait('__bm.cur==="palus"'); g.close()
 
@@ -209,6 +209,38 @@ def t_palus_danach(pw, url):
     g = offen(pw, url, **P8, party=[mon(i, 42, 85) for i in range(3)], **spot_next_to(pw, url, 'glacies', 'mags')); g.auto(); g.page.keyboard.press('Enter'); g.idle(); assert 'bis heute nicht fertig' in g.log(); eq(g.saved()['mr'], 1); eq(g.errors, [], 'Mags'); g.close()
     g = offen(pw, url, **P8, party=[mon(i, 42, 60) for i in range(3)], **spot_next_to(pw, url, 'route8', 'beau')); g.auto(); r = g.js('__bm.F.rec'); g.page.keyboard.press('Enter'); g.idle(); d = g.saved()
     eq([d['party'][0]['bind'], d['rec']], [63, r], 'freies Spiel zählt nicht'); eq(g.errors, [], 'Beau'); g.close()
+
+
+VOLL = dict(hilde=[14, 7, 1], sora=[10, 6, 1], marlo=[7, 14, -1], ole=[14, 0, 1], bruno=[21, 14, 1], mags=[10, 7, 1], vince=[14, 10, 1], hank=[14, 7, 1], karim=[7, 10, -1], zahra=[17, 14, 1], beau=[14, 7, 1], odette=[14, 7, 1])
+
+
+def t_spielplan_von_hilde(pw, url):
+    """Nach dem ersten gezählten Spiel gibt Hilde den Spielplan. Das erste Ergebnis bleibt stehen, auch wenn man danach gewinnt."""
+    ort = spot_next_to(pw, url, 'messis', 'hilde'); schwach = mon(0, 1, 90); schwach['hp'] = 1
+    g = offen(pw, url, party=[schwach], ms=True, **ort); assert g.js("document.getElementById('planBtn').hidden"), 'Knopf zu früh'
+    g.auto(); g.page.keyboard.press('Enter'); g.wait('__bm.F.planDa===1'); g.idle(); d = g.saved(); eq([d['rec'], d['sn']['hilde'][2], d['siegel']], [[0, 1], -1, 0], 'Niederlage'); L = g.log(); assert 'Siebzehn Spiele, eine Pause' in L and 'Druckfehler' in L and 'BUCH: Spielplan' in L, L[-800:]
+    assert not g.js("document.getElementById('planBtn').hidden"), 'Knopf fehlt'; eq(g.errors, [], 'Fehler'); g.close()
+    d['party'] = [mon(s, 40, 90) for s in range(3)]; g = Game(pw, url, d); g.start(); g.wait('__bm.mode==="map"'); g.auto(); g.page.keyboard.press('Enter'); g.wait('__bm.F.siegel===1'); g.idle(); e = g.saved()
+    eq([e['rec'], e['sn'], e['siegel']], [[0, 1], d['sn'], 1], 'erstes Ergebnis bleibt'); assert 'Siebzehn Spiele' not in g.log(), 'Plan doppelt'; g.js('clearInterval(window.__auto)'); g.page.keyboard.press('p'); g.page.wait_for_timeout(100)
+    eq(g.js("[document.querySelectorAll('.plan li').length,document.querySelector('.plan .jetzt b').textContent]"), [18, 'Sora'], 'Plan'); g.page.keyboard.press('x'); g.page.wait_for_timeout(60); eq(g.js("document.getElementById('pbook').classList.contains('on')"), False, 'schließt'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_spielplan_gekauft(pw, url):
+    """Die gekaufte Niederlage gegen Vince wird gestrichen, sobald man ihn mit Beweis schlägt. Routen-Trainer außerhalb des Plans zählen nicht."""
+    ort = spot_next_to(pw, url, 'neonis', 'vince'); sn = {k: VOLL[k] for k in ('hilde', 'sora', 'marlo', 'ole', 'bruno', 'mags')}; sn['vince'] = [3, 12, -1, 1]
+    g = offen(pw, url, siegel=5, tr=dict(sora=1, marlo=1, bruno=1, mags=1), rp=1, nl=1, ne=1, sc=1, sh=2, k2=1, ms=True, sn=sn, pd=1, party=[mon(i, 70, 90) for i in range(6)], **ort); eq(g.js('__bm.F.rec'), [5, 2], 'vorher')
+    g.auto(); g.page.keyboard.press('Enter'); g.wait('__bm.F.siegel===6'); g.idle(); d = g.saved(); eq([d['rec'], len(d['sn']['vince']), d['sn']['vince'][2]], [[6, 1], 3, 1], 'gestrichen'); assert 'Das gekaufte Spiel ist gestrichen' in g.log(), g.log()[-900:]; eq(g.errors, [], 'Fehler'); g.close()
+    for eid, zaehlt in (('ole', True), ('rita', False)):
+        g = offen(pw, url, siegel=3, tr=dict(sora=1, marlo=1), k2=1, ms=True, sn={k: VOLL[k] for k in ('hilde', 'sora', 'marlo')}, pd=1, party=[mon(i, 70, 90) for i in range(6)], **spot_next_to(pw, url, 'route4', eid)); g.auto(); g.page.keyboard.press('Enter'); g.idle(1000); d = g.saved()
+        eq([eid in d['sn'], d['rec'], 'Woche 5 im Spielplan: ' in g.log()], [zaehlt, [3 if zaehlt else 2, 1], zaehlt], eid); eq(g.errors, [], eid); g.close()
+
+
+def t_spielplan_ende(pw, url):
+    """Nach Palus: drei Spiele ohne Ergebnis, auch gegen Champions und Kade. Danach ist die Saison voll."""
+    P = dict(PALUS, siegel=8, li=1, pa=1, mr=1, pd=1, ka=1, sn=VOLL, tr=dict(sora=1, marlo=1, bruno=1, mags=1, vince=1, zahra=1, doc=1, beau=1, odette=1, ole=1, hank=1, karim=1), party=[mon(i, 44, 85) for i in range(4)])
+    for n, (mp, eid, text) in enumerate((('fornax', 'bruno', 'Heute wird gejubelt'), ('messis', 'hilde', 'Kreide ist sowieso alle'), ('lichtung', 'lkade', 'Ich hab verloren, oder?'))):
+        g = offen(pw, url, **dict(P, **spot_next_to(pw, url, mp, eid))); g.auto(); g.page.keyboard.press('Enter'); g.idle(1000); d = g.saved(); L = g.log(); eq([len(d['fr']), d['rec']], [n + 1, [10, 2]], eid); assert text.lower() in L.lower() and f'Woche {16 + n} im Spielplan: ' in L, L[-900:]; eq(g.errors, [], eid); g.close(); P['fr'] = d['fr']; P['party'] = [mon(i, 44, 85) for i in range(4)]
+    assert d['se'] == 1 and 'Die Saison ist gespielt. Bilanz: 10 - 2.' in L and 'Die fünf kann ich dir' in L, L[-900:]; eq(d['fr'], ['Bruno', 'Hilde', 'Kade'])
 
 
 def t_balance(pw, url):
