@@ -25,7 +25,7 @@
   const button = (l, kind, label, fill) => (isOn() && (l.entries || []).length && (!kind || l.entries.includes(kind)) ? `<button type="button" class="en-btn no-share" data-enopen="${kind || ''}"${fill ? ` data-enfill="${e(JSON.stringify(fill))}"` : ''}>${/^\p{Extended_Pictographic}/u.test(label || '') ? '' : '✍️ '}${label || 'Eintragen'}</button>` : '');
   const switchHtml = l => ((l.entries || []).length ? `<button type="button" class="en-switch" data-enswitch aria-pressed="${isOn()}">✍️ Commish-Modus ${isOn() ? 'aus' : 'an'}schalten</button>` : '');
   function toast(msg) { document.querySelectorAll('.en-toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'fs-toast en-toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 6000); }
-  function setOn(v) { LS.set('commish', v ? '1' : null); toast(v ? '✍️ Commish-Modus an: „Eintragen“ steht jetzt oben auf der Startseite von Foodball und DOPE.' : 'Commish-Modus aus.'); }
+  function setOn(v) { LS.set('commish', v ? '1' : null); toast(v ? '✍️ Commish-Modus an: „Eintragen“ steht jetzt oben auf der Startseite von Foodball und DOPE. Im Flow-Chart kannst du Läufe von Hand starten.' : 'Commish-Modus aus.'); }
 
   // ---------- Fenster ----------
   let S = null; // { l, data, kind, f, el, sent, timer }

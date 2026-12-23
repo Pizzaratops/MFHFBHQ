@@ -18,8 +18,8 @@ core/data.js          Daten-Loader (const-Datendateien per fetch, ohne Globals; 
 core/pages.js         Seiten-Registry (applies / when / data) + UI-Helfer
 core/charts.js        SVG-Radar, Bump-Chart, Modal
 core/espn.js          ESPN-Abruf im Browser über den eigenen Cloudflare-Worker (+ Fallback-Proxies)
-core/flow.js          „Unter der Haube“ auf der Startseite: Weg der Daten von der Quelle bis zur Seite, mit Lämpchen vom Wächter
-                      (Inhalt je Sportart per MFHFB.flow.define, bisher sports/nfl/flow.js)
+core/flow.js          „Unter der Haube“ auf der Startseite: Weg der Daten von der Quelle bis zur Seite, mit Lämpchen und Zeiten vom Wächter,
+                      dazu ein kleines Flow-Chart unter jeder Seite (Inhalt je Sportart: sports/nfl/flow.js, sports/nba/flow.js)
 core/entries.js       „✍️ Eintragen“: was ESPN und Sleeper nicht wissen (Beiträge, Foodball-Trades mit Picks, Verwarnungen, Aushänge,
                       Nachträge zum Regelwerk). Prüft Einträge und mischt sie beim Laden in die Daten; läuft im Browser und in Node
 core/entries-form.js  die Formulare dazu, sichtbar nur im Commish-Modus (#/commish, je Gerät)

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ============================================================
-//  WÄCHTER (seit 22.12.2026): Foodball und DOPE laufen ohne Aufsicht
+//  WÄCHTER (seit 22.12.2026): Foodball, DOPE und Taco Tuesday laufen ohne Aufsicht
 // ============================================================
 //  Startet nach jedem NBA-Sync (rund stündlich) und zusätzlich nach eigenem
 //  Zeitplan (.github/workflows/waechter.yml). Jeder Lauf prüft:
@@ -41,22 +41,36 @@ const H = 3600e3, DAY = 24 * H;
 const MAX_RESTARTS = 4, RESTART_GAP = 50 * 60e3; // je Workflow in 24 Stunden · Mindestabstand
 
 // Workflow → Name, Rhythmus, ab wann (Stunden seit dem letzten Erfolg) neu gestartet bzw. gemeldet wird
-// Mit due (Wochentag 0 = So, Stunde in Berlin) zählen die Stunden ab dem letzten Termin, der ohne Erfolg blieb
+//  due   Wochentag (0 = So) und Stunde in Berlin: Die Stunden zählen ab dem letzten Termin, der ohne Erfolg blieb
+//  via   Kette in einem größeren Workflow: part = Name des Jobs darin, der zählt
+//  plan  Fahrplan für „Als Nächstes“ im Flow-Chart (core/flow.js). Muss zum Job „fanout“ in nba-sync.yml passen:
+//        bh/uh = Stunden in Berlin/UTC, bd = Berliner Wochentage (1 = Mo), ud = UTC-Wochentage (0 = So),
+//        even = jede gerade UTC-Stunde, min = Minuten danach, {} = jede Stunde
+const LIVE_PLAN = [{ even: 1 }, { ud: [0, 5, 6], uh: [17] }];
 const JOBS = {
-  'bwp-live': { name: 'Foodball Live', every: 'alle 2 Stunden', late: 3.5, alarm: 12, leagues: ['bwp'], what: 'Kader, Trades, Projektionen und Status Report' },
-  'bwp-sync': { name: 'Foodball Sync', every: '9 und 21 Uhr', late: 14, alarm: 30, leagues: ['bwp'], what: 'Ergebnisse, Spielerstatistiken, Max PF und Fantasy Power Score' },
-  'dope-sync': { name: 'DOPE Sync', every: 'alle 2 Stunden', late: 3.5, alarm: 12, leagues: ['dope'], what: 'Kader, Trades, Picks, Ergebnisse, Statistiken und Projektionen' },
-  'nfl-sync': { name: 'NFL Sync', every: '9 und 21 Uhr', late: 14, alarm: 48, leagues: ['bwp', 'dope'], what: 'NFL Teams, Matchup Advantage, Opportunity Radar und Player DNA' },
-  'nfl-trade-values': { name: 'Trade-Werte', every: 'dienstags', late: 7 * 24 + 6, alarm: 9 * 24, leagues: ['bwp', 'dope'], what: 'Trade Analyzer und Dynasty Board' },
-  'nfl-college-scouting': { name: 'College Scouting', every: 'täglich 10 Uhr', late: 28, alarm: 96, leagues: ['bwp', 'dope'], what: 'College Scouting und Konsens-Board' },
-  'bwp-archive': { name: 'Foodball Archiv', every: 'mittwochs', late: 8 * 24, alarm: 15 * 24, leagues: ['bwp'], what: 'League History' },
-  'dope-archive': { name: 'DOPE Archiv', every: 'mittwochs', late: 8 * 24, alarm: 15 * 24, leagues: ['dope'], what: 'League History' },
-  'aufstellung-mail': { name: 'Aufstellungs-Mail', every: 'dienstags 10 Uhr und donnerstags 18:30 Uhr', due: [[2, 10], [4, 18]], late: 1, alarm: 24, leagues: ['bwp', 'dope'], what: 'Mail bei Lücken in der Aufstellung', until: 'So lange kommt keine Mail.' },
+  'bwp-live': { name: 'Foodball Live', every: 'alle 2 Stunden', plan: LIVE_PLAN, late: 3.5, alarm: 12, leagues: ['bwp'], what: 'Kader, Trades, Projektionen und Status Report' },
+  'bwp-sync': { name: 'Foodball Sync', every: '9 und 21 Uhr', plan: [{ bh: [9, 21] }], late: 14, alarm: 30, leagues: ['bwp'], what: 'Ergebnisse, Spielerstatistiken, Max PF und Fantasy Power Score' },
+  'dope-sync': { name: 'DOPE Sync', every: 'alle 2 Stunden', plan: LIVE_PLAN, late: 3.5, alarm: 12, leagues: ['dope'], what: 'Kader, Trades, Picks, Ergebnisse, Statistiken und Projektionen' },
+  'nfl-sync': { name: 'NFL Sync', every: '9 und 21 Uhr', plan: [{ bh: [9, 21] }, { bd: [2], bh: [7] }], late: 14, alarm: 48, leagues: ['bwp', 'dope'], what: 'NFL Teams, Matchup Advantage, Opportunity Radar und Player DNA' },
+  'nfl-trade-values': { name: 'Trade-Werte', every: 'dienstags', plan: [{ bd: [2], bh: [8] }], late: 7 * 24 + 6, alarm: 9 * 24, leagues: ['bwp', 'dope'], what: 'Trade Analyzer und Dynasty Board' },
+  'nfl-college-scouting': { name: 'College Scouting', every: 'täglich 10 Uhr', plan: [{ bh: [10] }], late: 28, alarm: 96, leagues: ['bwp', 'dope'], what: 'College Scouting und Konsens-Board' },
+  'bwp-archive': { name: 'Foodball Archiv', every: 'mittwochs', plan: [{ bd: [3], bh: [11] }], late: 8 * 24, alarm: 15 * 24, leagues: ['bwp'], what: 'League History' },
+  'dope-archive': { name: 'DOPE Archiv', every: 'mittwochs', plan: [{ bd: [3], bh: [11] }], late: 8 * 24, alarm: 15 * 24, leagues: ['dope'], what: 'League History' },
+  'aufstellung-mail': { name: 'Aufstellungs-Mail', every: 'dienstags 10 Uhr und donnerstags 18:30 Uhr', plan: [{ bd: [2], bh: [10] }, { bd: [4], bh: [18], min: 30 }], due: [[2, 10], [4, 18]], late: 1, alarm: 24, leagues: ['bwp', 'dope'], what: 'Mail bei Lücken in der Aufstellung', until: 'So lange kommt keine Mail.' },
+  // Taco Tuesday (seit 23.12.2026). Der NBA Sync läuft jede Stunde: erst der Sport-Teil, dann die Ligen
+  'nba-sync': { name: 'NBA Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['tthq'], via: 'nba-sync', part: 'sport', inputs: { fanout: 'false' }, what: 'Box Scores, Saison-Stats, Rollen und Live Projections' },
+  'tthq-sync': { name: 'Taco Tuesday Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['tthq'], via: 'nba-sync', part: 'tthq / sync', what: 'Kader, Trades, Picks, Ergebnisse und Auswertungen' },
+  'tthq-hashtag': { name: 'Hashtag-Rangliste', every: 'montags', plan: [{ bd: [1], bh: [11] }], late: 7 * 24 + 12, alarm: 10 * 24, leagues: ['tthq'], what: 'Dynasty-Rangliste von Hashtag Basketball' },
+  'nba-openrapm': { name: 'OpenRAPM', every: '14 und 20 Uhr', plan: [{ bh: [14, 20] }], late: 28, alarm: 5 * 24, leagues: ['tthq'], what: 'Impact-Werte in den Dynasty Rankings' },
+  'nba-prospect-board': { name: 'NBA Prospect Board', every: 'dienstags', plan: [{ bd: [2], bh: [10] }], late: 8 * 24, alarm: 11 * 24, leagues: ['tthq'], what: 'Konsens-Board und Statistiken internationaler Talente' },
 };
-const LEAGUES = { bwp: { name: 'Foodball', teams: 12, live: 'bwp-live', scores: 'bwp-sync' }, dope: { name: 'DOPE', teams: 14, live: 'dope-sync', scores: 'dope-sync' } };
+const LEAGUES = { bwp: { name: 'Foodball', teams: 12, live: 'bwp-live', scores: 'bwp-sync' }, dope: { name: 'DOPE', teams: 14, live: 'dope-sync', scores: 'dope-sync' } }; // Football
+const NAMES = { bwp: 'Foodball', dope: 'DOPE', tthq: 'Taco Tuesday' }, ALL = Object.keys(NAMES);
+const list = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} und ${l[l.length - 1]}` : l[0] || '');
 
 // ---------- kleine Helfer ----------
 const fmt = d => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(d)) + ' Uhr';
+const day = d => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'long' }).format(new Date(d));
 const ago = d => { const h = (NOW - new Date(d)) / H; return h < 1 ? `${Math.max(1, Math.round(h * 60))} Minuten` : h < 48 ? `${Math.round(h)} Stunden` : `${Math.round(h / 24)} Tagen`; };
 const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const load = (file, name) => new Function(`${fs.readFileSync(path.join(HUB, file), 'utf8')};return typeof ${name} !== 'undefined' ? ${name} : null;`)();
@@ -91,17 +105,44 @@ function lastDue(list) {
   for (let i = 0; i < 8; i++) { const day = berlin(NOW - i * DAY), wd = new Date(`${day}T12:00:00Z`).getUTCDay(); list.filter(x => x[0] === wd).forEach(x => at.push(zoned(day, `${x[1]}:00`, 'Europe/Berlin'))); }
   return at.filter(d => d <= NOW).sort((a, b) => b - a)[0];
 }
+// Letzter Erfolg einer Kette in einem größeren Workflow. Viele geplante NBA-Läufe enden nach Sekunden
+// (falsches Zeitfenster), dann hat die Kette nicht gearbeitet: Die zählen weder als Erfolg noch als Fehler.
+const seen = {};
+function chain(key, part) {
+  const C = seen[key] || (seen[key] = { runs: (gh(`${API}/actions/workflows/${key}.yml/runs?per_page=100`) || {}).workflow_runs || [], jobs: {} });
+  const full = C.runs.filter(r => r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion) && new Date(r.updated_at) - new Date(r.run_started_at || r.created_at) > 40e3).slice(0, 30);
+  let last = null, good = null;
+  for (const r of full) {
+    const jobs = C.jobs[r.id] || (C.jobs[r.id] = (gh(`${API}/actions/runs/${r.id}/jobs?per_page=50`) || {}).jobs || []);
+    const j = jobs.find(x => x.name === part);
+    if (!j || ['skipped', 'cancelled'].includes(j.conclusion)) continue;
+    const x = { conclusion: j.conclusion, run_started_at: r.run_started_at || r.created_at, created_at: r.created_at, html_url: j.html_url };
+    if (!last) last = x;
+    if (j.conclusion === 'success') { good = x; break; }
+  }
+  return { last, good, running: C.runs.find(r => r.status !== 'completed' && NOW - new Date(r.created_at) < 3 * H) || null, newest: full[0] || null, oldest: good || !last ? null : full[full.length - 1] };
+}
 function readJobs() {
-  const jobs = {};
+  const jobs = {}, at = r => new Date(r.run_started_at || r.created_at);
   for (const [key, J] of Object.entries(JOBS)) {
-    const base = `${API}/actions/workflows/${key}.yml/runs`;
-    const runs = (gh(`${base}?per_page=15`) || {}).workflow_runs || [];
-    const good = runs.find(r => r.conclusion === 'success') || ((gh(`${base}?status=success&per_page=1`, { optional: true }) || {}).workflow_runs || [])[0] || null;
-    const last = runs.find(r => r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion)) || null;
-    const running = runs.find(r => r.status !== 'completed' && NOW - new Date(r.created_at) < 3 * H) || null;
-    const ok = good ? good.run_started_at || good.created_at : null, age = ok ? (NOW - new Date(ok)) / H : Infinity;
-    const failed = !!last && last.conclusion !== 'success', term = J.due ? lastDue(J.due) : null, behind = !J.due ? age : ok && new Date(ok) >= term ? 0 : (NOW - term) / H;
-    jobs[key] = { ...J, ok, age, failed, running: !!running, url: failed ? last.html_url : null, state: failed || behind > J.late ? (behind > J.alarm ? 'alarm' : 'late') : 'ok' };
+    const base = `${API}/actions/workflows/${key}.yml/runs`, own = J.via !== key; // eine Kette kann auch einzeln gelaufen sein (Neustart)
+    const runs = own ? (gh(`${base}?per_page=15`) || {}).workflow_runs || [] : [], K = J.via ? chain(J.via, J.part) : null;
+    let good = runs.find(r => r.conclusion === 'success') || (K ? null : ((gh(`${base}?status=success&per_page=1`, { optional: true }) || {}).workflow_runs || [])[0]) || null;
+    let last = runs.find(r => r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion)) || null;
+    let running = runs.find(r => r.status !== 'completed' && NOW - new Date(r.created_at) < 3 * H) || null;
+    if (K) {
+      if (K.good && (!good || at(K.good) > at(good))) good = K.good;
+      if (K.last && (!last || at(K.last) > at(last))) last = K.last;
+      running = running || K.running;
+    }
+    // Kette seit vielen Läufen rot: Der letzte Erfolg liegt vor dem ältesten Lauf, der hier angesehen wurde
+    if (K && K.oldest && good && at(good) < at(K.oldest)) good = null;
+    const ok = good ? good.run_started_at || good.created_at : null, age = ok ? (NOW - new Date(ok)) / H : K && K.oldest ? (NOW - at(K.oldest)) / H : Infinity;
+    // Was jede Stunde läuft, darf einmal danebengehen
+    const failed = !!last && last.conclusion !== 'success' && (!K || age > 1.4), term = J.due ? lastDue(J.due) : null, behind = !J.due ? age : ok && new Date(ok) >= term ? 0 : (NOW - term) / H;
+    // läuft ohnehin jede Stunde: ein Neustart lohnt nur, wenn der Takt ausbleibt
+    const soon = !!K && !!K.newest && NOW - at(K.newest) < 75 * 60e3;
+    jobs[key] = { ...J, ok, age, failed, running: !!running, soon, url: failed ? last.html_url : null, state: failed || behind > J.late ? (behind > J.alarm ? 'alarm' : 'late') : 'ok' };
   }
   return jobs;
 }
@@ -126,7 +167,7 @@ function calendar() {
 // Jede Datendatei muss sich laden lassen (kaputte Datei = leere Seite)
 function syntaxChecks() {
   const out = [];
-  for (const [dir, job, leagues] of [['leagues/bwp/data', 'bwp-sync', ['bwp']], ['leagues/dope/data', 'dope-sync', ['dope']], ['sports/nfl/data', 'nfl-sync', ['bwp', 'dope']]]) {
+  for (const [dir, job, leagues] of [['leagues/bwp/data', 'bwp-sync', ['bwp']], ['leagues/dope/data', 'dope-sync', ['dope']], ['sports/nfl/data', 'nfl-sync', ['bwp', 'dope']], ['leagues/tthq/data', 'tthq-sync', ['tthq']], ['sports/nba/data', 'nba-sync', ['tthq']]]) {
     fs.readdirSync(path.join(HUB, dir)).filter(f => f.endsWith('.js')).forEach(f => {
       try { new Function(fs.readFileSync(path.join(HUB, dir, f), 'utf8')); }
       catch (e) { out.push({ key: `datei-${dir.split('/')[1]}-${f}`, job, leagues, grace: 2, title: `Datei ${f} ist beschädigt`, text: `${dir}/${f} lässt sich nicht laden (${e.message}). Seiten, die sie brauchen, bleiben leer.` }); }
@@ -138,7 +179,8 @@ function syntaxChecks() {
 function dataChecks(cal) {
   const out = [], facts = {};
   // ok: Prüfung bestanden? · grace: Stunden, bis aus dem Hinweis eine Meldung wird
-  const check = (key, ok, fact, p) => { facts[key] = { ok: !!ok, text: fact }; if (!ok) out.push({ key, grace: 24, ...p }); };
+  // at: von wann die Daten sind, wenn das etwas anderes ist als der letzte Lauf · next: wann es weitergeht
+  const check = (key, ok, fact, { at, next, ...p }) => { facts[key] = { ok: !!ok, text: fact, at: at || undefined, next: next || undefined }; if (!ok) out.push({ key, grace: 24, ...p }); };
   const safe = (key, fn) => { try { fn(); } catch (e) { console.log(`   Prüfung ${key} übersprungen: ${e.message}`); } };
   const inSeason = cal.season && cal.weeks[1] && NOW > cal.weeks[1].first.getTime() - 14 * DAY && NOW < cal.weeks[Math.max(...Object.keys(cal.weeks).map(Number))].last.getTime() + 1 * DAY;
 
@@ -221,10 +263,11 @@ function dataChecks(cal) {
     // Laufende College-Zahlen: solange gespielt wird, jeden Tag. Die Quelle erlaubt 1.000 Abrufe im Monat (lib/cfbd.js)
     const M = (load('sports/nfl/data/college-scouting.js', 'COLLEGE_SCOUTING') || {}).meta || {}, { playing } = require('../sports/nfl/scripts/lib/cfbd'), leagues = ['bwp', 'dope'], stand = `Zahlen vom ${fmt(M.lastSync)}`;
     if (M.quotaUntil && NOW < new Date(M.quotaUntil)) {
-      check('nfl-college', false, `${stand}, weiter ab ${fmt(M.quotaUntil)}`, { job: null, leagues, grace: Infinity, title: 'College-Zahlen pausieren', text: `Die Abrufe bei der Quelle sind für diesen Monat aufgebraucht. Ab ${fmt(M.quotaUntil)} holt der Lauf alles nach, zu tun ist nichts.` });
+      check('nfl-college', false, `${stand}, weiter am ${day(M.quotaUntil)}`, { job: null, leagues, grace: Infinity, at: M.lastSync, next: M.quotaUntil, title: 'College-Zahlen pausieren', text: `Die Abrufe bei der Quelle sind für diesen Monat aufgebraucht. Der erste Lauf am ${day(M.quotaUntil)} holt alles nach, zu tun ist nichts.` });
       return;
     }
-    check('nfl-college', !playing(NOW) || NOW - new Date(M.lastSync) < 50 * H, stand, { job: 'nfl-college-scouting', leagues, grace: 48, title: 'College-Zahlen veraltet', text: `Letzter Abruf ${fmt(M.lastSync)}, sonst jeden Tag um 10 Uhr.` });
+    const tue = new Date(NOW); while (new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', weekday: 'short' }).format(tue) !== 'Tue' || (+tue === +NOW && NOW.getUTCHours() >= 9)) tue.setUTCDate(tue.getUTCDate() + 1);
+    check('nfl-college', !playing(NOW) || NOW - new Date(M.lastSync) < 50 * H, stand, { next: playing(NOW) ? undefined : `${tue.toISOString().slice(0, 10)}T00:00:00.000Z`, job: 'nfl-college-scouting', leagues, grace: 48, at: M.lastSync, title: 'College-Zahlen veraltet', text: `Letzter Abruf ${fmt(M.lastSync)}, sonst jeden Tag um 10 Uhr.` });
   });
   safe('nfl-modelle', () => {
     // Comps, Draft Range und Rookie-Kurve lernen im täglichen College-Lauf von selbst dazu, sobald ein Jahrgang fertig ist
@@ -233,7 +276,65 @@ function dataChecks(cal) {
       text: `${names(late)} sollte${late.length > 1 ? 'n' : ''} seit ${late.length ? ago(late[0].since) : ''} neu gerechnet sein. Die Seite nimmt so lange den alten Stand, die laufenden College-Zahlen sind davon nicht betroffen.`,
       url: `https://github.com/${REPO}/actions/workflows/nfl-college-scouting.yml`, urlText: 'Läufe ansehen' });
   });
+  nbaChecks(check, safe);
   return { problems: out, facts, inSeason: !!inSeason };
+}
+
+// Taco Tuesday und die NBA-Daten dahinter
+function nbaChecks(check, safe) {
+  const TT = (f, n) => load(`leagues/tthq/data/${f}.js`, n), NB = (f, n) => load(`sports/nba/data/${f}.js`, n), leagues = ['tthq'];
+  const head = f => fs.readFileSync(path.join(HUB, f), 'utf8').slice(0, 3000), top = o => Object.keys(o || {}).sort().pop() || '';
+  const at = day => new Date(`${day}T12:00:00Z`), old = d => (NOW - new Date(d)) / DAY, de = d => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit' }).format(new Date(d));
+  // Spielzeit der NBA (Hauptrunde). Rund um das All-Star-Wochenende kommen ein paar Tage keine Spiele
+  const m = NOW.getUTCMonth() + 1, d = NOW.getUTCDate(), on = m >= 11 || m <= 3 || (m === 10 && d >= 26) || (m === 4 && d <= 10), gap = m === 2 && d >= 11 && d <= 24 ? 6 : 0;
+  let last = ''; // letzter Spieltag in den Daten
+  safe('tthq-kader', () => {
+    const R = TT('rosters-live', 'ROSTERS_LIVE') || {}, n = Object.keys(R).length, players = Object.values(R).reduce((x, r) => x + r.length, 0);
+    check('tthq-kader', n === 12 && (!on || players >= 200), `${players} Spieler, ${n} Teams`, { job: 'tthq-sync', leagues, title: 'Taco Tuesday: Kader unvollständig', text: `Nur ${players} Spieler in ${n} von 12 Teams.` });
+  });
+  safe('tthq-ergebnisse', () => {
+    const W = TT('week-stats', 'WEEK_STATS') || {}, M = (TT('season-matchups', 'SEASON_MATCHUPS') || []).find(x => x.current) || {}, have = Math.max(0, ...Object.keys(M.weeks || {}).map(Number)), want = Math.max(0, (W.current || 1) - 1);
+    if (!on) { check('tthq-ergebnisse', true, 'Pause bis zum Saisonstart', {}); return; }
+    check('tthq-ergebnisse', have >= Math.min(want, M.regularSeasonWeeks || want) && old(W.updated) < 1.3, `Woche ${W.current}`, { job: 'tthq-sync', leagues, grace: 36, title: 'Taco Tuesday: Ergebnisse hängen', text: `Es läuft Woche ${W.current}, in der Tabelle steht Woche ${have}. Wochen-Stats vom ${fmt(W.updated)}.` });
+  });
+  safe('tthq-dynasty', () => { // nur eine Info: gemischt wird von Hand (blend-three-sources.js)
+    const mixed = (head('leagues/tthq/data/rankings.js').match(/Zuletzt gemischt: (\d{4}-\d\d-\d\d)/) || [])[1];
+    check('tthq-dynasty', true, mixed ? `zuletzt gemischt am ${day(at(mixed))}` : '', { at: mixed && at(mixed).toISOString() });
+  });
+  safe('nba-boxscores', () => {
+    last = top((NB('livescores-daily', 'LIVESCORES_DAILY') || {}).nba);
+    check('nba-boxscores', !on || old(at(last)) < 2.6 + gap, on ? `Spiele bis ${de(at(last))}` : 'Pause bis zum Saisonstart', { job: 'nba-sync', leagues, grace: 48, title: 'Box Scores fehlen', text: `Der letzte Spieltag in den Daten ist der ${day(at(last))}. Betroffen sind Live Scores, Rankings, Live Projections und Waiver.` });
+  });
+  safe('nba-saison', () => {
+    const have = top(((NB('livescores-season', 'LIVESCORES_SEASON') || {}).season || {}).nba);
+    check('nba-saison', !on || !last || at(last) - at(have) < 1.5 * DAY, on ? `Stand ${de(at(have))}` : 'Saison abgeschlossen', { job: 'nba-sync', leagues, grace: 36, title: 'Saison-Stats hängen', text: `Box Scores gibt es bis ${de(at(last))}, die Saison-Stats enden am ${day(at(have))}.` });
+  });
+  safe('nba-live', () => {
+    const f = 'sports/nba/data/live-projections.js', built = (head(f).match(/Zuletzt gebaut: (\d{4}-\d\d-\d\d)/) || [])[1], n = Object.keys(NB('live-projections', 'LIVE_PROJECTIONS') || {}).length;
+    check('nba-live', (!on || old(at(built)) < 2.6 + gap) && n >= 350, `${n} Spieler`, { job: 'nba-sync', leagues, grace: 36, title: 'Live Projections veraltet', text: `Zuletzt gerechnet am ${built ? de(at(built)) : 'unbekannt'}, ${n} Spieler. Betroffen sind Matchup-Planer, Team Analytics, Waiver und Power Score.` });
+  });
+  safe('nba-projektionen', () => {
+    // BBM und Hashtag brauchen ein Login, das Update macht Claude sonntags über den Browser. Erst nach zwei verpassten Sonntagen kommt eine Mail
+    const iso = (head('sports/nba/data/projections-consensus.js').match(/Quellen-Update (\d{4}-\d\d-\d\d)/) || [])[1], when = `${iso}T19:40:00Z`;
+    check('nba-projektionen', !on || old(when) < 8.5, `Stand ${de(when)}`, { job: null, leagues, grace: 7 * 24, at: when, title: 'Wochen-Update der Projektionen fehlt', text: `Basketball Monster und Hashtag stehen auf dem ${day(when)}. Das Update macht Claude sonntags über den Browser am PC. So lange zählen die alten Projektionen, die Spiele der Saison fließen weiter jeden Tag ein.`, todo: 'projektionen' });
+  });
+  safe('nba-pbp', () => {
+    const M = (NB('pbp-insights', 'PBP_INSIGHTS') || {}).meta || {};
+    check('nba-pbp', !on || !last || at(last) - at(M.through) < 4.5 * DAY, `Spiele bis ${de(at(M.through))}`, { job: null, leagues, grace: Infinity, at: M.assetUpdated && new Date(M.assetUpdated).toISOString(), title: 'Play-by-Play macht Pause', text: `Ramiro Bentes hat seit dem ${day(at(M.through))} keine neuen Spiele veröffentlicht. Rollen, Profiteure und Team-Profile bleiben so lange auf diesem Stand, zu tun ist nichts.` });
+  });
+  safe('nba-teams', () => {
+    // Endet die jüngste Woche vor mehr als vier Tagen, stimmt die Zuordnung der Wochen nicht (so passiert vom 8.11. bis 23.12.2026)
+    const P = NB('nba-power-rankings', 'NBA_POWER_RANKINGS') || {}, w = (P.weeks || []).slice(-1)[0] || {};
+    check('nba-teams', !on || m === 4 || (old(P.generatedAt) < 2.2 && old(at(w.throughDate)) < 4.5 + gap), `${w.label || '–'}, bis ${w.throughDate ? de(at(w.throughDate)) : '–'}`, { job: null, leagues, grace: 72, at: P.generatedAt, title: 'NBA-Teams veraltet', text: `Bilanz und Ratings reichen nur bis ${w.throughDate ? de(at(w.throughDate)) : 'unbekannt'}, gerechnet am ${fmt(P.generatedAt)}.` });
+  });
+  safe('nba-board', () => {
+    const B = NB('prospect-board-nba', 'PROSPECT_BOARD_NBA') || {}, bad = Object.values(B.sources || {}).filter(x => x && x.stale).length;
+    check('nba-board', (m > 6 && m < 11) || old(at(B.asof)) < 17, `Board vom ${de(at(B.asof))}${bad ? `, ${bad} Quellen ohne neuen Stand` : ''}`, { job: 'nba-prospect-board', leagues, grace: 96, title: 'Konsens-Board der Prospects steht still', text: `Letzte Änderung am ${de(at(B.asof))}, sonst jeden Dienstag.` });
+  });
+  safe('nba-college', () => {
+    const M = (load('sports/cbb/data/college-prospects.js', 'COLLEGE_PROSPECTS') || {}).meta || {}, when = M.statsAt || M.built, season = m >= 11 || m <= 3;
+    check('nba-college', !season || (m === 11 && d < 12) || old(when) < 2.6, `Statistiken vom ${de(when)}`, { job: null, leagues, grace: Infinity, at: when, title: 'College-Statistiken machen Pause', text: `Barttorvik antwortet seit dem ${day(when)} nicht. Prospects und Draft Range bleiben so lange auf diesem Stand, zu tun ist nichts.` });
+  });
 }
 
 // ---------- 3. Website ----------
@@ -244,14 +345,15 @@ function siteCheck() {
   if (!live) return { ok: null, problem: null };
   const cmp = gh(`${API}/compare/${live.sha}...main`, { optional: true }), first = cmp && (cmp.commits || [])[0];
   const since = first && first.commit.committer.date, lag = since ? NOW - new Date(since) : 0;
-  return { ok: live.created_at, problem: lag > 75 * 60e3 ? { key: 'website', job: 'pages', leagues: ['bwp', 'dope'], grace: 4, title: 'Website wird nicht veröffentlicht', text: `Die Daten im Repo sind neuer als die Website, seit ${ago(since)} kam keine Veröffentlichung durch.` } : null };
+  return { ok: live.created_at, problem: lag > 75 * 60e3 ? { key: 'website', job: 'pages', leagues: ALL, grace: 4, title: 'Website wird nicht veröffentlicht', text: `Die Daten im Repo sind neuer als die Website, seit ${ago(since)} kam keine Veröffentlichung durch.` } : null };
 }
 
 // ---------- 4. Takt ----------
 function clockCheck() {
-  const r = ((gh(`${API}/actions/workflows/nba-sync.yml/runs?event=workflow_dispatch&per_page=1`, { optional: true }) || {}).workflow_runs || [])[0];
+  // Neustarts des Wächters selbst (github-actions[bot]) zählen nicht als Lebenszeichen von cron-job.org
+  const r = ((gh(`${API}/actions/workflows/nba-sync.yml/runs?event=workflow_dispatch&per_page=10`, { optional: true }) || {}).workflow_runs || []).find(x => ((x.triggering_actor || x.actor || {}).login || '') !== 'github-actions[bot]');
   const last = r ? r.created_at : null, h = last ? (NOW - new Date(last)) / H : Infinity;
-  return { last, ok: h < 3.2, problem: h < 3.2 ? null : { key: 'takt', job: null, leagues: ['bwp', 'dope'], grace: 4, title: 'Der Taktgeber steht', text: `cron-job.org hat seit ${last ? ago(last) : 'langem'} keinen Lauf mehr gestartet. Meist ist der GitHub-Token abgelaufen. Foodball und DOPE laufen weiter, nur unpünktlicher: Überfällige Läufe startet der Wächter selbst.` } };
+  return { last, ok: h < 3.2, problem: h < 3.2 ? null : { key: 'takt', job: null, leagues: ALL, grace: 4, title: 'Der Taktgeber steht', text: `cron-job.org hat seit ${last ? ago(last) : 'langem'} keinen Lauf mehr gestartet. Meist ist der GitHub-Token abgelaufen. ${list(Object.values(NAMES))} laufen weiter, nur unpünktlicher: Überfällige Läufe startet der Wächter selbst.` } };
 }
 
 // ---------- 5. Einträge ----------
@@ -294,6 +396,7 @@ const TODO = {
   ],
   eintraege: ['Den Lauf „Eintragen (Foodball + DOPE)“ auf ' + `https://github.com/${REPO}/actions/workflows/eintragen.yml` + ' ansehen, dort steht der Grund.', 'Eilt es nicht: Der Wächter versucht es einmal am Tag weiter.'],
   report: ['Hat jemand sein Team dort noch? Wenn nicht, kann die Liga aus `leagues/bwp/js/status-report-config.js` raus.', 'Bei Ligen von TeamBeermode sind oft seine Cookies abgelaufen: Secrets `ESPN_S2_FELIX` und `SWID_FELIX` erneuern.'],
+  projektionen: ['Am PC die Claude-App öffnen, im Projekt MFHFBHQ einen neuen Chat starten und schreiben: „Mach bitte das Projections-Update (BBM + Hashtag) aus sports/nba/README.md“.', 'Eilt es nicht: Die Seiten laufen mit dem letzten Stand weiter.'],
   code: ['Hier hilft meist nur ein Blick ins Skript, oft hat die Quelle ihr Format geändert.', 'Am schnellsten: diesen Text in einen Claude-Chat im Projekt MFHFBHQ kopieren.'],
 };
 
@@ -311,7 +414,7 @@ const TODO = {
   Object.entries(jobs).filter(([, j]) => j.state !== 'ok').forEach(([key, j]) => problems.push({
     key: `lauf-${key}`, job: key, leagues: j.leagues, alarm: j.state === 'alarm', url: j.url, grace: Infinity,
     title: j.failed ? `${j.name} schlägt fehl` : `${j.name} ist überfällig`,
-    text: `${j.what}: letzter erfolgreicher Lauf ${j.ok ? `${fmt(j.ok)} (vor ${ago(j.ok)})` : 'unbekannt'}, sonst ${j.every}. ${j.until || 'Die Seite zeigt so lange den letzten Stand.'}`,
+    text: `${j.what}: letzter erfolgreicher Lauf ${j.ok ? `${fmt(j.ok)} (vor ${ago(j.ok)})` : Number.isFinite(j.age) ? `vor über ${Math.floor(j.age)} Stunden` : 'unbekannt'}, sonst ${j.every}. ${j.until || 'Die Seite zeigt so lange den letzten Stand.'}`,
   }));
 
   // ESPN-Anmeldung: nur prüfen, wenn bei Foodball etwas hängt oder sie zuletzt abgelaufen war
@@ -320,7 +423,7 @@ const TODO = {
   if (login === false) {
     // eine Ursache, eine Meldung: die Folgefehler fallen weg
     problems = problems.filter(p => !['bwp-live', 'bwp-sync', 'bwp-archive'].includes(p.job));
-    problems.unshift({ key: 'espn-login', job: null, leagues: ['bwp'], grace: 0, title: 'ESPN-Anmeldung abgelaufen', text: 'ESPN lehnt die hinterlegte Anmeldung ab. Foodball bekommt deshalb keine neuen Kader, Trades, Ergebnisse und Statistiken, auch Status Report und Banana Boat Crew sind betroffen. DOPE läuft weiter.' });
+    problems.unshift({ key: 'espn-login', job: null, leagues: ['bwp'], grace: 0, title: 'ESPN-Anmeldung abgelaufen', text: 'ESPN lehnt die hinterlegte Anmeldung ab. Foodball bekommt deshalb keine neuen Kader, Trades, Ergebnisse und Statistiken, auch Status Report und Banana Boat Crew sind betroffen. DOPE und Taco Tuesday laufen weiter.' });
   }
 
   // Neustarts
@@ -329,10 +432,12 @@ const TODO = {
   for (const key of want) {
     const done = restarts[key] || [], lastStart = done.length ? NOW - new Date(done[done.length - 1]) : Infinity;
     if (key !== 'pages' && jobs[key] && jobs[key].running) { console.log(`${key}: läuft gerade, kein Neustart.`); continue; }
+    if (jobs[key] && jobs[key].via && jobs[key].via !== key && want.has(jobs[key].via)) continue; // kommt mit dem großen Lauf
+    if (jobs[key] && jobs[key].soon) { console.log(`${key}: läuft jede Stunde, der nächste Lauf holt es nach.`); continue; }
     const mine = problems.filter(p => p.job === key), known = mine.length && mine.every(p => before[p.key] && before[p.key].level === 'alarm'); // schon gemeldet: nur noch ein Versuch am Tag
     if (done.length >= (known ? 1 : MAX_RESTARTS) || lastStart < RESTART_GAP) { console.log(`${key}: schon ${done.length} Neustarts in 24 Stunden, warte.`); continue; }
     try {
-      if (key === 'pages') gh(`${API}/pages/builds`, { method: 'POST' }); else gh(`${API}/actions/workflows/${key}.yml/dispatches`, { method: 'POST', body: { ref: 'main' } });
+      if (key === 'pages') gh(`${API}/pages/builds`, { method: 'POST' }); else gh(`${API}/actions/workflows/${key}.yml/dispatches`, { method: 'POST', body: { ref: 'main', ...(jobs[key] && jobs[key].inputs ? { inputs: jobs[key].inputs } : {}) } });
       (restarts[key] = done).push(NOW.toISOString()); started.push(key);
       if (jobs[key]) jobs[key].running = true;
       console.log(`→ ${key} neu gestartet`);
@@ -350,7 +455,7 @@ const TODO = {
   report(problems.filter(p => p.level === 'alarm'), old.issue);
   save({
     checked: NOW.toISOString(), season: cal.season, week: cal.week, inSeason: data.inSeason, clock: clock.last, site: site.ok,
-    jobs: Object.fromEntries(Object.entries(jobs).map(([k, j]) => [k, { name: j.name, every: j.every, ok: j.ok, state: j.state, running: j.running || undefined }])),
+    jobs: Object.fromEntries(Object.entries(jobs).map(([k, j]) => [k, { name: j.name, every: j.every, plan: j.plan, ok: j.ok, state: j.state, running: j.running || undefined }])),
     data: data.facts, problems, restarts, started, issue: old.issue,
   });
 })().catch(e => { console.error(`::error::Wächter abgebrochen: ${e.message}`); process.exit(1); });
@@ -362,10 +467,10 @@ function report(alarms, info) {
     if (!open) return;
     gh(`${API}/issues/${open.number}/comments`, { method: 'POST', body: { body: `✅ Alles läuft wieder (${fmt(NOW)}).` } });
     gh(`${API}/issues/${open.number}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'completed' } });
-    push('✅ Alles läuft wieder', 'Foodball und DOPE bekommen wieder neue Daten.');
+    push('✅ Alles läuft wieder', 'Alle Ligen bekommen wieder neue Daten.');
     return;
   }
-  const names = [...new Set(alarms.flatMap(p => p.leagues))].map(l => LEAGUES[l].name).join(' und ');
+  const names = list([...new Set(alarms.flatMap(p => p.leagues))].map(l => NAMES[l]));
   const title = `🔔 ${alarms[0].title}${alarms.length > 1 ? ` und ${alarms.length - 1} weitere${alarms.length === 2 ? 's Problem' : ' Probleme'}` : ''}`;
   const keys = `<!-- ${alarms.map(p => p.key).sort().join(' ')} -->`;
   const steps = t => TODO[t].map((s, i) => `${i + 1}. ${s}`).join('\n');
@@ -391,7 +496,7 @@ function report(alarms, info) {
 
 function testMessage() {
   gh(`${API}/labels`, { method: 'POST', body: { name: 'waechter-test', color: '9ca3af', description: 'Testmeldung des Wächters' }, optional: true });
-  const i = gh(`${API}/issues`, { method: 'POST', body: { title: '🔔 Testmeldung des Wächters', labels: ['waechter-test'], body: `@${OWNER} so meldet sich der Wächter, wenn Foodball oder DOPE keine neuen Daten mehr bekommen und ein Neustart nicht hilft. Dann steht hier, was los ist und was zu tun ist.\n\nDas war nur ein Test, es ist nichts zu tun.` } });
+  const i = gh(`${API}/issues`, { method: 'POST', body: { title: '🔔 Testmeldung des Wächters', labels: ['waechter-test'], body: `@${OWNER} so meldet sich der Wächter, wenn ${list(Object.values(NAMES))} keine neuen Daten mehr bekommen und ein Neustart nicht hilft. Dann steht hier, was los ist und was zu tun ist.\n\nDas war nur ein Test, es ist nichts zu tun.` } });
   gh(`${API}/issues/${i.number}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'completed' } });
   push('Testmeldung des Wächters', 'So meldet er sich, wenn etwas klemmt. Es ist nichts zu tun.', `https://github.com/${REPO}/issues/${i.number}`);
   console.log(`Testmeldung verschickt (Issue #${i.number})${process.env.NTFY_TOPIC ? ' und ntfy' : ', ntfy ist nicht eingerichtet'}.`);

@@ -46,7 +46,7 @@ leagues/funkytown/          Repo-Layout von Citizens-of-Funkytown gespiegelt
 | offseason-rankings.js | build-offseason-rankings.js | Summer League + Preseason |
 | rolling-rankings-2026-27.js | build-rolling-archive.js | laufende Saison; Stichtag = letzter Aggregat-Tag, eosRank = Saison-Rang |
 | postdraft-board.js | build-postdraft-board.js | Big Board + Draft Capital + Off-Season + Sticky Score (GitHub-CSV) |
-| nba-power-rankings.js, nba-power-score.js | build-nba-power-rankings.js / -score.js | Matchup-Wochen aus der TTHQ-Liga (`leagues/tthq/js/espn-sync.js`) |
+| nba-power-rankings.js, nba-power-score.js | build-nba-power-rankings.js / -score.js (09/21 Uhr) | Matchup-Wochen aus der TTHQ-Liga (`lib/matchup-weeks.js`: echte Spieltage aus `pointsByScoringPeriod`; ESPNs `matchupPeriods` nennt nur [Woche], bis 23.12.2026 galt deshalb jeder Tag als Woche). Die laufende Woche steht mit dem Stand von gestern dabei |
 | preseason-score.js (+ preseason/<Saison>/games/*.json Cache) | update-preseason-score.js (Logik: preseason-score.js) | Preseason Score, Seite „🌱 Preseason“; lädt schon vor dem Cutover aus dem Hub (`./`-Pfad in `files`) |
 | preseason-baseline-2025-26.json | build-baseline.py (jährlich) | Vorsaison-Werte je ESPN-Athlete-ID + Positions-Referenz |
 | projections-baseline.js | `scripts/import-projections-baseline.js <xlsx>` | Beyaz' alte Projections – **seit 20.10.2026 ohne Wirkung** (nicht mehr im Consensus, nicht in Live, nicht in Dynasty Live) |
@@ -93,6 +93,16 @@ nba-sync.yml  (halbstündlich 06–22 Uhr Berlin, :07/:37)
 Die Liga-Scripts lesen sportweite Eingaben über `SPORT_DATA`
 (`sports/nba/data/`) bzw. die Roh-CSVs aus `sports/nba/scripts/data/` — jede
 Änderung ist im Script mit `MFHFB HQ` kommentiert. Formeln unverändert.
+
+## Unter der Haube und Wächter (seit 23.12.2026, bisher Taco Tuesday)
+
+- **Flow-Chart** unten auf der Startseite: `core/flow.js` (allgemein), Inhalt in `sports/nba/flow.js`. Jede
+  Seite hat unten außerdem „Woher kommen diese Zahlen?“ mit dem Weg nur zu ihr. **Neue Datendatei → in `files`
+  der passenden Karte eintragen**, sonst fehlt die Linie.
+- **Wächter** (`automation/waechter.js`): prüft Läufe (Sport-Teil und Taco-Tuesday-Kette im NBA Sync einzeln)
+  und Daten (`nbaChecks()`), startet bei stehendem Taktgeber neu und meldet sich nur, wenn das nicht hilft.
+  `plan` in `JOBS` füllt „Als Nächstes“ und muss zum Job `fanout` in `nba-sync.yml` passen.
+- Andere NBA-Liga aufnehmen: in `sports/nba/flow.js` zulassen, im Wächter `leagues` und `NAMES` ergänzen.
 
 ## Workflows (`.github/workflows/`)
 

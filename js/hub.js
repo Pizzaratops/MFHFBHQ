@@ -313,6 +313,7 @@
         const t = page.title ? page.title(ctx) : page.label;
         document.title = `${t} · ${l.short} · MFHFB HQ`;
         if (MFHFB.share) MFHFB.share.decorate(el.nativeMain, l);
+        if (MFHFB.flow) MFHFB.flow.foot(el.nativeMain, ctx, page); // „Woher kommen diese Zahlen?“ (core/flow.js)
         if (firstPaint) {
           firstPaint = false;
           el.nativeMain.focus({ preventScroll: true });

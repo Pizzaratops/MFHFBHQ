@@ -248,6 +248,11 @@ function main() {
   if (!files.length) { console.error('Kein Barttorvik-Cache — erst sync-torvik.js laufen lassen.'); process.exit(1); }
   const tmpFiles = process.env.TORVIK_DIR && fs.existsSync(process.env.TORVIK_DIR) ? fs.readdirSync(process.env.TORVIK_DIR).filter(f => /^torvik_\d{4}\.csv\.gz$/.test(f)) : [];
   const CUR = +process.env.CBB_SEASON || Math.max(...files.concat(tmpFiles).map(f => +f.slice(7, 11)));
+  // Im CBB Sync kommt die laufende Saison frisch von Barttorvik (TORVIK_DIR). Klappt das nicht, bliebe nur der
+  // alte Cache aus dem Repo: Dann lieber die letzte gute Datei behalten. statsAt = von wann die Statistiken sind.
+  const fresh = tmpFiles.includes(`torvik_${CUR}.csv.gz`);
+  let had = null; try { had = new Function(`${fs.readFileSync(OUT, 'utf8')};return COLLEGE_PROSPECTS.meta;`)(); } catch (e) { /* erste Datei */ }
+  if (process.env.TORVIK_DIR && !fresh && had && had.season === CUR && had.statsAt) { console.log(`::warning title=College Scouting::Barttorvik nicht erreichbar, der Stand vom ${had.statsAt.slice(0, 10)} bleibt.`); return; }
   const cur = loadYear(CUR, M), prev = loadYear(CUR - 1, M);
   // Konferenz-Stärke (= train-prospect-model.py: minutengewichteter Ø-BPM je Konferenz und Saison).
   // Laufende Saison: früh noch dünn → Vorsaison mit halbem Gewicht dazu (Konferenzen sind stabil).
@@ -313,7 +318,7 @@ function main() {
   out.splice(700); // Top 700 nach Board-Score (Dateigröße)
   out.forEach((x, i) => { x.rk = i + 1; });
   const meta = {
-    built: new Date().toISOString(), season: CUR, model: { built: M.built, lastDraft: M.lastDraft, n: M.n, nDrafted: M.nDrafted, backtest: M.backtest, blendMin: M.pre.blendMin },
+    built: new Date().toISOString(), statsAt: fresh ? new Date().toISOString() : (had && had.statsAt) || null, season: CUR, model: { built: M.built, lastDraft: M.lastDraft, n: M.n, nDrafted: M.nDrafted, backtest: M.backtest, blendMin: M.pre.blendMin },
     compFeats: F, compPool: { G: pools.G.items.length, W: pools.W.items.length, B: pools.B.items.length },
     stat: ['GP', 'MIN', 'PTS', 'REB', 'AST', 'STL', 'BLK', '3PM', 'TS%', 'BPM', 'USG'],
     tthq: TTHQ_CURVE,

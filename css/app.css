@@ -979,14 +979,39 @@ tr.ah-ref td { border-top: 2px dashed var(--border); font-style: italic; }
 .fl-rel { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 7px; }
 .fl-rel > span { color: var(--muted); font-size: 12px; margin-right: 2px; }
 .fl-link { padding: 3px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+a.fl-link { color: var(--text); text-decoration: none; }
 .fl-open { display: inline-block; margin-top: 9px; font-weight: 700; color: var(--league-accent); text-decoration: none; }
 @media (max-width: 760px) {
   .fl-jump { margin: 5px 0 0; }
   .fl-pill { margin-left: 0; width: 100%; }
   .fl-panel { max-height: 46vh; overflow-y: auto; }
 }
+/* Handy: Antippen lässt nur den Weg stehen, Pfeile statt Linien */
+.fl-chart:not(.wide).sel .fl-card:not(.on), .fl-chart:not(.wide).sel .fl-col.off { display: none; }
+.fl-chart:not(.wide) .fl-col.arr::before, .fl-src .fl-chart:not(.wide) .fl-col + .fl-col::before { content: '↓'; display: block; margin: 10px 0 -8px; text-align: center; font-size: 17px; font-weight: 800; line-height: 1; color: var(--league-accent); }
+.fl-path { display: flex; flex-direction: column; }
+.fl-path .fl-panel { order: -1; position: static; max-height: none; margin: 2px 0 6px; box-shadow: none; }
+.fl-path > [data-flmsgs], .fl-path > .fl-next, .fl-path > .fl-foot { display: none; }
+/* Als Nächstes */
+.fl-next { display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; margin: 2px 0 6px; font-size: 13px; line-height: 1.4; }
+.fl-next > b { font-size: 13px; }
+.fl-next ul { display: flex; flex-wrap: wrap; gap: 3px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.fl-next li b { color: var(--text); }
+@media (max-width: 760px) { .fl-next, .fl-next ul { display: block; } .fl-next ul { margin-top: 3px; } .fl-next li { padding: 2px 0; } }
+/* kleines Flow-Chart unter jeder Seite */
+.fl-src { --ok: #2e9d62; --late: #e0a100; --alarm: #d9534f; margin-top: 26px; border-top: 1px solid var(--border); font-size: 13px; }
+.fl-src > summary { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 11px 2px; color: var(--muted); cursor: pointer; list-style: none; }
+.fl-src > summary::-webkit-details-marker { display: none; }
+.fl-src > summary span { font-weight: 700; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.fl-src > summary:hover span, .fl-src[open] > summary span { color: var(--text); }
+.fl-src > summary .fl-dot.none { display: none; }
+.fl-src-b { padding: 0 0 12px; }
+.fl-src .fl-chart.wide .fl-cards { justify-content: center; }
 /* nebeneinander mit Linien */
 .fl-chart.wide { display: grid; grid-template-columns: 1fr 1.05fr 1.05fr 1.1fr; column-gap: clamp(44px, 6%, 84px); }
+.fl-chart.wide.fl-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fl-chart.wide.fl-n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fl-chart.wide.fl-n1 { grid-template-columns: minmax(0, 420px); }
 .fl-chart.wide .fl-lines { display: block; }
 .fl-chart.wide .fl-col { display: flex; flex-direction: column; min-width: 0; }
 .fl-chart.wide .fl-cards { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }

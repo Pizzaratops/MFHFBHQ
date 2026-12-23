@@ -170,6 +170,7 @@ jobs:
           if [ "$BD" = 1 ] && bh 11; then go tthq-hashtag.yml; fi
           if [ "$BD" = 2 ] && bh 07; then go nfl-sync.yml; fi            # Dienstag früh nach Monday Night
           if [ "$BD" = 2 ] && bh 08; then go nfl-trade-values.yml; fi
+          if [ "$BD" = 2 ] && bh 10; then go nba-prospect-board.yml; fi
           if [ "$BD" = 3 ] && bh 11; then go bwp-archive.yml; go dope-archive.yml; fi   # Mittwoch: Woche ist bei ESPN und Sleeper abgeschlossen
           if { [ "$BD" = 1 ] || [ "$BD" = 2 ] || [ "$BD" = 5 ]; } && bh 09; then go nfl32.yml; fi
 

@@ -211,13 +211,13 @@
     const M = model(ctx), st = getState(ctx);
     const countdowns = (league.countdowns || []).map(c => ({ label: c.label, at: new Date(c.iso) })).filter(c => c.at > new Date());
     return `<div class="page-head"><h1 class="page-title display">${e(league.emoji)} ${e(league.name)}</h1>
-        <div class="page-sub">${e(league.platform)} · ${e(league.format)} · 9-Cat H2H · ${M.teams.length} Teams${M.cur ? ` · Woche ${M.cur}` : ''}${M.W && M.W.updated ? ` · Stand ${new Date(M.W.updated).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''}</div></div>
+        <div class="page-sub">${e(league.platform)} · ${e(league.format)} · 9-Cat H2H · ${M.teams.length} Teams${M.cur ? ` · Woche ${M.cur}` : ''}${M.W && M.W.updated ? ` · Stand ${new Date(M.W.updated).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''} ${MFHFB.flow.jump(ctx)}</div></div>
       ${countdowns.length && MFHFB.ui.countdowns ? MFHFB.ui.countdowns(countdowns) : ''}
       <div class="qk-grid"><div class="qk-main">
         <section class="qk-sec"><div class="qk-head"><h2>⚔️ Woche ${M.cur || ''} – Matchups</h2>${plannerId(ctx) ? `<a class="small" href="${ctx.href(plannerId(ctx))}">Matchup-Planer →</a>` : ''}</div>${matchupsBlock(ctx, M)}</section>
         ${rumbleBlock(ctx, M, st)}
         ${rankingBlock(ctx, M, st)}
-      </div>${bestBlock(ctx, M, st)}</div>`;
+      </div>${bestBlock(ctx, M, st)}</div>${MFHFB.flow.html(ctx)}`;
   }
 
   function mount(root, ctx) {
@@ -230,6 +230,7 @@
     root.querySelectorAll('[data-bestown]').forEach(b => b.addEventListener('click', () => save({ bestOwn: b.dataset.bestown })));
     N().bindModeControl(root, ctx.refresh);
     if (MFHFB.ui.mountCountdowns) MFHFB.ui.mountCountdowns(root);
+    MFHFB.flow.mount(root, ctx); // 🔧 Unter der Haube (Ligen mit Flow-Chart: sports/nba/flow.js)
   }
 
   MFHFB.pages.register({

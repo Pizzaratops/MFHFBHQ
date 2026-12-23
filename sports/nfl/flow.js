@@ -56,6 +56,10 @@ MFHFB.flow.define('nfl', league => {
       trade: ['r-picks'], tradehistory: ['r-picks'], leaguehistory: ['r-po'], pickem: ['q-modell'], waiver: ['r-po'], collegescouting: ['r-modelle'], statusreport: ['r-status', 'd-advantage'],
     },
     only: { erklaerung: ['d-liga'] },
+    next: [
+      ...(bwp ? [['bwp-live', 'Kader, Trades, Projektionen'], ['bwp-sync', 'Ergebnisse, Statistiken, Max PF']] : [['dope-sync', 'Kader, Trades, Ergebnisse, Projektionen']]),
+      ['nfl-sync', 'NFL-Daten'], ['nfl-college-scouting', 'College-Zahlen', 'nfl-college'], ['aufstellung-mail', 'Aufstellungs-Check an den Commish'], ['nfl-trade-values', 'Trade-Werte'],
+    ],
     notes: [
       ['🛎️ Wächter', 'Prüft rund stündlich, ob alle Läufe und Daten aktuell sind, und startet Hängengebliebenes neu. Nur wenn das nicht hilft, bekommt der Commish eine Mail mit Anleitung.'],
       ['🔁 Neue Saison', `Sobald die Liga bei ${app} für die nächste Saison ${bwp ? 'aktiviert' : 'verlängert'} ist, stellt sich alles von selbst um. Tabelle, Max PF und Statistiken der alten Saison bleiben stehen, bis Woche 1 gespielt ist.`],

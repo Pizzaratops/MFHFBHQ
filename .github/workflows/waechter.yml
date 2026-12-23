@@ -1,6 +1,6 @@
-name: Wächter (Foodball + DOPE)
+name: Wächter (Foodball, DOPE, Taco Tuesday)
 
-# Passt auf, dass Foodball und DOPE ohne Zutun aktuell bleiben:
+# Passt auf, dass Foodball, DOPE und Taco Tuesday ohne Zutun aktuell bleiben:
 # prüft Läufe, Daten, Website und Taktgeber, startet Hängengebliebenes neu und
 # öffnet erst dann ein Issue mit Anleitung, wenn ein Mensch gebraucht wird.
 # Einzelheiten: automation/waechter.js
@@ -45,12 +45,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          # nur, was geprüft wird (aus sports/cbb eine einzige Datei)
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            automation
-            js
-            leagues/bwp
-            leagues/dope
-            sports/nfl
+            /automation/
+            /js/
+            /leagues/bwp/
+            /leagues/dope/
+            /leagues/tthq/data/
+            /sports/nfl/
+            /sports/nba/data/*.js
+            /sports/cbb/data/college-prospects.js
 
       - uses: actions/setup-node@v4
         with:
