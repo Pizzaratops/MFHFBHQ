@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-23T17:51:06.331Z",
+  "updated": "2026-12-23T18:01:13.085Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
@@ -70,7 +70,7 @@ const NBA_INJURIES = {
     "Josh Green": ["UTAH","Out","OUT","2026-12-26","Ankle",0,"2026-12-22"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
-    "Karlo Matkovic": ["NO","Out","GTD","2026-12-23","Achilles",0,"2026-12-22"],
+    "Karlo Matkovic": ["NO","Out","OUT","2026-12-26","Achilles",0,"2026-12-23"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keaton Wagler": ["LAC","Out","OUT","2026-12-26","Groin",0,"2026-12-23"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-27","Ankle",0,"2026-12-23"],
