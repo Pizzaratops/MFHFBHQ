@@ -7065,9 +7065,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401920578",
-      line: "Georgetown Hoyas @ UConn Huskies (12/23 - 3:00 PM EST)",
+      line: "Georgetown Hoyas @ UConn Huskies (Halftime)",
       completed: false,
-      statusText: "12/23 - 3:00 PM EST",
+      statusText: "Halftime",
       away: {
         abbr: "GTown", name: "Georgetown Hoyas", score: null,
         players: [
@@ -7083,9 +7083,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401929173",
-      line: "New Mexico Lobos @ Boise State Broncos (12/23 - 3:30 PM EST)",
+      line: "New Mexico Lobos @ Boise State Broncos (6:58 - 1st)",
       completed: false,
-      statusText: "12/23 - 3:30 PM EST",
+      statusText: "6:58 - 1st",
       away: {
         abbr: "NM", name: "New Mexico Lobos", score: null,
         players: [
