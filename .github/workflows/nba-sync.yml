@@ -143,19 +143,6 @@ jobs:
           bh() { for h in "$@"; do [ "$BH" = "$h" ] && return 0; done; return 1; }
           uh() { for h in "$@"; do [ "$UH" = "$h" ] && return 0; done; return 1; }
 
-          # Auto-Lineup zuerst: zeitkritisch und ohne Push (UTC, US-Winterzeit; Inaktive kommen ~90 Min. vor Kickoff) – Zeiten siehe auto-lineup.yml
-          AL=""
-          case "$UD" in
-            4) uh 22 && AL=lineup ;;            # Do vor Thursday Night
-            5) uh 00 && AL=lineup ;;            # nach den TNF-Inaktiven
-            6) uh 16 && AL=lineup ;;            # Samstag
-            0) uh 13 17 20 21 && AL=lineup ;;   # Sonntag: früh, 18-Uhr-Spiele, 21:05/21:25-Spiele
-            1) uh 00 && AL=lineup ;;            # Sunday Night
-            2) uh 00 && AL=lineup; uh 17 && AL=waivers ;;   # Monday Night · Waiver-Report
-          esac
-          if [ "$AL" = lineup ]; then PAUSE=0 go auto-lineup.yml -f dry=false -f report=false -f waivers=false; fi
-          if [ "$AL" = waivers ]; then PAUSE=0 go auto-lineup.yml -f dry=false -f report=false -f waivers=true; fi
-
           # Aufstellungs-Mail an Beyaz (Berliner Zeit): Do 18:30 Uhr, wer hat noch Lücken (der Lauf wartet die halbe Stunde
           # ab und holt die Kader kurz vorher frisch), Di 10 Uhr Auswertung der Woche. Nur wenn es etwas gibt.
           if { [ "$BD" = 4 ] && bh 18; } || { [ "$BD" = 2 ] && bh 10; }; then PAUSE=0 go aufstellung-mail.yml; fi

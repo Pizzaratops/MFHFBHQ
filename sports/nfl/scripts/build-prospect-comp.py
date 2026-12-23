@@ -20,8 +20,8 @@
 #  Draftpick allein 0,54–0,62). Die Werte rechnet das Script bei jedem Lauf
 #  neu (meta.backtest).
 #
-#  Pool = alle gedrafteten QB/RB/WR/TE der Drafts 2014–(aktuell−1) mit
-#  CFBD-Historie (Zuordnung wie build-prospect-draft-model.py) + NFL-Outcome
+#  Pool = alle gedrafteten QB/RB/WR/TE ab Draft 2014 mit mindestens einer
+#  fertigen NFL-Saison (NFL_DONE) und CFBD-Historie (Zuordnung wie build-prospect-draft-model.py) + NFL-Outcome
 #  Jahr 1–3 (nflverse, PPR-Gesamtpunkte, Top-24 WR/RB bzw. Top-12 TE/QB).
 #  Jahrgänge ohne volle 3 Jahre: Outcome „bisher“ (done = false).
 #
@@ -29,9 +29,10 @@
 #  exakt so gebaut (gleiche z je Saison + Position, gleiche Breakout-Regel)
 #  und mit meta.mu/sd/w standardisiert.
 #
-#  Lokal/manuell ausführen (pandas, numpy, scipy; lädt nflverse-CSV), z. B.
-#  jährlich nach der NFL-Saison bzw. nach dem Draft:
-#    python3 sports/nfl/scripts/build-prospect-comp.py
+#  Läuft seit 23.12.2026 von selbst: jedes Jahr ab dem 15. Januar, sobald die
+#  NFL-Saison komplett ist (college-models.js im Workflow „NFL College Scouting
+#  Sync“). Von Hand (pandas, numpy, scipy; lädt nflverse-CSV):
+#    [NFL_DONE=2026] python3 sports/nfl/scripts/build-prospect-comp.py
 # ============================================================
 import io, json, re, subprocess, unicodedata, datetime, urllib.request, os
 import numpy as np, pandas as pd
@@ -56,7 +57,8 @@ def load_js(path, name):
 S = load_js('sports/nfl/data/college-scouting.js', 'COLLEGE_SCOUTING')
 A = load_js('sports/nfl/data/nfl-draft-athletic-profiles.js', 'NFL_DRAFT_ATHLETIC_PROFILES')
 RM = load_js('sports/nfl/data/prospect-recruit.js', 'PROSPECT_RECRUIT')
-CUR = int(S['meta']['currentSeason'])
+TODAY = datetime.date.today()
+NFL_DONE = int(os.environ.get('NFL_DONE') or (TODAY.year - 1 if (TODAY.month, TODAY.day) >= (1, 15) else TODAY.year - 2))  # letzte fertige NFL-Saison
 feats = S['meta']['features']
 POS = ['WR', 'RB', 'TE', 'QB']
 VOL = {'WR': ['yds', 'td'], 'TE': ['yds', 'td'], 'RB': ['rushYds', 'recYds'], 'QB': ['passYds', 'rushYds']}
@@ -109,13 +111,13 @@ lab = c.apply(label, axis=1)
 c['draftYear'] = lab.map(lambda v: v['draftYear'] if v else np.nan)
 c['draftPick'] = lab.map(lambda v: v['draftPick'] if v else np.nan)
 c['exact'] = lab.map(lambda v: v.get('exact', 0) if v else 0)
-c = c[c.draftPick.notna() & c.draftYear.between(2014, CUR - 1)].copy()
+c = c[c.draftPick.notna() & c.draftYear.between(2014, NFL_DONE)].copy()
 c['draftYear'] = c.draftYear.astype(int); c['draftPick'] = c.draftPick.astype(int)
 c['gap'] = (c.draftYear - c.year).abs()
 c = c.sort_values(['exact', 'gap'], ascending=[False, True]).drop_duplicates(['draftYear', 'draftPick'])
 
 dp = get_csv('draft_picks/draft_picks.csv')
-dp = dp[dp.season.between(2014, CUR - 1)][['season', 'pick', 'round', 'gsis_id', 'pfr_player_name', 'position']]
+dp = dp[dp.season.between(2014, NFL_DONE)][['season', 'pick', 'round', 'gsis_id', 'pfr_player_name', 'position']]
 dp.columns = ['draftYear', 'draftPick', 'round', 'gsis', 'nflName', 'dpPos']
 c = c.merge(dp, on=['draftYear', 'draftPick'], how='inner')
 c = c[c.dpPos == c.pos].copy()  # Position muss passen (sonst falsche Zuordnung)
@@ -124,21 +126,24 @@ c = c[c.dpPos == c.pos].copy()  # Position muss passen (sonst falsche Zuordnung)
 st = get_csv('player_stats/player_stats_season.csv')
 st = st[st.season_type == 'REG'][['player_id', 'season', 'position', 'fantasy_points_ppr', 'games']]
 extra = []
-for y in range(int(st.season.max()) + 1, CUR + 1):
+for y in range(int(st.season.max()) + 1, NFL_DONE + 1):
     try:
         s2 = get_csv(f'stats_player/stats_player_reg_{y}.csv')[['player_id', 'season', 'position', 'fantasy_points_ppr', 'games']]
         extra.append(s2)
     except Exception as e:
         print('übersprungen', y, e)
 st = pd.concat([st] + extra, ignore_index=True)
-st = st[st.season >= 2014]
+st = st[st.season.between(2014, NFL_DONE)]
+# Erst rechnen, wenn die Saison wirklich komplett ist (17 Spiele je Team)
+g = st[st.season == NFL_DONE].games
+if not len(g) or g.max() < 16: raise SystemExit(f'NFL-Saison {NFL_DONE} ist bei nflverse noch nicht komplett (höchstens {int(g.max()) if len(g) else 0} Spiele).')
 st['rank'] = st.groupby(['season', 'position']).fantasy_points_ppr.rank(ascending=False, method='min')
-done_seasons = set(range(2014, CUR))  # laufende Saison zählt nicht als abgeschlossen
+done_seasons = set(range(2014, NFL_DONE + 1))
 def outcome(r):
     p = st[(st.player_id == r.gsis) & st.season.between(r.draftYear, r.draftYear + 2) & st.season.isin(done_seasons)]
     best = p['rank'].min() if len(p) else np.nan
     nTop = int((p['rank'] <= TOP[r.pos]).sum())
-    return pd.Series({'best': None if best != best else int(best), 'nTop': nTop, 'done': bool(r.draftYear + 2 <= CUR - 1)})
+    return pd.Series({'best': None if best != best else int(best), 'nTop': nTop, 'done': bool(r.draftYear + 2 <= NFL_DONE)})
 c = c.join(c.apply(outcome, axis=1))
 c['hit'] = (c.nTop > 0).astype(int)
 
@@ -152,7 +157,7 @@ def loco(dd, Z, y):
         m = yrs != yrs[i]; dist = ((Z[m] - Z[i]) ** 2).sum(1); idx = np.argsort(dist)[:10]; pr.append(y[m][idx].mean())
     return float(spearmanr(pr, y).correlation)
 
-model = {'version': 1, 'builtAt': datetime.date.today().isoformat(), 'weights': W, 'boNever': BO_NEVER, 'top': TOP, 'pos': {}, 'pool': {}, 'backtest': {}}
+model = {'version': 1, 'builtAt': TODAY.isoformat(), 'nflSeason': NFL_DONE, 'weights': W, 'boNever': BO_NEVER, 'top': TOP, 'pos': {}, 'pool': {}, 'backtest': {}}
 for pos in POS:
     x = c[c.pos == pos].copy()
     F = cols(pos)
@@ -172,7 +177,7 @@ for pos in POS:
                          'w': [float(v) for v in w], 'n': int(len(x))}
     model['pool'][pos] = [{'id': str(r.rawId), 'n': r.nflName, 'cn': r['name'], 't': r.team, 'yr': int(r.year), 'dy': int(r.draftYear), 'pk': int(r.draftPick),
                            'v': [None if (v != v) else round(float(v), 4) for v in r[F].values],
-                           'b': r.best, 'k': int(r.nTop), 'd': bool(r.done)} for _, r in x.iterrows()]
+                           'b': None if r.best != r.best else int(r.best), 'k': int(r.nTop), 'd': bool(r.done)} for _, r in x.iterrows()]
     print(pos, 'Pool', len(x), 'Backtest', model['backtest'].get(pos))
 
 with open(OUT, 'w', encoding='utf-8') as f:

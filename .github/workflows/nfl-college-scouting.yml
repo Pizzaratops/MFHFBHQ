@@ -1,14 +1,13 @@
 name: NFL College Scouting Sync
 
-# College Scouting (College Production Comp + NFL Profile Comp) nach
-# sports/nfl/data/ -- für alle NFL-Ligen im Hub gleich.
+# College Scouting nach sports/nfl/data/ -- für alle NFL-Ligen im Hub gleich.
 #   1. sync-college-scouting.js           -> college-scouting.js
 #      (CollegeFootballData.com, braucht das Secret CFBD_API_KEY)
 #   2. build-nfl-draft-athletic-profiles.js -> nfl-draft-athletic-profiles.js
 #      (nflverse, kein Key)
-#   3. (bis 25.11.2026: build-nfl-profile-comp.js -> nfl-profile-comp.js; ersetzt durch
-#      build-prospect-comp.py -> prospect-comp.js, lokal/manuell, siehe Script-Kopf)
-#      (offline aus 1 + 2)
+#   3. college-models.js -> prospect-comp.js, prospect-draft-model.js, rookie-draft-curve.js
+#      Die Modelle rechnen sich einmal im Jahr neu, sobald ein neuer Jahrgang da ist
+#      (Januar, nach dem NFL Draft, August), an allen anderen Tagen passiert hier nichts.
 #   + sync-prospect-board.js -> prospect-board.js (Konsens-Big-Board von
 #     sticktothemodel.com, einmal pro Woche, nur geschrieben, wenn sich
 #     das Board ändert)
@@ -17,6 +16,8 @@ name: NFL College Scouting Sync
 # variables -> Actions -> New repository secret, Name GENAU "CFBD_API_KEY").
 # Den Wert NIE in eine Datei schreiben. Ohne Secret bricht Schritt 1 ab,
 # Schritt 2 und 3 laufen trotzdem (mit den bestehenden Scouting-Daten).
+# Saisonwechsel: Die neue College-Saison gilt ab den ersten Zahlen Ende August,
+# der neue Draft-Jahrgang, sobald nflverse den Draft hat. Beides ohne Handgriff.
 #
 # Täglich 10 Uhr Berlin + manuell startbar. Voll-Neuaufbau: manuell mit
 # COLLEGE_REBUILD (siehe Eingabe beim manuellen Start).
@@ -35,6 +36,10 @@ on:
         default: false
       board:
         description: "Konsens-Board jetzt holen (sonst dienstags)"
+        type: boolean
+        default: false
+      modelle:
+        description: "Alle drei Modelle jetzt neu rechnen (sonst von selbst einmal im Jahr)"
         type: boolean
         default: false
 
@@ -96,11 +101,37 @@ jobs:
       - name: NFL Draft Athletic Profiles (nflverse)
         run: node sports/nfl/scripts/build-nfl-draft-athletic-profiles.js
 
+      - name: Haben die Modelle einen neuen Jahrgang?
+        id: jahrgang
+        continue-on-error: true
+        env:
+          ALLE: ${{ inputs.modelle }}
+        run: |
+          if [ "$ALLE" = "true" ]; then L=alle; else L=$(node sports/nfl/scripts/college-models.js); fi
+          echo "${L:-Nein, nichts zu rechnen.}"
+          echo "faellig=$L" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.jahrgang.outputs.faellig != ''
+        with:
+          python-version: "3.12"
+
+      - name: Modelle neu rechnen (Comps, Draft Range, Rookie-Kurve)
+        # Scheitert es oder wird ein Modell deutlich schlechter, bleibt der alte Stand und morgen
+        # folgt der nächste Versuch. Hängt es zehn Tage, meldet sich der Wächter.
+        if: steps.jahrgang.outputs.faellig != ''
+        continue-on-error: true
+        env:
+          ALLE: ${{ steps.jahrgang.outputs.faellig == 'alle' && 'alle' || '' }}
+        run: |
+          python -m pip install -q pandas numpy scipy scikit-learn pyarrow
+          node sports/nfl/scripts/college-models.js run $ALLE
+
       - name: Commit & Push falls geändert
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add sports/nfl/data/college-scouting.js sports/nfl/data/nfl-draft-athletic-profiles.js sports/nfl/data/college-recruiting.js sports/nfl/data/prospect-recruit.js sports/nfl/data/prospect-board.js
+          git add sports/nfl/data/college-scouting.js sports/nfl/data/nfl-draft-athletic-profiles.js sports/nfl/data/college-recruiting.js sports/nfl/data/prospect-recruit.js sports/nfl/data/prospect-board.js sports/nfl/data/prospect-comp.js sports/nfl/data/prospect-draft-model.js sports/nfl/data/rookie-draft-curve.js
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0

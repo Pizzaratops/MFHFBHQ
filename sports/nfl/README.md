@@ -17,7 +17,9 @@ diese Dateien mit `sport:<datei>` an (siehe `core/data.js`, `js/leagues.js` → 
 | prospect-board.js | sync-prospect-board.js | nfl-college-scouting.yml (dienstags) | College Scouting: Konsens |
 | college-scouting.js | sync-college-scouting.js (Secret `CFBD_API_KEY`) | nfl-college-scouting.yml | College Scouting |
 | nfl-draft-athletic-profiles.js | build-nfl-draft-athletic-profiles.js | nfl-college-scouting.yml | (Zwischenstufe) |
-| prospect-comp.js | build-prospect-comp.py (lokal) | – (manuell, jährlich nach dem Draft) | College Scouting: 🏈 NFL Comps |
+| prospect-comp.js | build-prospect-comp.py (über college-models.js) | nfl-college-scouting.yml (einmal im Jahr, ab 15. Januar) | College Scouting: 🏈 NFL Comps |
+| prospect-draft-model.js | build-prospect-draft-model.py (über college-models.js) | nfl-college-scouting.yml (einmal im Jahr, nach dem NFL Draft) | College Scouting: 📈 Draft Range |
+| rookie-draft-curve.js | build-rookie-draft-curve.py (über college-models.js) | nfl-college-scouting.yml (einmal im Jahr, ab 5. August) | College Scouting: 📈 Draft Range |
 | draft-capital-curve.js | build-draft-capital-curve.js | – (einmalig, bei Bedarf lokal) | Athletic Profiles |
 
 Scripts lokal starten: `node sports/nfl/scripts/<script>.js` (aus dem Repo-Root).
@@ -36,6 +38,11 @@ Foodball und DOPE laufen ohne Zutun. Drei Teile gehören zusammen:
 - **Saisonwechsel** (`roll-season.js bwp|dope`, erster Schritt in `bwp-live.yml` und `dope-sync.yml`):
   Erkennt die neue Saison (ESPN) bzw. die verlängerte Liga (Sleeper) und stellt Saison und Liga-ID um.
   Alle Skripte lesen beides aus der Liga-Konfiguration, nirgends stehen eigene Konstanten.
+- **College Scouting** (`nfl-college-scouting.yml`, täglich 10 Uhr): Die laufenden College-Zahlen kommen
+  jeden Tag, auch aus Bowls und Playoffs. Die neue College-Saison gilt ab den ersten Zahlen Ende August,
+  der neue Draft-Jahrgang, sobald nflverse den Draft hat (`meta.currentSeason`, `meta.nextDraft`).
+  Die Modelle dahinter rechnen sich einmal im Jahr selbst neu (`college-models.js`), mit Vergleich gegen
+  den alten Stand. Von Hand: Workflow starten mit Haken „modelle“.
 - **Wächter** (`automation/waechter.js`, rund stündlich): Prüft Läufe, Daten, Website und Taktgeber,
   startet Hängengebliebenes neu und öffnet ein Issue mit Anleitung, wenn ein Mensch ran muss.
   Stand: Branch `status`, `status.json`.

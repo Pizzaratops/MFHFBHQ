@@ -217,6 +217,13 @@ function dataChecks(cal) {
     const B = load('sports/nfl/data/prospect-board.js', 'PROSPECT_BOARD') || {}, m = NOW.getUTCMonth() + 1;
     check('nfl-konsens', (m > 4 && m < 9) || NOW - new Date(B.asof) < 35 * DAY, `Draft-Board vom ${String(B.asof).split('-').reverse().join('.')}`, { job: null, leagues: ['bwp', 'dope'], grace: 96, title: 'Konsens-Board steht still', text: `Letzte Änderung am ${String(B.asof).split('-').reverse().join('.')}. Die übrigen College-Daten sind davon nicht betroffen.` });
   });
+  safe('nfl-modelle', () => {
+    // Comps, Draft Range und Rookie-Kurve lernen im täglichen College-Lauf von selbst dazu, sobald ein Jahrgang fertig ist
+    const open = require('../sports/nfl/scripts/college-models').due(NOW, HUB), late = open.filter(d => NOW - new Date(d.since) > 10 * DAY), names = l => l.map(d => d.title).join(', ');
+    check('nfl-modelle', !late.length, late.length ? `überfällig: ${names(late)}` : open.length ? `wird gerechnet: ${names(open)}` : 'aktuell', { job: null, leagues: ['bwp', 'dope'], title: 'College Scouting: Modelle ohne neuen Jahrgang',
+      text: `${names(late)} sollte${late.length > 1 ? 'n' : ''} seit ${late.length ? ago(late[0].since) : ''} neu gerechnet sein. Die Seite nimmt so lange den alten Stand, die laufenden College-Zahlen sind davon nicht betroffen.`,
+      url: `https://github.com/${REPO}/actions/workflows/nfl-college-scouting.yml`, urlText: 'Läufe ansehen' });
+  });
   return { problems: out, facts, inSeason: !!inSeason };
 }
 
@@ -304,7 +311,7 @@ const TODO = {
   if (login === false) {
     // eine Ursache, eine Meldung: die Folgefehler fallen weg
     problems = problems.filter(p => !['bwp-live', 'bwp-sync', 'bwp-archive'].includes(p.job));
-    problems.unshift({ key: 'espn-login', job: null, leagues: ['bwp'], grace: 0, title: 'ESPN-Anmeldung abgelaufen', text: 'ESPN lehnt die hinterlegte Anmeldung ab. Foodball bekommt deshalb keine neuen Kader, Trades, Ergebnisse und Statistiken, auch Status Report, Auto-Lineup und Banana Boat Crew sind betroffen. DOPE läuft weiter.' });
+    problems.unshift({ key: 'espn-login', job: null, leagues: ['bwp'], grace: 0, title: 'ESPN-Anmeldung abgelaufen', text: 'ESPN lehnt die hinterlegte Anmeldung ab. Foodball bekommt deshalb keine neuen Kader, Trades, Ergebnisse und Statistiken, auch Status Report und Banana Boat Crew sind betroffen. DOPE läuft weiter.' });
   }
 
   // Neustarts

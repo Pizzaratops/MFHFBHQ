@@ -355,6 +355,9 @@ async function main() {
       else console.warn(`⚠️  ${y}: ${e.message} -- uebersprungen`);
     }
   }
+  // Ab August gilt schon die neue Saison, Zahlen gibt es erst nach Woche 1. Bis dahin bleibt der letzte Stand
+  // (hängt es länger, merkt es der Wächter, Prüfung nfl-dna).
+  if (!seasons[current] && existing) { console.log(`Saison ${current} hat noch keine Zahlen, der Stand ${existing.current} bleibt.`); return; }
   if (!seasons[current]) throw new Error(`Keine Daten fuer die laufende Saison ${current}.`);
 
   const categories = Object.fromEntries(Object.entries(CATEGORIES).map(([p, cs]) =>

@@ -32,8 +32,11 @@
 //
 //  "Laufende Saison" = College-Football-Jahrgang nach NCAA-Konvention
 //  (Saison 2025 laeuft Aug 2025 - Jan 2026, wird "year=2025" genannt).
-//  Ab Juli gilt das aktuelle Kalenderjahr schon als laufende Saison
-//  (Preseason/erste Wochen), davor noch das Vorjahr.
+//  Ab Juli wird das aktuelle Kalenderjahr abgefragt, davor das Vorjahr.
+//  Umgeschaltet (meta.currentSeason) wird erst, wenn es Zahlen gibt, also nach
+//  Woche 1 Ende August. Bis dahin bleibt die letzte Saison die aktuelle.
+//  meta.lastDraft/nextDraft: letzter gelaufener und nächster NFL Draft
+//  (nflverse), damit die Seite nach dem Draft vom richtigen Jahrgang spricht.
 //
 //  Mindest-Volumen (MIN_*): Spieler darunter werden NICHT in den Pool
 //  aufgenommen (kein Early-Signal-Fallback in v1 -- siehe TODO unten).
@@ -51,10 +54,12 @@
 //  bereits gedraftet wurden (z.B. 2025er Stars nach dem NFL Draft 2026) --
 //  die sind keine Prospects mehr. Wird per Namens-Abgleich gegen die
 //  zuletzt gebaute data/nfl-draft-athletic-profiles.js rausgefiltert (siehe
-//  loadProDepartedSet -- frisch bei jedem Lauf gegen nflverse players.csv
+//  loadProDeparted -- frisch bei jedem Lauf gegen nflverse players.csv
 //  ("rookie_season"-Feld, deckt Draft UND Undrafted Free Agents ab, siehe
 //  Kommentar dort). Betrifft nur die Anzeige-Liste, nicht den historischen
-//  Pool.
+//  Pool. Seit 23.12.2026 zählt die LETZTE College-Saison des Spielers, dann
+//  fallen alle seine Saisons raus (vorher blieb die dritte stehen, und ein
+//  gedrafteter Spieler tauchte unter „inaktiv“ wieder auf).
 //
 //  Schreibt data/college-scouting.js -> COLLEGE_SCOUTING
 //  Usage:
@@ -145,11 +150,15 @@ function parseCsv(text) {
 // "hat aufgehoert"-Liste. Die loesen sich von selbst: sobald eine spaetere
 // Saison synced wird und der Name dort NICHT wieder auftaucht, faellt der
 // Spieler ohnehin aus dem RECENT_SEASONS_FOR_COMPS-Fenster raus.
-async function loadProDepartedSet() {
+//
+// Dazu lastDraft: jüngster Draft-Jahrgang mit mindestens 200 Picks. Vor und
+// während des Drafts zählt also noch der alte.
+async function loadProDeparted() {
   try {
     const rows = parseCsv((await getBuffer('https://github.com/nflverse/nflverse-data/releases/download/players/players.csv')).toString('utf8'));
-    const departed = new Set();
+    const departed = new Set(), picks = {};
     rows.forEach(r => {
+      if (r.draft_year && r.draft_pick) picks[Number(r.draft_year)] = (picks[Number(r.draft_year)] || 0) + 1;
       const rookieYear = r.rookie_season ? Number(r.rookie_season) : null;
       if (!rookieYear) return;
       const key = nameKey(r.display_name);
@@ -157,11 +166,20 @@ async function loadProDepartedSet() {
       departed.add(`${rookieYear - 1}|${key}`);
       departed.add(`${rookieYear - 2}|${key}`);
     });
-    return departed;
+    return { departed, lastDraft: Math.max(0, ...Object.keys(picks).map(Number).filter(y => picks[y] >= 200)) || null };
   } catch (e) {
     console.warn(`nflverse players.csv nicht ladbar (${e.message}) -- Pro-Departed-Filter fuer diesen Lauf uebersprungen.`);
-    return new Set();
+    return { departed: new Set(), lastDraft: null };
   }
+}
+
+// rawIds der Spieler, die nach ihrer letzten College-Saison in die NFL gegangen sind
+function departedIds(seasonsData, departed) {
+  const last = new Map();
+  Object.values(seasonsData).forEach(by => Object.values(by || {}).forEach(list => (list || []).forEach(p => {
+    const id = String(p.rawId), l = last.get(id); if (!l || p.year > l.year) last.set(id, p);
+  })));
+  return new Set([...last].filter(([, p]) => departed.has(`${p.year}|${nameKey(p.name)}`)).map(([id]) => id));
 }
 
 const FBS_CONFERENCES = new Set([
@@ -183,7 +201,9 @@ const RECENT_SEASONS_FOR_COMPS = 4; // fuer diese vielen juengsten Jahrgaenge we
                                      // siehe js/college-scouting-card.js CS_YEAR_WINDOWS -- muss <= diesem
                                      // Wert bleiben, sonst laeuft der groesste Filter ins Leere)
 const COMPS_N = 10;
+const MIN_NEW_SEASON = 30; // so viele Receiver mit Mindest-Volumen, dann gilt die neue Saison als gestartet
 
+// Welche Saison wird abgefragt? (ob sie schon läuft, zeigen erst die Zahlen)
 function currentSeason() {
   const now = new Date();
   const month = now.getUTCMonth() + 1; // 1-12
@@ -526,7 +546,8 @@ function loadCache() {
 async function main() {
   if (!API_KEY) { console.error('FEHLER: CFBD_API_KEY ist nicht gesetzt.'); process.exit(1); }
 
-  const CURRENT = currentSeason();
+  let CURRENT = currentSeason();
+  let currentError = null;
   const ALL_YEARS = [];
   for (let y = HIST_START; y <= CURRENT; y++) ALL_YEARS.push(y);
   console.log(`\n=== College Scouting Sync -- laufende Saison: ${CURRENT} ===\n`);
@@ -564,16 +585,26 @@ async function main() {
       console.log(`${built.WR.length} WR, ${built.TE.length} TE, ${built.RB.length} RB, ${built.QB.length} QB.`);
     } catch (e) {
       console.log(`FEHLER: ${e.message} -- Jahr uebersprungen (${seasonsData[year] ? 'alter Cache-Stand bleibt' : 'komplett fehlend'}).`);
+      if (isCurrent) currentError = e.message;
     }
+  }
+
+  // Neue Saison noch ohne Zahlen (Juli/August): Die letzte bleibt die aktuelle
+  if (seasonsData[CURRENT - 1] && ((seasonsData[CURRENT] || {}).WR || []).length < MIN_NEW_SEASON) {
+    console.log(`Saison ${CURRENT} hat noch keine Zahlen, aktuell bleibt ${CURRENT - 1}.`);
+    delete seasonsData[CURRENT];
+    ALL_YEARS.pop(); CURRENT--;
   }
 
   // ---- Comps fuer die juengsten Jahrgaenge (Pool selbst wird NICHT nochmal
   // separat gespeichert -- steht schon vollstaendig in `seasons`, siehe unten) ----
   const recentYears = new Set(ALL_YEARS.slice(-RECENT_SEASONS_FOR_COMPS));
-  const proDepartedSet = await loadProDepartedSet();
+  const pro = await loadProDeparted();
+  const gone = departedIds(seasonsData, pro.departed);
+  const lastDraft = pro.lastDraft || (cache && cache.meta && cache.meta.lastDraft) || CURRENT;
   let proDepartedFiltered = 0;
   const output = {
-    meta: { lastSync: new Date().toISOString(), currentSeason: CURRENT, years: ALL_YEARS, features: FEATURES },
+    meta: { lastSync: new Date().toISOString(), currentSeason: CURRENT, lastDraft, nextDraft: Math.max(CURRENT, lastDraft) + 1, years: ALL_YEARS, features: FEATURES },
     seasons: seasonsData, // Cache-Grundlage FUER DIESES SCRIPT + vollstaendige Historie
     recent: {}, // kleine, direkt frontend-taugliche Teilmenge (nur die Draft-relevanten Prospects)
     comps: {},
@@ -586,16 +617,16 @@ async function main() {
     const targets = pool
       .filter(p => recentYears.has(p.year))
       .filter(p => {
-        const departed = proDepartedSet.has(`${p.year}|${nameKey(p.name)}`);
-        if (departed) proDepartedFiltered++;
-        return !departed;
+        const out = gone.has(String(p.rawId));
+        if (out) proDepartedFiltered++;
+        return !out;
       });
     output.recent[pos] = targets;
     output.comps[pos] = computeComps(pool, targets, FEATURES[pos]);
     output.feats[pos] = buildFeaturePercentiles(pool, FEATURES[pos]);
     console.log(`${pos}: Pool ${pool.length} Spieler-Saisons, Comps fuer ${Object.keys(output.comps[pos]).length} aktuelle Spieler berechnet.`);
   }
-  if (proDepartedFiltered) console.log(`(${proDepartedFiltered} bereits in der NFL registrierte Spieler (Draft ODER UDFA) aus "recent" gefiltert -- nflverse players.csv, frisch geholt.)`);
+  if (proDepartedFiltered) console.log(`(${proDepartedFiltered} Saisons von Spielern, die schon in der NFL sind (Draft ODER UDFA), aus "recent" gefiltert. Letzter Draft: ${lastDraft}.)`);
 
   const body = `// ============================================================
 //  COLLEGE_SCOUTING — College Production Comp (WR, TE, RB, QB)
@@ -624,13 +655,17 @@ async function main() {
 const COLLEGE_SCOUTING = ${JSON.stringify(output, null, 2)};
 `;
   const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
-  if (old === body) { console.log('\nKeine Aenderungen.'); return; }
-  fs.writeFileSync(OUT, body, 'utf8');
-  console.log(`\n✅ ${OUT} geschrieben (${Math.round(body.length / 1024)} KB).`);
+  if (old === body) console.log('\nKeine Aenderungen.');
+  else { fs.writeFileSync(OUT, body, 'utf8'); console.log(`\n✅ ${OUT} geschrieben (${Math.round(body.length / 1024)} KB).`); }
+  // Laufende Saison nicht geholt: alter Stand bleibt, aber der Schritt gilt als gescheitert.
+  // Sonst fällt es niemandem auf (so passiert im November 2026, ungültiger API-Key).
+  // Nur September bis Januar: Davor und danach gibt es keine neuen Zahlen.
+  const month = new Date().getUTCMonth() + 1;
+  if (currentError && (month >= 9 || month === 1)) throw new Error(`Laufende Saison nicht geholt (${currentError}).`);
 }
 
 if (require.main === module) {
   main().catch(e => { console.error('❌ College Scouting Sync fehlgeschlagen:', e.message); process.exit(1); });
 }
 
-module.exports = { buildYearRecords, computeComps, currentSeason, FEATURES, percentile, buildFeaturePercentiles, nameKey, loadProDepartedSet, parseCsv };
+module.exports = { buildYearRecords, computeComps, currentSeason, FEATURES, percentile, buildFeaturePercentiles, nameKey, loadProDeparted, departedIds, parseCsv };

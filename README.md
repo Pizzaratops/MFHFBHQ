@@ -52,7 +52,8 @@ css/nfl.css, nba.css, cbb.css, usm.css  sportspezifische Styles
 automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, startet neu, meldet per Issue),
                       aufstellung.js (Foodball + DOPE: leerer Startplatz, Bye oder Out → Karte auf der Startseite),
                       aufstellung-mail.js (dazu Do 18:30 Uhr und Di 10 Uhr eine Mail, nur wenn es etwas gibt),
-                      eintragen.js (übernimmt „✍️“-Issues des Repo-Besitzers in leagues/<liga>/data/entries.js), auto-lineup.js,
+                      eintragen.js (übernimmt „✍️“-Issues des Repo-Besitzers in leagues/<liga>/data/entries.js),
+                      auto-lineup.js (ruht seit 23.12.2026, Anleitung im Workflow),
                       lib/hub.js (Daten laden, Rechenlogik der Website in Node, GitHub-API, Push)
 .github/workflows/    Sync-Workflows (nfl-*, bwp-*, dope-*, nba-*, tthq-*, funkytown-*)
 ```

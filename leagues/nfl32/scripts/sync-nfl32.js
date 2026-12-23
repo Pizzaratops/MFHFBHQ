@@ -102,15 +102,17 @@ async function getCsv(url, local) {
 }
 
 (async () => {
-  const [players, teamsW, games] = await Promise.all([
-    getCsv(PLAYER_URL, `stats_player_week_${SEASON}.csv`),
-    getCsv(TEAM_URL, `stats_team_week_${SEASON}.csv`),
-    getCsv(GAMES_CSV_URL, 'games.csv'),
-  ]);
-
+  const games = await getCsv(GAMES_CSV_URL, 'games.csv');
   const reg = games.filter(g => Number(g.season) === SEASON && g.game_type === 'REG');
   const weeksAll = [...new Set(reg.map(g => Number(g.week)))].sort((a, b) => a - b);
   const final = g => g.home_score !== '' && g.away_score !== '';
+  // August bis Woche 1: Die neue Saison hat noch keine Ergebnisse, der letzte Stand bleibt
+  if (!reg.some(final)) { console.log(`Saison ${SEASON} hat noch kein Ergebnis, der letzte Stand bleibt.`); return; }
+
+  const [players, teamsW] = await Promise.all([
+    getCsv(PLAYER_URL, `stats_player_week_${SEASON}.csv`),
+    getCsv(TEAM_URL, `stats_team_week_${SEASON}.csv`),
+  ]);
 
   // Spieler je Team+Woche
   const pByTW = new Map();

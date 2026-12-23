@@ -47,12 +47,13 @@ MFHFB.flow.define('nfl', league => {
       { id: 'r-power', stage: 'calc', icon: '⚡', title: 'Fantasy Power Score', from: ['q-liga', 'd-ergebnisse'], files: ['fantasy-power-score'], jobs: scores, checks: [`${lg}-power`], every: res, text: 'Rang in sechs Kategorien: Punkte, Gegenpunkte, QB, RB, WR und TE.' },
       { id: 'r-dyn', stage: 'calc', icon: '👑', title: 'Dynasty-Ranglisten', from: ['d-werte'], files: ['dynasty-board', 'dynasty-rolling'], every: 'Start und Ende der Regular Season', text: 'Board und Verlauf aus denselben Trade-Werten, mit zwei Ständen pro Saison.' },
       { id: 'r-archiv', stage: 'calc', icon: '🗄️', title: 'Archiv', from: ['q-liga', 'd-ergebnisse'], files: ['history-archive', 'season-history-standings'], jobs: [`${lg}-archive`], every: 'mittwochs', text: 'Fertige Saisons mit Tabelle, Playoffs und Meister. Kommt nach dem Finale von selbst dazu.' },
+      { id: 'r-modelle', stage: 'calc', icon: '🧮', title: 'College-Modelle', from: ['d-college', 'q-nfl'], files: ['prospect-comp', 'prospect-draft-model', 'rookie-draft-curve'], jobs: ['nfl-college-scouting'], checks: ['nfl-modelle'], every: 'einmal im Jahr', text: 'Comps, Draft Range und Rookie-Kurve lernen jedes Jahr einen Jahrgang dazu: im Januar nach der NFL-Saison, nach dem NFL Draft und im August.' },
       { id: 'r-status', stage: 'calc', icon: '📡', title: 'Status Report', from: ['q-liga', 'q-proj'], jobs: ['bwp-live'], checks: ['bwp-report', 'bwp-report-ligen'], every: h2, text: 'Alle Teams von Bear Down und TeamBeermode bei ESPN und Sleeper, mit Ausfällen in der Startaufstellung.' },
     ],
     // Was Seiten selbst rechnen (steht nicht in ihren Datendateien)
     uses: {
       home: ['r-win', 'r-po'], matchups: ['r-win', 'r-po'], scenarios: ['r-po'], kadercheck: ['r-picks'], teams: ['r-picks'], draftboard: ['r-picks'], futurepicks: ['r-picks'],
-      trade: ['r-picks'], tradehistory: ['r-picks'], leaguehistory: ['r-po'], pickem: ['q-modell'], waiver: ['r-po'], statusreport: ['r-status', 'd-advantage'],
+      trade: ['r-picks'], tradehistory: ['r-picks'], leaguehistory: ['r-po'], pickem: ['q-modell'], waiver: ['r-po'], collegescouting: ['r-modelle'], statusreport: ['r-status', 'd-advantage'],
     },
     only: { erklaerung: ['d-liga'] },
     notes: [

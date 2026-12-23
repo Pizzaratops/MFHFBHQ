@@ -7,7 +7,8 @@
 #   1. P(gedraftet)          — logistische Regression
 #   2. ln(NFL-Pick | gedraftet) — Ridge-Regression, dazu Residuen-Streuung
 #  je Position (QB/RB/WR/TE). Trainings-Beispiel = LETZTE College-Saison
-#  jedes Spielers mit Ausgang bekannt (Saison ≤ aktuelle − 2).
+#  jedes Spielers mit Ausgang bekannt (Saison ≤ letzter NFL Draft − 2: Wer nach
+#  der Saison N aufhört, wird N+1 oder spätestens N+2 gedraftet).
 #  Features (im Browser identisch nachgebaut, tools/nfl-collegescouting.js):
 #   - Produktions-Features + Volumen + Größe/Gewicht, je Saison z-standardisiert
 #   - yrs    = College-Jahr seit HS-Abschluss (Recruiting-Jahrgang, max 5);
@@ -19,14 +20,16 @@
 #              Volumen, z) bis inkl. dieser Saison, Anzahl erfasster Saisons
 #              (nur WR + QB: bei RB/TE verschlechterte es den Backtest)
 #  Backtest: zwei zeitliche Folds (Train ≤ 2018 → Test 2019–21, Train ≤ 2021
-#  → Test 2022–aktuell−2), Mittelwert in meta.backtest.
+#  → Test 2022–letzte bekannte Saison), Mittelwert in meta.backtest.
 #  v2 (17.11.2026) gegenüber v1 im selben Backtest: Pick-Reihenfolge ρ WR 0,44→0,57,
 #  RB 0,35→0,44, TE 0,31→0,40, QB 0,44→0,55; Draft-AUC gleich oder besser.
 #
-#  Lokal/manuell ausführen (pandas, numpy, scikit-learn), z. B. jährlich
-#  nach dem NFL-Draft:  python3 sports/nfl/scripts/build-prospect-draft-model.py
+#  Läuft seit 23.12.2026 von selbst, jedes Jahr nach dem NFL Draft
+#  (college-models.js im Workflow „NFL College Scouting Sync“). Von Hand
+#  (pandas, numpy, scikit-learn):
+#    [LAST_DRAFT=2027] python3 sports/nfl/scripts/build-prospect-draft-model.py
 # ============================================================
-import json, re, subprocess, unicodedata, datetime
+import collections, json, os, re, subprocess, unicodedata, datetime
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import roc_auc_score
@@ -40,7 +43,10 @@ S = load_js('sports/nfl/data/college-scouting.js', 'COLLEGE_SCOUTING')
 A = load_js('sports/nfl/data/nfl-draft-athletic-profiles.js', 'NFL_DRAFT_ATHLETIC_PROFILES')
 RM = load_js('sports/nfl/data/prospect-recruit.js', 'PROSPECT_RECRUIT')  # build-prospect-recruit-map.js
 REC = {'impute': 0.80, 'center': 0.86, 'scale': 0.05}
-cur = S['meta']['currentSeason']
+# Letzter NFL Draft in den Daten (rund 80 Skill-Spieler je Jahrgang)
+per_class = collections.Counter(x['draftYear'] for l in A.values() for x in l)
+LAST_DRAFT = int(os.environ.get('LAST_DRAFT') or max(y for y, n in per_class.items() if n >= 60))
+KNOWN = LAST_DRAFT - 2  # letzte College-Saison, deren Ausgang feststeht
 P5 = ['SEC', 'Big Ten', 'ACC', 'Big 12', 'Pac-12']
 VOL = {'WR': ['yds', 'td'], 'TE': ['yds', 'td'], 'RB': ['rushYds', 'recYds'], 'QB': ['passYds', 'rushYds']}
 feats = S['meta']['features']
@@ -92,7 +98,7 @@ for pos in ['WR', 'RB', 'TE', 'QB']:
     F = [f + '_z' for f in base] + ['yrs', 'p5', 'prodYoung2', 'ratingZ', 'unrated'] + (['bestProd', 'bestVol', 'nSeas'] if CAREER[pos] else [])
     last = x.groupby('rawId').tail(1).copy()
     last['pick'] = last.apply(label, axis=1); last['dr'] = last.pick.notna().astype(int)
-    h = last[last.year <= cur - 2]
+    h = last[last.year <= KNOWN]
     QS = np.linspace(0, 1, 21)
     def fit(tr):
         lg = LogisticRegression(C=0.5, max_iter=3000).fit(tr[F], tr.dr)
@@ -106,14 +112,14 @@ for pos in ['WR', 'RB', 'TE', 'QB']:
         sd = float(np.std(np.log(dd.pick) - np.interp(pr, cal[0], cal[1])))
         return lg, rg, sd, cal
     bt = []
-    for trmax, a, b in ((2018, 2019, 2021), (2021, 2022, cur - 2)):
+    for trmax, a, b in ((2018, 2019, 2021), (2021, 2022, KNOWN)):
         tr, te = h[h.year <= trmax], h[(h.year >= a) & (h.year <= b)]
         lg, rg, sd, cal = fit(tr)
         p = lg.predict_proba(te[F])[:, 1]
         tdd = te[te.dr == 1]
         bt.append((roc_auc_score(te.dr, p), spearmanr(rg.predict(tdd[F]), tdd.pick).correlation,
                    np.median(np.abs(np.interp(rg.predict(tdd[F]), cal[0], cal[1]) - np.log(tdd.pick))), len(te), int(te.dr.sum())))
-    model['backtest'][pos] = {'test': f'2019-{int(cur - 2)}', 'n': int(sum(b[3] for b in bt)), 'drafted': int(sum(b[4] for b in bt)),
+    model['backtest'][pos] = {'test': f'2019-{KNOWN}', 'n': int(sum(b[3] for b in bt)), 'drafted': int(sum(b[4] for b in bt)),
                              'aucDrafted': round(float(np.mean([b[0] for b in bt])), 3),
                              'spearmanPick': round(float(np.mean([b[1] for b in bt])), 3),
                              'medAbsLogErr': round(float(np.mean([b[2] for b in bt])), 3)}
@@ -126,7 +132,8 @@ for pos in ['WR', 'RB', 'TE', 'QB']:
     print(pos, model['backtest'][pos])
 
 model['builtAt'] = datetime.date.today().isoformat()
-model['trainedThrough'] = int(cur - 2)
+model['trainedThrough'] = KNOWN
+model['lastDraft'] = LAST_DRAFT
 with open('sports/nfl/data/prospect-draft-model.js', 'w', encoding='utf-8') as f:
     f.write(f"""// ============================================================
 //  PROSPECT_DRAFT_MODEL — P(gedraftet) + erwarteter NFL-Pick je Position

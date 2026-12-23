@@ -21,20 +21,22 @@
 #  1QB-Rankings. Zusätzlich eine Superflex-Kurve (posSF) aus den Dynasty-
 #  Superflex-Rankings (ab Herbst 2020 verfügbar), nur Rookies des Jahrgangs.
 #
-#  Lokal/manuell, einmal pro Jahr nach dem Rookie-Draft-Sommer ausführen
-#  (braucht pandas + pyarrow, daher NICHT in GitHub Actions):
-#    pip install pandas pyarrow
-#    python3 sports/nfl/scripts/build-rookie-draft-curve.py
+#  Läuft seit 23.12.2026 von selbst, jedes Jahr ab dem 5. August
+#  (college-models.js im Workflow „NFL College Scouting Sync“). Von Hand
+#  (pandas, numpy, pyarrow):
+#    [ROOKIE_CLASS=2027] python3 sports/nfl/scripts/build-rookie-draft-curve.py
 # ============================================================
-import io, json, datetime, urllib.request
+import io, json, os, datetime, urllib.request
 import numpy as np, pandas as pd
 
 BASE = 'https://raw.githubusercontent.com/dynastyprocess/data/master/files/'
 OUT = 'sports/nfl/data/rookie-draft-curve.js'
 
+TODAY = datetime.date.today()
+LAST = int(os.environ.get('ROOKIE_CLASS') or (TODAY.year if TODAY.month >= 8 else TODAY.year - 1))  # nur komplette Sommer (Mai–Juli)
+
 def get(name):
     # Optional lokale Kopie: LOCAL_DIR=/pfad (Datei dort unter gleichem Namen)
-    import os
     loc = os.environ.get('LOCAL_DIR')
     if loc and os.path.exists(os.path.join(loc, name)):
         return open(os.path.join(loc, name), 'rb').read()
@@ -50,7 +52,7 @@ def points(page_pat, rookies_only_page):
     r = ecr[ecr.fp_page.str.contains(page_pat, na=False)].copy()
     r['sd'] = pd.to_datetime(r.scrape_date)
     rows, years = [], []
-    for y in range(2020, datetime.date.today().year + 1):
+    for y in range(2020, LAST + 1):
         w = r[(r.sd >= f'{y}-05-08') & (r.sd <= f'{y}-07-31') & r.pos.isin(['QB', 'RB', 'WR', 'TE'])]
         if w.empty:
             continue

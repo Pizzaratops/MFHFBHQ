@@ -267,13 +267,16 @@
     // v2 (17.11.2026): HS-Abschlussjahr aus dem Recruiting (sports/nfl/data/prospect-recruit.js).
     // NFL-Regel: draftberechtigt 3 Jahre nach dem HS-Abschluss. Ohne Eintrag → FBS-Untergrenze.
     const recOf = (R, me) => (R && R[String(me.rawId)]) || null;
+    // Welcher Draft kommt für ihn als Nächstes? Nach dem Draft im April schon der übernächste
+    // (meta.nextDraft aus dem Sync), auch wenn die neue College-Saison noch nicht läuft.
+    const nextDraft = (C, me) => Math.max(me.year + 1, me.year >= C.meta.currentSeason - 1 ? C.meta.nextDraft || 0 : 0);
     function yearsInfo(R, C, me) {
-      const rec = recOf(R, me), lb = collegeYear(C, me);
+      const rec = recOf(R, me), lb = collegeYear(C, me), nd = nextDraft(C, me);
       if (rec && rec[0]) {
         const yrs = me.year - rec[0] + 1; // 1 = erste Saison nach dem HS-Abschluss
-        return { yrs, hs: rec[0], exact: true, eligible: me.year + 1 - rec[0] >= 3, rating: rec[1], stars: rec[2], lb };
+        return { yrs, hs: rec[0], exact: true, eligible: nd - rec[0] >= 3, rating: rec[1], stars: rec[2], lb };
       }
-      return { yrs: lb, hs: null, exact: false, eligible: lb != null && lb >= 3, rating: null, stars: null, lb };
+      return { yrs: lb, hs: null, exact: false, eligible: lb != null && lb + nd - me.year - 1 >= 3, rating: null, stars: null, lb };
     }
     const eligible = (R, C, me) => yearsInfo(R, C, me).eligible;
     // Karriere-Features wie im Training: beste Saison (Produktions- bzw. Volumen-z) bis inkl. me.year
@@ -435,7 +438,7 @@
     }
     const pickFmt = (r, T) => `${Math.ceil(r / T)}.${String(((r - 1) % T) + 1).padStart(2, '0')}`;
     const nflRound = p => (p <= 32 ? 'R1' : p <= 64 ? 'R2' : p <= 100 ? 'R3' : p <= 140 ? 'R4' : p <= 180 ? 'R5' : p <= 220 ? 'R6' : 'R7');
-    return { estimate, riskFlags, compVec, pickFmt, nflRound, collegeYear, eligible, yearsInfo };
+    return { estimate, riskFlags, compVec, pickFmt, nflRound, collegeYear, eligible, yearsInfo, nextDraft };
   })();
 
   // Erklärtexte nur noch beim Hovern/Antippen der Überschrift (ⓘ)
@@ -472,7 +475,7 @@
     const sf = isSF(ctx, st);
     const r = DR.estimate(env, st.pos, me, sf);
     const cfg = rookieCfg(ctx), T = cfg.teams, maxPick = T * (cfg.rounds || 4);
-    const season = me.year, nextDraft = season + 1;
+    const season = me.year, nextDraft = DR.nextDraft(env.C, me);
     const yi = r.yi || {};
     const recTxt = yi.stars ? ` · ${'★'.repeat(yi.stars)} Recruit` : '';
     const cy = yi.exact
@@ -630,7 +633,7 @@
       .map(({ p, i, d }) => ({ id: 'pc_' + p.id + '_' + p.dy, name: p.n, team: p.t, year: p.yr, pk: p.pk, dy: p.dy, b: p.b, k: p.k, done: p.d, v: p.v, lp: LP ? LP.vals[i] : null, dist: Math.round(d * 100) / 100 }));
   }
   const cpOutcome = (pos, m, top) => {
-    const tag = m.b == null ? 'keine Fantasy-Saison' : `bestes Jahr ${pos}${m.b}`;
+    const tag = !m.b ? 'keine Fantasy-Saison' : `bestes Jahr ${pos}${m.b}`;
     const hits = m.k ? `${m.k}× Top-${top}` : `keine Top-${top}`;
     return m.done ? `<span class="cs-out ${m.k ? 'hit' : 'miss'}">${m.k ? '✓' : '✗'} ${hits}</span> <span class="muted">${tag}</span>` : `<span class="cs-out open">bisher: ${hits}</span> <span class="muted">${tag}</span>`;
   };
@@ -803,7 +806,7 @@
             <input type="search" class="search" placeholder="Prospect suchen …" value="${e(st.q)}" data-q aria-label="Prospect suchen">
             <div class="cs-lctl">
               <div class="seg" role="group" aria-label="Sortierung"><button type="button" class="seg-btn${st.sort !== 'range' && st.sort !== 'tier' ? ' active' : ''}" data-sort="stat">${PRIMARY_LABEL[st.pos]}</button><button type="button" class="seg-btn${st.sort === 'range' ? ' active' : ''}" data-sort="range" title="Nach erwartetem Rookie-Draft-Pick (Mitte der Draft Range, aus dem Saison-Mix)">Draft Range</button><button type="button" class="seg-btn${st.sort === 'tier' ? ' active' : ''}" data-sort="tier" title="Nach Konsens-Big-Board (Stick to the Model, täglich synchronisiert); Spieler ohne Board-Eintrag danach nach Draft Range">Konsens</button></div>
-              <label class="cs-chk" title="NFL-Regel: 3 Jahre nach dem High-School-Abschluss (Recruiting-Jahrgang). Ohne Recruiting-Eintrag: mindestens 3. FBS-Saison."><input type="checkbox" data-elig${st.elig ? ' checked' : ''}> nur sicher draftberechtigt ${C.meta.currentSeason + 1}</label>
+              <label class="cs-chk" title="NFL-Regel: 3 Jahre nach dem High-School-Abschluss (Recruiting-Jahrgang). Ohne Recruiting-Eintrag: mindestens 3. FBS-Saison."><input type="checkbox" data-elig${st.elig ? ' checked' : ''}> nur sicher draftberechtigt ${C.meta.nextDraft || C.meta.currentSeason + 1}</label>
               <label class="cs-chk" title="Spieler ohne Saison seit ${C.meta.currentSeason - 2} (kein Draft/UDFA erfasst) — vermutlich nicht mehr am College"><input type="checkbox" data-inact${st.inact ? ' checked' : ''}> auch inaktive zeigen 💤</label>
             </div>
             <div class="dna-list-head"><span>Prospect</span><span data-lhead title="${st.sort === 'range' ? 'Mitte der Draft Range (Rookie Draft), aus dem Saison-Mix' : PRIMARY_LABEL[st.pos] + ' der besten Saison im Zeitraum'}">${st.sort === 'range' || st.sort === 'tier' ? 'Rookie-Pick' : PRIMARY_LABEL[st.pos]}</span></div>
