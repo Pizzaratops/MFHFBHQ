@@ -2,7 +2,7 @@
 //  x3PM / xFGM der laufenden Saison aus Play-by-Play
 //  Play-by-Play: Ramiro Bentes, github.com/ramirobentes/nba_data (nicht unser Projekt, frei veröffentlichte Daten)
 //  Methode: Josh Lloyd (joshlloydfantasy.com/research/xstats-method)
-//  Erzeugt von scripts/xstats-pbp.py am 2026-12-23 · Saison 2026-27 · Stand 2026-12-22
+//  Erzeugt von scripts/xstats-pbp.py am 2026-12-24 · Saison 2026-27 · Stand 2026-12-22
 //  Wird von scripts/build-live-projections.js gelesen (3PM, FG%).
 //  META {"season": "2026-27", "assetUpdated": "Wed, 23 Dec 2026 14:47:46 GMT"}
 // ============================================================
