@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]
-//  Stand: 2026-12-24T13:03:01.578Z
+//  Stand: 2026-12-24T14:02:55.360Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -98,7 +98,7 @@ const WC_PLAYER_POOL = [
 ["05uus","Austin Reaves","LAL","SG","PG,SG,G,SF,F,Flx","T"],
 ["05ujc","Ayo Dosunmu","MIN","SG","PG,SG,G,SF,F,Flx","T"],
 ["06ceu","Azuolas Tubelis","(N/A)","PF","PF,F,Flx","FA"],
-["076ty","Baba Miller","LAC","SF","SF,F,Flx","FA"],
+["076ty","Baba Miller","LAC","SF","SF,F,Flx","T"],
 ["05ujv","Balsa Koprivica","(N/A)","C","C,Flx","FA"],
 ["04ewf","Bam Adebayo","MIA","C","PF,C,F,Flx","T"],
 ["059vu","Barry Brown Jr.","(N/A)","PG","PG,G,Flx","FA"],
@@ -135,7 +135,7 @@ const WC_PLAYER_POOL = [
 ["06cca","Brandon Miller","CHA","SF","SG,G,SF,PF,F,Flx","T"],
 ["04xm0","Brandon Sampson","(N/A)","PG","PG,G,Flx","FA"],
 ["06mnv","Brandon Slater","(N/A)","F","SF,PF,F,Flx","FA"],
-["05y9y","Brandon Williams","GSW","PG","PG,G,Flx","FA"],
+["05y9y","Brandon Williams","GSW","PG","PG,G,Flx","T"],
 ["05ycx","Braxton Key","(N/A)","SF","SF,F,Flx","FA"],
 ["076tl","Brayden Burries","MIL","SG","SG,G,Flx","T"],
 ["05qxt","Breein Tyree","(N/A)","PG","PG,SG,G,Flx","FA"],
@@ -1260,7 +1260,7 @@ const WC_PLAYER_POOL = [
 ["04vu2","Wenyen Gabriel","(N/A)","PF","PF,F,Flx","FA"],
 ["05qz2","Will Magnay","(N/A)","C","SF,PF,C,F,Flx","FA"],
 ["06v8p","Will Richard","GSW","SG","SG,G,Flx","FA"],
-["06v59","Will Riley","WAS","SF","SF,F,Flx","FA"],
+["06v59","Will Riley","WAS","SF","SF,F,Flx","T"],
 ["07aor","William Kyle","(N/A)","F","SF,PF,F,Flx","FA"],
 ["059fy","William McDowell-White","(N/A)","SG","SG,G,Flx","FA"],
 ["07apj","Wyatt Fricks","(N/A)","F","SF,PF,F,Flx","FA"],
