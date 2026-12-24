@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meine Teams · MFHFB HQ</title>
+<meta name="description" content="Alle eigenen Fantasy-Teams auf einen Blick: NFL-Playoffs zuerst, dann NBA. Antippen zeigt, wer heute Nacht spielt.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13294b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meine Teams">
+<link rel="icon" type="image/png" href="../icons/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/hub.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  try { var t = localStorage.getItem('mfhfb:theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body class="mt">
+<header class="mt-top">
+  <a class="mt-brand display" href="../" title="Zum MFHFB HQ">MFHFB <span>HQ</span></a>
+  <span class="mt-spacer"></span>
+  <button class="icon-btn" type="button" data-act="reload" title="Neu laden">↻ <span class="mt-hide">Neu laden</span></button>
+  <button class="icon-btn" type="button" data-act="theme" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">◐</button>
+</header>
+<main class="mt-main" id="main" aria-live="polite"><p class="mt-wait">Lade deine Teams …</p></main>
+<footer class="mt-foot">
+  <details class="mt-install" id="install" hidden>
+    <summary>Auf den Startbildschirm legen</summary>
+    <p><b>iPhone:</b> Seite in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
+    <p><b>Android:</b> Seite in Chrome öffnen, Menü mit den drei Punkten, dann „Zum Startbildschirm hinzufügen“.</p>
+    <p>Beim ersten Öffnen dort musst du das Passwort eventuell noch einmal eingeben.</p>
+  </details>
+  <p>Daten: ESPN, Sleeper, Fantrax, basketball.de und nflverse, gesammelt im <a href="../">MFHFB HQ</a>. Ideen: MFHFB · Code: Claude</p>
+</footer>
+<script src="../core/data.js"></script>
+<script src="../core/gate.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

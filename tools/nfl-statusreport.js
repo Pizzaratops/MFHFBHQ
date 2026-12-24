@@ -14,31 +14,12 @@
 //  entfällt seit dem DOPE-Cutover (29.09.2026).
 //  Neu außerdem: Matchup-Badge der nächsten Woche je Spieler.
 //
-//  Passwort-Vorhang: rein clientseitig, KEIN echter Schutz (Code ist
-//  öffentlich) — nur gegen zufälliges Reinstolpern, wie bisher. Die
-//  Schlüssel müssen exakt zu den "label"-Werten in der jeweiligen
-//  js/status-report-config.js der Sync-Repos passen. Freischaltung gilt
-//  hub-weit (mfhfb:sr-unlock:<person>); alte Freischaltungen aus BWP
-//  (bwp-sr-unlock-) und DOPE (dpe-sr-unlock-) werden übernommen.
+//  Passwort-Vorhang: core/gate.js (rein clientseitig, kein echter Schutz).
 // ============================================================
 
 (function () {
-  const GATE = {
-    'Bear Down': { password: '2428', emoji: '🐻' },
-    'TeamBeermode': { password: 'Dolpins', emoji: '🍺' },
-  };
-  const key = owner => 'mfhfb:sr-unlock:' + owner;
-  function isUnlocked(owner) {
-    try {
-      if (localStorage.getItem(key(owner)) === '1') return true;
-      if (localStorage.getItem('bwp-sr-unlock-' + owner) === '1' || localStorage.getItem('dpe-sr-unlock-' + owner) === '1') {
-        localStorage.setItem(key(owner), '1'); return true;
-      }
-    } catch (e) { /* Storage blockiert */ }
-    return false;
-  }
-  function unlock(owner) { try { localStorage.setItem(key(owner), '1'); } catch (e) { /* ignore */ } }
-  function lock(owner) { try { localStorage.removeItem(key(owner)); localStorage.removeItem('bwp-sr-unlock-' + owner); localStorage.removeItem('dpe-sr-unlock-' + owner); } catch (e) { /* ignore */ } }
+  // Passwort-Vorhang: core/gate.js (gemeinsam mit der Seite „Meine Teams“)
+  const { isUnlocked, unlock, lock, check, emoji } = MFHFB.gate;
 
   // Status-Report-Dateien aller NFL-Ligen laden und zusammenführen
   async function loadAll(ctx) {
@@ -69,7 +50,7 @@
     return `<div class="team-grid">${owners.map(o => {
       const n = D.leagues.filter(l => l.owner === o), fl = n.reduce((s, l) => s + (l.flaggedCount || 0), 0), open = isUnlocked(o);
       return `<a class="team-card" href="${ctx.href('statusreport', o)}">
-        <span class="team-card-emoji">${e((GATE[o] || {}).emoji || '🔒')}</span>
+        <span class="team-card-emoji">${e(emoji(o))}</span>
         <span class="team-card-body"><span class="team-name">${e(o)}</span><span class="team-owner">${n.length} ${n.length === 1 ? 'Liga' : 'Ligen'}</span></span>
         <span class="team-card-meta">${open ? `<span>🔓 entsperrt</span>${fl ? `<span class="sr-flagpill">⚡ ${fl}</span>` : ''}` : '<span>🔒 Passwort</span>'}</span></a>`;
     }).join('')}</div>`;
@@ -78,7 +59,7 @@
   function gateView(ctx, owner) {
     const e = ctx.ui.esc;
     return `<div class="card sr-gate">
-      <div class="sr-gate-emoji">${e((GATE[owner] || {}).emoji || '🔒')}</div>
+      <div class="sr-gate-emoji">${e(emoji(owner))}</div>
       <div class="sr-gate-title display">${e(owner)}</div>
       <div class="muted">Passwort eingeben</div>
       <form data-gate><input type="password" class="search sr-gate-input" autocomplete="off" aria-label="Passwort" autofocus>
@@ -155,8 +136,7 @@
         if (inp) inp.focus();
         form.addEventListener('submit', ev => {
           ev.preventDefault();
-          const g = GATE[owner];
-          if (g && inp.value === g.password) { unlock(owner); ctx.refresh(); }
+          if (check(owner, inp.value)) { unlock(owner); ctx.refresh(); }
           else { form.querySelector('.sr-gate-err').hidden = false; inp.value = ''; inp.focus(); }
         });
         return;

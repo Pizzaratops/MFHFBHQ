@@ -39,6 +39,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'status-report.js');
 const REQUEST_TIMEOUT_MS = 30000;
 const { loadFrozenWeeks, frozenRecord } = require('./lib/frozen-weeks');
+const { espnPlayoffs, sleeperPlayoffs } = require('./lib/playoff-stand');
 
 // ESPN-Draft-Reset 23.09.2026: Foodball (91260355) zaehlt auf ESPN erst ab W3.
 // Fuer die Bilanz werden W1/W2 aus data/frozen-weeks-2026.js draufaddiert.
@@ -275,7 +276,7 @@ async function fetchEspnLeague(person, leagueCfg, cfg, actionStatuses) {
   const identitySwid = identitySwidFor(identityKey);
   if (!identitySwid) throw new Error(`SWID für "${person.label}" nicht gesetzt -- kann Team nicht per Owner-Match erkennen.`);
 
-  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${leagueCfg.season}/segments/0/leagues/${leagueCfg.id}?view=mRoster&view=mTeam&view=mMatchupScore`;
+  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${leagueCfg.season}/segments/0/leagues/${leagueCfg.id}?view=mRoster&view=mTeam&view=mMatchupScore&view=mSettings`;
   const data = await httpsGetJson(url, headers, { isEspn: true });
   const teams = data.teams || [];
   if (!teams.length) throw new Error('Keine Teams in ESPN-Antwort -- Liga-ID/Season prüfen.');
@@ -283,6 +284,11 @@ async function fetchEspnLeague(person, leagueCfg, cfg, actionStatuses) {
   const mySwid = normalizeSwid(identitySwid);
   const myTeam = teams.find(t => (t.owners || []).some(o => normalizeSwid(o) === mySwid));
   if (!myTeam) throw new Error(`Team von "${person.label}" nicht gefunden (SWID-Match) -- espn_s2/SWID prüfen (Account eingeloggt bei fantasy.espn.com? Ist "${person.label}" wirklich Mitglied dieser Liga?).`);
+
+  // Playoff-Stand für die Seite „Meine Teams“ (Runde, Gegner). Klappt er nicht, bleibt der Rest der Liga unberührt.
+  let po = null;
+  try { po = espnPlayoffs(data, myTeam.id, e => mapEspnPlayer(e, cfg, actionStatuses)); }
+  catch (err) { console.warn(`   ⚠️  Playoff-Stand für "${leagueCfg.name}" (${person.label}) übersprungen: ${err.message}`); }
 
   const entries = myTeam.roster?.entries || [];
   // Guillotine-Ligen: Wer ausscheidet, verliert seinen Kader. Das ist ein Ergebnis, kein Fehler.
@@ -292,7 +298,7 @@ async function fetchEspnLeague(person, leagueCfg, cfg, actionStatuses) {
       id: `${person.id}-espn-${leagueCfg.id}`, platform: 'espn', season: leagueCfg.season, owner: person.label,
       leagueName: leagueCfg.name, emoji: leagueCfg.emoji || '🏈', teamName: (myTeam.name || '').trim(),
       record: `${o.wins || 0}-${o.losses || 0}-${o.ties || 0}`, players: [], flaggedCount: 0,
-      out: myTeam.eliminationMatchupPeriod || true, rank: myTeam.rankCalculatedFinal || myTeam.playoffSeed || null,
+      out: myTeam.eliminationMatchupPeriod || true, rank: myTeam.rankCalculatedFinal || myTeam.playoffSeed || null, po,
     };
   }
   const players = entries.map(e => mapEspnPlayer(e, cfg, actionStatuses)).filter(Boolean);
@@ -348,6 +354,7 @@ async function fetchEspnLeague(person, leagueCfg, cfg, actionStatuses) {
     record: `${(ov.wins || 0) + fr.wins}-${(ov.losses || 0) + fr.losses}-${(ov.ties || 0) + fr.ties}`,
     players,
     flaggedCount: players.filter(p => p.flag).length,
+    po,
   };
 }
 
@@ -510,6 +517,27 @@ async function fetchSleeperLeagues(person, playersMap, actionStatuses) {
         .filter(Boolean);
       if (!players.length) throw new Error('Kein Kader für eigenes Team gefunden.');
 
+      // Playoff-Stand (Runde, Gegner, dessen Starter): Turnierbaum erst ab der ersten Playoff-Woche
+      let po = null;
+      const poStart = Number(league.settings && league.settings.playoff_week_start) || 0;
+      if (poStart && currentWeek >= poStart) {
+        try {
+          const bracket = await httpsGetJson(`https://api.sleeper.app/v1/league/${league.league_id}/winners_bracket`, PUBLIC_HEADERS);
+          const names = {}, records = {};
+          rosters.forEach(r => {
+            const u = users.find(x => x.user_id === r.owner_id) || {}, s = r.settings || {};
+            names[r.roster_id] = String((u.metadata && u.metadata.team_name) || u.display_name || `Team ${r.roster_id}`).trim();
+            records[r.roster_id] = `${s.wins || 0}-${s.losses || 0}-${s.ties || 0}`;
+          });
+          po = sleeperPlayoffs(bracket, currentWeek, myRoster.roster_id, names, records, rid => {
+            const r = rosters.find(x => x.roster_id === rid) || {};
+            return (r.starters || []).filter(pid => pid && pid !== '0').map(pid => mapSleeperPlayer(pid, playersMap[pid], true, actionStatuses, statsWeeks, scoreField));
+          });
+          // Leere Startaufstellung (z. B. alte Testkopie einer Liga): läuft im Turnierbaum mit, zählt aber nicht
+          if (po && !(myRoster.starters || []).some(pid => pid && pid !== '0')) po.idle = true;
+        } catch (err) { console.warn(`   ⚠️  Playoff-Stand für "${league.name}" (${person.label}) übersprungen: ${err.message}`); }
+      }
+
       const rs = myRoster.settings || {};
       results.push({
         id: `${person.id}-sleeper-${league.league_id}`,
@@ -521,6 +549,7 @@ async function fetchSleeperLeagues(person, playersMap, actionStatuses) {
         record: `${rs.wins || 0}-${rs.losses || 0}-${rs.ties || 0}`,
         players,
         flaggedCount: players.filter(p => p.flag).length,
+        po,
       });
     } catch (err) {
       // Einzelne Sleeper-Liga uebersprungen -- Fallback passiert in main() ueber die

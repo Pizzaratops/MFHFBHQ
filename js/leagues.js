@@ -390,6 +390,17 @@ const LEAGUES = [
 // ------------------------------------------------------------
 const HUB_TOOLS = [
   {
+    // Eigene Teams aller Ligen auf einen Blick, NFL-Playoffs zuerst (seit 25.12.2026), Ordner meine-teams/, Passwort wie Status Report
+    key: 'meine-teams',
+    name: 'Meine Teams',
+    short: 'NFL-Playoffs und NBA auf einen Blick',
+    emoji: '📋',
+    href: 'meine-teams/',
+    chips: ['Wer spielt heute Nacht?', 'Ich gegen Gegner', 'Mit Passwort'],
+    accent: '#e84a0c',
+    accent2: '#13294b',
+  },
+  {
     // Basketball-Taktikboard für die Vereinskinder (seit 21.11.2026), Ordner ghost-screen/
     key: 'ghost-screen',
     name: 'Ghost Screen',
