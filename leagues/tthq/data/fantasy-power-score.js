@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-24T10:01:45.730Z",
+  "generatedAt": "2026-12-24T10:41:03.619Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 33 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -268,7 +268,7 @@ const FANTASY_POWER_SCORE = {
         "pts": 3,
         "reb": 2,
         "ast": 3,
-        "stl": 4,
+        "stl": 5,
         "blk": 1,
         "tpm": 8,
         "fgPct": 3,
@@ -380,24 +380,24 @@ const FANTASY_POWER_SCORE = {
       "name": "Double Dribble Trouble",
       "owner": "Nils",
       "values": {
-        "pts": 335.9,
-        "reb": 120,
-        "ast": 86.1,
-        "stl": 23.75,
-        "blk": 13.62,
-        "tpm": 38.6,
-        "to": 44.1,
-        "fgPct": 46.5,
+        "pts": 337,
+        "reb": 120.7,
+        "ast": 86.4,
+        "stl": 24.04,
+        "blk": 13.78,
+        "tpm": 38.8,
+        "to": 44.3,
+        "fgPct": 46.4,
         "ftPct": 78.2
       },
       "rank": {
         "pts": 5,
         "reb": 5,
         "ast": 2,
-        "stl": 5,
+        "stl": 4,
         "blk": 6,
         "tpm": 5,
-        "fgPct": 8,
+        "fgPct": 9,
         "ftPct": 8,
         "to": 9
       },
@@ -428,7 +428,7 @@ const FANTASY_POWER_SCORE = {
         "stl": 12,
         "blk": 12,
         "tpm": 12,
-        "fgPct": 9,
+        "fgPct": 8,
         "ftPct": 5,
         "to": 1
       },
