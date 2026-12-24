@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-24T21:56:45.718Z",
+  "updated": "2026-12-24T22:01:08.067Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -57,7 +57,7 @@ const NBA_INJURIES = {
     "Joan Beringer": ["MIN","Out","OUT","2026-12-27","Knee",0,"2026-12-16"],
     "Joel Embiid": ["PHI","Out","OUT","2026-12-29","Ankle",0,"2026-12-20"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
-    "Jordan Clarkson": ["NY","Out","GTD","2026-12-25","Foot",0,"2026-12-16"],
+    "Jordan Clarkson": ["NY","Out","OUT","2026-12-27","Foot",0,"2026-12-16"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-30","Ankle",0,"2026-12-22"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
@@ -78,7 +78,7 @@ const NBA_INJURIES = {
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-25","Quadriceps",0,"2026-12-24"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-27","Lower Leg",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
-    "Miles McBride": ["NY","Out","GTD","2026-12-25","Groin",0,"2026-12-22"],
+    "Miles McBride": ["NY","Out","OUT","2026-12-27","Groin",0,"2026-12-22"],
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-27","Calf",0,"2026-12-18"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-16"],
