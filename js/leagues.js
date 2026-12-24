@@ -313,7 +313,8 @@ const LEAGUES = [
     // Conference West = Fantrax-Liga nq58zcxtmutve46g mit 12 Divisionen à 12 Teams; gespielt
     // wird nur in der Division (Seattle), 9-Cat H2H, Free Agents je Division, keine Trades.
     // Daten: leagues/worldcup/scripts/sync-fantrax.js (worldcup-sync.yml, stündlich) →
-    // leagues/worldcup/data. Tabelle/Spielplan: tools/wc-league.js, Rest = NBA-Tools.
+    // leagues/worldcup/data. Tabelle/Spielplan: tools/wc-league.js, Playoff-Planer: tools/wc-plan.js,
+    // Rest = NBA-Tools.
     key: 'worldcup',
     name: 'Fantrax World Cup',
     short: 'World Cup',
@@ -330,8 +331,8 @@ const LEAGUES = [
     platformLeagueId: 'nq58zcxtmutve46g',
     myTeam: 1, // flyingillini (Beyaz)
     // Best-Available-Board ist ligaunabhängig (gegen die Kader wird erst im Browser gefiltert)
-    files: { teams: 'teams-rosters', 'best-available-board': './leagues/funkytown/data/best-available-board' },
-    pages: ['home', 'wctable', 'wcdraftonly', 'wcschedule', 'livescores', 'teams', 'waiver', 'players', 'projections', 'rolling', 'catweb', 'insights', 'nbateams'],
+    files: { teams: 'teams-rosters', 'best-available-board': './leagues/funkytown/data/best-available-board', 'usm-schedule': './leagues/usm/data/usm-schedule' }, // Spielplan der NBA: täglich vom US-Manager-Sync
+    pages: ['home', 'wctable', 'wcdraftonly', 'wcplan', 'wcschedule', 'livescores', 'teams', 'waiver', 'players', 'projections', 'rolling', 'catweb', 'insights', 'nbateams'],
   },
   {
     // basketball.de US-Manager (Salary-Cap-Spiel, seit 19.10.2026): 15 Spieler

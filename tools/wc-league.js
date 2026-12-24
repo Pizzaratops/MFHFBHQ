@@ -156,7 +156,8 @@
         <th class="num" title="Nur H2H: Vorsprung auf den ersten Nicht-Playoff-Platz (✅) bzw. Rückstand auf den letzten Playoff-Platz">Playoffs</th>
         <th title="Wer die Liga gerade anführt">Spitzenreiter</th></tr></thead>
       <tbody>${sorted.map(row).join('')}</tbody></table></div>
-      <p class="muted small explain">Daten: Fantrax (öffentliche Schnittstelle), viermal täglich aktualisiert. Sortierung ab Werk nach relativem Platz (Platz ÷ Teams); jede Spalte per Klick sortierbar.</p>`;
+      ${Date.now() - new Date(D.updated) > 2 * 864e5 ? `<p class="small" style="margin:.6rem 0">⏸️ Eingefroren auf dem Stand vom ${e(when)}: Fantrax verlangt seit 15.12.2026 für jede Liga einen eigenen API-Key, deshalb ruht der automatische Abruf.</p>` : ''}
+      <p class="muted small explain">Daten: Fantrax. Sortierung ab Werk nach relativem Platz (Platz ÷ Teams); jede Spalte per Klick sortierbar.</p>`;
   }
 
   const D = ['teams', '?rosters-live', '?fantasy-schedule'];

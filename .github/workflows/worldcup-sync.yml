@@ -1,10 +1,10 @@
 name: World Cup Sync (Fantrax, Division Seattle)
 
 # FBI World Cup 2026-27 [WEST] (Fantrax-Liga nq58zcxtmutve46g), Division Seattle.
-# Stündlich: Teams, Kader, Tabelle, Spielplan, Spielerpool → leagues/worldcup/data/
+# Stündlich: Teams, Kader, Moves, Tabelle, Spielplan, Spielerpool → leagues/worldcup/data/
 # (leagues/worldcup/scripts/sync-fantrax.js), danach Wochen-Kategorien je Team
 # (scripts/fantrax-week-stats.js: tägliche Fantrax-Aufstellung × Box Scores aus sports/nba).
-# Keine Secrets nötig (Fantrax öffentlich).
+# Braucht seit 15.12.2026 einen API-Key: Secret FANTRAX_API_KEY_WORLDCUP (gilt nur für diese Liga).
 # Spieler-Stats/Projections kommen aus den sportweiten NBA-Daten (sports/nba).
 
 on:

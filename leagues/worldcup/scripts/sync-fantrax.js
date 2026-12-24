@@ -8,7 +8,7 @@
 //  Der Hub zeigt deshalb die Division Seattle als „Liga“, plus den Rang in der
 //  ganzen Conference (144 Teams).
 //
-//  Holt über Fantrax' öffentliche fxea-API (kein Login):
+//  Holt über Fantrax' fxea-API (Key nötig, siehe unten):
 //    getLeagueInfo   → Teams + Division, Spielplan, Kader-Regeln, Spielerpool je Division
 //    getTeamRosters  → Kader je Team (ACTIVE / RESERVE / INJURED_RESERVE)
 //    getStandings    → Bilanz (Kategorien W-L-T) + Rang in der Conference
@@ -18,6 +18,7 @@
 //    rosters-live.js      ROSTERS_LIVE, TEAM_RECORDS_LIVE, ROSTER_SETTINGS, FANTRAX_SYNC
 //    fantasy-schedule.js  WC_SCHEDULE (Perioden mit den Division-Matchups)
 //    player-pool.js       WC_PLAYER_POOL (Pool der Division inkl. Free Agents)
+//    moves.js             WC_MOVES (Adds/Drops, aus dem Unterschied zum vorigen Kaderstand)
 //  Nicht fatal: bei einem Fehler bleiben die alten Dateien stehen.
 //
 //  Usage: node leagues/worldcup/scripts/sync-fantrax.js
@@ -33,7 +34,7 @@ const BASE = 'https://www.fantrax.com/fxea/general';
 // Seit 15.12.2026 verlangt Fantrax einen API-Key (Parameter apiKey, siehe fantrax.com/developer).
 // Key kommt aus dem GitHub-Secret FANTRAX_API_KEY, steht nie im Code und nie in Fehlermeldungen.
 const FANTRAX_API_KEY = process.env.FANTRAX_API_KEY || '';
-if (!FANTRAX_API_KEY) { console.log('FANTRAX_API_KEY fehlt (GitHub-Secret) – Fantrax-Abruf übersprungen, alter Stand bleibt.'); process.exit(0); }
+if (!FANTRAX_API_KEY && require.main === module) { console.log('FANTRAX_API_KEY fehlt (GitHub-Secret) – Fantrax-Abruf übersprungen, alter Stand bleibt.'); process.exit(0); }
 const withKey = u => u + (u.includes('?') ? '&' : '?') + 'apiKey=' + encodeURIComponent(FANTRAX_API_KEY);
 const FX_UA = 'mfhfb-hq-bot (privater Liga-Hub, github.com/Pizzaratops/MFHFBHQ)';
 const OUT = path.join(__dirname, '..', 'data');
@@ -65,10 +66,15 @@ async function getJson(url) {
 }
 const flipName = n => { const s = String(n || ''); const i = s.indexOf(', '); return i > 0 ? `${s.slice(i + 2)} ${s.slice(0, i)}` : s; };
 const ymd = s => String(s || '').slice(0, 10);
+// const NAME = <JSON>; aus einer vorhandenen Datei lesen (null, wenn es sie noch nicht gibt)
+const readConst = (file, name) => { try { return new Function(fs.readFileSync(path.join(OUT, file), 'utf8') + `\nreturn typeof ${name} === 'undefined' ? null : ${name};`)(); } catch (e) { return null; } };
 const write = (file, header, body) => {
   fs.writeFileSync(path.join(OUT, file), `// ============================================================\n${header.map(l => `//  ${l}`).join('\n')}\n// ============================================================\n\n${body}`, 'utf8');
   console.log(`  ✓ ${file}`);
 };
+
+const MOVES_HEAD = ['WC_MOVES — Adds und Drops der Division, AUTO-GENERIERT (sync-fantrax.js) aus dem Vergleich zweier Kaderstände.', 'Zeile: [bemerkt am (UTC), Team-ID, Adds, Drops]. Vom 08.11. bis 24.12.2026 aus der Git-Historie nachgetragen.'];
+const movesBody = m => `const WC_MOVES = [\n${m.map(r => JSON.stringify(r)).join(',\n')}\n];\n`;
 
 async function main() {
   console.log(`Fantrax-Liga ${LEAGUE_ID}, Division ${DIVISION} ...`);
@@ -129,8 +135,22 @@ async function main() {
   });
 
   // ---------- Spielerpool der Division ----------
-  const pool = Object.entries(pinfo).map(([fx, p]) => { const q = player(fx); return [fx, q.name, q.team, q.pos, p.eligiblePos || '', p.status || '']; })
+  // Achtung: Fantrax' Status „T“ heißt „irgendwo in der Conference vergeben“ (12 Divisionen), nicht „in Seattle“.
+  // Am 24.12.2026 standen 60 freie Spieler auf „T“. Vergeben ist hier nur, wer in einem Kader der Division steht.
+  const taken = new Set(Object.values(rosters).flat().map(p => p.fx));
+  const statusOf = (fx, st) => (taken.has(fx) ? 'T' : !st || st === 'T' ? 'FA' : st);
+  const pool = Object.entries(pinfo).map(([fx, p]) => { const q = player(fx); return [fx, q.name, q.team, q.pos, p.eligiblePos || '', statusOf(fx, p.status)]; })
     .sort((a, b) => a[1].localeCompare(b[1]));
+
+  // ---------- Moves: Unterschied zum vorigen Kaderstand (Limit 4 Adds je Woche Mo–So, siehe tools/wc-plan.js) ----------
+  const before = readConst('rosters-live.js', 'ROSTERS_LIVE') || {}, moves = readConst('moves.js', 'WC_MOVES') || [], fresh = [];
+  Object.keys(rosters).forEach(id => {
+    const old = before[id] || [], cur = rosters[id];
+    if (!old.length || !cur.length) return; // erster Lauf oder Lücke in der Antwort: kein Vergleich
+    const o = new Set(old.map(p => p.fx)), c = new Set(cur.map(p => p.fx));
+    const add = cur.filter(p => !o.has(p.fx)).map(p => p.name), drop = old.filter(p => !c.has(p.fx)).map(p => p.name);
+    if (add.length || drop.length) fresh.push([new Date().toISOString(), Number(id), add, drop]);
+  });
 
   const now = new Date().toISOString();
   const season = Number(info.seasonYear) + 1; // Fantrax "2026" = Saison 2026/27
@@ -146,11 +166,16 @@ async function main() {
     `const FANTRAX_SYNC = ${JSON.stringify({ at: now, leagueId: LEAGUE_ID, division: DIVISION, leagueName: info.leagueName, period: rost && rost.period, start: info.startDate, end: info.endDate })};\n`);
   write('fantasy-schedule.js', ['WC_SCHEDULE — Fantasy-Spielplan der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).', `Stand: ${now}`],
     `const WC_SCHEDULE = ${JSON.stringify({ lastRegular: lastReg, playoffTeams: (info.playoffs || {}).numPlayoffTeams || null, periods })};\n`);
-  write('player-pool.js', ['WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).', 'Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = vergeben, FA = frei, W = Waiver)]', `Stand: ${now}`],
+  write('player-pool.js', ['WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).', 'Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]', `Stand: ${now}`],
     `const WC_PLAYER_POOL = [\n${pool.map(r => JSON.stringify(r)).join(',\n')}\n];\n`);
+  if (fresh.length) {
+    write('moves.js', MOVES_HEAD, movesBody(moves.concat(fresh)));
+    fresh.forEach(m => console.log(`  Move Team ${m[1]}: + ${m[2].join(', ') || '–'} / − ${m[3].join(', ') || '–'}`));
+  }
 }
 
-main().catch(err => {
+if (require.main !== module) module.exports = { MOVES_HEAD, movesBody };
+else main().catch(err => {
   console.error('Fantrax-Sync fehlgeschlagen (alte Daten bleiben):', err.message);
   console.log(`::error title=Fantrax World Cup::${err.message}`);
   process.exitCode = 1;

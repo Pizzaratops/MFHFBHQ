@@ -1326,3 +1326,35 @@ tr.cbb-cut td { border-bottom: 2px dashed var(--league-accent); }
 .nba-ptmodal .tr-nba-hcard { margin-bottom: 12px; }
 .tr-nba-grprow.hl { background: color-mix(in srgb, var(--league-accent) 16%, transparent); border-radius: 8px; box-shadow: inset 3px 0 0 var(--league-accent); }
 .tr-nba-prosp { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+/* ---------- Playoff-Planer (World Cup, tools/wc-plan.js) ---------- */
+.wcp-weeks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.wcp-week { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; font-weight: 700; font-size: 13px; line-height: 1.25; white-space: nowrap; }
+.wcp-week.active { border-color: var(--league-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--league-accent) 35%, transparent); }
+.wcp-week small { font-weight: 500; font-size: 11px; color: var(--muted); }
+.wcp-stats .stat-sub { margin-top: 2px; }
+.wcp-cats { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin-bottom: 18px; }
+.wcp-cat { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+.wcp-cat b { font-size: 12px; }
+.wcp-cat span { font-size: 17px; font-weight: 800; }
+.wcp-cat small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.wcp-cat.good { background: color-mix(in srgb, #2e9d63 15%, var(--surface)); }
+.wcp-cat.bad { background: color-mix(in srgb, #d9534f 13%, var(--surface)); }
+.wcp-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 18px; }
+.wcp-day { display: flex; flex-direction: column; align-items: center; padding: 7px 2px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+.wcp-day b { font-size: 19px; line-height: 1.2; }
+.wcp-day small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.wcp-day.open { border-color: var(--league-accent); background: color-mix(in srgb, var(--league-accent) 10%, var(--surface)); }
+.wcp-day.past { opacity: .55; }
+.wcp-seq { margin: 0; padding: 10px 14px 4px 32px; display: grid; gap: 7px; font-size: 14px; }
+.wcp-sum { padding: 4px 14px 10px; margin: 0; }
+.wcp-keep { margin: 0 0 18px; line-height: 1.6; }
+.wcp-d { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 4px; margin-right: 3px; border-radius: 5px; background: color-mix(in srgb, var(--league-accent) 16%, var(--surface)); }
+.wcp-d.full { background: var(--surface2); color: var(--muted); font-weight: 500; }
+@media (max-width: 640px) {
+  .wcp-weeks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wcp-week { padding: 7px 9px; }
+  .wcp-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wcp-days { gap: 4px; }
+  .wcp-day small { font-size: 10px; }
+}
