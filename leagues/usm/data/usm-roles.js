@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-24T17:55:29.143Z",
+ "updated": "2026-12-24T19:29:16.591Z",
  "players": {
   "Jared McCain": [
    {
@@ -222,22 +222,6 @@ const USM_ROLES = {
      "min": 20.4,
      "fpg": 14.6
     }
-   },
-   {
-    "mate": "LeBron James",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-25",
-    "with": {
-     "g": 17,
-     "min": 12.6,
-     "fpg": 6.3
-    },
-    "without": {
-     "g": 5,
-     "min": 21,
-     "fpg": 14.9
-    }
    }
   ],
   "Dominick Barlow": [
@@ -310,24 +294,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Dean Wade": [
-   {
-    "mate": "LeBron James",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-25",
-    "with": {
-     "g": 13,
-     "min": 24.7,
-     "fpg": 9.6
-    },
-    "without": {
-     "g": 5,
-     "min": 29.4,
-     "fpg": 17.5
-    }
-   }
-  ],
   "Sam Hauser": [
    {
     "mate": "Payton Pritchard",
@@ -387,7 +353,7 @@ const USM_ROLES = {
     "mate": "Anthony Edwards",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-28",
+    "ret": "2027-01-18",
     "with": {
      "g": 4,
      "min": 25,
@@ -401,9 +367,9 @@ const USM_ROLES = {
    },
    {
     "mate": "Terrence Shannon Jr.",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-25",
+    "kind": "back",
+    "status": null,
+    "ret": null,
     "with": {
      "g": 17,
      "min": 28.1,
@@ -421,7 +387,7 @@ const USM_ROLES = {
     "mate": "Anthony Edwards",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-28",
+    "ret": "2027-01-18",
     "with": {
      "g": 4,
      "min": 26.3,
@@ -435,9 +401,9 @@ const USM_ROLES = {
    },
    {
     "mate": "Terrence Shannon Jr.",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-25",
+    "kind": "back",
+    "status": null,
+    "ret": null,
     "with": {
      "g": 23,
      "min": 31.7,
@@ -455,7 +421,7 @@ const USM_ROLES = {
     "mate": "Anthony Edwards",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-28",
+    "ret": "2027-01-18",
     "with": {
      "g": 4,
      "min": 8,
@@ -575,9 +541,9 @@ const USM_ROLES = {
    },
    {
     "mate": "Terrence Shannon Jr.",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-25",
+    "kind": "back",
+    "status": null,
+    "ret": null,
     "with": {
      "g": 21,
      "min": 18.9,
