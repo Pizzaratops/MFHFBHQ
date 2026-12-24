@@ -275,7 +275,7 @@ def t_balance(pw, url):
     aus = subprocess.run([sys.executable, '-c', 'import balance;print(balance.messen(400))'], cwd=ROOT / 'tests', capture_output=True, text=True); assert not aus.returncode, aus.stderr[-600:]
     d = json.loads(next(z for z in aus.stdout.split('\n') if z.startswith('JSON'))[5:])
     for k, q in d.items():
-        gut = max(q['mensch'], q['tafel'] if k in ('lou', 'nina', 'rocco', 'vince', 'hank', 'karim', 'zahra') else 0)
+        gut = max(q['mensch'], q['tafel'] if k in ('lou', 'nina', 'rocco', 'vince', 'hank', 'karim', 'zahra', 'ferrum', 'aquila', 'aurelian', 'ultima') else 0)
         if k == 'vince': assert gut < 30, (k, q); continue
         assert 55 <= gut <= 97, (k, q); assert q['zufall'] < gut - 20, (k, q)
 
@@ -466,6 +466,77 @@ def t_ovi_schluepft(pw, url):
         g = offen(pw, url, siegel=8, rg=8, li=1, tr=CHAMPS_DA, party=[mon(i, 45, 85) for i in team], map='lichtung', x=8, y=10); vor = g.js('JSON.stringify(__bm.P.party)'); g.auto(tempo=.05)
         g.js("async()=>{await __bm.K30.schluepfen()}"); L = g.log(); assert L.index('gar kein Ball') < L.index('zu Ovation entwickelt') < L.index('Ovation: Nochmal!'), L[-600:]
         eq(g.js('[__bm.mode,__bm.cur,!!__bm.K30.B.schlupf,JSON.stringify(__bm.P.party)]'), ['map', 'lichtung', False, vor], 'danach'); g.js(LAUF, [8, 11]); eq(g.js('__bm.P.y'), 11, 'läuft weiter'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+# ---------- Aurum (v35) ----------
+SAISON_VOLL = {**PALUS, **ALLES, **dict(siegel=8, rg=8, mr=1, pd=1, se=1, sn=VOLL, fr=['Bruno', 'Hilde', 'Kade'], tr=dict(CHAMPS_DA, ole=1, hank=1, karim=1, beau=1, odette=1))}
+AU_BEREIT = dict(ein=1, seed=3, da=1)
+
+
+def aurum(pw, url, au, party=None, **kw):
+    """Spiel in Aurum öffnen, standardmäßig neben der Liga am Colosseum"""
+    o = kw.pop('ort', None) or spot_next_to(pw, url, 'aurum', 'aoff')
+    return offen(pw, url, **dict(SAISON_VOLL, au=au, party=party or [mon(i, 50, 85) for i in (12, 30, 48, 20, 22, 26)], **o, **kw))
+
+
+def t_aurum_einladung_und_zug(pw, url):
+    """Nach der Saison: Einladung mit Setzplatz, Zug ab Praetempus, Ankunft in Aurum. Wer gut steht, bekommt ein Freilos."""
+    for rec, eins in ((VOLL, False), ({k: [14, 7, 1] for k in VOLL}, True)):
+        g = offen(pw, url, **dict(SAISON_VOLL, sn=rec, party=[mon(i, 48, 85) for i in range(4)], map='town', x=11, y=4, dir='up')); g.auto(); g.page.keyboard.press('Enter'); g.wait('__bm.cur==="aurum"'); g.idle(); d = g.saved(); L = g.log()
+        eq([d['au']['ein'], d['au']['seed'] == 1, d['au']['da'], d['au'].get('r', 0), d['map']], [1, eins, 1, 1 if eins else 0, 'aurum'], f'Setzplatz {d["au"]["seed"]}'); assert 'Einladung zu den Playoffs' in L and 'Unter dem Colosseum liegt das Buch' in L, L[-900:]
+        assert ('Freilos' in L) == eins, 'Freilos'; eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_aurum_ines_nimmt_starter(pw, url):
+    """Niedrige Bindung: Ines nimmt den Starter mit. Ohne ihn kein Anpfiff. Zurück kommt er nur durch Mitspielen."""
+    party = [mon(0, 48, 30)] + [mon(i, 48, 85) for i in (12, 30, 48)]
+    g = offen(pw, url, **dict(SAISON_VOLL, party=party, map='town', x=11, y=4, dir='up')); g.auto(); g.page.keyboard.press('Enter'); g.wait('__bm.cur==="aurum"'); g.idle(); d = g.saved()
+    eq([d['au']['ines'], [m['sid'] for m in d['party']]], [1, [12, 30, 48]], 'weg'); assert 'Injury Report gelesen' in g.log(), g.log()[-600:]
+    g.js("()=>{const e=__bm.MAPS.aurum.ents.find(e=>e.id==='aoff'),P=__bm.P;P.x=e.x;P.y=e.y+1;P.dir='up'}"); g.page.keyboard.press('Enter'); g.idle(); assert 'Ohne Glimmzisch kein Anpfiff' in g.log(), g.log()[-400:]; eq(g.js('__bm.mode'), 'map', 'kein Spiel')
+    g.js("()=>{const e=__bm.MAPS.aurum.ents.find(e=>e.id==='aines'),P=__bm.P;P.x=e.x;P.y=e.y+1;P.dir='up'}"); g.auto(tempo=.001, ms=8); g.js('()=>{window.__wild=' + KENNT + '}')
+    for n in range(8):
+        if g.js('__bm.F.au.ines') == 2: break
+        g.page.keyboard.press('Enter'); g.idle(700)
+    d = g.saved(); eq([d['au']['ines'], sorted(m['sid'] for m in d['party'])], [2, [0, 12, 30, 48]], 'zurück'); assert d['party'][-1]['bind'] >= 72 and 'wollte nur gefragt werden' in g.log(); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_aurum_playoffs(pw, url):
+    """Wild Card bis Conference mit Varga und Aurelians Wahrheit. Eine Niederlage wird wiederholt, zählt aber nicht."""
+    g = aurum(pw, url, AU_BEREIT); g.auto(tempo=.001, ms=8)
+    for n in range(12):
+        if g.js('__bm.F.au.r||0') >= 3: break
+        g.js("()=>{const e=__bm.MAPS.aurum.ents.find(e=>e.id==='aoff'),P=__bm.P;P.x=e.x;P.y=e.y+1;P.dir='up';__bm.P.party.forEach(m=>m.hp=null)}"); g.page.keyboard.press('Enter'); g.idle(800)
+    d = g.saved(); L = g.log(); eq([d['au']['r'], d['au']['varga'], d['au']['aur']], [3, 1, 1], 'bis zur Ultima')
+    for t in ('Wild Card im Colosseum Ultima', 'Trommeln', 'gewässert', 'Heute zahle ich meinen', 'Jede Zeile darin hält einen Krieg auf', 'Ich trage es ein. Wie immer'): assert t in L, t
+    eq(g.js("__bm.MAPS.aurum.ents.find(e=>e.id==='avarga').visible"), True, 'Varga bleibt'); eq(g.errors, [], 'Fehler'); g.close()
+    g = aurum(pw, url, AU_BEREIT, party=[dict(mon(12, 5, 85), hp=1)] + [dict(mon(i, 5, 85), hp=1) for i in (30, 48)]); g.auto(); g.js("()=>{__bm.P.party.forEach(m=>m.hp=null)}"); g.page.keyboard.press('Enter'); g.idle(800); d = g.saved()
+    eq([d['au'].get('r', 0), d['rec']], [0, [10, 2]], 'Niederlage zählt nicht'); assert 'Unregelmäßigkeiten' in g.log(); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def ultima_bis_ende(pw, url, ende):
+    g = aurum(pw, url, dict(AU_BEREIT, r=3, varga=1, aur=1)); g.auto(tempo=.001, ms=8); g.js(f"()=>{{window.__ende='{ende}'}}")
+    for n in range(6):
+        if g.js('__bm.F.au.ende||""'): break
+        g.js("()=>{const e=__bm.MAPS.aurum.ents.find(e=>e.id==='aoff'),P=__bm.P;if(__bm.cur!=='aurum')return;P.x=e.x;P.y=e.y+1;P.dir='up';__bm.P.party.forEach(m=>m.hp=null)}"); g.page.keyboard.press('Enter'); g.idle(1500)
+    g.idle(1500); return g
+
+
+def t_aurum_ultima_frei(pw, url):
+    """Playbook weglegen: kleines Spiel im Colosseum, die Seite bleibt leer, Ovi schlüpft, Aurelian gibt das Buch ab. Danach Solaris."""
+    g = ultima_bis_ende(pw, url, 'frei'); d = g.saved(); L = g.log(); ov = g.js("__bm.STARTERS.findIndex(s=>s.name==='Ovation')")
+    eq([d['au']['ende'], d['au']['ov'], d['au']['gw'], d['au'].get('weg'), d['map']], ['frei', 1, 1, 1, 'gewoelbe'], 'Ende')
+    assert ov in [m['sid'] for m in d['party'] + d['box']], 'Ovation fehlt'
+    for t in ('Du legst das Playbook ins Gras', 'Wer denn sonst', 'Wer hat gewonnen?', 'gar kein Ball', 'Ovation: Nochmal!', 'in Kinderschrift', 'Man darf auch einfach so spielen', 'Ergebnis: keins.', 'Danke fürs Spielen'): assert t in L, t
+    assert 'Sekunden! Test führt' in L or 'Aurelian steigt von der Ehrentribüne' in L, 'kein Finalmoment'
+    g.js("()=>{const P=__bm.P;P.x=8;P.y=9;P.px=128;P.py=144;P.dir='down'}"); g.page.keyboard.down('ArrowDown'); g.page.wait_for_timeout(300); g.page.keyboard.up('ArrowDown'); g.wait('__bm.cur==="aurum"'); g.idle(); eq(g.js("__bm.MAPS.aurum.ents.find(e=>e.id==='leg_solaris').visible"), True, 'Solaris da'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_aurum_ultima_knie(pw, url):
+    """Abknien: Meister, die Zeile steht im Buch, Ovi bleibt kalt. Später kann man die Zeile streichen, dann schlüpft er doch."""
+    g = ultima_bis_ende(pw, url, 'knie'); d = g.saved(); L = g.log()
+    eq([d['au']['ende'], d['au'].get('ov'), d['au']['gw'], d['map']], ['knie', None, 1, 'gewoelbe'], 'Ende'); assert 'Willkommen im Buch' in L and 'Mir ist kalt' in L and 'Ergebnis: ' in L, L[-900:]
+    g.js("()=>{const P=__bm.P;P.x=7;P.y=3;P.dir='right'}"); g.page.keyboard.press('Enter'); g.idle(1500); d = g.saved(); L = g.log()
+    eq([d['au']['strich'], d['au']['ov'], d['au']['weg']], [1, 1, 1], 'gestrichen'); assert 'Mir wird warm' in L and 'Ergebnis: keins.' in L, L[-600:]; eq(g.errors, [], 'Fehler'); g.close()
 
 
 def main():

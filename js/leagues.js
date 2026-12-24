@@ -433,7 +433,7 @@ const HUB_TOOLS = [
     accent2: '#24326e',
   },
   {
-    // Ball-Mon 2.0: neues Kampfsystem, Football wächst mit jeder Stadt, Prolog bis Palus (seit 23.12.2026), Ordner ballmon2/, eigener Spielstand
+    // Ball-Mon 2.0: neues Kampfsystem, Football wächst mit jeder Stadt, Prolog bis zum Finale in Aurum (seit 24.12.2026), Ordner ballmon2/, eigener Spielstand
     key: 'ballmon2',
     name: 'Ball-Mon 2.0',
     short: 'Football wächst mit jeder Stadt',

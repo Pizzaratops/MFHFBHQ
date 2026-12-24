@@ -175,6 +175,16 @@ def varga_karte():
             for x in xs: p[c * 16 + x, r * 32 + (22 if c == 1 else 23)] = h('d8dae4')
     return im
 ab('varga', None, varga_karte())
+
+# ---------------------------------------------------------------- Aurum (v35): Aurelian und die Direktoren der Konsortien
+def aurelian_kampf():
+    """Der Commissarius: der alte Herr aus dem Geschäftspaar, allein, im purpurnen Anzug mit goldener Krawatte"""
+    q = rechts(kampf('business_pair')); im = Image.new('RGBA', (64, 64), (0, 0, 0, 0)); im.paste(q.crop((0, 0, 34, 64)), (10, 0))
+    return um(im, {'504848': '4a2a6a', '707070': '6a3e94', '606060': '5a3480', '282828': '2a1440', '482050': 'f2c83a'})
+def aurelian_karte(): return um(karte('ceo'), {'a4a4f1': '8a5ab8', '7171c9': '6a3e94', '36365f': '3a1e58', '37375f': '3a1e58', '7d93db': 'f2c83a'})
+ab('aurelian', aurelian_kampf(), aurelian_karte())
+ab('ferrum', um(rechts(kampf('enforcer_boss')), {'468a80': 'c8602a', '2f8188': 'a84818', '95d4e3': 'f0b070', '5298c1': 'd07838'}), karte('knight'))
+ab('aquila', um(rechts(kampf('spyder_boss')), {'88c898': '00c7a9', '386050': '0d746b'}), karte('spyderboss_lapi'))
 if __name__ == '__main__':
     from PIL import ImageDraw, ImageFont
     f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 12); n = len(FERTIG); c = 10; zz = 3; W = Image.new('RGB', (c * 190, ((n + c - 1) // c) * 214), '#7cc47c'); d = ImageDraw.Draw(W)

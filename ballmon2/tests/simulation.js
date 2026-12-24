@@ -14,8 +14,8 @@ function mon(name,lvl,entw){let s=S.find(q=>q.name===name);if(!s)throw name;if(e
   return{name:s.name,typ:s.type,lvl,st:s.st,rang:X.rangNachLevel(lvl),spez,hp,max:hp,bind:70,kicker:s.pos==='Kicker'}}
 /* wie im Spiel: der vordere hat alle Spezialzüge, die anderen nur ihren stärksten */
 const paar=M=>M.map((m,i)=>i?Object.assign({},m,{spez:[Object.assign({},m.spez.find(x=>x.sig)||m.spez[0],{zweit:0})]}):m);
-const STUFE={mia:0,udo:0,hilde:1,moench:2,sora:2,aufseher:2,jana:3,pit:3,marlo:3,ole:4,rita:4,bruno:4,mats:5,liv:5,mags:5,lou:6,nina:6,rocco:6,vince:6,guard1:4,guard2:4,guard3:4,thorne:4,hank:7,karim:7,zahra:7,beau:4,odette:4,doc:5};
-const LV={hilde:8,moench:10,sora:12,aufseher:13,jana:14,pit:15,marlo:17,ole:18,rita:18,bruno:20,mats:22,liv:22,mags:24,lou:26,nina:26,rocco:27,vince:28,guard1:29,guard2:29,guard3:30,thorne:31,hank:32,karim:32,zahra:34,beau:40,odette:40,doc:42};
+const STUFE={mia:0,udo:0,hilde:1,moench:2,sora:2,aufseher:2,jana:3,pit:3,marlo:3,ole:4,rita:4,bruno:4,mats:5,liv:5,mags:5,lou:6,nina:6,rocco:6,vince:6,guard1:4,guard2:4,guard3:4,thorne:4,hank:7,karim:7,zahra:7,beau:4,odette:4,doc:5,ferrum:7,aquila:7,aurelian:7,ultima:7};
+const LV={hilde:8,moench:10,sora:12,aufseher:13,jana:14,pit:15,marlo:17,ole:18,rita:18,bruno:20,mats:22,liv:22,mags:24,lou:26,nina:26,rocco:27,vince:28,guard1:29,guard2:29,guard3:30,thorne:31,hank:32,karim:32,zahra:34,beau:40,odette:40,doc:42,ferrum:45,aquila:46,aurelian:47,ultima:48};
 const TEAMS=[['Glimmzisch','Spähling','Kieselkopf','Hoppkick','Möwling','Schotterkatz'],['Haftling','Schotterkatz','Igelball','Flossling','Spähling','Kieselkopf'],['Krokolino','Hoppkick','Pusteball','Tintling','Schraubling','Spähling']];
 const plus=+process.env.PLUS||0;
 const KL=Object.fromEntries(Object.entries(T).map(([k,t])=>[k,t.kl||0]));
@@ -61,7 +61,7 @@ function spiel(id,art){
   return{sieg:aus==='gewonnen'||!aus&&dm>df,zahl,td,an,pm:G.pkt.me,pf:G.pkt.foe,hp:X.puste(G.me),aus,leer}}
 {
   const N=+process.argv[3]||1000,F=process.argv[4]&&process.argv[4]!=='-'?process.argv[4]:'',ST=process.argv[5]==='stimmen';const Q=['zufall','mensch','sicher','tafel'];
-  const ZIEL={hilde:.76,moench:.85,sora:.72,aufseher:.8,jana:.86,pit:.86,marlo:.72,ole:.86,rita:.86,bruno:.71,mats:.86,liv:.86,mags:.7,lou:.9,nina:.9,rocco:.88,vince:.82,guard1:.84,guard2:.84,guard3:.8,thorne:.68,hank:.89,karim:.89,zahra:.79,beau:.86,odette:.86,doc:.6};
+  const ZIEL={hilde:.76,moench:.85,sora:.72,aufseher:.8,jana:.86,pit:.86,marlo:.72,ole:.86,rita:.86,bruno:.71,mats:.86,liv:.86,mags:.7,lou:.9,nina:.9,rocco:.88,vince:.82,guard1:.84,guard2:.84,guard3:.8,thorne:.68,hank:.89,karim:.89,zahra:.79,beau:.86,odette:.86,doc:.6,ferrum:.8,aquila:.76,aurelian:.72,ultima:.7};
   if(ST){T.vince.gim='flutlicht';for(const id in ZIEL){if(F&&!id.match(F))continue;let a=-2,b=6;for(let i=0;i<9;i++){const m=(a+b)/2;KL[id]=m;let s=0;for(let j=0;j<N;j++)s+=spiel(id,STUFE[id]>=6?'tafel':'mensch').sieg;if(s/N>ZIEL[id])a=m;else b=m}console.log(id,Math.round((a+b)/2*10)/10)}process.exit()}
   const aus={};console.log('Trainer     Lv  '+Q.map(q=>q.padStart(8)).join('')+'   Züge  TD-Quote du/er  Punkte     Puste  erschöpft(du/er)');
   for(const id of Object.keys(LV)){if(F&&!id.match(F))continue;let z='',d=null;for(const q of Q){const A=Array.from({length:N},()=>spiel(id,q)),s=A.filter(a=>a.sieg).length/N*100;z+=(s.toFixed(0)+'%').padStart(8);if(q==='mensch')d=A;(aus[id]=aus[id]||{})[q]=s}
