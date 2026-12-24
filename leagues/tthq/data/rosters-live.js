@@ -3,7 +3,7 @@
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-espn-rosters.js über die
 //  "Daily 9cat Live Scores" GitHub Action. Nicht von Hand editieren.
-//  Zuletzt synchronisiert: 2026-12-24T15:05:22.735Z
+//  Zuletzt synchronisiert: 2026-12-24T15:38:17.119Z
 //
 //  Wird von js/admin.js beim Seitenstart als Basis für ROSTERS geladen
 //  (ersetzt die statischen Rosters aus data/teams-rosters.js), bevor
@@ -34,7 +34,7 @@ const ROSTERS_LIVE = {
 // ist, statt dass ein seit Tagen hängender Sync unbemerkt bleibt, weil
 // alles "grün" aussieht.
 const ROSTERS_LIVE_META = {
-  aktualisiert: "2026-12-24T15:05:22.735Z",
+  aktualisiert: "2026-12-24T15:38:17.119Z",
 };
 
 // Draft dieser Saison laut ESPN: Termin, Keeper Lock, gelaufen ja/nein, Reihenfolge der Slots
