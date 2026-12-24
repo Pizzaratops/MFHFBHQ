@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-24T22:39:16.978Z",
+  "generatedAt": "2026-12-24T23:52:09.861Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -206,7 +206,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": 10.3
         }
       ],
-      "flaggedCount": 1
+      "flaggedCount": 1,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "beyaz-espn-320102468",
@@ -417,7 +421,15 @@ const STATUS_REPORT_DATA = {
           "projPoints": 10.7
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "Dreschvitz Beerdrinkers",
+        "oppRecord": "24-4-0"
+      }
     },
     {
       "id": "beyaz-espn-783491558",
@@ -562,7 +574,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 1
+      "flaggedCount": 1,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "beyaz-espn-1340233816",
@@ -685,7 +701,13 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "guillotine",
+        "alive": 3,
+        "of": 18
+      }
     },
     {
       "id": "beyaz-sleeper-1312794408151687168",
@@ -940,7 +962,19 @@ const STATUS_REPORT_DATA = {
           "projPoints": 6.1
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "American Wildfire Grizz",
+        "oppRecord": "26-2-0",
+        "oppStarters": [],
+        "rid": 2,
+        "orid": 3,
+        "idle": true
+      }
     },
     {
       "id": "beyaz-sleeper-1312799736218017792",
@@ -1195,18 +1229,96 @@ const STATUS_REPORT_DATA = {
           "projPoints": 17
         },
         {
-          "name": "Denver Broncos",
+          "name": "Houston Texans",
           "pos": "DEF",
-          "nfl": "DEN",
+          "nfl": "HOU",
           "isStarter": true,
           "status": null,
           "flag": false,
-          "lastGamePoints": 6,
-          "last3AvgPoints": 5,
-          "projPoints": 6.1
+          "lastGamePoints": 5,
+          "last3AvgPoints": 5.3,
+          "projPoints": 8.5
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "Husum Husos",
+        "oppRecord": "25-3-0",
+        "oppStarters": [
+          [
+            "Brock Purdy",
+            "QB",
+            "SF",
+            null
+          ],
+          [
+            "Ashton Jeanty",
+            "RB",
+            "LV",
+            null
+          ],
+          [
+            "Jaylen Warren",
+            "RB",
+            "PIT",
+            null
+          ],
+          [
+            "Parker Washington",
+            "WR",
+            "JAX",
+            null
+          ],
+          [
+            "Garrett Wilson",
+            "WR",
+            "NYJ",
+            null
+          ],
+          [
+            "Stefon Diggs",
+            "WR",
+            "WAS",
+            "Q"
+          ],
+          [
+            "AJ Barner",
+            "TE",
+            "SEA",
+            null
+          ],
+          [
+            "Tyler Allgeier",
+            "RB",
+            "ARI",
+            null
+          ],
+          [
+            "Chuba Hubbard",
+            "RB",
+            "CAR",
+            null
+          ],
+          [
+            "Trey Smack",
+            "K",
+            "GB",
+            null
+          ],
+          [
+            "Tampa Bay Buccaneers",
+            "DEF",
+            "TB",
+            null
+          ]
+        ],
+        "rid": 1,
+        "orid": 9
+      }
     },
     {
       "id": "beyaz-sleeper-1312748395584036864",
@@ -1293,7 +1405,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 7,
-          "projPoints": 9.1
+          "projPoints": 11
         },
         {
           "name": "Tory Horton",
@@ -1472,7 +1584,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": 7
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "beyaz-sleeper-1318211269970399232",
@@ -1801,10 +1917,14 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
-          "projPoints": 1.9
+          "projPoints": 2
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "beyaz-sleeper-1427770891743268864",
@@ -1946,7 +2066,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.7,
           "last3AvgPoints": 9.5,
-          "projPoints": 12.2
+          "projPoints": 12.7
         },
         {
           "name": "Garrett Wilson",
@@ -2004,7 +2124,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": 6.6
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "beyaz-sleeper-1401860041555881984",
@@ -2025,7 +2149,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.4,
           "last3AvgPoints": 9.5,
-          "projPoints": 4.3
+          "projPoints": 4.5
         },
         {
           "name": "Emanuel Wilson",
@@ -2058,7 +2182,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.8,
           "last3AvgPoints": 9,
-          "projPoints": 4.9
+          "projPoints": 5.1
         },
         {
           "name": "Jalen Coker",
@@ -2182,7 +2306,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": 14
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "beyaz-sleeper-1312955101303824384",
@@ -2382,7 +2510,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "beyaz-sleeper-1402417765519781888",
@@ -2461,7 +2593,31 @@ const STATUS_REPORT_DATA = {
           "projPoints": 8.7
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "TeamBeermode",
+        "oppRecord": "14-9-5",
+        "oppStarters": [
+          [
+            "Brandon Aubrey",
+            "K",
+            "DAL",
+            null
+          ],
+          [
+            "Philadelphia Eagles",
+            "DEF",
+            "PHI",
+            null
+          ]
+        ],
+        "rid": 1,
+        "orid": 5
+      }
     },
     {
       "id": "beyaz-sleeper-1402001617124884480",
@@ -2694,7 +2850,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": 8.7
         }
       ],
-      "flaggedCount": 1
+      "flaggedCount": 1,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "felix-espn-91260355",
@@ -2894,7 +3054,71 @@ const STATUS_REPORT_DATA = {
           "projPoints": 11.6
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "Running Bisons",
+        "oppRecord": "8-4-0",
+        "oppStarters": [
+          [
+            "Jonathan Taylor",
+            "RB",
+            "IND",
+            null
+          ],
+          [
+            "DJ Moore",
+            "WR",
+            "BUF",
+            null
+          ],
+          [
+            "Jaylen Warren",
+            "RB",
+            "PIT",
+            null
+          ],
+          [
+            "Sam LaPorta",
+            "TE",
+            "DET",
+            null
+          ],
+          [
+            "Christian McCaffrey",
+            "RB",
+            "SF",
+            null
+          ],
+          [
+            "Joe Burrow",
+            "QB",
+            "CIN",
+            null
+          ],
+          [
+            "Jaylen Waddle",
+            "WR",
+            "DEN",
+            null
+          ],
+          [
+            "Evan McPherson",
+            "K",
+            "CIN",
+            null
+          ],
+          [
+            "Commanders D/ST",
+            "DST",
+            "WSH",
+            null
+          ]
+        ]
+      }
     },
     {
       "id": "felix-espn-320102468",
@@ -3116,7 +3340,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": 16
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "felix-espn-783491558",
@@ -3261,7 +3489,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "felix-espn-1340233816",
@@ -3275,7 +3507,13 @@ const STATUS_REPORT_DATA = {
       "players": [],
       "flaggedCount": 0,
       "out": 14,
-      "rank": 5
+      "rank": 5,
+      "po": {
+        "week": 16,
+        "state": "raus",
+        "alive": 3,
+        "of": 18
+      }
     },
     {
       "id": "felix-espn-519920608",
@@ -3475,7 +3713,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": 17.9
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "felix-sleeper-1312799736218017792",
@@ -3741,7 +3983,11 @@ const STATUS_REPORT_DATA = {
           "projPoints": 6.1
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "raus"
+      }
     },
     {
       "id": "felix-sleeper-1427770891743268864",
@@ -3941,7 +4187,67 @@ const STATUS_REPORT_DATA = {
           "projPoints": 8.7
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "Fred Bulls",
+        "oppRecord": "2-2-0",
+        "oppStarters": [
+          [
+            "Jayden Daniels",
+            "QB",
+            "WAS",
+            null
+          ],
+          [
+            "Saquon Barkley",
+            "RB",
+            "PHI",
+            "IR"
+          ],
+          [
+            "Kenneth Walker III",
+            "RB",
+            "KC",
+            null
+          ],
+          [
+            "Ja'Marr Chase",
+            "WR",
+            "CIN",
+            null
+          ],
+          [
+            "Travis Kelce",
+            "TE",
+            "KC",
+            null
+          ],
+          [
+            "Juwan Johnson",
+            "TE",
+            "NO",
+            null
+          ],
+          [
+            "Ka'imi Fairbairn",
+            "K",
+            "HOU",
+            null
+          ],
+          [
+            "Jacksonville Jaguars",
+            "DEF",
+            "JAX",
+            null
+          ]
+        ],
+        "rid": 9,
+        "orid": 3
+      }
     },
     {
       "id": "felix-sleeper-1402417765519781888",
@@ -4020,7 +4326,31 @@ const STATUS_REPORT_DATA = {
           "projPoints": 5
         }
       ],
-      "flaggedCount": 0
+      "flaggedCount": 0,
+      "po": {
+        "week": 16,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "Milchreis",
+        "oppRecord": "15-8-5",
+        "oppStarters": [
+          [
+            "Cameron Dicker",
+            "K",
+            "LAC",
+            null
+          ],
+          [
+            "Minnesota Vikings",
+            "DEF",
+            "MIN",
+            null
+          ]
+        ],
+        "rid": 5,
+        "orid": 1
+      }
     },
     {
       "id": "felix-sleeper-1402001617124884480",
@@ -4253,7 +4583,109 @@ const STATUS_REPORT_DATA = {
           "projPoints": 3.5
         }
       ],
-      "flaggedCount": 2
+      "flaggedCount": 2,
+      "po": {
+        "week": 16,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "m0un",
+        "oppRecord": "21-7-0",
+        "oppStarters": [
+          [
+            "Joe Burrow",
+            "QB",
+            "CIN",
+            "Q"
+          ],
+          [
+            "Bo Nix",
+            "QB",
+            "DEN",
+            null
+          ],
+          [
+            "Omarion Hampton",
+            "RB",
+            "LAC",
+            null
+          ],
+          [
+            "Javonte Williams",
+            "RB",
+            "DAL",
+            null
+          ],
+          [
+            "Chuba Hubbard",
+            "RB",
+            "CAR",
+            null
+          ],
+          [
+            "Jaxon Smith-Njigba",
+            "WR",
+            "SEA",
+            null
+          ],
+          [
+            "Mike Evans",
+            "WR",
+            "SF",
+            "Q"
+          ],
+          [
+            "Brian Thomas Jr.",
+            "WR",
+            "JAX",
+            null
+          ],
+          [
+            "George Kittle",
+            "TE",
+            "SF",
+            null
+          ],
+          [
+            "Jake Ferguson",
+            "TE",
+            "DAL",
+            "IR"
+          ],
+          [
+            "Woody Marks",
+            "RB",
+            "HOU",
+            null
+          ],
+          [
+            "Stefon Diggs",
+            "WR",
+            "WAS",
+            "Q"
+          ],
+          [
+            "Chris Rodriguez Jr.",
+            "RB",
+            "JAX",
+            "Q"
+          ],
+          [
+            "Deebo Samuel Sr.",
+            "WR",
+            "SF",
+            "Q"
+          ],
+          [
+            "Colby Parkinson",
+            "TE",
+            "LAR",
+            null
+          ]
+        ],
+        "rid": 3,
+        "orid": 11
+      }
     }
   ]
 };
