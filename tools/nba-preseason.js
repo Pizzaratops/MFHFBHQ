@@ -56,13 +56,13 @@
 
   function filtered(ctx, st) {
     const T = ctx.data.PRESEASON_SCORE, status = statusOf(ctx);
-    const q = String(st.q || '').toLowerCase().trim();
+    const hit = N().search(st.q);
     let list = (T.players || []).map(p => ({ p, s: status(p) })).filter(({ p, s }) => {
       if (st.ranked && !p.ranked) return false;
       if (st.badges && !(p.badges || []).length) return false;
       if (st.team && team(p) !== st.team) return false;
       if (st.pos && p.pos !== st.pos) return false;
-      if (q && !String(p.name || '').toLowerCase().includes(q)) return false;
+      if (!hit(p.name)) return false;
       if (st.waiver && !(s.kind === 'fa' && (p.role === 'up' || hasUp(p)))) return false;
       if (st.status === 'mine' && s.kind !== 'mine') return false;
       if (st.status === 'fa' && s.kind !== 'fa') return false;

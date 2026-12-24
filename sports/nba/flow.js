@@ -25,7 +25,7 @@
     'd-rollen': { stage: 'data', icon: '🔬', title: 'Rollen & Profiteure', from: ['q-pbp'], files: ['pbp-insights'], jobs: NBA, checks: ['nba-pbp'], every: 'einmal am Tag', text: 'Wer bekommt mehr Minuten, wer profitiert von einem Ausfall, wie schnell spielt ein Team?' },
     'd-teams': { stage: 'data', icon: '🏟️', title: 'NBA-Teams', from: ['q-spiele'], files: ['nba-power-rankings', 'nba-power-score'], jobs: NBA, checks: ['nba-teams'], plan: [{ bh: [9, 21] }], every: '9 und 21 Uhr', text: 'Bilanz, Offensive und Defensive Rating aller 30 Teams je Matchup-Woche.' },
     // Berechnung
-    'r-live': { stage: 'calc', icon: '📈', title: 'Live Projections', from: ['d-proj', 'd-saison', 'd-rollen'], files: ['live-projections'], jobs: NBA, checks: ['nba-live'], every: h1, text: 'Projektion plus echte Spiele. Bei Minuten und Punkten zählt die Saison schnell, bei Steals und Blocks erst nach vielen Spielen. So wird aus einem heißen Abend kein neuer Star.' },
+    'r-live': { stage: 'calc', icon: '📈', title: 'Live Projections', from: ['d-proj', 'd-saison', 'd-rollen'], files: ['live-projections'], jobs: NBA, checks: ['nba-live', 'nba-namen'], every: h1, text: 'Projektion plus echte Spiele. Bei Minuten und Punkten zählt die Saison schnell, bei Steals und Blocks erst nach vielen Spielen. So wird aus einem heißen Abend kein neuer Star.' },
     'r-planer': { stage: 'calc', icon: '⚔️', title: 'Matchup-Prognose', from: ['d-kader', 'r-live', 'd-vorher'], text: 'Erwartete Spiele mal Stats je Spieler, dazu die übliche Streuung: Daraus wird für jede Kategorie eine Siegchance. Den Spielplan holt der Browser frisch von ESPN.' },
     'r-rumble': { stage: 'calc', icon: '👊', title: 'Royal Rumble', from: ['d-wochen'], text: 'Jedes Team gegen jedes andere in derselben Woche, alle neun Kategorien. Zeigt, wer wirklich stark war und wer nur Glück mit dem Gegner hatte.' },
     'r-rolling': { stage: 'calc', icon: '📉', title: 'Rolling Rankings', from: ['d-saison'], files: SN.archive().filter(y => y > 2025).map(y => 'rolling-rankings-' + SN.tag(y)), jobs: NBA, every: h1, text: 'Der Rang jedes Spielers Woche für Woche und Monat für Monat.' },
@@ -36,6 +36,7 @@
     waechter: ['🛎️ Wächter', 'Prüft rund stündlich, ob alle Läufe und Daten aktuell sind, und startet Hängengebliebenes neu. Nur wenn das nicht hilft, bekommt der Commish eine Mail mit Anleitung.'],
     ohne: ['🤖 Und ohne Claude?', 'Dann läuft alles weiter, nur die Projektionen von Basketball Monster und Hashtag bleiben stehen. Die Live Projections rechnen trotzdem jede Stunde neue Spiele ein.'],
     saison: text => ['🔁 Neue Saison', `Nach dem Finale sichert der Abruf den Endstand mit allen Kadern. ${text} Tabelle und Wochen der alten Saison bleiben stehen, bis in der neuen gespielt ist.`],
+    namen: ['🪪 Ein Spieler, viele Schreibweisen', 'Dončić oder Doncic, mit oder ohne Jr., Alex oder Alexandre: Jede Quelle schreibt anders. Der Hub erkennt sie als dieselbe Person und sucht jede Stunde nach neuen Varianten. Unklare Fälle meldet er hier.'],
     wo: ['☁️ Wo läuft das?', 'Auf GitHub, nach festem Zeitplan. Es braucht dafür keinen Rechner.'],
   };
   const NEXT_PROJ = [SUN_PROJ, 'Projektionen (holt Claude)'], NEXT_TEAMS = [[{ bh: [9, 21] }], 'NBA-Teams'];
@@ -84,7 +85,7 @@
         [null, 'Dynasty-Ränge werden neu gemischt', 'tthq-dynasty'],
         ['nba-prospect-board', 'Konsens-Board'],
       ],
-      notes: [NOTES.waechter, NOTES.saison('Ist die Liga bei ESPN für die nächste Saison verlängert, stellt sich alles von selbst um: Kader, Picks, Keeper und Draft-Termin. Die Reihenfolge nach der Lottery trägt der Commish bei ESPN ein.'), NOTES.ohne, NOTES.wo],
+      notes: [NOTES.waechter, NOTES.saison('Ist die Liga bei ESPN für die nächste Saison verlängert, stellt sich alles von selbst um: Kader, Picks, Keeper und Draft-Termin. Die Reihenfolge nach der Lottery trägt der Commish bei ESPN ein.'), NOTES.ohne, NOTES.namen, NOTES.wo],
     };
   }
 
@@ -110,7 +111,7 @@
       uses: { home: ['r-rumble'], planner: ['r-planer', 'd-rollen'] },
       main: { 'd-kader': ['teams', 'waiver'] },
       next: [['funkytown-sync', 'Kader, Ergebnisse, Box Scores, Live Projections'], NEXT_TEAMS, NEXT_PROJ],
-      notes: [NOTES.waechter, NOTES.saison('Ab August stellt sich alles um, sobald die Liga bei ESPN verlängert ist. Dann läuft auch der Countdown bis zur Auktion, und die Zuschläge kommen live aus ESPN.'), NOTES.ohne, NOTES.wo],
+      notes: [NOTES.waechter, NOTES.saison('Ab August stellt sich alles um, sobald die Liga bei ESPN verlängert ist. Dann läuft auch der Countdown bis zur Auktion, und die Zuschläge kommen live aus ESPN.'), NOTES.ohne, NOTES.namen, NOTES.wo],
     };
   }
 
@@ -141,7 +142,7 @@
         ptswaiver: ['r-punkte', 'd-kader', 'd-plan', 'd-rollen'], ptstx: ['d-tx'], ptstrade: ['r-aufstellung'], ptsplayers: ['r-punkte', 'd-rollen'], insights: ['d-rollen'], nbateams: ['d-teams', 'r-live'],
       },
       next: [['bbc-sync', 'Kader, Matchups, Transaktionen, Fantasy-Punkte'], NEXT_TEAMS, NEXT_PROJ],
-      notes: [NOTES.waechter, NOTES.saison('Umgestellt wird zum Draft, sobald ihn die Liga bei ESPN für die neue Saison angesetzt hat. Bis dahin läuft hier der Countdown.'), NOTES.ohne, NOTES.wo],
+      notes: [NOTES.waechter, NOTES.saison('Umgestellt wird zum Draft, sobald ihn die Liga bei ESPN für die neue Saison angesetzt hat. Bis dahin läuft hier der Countdown.'), NOTES.ohne, NOTES.namen, NOTES.wo],
     };
   }
 
@@ -178,6 +179,7 @@
       notes: [
         NOTES.waechter,
         ['🤖 Und ohne Claude?', 'Dann läuft alles weiter, nur der Trade-Plan und die Projektionen von Basketball Monster und Hashtag bleiben stehen. Trade-Finder und Gehalts-Prognose rechnen trotzdem mit jedem neuen Spiel.'],
+        NOTES.namen,
         NOTES.wo,
       ],
     };

@@ -72,10 +72,10 @@
 
   // ---------- 📈 Rollen-Radar ----------
   function roles(ctx, st, P, L) {
-    const e = ctx.ui.esc, q = String(st.q || '').toLowerCase().trim();
+    const e = ctx.ui.esc, hit = N().search(st.q);
     let list = Object.entries(P.players || {}).map(([name, p]) => ({ name, ...p, d: p.trend10 != null && p.minLive != null ? p.trend10 - p.minLive : null,
       newStarter: p.startLast3 >= 2 && p.gp >= 3 && (p.starts - p.startLast3) / Math.max(1, p.gp - Math.min(3, p.gp)) < 0.34 }))
-      .filter(p => p.gp >= 1 && (!st.team || p.team === st.team) && (!st.free || !L.owner(p.name)) && (!q || p.name.toLowerCase().includes(q)));
+      .filter(p => p.gp >= 1 && (!st.team || p.team === st.team) && (!st.free || !L.owner(p.name)) && hit(p.name));
     const key = st.sort || 'd';
     const val = p => ({ d: p.d, min: p.min, trend10: p.trend10, clutchMin: p.clutchMin, clutchShare: p.clutchShare, gtMinShare: p.gtMinShare, starts: p.starts / p.gp, name: p.name }[key]);
     list.sort((a, b) => { const av = val(a), bv = val(b); if (av == null) return 1; if (bv == null) return -1; return typeof av === 'string' ? av.localeCompare(bv) * -st.dir : ((bv - av) * (st.dir === -1 ? 1 : -1) || (b.trend10 || 0) - (a.trend10 || 0)); });

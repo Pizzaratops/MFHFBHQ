@@ -483,10 +483,10 @@
     const ben = new Map();
     if (PB) Object.entries(PB.stars || {}).forEach(([star, s]) => { if (!outKeys.has(nba.key(star))) return; (s.top || []).forEach(r => { const d = Object.entries(M.SC).reduce((a, [k, w]) => a + (r[k] || 0) * w, 0); const k = nba.key(r.y), cur = ben.get(k); if (d > 1 && (!cur || d > cur.d)) ben.set(k, { star, d }); }); });
     const today = M.I.latestSp || 0, wk = (M.I.periods || {})[M.I.currentPeriod] || [], restWk = wk.filter(sp => sp >= today);
-    const q = st.q.toLowerCase().trim();
+    const q = st.q.toLowerCase().trim(), hit = N().search(q);
     M.pts.forEach(s => { s.wk = restWk.filter(sp => M.plays({ team: s.team }, sp)).length * (s.inj === 'OUT' ? 0 : (s.proj || s.fpg || 0)); });
     if (st.src === 'wk' && !waiver) st.src = 'proj';
-    let list = [...M.pts.values()].filter(s => (!st.free || !M.owner(s.name)) && (!q || s.name.toLowerCase().includes(q) || String(s.team || '').toLowerCase() === q) && s[st.src] != null);
+    let list = [...M.pts.values()].filter(s => (!st.free || !M.owner(s.name)) && (hit(s.name) || String(s.team || '').toLowerCase() === q) && s[st.src] != null);
     list.sort((a, b) => (b[st.src] || 0) - (a[st.src] || 0));
     const rows = list.slice(0, 300).map((s, i) => {
       const pi = pbPl.get(nba.key(s.name)), b = ben.get(nba.key(s.name));

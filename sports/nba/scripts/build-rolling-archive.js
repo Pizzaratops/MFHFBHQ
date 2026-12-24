@@ -36,6 +36,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const NBA = require('../season.js');
+const { keyOf } = require('./lib/names');
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -45,6 +46,7 @@ const arg = (name, fallback) => {
 
 const dateArg = arg('date', new Date().toISOString().slice(0, 10));
 const LEAGUE = arg('league', 'nba');
+const nbaKey = /^nba/.test(LEAGUE) ? keyOf : n => n; // College (ncaab): genauer Name, dort gibt es zu viele Namensvetter
 const AGG_PATH = arg('agg', path.join(__dirname, '..', 'data', 'livescores-aggregate.js'));
 const SEASON_PATH = arg('season', path.join(__dirname, '..', 'data', 'livescores-season.js'));
 
@@ -143,14 +145,14 @@ const weeks = loadVmObject(OUT, `RR${YEAR}_WEEKS`) || [];
 const weekOrder = loadVmObject(OUT, `RR${YEAR}_WEEK_ORDER`) || {};
 const flatPlayers = loadVmObject(OUT, `ROLLING_RANKINGS_${YEAR}`) || [];
 
-const playersByName = {};
-flatPlayers.forEach(p => { playersByName[p.name] = p; });
+const playersByName = {}; // Schlüssel: nbaKey(name). Wer im Archiv unter zwei Schreibweisen steht, wird hier wieder einer
+flatPlayers.forEach(p => { const k = nbaKey(p.name), had = playersByName[k]; playersByName[k] = had ? { ...had, rankings: { ...p.rankings, ...had.rankings }, weeklyRanks: { ...p.weeklyRanks, ...had.weeklyRanks }, eosRank: had.eosRank ?? p.eosRank } : p; });
 
 function ensurePlayer(name) {
-  if (!playersByName[name]) {
-    playersByName[name] = { name, rankings: {}, weeklyRanks: {}, eosRank: null };
-  }
-  return playersByName[name];
+  const k = nbaKey(name);
+  if (!playersByName[k]) playersByName[k] = { name, rankings: {}, weeklyRanks: {}, eosRank: null };
+  playersByName[k].name = name; // heutige Schreibweise
+  return playersByName[k];
 }
 
 // ------------------------------------------------------------

@@ -23,7 +23,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const DATA = path.join(ROOT, 'leagues/usm/data');
@@ -32,10 +31,8 @@ const BUDGET = 63.0, MIN = { G: 5, F: 5, C: 2 }, ROSTER = 15;
 const HELPSIDE_FROM = '2026-11-01', START_TRADES_FROM = '2026-11-15', START_TRADES = 3;
 const PF_MIN = { G: 0.061, F: 0.072, C: 0.101 };
 
-// ---------- Namen normalisieren (wie tools/usm.js) ----------
-const ctx = { console, MFHFB: {} }; ctx.window = ctx; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(ROOT, 'sports/nba/nba.js'), 'utf8'), ctx);
-const key = raw => String(ctx.MFHFB.nba && ctx.MFHFB.nba.key ? ctx.MFHFB.nba.key(raw) : raw).replace(/[^a-z]/g, '');
+// ---------- Namen wie in tools/usm.js ----------
+const key = raw => require('../../../sports/nba/scripts/lib/names').keyOf(raw).replace(/[^a-z]/g, '');
 const flip = n => { const i = n.indexOf(','); return i < 0 ? n.trim() : n.slice(i + 1).trim() + ' ' + n.slice(0, i).trim(); };
 const readConst = (file, name) => new Function(fs.readFileSync(file, 'utf8') + `;return ${name};`)();
 const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };

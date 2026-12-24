@@ -31,7 +31,9 @@ from datetime import date, datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, 'lib'))
 import pbp_lib as L  # noqa: E402
+from names import key as nkey  # noqa: E402  Namensschlüssel wie im Browser
 
 OUT = os.path.join(HERE, '..', 'data', 'pbp-insights.js')
 FORCE = '--force' in sys.argv
@@ -276,6 +278,13 @@ evgt = ev[ev.garbage_time > 0].groupby(['player', 'stat']).val.sum().unstack(fil
 # Team-Clutch-Minuten (enge Schlussphase) je Spiel als Bezug
 team_clutch = st.groupby(['game_id', 'team']).clutch_secs.sum()
 b2b_lg = prior['b2b_lg']
+# Vorsaison auf die heutige Schreibweise bringen („Moussa Cisse“ → „Moussa Cissé“, „Terrence Shannon Jr.“ → „… Jr“).
+# Bis 24.12.2026 standen solche Spieler als zwei Personen im Modell, als Profiteur mit den Minuten der Vorsaison.
+now = {nkey(p): p for p in pm.player.unique()}
+prior['mpg'] = {now.get(nkey(p), p): v for p, v in prior['mpg'].items()}
+prior['b2b'] = {now.get(nkey(p), p): v for p, v in prior['b2b'].items()}
+for q in prior['pairs']:
+    q['x'], q['y'] = now.get(nkey(q['x']), q['x']), now.get(nkey(q['y']), q['y'])
 lg_extra = b2b_lg['b2b'] - b2b_lg['reg']
 players = {}
 for pl, g in pm.groupby('player'):
@@ -317,19 +326,10 @@ cur_pairs = onoff_pairs(ev, st, pm.drop(columns=['start']), top_n=5, min_secs=60
 pp = pd.DataFrame(prior['pairs'])
 cur_team = {p: v['team'] for p, v in players.items()}
 # Wer diese Saison noch nicht gespielt hat: Team aus der Consensus (Stand des letzten Quellen-Updates)
-import unicodedata  # noqa: E402
-
-
-def nkey(n):
-    n = unicodedata.normalize('NFKD', n).encode('ascii', 'ignore').decode().lower()
-    n = re.sub(r"[.'’`]", '', n)
-    return re.sub(r'\s+', ' ', re.sub(r'\b(jr|sr|ii|iii|iv)\b', '', n)).strip()
-
-
 CONS_TEAM_FIX = {'PHO': 'PHX', 'NOR': 'NOP', 'GS': 'GSW', 'NY': 'NYK', 'SA': 'SAS', 'NO': 'NOP', 'UTAH': 'UTA', 'WSH': 'WAS'}
 try:
     src = open(os.path.join(HERE, '..', 'data', 'projections-consensus.js'), encoding='utf-8').read()
-    cons = json.loads(src[src.index('const PROJECTIONS_CONSENSUS = ') + 30:src.rstrip().rstrip(';').rindex('}') + 1])
+    cons, _ = json.JSONDecoder().raw_decode(src, src.index('const PROJECTIONS_CONSENSUS = ') + 30)  # nur dieses Objekt, danach steht noch PROJECTIONS_META
     cons_team = {nkey(n): CONS_TEAM_FIX.get(v.get('team'), v.get('team')) for n, v in cons.items()}
 except Exception as e:  # Consensus fehlt/kaputt → nur PbP-Teams
     print('Hinweis: Consensus-Teams nicht lesbar:', e)

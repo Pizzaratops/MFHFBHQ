@@ -22,8 +22,8 @@ const fs = require('fs');
 const path = require('path');
 
 const LEAGUES = {
-  worldcup: { id: 'nq58zcxtmutve46g', sport: 'NBA', box: 'sports/nba/scripts/data', prefix: 'daily-9cat_nba_', schedule: 'WC_SCHEDULE', aliases: 'sports/nba/data/aliases.js' },
-  cbb: { id: 'z8gwfku2mpmwh0xe', sport: 'NCAAB', box: 'sports/cbb/scripts/data', prefix: 'daily-9cat_ncaab_', schedule: 'CBB_SCHEDULE', aliases: null },
+  worldcup: { id: 'nq58zcxtmutve46g', sport: 'NBA', box: 'sports/nba/scripts/data', prefix: 'daily-9cat_nba_', schedule: 'WC_SCHEDULE' },
+  cbb: { id: 'z8gwfku2mpmwh0xe', sport: 'NCAAB', box: 'sports/cbb/scripts/data', prefix: 'daily-9cat_ncaab_', schedule: 'CBB_SCHEDULE' },
 };
 const LKEY = (process.argv.find(a => a.startsWith('--league=')) || '--league=worldcup').split('=')[1];
 const CFG = LEAGUES[LKEY];
@@ -54,12 +54,14 @@ async function getJson(url) {
   return res.json();
 }
 const flipName = n => { const s = String(n || ''); const i = s.indexOf(', '); return i > 0 ? `${s.slice(i + 2)} ${s.slice(0, i)}` : s; };
-const FIRST = (CFG.aliases && load(CFG.aliases, 'NAME_FIRST_ALIASES')) || {};
-function key(raw) { // = MFHFB.nba.key
+// NBA: Namensschlüssel des Hubs (core/names.js). College: eigene Form mit Bindestrich, lastOf() unten braucht ihn („Glover-Toscano“)
+const nbaKey = CFG.sport === 'NBA' ? require('../sports/nba/scripts/lib/names').keyOf : null;
+function key(raw) {
   if (!raw) return '';
+  if (nbaKey) return nbaKey(raw);
   let s = String(raw).toLowerCase().trim().normalize('NFD').replace(/[̀-ͯ]/g, '');
   s = s.replace(/\./g, '').replace(/['’‘`]/g, '').replace(/\b(jr|sr|iii|ii|iv)\b/g, '').replace(/ v$/, '').replace(/\s+/g, ' ').trim();
-  return FIRST[s] || s;
+  return s;
 }
 const CANON = { NOP: 'NOR', NO: 'NOR', PHX: 'PHO', WSH: 'WAS', GS: 'GSW', SA: 'SAS', NY: 'NYK', UTAH: 'UTA', BRK: 'BKN' };
 const canon = a => { const u = String(a || '').toUpperCase(); return CANON[u] || u; };

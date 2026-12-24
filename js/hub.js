@@ -281,8 +281,11 @@
       setJSON(k, v) { store.set(sp + k, JSON.stringify(v)); },
     };
     let firstPaint = true;
-    MFHFB.data.load(l, typeof page.data === 'function' ? page.data(l) : page.data)
+    // Jede NBA-Seite bekommt die Alias-Liste mit, sonst findet key() „Alexandre Sarr“ dort nicht als „Alex Sarr“ (24.12.2026)
+    const files = (typeof page.data === 'function' ? page.data(l) : page.data) || [];
+    MFHFB.data.load(l, l.sport === 'nba' && !files.some(f => /sport:aliases$/.test(f)) ? files.concat('?sport:aliases') : files)
       .then(data => {
+        if (MFHFB.nba && l.sport !== 'nfl') MFHFB.nba.aliases(data);
         const ctx = { league: l, data, params, href, ui: MFHFB.ui, store: leagueStore, sportStore };
         // Neu zeichnen ohne Routenwechsel (z.B. nach Klick auf einen
         // Modus-Umschalter). Daten sind gecacht, daher sofort.

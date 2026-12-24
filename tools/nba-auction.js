@@ -279,10 +279,10 @@
   }
   const BA_ASC = { rank: 1 };
   function baRows(M) {
-    const st = M.st, q = String(st.q || '').toLowerCase().trim();
+    const st = M.st, hit = M.nba.search(st.q);
     let list = M.available.filter(r => (!st.tgt || M.target.has(M.nba.key(r.name))) && (!st.uni || M.nba.unicornBadge(r)) && (!st.pos || String(r.pos || '').split('/').includes(st.pos))
       && (!st.po13 || ((M.poOf(r) || {}).sum || 0) >= 13)
-      && (!q || [r.name, r.team, r.pos].some(v => String(v || '').toLowerCase().includes(q))));
+      && hit(r.name, r.team, r.pos));
     const f = baKeys(M)[st.bsort];
     if (f && st.bsort !== 'rank') {
       const dir = st.bdir === 'asc' ? 1 : -1;
@@ -637,9 +637,9 @@
   // Wie bei Basketball Monster: im ESPN-Draft „Pick History“ oder „Draft
   // Summary“ öffnen, Strg+A, Strg+C, hier einfügen. Erkennt Spieler (aus den
   // Projections), Preis ($xx) und Team (Teamname oder Owner) zeilenweise.
-  const pnorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, ' ').replace(/[^a-z0-9$]+/g, ' ').trim();
+  const pnorm = s => MFHFB.names.fold(s).replace(/ (jr|sr|ii|iii|iv)(?= |$)/g, ' ').replace(/[^a-z0-9$]+/g, ' ').trim().split(' ').map(w => MFHFB.names.FIRST[w] || w).join(' ');
   function parsePaste(text, M) {
-    const names = M.rows.map(r => ({ r, n: pnorm(r.name) })).filter(o => o.n.includes(' ')).sort((a, b) => b.n.length - a.n.length);
+    const names = M.rows.flatMap(r => [...new Set([pnorm(r.name), M.nba.key(r.name)])].map(n => ({ r, n }))).filter(o => o.n.includes(' ')).sort((a, b) => b.n.length - a.n.length);
     const teams = [];
     M.teams.forEach(t => { [t.name, t.owner].filter(Boolean).forEach(v => { const n = pnorm(v); if (n.length >= 4) teams.push({ t, n }); }); });
     teams.sort((a, b) => b.n.length - a.n.length);

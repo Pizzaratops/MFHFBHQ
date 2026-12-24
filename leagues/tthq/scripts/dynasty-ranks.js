@@ -105,7 +105,9 @@ if (saved != null) fs.writeFileSync(D.FILE.hashtag, saved, 'utf8');
 function refreshTeams() {
   if (!teamsOk) { console.log(`NBA-Kader unvollständig (${roster.size} Spieler), Teams bleiben.`); return; }
   let filled = 0;
-  const moved = [], rows = current.map(([rank, name, team, pos, dob]) => {
+  // Steht jemand unter zwei Schreibweisen in der Liste („David Jones“ und „David Jones Garcia“), bleibt der bessere Platz
+  const once = new Set(), twice = current.filter(p => { const k = keyOf(p[1]); return once.has(k) || !once.add(k); });
+  const moved = [], rows = current.filter(p => !twice.includes(p)).map(([rank, name, team, pos, dob]) => {
     const t = teamOf(keyOf(name), team), p = pos || (roster.get(keyOf(name)) || {}).pos || '';
     if (t !== team) moved.push(`${name} ${team} → ${t}`);
     if (p !== pos) filled++;
@@ -115,14 +117,14 @@ function refreshTeams() {
   const how = spots(), placed0 = { ...state.placed }, again = rows.filter(p => placed0[keyOf(p[1])] && how(p[1]).by !== placed0[keyOf(p[1])]);
   const stay = rows.filter(p => !again.includes(p)).map((p, i) => [i + 1, p[1], p[2], p[3], p[4]]);
   const fresh = missing(rows), added = fresh.concat(again), all = insert(stay, added, how);
-  if (!moved.length && !added.length && !filled && meta.next === nextAt()) { console.log(`Dynasty-Ränge: alles aktuell, nächstes Mischen ${meta.next}.`); return; }
+  if (!moved.length && !added.length && !filled && !twice.length && meta.next === nextAt()) { console.log(`Dynasty-Ränge: alles aktuell, nächstes Mischen ${meta.next}.`); return; }
   if (!probe) {
     D.writeRanks(all, { ...meta, next: nextAt() });
     added.forEach(p => { const k = keyOf(p[1]), by = how(p[1]).by; if (by === 'liste') delete placed0[k]; else placed0[k] = by; });
     if (JSON.stringify(placed0) !== JSON.stringify(state.placed || {})) { state.placed = placed0; D.writeState(state); }
   }
   const placed = added.map(p => all.find(x => x[1] === p[1])).filter(p => p[0] <= stay.length).sort((a, b) => a[0] - b[0]);
-  console.log(`Dynasty-Ränge: ${moved.length} Teams aktualisiert${moved.length ? ` (${moved.slice(0, 12).join(', ')}${moved.length > 12 ? ' …' : ''})` : ''}, ${fresh.length} neue Spieler${filled ? `, ${filled} Positionen ergänzt` : ''}${again.length ? `, ${again.length} mit neuem Platz` : ''}${placed.length ? `, nach Hashtag einsortiert: ${placed.slice(0, 15).map(p => `${p[1]} #${p[0]}`).join(', ')}` : ''}. Nächstes Mischen ${nextAt()}.`);
+  console.log(`Dynasty-Ränge: ${moved.length} Teams aktualisiert${moved.length ? ` (${moved.slice(0, 12).join(', ')}${moved.length > 12 ? ' …' : ''})` : ''}, ${fresh.length} neue Spieler${filled ? `, ${filled} Positionen ergänzt` : ''}${twice.length ? `, doppelt und entfernt: ${twice.map(p => p[1]).join(', ')}` : ''}${again.length ? `, ${again.length} mit neuem Platz` : ''}${placed.length ? `, nach Hashtag einsortiert: ${placed.slice(0, 15).map(p => `${p[1]} #${p[0]}`).join(', ')}` : ''}. Nächstes Mischen ${nextAt()}.`);
 }
 // Wo steht ein Spieler bei Hashtag? name → { by: 'liste' | 'pick' | 'ende', i: Zeile, pick }
 function spots() {

@@ -144,28 +144,16 @@ const dynastyByName = new Map(DYNASTY_PLAYERS.map(p => [p[1], p]));
 
 // ── Name-Normalisierung wie in den anderen Scripts (fuer CSV-Namen,
 //    die evtl. leicht anders geschrieben sind als in der Baseline) ──
-const NAME_ALIASES = loadVmObject(path.join(SPORT_DATA, 'aliases.js'), 'NAME_ALIASES') || {};
-const NAME_FIRST_ALIASES = {
-  'nicolas claxton': 'nic claxton', 'alexandre sarr': 'alex sarr',
-  'cameron johnson': 'cam johnson', 'cameron boozer': 'cam boozer',
-  'ronald holland ii': 'ron holland', 'ronald holland': 'ron holland',
-};
-function stripDiacritics(s) { return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
-function baseNormalize(raw) { return stripDiacritics(raw || '').toLowerCase().trim().replace(/\./g, '').replace(/['\u2019\u2018`]/g, ''); }
-function normalizeName(raw) {
-  let s = baseNormalize(raw).replace(/\b(jr|sr|iii|ii)\b/g, '').replace(/\s+/g, ' ').trim();
-  return NAME_FIRST_ALIASES[s] || s;
-}
-function aliasCanonical(raw) {
-  const base = baseNormalize(raw).replace(/\s+/g, ' ').trim();
-  return NAME_ALIASES[base] || null;
-}
-const dynastyByNorm = new Map(DYNASTY_PLAYERS.map(p => [normalizeName(p[1]), p]));
+// Regel: core/names.js + sports/nba/data/aliases.js. Bis 24.12.2026 hatte dieses Skript eine eigene Kurzliste, in der
+// „Herbert Jones“ fehlte: Er lief seit dem ersten Spieltag als zwei Spieler (Projection „Herb“, echte Spiele „Herbert“).
+const { keyOf } = require('./lib/names');
+const dynastyByNorm = new Map(DYNASTY_PLAYERS.map(p => [keyOf(p[1]), p]));
+const firstSeen = new Map(); // wer in keiner Liste steht, behält seine erste Schreibweise (falls ESPN ihn mitten in der Saison umbenennt)
 function canonicalName(rawName) {
-  const aliasName = aliasCanonical(rawName);
-  if (aliasName) { const m = dynastyByNorm.get(normalizeName(aliasName)); if (m) return m[1]; }
-  const m = dynastyByNorm.get(normalizeName(rawName));
-  return m ? m[1] : rawName;
+  const k = keyOf(rawName), m = dynastyByNorm.get(k);
+  if (m) return m[1];
+  if (!firstSeen.has(k)) firstSeen.set(k, rawName);
+  return firstSeen.get(k);
 }
 
 // ── Alle Tages-CSVs der gewaehlten Liga einlesen und aufsummieren ──
@@ -227,12 +215,11 @@ console.log(`${filesRead} Tages-CSV(s) für Liga "${leagueArg}" eingelesen, ${to
 // ── Gedämpftes Delta (siehe Kopfkommentar) ───────────────────
 // Echte Stats werden der Projection per normalisiertem Namen zugeordnet
 // (CSV-Schreibweise ≠ Consensus-Schreibweise, z. B. Diakritika/Jr.).
-const projByNorm = new Map(Object.keys(PROJECTIONS).map(n => [normalizeName(n), n]));
+const projByNorm = new Map(Object.keys(PROJECTIONS).map(n => [keyOf(n), n]));
 const actualByProj = new Map(); // Projection-Name -> totals
 const actualOnly = new Map();   // ohne Projection
 totals.forEach((t, name) => {
-  const alias = aliasCanonical(name);
-  const proj = projByNorm.get(normalizeName(name)) || (alias && projByNorm.get(normalizeName(alias)));
+  const proj = projByNorm.get(keyOf(name));
   if (proj) {
     const prev = actualByProj.get(proj);
     if (prev) Object.keys(t).forEach(k => { if (k === 'mins') prev.mins = prev.mins.concat(t.mins).sort((a, b) => (a[0] < b[0] ? -1 : 1)); else prev[k] += t[k]; });
@@ -253,7 +240,7 @@ function loadX(file, varName, label) {
   const X = loadVmObject(path.join(SPORT_DATA, file), varName);
   const map = new Map();
   if (X && X.meta && X.meta.season === SEASON) {
-    Object.entries(X.players || {}).forEach(([n, x]) => map.set(normalizeName(n), x));
+    Object.entries(X.players || {}).forEach(([n, x]) => map.set(keyOf(n), x));
     console.log(`  xStats ${label}: ${map.size} Spieler, Stand ${X.meta.through}.`);
   } else if (X) console.log(`  xStats ${label} ignoriert: Saison ${X.meta && X.meta.season} ≠ ${SEASON}.`);
   return { meta: map.size ? X.meta : null, map };
@@ -261,8 +248,7 @@ function loadX(file, varName, label) {
 const XW = loadX('xstats-season.js', 'XSTATS_SEASON', 'wöchentlich (nba.com)');
 const XP = loadX('xstats-pbp.js', 'XSTATS_PBP', 'täglich (Play-by-Play, R. Bentes)');
 function lookupX(map, name) {
-  const alias = aliasCanonical(name);
-  return map.get(normalizeName(name)) || (alias && map.get(normalizeName(alias))) || null;
+  return map.get(keyOf(name)) || null;
 }
 const X_CATS = [['stl', 'xstl', ['w']], ['tov', 'xtov', ['w']], ['tpm', 'xtpm', ['p', 'w']], ['fgm', 'xfgm', ['p', 'w']]];
 const xCount = { stl: 0, tov: 0, tpm: 0, fgm: 0 };

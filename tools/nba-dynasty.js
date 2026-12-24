@@ -79,12 +79,12 @@
   function listRows(ctx, st) {
     const d = ctx.data, e = ctx.ui.esc, nba = N(), I = indexes(ctx);
     const snaps = snapsOf(d);
-    const q = st.q.toLowerCase().trim();
+    const hit = nba.search(st.q);
     const list = (d.DYNASTY_PLAYERS || []).filter(p => {
       const o = I.owner(p[1]);
       if (st.own === 'free' && o) return false;
       if (st.own === 'owned' && !o) return false;
-      return !q || [p[1], p[2], p[3], o && o.name].some(x => String(x || '').toLowerCase().includes(q));
+      return hit(p[1], p[2], p[3], o && o.name);
     });
     if (!list.length) return `<tr><td colspan="10">${ctx.ui.empty('Keine Treffer', 'Suche oder Filter anpassen.', '🔎')}</td></tr>`;
     return list.map(p => {
@@ -148,8 +148,8 @@
     const snaps = snapsOf(d);
     if (snaps.length < 2) return ctx.ui.empty('Noch kein Verlauf', 'Es gibt erst einen Snapshot der Dynasty-Rangliste.', '📉');
     const last = snaps[snaps.length - 1], first = snaps[0];
-    const q = st.q.toLowerCase().trim();
-    const names = Object.keys(last.ranks).sort((a, b) => last.ranks[a] - last.ranks[b]).filter(n => !q || n.toLowerCase().includes(q));
+    const hit = N().search(st.q);
+    const names = Object.keys(last.ranks).sort((a, b) => last.ranks[a] - last.ranks[b]).filter(n => hit(n));
     const sel = st.sel.filter(n => last.ranks[n] != null || snaps.some(s => s.ranks[n] != null)).slice(0, MAX_SEL);
     const movers = Object.keys(last.ranks).map(n => ({ n, d: first.ranks[n] != null ? first.ranks[n] - last.ranks[n] : null })).filter(x => x.d != null && last.ranks[x.n] <= 150);
     const up = movers.slice().sort((a, b) => b.d - a.d).slice(0, 5), down = movers.slice().sort((a, b) => a.d - b.d).slice(0, 5);
@@ -167,8 +167,8 @@
 
   function hashtagView(ctx, st) {
     const d = ctx.data, e = ctx.ui.esc, nba = N(), owner = nba.ownerIndex(d);
-    const q = st.q.toLowerCase().trim();
-    const list = (d.HASHTAG_RANKINGS || []).filter(p => !q || [p[1], p[2], p[3]].some(x => String(x).toLowerCase().includes(q)));
+    const hit = N().search(st.q);
+    const list = (d.HASHTAG_RANKINGS || []).filter(p => hit(p[1], p[2], p[3]));
     return `<div class="controls"><input type="search" class="search" placeholder="Spieler, Team, Position …" value="${e(st.q)}" data-q aria-label="Suchen"></div>
       <p class="muted small dyn-note">Hashtag Basketball Dynasty Rankings (9-Cat)${(d.HASHTAG_META || {}).date ? ` · Stand ${ctx_date(d.HASHTAG_META.date)}` : ''} · mit Platzhaltern für künftige Picks</p>
       <div class="table-wrap"><table class="table compact"><thead><tr><th class="num">#</th><th>Spieler</th><th>Team</th><th>Pos</th><th>Fantasy-Team</th></tr></thead><tbody>
@@ -181,9 +181,9 @@
   function mattView(ctx, st) {
     const d = ctx.data, e = ctx.ui.esc, nba = N(), I = indexes(ctx);
     const dp = new Map((d.DYNASTY_PLAYERS || []).map(p => [nba.key(p[1]), p]));
-    const q = st.q.toLowerCase().trim();
+    const hit = N().search(st.q);
     const list = Object.entries(d.MATT_RANKS || {}).sort((a, b) => a[1] - b[1]).map(([n, r]) => ({ n, r, p: dp.get(nba.key(n)) }))
-      .filter(x => !q || [x.n, x.p && x.p[2], x.p && x.p[3]].some(v => String(v || '').toLowerCase().includes(q)));
+      .filter(x => hit(x.n, x.p && x.p[2], x.p && x.p[3]));
     if (!list.length) return ctx.ui.empty('Keine Matt-Rangliste', 'MATT_RANKS fehlt oder kein Treffer.', '📋');
     const diff = (a, b) => (a == null || b == null || a === b ? '' : ` <small class="${b < a ? 'up' : 'down'}">${b < a ? '▲' : '▼'}${Math.abs(a - b)}</small>`);
     return `<div class="controls"><input type="search" class="search" placeholder="Spieler, Team, Position …" value="${e(st.q)}" data-q aria-label="Suchen"></div>

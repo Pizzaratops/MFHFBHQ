@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), R = require('path').resolve(__dirname, '../../../..') + '/';
 const ctx = { console, MFHFB: { ui: { esc: s => s }, pages: { register() {} } } }; ctx.window = ctx; vm.createContext(ctx);
 const load = (f, names) => vm.runInContext(fs.readFileSync(R + f, 'utf8') + (names ? ';Object.assign(globalThis.__d=globalThis.__d||{},{' + names.map(n => n + ':typeof ' + n + '!=="undefined"?' + n + ':undefined').join(',') + '});' : ''), ctx, { filename: f });
-load('sports/nba/nba.js');
+load('core/names.js'); load('sports/nba/nba.js'); load('sports/nba/data/aliases.js', ['NAME_FIRST_ALIASES', 'NAME_AUTO_ALIASES']);
 load('leagues/usm/data/usm-base.js', ['USM_BASE']); load('leagues/usm/data/usm-snapshots.js', ['USM_SNAPSHOTS']); load('leagues/usm/data/usm-schedule.js', ['USM_SCHEDULE']);
 load('sports/nba/data/live-projections.js', ['LIVE_PROJECTIONS']); load('sports/nba/data/projections-consensus.js', ['PROJECTIONS_CONSENSUS']); load('sports/nba/data/injuries.js', ['NBA_INJURIES']); load('sports/nba/data/livescores-boxscores.js', ['LIVESCORES_BOXSCORES']);
 load('leagues/usm/data/usm-live.js', ['USM_LIVE']);

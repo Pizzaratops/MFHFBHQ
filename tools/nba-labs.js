@@ -125,12 +125,12 @@
   function prospectGrid(ctx, set, q, X) {
     const e = ctx.ui.esc;
     const all = set.list;
-    const ql = q.toLowerCase().trim();
+    const hit = N().search(q);
     // = filterDraft26/27 (Name, Position, School)
-    const data = ql ? all.filter(p => p.name.toLowerCase().includes(ql) || p.pos.toLowerCase().includes(ql) || (p.school || '').toLowerCase().includes(ql)) : all;
+    const data = all.filter(p => hit(p.name, p.pos, p.school));
     if (!data.length) return ctx.ui.empty('Keine Prospects gefunden', 'Suche anpassen (Name, Position, School).', '🔎');
     const card = p => prospectCard(ctx, p, all.indexOf(p), set.year, X);
-    if (ql) return `<div class="lab-pgrid">${data.map(card).join('')}</div>`;
+    if (String(q || '').trim()) return `<div class="lab-pgrid">${data.map(card).join('')}</div>`;
     const order = ctx.data.TIER_ORDER || TIER_ORDER_FALLBACK;
     return order.map(tier => {
       const picks = data.filter(p => p.tier === tier);

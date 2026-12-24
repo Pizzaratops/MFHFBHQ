@@ -94,8 +94,11 @@
     if (cache.key === key) return cache.rows;
     const poolSize = st.pool === 'all' ? 'all' : parseInt(st.pool, 10);
     // Live: Consensus-Spieler mit Live-Werten + Spieler, die nur durch echte Spiele dazukamen
-    const names = Object.keys(P).concat(L ? Object.keys(L).filter(n => !P[n] && L[n].gamesPlayed > 0) : []);
-    const src = n => (L && L[n]) || P[n];
+    // Verbunden über nba.key: Bis 24.12.2026 zählte der genaue Name, „Herb Jones“ und „Herbert Jones“ standen so als zwei Spieler da.
+    const known = new Map(Object.keys(P).map(n => [N().key(n), n])), live = new Map();
+    Object.keys(L || {}).forEach(n => { const t = known.get(N().key(n)) || n, had = live.get(t); if (!had || (L[n].gamesPlayed || 0) > (had.gamesPlayed || 0)) live.set(t, L[n]); });
+    const names = Object.keys(P).concat([...live.keys()].filter(n => !P[n] && live.get(n).gamesPlayed > 0));
+    const src = n => live.get(n) || P[n];
     const z = zWithPool(names.map(n => ({ name: n, v: vals(src(n)) })), poolSize, st.weights);
     const core = Object.keys(P).filter(n => P[n].b && P[n].c && !P[n].bInflated);
     const rankOf = f => {
@@ -109,9 +112,9 @@
     const owner = N().ownerIndex(ctx.data);
     const out = names.map((n, i) => {
       const rb = rB.get(n) ?? null, rc = rC.get(n) ?? null;
-      const lv = L && L[n] ? { ...vals(L[n]), fgPct: L[n].fgPct, ftPct: L[n].ftPct } : {};
+      const l = live.get(n), lv = l ? { ...vals(l), fgPct: l.fgPct, ftPct: l.ftPct } : {};
       const base = P[n] || { team: '', pos: '', sources: '', sourceCount: 0 };
-      return { name: n, ...base, ...lv, gp: L && L[n] ? L[n].gamesPlayed || 0 : null, z: z[i].z, zRaw: z[i].zRaw, cats: z[i].cats, rawCats: z[i].rawCats, rankB: rb, rankC: rc, rankDiff: rb !== null && rc !== null ? Math.abs(rb - rc) : null, owner: owner(n) };
+      return { name: n, ...base, ...lv, gp: l ? l.gamesPlayed || 0 : null, z: z[i].z, zRaw: z[i].zRaw, cats: z[i].cats, rawCats: z[i].rawCats, rankB: rb, rankC: rc, rankDiff: rb !== null && rc !== null ? Math.abs(rb - rc) : null, owner: owner(n) };
     }).sort((a, b) => b.z - a.z);
     out.forEach((r, i) => { r.overallRank = i + 1; });
     cache = { key, rows: out };
@@ -122,8 +125,8 @@
     const all = computed(ctx, st);
     let rows = all.slice();
     if (st.pool !== 'all') { const cap = parseInt(st.pool, 10); rows = rows.filter(r => r.overallRank <= cap); }
-    const q = String(st.q || '').toLowerCase().trim();
-    if (q) rows = rows.filter(r => r.name.toLowerCase().includes(q) || String(r.team || '').toLowerCase().includes(q) || String(r.pos || '').toLowerCase().includes(q) || (r.owner && r.owner.name.toLowerCase().includes(q)));
+    const hit = N().search(st.q);
+    rows = rows.filter(r => hit(r.name, r.team, r.pos, r.owner && r.owner.name));
     if (st.pos) rows = rows.filter(r => String(r.pos || '').split('/').includes(st.pos));
     // Best Available: nur Spieler ohne Fantasy-Team (ESPN-Kader) und — bei
     // Auction-Ligen — ohne Zuschlag auf der Auction-Seite (localStorage)

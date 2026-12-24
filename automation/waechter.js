@@ -323,6 +323,10 @@ function nbaChecks(check, safe) {
     const R = NB('nba-rosters', 'NBA_ROSTERS') || {}, n = sum(R.teams);
     check('nba-kader', n >= 350 && old(R.updated) < 6, `${n} Spieler, Stand ${de(R.updated)}`, { job: 'nba-rosters', leagues: CAT9, grace: 72, title: 'NBA-Kader veraltet', text: `${n} Spieler, Stand ${day(new Date(R.updated))}. Betroffen sind die NBA-Teams in den Dynasty Rankings und im Waiver.` });
   });
+  safe('nba-namen', () => { // sports/nba/scripts/check-names.js: Schreibweisen, die vielleicht denselben Spieler meinen. Nur ein Hinweis, keine Mail
+    const o = (NB('name-check', 'NAME_CHECK') || {}).open || [];
+    check('nba-namen', !o.length, o.length ? `${o.length} unklar` : 'alle zugeordnet', { job: null, leagues: NBA, grace: Infinity, title: o.length === 1 ? 'Ein Spielername ist unklar' : `${o.length} Spielernamen sind unklar`, text: `${o.slice(0, 4).map(x => `${x.name} (${x.quelle}) könnte ${x.vielleicht.join(' oder ')} sein`).join('. ')}. Solange fehlen dort Werte. Zum Klären reicht ein Satz in einem Claude-Chat.` });
+  });
   safe('nba-boxscores', () => { // Tageswerte und die ausführlichen Box Scores entstehen in zwei Schritten, der ältere Stand zählt
     last = top((NB('livescores-daily', 'LIVESCORES_DAILY') || {}).nba);
     const full = top((NB('livescores-boxscores', 'LIVESCORES_BOXSCORES') || {}).nba), have = full < last ? full : last;

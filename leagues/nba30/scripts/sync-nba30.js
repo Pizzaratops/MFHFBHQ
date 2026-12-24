@@ -56,7 +56,7 @@ const TEAMS = {
 };
 
 // ---------- Positionen ----------
-const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+(jr|sr|ii|iii|iv)$/, '').trim();
+const { keyOf: norm } = require('../../../sports/nba/scripts/lib/names');
 const posMap = new Map();
 const espn = load(path.join(ROOT, 'leagues', 'bbc', 'data', 'players.js'), 'ESPN_PLAYERS') || {};
 const hashtag = load(path.join(ROOT, 'leagues', 'tthq', 'data', 'hashtag.js'), 'HASHTAG_RANKINGS') || [];

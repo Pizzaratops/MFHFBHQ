@@ -17,6 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { keyOf } = require('./lib/names');
 const { parseCsv, CATEGORIES, FIELD_MAP, mean, stdDev, OFFSEASON_LEAGUES } = require('./aggregate-core');
 
 // Spielplan NFL + NBA für #/<liga>/schedule mitlaufen lassen (eigener Prozess,
@@ -85,15 +86,16 @@ for (const file of files) {
   const text = fs.readFileSync(path.join(DIR, file), 'utf8');
   const rows = parseCsv(text);
   for (const row of rows) {
-    const name = row.Name;
-    if (!players.has(name)) {
-      players.set(name, {
+    const name = row.Name, id = keyOf(name);
+    if (!players.has(id)) {
+      players.set(id, {
         name, team: row.Team, games: 0,
         min: 0, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0,
         fgm: 0, fga: 0, ftm: 0, fta: 0,
       });
     }
-    const p = players.get(name);
+    const p = players.get(id);
+    p.name = name;
     p.team = row.Team; // letztbekanntes Team (kann sich zw. Summer-League-Standorten/Preseason unterscheiden)
     p.games += 1;
     p.min += Number(row.MIN) || 0;

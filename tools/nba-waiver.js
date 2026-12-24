@@ -133,8 +133,8 @@
   }
 
   function rows(ctx, st) {
-    const q = String(st.q || '').toLowerCase().trim();
-    let list = pool(ctx, st).filter(p => (!st.nba || p.nbaTeam === st.nba) && (!q || [p.name, p.nbaTeam, p.pos].some(x => String(x || '').toLowerCase().includes(q))));
+    const hit = N().search(st.q);
+    let list = pool(ctx, st).filter(p => (!st.nba || p.nbaTeam === st.nba) && hit(p.name, p.nbaTeam, p.pos));
     if (st.sort) {
       const col = [{ k: 'name', v: p => String(p.name).toLowerCase() }, { k: 'nbaTeam', v: p => String(p.nbaTeam || '') }, { k: 'pos', v: p => String(p.pos || '') }].concat(columns(ctx, ctx.data.BEST_AVAILABLE_BOARD || [])).find(c => c.k === st.sort);
       if (col) list = list.slice().sort((a, b) => { const av = col.v(a), bv = col.v(b); if (av == null && bv == null) return 0; if (av == null) return 1; if (bv == null) return -1; return st.dir * (typeof av === 'string' ? av.localeCompare(bv) : av - bv); });

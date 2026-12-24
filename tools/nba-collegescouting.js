@@ -31,7 +31,7 @@
 (function () {
   const A = { key: ['tthq', 'cbb'] };
   const P_FILE = './sports/cbb/data/college-prospects';
-  const DATA = [P_FILE, '?./sports/nba/data/prospect-board-nba', '?./sports/cbb/data/intl-model', '?./sports/nba/data/intl-stats', '?./sports/nba/data/draft2027', '?./sports/nba/data/mock2027', '?teams', '?rosters-live'];
+  const DATA = [P_FILE, '?./sports/nba/data/prospect-board-nba', '?./sports/cbb/data/intl-model', '?./sports/nba/data/intl-stats', '?./sports/nba/data/draft2027', '?./sports/nba/data/mock2027', '?./sports/nba/data/aliases', '?teams', '?rosters-live'];
   const GROUPS = [['all', 'Alle'], ['G', 'Guards'], ['W', 'Wings'], ['B', 'Bigs']];
   const CLS = [['all', 'Alle Klassen'], ['Fr', 'Fr'], ['So', 'So'], ['Jr', 'Jr'], ['Sr', 'Sr']];
   const SORTS = [['mock', 'MFHFB Mock-Draft'], ['board', 'Draft Range'], ['konsens', 'Konsens-Board'], ['chance', 'Draft-Chance'], ['rec', 'Recruiting'], ['bpm', 'BPM']];
@@ -47,11 +47,9 @@
   const getState = ctx => ({ ...defaults, ...ctx.store.getJSON('bbcs', {}) });
   const picked = { comp: null, for: null, dna: 0, dnaFor: null };
 
-  const nk0 = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z]/g, '');
-  // Schreibvarianten zwischen Boards und Barttorvik (wie im Sync-Script)
-  const NK_ALIAS = { klarkriethauser: 'klarkreithauser', davisfogel: 'davisfogle', malachmoreno: 'malachimoreno', arfandiane: 'arafandiane', neoavdalas: 'neoklisavdalas', nikkhamenia: 'nikolaskhamenia' };
-  const nk = s => { const k = nk0(s); return NK_ALIAS[k] || k; };
+  // Namensschlüssel wie im ganzen Hub (core/names.js), Schreibvarianten der Boards in sports/nba/data/aliases.js. Gesetzt in index()
+  let keyOf = MFHFB.names.keyer({});
+  const nk = s => keyOf(s).replace(/ /g, '');
   const tip = (label, text) => MFHFB.ui.tip(label, text);
   const de = (x, d = 1) => (x == null || isNaN(x) ? '—' : Number(x).toFixed(d).replace('.', ','));
   const pct = v => `${Math.round(v * 100)} %`;
@@ -61,6 +59,7 @@
   let IX = { data: null };
   function index(data) {
     if (IX.data === data) return IX;
+    if (data.NAME_FIRST_ALIASES) keyOf = MFHFB.names.keyer({ ...data.NAME_AUTO_ALIASES, ...data.NAME_FIRST_ALIASES });
     const C = data.COLLEGE_PROSPECTS || { p: [], meta: {} };
     const byId = new Map(C.p.map(p => [String(p.id), p]));
     const byName = new Map(); C.p.forEach(p => { const k = nk(p.n); if (!byName.has(k)) byName.set(k, p); });
@@ -280,9 +279,9 @@
 
   // ---------- Liste ----------
   function filtered(ctx, I, st) {
-    const q = nk(st.q);
+    const hit = MFHFB.names.search(st.q, keyOf);
     let L = I.C.p.filter(p => (st.grp === 'all' || p.b === st.grp) && (st.cls === 'all' || p.cl === st.cls)
-      && (!q || nk(p.n).includes(q) || nk(p.t).includes(q)) && (!st.board || konsOf(I, p)));
+      && hit(p.n, p.t) && (!st.board || konsOf(I, p)));
     if (ctx.league.key === 'cbb' && st.own !== 'all') L = L.filter(p => (st.own === 'free') === !ownerOf(ctx, I, p));
     const key = {
       board: p => -p.sc, chance: p => -p.dr.p, rec: p => -(p.rec || 0), bpm: p => -((p.s && p.s[9]) || -99),
@@ -308,9 +307,9 @@
         <span class="dna-idx">${i + 1}</span>
         <span class="dna-nm">${e(p.n)} ${konsTag(e, I, kb)} ${mockTag(e, I, mockOf(I, p))} <small>${e(p.t)} · ${e(p.cl)}${o ? ' · ' + e(o.short || o.name) : ''}</small></span>
         <span class="dna-avg">${right(p)}</span></a>`; }).join('');
-    const q = nk(st.q);
+    const hit = MFHFB.names.search(st.q, keyOf);
     const intlRow = k => `<a class="dna-row${st.intl && nk(st.intl) === nk(k.name) ? ' active' : ''}" href="${ctx.href('collegescouting', 'intl:' + encodeURIComponent(k.name))}" title="Kein College-Datensatz in dieser Saison (international oder noch ohne Spiel) → Intl-Modell"><span class="dna-idx">🌍</span><span class="dna-nm">${e(k.name)} ${konsTag(e, I, k)} ${mockTag(e, I, I.mock.get(nk(k.name)))} <small>${e(k.school || '')} · ohne College-Daten</small></span><span class="dna-avg">${isTthq(ctx) ? slotFmt(tthqSlot(curve, k.rank), T) + ' <small>K</small>' : 'K~' + k.rank}</span></a>`;
-    const intlL = boardOnly(I).filter(k => !q || nk(k.name).includes(q) || nk(k.school).includes(q));
+    const intlL = boardOnly(I).filter(k => hit(k.name, k.school));
     if (st.sort === 'mock') {
       // Mock-Sortierung: Internationale mit Mock-Pick (z. B. Joksimović) stehen mitten in der Liste
       const mp = x => { const m = I.mock.get(nk(x)); return m ? m.pick : null; };

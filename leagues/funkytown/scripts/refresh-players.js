@@ -27,8 +27,12 @@ const rows = DB.map(([name, team, pos, dob]) => {
   if (now !== team) moved.push(`${name} ${team} → ${now}`);
   return [name, now, pos || (r ? POS[r.pos] || r.pos : ''), dob || (r && r.dob) || null];
 });
+// Dieselbe Person unter zwei Schreibweisen („Bub“ und „Carlton Carrington“): Es bleibt die von ESPN, sonst die mit NBA-Team
+const best = new Map(), score = p => (((R.get(keyOf(p[0])) || {}).name === p[0]) ? 2 : 0) + (p[1] !== 'FA' ? 1 : 0);
+rows.forEach(p => { const k = keyOf(p[0]), had = best.get(k); if (!had || score(p) > score(had)) best.set(k, p); });
+const twice = rows.length - best.size;
 const added = [...R.entries()].filter(([k]) => !seen.has(k)).map(([, r]) => [r.name, r.team, POS[r.pos] || r.pos, r.dob]);
-const all = rows.concat(added).sort((a, b) => a[0].localeCompare(b[0], 'en'));
+const all = [...best.values()].concat(added).sort((a, b) => a[0].localeCompare(b[0], 'en'));
 if (JSON.stringify(all) === JSON.stringify(DB)) { console.log(`Spielerverzeichnis aktuell (${DB.length}).`); process.exit(0); }
 fs.writeFileSync(FILE, `${src.slice(0, start)}const PLAYER_DB = [\n${all.map(p => '  ' + JSON.stringify(p)).join(',\n')}\n];\n`, 'utf8');
-console.log(`Spielerverzeichnis: ${moved.length} Teams aktualisiert${moved.length ? ` (${moved.slice(0, 10).join(', ')}${moved.length > 10 ? ' …' : ''})` : ''}, ${added.length} neue Spieler.`);
+console.log(`Spielerverzeichnis: ${moved.length} Teams aktualisiert${moved.length ? ` (${moved.slice(0, 10).join(', ')}${moved.length > 10 ? ' …' : ''})` : ''}, ${added.length} neue Spieler${twice ? `, ${twice} Doppelte entfernt` : ''}.`);

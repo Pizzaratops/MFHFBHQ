@@ -9,6 +9,8 @@
 
 const fs = require('fs');
 const path = require('path');
+const { keyOf } = require('./lib/names');
+const NBA_LEAGUE = /^nba/; // „nba“, „nba-preseason“, „nba-summer-…“, nicht „ncaab“
 
 const CATEGORIES = [
   { key: 'pts', label: 'PTS' },
@@ -175,9 +177,10 @@ function computeAggregate({ league, period, endDate, dir, minGames, minMpg }) {
     const text = fs.readFileSync(path.join(dir, file), 'utf8');
     const rows = parseCsv(text);
     for (const row of rows) {
-      const name = row.Name;
-      if (!players.has(name)) {
-        players.set(name, {
+      // NBA: über den Namensschlüssel, damit ein Spieler einer bleibt, wenn ESPN ihn umbenennt. College: genauer Name (Tausende Spieler, viele Namensvetter)
+      const name = row.Name, id = NBA_LEAGUE.test(league) ? keyOf(name) : name;
+      if (!players.has(id)) {
+        players.set(id, {
           name,
           team: row.Team,
           games: 0,
@@ -185,8 +188,8 @@ function computeAggregate({ league, period, endDate, dir, minGames, minMpg }) {
           fgm: 0, fga: 0, ftm: 0, fta: 0,
         });
       }
-      const p = players.get(name);
-      p.team = row.Team; // letztbekanntes Team
+      const p = players.get(id);
+      p.name = name; p.team = row.Team; // letztbekannte Schreibweise, letztbekanntes Team
       p.games += 1;
       p.min += Number(row.MIN) || 0;
       p.pts += Number(row.PTS) || 0;

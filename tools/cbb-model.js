@@ -102,7 +102,7 @@
   const pState = ctx => ({ ...PDEF, ...ctx.store.getJSON('cbbproj', {}) });
   function projRows(ctx, st) {
     const { data, ui } = ctx, e = ui.esc, I = idx(data);
-    const q = st.q.toLowerCase().trim();
+    const hit = MFHFB.names.search(st.q);
     let list = I.list.filter(p => {
       const o = I.owner(p.name);
       if (st.own === 'free' && (o || !p.fx)) return false;
@@ -110,7 +110,7 @@
       if (st.pos !== 'all' && (st.pos === 'G' ? p.pos !== 'G' : p.pos === 'G')) return false;
       if (st.src !== 'all' && p.src !== st.src) return false;
       if (st.school && p.team !== st.school) return false;
-      return !q || [p.name, p.team, p.from, o && o.name, (p.arche || []).join(' ')].some(x => String(x || '').toLowerCase().includes(q));
+      return hit(p.name, p.team, p.from, o && o.name, (p.arche || []).join(' '));
     });
     const sorter = { z: p => p.z, dyn: p => p.dyn || 0, min: p => p.min, usg: p => p.usg || 0 }[st.sort] || (p => p.z);
     list = list.sort((a, b) => sorter(b) - sorter(a)).slice(0, 400);
@@ -238,13 +238,13 @@
   const dState = ctx => ({ ...DDEF, ...ctx.store.getJSON('cbbdyn', {}) });
   function dynRows(ctx, st) {
     const { data, ui } = ctx, e = ui.esc, I = idx(data), nba = N();
-    const q = st.q.toLowerCase().trim();
+    const hit = MFHFB.names.search(st.q);
     const list = (data.DYNASTY_PLAYERS || []).filter(r => {
       const o = I.owner(r[1]);
       if (st.own === 'free' && o) return false;
       if (st.own === 'owned' && !o) return false;
       if (st.pos !== 'all' && (st.pos === 'G' ? r[3] !== 'G' : r[3] === 'G')) return false;
-      return !q || [r[1], r[2], o && o.name].some(x => String(x || '').toLowerCase().includes(q));
+      return hit(r[1], r[2], o && o.name);
     }).slice(0, 500);
     if (!list.length) return `<tr><td colspan="10">${ui.empty('Keine Treffer', '', '🔎')}</td></tr>`;
     return list.map(r => {
@@ -748,11 +748,11 @@
   const compOut = c => (c[3].startsWith('Top') ? `beste NBA-Saison #${c[3].slice(4)}` : c[3]);
   function dnaRows(ctx, st) {
     const { data, ui } = ctx, e = ui.esc, I = idx(data), DN = (data.CBB_NBA_DNA || {}).p || {};
-    const q = st.q.toLowerCase().trim();
+    const hit = MFHFB.names.search(st.q);
     let L = I.list.filter(p => DN[pid(p)]).map(p => ({ p, d: DN[pid(p)], o: I.owner(p.name) })).filter(x => {
       if (st.own === 'free' && (x.o || !x.p.fx)) return false;
       if (st.own === 'owned' && !x.o) return false;
-      return !q || [x.p.name, x.p.team, x.o && x.o.name].some(v => String(v || '').toLowerCase().includes(q));
+      return hit(x.p.name, x.p.team, x.o && x.o.name);
     });
     L.sort((a, b) => (st.sort === 'rot' ? b.d.rot - a.d.rot : st.sort === 'z' ? b.p.z - a.p.z : b.d.fan - a.d.fan));
     L = L.slice(0, 300);

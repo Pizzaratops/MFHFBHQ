@@ -37,9 +37,9 @@
 
   function rows(ctx, S, view, st) {
     const owner = N().ownerIndex(ctx.data);
-    const q = st.q.toLowerCase().trim();
+    const hit = N().search(st.q);
     let list = S.players.map((p, i) => ({ ...p, id: String(i), owner: owner(p.name) }))
-      .filter(p => (!q || p.name.toLowerCase().includes(q) || (p.owner && p.owner.name.toLowerCase().includes(q))) && (st.own === 'all' || (st.own === 'free' ? !p.owner : !!p.owner)));
+      .filter(p => hit(p.name, p.owner && p.owner.name) && (st.own === 'all' || (st.own === 'free' ? !p.owner : !!p.owner)));
     const dir = st.dir;
     list.sort((a, b) => {
       if (st.sort === 'name') return dir * a.name.localeCompare(b.name);

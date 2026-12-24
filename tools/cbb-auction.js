@@ -402,9 +402,9 @@
 
     function rows() {
       const st = load(ctx), m = market(d, st, getLive(ctx), ctx);
-      const q = (f.q || '').trim().toLowerCase(), view = f.view || 'open';
+      const hit = MFHFB.names.search(f.q), view = f.view || 'open';
       let list = d.CBB_POOL.filter(p => {
-        if (q && !(p.name.toLowerCase().includes(q) || p.school.toLowerCase().includes(q))) return false;
+        if (!hit(p.name, p.school)) return false;
         if (f.tier !== undefined && f.tier !== '' && String(p.tier) !== String(f.tier)) return false;
         if (f.pos && p.pos !== f.pos) return false;
         if (f.cls && p.cls !== f.cls) return false;

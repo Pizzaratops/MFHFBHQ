@@ -8,7 +8,7 @@
 const fs = require('fs'), vm = require('vm'), ROOT = require('path').resolve(__dirname, '../../../..') + '/';
 const ctx = { console, MFHFB: { ui: { esc: s => s }, pages: { register() {} } } }; ctx.window = ctx; vm.createContext(ctx);
 const load = (f, ...names) => vm.runInContext(fs.readFileSync(ROOT + f, 'utf8') + ';globalThis.__d=globalThis.__d||{};' + names.map(n => `try{__d.${n}=${n}}catch(e){}`).join(';'), ctx, { filename: f });
-load('sports/nba/nba.js');
+load('core/names.js'); load('sports/nba/nba.js'); load('sports/nba/data/aliases.js', 'NAME_FIRST_ALIASES', 'NAME_AUTO_ALIASES');
 load('leagues/usm/data/usm-base.js', 'USM_BASE'); load('leagues/usm/data/usm-snapshots.js', 'USM_SNAPSHOTS'); load('leagues/usm/data/usm-schedule.js', 'USM_SCHEDULE');
 load('leagues/usm/data/usm-live.js', 'USM_LIVE'); load('leagues/usm/data/usm-roles.js', 'USM_ROLES');
 load('sports/nba/data/live-projections.js', 'LIVE_PROJECTIONS'); load('sports/nba/data/projections-consensus.js', 'PROJECTIONS_CONSENSUS');

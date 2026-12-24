@@ -184,10 +184,10 @@
     return baRows(ctx, M, { ...defaults })[0] || null;
   }
   function baRows(ctx, M, st) {
-    const nba = M.nba, q = String(st.q || '').toLowerCase().trim();
+    const nba = M.nba, hit = nba.search(st.q);
     let list = M.available.filter(p => (st.exp === 'all' || p.experience === st.exp)
       && (!st.pos || String(p.pos || '').split(/[\/, ]+/).includes(st.pos))
-      && (!q || [p.name, p.nbaTeam, p.pos].some(x => String(x || '').toLowerCase().includes(q))));
+      && hit(p.name, p.nbaTeam, p.pos));
     if (st.sort) {
       const col = baColumns(nba).find(c => c.k === st.sort);
       if (col) list = list.slice().sort((a, b) => { const av = col.v(a), bv = col.v(b); if (av == null && bv == null) return a.rank - b.rank; if (av == null) return 1; if (bv == null) return -1; return st.dir * (typeof av === 'string' ? av.localeCompare(bv) : av - bv); });

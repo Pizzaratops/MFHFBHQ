@@ -27,7 +27,7 @@ function load(file, name) {
   new Function('ctx', s.replace(/^const (\w+)/mg, 'ctx.$1'))(ctx);
   return ctx[name];
 }
-const norm = n => n.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[.'’]/g, '').replace(/\s+(jr|sr|ii|iii|iv)$/i, '').toLowerCase().trim();
+const { keyOf: norm } = require('../../../sports/nba/scripts/lib/names');
 const TEAM = { SA: 'SAS', NY: 'NYK', GS: 'GSW', NO: 'NOP', UTAH: 'UTA', WSH: 'WAS', PHO: 'PHX' };
 const team = t => TEAM[t] || t;
 const fpOf = r => r.PTS + r.REB + 1.5 * r.AST + 2 * r.STL + 2 * r.BLK - 2 * r.TO - 0.5 * (r.FGA - r.FGM) - 0.5 * (r.FTA - r.FTM);

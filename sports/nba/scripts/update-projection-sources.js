@@ -34,9 +34,7 @@ const date = arg('date') || new Date().toISOString().slice(0, 10);
 const inputs = { b: arg('bbm'), c: arg('hashtag') };
 if (!inputs.b && !inputs.c) { console.error('Mindestens --bbm=… oder --hashtag=… angeben.'); process.exit(1); }
 
-const sb = {}; vm.createContext(sb);
-vm.runInContext(fs.readFileSync(path.join(NBA, 'data', 'aliases.js'), 'utf8') + '\nthis.N = normalizeName;', sb);
-const norm = sb.N;
+const norm = require('./lib/names').keyOf;
 fs.mkdirSync(SRC_DIR, { recursive: true });
 
 // 1) Quellen sichern + ersetzen

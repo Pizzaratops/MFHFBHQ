@@ -49,15 +49,7 @@ function loadVmValue(file, varName) {
   return sandbox.__X__;
 }
 
-function normalizeName(raw) {
-  if (!raw) return '';
-  let s = raw.toLowerCase().trim();
-  s = s.replace(/\./g, '');
-  s = s.replace(/['\u2019\u2018`]/g, '');
-  s = s.replace(/\b(jr|sr|iii|ii)\b/g, '');
-  s = s.replace(/\s+/g, ' ').trim();
-  return NAME_FIRST_ALIASES[s] || s;
-}
+const { keyOf } = require('../../../sports/nba/scripts/lib/names'); // Regel: core/names.js + sports/nba/data/aliases.js
 
 // ── Wertlogik: seit 23.11.2026 direkt aus dem Hub-Tool tools/nba-trades.js ──
 // (dieselbe Rechnung wie im Trade Analyzer: Rang-Kurve aus dem Backtest, Dynasty
@@ -88,10 +80,9 @@ function computeFrozen(playersA, playersB) {
 function detectAndSaveTrades(oldRosters, newRosters, { root = ROOT } = {}) {
   const tradeHistoryPath = path.join(root, 'data', 'trade-history.js');
   const DYNASTY_PLAYERS = loadVmValue(path.join(root, 'data', 'rankings.js'), 'DYNASTY_PLAYERS');
-  global.NAME_FIRST_ALIASES = loadVmValue(path.join(SPORT_DATA, 'aliases.js'), 'NAME_FIRST_ALIASES') || {};
   const TEAMS = loadVmValue(path.join(root, 'data', 'teams-rosters.js'), 'TEAMS');
 
-  const dynastyByNorm = new Map(DYNASTY_PLAYERS.map(p => [normalizeName(p[1]), p]));
+  const dynastyByNorm = new Map(DYNASTY_PLAYERS.map(p => [keyOf(p[1]), p]));
 
   const oldOwnership = {}, newOwnership = {};
   Object.keys(oldRosters).forEach(tid => (oldRosters[tid] || []).forEach(p => { oldOwnership[p.name] = parseInt(tid); }));
@@ -115,7 +106,7 @@ function detectAndSaveTrades(oldRosters, newRosters, { root = ROOT } = {}) {
   }
 
   function makePlayerObj(name, ownerTid) {
-    const dp = dynastyByNorm.get(normalizeName(name));
+    const dp = dynastyByNorm.get(keyOf(name));
     const team = TEAMS.find(t => t.id === ownerTid);
     // NBA-Team/Position ueber ALLE Teams im NEUEN Rosterstand suchen,
     // nicht nur bei ownerTid: der Spieler steht dort (dem abgebenden

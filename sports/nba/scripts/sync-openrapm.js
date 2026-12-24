@@ -35,8 +35,7 @@ const OUT = path.join(DATA, 'openrapm.js');
 const URL = 'https://raw.githubusercontent.com/bbstats/openrapm/main/docs/data/ratings.json';
 const ORAPM_UP = -0.36, ORAPM_DOWN = -1.97, MPG_MAX = 24, MIN_POSS = 1000, MIN_GAMES = 5;
 
-const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-  .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+const { keyOf: normKey } = require('./lib/names');
 
 function loadConst(file, name) {
   const p = path.join(DATA, file);

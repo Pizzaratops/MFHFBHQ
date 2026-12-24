@@ -325,6 +325,13 @@ jobs:
         continue-on-error: true
         run: node scripts/prune-raw-data.js --keep-days=400 --keep-days-games=120
 
+      # Seit 24.12.2026: neue Schreibweisen finden („Herb“ = „Herbert Jones“), bevor gerechnet wird. Sichere Fälle gehen in
+      # data/aliases.js, unklare in data/name-check.js (zeigt der Wächter)
+      - name: Namensprüfung (Schreibweisen der Quellen gegen die NBA-Kader)
+        id: namen
+        continue-on-error: true
+        run: node scripts/check-names.js
+
       - name: Weekly/Monthly (livescores-aggregate.js)
         id: aggregate
         continue-on-error: true
@@ -435,7 +442,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.daily.outcome == 'failure' || steps.preseason.outcome == 'failure' || steps.livescores.outcome == 'failure' || steps.boxscores.outcome == 'failure' || steps.prune.outcome == 'failure' || steps.aggregate.outcome == 'failure' || steps.offseason.outcome == 'failure' || steps.laststats.outcome == 'failure' || steps.postdraft.outcome == 'failure' || steps.rolling.outcome == 'failure' || steps.pbpgate.outcome == 'failure' || steps.pbpins.outcome == 'failure' || steps.liveproj.outcome == 'failure' || steps.injuries.outcome == 'failure' || steps.powerrank.outcome == 'failure' || steps.powerscore.outcome == 'failure' || steps.nba30.outcome == 'failure'
+        if: steps.daily.outcome == 'failure' || steps.preseason.outcome == 'failure' || steps.livescores.outcome == 'failure' || steps.boxscores.outcome == 'failure' || steps.prune.outcome == 'failure' || steps.namen.outcome == 'failure' || steps.aggregate.outcome == 'failure' || steps.offseason.outcome == 'failure' || steps.laststats.outcome == 'failure' || steps.postdraft.outcome == 'failure' || steps.rolling.outcome == 'failure' || steps.pbpgate.outcome == 'failure' || steps.pbpins.outcome == 'failure' || steps.liveproj.outcome == 'failure' || steps.injuries.outcome == 'failure' || steps.powerrank.outcome == 'failure' || steps.powerscore.outcome == 'failure' || steps.nba30.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden trotzdem gespeichert."
           exit 1

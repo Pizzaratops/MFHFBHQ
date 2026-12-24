@@ -69,27 +69,8 @@ function loadVmObject(filePath, varName) {
   return sandbox.__RESULT__;
 }
 
-const NAME_ALIASES = loadVmObject(path.join(SPORT_DATA, 'aliases.js'), 'NAME_ALIASES') || {};
-const NAME_FIRST_ALIASES = {
-  'nicolas claxton': 'nic claxton', 'alexandre sarr': 'alex sarr',
-  'cameron johnson': 'cam johnson', 'cameron boozer': 'cam boozer',
-  'ronald holland ii': 'ron holland', 'ronald holland': 'ron holland',
-};
+const { keyOf } = require('./lib/names'); // Regel: core/names.js + sports/nba/data/aliases.js
 function stripDiacritics(s) { return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
-function baseNormalize(raw) {
-  if (!raw) return '';
-  let s = stripDiacritics(raw).toLowerCase().trim();
-  s = s.replace(/\./g, '').replace(/['\u2019\u2018`]/g, '');
-  return s;
-}
-function normalizeName(raw) {
-  let s = baseNormalize(raw).replace(/\b(jr|sr|iii|ii)\b/g, '').replace(/\s+/g, ' ').trim();
-  return NAME_FIRST_ALIASES[s] || s;
-}
-function aliasCanonical(raw) {
-  const base = baseNormalize(raw).replace(/\s+/g, ' ').trim();
-  return NAME_ALIASES[base] || null;
-}
 
 // Namens-Kanonisierung: Schreibweisen aus ALLEN NBA-Ligen — Form [rang, name] wie
 // DYNASTY_PLAYERS. Reihenfolge: Funkytown zuerst, TTHQ-Dynasty-Rangliste ZULETZT, weil
@@ -101,14 +82,9 @@ const DYNASTY_PLAYERS = [
   ...(loadVmArray(path.join(LEAGUES_DIR, 'tthq', 'data', 'rankings.js'), 'DYNASTY_PLAYERS') || []),
 ];
 const dynastyByNorm = new Map();
-DYNASTY_PLAYERS.forEach(p => dynastyByNorm.set(normalizeName(p[1]), p));
+DYNASTY_PLAYERS.forEach(p => dynastyByNorm.set(keyOf(p[1]), p));
 function canonicalName(rawName) {
-  const aliasName = aliasCanonical(rawName);
-  if (aliasName) {
-    const m = dynastyByNorm.get(normalizeName(aliasName));
-    if (m) return m[1];
-  }
-  const m = dynastyByNorm.get(normalizeName(rawName));
+  const m = dynastyByNorm.get(keyOf(rawName));
   return m ? m[1] : stripDiacritics(rawName).trim();
 }
 

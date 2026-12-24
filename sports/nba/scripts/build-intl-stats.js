@@ -12,9 +12,7 @@ const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.join(__dirname, '..', '..', '..');
 const CACHE = path.join(ROOT, 'sports', 'cbb', 'scripts', 'model', 'cache', 'intl');
 const OUT = path.join(ROOT, 'sports', 'nba', 'data', 'intl-stats.js');
-const nk0 = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z]/g, '');
-const ALIAS = { klarkriethauser: 'klarkreithauser' };
-const nk = s => { const k = nk0(s); return ALIAS[k] || k; };
+const nk = s => require('./lib/names').keyOf(s).replace(/ /g, ''); // wie nk() in tools/nba-collegescouting.js
 const load = (f, v) => new Function(fs.readFileSync(f, 'utf8') + `;return ${v};`)();
 
 const board = load(path.join(ROOT, 'sports', 'nba', 'data', 'prospect-board-nba.js'), 'PROSPECT_BOARD_NBA');

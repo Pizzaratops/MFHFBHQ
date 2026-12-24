@@ -93,9 +93,9 @@
 
   function tbody(ctx, all, st) {
     const e = ctx.ui.esc, nba = N();
-    const q = st.q.toLowerCase().trim();
+    const hit = nba.search(st.q);
     let list = all.filter(p => (st.own === 'all' || (st.own === 'free' ? !p.owner : !!p.owner))
-      && (!q || p.name.toLowerCase().includes(q) || String(p.team || '').toLowerCase().includes(q) || (p.owner && p.owner.name.toLowerCase().includes(q))));
+      && hit(p.name, p.team, p.owner && p.owner.name));
     const dir = st.asc ? 1 : -1;
     list = list.slice().sort((a, b) => {
       const nn = v => (v == null && st.sort === 'drk' ? -9999 : v);

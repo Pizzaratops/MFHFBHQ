@@ -56,12 +56,9 @@ const decode = s => String(s || '')
   .replace(/&amp;/g, '&').replace(/&#39;|&#039;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"')
   .replace(/&nbsp;/g, ' ').replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
   .trim();
-// Namens-Schlüssel: ohne Akzente, Suffixe, Satzzeichen
-const nk = s => decode(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-  .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z]/g, '');
-// bekannte Schreibvarianten zwischen den Boards
-const ALIAS = { klarkriethauser: 'klarkreithauser', milonmomcilovic: 'milanmomcilovic', davisfogel: 'davisfogle', malachmoreno: 'malachimoreno', arfandiane: 'arafandiane', neoavdalas: 'neoklisavdalas', nikkhamenia: 'nikolaskhamenia' };
-const key = s => { const k = nk(s); return ALIAS[k] || k; };
+// Namensschlüssel wie im ganzen Hub (core/names.js, Aliase in sports/nba/data/aliases.js), „Rob“ und „Robert Wright III“ sind einer
+const { keyOf } = require('./lib/names');
+const key = s => keyOf(decode(s));
 
 function parseTankathon(html) {
   const out = [];

@@ -367,14 +367,13 @@
 
   function sideList(ctx, m, st, side) {
     const s = st[side], mode = st.mode;
-    const q = (s.q || '').toLowerCase().trim();
+    const q = (s.q || '').trim(), hit = N().search(q);
     const tid = s.tt && s.tt !== 'unowned' ? Number(s.tt) : null;
     const selected = s.sel;
     const isSel = p => selected.some(r => sameRef(r, ref(p)));
     let pickHtml = '';
     if (tid) {
-      const matching = m.picks.filter(p => p.currentOwner === tid).filter(p => !q
-        || String(p.year).includes(q) || String(p.round).includes(q) || p.orig.name.toLowerCase().includes(q));
+      const matching = m.picks.filter(p => p.currentOwner === tid).filter(p => hit(p.year, p.round, p.orig.name));
       if (matching.length) {
         pickHtml = `<div class="tr-nba-sec">📋 Draft Picks · ${matching.length}</div>` + matching.map(p => {
           const on = isSel(p);
@@ -391,7 +390,7 @@
       if (s.nba && p.nba !== s.nba) return false;
       if (s.tt === 'unowned' && p.ownerId !== null) return false;
       if (tid && p.ownerId !== tid) return false;
-      if (q && !(p.name.toLowerCase().includes(q) || String(p.nba).toLowerCase().includes(q) || (p.owner && p.owner.name.toLowerCase().includes(q)))) return false;
+      if (!hit(p.name, p.nba, p.owner && p.owner.name)) return false;
       return true;
     });
     let playerHtml = pickHtml && filtered.length ? `<div class="tr-nba-sec">👤 Spieler · ${filtered.length}</div>` : '';
@@ -722,12 +721,11 @@
 
   function giveList(m, st, give) {
     const e = esc;
-    const q = st.q.toLowerCase().trim();
+    const q = st.q.trim(), hit = N().search(q);
     const isMaxed = give.length >= st.nGive;
     if (st.pickMode === 'give_picks') {
       const pool = buildTFPickPool(m, st.mode).filter(p => (st.giveTeam ? p.currentOwner === st.giveTeam : true));
-      const filtered = q ? pool.filter(p => String(p.year).includes(q) || p.name.toLowerCase().includes(q)
-        || (p.curr && p.curr.name.toLowerCase().includes(q)) || (p.orig && p.orig.name.toLowerCase().includes(q))) : pool;
+      const filtered = pool.filter(p => hit(p.year, p.name, p.curr && p.curr.name, p.orig && p.orig.name));
       if (!filtered.length) return '<div class="tr-nba-none">Keine Picks verfügbar.</div>';
       const selKeys = new Set(give.filter(p => p.isPick).map(p => p.pickKey));
       return filtered.map(p => {
@@ -741,7 +739,7 @@
       }).join('');
     }
     const pool = buildTFPlayerPool(m, st.mode).filter(p => !(st.giveTeam && p.ownerId !== st.giveTeam));
-    const filtered = q ? pool.filter(p => p.name.toLowerCase().includes(q) || String(p.nba).toLowerCase().includes(q)) : pool;
+    const filtered = pool.filter(p => hit(p.name, p.nba));
     // Original: Liste erst nach Eingabe. Hier zusätzlich, sobald ein Team gewählt ist.
     if (!q && !st.giveTeam) return '<div class="tr-nba-none">Tippe zum Suchen … (oder oben ein Team wählen)</div>';
     if (!filtered.length) return '<div class="tr-nba-none">Keine Spieler gefunden.</div>';

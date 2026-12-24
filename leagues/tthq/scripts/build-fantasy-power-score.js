@@ -105,38 +105,8 @@ const PROJ_ROWS = Object.entries(LIVE_PROJECTIONS).filter(([, p]) => p && (p.pts
 // sind alle Rookies oder Spieler mit fehlender/keiner 2025/26-Saison
 // (siehe Skip-Report am Ende des Laufs).
 // ------------------------------------------------------------
-function normalizeName(n) {
-  return n
-    .toLowerCase()
-    .replace(/\./g, '')
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '')
-    .replace(/-/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-// Spitznamen/Kurzformen, die durch reine Suffix-/Punkt-Normalisierung
-// nicht aufgelöst werden (live gefunden, 2026-09-05).
-// WICHTIG: Keys sind die Form NACH normalizeName() (Suffixe wie "II"
-// sind zu diesem Zeitpunkt schon entfernt) -- "ronald holland ii" wird
-// zu "ronald holland", nicht "ronald holland ii".
-// Seit 23.11.2026 zusätzlich die hub-weite, handgepflegte Alias-Liste (sports/nba/data/aliases.js):
-// beide Schreibweisen werden auf denselben Schlüssel (Form nach normalizeName) gebracht.
-let HUB_ALIAS = new Map();
-try {
-  const A = loadConst(path.join('..', '..', 'sports', 'nba', 'data', 'aliases.js'), 'NAME_ALIASES') || {};
-  HUB_ALIAS = new Map(Object.entries(A).map(([k, v]) => [normalizeName(stripAccentsA(k)), normalizeName(stripAccentsA(v))]));
-} catch (e) { console.warn('aliases.js nicht geladen:', e.message); }
-function stripAccentsA(n) { return String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
-const canonKey = n => { const k = normalizeName(stripAccentsA(n)); const h = HUB_ALIAS.get(k) || k; return NAME_ALIASES[h] || h; };
-
-const NAME_ALIASES = {
-  'ronald holland': 'ron holland',
-  'alex sarr': 'alexandre sarr',
-  'cameron johnson': 'cam johnson',
-  'herbert jones': 'herb jones',
-  'nic claxton': 'nicolas claxton',
-};
+// Seit 24.12.2026: Regel und Alias-Liste des Hubs (core/names.js, sports/nba/data/aliases.js)
+const { keyOf: canonKey } = require('../../../sports/nba/scripts/lib/names');
 
 const stripAccents = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
 function indexRows(rows) {

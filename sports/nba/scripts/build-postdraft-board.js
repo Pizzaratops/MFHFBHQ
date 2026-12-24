@@ -66,15 +66,7 @@ function loadVmObject(filePath, varName) {
   return sandbox.__RESULT__;
 }
 
-function normalizeName(raw) {
-  if (!raw) return '';
-  let s = raw.toLowerCase().trim();
-  s = s.replace(/\./g, '');
-  s = s.replace(/['\u2019\u2018`]/g, '');
-  s = s.replace(/\b(jr|sr|iii|ii)\b/g, '');
-  s = s.replace(/\s+/g, ' ').trim();
-  return s;
-}
+const { keyOf: normalizeName } = require('./lib/names');
 
 function mean(arr) { return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0; }
 function stdDev(arr, m) {

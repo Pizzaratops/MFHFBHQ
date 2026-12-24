@@ -5,11 +5,11 @@
 //    - Kategorien + Gewichte (matchup-planner.js MP_WEIGHTS / MP_CATS,
 //      livescores.js LS_WEIGHT_CATS)
 //    - Score-Modi z / zcap / pctl (score-mode.js, UNVERÄNDERT)
-//    - Namens-Normalisierung (data/aliases.js normalizeName, UNVERÄNDERT)
+//    - Namensschlüssel key(): Regel in core/names.js, Ausnahmen in data/aliases.js
 //    - NBA-Teamnamen inkl. ESPN-Sondercodes (livescores.js LS_TEAM_NAMES)
 //
-//  MFHFB.nba.init(data)  einmal pro Seite mit den geladenen Daten aufrufen
-//                        (übernimmt NAME_FIRST_ALIASES aus sport:aliases)
+//  MFHFB.nba.init(data)  einmal pro Seite mit den geladenen Daten aufrufen. Die Alias-Liste
+//                        lädt js/hub.js für jede NBA-Seite mit und setzt sie über aliases(data).
 // ============================================================
 
 window.MFHFB = window.MFHFB || {};
@@ -32,24 +32,22 @@ MFHFB.nba = (function () {
   const MP_WEIGHTS = { pts: 0.9, reb: 1, ast: 1, stl: 0.75, blk: 0.75, tpm: 0.75, fgImpact: 1, ftImpact: 0.85, to: 0.25 };
 
   // ---------- Namen ----------
-  let FIRST = {};
+  //  key('Luka Dončić') === key('Luka Doncic'), key('Kevin Porter Jr.') === key('Kevin Porter'), key('Alexandre Sarr') === key('Alex Sarr').
+  //  Regel: core/names.js, dieselbe wie in den Skripten (sports/nba/scripts/lib/names.js). Ausnahmen: data/aliases.js.
+  let aliasSrc = null, keyFn = MFHFB.names.keyer({});
+  function aliases(data) {
+    const src = (data && data.NAME_FIRST_ALIASES) || null;
+    if (src ? src !== aliasSrc : aliasSrc && data && data.CBB_SCHOOLS) { aliasSrc = src; keyFn = MFHFB.names.keyer(src ? { ...data.NAME_AUTO_ALIASES, ...src } : {}); }
+  }
+  const key = raw => keyFn(raw);
+  // Suchfeld: const passt = nba.search(q); passt(p.name, p.team). „doncic“ findet „Dončić“, „porter jr“ findet „Kevin Porter“
+  const search = q => MFHFB.names.search(q, key);
   function init(data) {
-    if (data && data.NAME_FIRST_ALIASES) FIRST = data.NAME_FIRST_ALIASES;
+    aliases(data);
     if (data && data.TEAMS_LIVE) seasonTeams(data);
     // College (Dizzle CBB): Schul-Kürzel → Name (sports/cbb/data/schools.js)
     if (data && Array.isArray(data.CBB_SCHOOLS)) data.CBB_SCHOOLS.forEach(s => { if (!TEAM_NAMES[s.short]) TEAM_NAMES[s.short] = s.name; });
     return api;
-  }
-  // = normalizeName() aus data/aliases.js
-  function key(raw) {
-    if (!raw) return '';
-    let s = String(raw).toLowerCase().trim();
-    s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    s = s.replace(/\./g, '');
-    s = s.replace(/['’‘`]/g, '');
-    s = s.replace(/\b(jr|sr|iii|ii)\b/g, '');
-    s = s.replace(/\s+/g, ' ').trim();
-    return FIRST[s] || s;
   }
 
   // ---------- NBA-Teams ----------
@@ -452,7 +450,7 @@ MFHFB.nba = (function () {
   };
 
   const api = {
-    ESPN_PRO, canonTeam, formText, NBA_ABBRS, CATS, Z_KEYS, MP_WEIGHTS, init, key, teamName, TEAM_NAMES, leagueTeams, roster, ownerIndex, preDraft, unicorn, unicornBadge, record, initials, teamColor, injury,
+    ESPN_PRO, canonTeam, formText, NBA_ABBRS, CATS, Z_KEYS, MP_WEIGHTS, init, aliases, key, search, teamName, TEAM_NAMES, leagueTeams, roster, ownerIndex, preDraft, unicorn, unicornBadge, record, initials, teamColor, injury,
     tcStyle, picks, openPicks, nextDraftYear, lastDraftDone, draftOrder, draftDates, draftInfo, keepers, espnLeague, finalOf, endNote, experience, nbaPicks, projSeason, projRanks, dynastyIndex, dobIndex, age, teamAge, periodDays, rankTier, rankBadge,
     MODES, getMode, setMode, modeControl, bindModeControl, fromCatZ, fmtScore, scorePositive, scoreLabel, percentileOf, heat,
   };

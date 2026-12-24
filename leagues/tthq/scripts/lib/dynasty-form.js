@@ -42,14 +42,7 @@ function load(file, names) {
   return new Function(`${fs.readFileSync(file, 'utf8')}\n;return {${names.map(n => `${n}: typeof ${n} !== 'undefined' ? ${n} : null`).join(',')}};`)();
 }
 
-// Namensschlüssel über Beyaz' Alias-Liste. Ausnahme: Der Alias „Mouhamadou → Mouhamed Gueye“
-// wirft zwei Spieler zusammen (Free Agent, geb. 1998, und Hawks, geb. 2002).
-const A = load(path.join(SPORT_DATA, 'aliases.js'), ['NAME_ALIASES', 'normalizeName']);
-const KEEP_APART = new Set(['mouhamadou gueye']);
-function keyOf(raw) {
-  const lower = String(raw || '').toLowerCase().trim();
-  return KEEP_APART.has(lower) ? lower : A.normalizeName((A.NAME_ALIASES || {})[lower] || raw);
-}
+const { keyOf } = require('../../../../sports/nba/scripts/lib/names'); // Regel: core/names.js + sports/nba/data/aliases.js
 
 // „2026-27“: die Saison, zu der ein Tag gehört (Sommer zählt zur alten Saison, wie in aggregate-core.js ab 1. August neu)
 function seasonOf(date) {

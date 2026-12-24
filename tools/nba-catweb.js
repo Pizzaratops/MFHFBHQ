@@ -93,8 +93,8 @@
     return m ? m[1].replace(/\./g, '').toUpperCase() : null;
   }
   function suffixConflict(a, b) { const x = suffix(a), y = suffix(b); return !!(x && y && x !== y); }
-  const BLOCKLIST = new Set([['gary payton ii', 'gary payton'].sort().join('|')]);
-  const isBlockedPair = (a, b) => BLOCKLIST.has([String(a || '').trim().toLowerCase(), String(b || '').trim().toLowerCase()].sort().join('|'));
+  // Vater und Sohn heißen gleich (Gary Trent 2003/04 und Gary Trent Jr.): Wer in der Saison noch keine 18 war, ist es nicht
+  const tooYoung = (env, norm, seasonKey) => seasonKey !== 'current' && env.born.has(norm) && Number(String(seasonKey).slice(0, 4)) - env.born.get(norm) < 18;
 
   function percentileOf(sortedAsc, v) {
     const n = sortedAsc.length;
@@ -142,7 +142,7 @@
     const teams = nba.leagueTeams(data, true);
     const teamById = {};
     teams.forEach(t => { teamById[t.id] = t; });
-    const env = { ctx, data, league: ctx.league, norm: nba.key, aliases: data.NAME_ALIASES || {}, rosters, teams, teamById, idx: new Map(), pools: new Map() };
+    const env = { ctx, data, league: ctx.league, norm: nba.key, born: new Map((data.BEST_AVAILABLE_BOARD || []).filter(p => p.dob).map(p => [nba.key(p.name), Number(String(p.dob).slice(0, 4))])), rosters, teams, teamById, idx: new Map(), pools: new Map() };
     envCache = { data: ctx.data, league: ctx.league.key, env };
     return env;
   }
@@ -217,17 +217,14 @@
       (env.rosters[tid] || []).forEach(p => {
         pool.rosteredCount++;
         const norm = env.norm(p.name);
-        const canon = env.aliases[norm] || null;
-        const s = seasonIdx.get(norm) || (canon ? seasonIdx.get(env.norm(canon)) : null);
-        if (!s) return;
-        if (suffixConflict(p.name, s.name) || isBlockedPair(p.name, s.name)) return;
+        const s = seasonIdx.get(norm);
+        if (!s || suffixConflict(p.name, s.name) || tooYoung(env, norm, seasonKey)) return;
         rows.push({
           name: p.name, pos: p.pos, nbaTeam: p.team, teamId: parseInt(tid, 10),
           min: s.min, games: s.games, experience: s.experience || null, rank: s.rank || null,
           raw: { pts: s.pts, tpm: s.tpm, reb: s.reb, ast: s.ast, stl: s.stl, blk: s.blk, tov: s.tov, fgPct: s.fgPct, ftPct: s.ftPct },
         });
         usedNorms.add(norm);
-        if (canon) usedNorms.add(env.norm(canon));
         usedNorms.add(env.norm(s.name));
       });
     });
@@ -340,16 +337,11 @@
       if (st.team === 'FA') { if (p.teamId !== null) return false; } else if (p.teamId !== parseInt(st.team, 10)) return false;
     }
     if (st.exp && st.exp !== 'all' && p.experience !== st.exp) return false;
-    const q = String(st.q || '').trim().toLowerCase();
-    if (q && !`${p.name} ${p.nbaTeam || ''} ${p.pos || ''}`.toLowerCase().includes(q)) return false;
-    return true;
+    return !String(st.q || '').trim() || N().search(st.q)(p.name, p.nbaTeam, p.pos);
   }
   function compareCandidates(pool, mainName, excludeName, query) {
-    const q = (query || '').trim().toLowerCase();
-    return pool.filter(x => {
-      if (x.name === mainName || x.name === excludeName) return false;
-      return !q || `${x.name} ${x.nbaTeam || ''} ${x.pos || ''}`.toLowerCase().includes(q);
-    });
+    const hit = N().search(query);
+    return pool.filter(x => x.name !== mainName && x.name !== excludeName && hit(x.name, x.nbaTeam, x.pos));
   }
   function optionsHTML(env, players, selKey) {
     const e = MFHFB.ui.esc;

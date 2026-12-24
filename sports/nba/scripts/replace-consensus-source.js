@@ -30,11 +30,7 @@ if (!/^[abc]$/.test(letter || '') || !inPath || !consPath) {
   process.exit(1);
 }
 
-// normalizeName aus den sportweiten Aliases
-const ALIASES = path.join(__dirname, '..', 'data', 'aliases.js');
-const sb = {}; vm.createContext(sb);
-vm.runInContext(fs.readFileSync(ALIASES, 'utf8') + '\nthis.__N__ = normalizeName;', sb);
-const norm = sb.__N__;
+const norm = require('./lib/names').keyOf;
 
 const round = (v, d = 2) => Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
 // --- identisch zu build-consensus-projections.js (TTHQ-Fassung) ---

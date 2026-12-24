@@ -82,8 +82,6 @@
     'Oklahoma City Thunder': 'OKC', 'Orlando Magic': 'ORL', 'Philadelphia 76ers': 'PHI', 'Phoenix Suns': 'PHX', 'Portland Trail Blazers': 'POR',
     'Sacramento Kings': 'SAC', 'San Antonio Spurs': 'SAS', 'Toronto Raptors': 'TOR', 'Utah Jazz': 'UTA', 'Washington Wizards': 'WAS', 'Free Agents': 'FA',
   };
-  // basketball.de-Name → Projections-Name, wo die Normalisierung nicht reicht
-  const NAME_FIX = { 'gregory jackson': 'gg jackson', 'elijah harkless': 'ej harkless', 'nahshon hyland': 'bones hyland', 'maleek thomas': 'meleek thomas' };
   // Verletzungen kommen seit 10.11.2026 automatisch aus der ESPN-Liste
   // (sport:injuries, nba-sync). Hier nur noch, was ESPN nicht führt:
   // gewaivt / Karriereende / Saison vorbei. [Verfügbarkeit, Label]
@@ -114,16 +112,18 @@
   const sum = (a, fn) => a.reduce((s, x) => s + fn(x), 0);
   const fmtDate = d => { const [y, m, dd] = d.split('-'); return `${dd}.${m}.${y}`; };
   const flip = n => { const i = n.indexOf(','); return i < 0 ? n.trim() : n.slice(i + 1).trim() + ' ' + n.slice(0, i).trim(); };
-  const nkey = raw => { const k = MFHFB.nba.key(raw); return NAME_FIX[k] || k; };
+  const nkey = raw => MFHFB.nba.key(raw);
   const squash = k => String(k).replace(/[^a-z]/g, '');
   const valueStyle = (v, pool) => { const k = pool && pool.scale || 1, t = Math.max(0, Math.min(1, (v / k - 2) / 2.5)); return `color:hsl(${Math.round(t * 140)},62%,48%)`; };
 
   // ---------------- Speicher (mfhfb:usm:*) ----------------
+  // Gespeicherte Schlüssel von vor dem 24.12.2026 („michaelporter“) auf die heutige Form („mikeporter“) bringen
+  const heute = k => { const f = Object.keys(MFHFB.names.FIRST).find(x => String(k).startsWith(x)); return f ? MFHFB.names.FIRST[f] + String(k).slice(f.length) : k; };
   const S = {
     snaps: st => { const l = st.getJSON('snapshots', []); return Array.isArray(l) ? l : []; },
-    ovr: st => st.getJSON('overrides', {}) || {},
-    draft: st => st.getJSON('draft', []) || [],
-    team: st => st.getJSON('team', null),
+    ovr: st => Object.fromEntries(Object.entries(st.getJSON('overrides', {}) || {}).map(([k, v]) => [heute(k), v])),
+    draft: st => (st.getJSON('draft', []) || []).map(heute),
+    team: st => { const t = st.getJSON('team', null); return t && Array.isArray(t.keys) ? { ...t, keys: t.keys.map(heute) } : t; },
   };
   // Mein Team: Standard ist der echte Kader aus dem täglichen Sync (usm-live.js). Ein im Tool
   // geändertes Team (Trade „Ausführen“, Restbudget) gilt nur, solange es neuer ist als der Sync.
@@ -266,9 +266,8 @@
   // Rollen-Abhängigkeiten (leagues/usm/scripts/build-roles.js): Spieler, deren aktuelle Rolle an einem
   // verletzten oder gerade zurückgekehrten Mitspieler hängt.
   let ROLES = new Map();
-  const roleKey = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.'’]/g, '').replace(/\s+(jr|sr|ii|iii|iv)$/i, '').toLowerCase().trim();
   function roleTag(p) {
-    const l = ROLES.get(roleKey(p.short));
+    const l = ROLES.get(nkey(p.short));
     if (!l || !l.length) return '';
     const txt = l.map(r => r.kind === 'out'
       ? `${r.mate} fehlt${r.ret ? ' (zurück ~' + fmtDate(r.ret).slice(0, 6) + ')' : ''}: mit ihm ${f1(r.with.fpg)} FP/G (${f1(r.with.min)} min), ohne ihn ${f1(r.without.fpg)} FP/G (${f1(r.without.min)} min)`
@@ -292,7 +291,8 @@
 
   function buildPool(data, st) {
     MFHFB.nba.init(data);
-    ROLES = new Map(Object.entries((data.USM_ROLES && data.USM_ROLES.players) || {}).map(([k, v]) => [roleKey(k), v]));
+    ROLES = new Map(Object.entries((data.USM_ROLES && data.USM_ROLES.players) || {}).map(([k, v]) => [nkey(k), v]));
+    const gone = new Map(Object.entries(STATUS).map(([n, v]) => [nkey(n), v]));
     const horizon = horizonOf(st);
     const snaps = allSnapshots(data, st);
     const cur = snaps[snaps.length - 1], prev = snaps.length > 1 ? snaps[snaps.length - 2] : null;
@@ -344,7 +344,7 @@
         const bg = box.by.get(k), played = (fpgSnap > 0 && fpSnap > 0 ? Math.round(fpSnap / fpgSnap) : 0) + (bg ? bg[2] : 0);
         av = Math.max(0.5, Math.min(0.97, (av * 30 + Math.min(played, seen)) / (30 + seen)));
       }
-      const sd = STATUS[MFHFB.nba.key(short)];
+      const sd = gone.get(nkey(short));
       if (sd) { av = Math.min(av, sd[0]); status = sd[1]; }
       else {
         const ij = injuryShare(data, inj.get(k), abbr, horizon);
@@ -745,10 +745,10 @@
       const COLS = [['', 'l', null], ['Spieler', 'l', 'short'], ['Team', 'l', 'abbr'], ['Pos', 'l', 'pos'], ['Gehalt', 'num', 'sal'], ['Min', 'num', 'min'],
         ['FP/G', 'num', 'fpg'], ['Verf.', 'num', 'av'], ...(pool.horizon === 'game' ? [] : [['Sp.', 'num', 'ng']]), [pool.horizon === 'game' ? 'EV' : 'EV ' + HORIZONS[pool.horizon].short, 'num', 'ev'], ['FP/Mio', 'num', 'value'], ['FP/G 25-26', 'num', 'fp26']];
       function table(s) {
-        const q = $('usmSearch').value.trim().toLowerCase(), minF = +$('usmMinF').value || 0;
+        const q = $('usmSearch').value.trim().toLowerCase(), hit = MFHFB.nba.search(q), minF = +$('usmMinF').value || 0;
         let l = pool.players.filter(p => (view.pos === 'ALL' || p.pos === view.pos) && (!$('usmFA').checked || p.team !== 'Free Agents')
           && (!$('usmRk').checked || p.rookie) && (p.min >= minF || draft.includes(p.key))
-          && (!q || p.short.toLowerCase().includes(q) || p.team.toLowerCase().includes(q) || p.abbr.toLowerCase() === q));
+          && (hit(p.short, p.team) || p.abbr.toLowerCase() === q));
         if ($('usmAff').checked) l = l.filter(p => draft.includes(p.key) || canAdd(p, s));
         const k = view.sort;
         l.sort((a, b) => typeof a[k] === 'string' ? view.dir * a[k].localeCompare(b[k]) : view.dir * ((a[k] ?? -1) - (b[k] ?? -1)));
@@ -957,8 +957,8 @@
       const dc = d => `<span class="${d > 0.004 ? 'up' : d < -0.004 ? 'down' : 'muted'}">${d > 0 ? '+' : ''}${f1(d, 2)}</span>`;
       const $ = id => root.querySelector('#' + id);
       function tbl() {
-        const q = $('usmSalQ').value.trim().toLowerCase(), s = $('usmSalSort').value;
-        let l = pool.players.filter(p => p.team !== 'Free Agents' && (!$('usmSalMine').checked || mine.has(p.key)) && (!q || p.short.toLowerCase().includes(q)));
+        const hit = MFHFB.nba.search($('usmSalQ').value), s = $('usmSalSort').value;
+        let l = pool.players.filter(p => p.team !== 'Free Agents' && (!$('usmSalMine').checked || mine.has(p.key)) && hit(p.short));
         const gz = p => p.tgt == null ? -99 : p.gap, gza = p => p.tgt == null ? 99 : p.gap;
         l.sort((a, b) => s === 'd1' ? d1(b) - d1(a) : s === 'd1a' ? d1(a) - d1(b) : s === 'd0' ? d0(b) - d0(a) : s === 'gap' ? gz(b) - gz(a) : s === 'gapa' ? gza(a) - gza(b) : b.sal - a.sal);
         $('usmSalTbl').innerHTML = `<thead><tr><th>Spieler</th><th class="num">FP/G</th><th class="num">Gehalt</th><th class="num" title="Erwartetes Gehalt ab Sonntag 22:00: Formel + Transfer-Rest der Vorwoche">Neu</th></tr></thead><tbody>`
@@ -1110,9 +1110,9 @@
       const q = root.querySelector('#usmRkQ'); if (!q || !R || !L) return;
       const watch = new Set((L.watch || []).map(w => w.team));
       q.addEventListener('input', () => {
-        const s = q.value.trim().toLowerCase(), out = root.querySelector('#usmRkHits');
+        const s = q.value.trim(), hit = MFHFB.names.search(s), out = root.querySelector('#usmRkHits');
         if (s.length < 2) { out.innerHTML = ''; return; }
-        const hits = R.rows.filter(r => (r[2] + ' ' + r[3]).toLowerCase().includes(s)).slice(0, 15)
+        const hits = R.rows.filter(r => hit(r[2], r[3], r[2] + ' ' + r[3])).slice(0, 15)
           .map(r => ({ rank: r[0], diff: r[1], team: r[2], mgr: r[3], pts: r[4], day: r[5], dayRank: r[7] }));
         out.innerHTML = hits.length ? `<div class="usm-tbl"><table class="table compact usm-table usm-fit">${rankHead}<tbody>${hits.map(r => rankRow(r, L.me.team, watch)).join('')}</tbody></table></div>` : '<p class="muted usm-small">Kein Treffer.</p>';
       });

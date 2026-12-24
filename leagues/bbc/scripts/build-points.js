@@ -38,12 +38,9 @@ const SC = INFO.scoring;
 const LIVE = loadConst(path.join(NBA, 'data', 'live-projections.js'), 'LIVE_PROJECTIONS') || {};
 const CONS = loadConst(path.join(NBA, 'data', 'projections-consensus.js'), 'PROJECTIONS_CONSENSUS') || {};
 const SCHED = loadConst(path.join(DATA, 'nba-schedule.js'), 'NBA_PRO_SCHEDULE');
-const ALIASES = loadConst(path.join(NBA, 'data', 'aliases.js'), 'NAME_ALIASES') || {};
 const ESPN_PLAYERS = loadConst(path.join(DATA, 'players.js'), 'ESPN_PLAYERS') || {};
 
-// Namen wie sports/nba/nba.js key()
-const base = s => String(s || '').toLowerCase().trim().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\./g, '').replace(/['’‘`]/g, '').replace(/\s+/g, ' ');
-const key = s => { const b = base(s); const a = ALIASES[b]; return base(a || s).replace(/\b(jr|sr|iii|ii)\b/g, '').replace(/\s+/g, ' ').trim(); };
+const { keyOf: key } = require('../../../sports/nba/scripts/lib/names'); // Namen wie im Browser (MFHFB.nba.key)
 const CANON = { NOP: 'NOR', NO: 'NOR', PHX: 'PHO', WSH: 'WAS', GS: 'GSW', SA: 'SAS', NY: 'NYK', UTAH: 'UTA', BRK: 'BKN' };
 const canon = a => { const u = String(a || '').toUpperCase(); return CANON[u] || u; };
 

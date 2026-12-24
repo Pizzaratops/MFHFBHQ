@@ -86,9 +86,8 @@ function loadBaseline() {
   const sandbox = {};
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(SPORT_DATA, 'projections-baseline.js'), 'utf8'), sandbox);
-  vm.runInContext(fs.readFileSync(path.join(SPORT_DATA, 'aliases.js'), 'utf8'), sandbox);
-  vm.runInContext('this.__B__ = PROJECTIONS_BASELINE; this.__N__ = normalizeName;', sandbox);
-  return { baseline: sandbox.__B__, normalizeName: sandbox.__N__ };
+  vm.runInContext('this.__B__ = PROJECTIONS_BASELINE;', sandbox);
+  return { baseline: sandbox.__B__, normalizeName: require('./lib/names').keyOf };
 }
 
 const round = (v, d = 2) => Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
