@@ -1,7 +1,7 @@
 // ============================================================
 //  FIRST DOWN — Quiz „Was jetzt?“: Fragen, jede Runde neu gemischt (23.12.2026)
 // ============================================================
-//  window.FDQUIZ = { MODES, round(modus, zufall, nflDaten) → zwölf Fragen }
+//  window.FDQUIZ = { MODES, round(modus, zufall, nflDaten) → zwölf Fragen, page(frage) → passende Lernseite [Adresse, Name] oder null }
 //  Die Fragen entstehen aus Playbook, Modell (gleiche Bewertung wie im Spiel) und den Wochendaten der NFL,
 //  veralten also nicht. Anzeige und Klicks: game.js. Kein DOM hier, damit der Selbsttest alles prüfen kann.
 //  Frage: { kind, q, opts: [Text], a: richtige Antwort, whys: [Text je Antwort], look: [Play, Coverage], st: [Down, Distanz],
@@ -170,5 +170,16 @@
     });
     return out;
   }
-  window.FDQUIZ = { MODES, NAMES, round };
+  // Wo steht das im Lernbereich? Regeln und NFL-Zahlen haben keine eigene Seite
+  const FORM_PAGE = { gun11: '11', i21: '21', h13: '13', p20: '20', trips: 'trips', bunch: 'bunch' };
+  function page(q) {
+    const o = q.look && q.look[0], d = q.look && q.look[1], right = q.play && q.play[q.a];
+    if (q.kind === 'cover') return [DCALLS[d].node, DCALLS[d].name];
+    if (q.kind === 'call') return [`${OPLAYS[right].node}/${d}`, `${OPLAYS[right].name} gegen ${DCALLS[d].name}`];
+    if (q.kind === 'defense') return [DCALLS[right].node, DCALLS[right].name];
+    if (q.kind === 'form') return [`o-forms/${FORM_PAGE[formOf(o)]}`, q.opts[q.a]];
+    if (q.kind === 'route') return [OPLAYS[o].node, `${OPLAYS[o].name} mit dieser Route`];
+    return null;
+  }
+  window.FDQUIZ = { MODES, NAMES, round, page };
 })();

@@ -508,11 +508,11 @@
 
   // ---------- Baum-Navigation ----------
   const NODES = FD_NODES;
-  const parent = {};
+  const parent = {}, order = []; // order: alle Seiten, von oben nach unten durch den Baum
   (function () {
     const q = ['o-start', 'd-start'], seen = new Set(q);
     while (q.length) {
-      const id = q.shift();
+      const id = q.shift(); order.push(id);
       (NODES[id].choices || []).forEach(c => { if (!seen.has(c.to)) { seen.add(c.to); parent[c.to] = id; q.push(c.to); } });
     }
   })();
@@ -606,9 +606,26 @@
 
   // Kleines Bild auf den Kacheln, die zu einem Play oder einer Coverage führen
   const picOf = (c, from) => { const t = NODES[c.to]; return !t || t.only || parent[c.to] !== from ? '' : t.play ? window.FDMINI.play(t.play) : t.cover ? window.FDMINI.cover(t.cover) : ''; };
+  // ---------- Alle Themen: derselbe Baum als Übersicht, mit Haken an gelesenen Seiten (nur auf diesem Gerät) ----------
+  const RKEY = 'mfhfb:fd-read'; let read = new Set();
+  try { read = new Set(JSON.parse(localStorage.getItem(RKEY) || '[]').filter(id => NODES[id])); } catch (e) {}
+  const kids = id => order.filter(x => parent[x] === id);
+  function openTopics() {
+    const link = (id, name) => `<a class="fd-chip${id === cur.id ? ' on' : ''}" href="#/${id}"${id === cur.id ? ' aria-current="page"' : ''}>${read.has(id) ? '<i>✓</i>' : ''}${esc(name || shortTitle(id))}</a>`;
+    const group = (name, chips) => `<h4>${esc(name)}</h4><div class="fd-chips">${chips.join('')}</div>`, many = id => kids(id).length > 1, side1 = (root, k) => NODES[root].choices.find(c => c.to === k).ghost;
+    // Wer mehrere Unterseiten hat, wird zur Gruppe (erster Knopf: Überblick), eine einzelne Unterseite steht gleich daneben
+    const branch = id => group(shortTitle(id), many(id) ? [link(id, 'Überblick')].concat(kids(id).filter(k => !many(k)).flatMap(k => [k].concat(kids(k))).map(k => link(k))) : [link(id, NODES[id].title.replace(/^.*: /, ''))]) + kids(id).filter(many).map(branch).join('');
+    const side = (root, name) => `<section><h3>${name}</h3>${group('Grundlagen', [root].concat(kids(root).filter(k => side1(root, k))).map(k => link(k)))}${kids(root).filter(k => !side1(root, k)).map(branch).join('')}</section>`;
+    $('#topicList').innerHTML = side('o-start', '🏈 Offense') + side('d-start', '🛡️ Defense');
+    $('#topicCount').textContent = `${read.size} von ${order.length} gelesen`;
+    const d = $('#topics'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  const closeTopics = () => { const d = $('#topics'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } };
+
   function render(id, key) {
     const n = NODES[id] || NODES['o-start'];
     if (!NODES[id]) id = 'o-start';
+    closeTopics(); if (!read.has(id)) { read.add(id); try { localStorage.setItem(RKEY, JSON.stringify([...read])); } catch (e) {} }
     document.body.dataset.side = n.side;
     document.body.classList.toggle('fd-wide', !!n.wide);
     document.querySelectorAll('[data-side-btn]').forEach(b => b.classList.toggle('on', b.dataset.sideBtn === n.side));
@@ -616,6 +633,11 @@
       ? `<span class="on">${esc(shortTitle(c))}</span>` : `<a href="#/${c}">${esc(shortTitle(c))}</a>`).join('<i>›</i>');
     // Passende Übung im Quiz (spiel.html#/quiz/…)
     const drill = n.forms ? ['form', 'Formationen und Routen'] : n.cover || n.table === 'cover' || id === 'd-disguise' ? ['cover', 'Coverages erkennen'] : n.play || n.matrix || id === 'o-concepts' ? ['call', 'der richtige Call'] : null;
+    // Verteiler (mehrere Unterseiten): Die Auswahl kommt vor den Hintergründen, sonst steht sie am Handy ganz unten
+    const hub = kids(id).length > 1, tiles = `${n.ask ? `<p class="fd-ask">${rich(n.ask)}</p>` : ''}
+      <div class="fd-choices">${(n.choices || []).map(c => `
+        <a class="fd-choice${c.ghost ? ' ghost' : ''}${parent[c.to] === id ? ' fwd' : ''}${picOf(c, id) ? ' pic' : ''}" href="#/${c.to}">${picOf(c, id)}<b>${esc(c.label)}</b><span>${esc(c.sub || '')}</span></a>`).join('')}
+      </div>`;
     const seeLab = n.side === 'off' ? '🛡️ Was sieht die Defense dabei?' : '🏈 Was macht die Offense dagegen?';
     $('#card').innerHTML = `
       <div class="fd-kicker">${esc(n.kicker || '')}</div>
@@ -627,21 +649,20 @@
       ${block('Wer macht was?', 'who', n.who)}
       ${block('Warum?', 'why', n.why)}
       ${block('Risiko', 'risk', n.risk)}
+      ${hub ? tiles : ''}
       ${n.example ? `<div class="fd-ex"><h4>🐻 vs 🧀 Beispiel aus 2026 <small>${esc(FD_STAND)}</small></h4><p>${rich(n.example)}</p></div>` : ''}
       ${n.nfl ? `<div class="fd-ex"><h4>🏈 Aus der NFL</h4><p>${rich(n.nfl)}</p></div>` : ''}
       ${live(id)}
       ${n.result ? `<p class="fd-result">📏 ${rich(n.result)}</p>` : ''}
-      ${n.ask ? `<p class="fd-ask">${rich(n.ask)}</p>` : ''}
-      <div class="fd-choices">${(n.choices || []).map(c => `
-        <a class="fd-choice${c.ghost ? ' ghost' : ''}${parent[c.to] === id ? ' fwd' : ''}${picOf(c, id) ? ' pic' : ''}" href="#/${c.to}">${picOf(c, id)}<b>${esc(c.label)}</b><span>${esc(c.sub || '')}</span></a>`).join('')}
-      </div>
+      ${hub ? '' : tiles}
       ${n.see ? `<a class="fd-see" href="#/${n.see}">${seeLab}</a>` : ''}
       ${drill ? `<a class="fd-see" href="spiel.html#/quiz/${drill[0]}">❔ Üben: ${drill[1]}</a>` : ''}
-      ${id === 'o-start' || id === 'd-start' ? '<div><a class="fd-cta" href="karriere.html">🏆 Karriere starten</a><a class="fd-cta" href="spiel.html#/spiel">🎮 NFL-Woche</a><a class="fd-cta" href="spiel.html#/quiz">❔ Quiz</a></div>' : ''}`;
+      ${id === 'o-start' || id === 'd-start' ? '<div><a class="fd-cta" href="spiel.html#/quiz">❔ Quiz</a><a class="fd-cta" href="karriere.html">🏆 Karriere starten</a><a class="fd-cta" href="spiel.html#/spiel">🎮 NFL-Woche</a></div>' : ''}`;
     const bar = barOf(n), vs = $('#vs');
     vs.hidden = !bar; vs.innerHTML = bar ? barHTML(bar) : '';
+    const other = cur.id !== id; document.title = `First Down · ${id === 'o-start' ? 'Football einfach erklärt' : n.title}`;
     if (n.wide) { stop(); clearTimeout(renderScene.h); scene = null; cur = { id, key: '' }; } else show(id, key);
-    if (window.innerWidth < 900) window.scrollTo({ top: 0 });
+    if (other || window.innerWidth < 900) window.scrollTo({ top: 0 }); // neue Seite: von oben lesen
   }
   // „NFL aktuell“: Liga-Zahlen zum Thema der Seite, mit jedem Datenlauf neu (liga.js)
   function live(id) {
@@ -702,6 +723,8 @@
     const b = e.target.closest('[data-vs]'); if (!b) return;
     show(cur.id, b.dataset.vs); history.replaceState(null, '', '#/' + cur.id + (b.dataset.vs ? '/' + b.dataset.vs : ''));
   });
+  $('#topicsBtn').addEventListener('click', openTopics);
+  $('#topics').addEventListener('click', e => { if (e.target.id === 'topics' || e.target.closest('[data-close], a')) closeTopics(); }); // daneben getippt oder Seite gewählt
   $('#copyBtn').addEventListener('click', () => {
     const url = location.href;
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link kopiert'), () => toast(url));

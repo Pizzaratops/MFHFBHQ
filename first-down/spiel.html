@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Down · NFL-Woche &amp; Quiz</title>
 <meta name="description" content="First Down NFL-Woche: Du callst Offense oder Defense in den echten NFL-Spielen dieser Woche und triffst nach dem Snap die Reads, die CPU antwortet mit den Saison-Tendenzen des Gegners. Dazu das Quiz „Was jetzt?“.">
 <meta name="theme-color" content="#13294b">
@@ -10,41 +10,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fd.css?v=20261223k">
+<link rel="stylesheet" href="fd.css?v=20261224a">
 <script>
   try { var t = localStorage.getItem('mfhfb:theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 </head>
 <body>
 <header class="fd-top">
-  <a class="fd-brand" href="index.html" aria-label="First Down – Lernen">
+  <a class="fd-brand" href="index.html" aria-label="First Down – Startseite">
     <span class="fd-logo" aria-hidden="true">🏈</span>
-    <span class="fd-brand-text"><b>First Down</b><small class="hide-md">NFL-Woche &amp; Quiz</small></span>
+    <span class="fd-brand-text"><b>First Down</b><small class="hide-md">Football einfach erklärt</small></span>
   </a>
-  <span class="fd-spacer"></span>
   <nav class="fd-side" aria-label="Bereich">
-    <a href="index.html" aria-label="Lernen" title="Lernbereich: Offense und Defense erklärt">📖<span class="hide-sm"> Lernen</span></a>
-    <a href="karriere.html" aria-label="Karriere" title="Karriere: Rookie Coach">🏆<span class="hide-sm"> Karriere</span></a>
-    <a href="#/spiel" data-tab="spiel" aria-label="NFL-Woche" title="Echte NFL-Spiele dieser Woche">🎮<span class="hide-sm"> NFL-Woche</span></a>
-    <a href="#/quiz" data-tab="quiz" aria-label="Quiz" title="Quiz: Was jetzt?">❔<span class="hide-sm"> Quiz</span></a>
+    <a href="index.html" title="Lernbereich: Offense und Defense erklärt"><i aria-hidden="true">📖</i><span>Lernen</span></a>
+    <a href="#/quiz" data-tab="quiz" title="Quiz: Was jetzt?"><i aria-hidden="true">❔</i><span>Quiz</span></a>
+    <a href="karriere.html" title="Karriere: In acht Wochen vom Rookie Coach zum Profi"><i aria-hidden="true">🏆</i><span>Karriere</span></a>
+    <a href="#/spiel" data-tab="spiel" title="Die echten NFL-Spiele dieser Woche"><i aria-hidden="true">🎮</i><span>NFL-Woche</span></a>
   </nav>
-  <a class="fd-icon-btn" href="kids.html" aria-label="First Down Kids" title="Kinder-Version mit Bruno dem Dachs">🦡<span class="hide-md"> Kids</span></a>
+  <span class="fd-spacer"></span>
+  <a class="fd-icon-btn fd-kids" href="kids.html" title="Kinder-Version mit Bruno dem Dachs"><i aria-hidden="true">🦡</i><span>Kids</span></a>
   <button class="fd-icon-btn" type="button" data-sound aria-pressed="true" title="Musik &amp; Sound aus">🔊</button>
   <button class="fd-icon-btn hide-md" type="button" data-theme-btn aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">🌓</button>
   <a class="fd-icon-btn hide-md" href="../" title="Zum MFHFB HQ">MFHFB <b>HQ</b></a>
 </header>
 
 <main class="fd-main">
-  <div id="spielArea">
+  <div id="spielArea" class="fd-fsroot">
     <section id="setup" class="g-setup">
       <h1 class="g-h1">Spiele der Woche</h1>
-      <p>Du bist der Play Caller. Mit dem Ball callst du die Offense und triffst nach dem Snap den Read, ohne Ball callst du die Defense. Wähle ein echtes NFL-Spiel dieser Woche. Die CPU callt mit den echten Saison-Tendenzen des Gegners (Laufquote je Situation, Play-Action, Screens, Passtiefe, Blitz- und Box-Rate), und die EPA-Werte beider Teams beeinflussen den Ausgang. Machst du oft dasselbe, stellt sie sich darauf ein (📣).</p>
+      <div class="c-run" id="setupRun" hidden></div>
+      <p>Du bist der Play Caller: Mit dem Ball callst du die Offense, ohne Ball die Defense. Der Gegner spielt mit den echten Saison-Tendenzen seines Teams.</p>
       <h4>Spiel wählen</h4>
       <div id="setupGames"></div>
       <h4>Dein Team</h4>
       <div class="g-teams" id="setupTeams"></div>
-      <div class="g-row"><button class="fd-btn" data-act="sim" title="Das Spiel 1000-mal CPU gegen CPU durchrechnen">🎲 Simulieren (1000 Spiele)</button></div>
-      <div id="simOut"></div>
       <h4>Modus</h4>
       <div class="g-modes">
         <label><input type="radio" name="mode" value="game" checked><span><b>Ganzes Spiel</b> Je 3 Drives, abwechselnd Offense und Defense</span></label>
@@ -57,15 +56,19 @@
         <label><input type="radio" name="reads" value="me"><span><b>Du, ohne Hilfe</b> 7 Sekunden, wie in der Karriere ab Woche 4</span></label>
         <label><input type="radio" name="reads" value="qb"><span><b>Der QB</b> Du callst nur und siehst, wohin er schaut</span></label>
       </div>
-      <button class="fd-btn fd-play g-start" data-act="start">Kickoff ▶</button>
-      <p class="g-note">Jeder Drive startet an der eigenen 25 (keine Spieluhr). Der Ausgang ist ein vereinfachtes Modell mit Zufall: Welche Calls gut zusammenpassen, ist an echte Football-Logik angelehnt, die Teamprofile kommen aus nflverse-Play-by-Play und FTN-Charting (FTN Data via nflverse, CC-BY-SA 4.0). Wie oft ein Team 2026 Man oder Zone Coverage spielt, ist nicht öffentlich verfügbar: Hier gilt für alle dieselbe Mischung. Keine Prognose.</p>
+      <div class="g-go"><button class="fd-btn fd-play g-start" data-act="start">Kickoff ▶</button><span id="goText"></span></div>
+      <h4>Oder nur zuschauen?</h4>
+      <div class="g-row"><button class="fd-btn" data-act="sim" title="Das Spiel 1000-mal CPU gegen CPU durchrechnen">🎲 1000 Spiele simulieren</button></div>
+      <div id="simOut"></div>
+      <p class="g-note">Jeder Drive startet an der eigenen 25 (keine Spieluhr). Die CPU callt nach den Saison-Tendenzen des Gegners: Laufquote je Situation, Play-Action, Screens, Passtiefe, Blitz- und Box-Rate. Die EPA-Werte beider Teams beeinflussen den Ausgang. Machst du oft dasselbe, stellt sie sich darauf ein (📣). Der Ausgang ist ein vereinfachtes Modell mit Zufall: Welche Calls gut zusammenpassen, ist an echte Football-Logik angelehnt, die Teamprofile kommen aus nflverse-Play-by-Play und FTN-Charting (FTN Data via nflverse, CC-BY-SA 4.0). Wie oft ein Team 2026 Man oder Zone Coverage spielt, ist nicht öffentlich verfügbar: Hier gilt für alle dieselbe Mischung. Keine Prognose.</p>
     </section>
 
-    <section id="game" class="c-play fd-fsroot" hidden>
+    <section id="game" class="c-play" hidden>
+      <div class="c-crumb" id="gCrumb"></div>
       <div class="g-score c-score" id="gScore"></div>
       <div class="g-grid c-grid">
         <div id="gViewerBox"></div>
-        <div>
+        <div class="c-side">
           <div class="g-panel" id="gPanel"></div>
           <aside class="g-side c-log"><h4>Spielverlauf</h4><ol class="g-log" id="gLog"></ol></aside>
         </div>
@@ -84,17 +87,17 @@
 </footer>
 
 <script src="data/nfl-week.js"></script>
-<script src="theme.js?v=20261223k"></script>
-<script src="tree.js?v=20261223k"></script>
-<script src="playbook.js?v=20261223k"></script>
-<script src="sim.js?v=20261223k"></script>
-<script src="model.js?v=20261223k"></script>
-<script src="mini.js?v=20261223k"></script>
-<script src="jobs.js?v=20261223k"></script>
-<script src="quiz.js?v=20261223k"></script>
-<script src="viewer.js?v=20261223k"></script>
-<script src="reads.js?v=20261223k"></script>
-<script src="music.js?v=20261223k"></script>
-<script src="game.js?v=20261223k"></script>
+<script src="theme.js?v=20261224a"></script>
+<script src="tree.js?v=20261224a"></script>
+<script src="playbook.js?v=20261224a"></script>
+<script src="sim.js?v=20261224a"></script>
+<script src="model.js?v=20261224a"></script>
+<script src="mini.js?v=20261224a"></script>
+<script src="jobs.js?v=20261224a"></script>
+<script src="quiz.js?v=20261224a"></script>
+<script src="viewer.js?v=20261224a"></script>
+<script src="reads.js?v=20261224a"></script>
+<script src="music.js?v=20261224a"></script>
+<script src="game.js?v=20261224a"></script>
 </body>
 </html>

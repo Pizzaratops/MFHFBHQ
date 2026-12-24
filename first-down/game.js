@@ -131,6 +131,19 @@
   const driveName = () => G.idx >= G.drives ? 'Overtime' : `Drive ${G.idx + 1}/${G.drives}`;
   const userOnOffense = () => G.st.offTeam === G.user;
 
+  // Laufendes Spiel merken: Reiter wechseln, neu laden oder zurück zur Spielauswahl kostet nichts. Gespeichert wird der Stand vor dem Snap
+  const GKEY = 'mfhfb:fd-nfl-game', MODE = { game: 'Ganzes Spiel', off: 'Ein Drive Offense', def: 'Ein Drive Defense' };
+  function keep() {
+    if (!G || G.phase === 'anim') return;
+    try { if (G.phase === 'end') localStorage.removeItem(GKEY); else localStorage.setItem(GKEY, JSON.stringify(Object.assign({}, G, { last: null, quit: null }))); } catch (e) {}
+  }
+  function kept() { try { const g = JSON.parse(localStorage.getItem(GKEY) || 'null'); return g && g.st && g.teams.every(k => TEAMS[k]) ? g : null; } catch (e) { return null; } }
+  function resume() {
+    const g = kept(); if (!g) return renderSetup();
+    if (window.FDAUDIO) FDAUDIO.start();
+    G = g; V.still(staticSim('iz', 'c2', 1), ctxOf(G.st)); renderAll(); showIdle(); scrollTo({ top: 0 }); FV.dock(true);
+  }
+
   // ---------- Spielzug ----------
   const ctxOf = st => ({ yl: st.yl, toGo: st.toGo, offTeam: TEAMS[st.offTeam], defTeam: TEAMS[st.defTeam] });
   // Wer liest bei deiner Offense? tip = du mit 💡-Tipp, me = du ohne Hilfe, qb = der QB selbst (so wie bei der CPU)
@@ -260,13 +273,15 @@
   // ---------- Darstellung ----------
   function renderAll() {
     const el = $('#game');
-    if (!G) { el.hidden = true; $('#setup').hidden = false; return; }
+    if (!G) { el.hidden = true; $('#setup').hidden = false; renderRun(); return; }
     $('#setup').hidden = true; el.hidden = false;
     const st = G.st;
+    $('#gCrumb').innerHTML = `<a href="#/spiel" data-act="setup">← Spielauswahl</a> · ${G.teams.map(k => esc(TEAMS[k].name)).join(' @ ')} · ${MODE[G.mode]}`;
     $('#gScore').innerHTML = G.teams.map(k => `<div class="sb-team${st && st.offTeam === k ? ' poss' : ''}${G.user === k ? ' you' : ''}" style="--tc:${TEAMS[k].jersey}"><span>${TEAMS[k].emoji} ${k}</span><b>${G.score[k]}</b>${G.user === k ? '<i>DU</i>' : ''}</div>`).join('') +
       `<div class="sb-mid">${G.phase === 'end' ? 'FINAL' : `${ordinal(st.down) || '4TH'} &amp; ${st.toGo}<small>BALL ${esc(spotShort(st))}<i class="sep"> · </i>${driveName().toUpperCase()}</small>`}</div>`;
     renderPanel();
     $('#gLog').innerHTML = G.log.slice(0, 30).map(l => l.head ? `<li class="head">${l.text}</li>` : `<li>${l.text}</li>`).join('');
+    keep();
   }
   function renderCalls() {
     $('#gPanel').innerHTML = `<div class="g-reveal"><div><small>${TEAMS[G.st.offTeam].name} Offense</small><b>${OPLAYS[G.last.o].icon} ${OPLAYS[G.last.o].name}</b></div><span>vs</span><div><small>${TEAMS[G.st.defTeam].name} Defense</small><b>${DCALLS[G.last.d].icon} ${DCALLS[G.last.d].name}</b></div></div><p class="muted">Snap …</p>`;
@@ -341,6 +356,11 @@
   }
 
   // ---------- Setup ----------
+  function renderRun() { // angefangenes Spiel anbieten
+    const g = kept(), el = $('#setupRun'); el.hidden = !g; if (!g) return;
+    el.innerHTML = `<div><b>Dein Spiel läuft noch</b><span>${g.teams.map(k => esc(TEAMS[k].name)).join(' @ ')} · ${g.teams.map(k => g.score[k]).join(':')} · ${g.idx >= g.drives ? 'Overtime' : `Drive ${g.idx + 1} von ${g.drives}`}</span></div>
+      <button class="fd-btn fd-play" data-act="resume">Weiterspielen →</button><button class="fd-btn" data-act="droprun">Verwerfen</button>`;
+  }
   const SET = { gi: null };
   const kickoff = g => (g.day || '') + (g.time || '');
   function setupGames() { return NFL && NFL.games.length ? NFL.games.filter(g => TEAMS[g.away] && TEAMS[g.home]).sort((a, b) => kickoff(a).localeCompare(kickoff(b))) : [{ away: 'CHI', home: 'DET' }]; }
@@ -364,7 +384,12 @@
     $('#setupGames').innerHTML = NFL ? `<p class="muted">${NFL.round || 'Week ' + NFL.week} · Teamprofile aus der Saison ${NFL.season} bis ${NFL.asof.split('-').reverse().join('.')}</p><div class="g-games">${gs.map((g, i) => `<button class="g-game${i === SET.gi ? ' on' : ''}" data-gi="${i}"><b>${g.away} @ ${g.home}</b><span>${g.as != null ? `Endstand ${g.as}:${g.hs}` : berlin(g.day, g.time)}</span></button>`).join('')}</div>` : '';
     const bears = gm.home === 'CHI'; // Spielen die Bears, sind sie vorausgewählt
     $('#setupTeams').innerHTML = teamCard(gm.away, !bears, 'Auswärts') + teamCard(gm.home, bears, 'Heim');
-    simRun++; $('#simOut').innerHTML = '';
+    simRun++; $('#simOut').innerHTML = ''; renderGo();
+  }
+  // Neben dem Startknopf: Was passiert, wenn ich jetzt tippe?
+  function renderGo() {
+    const gm = setupGames()[SET.gi], t = (document.querySelector('input[name=team]:checked') || {}).value || gm.home, mode = (document.querySelector('input[name=mode]:checked') || {}).value || 'game';
+    $('#goText').innerHTML = `<b>Du coachst die ${esc(TEAMS[t].full)}.</b> ${MODE[mode]} ${t === gm.home ? 'gegen die' : 'bei den'} ${esc(TEAMS[t === gm.home ? gm.away : gm.home].name)}`;
   }
   // ---------- Simulation (CPU gegen CPU) ----------
   function simDrive(off, def) {
@@ -417,6 +442,14 @@
   const QMODE = { cover: 'cover', call: 'call', defense: 'call', form: 'form', route: 'form', nfl: 'nfl' }; // zu welcher Übung gehört die Frage?
   let Q = null;
   const quizBest = v => { try { const b = JSON.parse(localStorage.getItem(QKEY) || '{}'), old = b[Q.mode] || 0; if (v > old) { b[Q.mode] = v; localStorage.setItem(QKEY, JSON.stringify(b)); } return old; } catch (e) { return 0; } };
+  // Angefangene Runde: wer kurz in einen anderen Reiter geht, macht danach bei derselben Frage weiter (nur bis der Browser-Tab zu ist)
+  const QRUN = 'mfhfb:fd-quiz-run';
+  const keepQuiz = () => { try { sessionStorage.setItem(QRUN, JSON.stringify({ mode: Q.mode, list: Q.list, i: Q.i + (Q.answered ? 1 : 0), right: Q.right, miss: Q.miss })); } catch (e) {} };
+  function resumeQuiz(mode) {
+    let s = null; try { s = JSON.parse(sessionStorage.getItem(QRUN) || 'null'); } catch (e) {}
+    if (!s || !s.list || !s.i || s.i >= s.list.length || (mode && mode !== s.mode)) return startQuiz(mode || 'mix');
+    Q = Object.assign(s, { answered: false }); renderQuiz();
+  }
   function startQuiz(mode) {
     if (Q) cancelAnimationFrame(Q.raf);
     mode = mode || (Q ? Q.mode : 'mix');
@@ -452,17 +485,21 @@
       <div id="qAfter"></div></div>`;
     Q.tv = null; if (Q.i) { const y = box.getBoundingClientRect().top; if (y < 0) scrollTo({ top: scrollY + y - 8 }); } // nächste Frage: wieder von oben
     if (q.look) { Q.tv = TopView($('#qCanvas')); quizPic(q, false); }
+    keepQuiz();
   }
   function answer(i) {
     if (Q.answered) return;
     Q.answered = true;
     const q = Q.list[Q.i], ok = i === q.a;
     if (ok) Q.right++; else Q.miss[q.kind] = (Q.miss[q.kind] || 0) + 1;
+    keepQuiz();
     if (window.FDAUDIO) FDAUDIO.start();
     AU(ok ? 'right' : 'wrong');
     document.querySelectorAll('.q-opt').forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === q.a); b.classList.toggle('wrong', k === i && !ok); });
     if (q.look) quizPic(q, true);
+    const pg = QZ.page(q); // passende Lernseite
     $('#qAfter').innerHTML = `<p class="q-res ${ok ? 'ok' : 'no'}">${ok ? 'Richtig!' : 'Nicht ganz.'}</p><p>${q.whys[i]}</p>
+      ${pg ? `<a class="c-more" href="index.html#/${pg[0]}" target="_blank" rel="noopener">📖 Nachlesen: ${esc(pg[1])}</a>` : ''}
       <div class="g-row">${q.play ? `<button class="fd-btn" data-q="try" data-k="${i}">▶ Deinen Call ausprobieren</button>` : ''}<button class="fd-btn fd-play" data-q="next">${Q.i + 1 < Q.list.length ? 'Weiter →' : 'Zum Ergebnis →'}</button></div>`;
     $('.q-top span:last-child').textContent = `${Q.right} richtig`;
     // Handy: Das Bild klebt oben (fd.css), darunter rücken Antwort und Begründung ins Bild
@@ -488,6 +525,7 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('button, a');
     if (!t) return;
+    if (t.tagName === 'A' && t.dataset.act) e.preventDefault();
     if (t.dataset.o && G && G.phase === 'call' && G.pending) runPlay(t.dataset.o, G.pending.d);
     else if (t.dataset.d && G && G.phase === 'call' && G.pending) runPlay(G.pending.o, t.dataset.d);
     else if (t.dataset.cat && G) { G.sub = t.dataset.cat; AU('click'); renderPanel(); }
@@ -508,7 +546,10 @@
     else if (t.dataset.act === 'bestread' && G && G.best && G.phase !== 'anim' && !V.replaying) RD.replay(V, G.best, ctxOf(G.best.st), () => { if (G && G.phase === 'call') showIdle(); });
     else if (t.dataset.act === 'again') newGame(G.user, G.cpu, G.mode, G.teams);
     else if (t.dataset.act === 'setup') { V.cancel(); G = null; renderAll(); scrollTo({ top: 0 }); }
-    else if (t.dataset.act === 'start') { const gm = setupGames()[SET.gi]; const team = document.querySelector('input[name=team]:checked').value; const mode = document.querySelector('input[name=mode]:checked').value; newGame(team, team === gm.away ? gm.home : gm.away, mode, [gm.away, gm.home]); scrollTo({ top: 0 }); FV.dock(); }
+    else if (t.dataset.act === 'start') { const gm = setupGames()[SET.gi]; const team = document.querySelector('input[name=team]:checked').value; const mode = document.querySelector('input[name=mode]:checked').value; newGame(team, team === gm.away ? gm.home : gm.away, mode, [gm.away, gm.home]); scrollTo({ top: 0 }); FV.dock(true); }
+    else if (t.dataset.tab === 'spiel' && G && !$('#spielArea').hidden) { V.cancel(); G = null; renderAll(); scrollTo({ top: 0 }); } // Reiter noch einmal angetippt: zur Spielauswahl
+    else if (t.dataset.act === 'resume') resume();
+    else if (t.dataset.act === 'droprun') { try { localStorage.removeItem(GKEY); } catch (er) {} renderRun(); }
     else if (t.dataset.gi != null) { SET.gi = +t.dataset.gi; renderSetup(); }
     else if (t.dataset.act === 'sim') { runSimUI(); }
     else if (t.dataset.a != null && t.classList.contains('q-opt')) answer(+t.dataset.a);
@@ -521,19 +562,20 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, '') || 'spiel';
     const [page, mode] = h.split('/'), quiz = page === 'quiz'; // #/quiz/cover öffnet direkt eine Übung
-    document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === (quiz ? 'quiz' : 'spiel')));
-    $('#spielArea').hidden = quiz; $('#quiz').hidden = !quiz;
-    if (quiz) { V.cancel(); if (G && G.quit) G.quit(); } // laufendes Spiel bleibt stehen, wo es ist
-    if (quiz && (!Q || (QZ.MODES[mode] && mode !== Q.mode))) startQuiz(QZ.MODES[mode] ? mode : 'mix');
+    document.querySelectorAll('[data-tab]').forEach(a => { const on = a.dataset.tab === (quiz ? 'quiz' : 'spiel'); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('#spielArea').hidden = quiz; $('#quiz').hidden = !quiz; document.title = `First Down · ${quiz ? 'Quiz' : 'NFL-Woche'}`;
+    if (quiz) { FV.fullscreen(false); V.cancel(); if (G && G.quit) G.quit(); } // laufendes Spiel bleibt stehen, wo es ist
+    if (quiz && (!Q || (QZ.MODES[mode] && mode !== Q.mode))) { const m = QZ.MODES[mode] ? mode : null; if (Q) startQuiz(m); else resumeQuiz(m); }
     if (!quiz) V.redraw(); // war das Feld ausgeblendet, stimmt jetzt erst seine Größe
   }
 
-  renderSetup();
+  renderSetup(); renderRun();
   document.querySelectorAll('input[name=reads]').forEach(i => {
     i.checked = i.value === reads;
     i.addEventListener('change', () => { reads = i.value; try { localStorage.setItem(RKEY, reads); } catch (e) {} });
   });
+  $('#setup').addEventListener('change', renderGo);
   window.addEventListener('hashchange', route);
   route();
-  window.__fdgame = { resolve, TEAMS, cpuDefense, cpuOffense, simGame, get G() { return G; } };
+  window.__fdgame = { resolve, TEAMS, cpuDefense, cpuOffense, simGame, get G() { return G; }, get Q() { return Q; } };
 })();

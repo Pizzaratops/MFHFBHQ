@@ -29,7 +29,7 @@
   const gk = k => Object.keys(GL).find(g => g.toLowerCase() === k.toLowerCase());
   const rich = s => (s || '').replace(/\{([^}|]+)(?:\|([^}]+))?\}/g, (m, k, l) => { const key = gk(k.trim()); return key ? `<span class="term" tabindex="0" data-tip="${esc(key + ': ' + GL[key])}">${l || k}</span>` : (l || k); });
   const tipEl = document.createElement('div'); tipEl.className = 'fd-tip'; tipEl.hidden = true; document.body.appendChild(tipEl);
-  function showTip(t) { (document.fullscreenElement || document.body).appendChild(tipEl); /* im Vollbild ist nur sein Inhalt sichtbar */ tipEl.textContent = t.dataset.tip; tipEl.hidden = false; const r = t.getBoundingClientRect(), tw = Math.min(320, innerWidth - 20); tipEl.style.maxWidth = tw + 'px'; tipEl.style.left = clamp(r.left + r.width / 2 - tw / 2, 10, innerWidth - tw - 10) + 'px'; const th = tipEl.offsetHeight; tipEl.style.top = (r.top - th - 8 > 0 ? r.top - th - 8 : r.bottom + 8) + scrollY + 'px'; }
+  function showTip(t) { (document.fullscreenElement || document.body).appendChild(tipEl); /* im Vollbild ist nur sein Inhalt sichtbar */ tipEl.textContent = t.dataset.tip; tipEl.hidden = false; const r = t.getBoundingClientRect(), tw = Math.min(320, innerWidth - 20); tipEl.style.maxWidth = tw + 'px'; tipEl.style.left = clamp(r.left + r.width / 2 - tw / 2, 10, innerWidth - tw - 10) + 'px'; const th = tipEl.offsetHeight; tipEl.style.top = (r.top - th - 8 > 0 ? r.top - th - 8 : r.bottom + 8) + (document.fullscreenElement ? document.fullscreenElement.scrollTop : scrollY) + 'px'; }
   document.addEventListener('mouseover', e => { const t = e.target.closest('.term'); if (t) showTip(t); });
   document.addEventListener('mouseout', e => { if (e.target.closest('.term')) tipEl.hidden = true; });
   document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('.term'); if (t) showTip(t); else tipEl.hidden = true; });
@@ -95,6 +95,20 @@
     ({ start: renderStart, hub: renderHub, lesson: renderLesson, drill: renderDrill, game: renderGame, result: renderResult })[R.screen]();
   }
   function newViewer() { R.V = FV.make($('#cV')); return R.V; }
+  // Zeile über jedem Schritt: zurück ins Büro und Lektion → Drill → Spiel, jeder Schritt anklickbar
+  const crumb = (w, on, here) => `<div class="c-crumb"><a href="#" data-act="hub">← Büro</a> · Woche ${w.n}: ${[['lesson', 'Lektion'], ['drill', 'Drill'], ['game', 'Spiel']].map(([k, name]) => k === on ? `<b aria-current="step">${here || name}</b>` : `<a href="#" data-step="${k}">${name}</a>`).join(' → ')}</div>`;
+
+  // ---------- Laufendes Spiel merken: Reiter wechseln, neu laden oder ins Büro gehen kostet nichts ----------
+  const keep = () => { if (R.G && R.G.phase !== 'anim') { S.run = JSON.parse(JSON.stringify({ week: R.week, G: R.G })); save(); } }; // Kopie: Das Spiel geht im Speicher weiter
+  function resume() { // Stand vor dem letzten Snap wiederherstellen
+    const run = JSON.parse(JSON.stringify(S.run)); if (window.FDAUDIO) FDAUDIO.start();
+    halt(); R = { screen: 'game', week: run.week, G: run.G }; render(); scrollTo({ top: 0 }); FV.dock(true);
+  }
+  function runCard() {
+    const r = S.run; if (!r) return ''; const G = r.G, opp = oppTeam(r.week);
+    return `<div class="c-run"><div><b>Dein Spiel läuft noch</b><span>Woche ${r.week} gegen ${opp.emoji} ${esc(opp.name)} · ${G.us}:${G.them} · ${G.phase === 'end' ? 'vorbei, die Auswertung fehlt noch' : G.idx < DRIVES ? `Drive ${G.idx + 1} von ${DRIVES}` : 'Overtime'}</span></div>
+      <button class="fd-btn fd-play" data-act="resume">${G.phase === 'end' ? 'Zur Auswertung' : 'Weiterspielen'} →</button><button class="fd-btn" data-act="droprun">Verwerfen</button></div>`;
+  }
 
   // ---------- Start ----------
   function renderStart() {
@@ -119,6 +133,7 @@
         <div class="c-stat"><small>Sterne</small><b>${totalStars}/24</b></div>
         <div class="c-stat"><small>Coach-Punkte</small><b>${S.points}</b></div>
       </div>
+      ${runCard()}
       <h3 class="c-h3">Saison: 8 Lernwochen</h3>
       <div class="c-weeks">${CAREER_WEEKS.map(w => weekTile(w)).join('')}</div>
       <h3 class="c-h3">Dein Kader ${S.points ? `<small>${S.points} Punkt${S.points > 1 ? 'e' : ''} zum Verteilen: +3 pro Klick</small>` : '<small>Sterne bringen Coach-Punkte, damit verbesserst du Spieler.</small>'}</h3>
@@ -163,8 +178,8 @@
     R.demo = isNew ? null : card.demo;
     const opp = CAREER_TEAMS[w.opp];
     app.innerHTML = `<section class="c-lesson">
-      <div class="c-crumb"><a href="#" data-act="hub">← Büro</a> · Woche ${w.n}: ${esc(w.title)} · <b>Lektion</b> → Drill → Spiel vs ${esc(opp.name)}</div>
-      ${i === 0 ? `<p class="c-goal">🎯 ${rich(w.goal)}</p>` : ''}
+      ${crumb(w, 'lesson')}
+      ${i === 0 ? `<h2 class="c-h3">${esc(w.title)} <small>Dein Gegner: ${opp.emoji} ${esc(opp.city + ' ' + opp.name)}</small></h2><p class="c-goal">🎯 ${rich(w.goal)}</p>` : ''}
       <div class="c-lgrid">
         <div>${card.demo || isNew ? '<canvas class="c-demo" id="cDemo"></canvas><button class="fd-btn" data-act="demo">↺ Nochmal</button>' : '<div class="c-nodemo">🏈</div>'}${isNew ? '<p class="c-newtxt" id="cNewTxt"></p>' : ''}</div>
         <div class="q-card"><div class="q-top"><span>Lektion ${i + 1}/${cards.length}</span><span>Woche ${w.n}</span></div>
@@ -197,7 +212,7 @@
     if (R.di >= w.drills.length) {
       const ok = R.dok >= 2;
       markStar(w.n, 'drill', ok);
-      app.innerHTML = `<section class="q-card c-mid"><h3>Drill: ${R.dok} von ${w.drills.length} richtig ${ok ? '★' : ''}</h3>
+      app.innerHTML = `<section class="q-card c-mid">${crumb(w, 'drill')}<h3>Drill: ${R.dok} von ${w.drills.length} richtig ${ok ? '★' : ''}</h3>
         <p>${ok ? 'Stark, Stern verdient! Jetzt ab ins Spiel.' : 'Kein Stern diesmal, aber du kannst trotzdem spielen oder den Drill wiederholen.'}</p>
         <p class="c-tip">🔎 Scouting ${oppTeam(w.n).emoji} ${esc(oppTeam(w.n).name)}: ${esc(oppTeam(w.n).style)}</p>
         <div class="g-row"><button class="fd-btn fd-play" data-act="startgame">Zum Spiel vs ${esc(oppTeam(w.n).name)} →</button><button class="fd-btn" data-act="redrill">Drill wiederholen</button></div></section>`;
@@ -209,7 +224,7 @@
       : dr.type === 'call' ? `${ordinal(st.down)} & ${st.toGo}. Du siehst: ${lookOf(dr.look).title}. Was callst du?`
       : `Du bist die Defense. ${ordinal(st.down)} & ${st.toGo}. Die Offense kommt so: ${formTxt(dr.o)}. Was callst du?`;
     app.innerHTML = `<section class="c-play">
-      <div class="c-crumb"><a href="#" data-act="hub">← Büro</a> · Woche ${w.n}: Lektion → <b>Drill ${R.di + 1}/${w.drills.length}</b> → Spiel</div>
+      ${crumb(w, 'drill', `Drill ${R.di + 1}/${w.drills.length}`)}
       <div class="g-grid c-grid"><div>${FV.html({ id: 'cV' })}</div>
       <div class="g-panel" id="cPanel"><h3>Drill ${R.di + 1}</h3><p>${esc(q)}</p><div id="cAsk"></div></div></div></section>`;
     const V = newViewer(), me = myTeam(), opp = oppTeam(w.n), meOff = dr.type !== 'dcall';
@@ -267,19 +282,20 @@
     const w = CAREER_WEEKS[n - 1];
     R = { screen: 'game', week: n, G: { opp: w.opp, us: 0, them: 0, order: ['me', 'op', 'me', 'op', 'me', 'op'], idx: -1, log: [], good: 0, total: 0, st: null, phase: 'intro', mine: { off: [], def: [], first: [] } } };
     if (window.FDAUDIO) FDAUDIO.start();
-    render(); scrollTo({ top: 0 }); FV.dock();
+    render(); scrollTo({ top: 0 }); FV.dock(true);
   }
   function offRatings() { return S.ratings; }
   function renderGame() {
     const w = CAREER_WEEKS[R.week - 1], G = R.G;
     app.innerHTML = `<section class="c-play">
-      <div class="c-crumb"><a href="#" data-act="hub">← Büro</a> · Woche ${w.n}: Lektion → Drill → <b>Spiel</b></div>
+      ${crumb(w, 'game')}
       <div class="g-score c-score" id="cScore"></div>
       <div class="g-grid c-grid"><div>${FV.html({ id: 'cV' })}</div>
-        <div><div class="g-panel" id="cPanel"></div><aside class="g-side c-log"><h4>Spielverlauf</h4><ol class="g-log" id="cLog"></ol></aside></div></div></section>`;
+        <div class="c-side"><div class="g-panel" id="cPanel"></div><aside class="g-side c-log"><h4>Spielverlauf</h4><ol class="g-log" id="cLog"></ol></aside></div></div></section>`;
     newViewer();
     if (G.phase === 'intro') { nextDrive(); return; }
-    paint();
+    // Wieder da: erst das Bild (auch wenn gerade kein Spielzug ansteht), dann Tafel und Panel
+    R.V.still(staticSim('iz', 'c2', 1), ctxOf()); paint(); if (G.phase === 'call') showPre();
   }
   function paint() {
     const G = R.G, opp = oppTeam(R.week), me = myTeam(), st = G.st;
@@ -287,7 +303,7 @@
     $('#cScore').innerHTML = [['me', me, G.us], ['op', opp, G.them]].map(([k, t, sc]) => `<div class="sb-team${st && st.off === k ? ' poss' : ''}${k === 'me' ? ' you' : ''}" style="--tc:${t.jersey}"><span>${t.emoji} ${esc(k === 'me' ? me.abbr : t.abbr)}</span><b>${sc}</b>${k === 'me' ? '<i>DU</i>' : ''}</div>`).join('') +
       `<div class="sb-mid">${G.phase === 'end' ? 'FINAL' : st ? `${ordinal(st.down)} &amp; ${st.toGo}<small>BALL ${st.yl === 50 ? '50' : st.yl < 50 ? (offIsMe ? me.abbr : opp.abbr) + ' ' + st.yl : (offIsMe ? opp.abbr : me.abbr) + ' ' + (100 - st.yl)}<i class="sep"> · </i>${driveName()}</small>` : ''}</div>`;
     $('#cLog').innerHTML = G.log.slice(0, 40).map(l => `<li class="${l.head ? 'head' : ''}">${l.t}</li>`).join('');
-    panel();
+    panel(); keep();
   }
   const driveName = () => R.G.idx < DRIVES ? `DRIVE ${R.G.idx + 1}/${DRIVES}` : 'OVERTIME';
   const ctxOf = () => { const G = R.G, st = G.st; const me = myTeam(), opp = oppTeam(R.week); return { yl: st.yl, toGo: st.toGo, offTeam: st.off === 'me' ? me : opp, defTeam: st.off === 'me' ? opp : me }; };
@@ -510,7 +526,7 @@
     save();
   }
   function renderResult() {
-    const G = R.G, n = R.week, w = CAREER_WEEKS[n - 1];
+    const G = R.G, n = R.week, w = CAREER_WEEKS[n - 1]; S.run = null;
     const pct = G.total ? Math.round(G.good / G.total * 100) : 0;
     const win = G.us > G.them, readsOk = pct >= 75;
     const before = S.points;
@@ -519,13 +535,13 @@
     if (n === S.week && n < 8) S.week = n + 1;
     save();
     const st = S.weeks[n].stars, gained = S.points - before;
-    const nxt = CAREER_WEEKS[n];
+    const nxt = CAREER_WEEKS[n], star = x => x ? '★' : '☆', old = (x, now) => x && !now ? ' <small>(Stern schon früher verdient)</small>' : '';
     app.innerHTML = `<section class="q-card c-mid">
       <div class="q-top"><span>Woche ${n} · Auswertung</span><span>${esc(w.title)}</span></div>
       <h3>${win ? 'Sieg' : G.us < G.them ? 'Niederlage' : 'Unentschieden'} ${G.us}:${G.them} gegen ${esc(oppTeam(n).name)}</h3>
-      <ul class="c-stars"><li>${st.drill ? '★' : '☆'} Drill bestanden</li><li>${st.win ? '★' : '☆'} Spiel gewonnen</li><li>${st.reads ? '★' : '☆'} Gute Entscheidungen (≥&nbsp;75&nbsp;%): ${pct}&nbsp;%</li></ul>
+      <ul class="c-stars"><li>${star(st.drill)} Drill bestanden</li><li>${star(st.win)} Spiel gewonnen${old(st.win, win)}</li><li>${star(st.reads)} Gute Entscheidungen: ${pct}&nbsp;% <small>(ab 75&nbsp;%)</small>${old(st.reads, readsOk)}</li></ul>
       ${n >= 5 ? FM.tendencies(G.mine) : ''}
-      <p>${gained ? `+${gained} Coach-Punkt${gained > 1 ? 'e' : ''}! Verteile sie im Büro auf deine Spieler.` : 'Keine neuen Sterne diesmal.'}</p>
+      <p>${gained ? `+${gained} Coach-Punkt${gained > 1 ? 'e! Verteile sie im Büro auf deine Spieler.' : '! Gib ihn im Büro einem Spieler.'}` : 'Keine neuen Sterne diesmal.'}</p>
       ${n === 8 ? '<p class="c-tip">🏆 Du hast alle 8 Lernwochen geschafft! Du kannst jede Woche wiederholen und Sterne sammeln.</p>' : nxt ? `<p>Als Nächstes: <b>Woche ${n + 1}: ${esc(nxt.title)}</b> gegen ${CAREER_TEAMS[nxt.opp].emoji} ${esc(CAREER_TEAMS[nxt.opp].city + ' ' + CAREER_TEAMS[nxt.opp].name)}.</p>` : ''}
       <div class="g-row"><button class="fd-btn fd-play" data-act="hub">Ins Büro →</button><button class="fd-btn" data-week="${n}">Woche wiederholen</button></div></section>`;
   }
@@ -535,7 +551,7 @@
     const t = e.target.closest('button, a, input');
     if (!t) return;
     const a = t.dataset.act;
-    if (t.tagName === 'A' && a) e.preventDefault();
+    if (t.tagName === 'A' && (a || t.dataset.step)) e.preventDefault();
     if (a === 'create') { newCareer(($('#cName').value || '').trim(), (document.querySelector('input[name=ccol]:checked') || {}).value); if (window.FDAUDIO) FDAUDIO.start(); go('hub'); }
     else if (a === 'hub') { R.G = null; go('hub'); }
     else if (t.dataset.week) { const n = +t.dataset.week; if (window.FDAUDIO) FDAUDIO.start(); go('lesson', { week: n, i: 0 }); }
@@ -551,6 +567,9 @@
       const G = R.G, rp = G ? G.replay : R.replay;
       if (rp && R.V && !R.V.replaying && !(G && G.phase === 'anim')) RD.replay(R.V, rp, { yl: rp.st.yl, toGo: rp.st.toGo, offTeam: rp.offTeam, defTeam: rp.defTeam }, () => { if (G && G.phase === 'call') showPre(); });
     }
+    else if (t.dataset.step) { const n = R.week, k = t.dataset.step; if (k !== 'game') go(k, { week: n, i: 0 }); else if (S.run && S.run.week === n) resume(); else startGame(n); }
+    else if (a === 'resume' && S.run) resume();
+    else if (a === 'droprun') { S.run = null; save(); renderHub(); }
     else if (a === 'redrill') go('drill', { week: R.week });
     else if (a === 'startgame') startGame(R.week);
     else if (a === 'nextdrive') { R.V.cancel(); nextDrive(); }

@@ -406,7 +406,7 @@ const HUB_TOOLS = [
     short: 'Football einfach erklärt',
     emoji: '🏈',
     href: 'first-down/',
-    chips: ['Lernen', 'Karriere-Spiel', 'Quiz'],
+    chips: ['Lernen', 'Quiz', 'Karriere', 'NFL-Woche'],
     accent: '#3b82f6',
     accent2: '#13294b',
   },

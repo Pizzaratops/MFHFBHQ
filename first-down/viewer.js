@@ -5,6 +5,7 @@
 //   - html(): Feld mit den drei Ansichten und der Knopfleiste
 //   - make(): Abspielen, Standbild, Read-Overlay, Replay des besten Reads
 //   - Ansicht (8-bit, Ego, von oben), Tempo und Vollbild für alle Seiten
+//   - dock(): rückt Tafel, Feld und Panel ins Bild (die Größen stehen in fd.css unter „Spielfläche“)
 //  Lädt nach sim.js und model.js.
 // ============================================================
 (function () {
@@ -25,7 +26,7 @@
   // Emoji vorn in einen eigenen Kasten: fällt am Handy weg, damit die Leiste in eine Zeile passt
   const icon = s => String(s).replace(/^(\S+) /, '<span class="em">$1 </span>');
 
-  // o: { id, names: [8-bit, Ego, von oben], speed: true|false, fs: Beschriftung }
+  // o: { id, names: [8-bit, Ego, von oben], speed: true|false, fs, fsOff: Beschriftung des Vollbild-Knopfs }
   function html(o) {
     o = o || {}; const nm = o.names || ['👾 8-bit', '🎮 Ego', '🗺️ Von oben'];
     return `<div class="c-viewer"${o.id ? ` id="${o.id}"` : ''}>
@@ -39,7 +40,7 @@
       <div class="g-ctrl">
         <div class="fd-seg" role="group" aria-label="Ansicht">${VIEWS.map((v, i) => `<button type="button" data-fdview="${v}">${icon(nm[i])}</button>`).join('')}</div>
         ${o.speed === false ? '' : `<div class="fd-seg" role="group" aria-label="Tempo">${[[0.5, '½×', 'Halbe Geschwindigkeit'], [1, '1×', 'Normale Geschwindigkeit']].map(([s, t, h]) => `<button type="button" data-fdspeed="${s}" title="${h}">${t}</button>`).join('')}</div>`}
-        <button class="fd-btn" type="button" data-fdfs title="Vollbild">${o.fs || '⛶ Vollbild'}</button>
+        <button class="fd-btn" type="button" data-fdfs title="Vollbild an oder aus"><span class="fs-on">⛶<span class="wide"> ${o.fs || 'Vollbild'}</span></span><span class="fs-off">✕<span class="wide"> ${o.fsOff || 'Vollbild beenden'}</span></span></button>
       </div></div>`;
   }
 
@@ -151,7 +152,7 @@
       const place = () => {
         V.ovl.dataset.view = view; // Tipp-Knopf: von der Seite gesehen unten links (rechts laufen die Receiver)
         const W = V.ovl.clientWidth || 640, H = V.ovl.clientHeight || 400, box = V.ovl.getBoundingClientRect();
-        const fix = [...V.ovl.querySelectorAll('.c-ovl-hint, .c-ovl-tip')].map(e => { const q = e.getBoundingClientRect(); return { x: q.left - box.left + q.width / 2, y: q.top - box.top + q.height / 2, w: q.width, h: q.height }; });
+        const fix = [...V.ovl.querySelectorAll('.c-ovl-hint, .c-ovl-tip')].concat(exit && exit.getClientRects().length ? exit : []).map(e => { const q = e.getBoundingClientRect(); return { x: q.left - box.left + q.width / 2, y: q.top - box.top + q.height / 2, w: q.width, h: q.height }; });
         const pts = ro.opts.map((x, i) => { const [fx, fy] = R[view].project(run ? [x.x, R[view].laneD || 1.5] : frame.P[x.id], ctx, run); return { x: fx * W, y: fy * H, w: btns[i].offsetWidth || 48, h: btns[i].offsetHeight || 48 }; });
         spread(pts, W, H, 3, fix).forEach((p, i) => { btns[i].style.left = p.x + 'px'; btns[i].style.top = p.y + 'px'; });
       };
@@ -191,55 +192,69 @@
       V.replaying = end;
       V.play(sim, p.ctx, 0, null, end);
     };
-    V.sync();
+    V.sync(); dock(true);
     return V;
   }
 
   // Gelber Kreis im Read: Den nimmt gleich ein Vorblocker
   const leadNote = ro => ro.kind === 'run' && (ro.leads || []).length ? '<small>Gelb: Den nimmt der Lead Blocker</small>' : '';
-  // ---------- Handy hochkant: Anzeigetafel und Feld kleben oben (fd.css), das Panel liegt direkt darunter ----------
-  const phone = () => !!(window.matchMedia && window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches);
+  // ---------- Platz: Tafel, Feld und Panel ins Bild rücken (Größen: fd.css, „Spielfläche“) ----------
+  const mq = q => !!(window.matchMedia && window.matchMedia(q).matches), upright = () => mq('(orientation: portrait)');
+  const inFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('pseudo-fs'));
   function anchor(root) { // Merkpunkt über der Anzeigetafel: Klebende Kästen verraten ihren eigentlichen Platz nicht
     const top = root.closest('.c-play') && (root.closest('.c-play').querySelector('.c-score') || root.closest('.c-grid')); if (!top || (top.previousElementSibling && top.previousElementSibling.classList.contains('c-dock'))) return;
     const a = document.createElement('div'); a.className = 'c-dock'; top.parentNode.insertBefore(a, top);
   }
-  // Seite dort einrasten: nach jedem Spielzug und in jedem Untermenü beginnt das Panel genau unter dem Feld
-  function dock() {
-    if (!cur || !phone()) return;
+  // Hochkant kleben Tafel und Feld oben: Die Seite rastet nach jedem Spielzug und in jedem Untermenü ein, das Panel beginnt dann genau unter dem Feld.
+  // Quer liegt das Panel daneben: nur am Anfang und beim Snap (start = true), und nur, wenn etwas abgeschnitten wäre
+  function dock(start) {
+    if (!cur || (!upright() && start !== true)) return;
     requestAnimationFrame(() => {
-      const play = cur && cur.root.closest('.c-play'), a = play && play.querySelector('.c-dock'); if (!a || !a.getClientRects().length && !play.offsetParent) return;
-      const sb = play.querySelector('.c-score'); if (!sb) return; // Drills: Frage und Feld passen auch so
-      play.style.setProperty('--sb', sb.offsetHeight + 'px'); // so viel Platz braucht die Anzeigetafel über dem Feld
-      const fs = document.fullscreenElement || document.webkitFullscreenElement || (document.body.classList.contains('pseudo-fs') && play.closest('.fd-fsroot')), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const y = Math.round(a.getBoundingClientRect().top + (fs ? fs.scrollTop - fs.getBoundingClientRect().top : window.scrollY)), at = fs ? fs.scrollTop : window.scrollY;
-      if (Math.abs(at - y) > 3) (fs || window).scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+      const root = cur && cur.root, play = root && root.closest('.c-play'), a = play && play.querySelector('.c-dock'); if (!a || !play.getClientRects().length) return;
+      const sb = play.querySelector('.c-score'), up = upright();
+      if (sb) document.documentElement.style.setProperty('--sb', sb.offsetHeight + 'px'); // so viel Platz braucht die Anzeigetafel über dem Feld
+      if (up && !sb) return; // Drills hochkant: Frage und Feld passen auch so
+      const fs = inFs() && play.closest('.fd-fsroot'), at = fs ? fs.scrollTop : window.scrollY, off = fs ? at - fs.getBoundingClientRect().top : at, top = a.getBoundingClientRect().top;
+      let y = Math.round(top + off);
+      if (!up) {
+        const low = root.getBoundingClientRect().bottom, hd = fs ? null : document.querySelector('.fd-top'), cover = hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0;
+        if (top >= cover && low <= window.innerHeight + 1) return; // alles zu sehen
+        y = low + off <= window.innerHeight + 1 ? 0 : y - 8;
+      }
+      if (Math.abs(at - y) > 3) (fs || window).scrollTo({ top: y, behavior: mq('(prefers-reduced-motion: reduce)') ? 'auto' : 'smooth' });
     });
   }
-  // Während des Spielzugs: am Tablet das Panel ausblenden und das Feld ins Bild holen, am Handy steht es schon dort
-  function playing(on) {
-    document.body.classList.toggle('fd-playing', on);
-    if (phone()) { if (on) dock(); return; }
-    const sc = on && cur && cur.root.querySelector('.c-screen');
-    if (sc && !document.fullscreenElement) { const r = sc.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-  }
+  // Während des Spielzugs (Klasse für Tests und CSS), beim Snap muss das Feld im Bild sein
+  function playing(on) { document.body.classList.toggle('fd-playing', on); if (on) dock(true); }
 
   // ---------- Vollbild ----------
   // iPhones können kein Element-Vollbild: dann füllt die Seite per CSS den Bildschirm (pseudo-fs)
   const redrawSoon = ms => setTimeout(() => { if (cur && document.body.contains(cur.root)) cur.redraw(); }, ms);
-  function fullscreen() {
-    const el = document.querySelector('.fd-fsroot'), B = document.body.classList;
-    if (document.fullscreenElement || document.webkitFullscreenElement || B.contains('pseudo-fs')) {
-      if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
-      B.remove('pseudo-fs');
-    } else {
-      const req = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (req) Promise.resolve(req.call(el)).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => { B.add('pseudo-fs'); redrawSoon(50); });
-      else B.add('pseudo-fs');
-    }
-    redrawSoon(200); setTimeout(dock, 260);
+  const fsRoot = document.querySelector('.fd-fsroot'); let exit = null;
+  if (fsRoot) { // Ausgang für alles ohne Leiste (Büro, Lektion, Auswertung). Die Seiten bauen ihren Inhalt neu auf, dann muss er wieder dazu
+    exit = document.createElement('button'); exit.type = 'button'; exit.className = 'fd-fsx'; exit.dataset.fdfs = ''; exit.textContent = '✕'; exit.title = 'Vollbild beenden'; exit.setAttribute('aria-label', 'Vollbild beenden');
+    fsRoot.appendChild(exit);
+    if (window.MutationObserver) new MutationObserver(() => { if (exit.parentNode !== fsRoot) fsRoot.appendChild(exit); }).observe(fsRoot, { childList: true });
   }
-  document.addEventListener('fullscreenchange', () => { redrawSoon(150); setTimeout(dock, 220); });
-  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = redrawSoon(120); }); // Drehen, Fenster ziehen
+  let hintH = 0;
+  function fsChanged() {
+    const on = inFs(); document.body.classList.toggle('fd-fs', on);
+    redrawSoon(150); setTimeout(() => dock(true), 220); clearTimeout(hintH);
+    if (on) hintH = setTimeout(() => { if (inFs() && upright() && mq('(max-width: 960px)')) say('📱 Quer halten: Dann wird das Feld größer.'); }, 900);
+  }
+  function say(text) { // kurzer Hinweis am unteren Rand, auch im Vollbild sichtbar
+    const n = document.createElement('div'); n.className = 'fd-toast'; n.setAttribute('role', 'status'); n.textContent = text; (inFs() && fsRoot || document.body).appendChild(n); setTimeout(() => n.remove(), 3200);
+  }
+  function fullscreen(want) { // want: true an, false aus, sonst umschalten
+    const B = document.body.classList, on = inFs(); if (want === on || !fsRoot) return;
+    if (on) { if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement) document.webkitExitFullscreen(); if (B.contains('pseudo-fs')) { B.remove('pseudo-fs'); fsChanged(); } return; }
+    const req = fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen, fake = () => { B.add('pseudo-fs'); fsChanged(); };
+    if (req) Promise.resolve(req.call(fsRoot)).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(fake); else fake();
+  }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, fsChanged));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('pseudo-fs')) fullscreen(false); });
+  let rz = 0, wide = window.innerWidth; // Drehen, Fenster ziehen (nicht: Adressleiste klappt ein)
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = redrawSoon(120); if (window.innerWidth !== wide) { wide = window.innerWidth; setTimeout(() => dock(true), 200); } });
 
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-fdview], [data-fdspeed], [data-fdfs]');
@@ -249,5 +264,5 @@
     else fullscreen();
   });
 
-  window.FDVIEW = { html, make, playing, dock, spread, get view() { return view; }, get cur() { return cur; } };
+  window.FDVIEW = { html, make, playing, dock, fullscreen, spread, get view() { return view; }, get cur() { return cur; } };
 })();

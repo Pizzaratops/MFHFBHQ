@@ -19,9 +19,10 @@
 //  11. Blick des QB (FDJOBS.eyes): Texte ohne Lücken, die Blicke folgen lückenlos aufeinander und enden beim Ziel
 //  12. Rat an die Defense: Wo fast sicher ein Pass kommt, steht „8 in der Box“ nie an erster Stelle; gegen reine Runs immer
 //  13. Tendencies (FDMODEL.adaptD/adaptO): Wer dasselbe callt, wird laut Modell schlechter, der Konter aus dem Hinweis besser
-//  14. Quiz (quiz.js): Fragen vollständig, die richtige Antwort ist laut Modell gut, die falschen sind es nicht
+//  14. Quiz (quiz.js): Fragen vollständig, die richtige Antwort ist laut Modell gut, die falschen sind es nicht, „Nachlesen“ führt auf die passende Seite
 //  15. Reads (reads.js): Rückmeldung zu jeder Auswahl ohne Lücken, und sie passt zum Urteil ✅ oder ❌
 //  16. „NFL aktuell“ (liga.js): Jede Zeile hat eine Seite, Zahlen in data/nfl-week.js und die richtige Reihenfolge; bei Bye, Saisonbeginn oder ohne Daten bleibt sie heil oder weg
+//  17. Die vier Seiten: gleiche Skript-Version, alle Dateien da, Reiter überall gleich benannt und gleich angeordnet
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -173,6 +174,9 @@ Array.from(new Set(plays.map(o => S.formOf(o)))).forEach(f => [{ down: 1, toGo: 
     if (/undefined|NaN|null|Infinity/.test(all)) err(`${t}: Lücke im Text`);
     if (q.opts.length !== 3 || new Set(q.opts).size !== 3 || !q.opts[q.a] || q.whys.length !== 3 || q.whys.some(w => !w)) err(`${t}: Antworten oder Begründungen unvollständig`);
     if (q.kind === 'cover' && q.opts[q.a] !== S.DCALLS[q.look[1]].name) err(`${t}: falsche Lösung`);
+    const pg = Q.page(q), [pid, pkey] = pg ? pg[0].split('/') : []; // „Nachlesen“ führt auf eine Seite mit genau diesem Knopf
+    if (!pg !== ['rule', 'nfl'].includes(q.kind)) err(`${t}: Lernseite ${pg ? 'zu viel' : 'fehlt'}`);
+    if (pg && (!N[pid] || !pg[1] || (pkey && !(N[pid].forms ? N[pid].forms.some(f => f.key === pkey) : N[pid].play && S.DCALLS[pkey])))) err(`${t}: Lernseite „${pg[0]}“ gibt es nicht`);
     if (q.kind === 'call' || q.kind === 'defense') {
       const s2 = { down: q.st[0], toGo: q.st[1], yl: 35 }, good = q.kind === 'call' ? M.goodCalls(plays, q.look[1], s2) : null;
       if (good) q.play.forEach((o, i) => { if (good.includes(o) !== (i === q.a)) err(`${t}: ${o} ist laut Modell ${good.includes(o) ? 'gut' : 'schlecht'}`); });
@@ -205,5 +209,12 @@ Object.keys(G.LINES).concat(Object.keys(G.STARS)).forEach(id => {
   const few = Object.assign({}, W, { liga: Object.assign({}, W.liga, { [P[1]]: { avg: s.avg, v: Object.fromEntries(Object.entries(s.v).slice(0, 10)) } }) }); if (G.line(id, few)) err(`${t}: Zeile mit nur zehn Teams`);
 });
 Object.keys(W.liga || {}).forEach(k => { if (!Object.values(G.LINES).some(P => P[1] === k)) err(`nfl-week.js: liga.${k} braucht keine Seite`); });
+// 17. Seiten: Version, Dateien, Reiter
+{
+  const html = {}; ['index', 'karriere', 'spiel', 'kids'].forEach(p => { html[p] = fs.readFileSync(path.join(DIR, p + '.html'), 'utf8'); });
+  const ver = new Set(Object.values(html).flatMap(t => (t.match(/\?v=\w+/g) || []))); if (ver.size !== 1) err(`Skript-Versionen gemischt: ${[...ver].join(', ')}`);
+  Object.keys(html).forEach(p => { (html[p].match(/(?:src|href)="[^":#]+\.(?:js|css)/g) || []).map(x => x.split('"')[1]).forEach(f => { if (!fs.existsSync(path.join(DIR, f))) err(`${p}.html: ${f} gibt es nicht`); }); });
+  const tabs = p => (html[p].match(/<nav class="fd-side"[\s\S]*?<\/nav>/) || [''])[0].match(/<span>[^<]+<\/span>/g).join(' '); ['karriere', 'spiel'].forEach(p => { if (tabs(p) !== tabs('index')) err(`${p}.html: Reiter anders als im Lernbereich (${tabs(p)})`); });
+}
 console.log(bad ? `${bad} Fehler` : `✓ ${plays.length} Plays, ${defs.length} Coverages, ${Object.keys(N).length} Seiten: alles in Ordnung`);
 process.exit(bad ? 1 : 0);

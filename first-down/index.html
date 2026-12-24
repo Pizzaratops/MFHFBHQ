@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Down · Football einfach erklärt</title>
 <meta name="description" content="First Down: Was Offense und Defense bei 1st &amp; 10 entscheiden – Run oder Pass, wer blockt, wie tief, Man oder Zone Coverage. Mit animierten Skizzen und Beispielen aus Packers @ Bears 2026.">
 <meta name="theme-color" content="#13294b">
@@ -10,26 +10,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fd.css?v=20261223k">
+<link rel="stylesheet" href="fd.css?v=20261224a">
 <script>
   try { var t = localStorage.getItem('mfhfb:theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 </head>
 <body data-side="off">
 <header class="fd-top">
-  <a class="fd-brand" href="#/o-start" aria-label="First Down – Start">
+  <a class="fd-brand" href="#/o-start" aria-label="First Down – Startseite">
     <span class="fd-logo" aria-hidden="true">🏈</span>
     <span class="fd-brand-text"><b>First Down</b><small class="hide-md">Football einfach erklärt</small></span>
   </a>
-  <span class="fd-spacer"></span>
   <nav class="fd-side" aria-label="Bereich">
-    <a href="index.html" class="on" aria-label="Lernen" title="Lernbereich: Offense und Defense erklärt">📖<span class="hide-sm"> Lernen</span></a>
-    <a href="karriere.html" aria-label="Karriere" title="Karriere: Rookie Coach">🏆<span class="hide-sm"> Karriere</span></a>
-    <a href="spiel.html#/spiel" aria-label="NFL-Woche" title="Echte NFL-Spiele dieser Woche">🎮<span class="hide-sm"> NFL-Woche</span></a>
-    <a href="spiel.html#/quiz" aria-label="Quiz" title="Quiz: Was jetzt?">❔<span class="hide-sm"> Quiz</span></a>
+    <a href="#/o-start" class="on" aria-current="page" title="Lernbereich: Offense und Defense erklärt"><i aria-hidden="true">📖</i><span>Lernen</span></a>
+    <a href="spiel.html#/quiz" title="Quiz: Was jetzt?"><i aria-hidden="true">❔</i><span>Quiz</span></a>
+    <a href="karriere.html" title="Karriere: In acht Wochen vom Rookie Coach zum Profi"><i aria-hidden="true">🏆</i><span>Karriere</span></a>
+    <a href="spiel.html#/spiel" title="Die echten NFL-Spiele dieser Woche"><i aria-hidden="true">🎮</i><span>NFL-Woche</span></a>
   </nav>
-  <a class="fd-icon-btn" href="kids.html" aria-label="First Down Kids" title="Kinder-Version mit Bruno dem Dachs">🦡<span class="hide-md"> Kids</span></a>
-  <button class="fd-icon-btn hide-md" type="button" data-theme-btn aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">🌓</button>
+  <span class="fd-spacer"></span>
+  <a class="fd-icon-btn fd-kids" href="kids.html" title="Kinder-Version mit Bruno dem Dachs"><i aria-hidden="true">🦡</i><span>Kids</span></a>
+  <button class="fd-icon-btn" type="button" data-theme-btn aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">🌓</button>
   <a class="fd-icon-btn hide-md" href="../" title="Zum MFHFB HQ">MFHFB <b>HQ</b></a>
 </header>
 
@@ -40,6 +40,7 @@
       <button type="button" data-side-btn="def" title="Sicht der Defense: Was entscheidet die Verteidigung?">🛡️ Defense</button>
     </div>
     <nav class="fd-crumbs" id="crumbs" aria-label="Bisheriger Weg"></nav>
+    <button class="fd-btn" type="button" id="topicsBtn" title="Alle Seiten auf einen Blick">☰<span class="hide-sm"> Alle</span> Themen</button>
     <button class="fd-btn fd-copy" type="button" id="copyBtn" title="Link zu dieser Seite kopieren">🔗<span class="hide-sm"> Link</span></button>
   </div>
   <div class="fd-grid">
@@ -122,19 +123,23 @@
   <p class="fd-footnav"><a class="fd-btn" href="../">← MFHFB HQ</a> <button class="fd-btn" type="button" data-theme-btn>🌓 Hell/Dunkel</button></p>
 </footer>
 
+<dialog class="fd-topics" id="topics" aria-labelledby="topicsTitle">
+  <div class="fd-topics-h"><h2 id="topicsTitle">Alle Themen</h2><span id="topicCount"></span><button class="fd-btn" type="button" data-close aria-label="Schließen">✕</button></div>
+  <div class="fd-topics-l" id="topicList"></div>
+</dialog>
 <div class="fd-tip" id="tip" role="tooltip" hidden></div>
 <div class="fd-toast" id="toast" hidden></div>
 
-<script src="theme.js?v=20261223k"></script>
-<script src="tree.js?v=20261223k"></script>
-<script src="playbook.js?v=20261223k"></script>
-<script src="sim.js?v=20261223k"></script>
-<script src="model.js?v=20261223k"></script>
-<script src="mini.js?v=20261223k"></script>
-<script src="lernen.js?v=20261223k"></script>
-<script src="jobs.js?v=20261223k"></script>
+<script src="theme.js?v=20261224a"></script>
+<script src="tree.js?v=20261224a"></script>
+<script src="playbook.js?v=20261224a"></script>
+<script src="sim.js?v=20261224a"></script>
+<script src="model.js?v=20261224a"></script>
+<script src="mini.js?v=20261224a"></script>
+<script src="lernen.js?v=20261224a"></script>
+<script src="jobs.js?v=20261224a"></script>
 <script src="data/nfl-week.js"></script>
-<script src="liga.js?v=20261223k"></script>
-<script src="app.js?v=20261223k"></script>
+<script src="liga.js?v=20261224a"></script>
+<script src="app.js?v=20261224a"></script>
 </body>
 </html>

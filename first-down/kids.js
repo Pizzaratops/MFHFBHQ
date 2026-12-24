@@ -56,7 +56,7 @@
   let V = null;
   // Englischer Begriff groß, darunter kindgerecht auf Deutsch
   const LABEL = { 'TOUCHDOWN!': 'TOUCHDOWN! 🎉', 'SACK!': 'SACK! 😵|Der QB wurde umgeworfen', 'INCOMPLETE': 'INCOMPLETE|Nicht gefangen', 'INTERCEPTION!': 'INTERCEPTION! 😱|Abgefangen', 'FUMBLE!': 'FUMBLE! 😱|Ball verloren', 'SAFETY!': 'SAFETY! 😵|In der eigenen Endzone gestoppt', 'KEIN RAUMGEWINN': '0 YARDS|Kein Schritt vor' };
-  const viewerHTML = () => FV.html({ id: 'kV', names: ['👾 Spiel-Bild', '🎮 Wie der QB', '🗺️ Von oben'], speed: false, fs: '⛶ Groß' });
+  const viewerHTML = () => FV.html({ id: 'kV', names: ['👾 Spiel-Bild', '🎮 Wie der QB', '🗺️ Von oben'], speed: false, fs: 'Groß', fsOff: 'Klein' });
   const makeViewer = () => FV.make($('#kV'), { pace: 0.85, lead: 1.6, label: sim => LABEL[sim.label] || sim.label });
   function kidFeedback(ro, pick, st) {
     if (goodRead(ro, pick)) return ro.kind === 'run' ? 'Richtig! 🎉 Da war die Lücke!' : `Richtig! 🎉 Der hatte Platz${pick.gain >= st.toGo ? ' und war weit genug für die gelbe Linie' : ''}!`;
@@ -98,12 +98,22 @@
   function render() { ({ start, hub, learn, level, drill, game, done, quiz })[R.s](); }
 
   function start() {
-    app.innerHTML = `<section class="k-card">
+    app.innerHTML = `<section class="k-card k-mid">
       ${bruno('Hallo! Ich bin <b>Bruno</b>, der Football-Dachs! Wie soll dein Team heißen?', 'happy')}
       <input class="c-input k-input" id="kName" maxlength="20" placeholder="z. B. Die Super-Raketen">
       <h4 class="k-h4">Welche Farbe?</h4>
       <div class="c-colors">${KIDS_COLORS.map((c, i) => `<label class="c-color" style="--a:${c.jersey};--b:${c.trim}"><input type="radio" name="kcol" value="${c.key}"${i ? '' : ' checked'}><span></span>${c.name}</label>`).join('')}</div>
       <button class="k-big" data-act="create">Los geht's! 🚀</button></section>`;
+  }
+  // Angefangenes Spiel merken: Zurück-Knopf oder neu laden kostet nichts (Stand vor dem Snap)
+  const keep = () => { if (R.G && R.G.phase !== 'anim') { K.run = JSON.parse(JSON.stringify({ n: R.n, G: Object.assign({}, R.G, { fb: (R.G.fb || '').replace(replayBtn, '') }) })); save(); } };
+  function resume() {
+    const { n, G } = JSON.parse(JSON.stringify(K.run)); if (window.FDAUDIO) FDAUDIO.start();
+    go('game', { n, G }); V.still(staticSim('iz', G.pend ? G.pend.d : 'c2', G.pend ? G.pend.seed : 1), ctxNow()); FV.dock(true);
+  }
+  function runTile() {
+    if (!K.run) return ''; const t = KIDS_TEAMS[KIDS_LEVELS[K.run.n - 1].opp], G = K.run.G;
+    return `<button class="k-tile k-run" data-act="kresume"><b>▶ Weiterspielen!</b><span>Dein Spiel gegen ${t.emoji} ${esc(t.name)} läuft noch: Angriff ${G.drive} von 3, ${G.pts} Punkte</span></button>`;
   }
   function hub() {
     const me = myTeam(), badges = KIDS_LEVELS.filter(l => K.levels[l.n] && K.levels[l.n].stars > 0);
@@ -111,6 +121,7 @@
     app.innerHTML = `<section class="k-hub">
       <div class="k-team" style="--tc:${me.jersey};--tc2:${me.trim}"><b>${esc(K.name)}</b><span>⭐ ${stars}/15 Sterne · ${badges.map(b => b.badge).join(' ') || 'noch keine Abzeichen'}</span></div>
       ${bruno(stars ? 'Toll gemacht! Was willst du als Nächstes machen?' : 'Was willst du machen? Fang am besten mit „Football in 5 Minuten“ an!', 'happy')}
+      ${runTile()}
       <div class="k-tiles">
         <button class="k-tile t1" data-act="learn"><b>📖 Football in 5 Minuten</b><span>Bruno erklärt dir alles</span></button>
         <button class="k-tile t2" data-act="quiz"><b>❔ Quiz</b><span>10 Fragen, wie viel weißt du?</span></button>
@@ -200,7 +211,7 @@
     const st = G.st;
     $('#kScore').innerHTML = `<div class="sb-team you" style="--tc:${myTeam().jersey}"><span>⭐ ${esc(K.name)}</span><b>${G.pts}</b></div><div class="sb-team" style="--tc:${opp.jersey}"><span>${opp.emoji} ${esc(opp.name)}</span><b>🛡️</b></div>
       <div class="sb-mid">${G.phase === 'end' ? 'ENDE' : `<span>${st.down}. VERSUCH<i class="sep"> · </i>NOCH ${st.toGo}</span><small>ANGRIFF ${G.drive}/3<i class="sep"> · </i>ZIEL ${100 - st.yl} YARDS</small>`}</div>`;
-    panel();
+    panel(); keep();
   }
   const kidPlay = o => { for (const k in KIDS_CALLS) if (KIDS_CALLS[k].sub[o]) return KIDS_CALLS[k].label.replace(/^\S+\s/, '') + ': ' + KIDS_CALLS[k].sub[o].split(':')[0]; return OPLAYS[o].name; };
   const ctxNow = o => ({ yl: R.G.st.yl, toGo: R.G.st.toGo, offTeam: myTeam(), defTeam: KIDS_TEAMS[KIDS_LEVELS[R.n - 1].opp], kids: true, playName: o ? kidPlay(o) : null });
@@ -270,7 +281,7 @@
   function done() {
     const l = KIDS_LEVELS[R.n - 1], G = R.G, stars = G.pts >= 21 ? 3 : G.pts >= 14 ? 2 : G.pts >= 7 ? 1 : 0;
     const prev = K.levels[l.n] ? K.levels[l.n].stars : 0;
-    K.levels[l.n] = { stars: Math.max(prev, stars) };
+    K.levels[l.n] = { stars: Math.max(prev, stars) }; K.run = null;
     if (l.n === K.level && l.n < KIDS_LEVELS.length) K.level = l.n + 1;
     save();
     AU(stars ? 'win' : 'whistle');
@@ -309,6 +320,7 @@
     const a = t.dataset.act; if (t.tagName === 'A' && a) e.preventDefault();
     if (a === 'create') { K = { name: ($('#kName').value || '').trim() || 'Die Super-Raketen', color: (document.querySelector('input[name=kcol]:checked') || {}).value || 'rot', level: 1, levels: {} }; save(); if (window.FDAUDIO) FDAUDIO.start(); go('hub'); }
     else if (a === 'hub') go('hub');
+    else if (a === 'kresume' && K.run) resume();
     else if (a === 'learn') { if (window.FDAUDIO) FDAUDIO.start(); go('learn', { i: 0 }); }
     else if (a === 'lnext') { if (R.i < KIDS_LEARN.length - 1) { R.i++; learn(); scrollTo({ top: 0 }); } else { confetti(); AU('win'); go('hub'); } }
     else if (a === 'lprev') { R.i--; learn(); }
