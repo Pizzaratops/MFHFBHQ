@@ -124,6 +124,7 @@ async function main() {
   const RP = (info.rosterPeriods || []).map(p => ({ n: p.number, a: fxTime(p.startDate), b: fxTime(p.endDate) }));
   const rpOf = day => { const t = Date.parse(day + 'T23:00:00-05:00'); const p = RP.find(x => x.a <= t && t <= x.b); return p ? p.n : null; };
   const nameOf = fx => flipName((ids[fx] || {}).name);
+  const fxNames = new Set(Object.values(ids).filter(x => x && x.name).map(x => `${key(flipName(x.name))}|${canon(x.team)}`));
   const today = etToday();
 
   // Wochen: Tage [start, end) — Montag (Enddatum) gehört zur nächsten Woche
@@ -173,7 +174,18 @@ async function main() {
       box.forEach((p, k) => { const parts = k.split(' '); const last = parts.slice(1).join(' '); if (!last) return; if (!byLast.has(last)) byLast.set(last, []); byLast.get(last).push([parts[0], p]); });
       const lastOf = k => { const w = k.split(' '); return w.length > 1 ? w[w.length - 1].replace(/-.*$/, '') : ''; };
       const lookup = (nm, team) => {
-        const k = key(nm); if (box.has(k)) return box.get(k);
+        const k = key(nm);
+        // College (24.12.2026): gleicher Name reicht nicht, die Schule muss stimmen (Anthony Robinson FSU ≠ Pepperdine,
+        // Mason Williams SeatU ≠ Kentucky). Ein Mitspieler mit gleichem Nachnamen, der selbst in Fantrax steht, ist
+        // eine andere Person (Zvonimir/Tomislav Ivisic). Rückgriff über Schulen hinweg gibt es hier nicht.
+        if (LKEY === 'cbb') {
+          const own = bySchool.get(canon(team)) || [];
+          const exact = own.filter(([bk]) => bk === k);
+          if (exact.length) return exact.length === 1 ? exact[0][1] : null;
+          const kin = own.filter(([bk]) => { const a = lastOf(bk), b = lastOf(k); return a && b && (a === b || a.startsWith(b) || b.startsWith(a)) && !fxNames.has(`${bk}|${canon(team)}`); });
+          return kin.length === 1 ? kin[0][1] : null;
+        }
+        if (box.has(k)) return box.get(k);
         // gleiches Team + gleicher Nachname (Sash/Aleksandar, Mo/Mouhamed, Glover/Glover-Toscano …), nur wenn eindeutig
         const sameTeam = (bySchool.get(canon(team)) || []).filter(([bk]) => { const a = lastOf(bk), b = lastOf(k); return a && b && (a === b || a.startsWith(b) || b.startsWith(a)); });
         if (sameTeam.length === 1) return sameTeam[0][1];
