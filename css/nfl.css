@@ -670,6 +670,19 @@ td.rank small.up, td.rank small.down { font-size: 10px; font-weight: 800; margin
 .pk-res { font-weight: 700; white-space: nowrap; }
 .pk-src { margin-top: 12px; }
 .pk-table .small { font-size: 11.5px; }
+.pk-lines { margin: 0 0 16px; padding: 12px 16px; }
+.pk-lines h2 { margin: 0 0 4px; font-size: 15.5px; }
+.pk-lines p { margin: 0 0 6px; }
+.pk-ln { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(150px, auto); gap: 4px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.pk-ln-g small { display: block; color: var(--muted); font-size: 12px; }
+.pk-ln-s { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.pk-ln-s span { min-width: 124px; text-align: center; font-size: 13px; }
+.pk-ln-s button { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; }
+@media (max-width: 640px) {
+  .pk-ln { grid-template-columns: minmax(0, 1fr) auto; }
+  .pk-ln-g { grid-column: 1 / span 2; }
+  .pk-ln-r { text-align: right; }
+}
 @media (max-width: 640px) {
   .pk-table thead { display: none; }
   .pk-table, .pk-table tbody { display: block; width: 100%; }
