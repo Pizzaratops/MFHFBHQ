@@ -2,16 +2,16 @@
   "league": "ncaab",
   "date": "2026-12-23",
   "games": [
-    "St. John's Red Storm @ Seton Hall Pirates (11:59 - 1st)",
-    "Santa Clara Broncos 100 @ Oregon State Beavers 85 (Final)",
-    "SE Louisiana Lions @ Dayton Flyers (9:35 - 2nd)",
-    "Idaho Vandals @ Arizona State Sun Devils (7:47 - 1st)",
+    "St. John's Red Storm 75 @ Seton Hall Pirates 68 (Final)",
     "Georgetown Hoyas 63 @ UConn Huskies 87 (Final)",
     "New Mexico Lobos 73 @ Boise State Broncos 61 (Final)",
-    "Marquette Golden Eagles 80 @ Butler Bulldogs 77 (Final)"
+    "Marquette Golden Eagles 80 @ Butler Bulldogs 77 (Final)",
+    "Santa Clara Broncos 100 @ Oregon State Beavers 85 (Final)",
+    "SE Louisiana Lions 54 @ Dayton Flyers 71 (Final)",
+    "Idaho Vandals 60 @ Arizona State Sun Devils 72 (Final)"
   ],
   "leagueAvg": {
-    "fg": 45.8,
-    "ft": 78.3
+    "fg": 45,
+    "ft": 75.2
   }
 }
