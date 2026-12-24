@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-24T10:03:45.653Z",
+  "generatedAt": "2026-12-24T10:50:24.664Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1005,7 +1005,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.4,
           "last3AvgPoints": 16.2,
-          "projPoints": 14.1
+          "projPoints": 14
         },
         {
           "name": "Brock Bowers",
@@ -1337,7 +1337,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 6.8
+          "projPoints": 6.7
         },
         {
           "name": "Carnell Tate",
@@ -1946,7 +1946,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.7,
           "last3AvgPoints": 9.5,
-          "projPoints": 12.2
+          "projPoints": 12.3
         },
         {
           "name": "Garrett Wilson",
@@ -2047,7 +2047,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 22.4,
           "last3AvgPoints": 15.3,
-          "projPoints": 13.3
+          "projPoints": 13.2
         },
         {
           "name": "Marvin Harrison Jr.",
@@ -2080,7 +2080,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.6,
           "last3AvgPoints": 8,
-          "projPoints": 12.2
+          "projPoints": 12.3
         },
         {
           "name": "Colston Loveland",
@@ -3529,7 +3529,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 6.8
+          "projPoints": 6.7
         },
         {
           "name": "Jalon Daniels",
@@ -4052,7 +4052,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.4,
           "last3AvgPoints": 16.2,
-          "projPoints": 14.1
+          "projPoints": 14
         },
         {
           "name": "Ladd McConkey",
