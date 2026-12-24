@@ -1,10 +1,9 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-24T01:20:08.394Z",
+  "updated": "2026-12-24T02:01:14.495Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
-    "Adou Thiero": ["LAL","Day-To-Day","GTD","2026-12-23","Face",0,"2026-12-23"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-25","Ankle",0,"2026-12-23"],
     "Amari Williams": ["BOS","Out","OUT","2026-12-25","Teeth",0,"2026-12-23"],
@@ -24,18 +23,21 @@ const NBA_INJURIES = {
     "Charles Bassey": ["GS","Day-To-Day","GTD","2026-12-23","Illness",0,"2026-12-23"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-29","Calf",0,"2026-12-15"],
+    "Coby White": ["CHA","Day-To-Day","GTD","2026-12-26","Groin",0,"2026-12-24"],
     "Collin Gillespie": ["PHX","Out","OUT","2026-12-26","Ankle",0,"2026-12-24"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-30","Groin",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","OUT","2026-12-25","Knee",0,"2026-12-23"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-29","Foot",0,"2026-12-21"],
+    "Derrick White": ["BOS","Day-To-Day","GTD","2026-12-23","Eye",0,"2026-12-24"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
     "Draymond Green": ["GS","Out","GTD","2026-12-23","Abdomen",0,"2026-12-23"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-23"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
+    "Grayson Allen": ["CHA","Day-To-Day","GTD","2026-12-26","Knee",0,"2026-12-24"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Out","OUT","2026-12-26","Illness",0,"2026-12-23"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
