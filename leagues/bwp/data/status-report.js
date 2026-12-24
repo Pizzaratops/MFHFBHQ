@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-24T10:50:24.664Z",
+  "generatedAt": "2026-12-24T12:03:41.253Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2850,28 +2850,6 @@ const STATUS_REPORT_DATA = {
           "projPoints": 13.3
         },
         {
-          "name": "Raheim Sanders",
-          "pos": "RB",
-          "nfl": "CLE",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 12.2,
-          "last3AvgPoints": 12.2,
-          "projPoints": 0.5
-        },
-        {
-          "name": "Trey Smack",
-          "pos": "K",
-          "nfl": "GB",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 4,
-          "last3AvgPoints": 4,
-          "projPoints": 8
-        },
-        {
           "name": "Fernando Mendoza",
           "pos": "QB",
           "nfl": "LV",
@@ -2892,6 +2870,28 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": null,
           "last3AvgPoints": null,
           "projPoints": 12
+        },
+        {
+          "name": "Matt Gay",
+          "pos": "K",
+          "nfl": "LV",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 10.8
+        },
+        {
+          "name": "Tank Bigsby",
+          "pos": "RB",
+          "nfl": "PHI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 11.7
         }
       ],
       "flaggedCount": 0
@@ -2943,7 +2943,7 @@ const STATUS_REPORT_DATA = {
           "name": "Ashton Jeanty",
           "pos": "RB",
           "nfl": "LV",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 22.5,
@@ -2976,7 +2976,7 @@ const STATUS_REPORT_DATA = {
           "name": "Jaylen Warren",
           "pos": "RB",
           "nfl": "PIT",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 4.9,
@@ -3321,21 +3321,10 @@ const STATUS_REPORT_DATA = {
           "projPoints": 16.3
         },
         {
-          "name": "Jaylen Waddle",
-          "pos": "WR",
-          "nfl": "DEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 10.4,
-          "last3AvgPoints": 10.2,
-          "projPoints": 9.8
-        },
-        {
           "name": "D'Andre Swift",
           "pos": "RB",
           "nfl": "CHI",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 16.5,
@@ -3346,7 +3335,7 @@ const STATUS_REPORT_DATA = {
           "name": "Carnell Tate",
           "pos": "WR",
           "nfl": "TEN",
-          "isStarter": true,
+          "isStarter": false,
           "status": "Q",
           "flag": false,
           "lastGamePoints": 5.1,
@@ -3368,7 +3357,7 @@ const STATUS_REPORT_DATA = {
           "name": "Jaylen Warren",
           "pos": "RB",
           "nfl": "PIT",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 4.9,
@@ -3412,7 +3401,7 @@ const STATUS_REPORT_DATA = {
           "name": "Denzel Boston",
           "pos": "WR",
           "nfl": "CLE",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 2.6,
@@ -3445,7 +3434,7 @@ const STATUS_REPORT_DATA = {
           "name": "Jonah Coleman",
           "pos": "RB",
           "nfl": "DEN",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 18.2,
@@ -3473,6 +3462,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 3.6,
           "last3AvgPoints": 8,
           "projPoints": 10.4
+        },
+        {
+          "name": "Sean Tucker",
+          "pos": "RB",
+          "nfl": "TB",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 17.9
         }
       ],
       "flaggedCount": 0
