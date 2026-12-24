@@ -93,8 +93,9 @@ async function main() {
       const pi = entry.playerPoolEntry || {};
       const p = pi.player || {};
       const name = p.fullName || null;
-      const posId = (p.eligibleSlots || [])[0] ?? 0;
-      const pos = cfg.ESPN_POS_MAP[posId] || 'SF';
+      // eligibleSlots zählt ab 0 (0 = PG … 4 = C), ESPN_POS_MAP ab 1 (defaultPositionId). Bis 24.12.2026 wurden beide
+      // verwechselt: Alle Positionen waren um eins verschoben (Dončić SF, Centers PF).
+      const slots = p.eligibleSlots || [], pos = ['PG', 'SG', 'SF', 'PF', 'C'].filter((_, i) => slots.includes(i)).join('/') || cfg.ESPN_POS_MAP[p.defaultPositionId] || '';
       const nbaTeam = cfg.ESPN_NBA_MAP[p.proTeamId] || 'FA';
       if (!name) return null;
       const player = { name, pos, team: nbaTeam };
