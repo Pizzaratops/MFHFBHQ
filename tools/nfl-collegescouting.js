@@ -29,7 +29,7 @@
   const PRIMARY_LABEL = { WR: 'Rec-Yds', TE: 'Rec-Yds', RB: 'Rush-Yds', QB: 'Pass-Yds' };
   // Anzeige-Labels für FEATURES (sync-college-scouting.js) — rein präsentational.
   const FEATURE_LABELS = {
-    recShare: 'Target Share', ydShare: 'Yard Share', tdShare: 'TD Share',
+    recShare: 'Rec Share', ydShare: 'Yard Share', tdShare: 'TD Share',
     avgPPA: 'PPA/Play', usageOverall: 'Usage',
     rushCarShare: 'Carry Share', recYdShare: 'Rec-Yard Share',
     avgPpaRush: 'Rush-PPA', avgPpaPass: 'Pass-PPA', usageRush: 'Rush-Usage',
@@ -54,6 +54,24 @@
 
   const winLabel = (n, cur) => (n === 1 ? `Nur ${cur}` : n >= 4 ? 'Letzte 4 Jahre' : `${cur - n + 1}–${cur}`);
   const heightFmt = inch => (inch ? `${Math.floor(inch / 12)}'${inch % 12}"` : null);
+  // Spielweise Anteile (24.12.2026, build-college-gamelog.py, Quelle cfbfastR): [gp, tgtShare, tgtShareGP, ydShareGP, tdShareGP]
+  const GL = (ctx, year, rawId) => { const G = ctx.data.COLLEGE_GAMELOG; const v = G && G.s && (G.s[year] || {})[rawId]; return v ? { gp: v[0], tgt: v[1], tgtGP: v[2], ydGP: v[3], tdGP: v[4] } : null; };
+  const GL_COLS = {
+    WR: [['dom', 'Dominator', 'Dominator = Ø aus Yard Share und TD Share der Saison (Anteil an den Receiving-Yards und -TDs des Teams). Ab 20 % gilt ein Receiver als „ausgebrochen“, ab 30 % als elite.'],
+      ['domGP', 'Dom. eig. Spiele', 'Dominator nur über die Spiele, in denen der Spieler mindestens ein Target hatte. Hebt Spieler an, die verletzt gefehlt haben. Im Backtest (Drafts 2015–2023) sagt er den NFL-Erfolg nicht besser voraus als der normale Dominator.'],
+      ['tgt', 'Target Share', 'Anteil an allen Targets des Teams in der Saison (aus den Spielzügen, Quelle cfbfastR). Im Backtest etwa so aussagekräftig wie der Yard Share.'],
+      ['gp', 'Spiele', 'Spiele mit mindestens einem Target']],
+    RB: [['tgt', 'Target Share', 'Anteil an allen Targets des Teams in der Saison. Für RBs eins der besseren College-Signale: hoher Target Share passt zur 30-Receptions-Regel.'],
+      ['gp', 'Spiele', 'Spiele mit mindestens einem Target']],
+  };
+  GL_COLS.TE = GL_COLS.WR;
+  const glVal = (k, s, g) => {
+    if (k === 'dom') return s.ydShare != null && s.tdShare != null ? (s.ydShare + s.tdShare) / 2 : null;
+    if (!g) return null;
+    if (k === 'domGP') return g.ydGP != null ? (g.ydGP + (g.tdGP || 0)) / 2 : null;
+    return g[k];
+  };
+  const glFmt = (k, v) => (v == null ? '—' : k === 'gp' ? String(v) : v.toFixed(1).replace('.', ',') + ' %');
 
   // ============================================================
   //  SAISON-MIX (04.11.2026) — eine Zeile pro Spieler
@@ -733,13 +751,15 @@
       .map(([k, l]) => `<a class="seg-btn${(me.mix ? 'mix' : String(me.year)) === k ? ' active' : ''}" href="${ctx.href('collegescouting', st.pos, pl.rawId, k)}"${k === 'mix' ? ' title="Gewichteter Mix aller Saisons im gewählten Zeitraum (Gewichte siehe Tabelle)"' : ''}>${e(l)}</a>`).join('');
     const cols = STAT_LINE[st.pos];
     const pct = Math.round(MX.progress(C) * 100);
+    const gcols = ctx.data.COLLEGE_GAMELOG ? (GL_COLS[st.pos] || []) : [];
     const row = (s, w, cls) => `<tr class="${cls || ''}"><td>${e(s.mix ? 'Mix' : s.year + (live(s.year) ? '*' : ''))}</td><td>${e(s.mix ? '' : s.team)}</td>
       ${cols.map(([k]) => `<td class="num">${s.mix || s[k] == null ? '—' : k === 'compPct' ? fmtFeat(k, s[k]) : Math.round(s[k]).toLocaleString('de-DE')}</td>`).join('')}
       ${feats.map(f => `<td class="num">${fmtFeat(f, s[f])}</td>`).join('')}
+      ${gcols.map(([k]) => `<td class="num">${s.mix ? '—' : glFmt(k, glVal(k, s, GL(ctx, s.year, s.rawId)))}</td>`).join('')}
       <td class="num">${w != null ? Math.round(w * 100) + ' %' : ''}</td></tr>`;
     return `<div class="cs-seasons">
       <div class="seg" role="group" aria-label="Saison">${chips}</div>
-      <div class="cs-hist-wrap"><table class="table compact cs-hist" data-nosort><thead><tr><th>Saison</th><th>Team</th>${cols.map(([, l]) => `<th class="num">${e(l)}</th>`).join('')}${feats.map(f => `<th class="num">${e(FEATURE_LABELS[f] || f)}</th>`).join('')}<th class="num" title="Anteil am Mix: 50/30/20/10 % nach Aktualität${pl.seasons.some(s => live(s.year)) ? `, laufende Saison × ${pct} % Saisonfortschritt` : ''}">Anteil am Mix</th></tr></thead>
+      <div class="cs-hist-wrap"><table class="table compact cs-hist" data-nosort><thead><tr><th>Saison</th><th>Team</th>${cols.map(([, l]) => `<th class="num">${e(l)}</th>`).join('')}${feats.map(f => `<th class="num">${e(FEATURE_LABELS[f] || f)}</th>`).join('')}${gcols.map(([, l, t]) => `<th class="num" title="${e(t)}">${e(l)}</th>`).join('')}<th class="num" title="Anteil am Mix: 50/30/20/10 % nach Aktualität${pl.seasons.some(s => live(s.year)) ? `, laufende Saison × ${pct} % Saisonfortschritt` : ''}">Anteil am Mix</th></tr></thead>
       <tbody>${asc.map(({ s, w }) => row(s, w, !me.mix && s.year === me.year ? 'on' : '')).join('')}${pl.mix ? row(pl.mix, null, 'mix' + (me.mix ? ' on' : '')) : ''}</tbody></table></div>
       ${pl.seasons.some(s => live(s.year)) ? `<div class="muted cs-hint">* laufende Saison (${pct} % gespielt) — Volumen noch unvollständig, Shares/PPA schon vergleichbar.</div>` : ''}
     </div>`;
@@ -761,6 +781,9 @@
     const stat = PRIMARY[st.pos], L = me.mix ? me.latest : me;
     const line = me.mix ? '' : STAT_LINE[st.pos].filter(([k]) => me[k] != null).map(([k, l]) => `<b>${k === 'compPct' ? me[k].toFixed(1).replace('.', ',') : Math.round(me[k]).toLocaleString('de-DE')}</b> ${l}`).join(' · ');
     const body = [heightFmt(me.heightIn), me.weightLb ? me.weightLb + ' lb' : null].filter(Boolean).join(', ');
+    const gq = me.mix ? null : GL(ctx, me.year, me.rawId);
+    const glTags = me.mix ? '' : (GL_COLS[st.pos] || []).filter(([k]) => k !== 'gp' && glVal(k, me, gq) != null)
+      .map(([k, l, t]) => `<span title="${e(t)}"><b>${glFmt(k, glVal(k, me, gq))}</b> ${e(l)}</span>`).join(' · ');
     return `
       <div class="dna-head">
         <div><h2 class="dna-title display">${e(me.name)}${pl && pl.inactive ? ` <span class="cs-gone" title="${e(goneText(pl))}">💤</span>` : ''}</h2>
@@ -768,6 +791,7 @@
         <div class="dna-badge" title="${PRIMARY_LABEL[st.pos]} in der Saison ${L.year}"><b>${L[stat] != null ? Math.round(L[stat]).toLocaleString('de-DE') : '—'}</b><small>${PRIMARY_LABEL[st.pos]} ${L.year}</small></div>
       </div>
       ${line ? `<div class="dna-tags">${line}</div>` : ''}
+      ${glTags ? `<div class="dna-tags cs-gl">${glTags}</div>` : ''}
       ${seasonsHtml(ctx, st, pl, me)}
       <div class="cs-grid">
         <div data-prod>${prodBox(ctx, st, me)}</div>
@@ -782,7 +806,7 @@
     label: 'College Scouting',
     icon: '🎓',
     applies: { sport: ['nfl'] },
-    data: ['sport:college-scouting', '?sport:prospect-recruit'],
+    data: ['sport:college-scouting', '?sport:prospect-recruit', '?sport:college-gamelog'],
     title: ({ data, params }) => {
       const C = data.COLLEGE_SCOUTING; if (!C || !params[1]) return 'College Scouting';
       const raw = String(params[1]).split('_').pop();

@@ -8,6 +8,8 @@ name: NFL College Scouting Sync
 #   3. college-models.js -> prospect-comp.js, prospect-draft-model.js, rookie-draft-curve.js
 #      Die Modelle rechnen sich einmal im Jahr neu, sobald ein neuer Jahrgang da ist
 #      (Januar, nach dem NFL Draft, August), an allen anderen Tagen passiert hier nichts.
+#   + build-college-gamelog.py -> college-gamelog.js (Target Share + Dominator nur über eigene
+#     Spiele, aus cfbfastR-Spielzügen, kostet kein CFBD-Kontingent)
 #   + sync-prospect-board.js -> prospect-board.js (Konsens-Big-Board von
 #     sticktothemodel.com, einmal pro Woche, nur geschrieben, wenn sich
 #     das Board ändert)
@@ -101,6 +103,17 @@ jobs:
             node sports/nfl/scripts/sync-prospect-board.js
           else echo "Board vom $ASOF, nächster Abruf dienstags."; fi
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: College-Gamelog (Target Share, Dominator nur eigene Spiele; cfbfastR, kein CFBD-Kontingent)
+        # Quelle: sportsdataverse/cfbfastR-data, täglich aktualisiert. Holt nur die laufende Saison neu.
+        continue-on-error: true
+        run: |
+          python -m pip install -q pandas pyarrow
+          python sports/nfl/scripts/build-college-gamelog.py
+
       - name: NFL Draft Athletic Profiles (nflverse)
         run: node sports/nfl/scripts/build-nfl-draft-athletic-profiles.js
 
@@ -113,11 +126,6 @@ jobs:
           if [ "$ALLE" = "true" ]; then L=alle; else L=$(node sports/nfl/scripts/college-models.js); fi
           echo "${L:-Nein, nichts zu rechnen.}"
           echo "faellig=$L" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/setup-python@v5
-        if: steps.jahrgang.outputs.faellig != ''
-        with:
-          python-version: "3.12"
 
       - name: Modelle neu rechnen (Comps, Draft Range, Rookie-Kurve)
         # Scheitert es oder wird ein Modell deutlich schlechter, bleibt der alte Stand und morgen
@@ -134,7 +142,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add sports/nfl/data/college-scouting.js sports/nfl/data/nfl-draft-athletic-profiles.js sports/nfl/data/college-recruiting.js sports/nfl/data/prospect-recruit.js sports/nfl/data/prospect-board.js sports/nfl/data/prospect-comp.js sports/nfl/data/prospect-draft-model.js sports/nfl/data/rookie-draft-curve.js
+          git add sports/nfl/data/college-scouting.js sports/nfl/data/nfl-draft-athletic-profiles.js sports/nfl/data/college-recruiting.js sports/nfl/data/prospect-recruit.js sports/nfl/data/prospect-board.js sports/nfl/data/prospect-comp.js sports/nfl/data/prospect-draft-model.js sports/nfl/data/rookie-draft-curve.js sports/nfl/data/college-gamelog.js
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
