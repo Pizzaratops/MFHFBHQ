@@ -3690,9 +3690,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910172",
-      line: "Detroit Pistons @ Atlanta Hawks (12/23 - 7:00 PM EST)",
+      line: "Detroit Pistons @ Atlanta Hawks (11:21 - 1st)",
       completed: false,
-      statusText: "12/23 - 7:00 PM EST",
+      statusText: "11:21 - 1st",
       away: {
         abbr: "DET", name: "Detroit Pistons", score: null,
         players: [
@@ -3726,9 +3726,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910174",
-      line: "Cleveland Cavaliers @ Washington Wizards (12/23 - 7:00 PM EST)",
+      line: "Cleveland Cavaliers @ Washington Wizards (11:33 - 1st)",
       completed: false,
-      statusText: "12/23 - 7:00 PM EST",
+      statusText: "11:33 - 1st",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
