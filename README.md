@@ -11,12 +11,13 @@ index.html            Shell: Landing + Liga-Ansicht. Script-Reihenfolge: leagues
 manifest.webmanifest  PWA (Icons in icons/)
 js/leagues.js         Liga-Registry: einzige Stelle, an der die Ligen definiert sind
 js/hub.js             Routing (#/<liga>/<seite>/<params…>), Landing, Switch Leagues, Theme,
-                      gruppierte Navigation (Desktop: klappbare Bereiche · Mobil: Bereich-Chips + Unterseiten),
+                      Navigation zeichnen (PC: Seitenleiste mit Gruppen · Handy: ☰, Gruppen, darunter ihre Seiten),
                       iframe für Ligen im Legacy-Modus
 core/data.js          Daten-Loader (const-Datendateien per fetch, ohne Globals; "?name" optional,
                       "sport:name" = sportweite Daten aus SPORT_DATA[sport].dataBase)
 core/names.js         eine Namensregel für alle Seiten und Skripte (Dončić = Doncic, Trey Murphy = Trey Murphy III, Alexandre = Alex),
                       Football-Spitznamen in sports/nfl/names.js, Basketball in sports/nba/data/aliases.js, Test: node core/names-test.js
+core/menu.js          das Menü: Gruppen, Reihenfolge und ein Satz je Seite, für alle Ligen an einer Stelle
 core/pages.js         Seiten-Registry (applies / when / data) + UI-Helfer
 core/charts.js        SVG-Radar, Bump-Chart, Modal
 core/espn.js          ESPN-Abruf im Browser über den eigenen Cloudflare-Worker (+ Fallback-Proxies)
@@ -63,7 +64,7 @@ automation/           waechter.js (prüft Läufe und Daten von Foodball, DOPE, T
 
 ### Neues Tool hinzufügen
 1. Datei `tools/<sport>-<name>.js` anlegen, darin `MFHFB.pages.register({ id, section, label, icon, applies, data, render, mount })`.
-2. In `index.html` vor `js/hub.js` einbinden.
+2. In `index.html` vor `js/hub.js` einbinden und in `core/menu.js` eine Zeile ergänzen: `['id', 'Was findet man hier?']`. Position in der Liste = Platz im Menü. Oben steht, was man jede Woche braucht, Spezielleres unter „Für Tüftler“, Altes unter „Archiv“.
 3. `applies` bestimmt, in welchen Ligen es erscheint (z. B. `{ sport: ['nba'], keepers: [true] }`); `when: league => …` für Sonderfälle (z. B. nur Ligen mit Saison-Archiv).
 4. Teilbare Bereiche mit `data-share="Titel"` markieren — der Hub hängt den „📸 Teilen“-Knopf automatisch an.
 

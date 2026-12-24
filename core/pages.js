@@ -5,12 +5,13 @@
 //
 //    MFHFB.pages.register({
 //      id: 'standings',            // Route: #/<liga>/standings
-//      section: 'standings',       // Gruppe in der Navigation (SECTIONS)
+//      section: 'standings',       // Gruppe in der Navigation; Platz + Kurzbeschreibung: core/menu.js
 //      label: 'Standings', icon: '📈',
 //      applies: { sport: ['nfl'], scoring: ['points'] },  // optional
 //      data: ['teams', 'weekly-scores'],                  // Datendateien (oder league => [...])
 //      when: league => !!league.x,                        // optional, Zusatzbedingung
 //      nav: false,                 // optional: nicht in der Navigation (z. B. alte Route, leitet um)
+//      always: true,               // optional: auch in Ligen mit fester Seitenliste erreichbar
 //      title: ctx => '…',          // optional, dynamischer Seitentitel
 //      render(ctx) { return '<html>'; }                   // oder Promise
 //    });
@@ -26,20 +27,6 @@
 window.MFHFB = window.MFHFB || {};
 
 MFHFB.pages = (function () {
-  const SECTIONS = [
-    { key: 'home', label: 'Übersicht', icon: '🏠' },
-    { key: 'standings', label: 'Standings', icon: '📈' },
-    { key: 'matchups', label: 'Matchups', icon: '⚔️' },
-    { key: 'teams', label: 'Teams', icon: '🧍' },
-    { key: 'draft', label: 'Draft & Picks', icon: '📋' },
-    { key: 'trade', label: 'Trade', icon: '⚖️' },
-    { key: 'dynasty', label: 'Dynasty', icon: '🏆' },
-    { key: 'players', label: 'Spieler', icon: '🧮' },
-    { key: 'nfl', label: 'NFL', icon: '🏈' },
-    { key: 'nba', label: 'NBA', icon: '🏀' },
-    { key: 'league', label: 'Liga', icon: '📜' },
-    { key: 'extra', label: 'Extras', icon: '🧰' },
-  ];
   const list = [];
 
   function register(page) {
@@ -50,22 +37,20 @@ MFHFB.pages = (function () {
   function applies(page, league) {
     const a = page.applies || {};
     if (page.when && !page.when(league)) return false;   // optionale Zusatzbedingung (z.B. Liga hat ein Saison-Archiv)
-    if (league.pages && !league.pages.includes(page.id)) return false; // Liga mit fester Seitenliste (z. B. Fantrax World Cup)
+    if (league.pages && !page.always && !league.pages.includes(page.id)) return false; // Liga mit fester Seitenliste (z. B. Fantrax World Cup)
     return Object.keys(a).every(k => !a[k] || a[k].includes(league[k]));
   }
 
+  // Gruppen der Navigation mit ihren Seiten, Reihenfolge und Zuordnung aus core/menu.js
   function forLeague(league) {
-    const pages = list.filter(p => p.nav !== false && applies(p, league)); // nav:false = nur per Link/Umleitung erreichbar
-    return SECTIONS
-      .map(s => ({ ...s, pages: pages.filter(p => p.section === s.key) }))
-      .filter(s => s.pages.length);
+    return MFHFB.menu.groups(league, list.filter(p => p.nav !== false && applies(p, league))); // nav:false = nur per Link/Umleitung erreichbar
   }
 
   function find(league, id) {
     return list.find(p => p.id === id && applies(p, league)) || null;
   }
 
-  return { register, forLeague, find, SECTIONS };
+  return { register, forLeague, find };
 })();
 
 MFHFB.ui = {

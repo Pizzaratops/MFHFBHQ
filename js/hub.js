@@ -160,16 +160,12 @@
     renderMenu(l.key);
 
     const native = useNative(l);
-    // Umschalter alte/neue Seite: bei Vorschau-Ligen (neu testen) und bei
-    // umgestellten Ligen, solange die alte Seite noch erreichbar ist (legacyUrl).
-    el.versionBtn.hidden = !(l.legacyUrl && (l.nativePreview || l.mode === 'native'));
-    el.versionBtn.title = l.mode === 'native'
-      ? 'Zur alten Seite wechseln (Archiv — Daten dort werden nicht mehr aktualisiert)'
-      : 'Zwischen bisheriger Seite und neuer Version wechseln';
+    // Umschalter alte/neue Seite: bei Vorschau-Ligen immer, sonst nur auf der alten Seite als Weg
+    // zurück. Zur alten Seite (Archiv) geht es seit dem 24.12.2026 über „☰ Alle Seiten“, ganz unten.
+    el.versionBtn.hidden = !(l.legacyUrl && (l.nativePreview || (l.mode === 'native' && !native)));
+    el.versionBtn.title = 'Zwischen bisheriger Seite und neuer Version wechseln';
     el.versionBtn.setAttribute('aria-pressed', String(native));
-    el.versionBtn.innerHTML = native
-      ? (l.mode === 'native' ? '↩ <span class="hide-sm">Alte Seite</span>' : '↩ <span class="hide-sm">Bisherige Seite</span>')
-      : '✨ <span class="hide-sm">Neue Version</span>';
+    el.versionBtn.innerHTML = native ? '↩ <span class="hide-sm">Bisherige Seite</span>' : '✨ <span class="hide-sm">Neue Version</span>';
     el.openTab.hidden = native;
     el.frameWrap.hidden = native;
     el.native.hidden = !native;
@@ -204,6 +200,78 @@
     return !!l.nativePreview && store.get(l.key + ':native') === '1';
   }
 
+  // ---------------- Navigation (neu geordnet am 24.12.2026) ----------------
+  //  Gruppen, Reihenfolge und der eine Satz je Seite stehen in core/menu.js, hier wird nur gezeichnet.
+  //  PC: Seitenleiste. Ein Klick auf eine Gruppe öffnet ihre erste Seite (oder die, die man dort in diesem
+  //  Besuch zuletzt offen hatte) und klappt sie auf. Der Pfeil klappt nur auf und zu; so geöffnete Gruppen
+  //  werden je Liga gemerkt, sonst ist nur die Gruppe der aktuellen Seite offen.
+  //  Handy: oben ☰ und die Gruppen, darunter die Seiten der aktuellen Gruppe.
+  const lastPage = {}; // <liga>:<gruppe> → zuletzt offene Seite, nur für diesen Besuch
+
+  function renderNav(l, page, href) {
+    const groups = MFHFB.pages.forLeague(l), cur = page ? groups.find(g => g.pages.some(p => p.id === page.id)) : null;
+    if (cur) lastPage[l.key + ':' + cur.key] = page.id;
+    const isCur = id => !!page && page.id === id, here = id => (isCur(id) ? ' aria-current="page"' : ''), act = on => (on ? ' active' : '');
+    const goto = g => { const p = g !== cur && lastPage[l.key + ':' + g.key]; return href(g.pages.some(x => x.id === p) ? p : g.pages[0].id); };
+    // Zwischenzeile („Für Tüftler“, „Archiv“), sobald ein neuer Abschnitt beginnt
+    const parts = (g, tag, item) => { let last = ''; return g.pages.map(p => { const cut = p.part && p.part !== last ? `<${tag} class="nav-part">${esc(p.part)}</${tag}>` : ''; last = p.part; return cut + item(p); }).join(''); };
+    const icon = i => `<span class="nav-icon" aria-hidden="true">${i}</span>`;
+    const seiten = MFHFB.pages.find(l, 'seiten');
+
+    let opened = [];
+    try { opened = JSON.parse(store.get(l.key + ':navauf') || '[]'); } catch (e) { opened = []; }
+    const item = p => `<a class="nav-item${act(isCur(p.id))}" href="${href(p.id)}" title="${esc(p.label + (p.info ? ': ' + p.info : ''))}"${here(p.id)}>${icon(p.icon)}<span>${esc(p.label)}</span></a>`;
+    const desk = groups.map(g => {
+      if (g.pages.length === 1 || g.key === 'home') return g.pages.map(item).join('');
+      const open = g === cur || opened.includes(g.key);
+      return `<div class="nav-group${open ? ' open' : ''}${g === cur ? ' current' : ''}">
+        <div class="nav-row"><a class="nav-item" href="${goto(g)}" title="${esc(g.label + ': ' + g.pages.map(p => p.label).join(' · '))}">${icon(g.icon)}<span>${esc(g.label)}</span></a>
+          <button type="button" class="nav-caret" data-navsec="${g.key}" aria-expanded="${open}" aria-label="${esc(g.label)} auf- oder zuklappen"></button></div>
+        <div class="nav-pages">${parts(g, 'div', item)}</div>
+      </div>`;
+    }).join('');
+
+    const mini = store.get('navmini') === '1';
+    el.native.classList.toggle('nav-mini', mini);
+    const top = `<div class="nav-top">${seiten ? `<a class="nav-item${act(isCur('seiten'))}" href="${href('seiten')}" title="Alle Seiten, kurz erklärt"${here('seiten')}>${icon('☰')}<span>Alle Seiten</span></a>` : '<span></span>'}
+      <button type="button" class="nav-toggle" data-navmini aria-pressed="${mini}" title="${mini ? 'Seitenleiste ausklappen' : 'Seitenleiste einklappen'}">${mini ? '»' : '«'}</button></div>`;
+
+    const mob = `<div class="nav-secs">${seiten ? `<a class="nav-sec nav-all${act(isCur('seiten'))}" href="${href('seiten')}" aria-label="Alle Seiten" title="Alle Seiten"${here('seiten')}>☰</a>` : ''}${groups.map(g => {
+      const one = g.pages.length === 1, home = g.key === 'home', name = one ? g.pages[0].label : g.label;
+      return `<a class="nav-sec${act(g === cur)}" href="${goto(g)}"${g === cur ? ' aria-current="true"' : ''}${home ? ` aria-label="${esc(name)}" title="${esc(name)}"` : ''}><span aria-hidden="true">${home ? g.icon : one ? g.pages[0].icon || g.icon : g.icon}</span>${home ? '' : `<span>${esc(name)}</span>`}</a>`;
+    }).join('')}</div>
+      ${cur && cur.pages.length > 1 ? `<div class="nav-sub">${parts(cur, 'span', p => `<a class="nav-subitem${act(isCur(p.id))}" href="${href(p.id)}"${here(p.id)}>${esc(p.label)}</a>`)}</div>` : ''}`;
+
+    // Neu hier? Eine Zeile auf der Startseite der Liga, bis man „Alle Seiten“ kennt
+    const hint = seiten && page && cur && cur.key === 'home' && newcomer()
+      ? `<div class="nav-hint"><a href="${href('seiten')}">👋 <b>Neu hier?</b> Unter ☰ steht, was jede Seite kann.</a><button type="button" data-navhint aria-label="Hinweis ausblenden">✕</button></div>` : '';
+    if (page && page.id === 'seiten') known();
+
+    el.nativeNav.innerHTML = `<div class="nav-desk">${top}${desk}</div><div class="nav-mob">${mob}</div>${hint}`;
+    // Handy: aktuelle Gruppe und Seite ins Bild holen
+    el.nativeNav.querySelectorAll('.nav-secs, .nav-sub').forEach(row => {
+      const a = row.querySelector('.active:not(.nav-all)');
+      if (a && row.scrollWidth > row.clientWidth) row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2;
+    });
+    el.nativeNav.dataset.league = l.key;
+  }
+
+  // Wer die Seite schon länger nutzt, braucht den Hinweis nicht: Die alte Navigation hat sich je Gruppe die
+  // letzte Seite gemerkt (navlast). Neue Geräte sehen ihn höchstens zwölfmal.
+  const known = () => store.set('menu-bekannt', '99');
+  (function cleanOldKeys() {
+    try {
+      const old = Object.keys(localStorage).filter(k => /^mfhfb:[^:]+:nav(last:|open$)/.test(k));
+      if (old.some(k => !/:navlast:home$/.test(k))) known();
+      old.forEach(k => localStorage.removeItem(k));
+    } catch (e) { /* privat/blockiert: egal */ }
+  })();
+  function newcomer() {
+    const n = +(store.get('menu-bekannt') || 0);
+    if (n < 12) store.set('menu-bekannt', String(n + 1));
+    return n < 12;
+  }
+
   let renderSeq = 0; // verwirft verspätete Antworten, wenn man schnell weiterklickt
 
   function renderNative(l, sub) {
@@ -216,46 +284,7 @@
     const params = page && page.id === parts[0] ? parts.slice(1) : [];
     const href = (id, ...p) => '#/' + [l.key, id, ...p.map(x => encodeURIComponent(x))].join('/');
 
-    // Navigation
-    //  Desktop: Seitenleiste nach Bereichen gruppiert; Bereiche mit mehreren
-    //  Seiten sind auf-/zuklappbar (standardmäßig zu, aufgeklappte gemerkt pro
-    //  Liga; der Bereich der aktiven Seite ist immer offen). Mobil: oben die Bereiche als Chips, darunter
-    //  die Seiten des aktiven Bereichs. Ein Bereich-Chip öffnet die zuletzt
-    //  besuchte Seite dieses Bereichs.
-    const sections = MFHFB.pages.forLeague(l);
-    const curSec = page ? sections.find(s => s.pages.some(p => p.id === page.id)) : null;
-    if (curSec && page) store.set(l.key + ':navlast:' + curSec.key, page.id);
-    let opened = [];
-    try { opened = JSON.parse(store.get(l.key + ':navopen') || '[]'); } catch (e) { opened = []; }
-    const item = (p, s, cls) => `
-      <a class="nav-item${cls || ''}${page && p.id === page.id ? ' active' : ''}" href="${href(p.id)}" title="${esc(p.label)}"
-         ${page && p.id === page.id ? 'aria-current="page"' : ''}>
-        <span class="nav-icon" aria-hidden="true">${p.icon || s.icon}</span><span>${esc(p.label)}</span>
-      </a>`;
-    const desk = sections.map(s => {
-      if (s.pages.length === 1 || s.key === 'home') return s.pages.map(p => item(p, s)).join('');
-      const open = s === curSec || opened.includes(s.key);
-      return `<div class="nav-group${open ? ' open' : ''}${s === curSec ? ' current' : ''}">
-        <button type="button" class="nav-head" data-navsec="${s.key}" aria-expanded="${open}" title="${esc(s.label)}">
-          <span class="nav-icon" aria-hidden="true">${s.icon}</span><span>${esc(s.label)}</span><span class="nav-count">${s.pages.length}</span><span class="nav-caret" aria-hidden="true">▾</span>
-        </button>
-        <div class="nav-pages">${s.pages.map(p => item(p, s, ' sub')).join('')}</div>
-      </div>`;
-    }).join('');
-    const secHref = s => href(s.pages.some(p => p.id === store.get(l.key + ':navlast:' + s.key)) ? store.get(l.key + ':navlast:' + s.key) : s.pages[0].id);
-    const mob = `<div class="nav-secs">${sections.map(s => `<a class="nav-sec${s === curSec ? ' active' : ''}" href="${secHref(s)}"${s === curSec ? ' aria-current="true"' : ''}>
-        <span aria-hidden="true">${s.pages.length === 1 ? (s.pages[0].icon || s.icon) : s.icon}</span><span>${esc(s.pages.length === 1 ? s.pages[0].label : s.label)}</span></a>`).join('')}</div>
-      ${curSec && curSec.pages.length > 1 ? `<div class="nav-sub">${curSec.pages.map(p => `<a class="nav-subitem${page && p.id === page.id ? ' active' : ''}" href="${href(p.id)}">${esc(p.label)}</a>`).join('')}</div>` : ''}`;
-    const mini = store.get('navmini') === '1';
-    el.native.classList.toggle('nav-mini', mini);
-    const toggle = `<button type="button" class="nav-toggle" data-navmini aria-pressed="${mini}" title="${mini ? 'Seitenleiste ausklappen' : 'Seitenleiste einklappen'}">${mini ? '»' : '«'}<span>Einklappen</span></button>`;
-    el.nativeNav.innerHTML = `<div class="nav-desk">${toggle}${desk}</div><div class="nav-mob">${mob}</div>`;
-    // Mobil: aktiven Bereich und aktive Seite ins Bild holen
-    el.nativeNav.querySelectorAll('.nav-secs, .nav-sub').forEach(row => {
-      const act = row.querySelector('.active');
-      if (act && row.scrollWidth > row.clientWidth) row.scrollLeft = act.offsetLeft - (row.clientWidth - act.offsetWidth) / 2;
-    });
-    el.nativeNav.dataset.league = l.key;
+    renderNav(l, page, href);
 
     if (!page) {
       el.nativeMain.innerHTML = MFHFB.ui.empty('Noch keine Seiten', 'Für diese Liga ist noch kein Tool freigeschaltet.', '🚧');
@@ -347,9 +376,8 @@
     if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.classList.contains('explain') || n.querySelector('.explain'))))) MFHFB.ui.explainify(el.nativeMain);
   }).observe(el.nativeMain, { childList: true, subtree: true });
 
-  // Bereiche in der Seitenleiste auf-/zuklappen (einmal delegiert)
+  // Seitenleiste: ein-/ausklappen, Gruppen auf-/zuklappen, Hinweis ausblenden (einmal delegiert)
   el.nativeNav.addEventListener('click', e => {
-    // Seitenleiste ein-/ausklappen (Desktop, gilt für alle Ligen)
     const t = e.target.closest('[data-navmini]');
     if (t) {
       const mini = !el.native.classList.contains('nav-mini');
@@ -357,27 +385,18 @@
       el.native.classList.toggle('nav-mini', mini);
       t.setAttribute('aria-pressed', String(mini));
       t.title = mini ? 'Seitenleiste ausklappen' : 'Seitenleiste einklappen';
-      t.firstChild.textContent = mini ? '»' : '«';
+      t.textContent = mini ? '»' : '«';
       return;
     }
+    if (e.target.closest('[data-navhint]')) { known(); e.target.closest('.nav-hint').remove(); return; }
     const b = e.target.closest('[data-navsec]');
     if (!b) return;
-    // Eingeklappt: Klick auf einen Bereich klappt die Leiste wieder aus
-    if (el.native.classList.contains('nav-mini')) {
-      store.set('navmini', '0'); el.native.classList.remove('nav-mini');
-      const tg = el.nativeNav.querySelector('[data-navmini]');
-      if (tg) { tg.setAttribute('aria-pressed', 'false'); tg.title = 'Seitenleiste einklappen'; tg.firstChild.textContent = '«'; }
-      if (b.closest('.nav-group').classList.contains('open')) return;
-    }
-    const key = el.nativeNav.dataset.league, sec = b.dataset.navsec;
+    const key = el.nativeNav.dataset.league + ':navauf', sec = b.dataset.navsec, g = b.closest('.nav-group'), open = !g.classList.contains('open');
     let opened = [];
-    try { opened = JSON.parse(store.get(key + ':navopen') || '[]'); } catch (err) { opened = []; }
-    const g = b.closest('.nav-group');
-    const open = !g.classList.contains('open');
+    try { opened = JSON.parse(store.get(key) || '[]'); } catch (err) { opened = []; }
     g.classList.toggle('open', open);
     b.setAttribute('aria-expanded', String(open));
-    opened = open ? [...new Set([...opened, sec])] : opened.filter(x => x !== sec);
-    store.set(key + ':navopen', JSON.stringify(opened));
+    store.set(key, JSON.stringify(open ? [...new Set([...opened, sec])] : opened.filter(x => x !== sec)));
   });
 
   el.versionBtn.addEventListener('click', () => {
@@ -450,7 +469,7 @@
           </a>`).join('')}`;
     }).join('') + `
       <div class="switch-divider"></div>
-      <a class="switch-item" role="menuitem" href="#/" style="--item-accent:var(--brand)"><span class="dot"></span><span>🏠 Übersicht</span></a>`;
+      <a class="switch-item" role="menuitem" href="#/" style="--item-accent:var(--brand)"><span class="dot"></span><span>🏠 Alle Ligen</span></a>`;
   }
 
   function openMenu() {

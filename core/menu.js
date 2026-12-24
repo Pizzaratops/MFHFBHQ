@@ -9,7 +9,7 @@
 //    ['id', 'Was findet man hier?']
 //    ['nfl:id', …] ['cbb:id', …] ['tthq:id', …]   gilt nur für diesen Sport oder diese Liga
 //                                                 (Liga geht vor Sport, Sport vor blanker id)
-//    ['id', '…', ['06-01', '10-31']]              in dieser Zeit (MM-TT) ganz oben in der Gruppe,
+//    ['id', '…', ['06-01', '10-20']]              in dieser Zeit (MM-TT) ganz oben in der Gruppe,
 //                                                 sonst an ihrem Platz (z. B. im Archiv)
 //    'Für Tüftler'                                Text ohne Klammer = Zwischenzeile, darunter Spezielleres
 //  Ohne Zeile steht die Seite trotzdem im Menü: in der Gruppe aus ihrem `section`, nach den Grundlagen.
@@ -98,7 +98,7 @@ MFHFB.menu = (function () {
       ['cbbradar', 'Die Stärken eines Spielers als Netz, auch im Vergleich'],
       ['cbb:collegescouting', 'Wer hat das Zeug für den NBA-Draft?'],
       'Archiv',
-      ['preseason', 'Wer in den Testspielen aufgefallen ist', ['09-25', '10-31']],
+      ['preseason', 'Wer in den Testspielen aufgefallen ist', ['09-25', '10-20']],
     ] },
     { key: 'trade', label: 'Trades', icon: '⚖️', pages: [
       ['trade', 'Ist der Trade fair? Spieler und Picks gegenüberstellen'],
@@ -117,7 +117,7 @@ MFHFB.menu = (function () {
       ['draftboard', 'Der letzte Draft, Pick für Pick'],
       ['picks', 'Wer hat welche Picks, und wie viele Keeper sind erlaubt?'],
       ['draftresults', 'Der letzte Draft, Pick für Pick'],
-      ['auction', 'Hilft beim Auction Draft: Budgets, Gebote, freie Spieler', ['09-15', '10-31']],
+      ['auction', 'Hilft beim Auction Draft: Budgets, Gebote, freie Spieler', ['09-15', '10-20']],
       ['keepers', 'Wen hat welches Team behalten, und in welcher Runde?'],
       ['futurepicks', 'Wer besitzt welche Picks der nächsten Jahre?'],
       ['collegescouting', 'Die Talente für die nächsten Drafts'],
@@ -127,7 +127,7 @@ MFHFB.menu = (function () {
       ['auctionplan', 'Wen willst du holen, und was darf er kosten?'],
       ['auctionteams', 'Wer hat noch wie viel Geld übrig?'],
       'Archiv',
-      ['livedraft', 'Der Draft der Liga, Pick für Pick', ['06-01', '10-31']],
+      ['livedraft', 'Der Draft der Liga, Pick für Pick', ['06-01', '10-20']],
       ['bigboard', 'Die Top 30 des letzten Draft-Jahrgangs'],
       ['lottery', 'Wie die NBA-Lottery die Picks der Liga bestimmt hat'],
     ] },

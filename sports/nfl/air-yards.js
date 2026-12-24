@@ -118,7 +118,7 @@ function _ayCardHtml(me, avg, bin, pos, season) {
 
   function airYardsExplainHtml() {
     return `
-      <p style="margin:0 0 10px;font-size:13px">Im Profil jedes Spielers unter <b>Spieler → Player DNA</b> zeigt die Karte <b>📏 Air Yards</b>, wie tief ein Spieler angespielt wird (WR/TE/RB: alle Targets) bzw. wie tief ein QB wirft (alle Passversuche ohne Sacks). Air Yards = Yards, die der Ball in der Luft über die Line of Scrimmage fliegt, egal ob gefangen oder nicht.</p>
+      <p style="margin:0 0 10px;font-size:13px">Im Profil jedes Spielers unter <b>Spieler &amp; Waiver → Player DNA</b> zeigt die Karte <b>📏 Air Yards</b>, wie tief ein Spieler angespielt wird (WR/TE/RB: alle Targets) bzw. wie tief ein QB wirft (alle Passversuche ohne Sacks). Air Yards = Yards, die der Ball in der Luft über die Line of Scrimmage fliegt, egal ob gefangen oder nicht.</p>
       <ul style="margin:0 0 10px 18px;padding:0;font-size:13px;line-height:1.5">
         <li style="margin-bottom:6px"><b>Kurve</b>: Anteil der Targets je Yard-Tiefe (durchgezogen) gegen den Schnitt aller Spieler derselben Position (gepunktet). Die Fläche dazwischen zeigt, wo der Spieler häufiger bzw. seltener hin angespielt wird als üblich.</li>
         <li style="margin-bottom:6px"><b>aDOT</b> (average Depth of Target): durchschnittliche Air Yards. Zwei Spieler mit gleichem aDOT können völlig anders genutzt werden, etwa viele Screens plus Bomben gegenüber stetigen 10-Yard-Routes. Genau das zeigt die Kurve.</li>

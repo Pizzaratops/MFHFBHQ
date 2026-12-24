@@ -205,7 +205,11 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) {
   .brand { font-size: 18px; }
   .hide-sm { display: none !important; }
-  .current-league .name { max-width: 34vw; }
+  /* Platz für den Liganamen */
+  .topbar { gap: 8px; }
+  .topbar .icon-btn, .brand { flex-shrink: 0; }
+  .topbar .bar-sep, .topbar .bar-spacer { display: none; }
+  .current-league { flex: 1; gap: 6px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .league-card, .spinner { transition: none; animation: none; }

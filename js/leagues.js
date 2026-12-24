@@ -373,7 +373,7 @@ const LEAGUES = [
     platformLeagueId: 'z8gwfku2mpmwh0xe',
     // Seit 16.10.2026 ganze Liga: Fantrax-Sync (cbb-sync.yml) → Übersicht, Kader,
     // Tabelle, Spielplan; College-Stats (sports/cbb) → Live Scores, Rankings,
-    // Rolling, Waiver. NIL-Auktion bleibt unter „Draft & Picks“.
+    // Rolling, Waiver. Die NIL-Auktion hat im Menü eine eigene Gruppe.
     files: { teams: 'teams-rosters' },
     // Google Sheet der NIL-Auktion (öffentlich lesbar): Tabelle „ACTIVE BIDS“ +
     // „SIGNED PLAYERS“ → Seite „Live-Gebote“. Zeiten im Sheet sind UTC
