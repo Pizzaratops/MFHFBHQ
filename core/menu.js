@@ -56,6 +56,7 @@ MFHFB.menu = (function () {
       ['ptsplanner', 'Die beste Aufstellung für jeden Tag'],
       ['cbblineup', 'Die besten 20 Spieler für diese Woche'],
       ['cbbschedule', 'Alle Paarungen der Saison'],
+      ['wcplan', 'Deine Siegchance je Woche, und wen du wann holen solltest'],
       ['wcschedule', 'Alle Paarungen der Saison'],
       ['n32week', 'Punkte und Aufstellungen jeder Woche'],
     ] },
