@@ -1,14 +1,14 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-24T19:01:10.497Z",
+  "updated": "2026-12-24T19:29:08.004Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-27","Ankle",0,"2026-12-23"],
     "Amari Williams": ["BOS","Out","OUT","2026-12-25","Teeth",0,"2026-12-23"],
     "Anthony Davis": ["WSH","Out","OUT","2026-12-26","Back",0,"2026-12-23"],
-    "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-20"],
+    "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
