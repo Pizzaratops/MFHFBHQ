@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-24T02:01:14.495Z",
+  "updated": "2026-12-24T03:01:19.386Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -30,7 +30,6 @@ const NBA_INJURIES = {
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","OUT","2026-12-25","Knee",0,"2026-12-23"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-29","Foot",0,"2026-12-21"],
-    "Derrick White": ["BOS","Day-To-Day","GTD","2026-12-23","Eye",0,"2026-12-24"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2027-01-03","Achilles",0,"2026-12-20"],
     "Draymond Green": ["GS","Out","GTD","2026-12-23","Abdomen",0,"2026-12-23"],
@@ -67,7 +66,7 @@ const NBA_INJURIES = {
     "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
     "Karlo Matkovic": ["NO","Out","OUT","2026-12-26","Achilles",0,"2026-12-23"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
-    "Keaton Wagler": ["LAC","Out","OUT","2026-12-26","Groin",0,"2026-12-23"],
+    "Keaton Wagler": ["LAC","Out","OUT","2026-12-26","Groin",0,"2026-12-24"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-31","Ankle",0,"2026-12-24"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Out","OUT","2026-12-30","Ankle",0,"2026-12-24"],
@@ -87,7 +86,7 @@ const NBA_INJURIES = {
     "Moussa Diabate": ["CHA","Out","OUT","2026-12-26","Concussion",0,"2026-12-22"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
-    "Naji Marshall": ["DAL","Day-To-Day","GTD","2026-12-23","Shoulder",0,"2026-12-23"],
+    "Naji Marshall": ["DAL","Out","OUT","2026-12-26","Shoulder",0,"2026-12-24"],
     "Nate Ament": ["MIL","Out","OUT","2026-12-27","Back",0,"2026-12-24"],
     "Noa Essengue": ["CHI","Out","OUT","2026-12-26","Hip",0,"2026-12-23"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
