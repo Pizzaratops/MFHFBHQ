@@ -10,7 +10,7 @@
 // ============================================================
 const NBA_POWER_SCORE = {
   "season": 2027,
-  "generatedAt": "2026-12-24T00:41:14.472Z",
+  "generatedAt": "2026-12-24T06:00:26.673Z",
   "categories": [
     {
       "key": "ortg",
@@ -12008,7 +12008,7 @@ const NBA_POWER_SCORE = {
     {
       "matchupPeriodId": 10,
       "label": "Woche 10",
-      "throughDate": "2026-12-22",
+      "throughDate": "2026-12-23",
       "cumulative": [
         {
           "abbr": "ATL",
