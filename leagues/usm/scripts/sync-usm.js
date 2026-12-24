@@ -16,6 +16,7 @@
 //    leagues/usm/data/usm-live.js     USM_LIVE (aktueller Stand) + USM_HISTORY (je Tag)
 //    leagues/usm/data/usm-ranking.js  USM_RANKING (komplette Rangliste, aktuell)
 //    leagues/usm/data/usm-snapshots.js  (montags neuer Snapshot hinten angehängt)
+//    leagues/usm/data/usm-pace.js     USM_PACE: je Woche Punkte + Spiele der Top 100 → Tempo-Vergleich auf der Plan-Seite
 //
 //  Tagesrang = Rang nach „Punkte letztes Spiel“ unter allen Managern (die
 //  Spieltagssieger-Seite ist Premium). Spielerpunkte des Tages = Differenz der
@@ -201,6 +202,19 @@ function writeRanking(date, rows) {
     + rows.map(r => ' ' + jsonLine([r.rank, r.diff, r.team, r.mgr, r.pts, r.day, r.avg, r.dayRank])).join(',\n') + '\n] };\n';
   fs.writeFileSync(path.join(DATA, 'usm-ranking.js'), src);
 }
+// Tempo-Vergleich (seit 24.12.2026): einmal je Woche (erster Lauf ab Sonntag) Punkte und Spiele der Top 100 und der
+// Vergleichsteams festhalten. Wer damals oben stand, wird später mit seinem Tempo SEIT damals verglichen – wer nur die
+// heutige Spitze nimmt, misst vor allem deren Glück der letzten Wochen mit.
+function updatePace(date, rows) {
+  const pace = readConst('usm-pace.js', 'USM_PACE') || {}, last = Object.keys(pace).sort().pop();
+  if (last && last >= sundayOf(date)) return false;
+  const keep = new Set([CONFIG.myTeam, ...(CONFIG.watch || [])]);
+  pace[date] = rows.filter(r => r.rank <= 100 || keep.has(r.team)).map(r => [r.team, r.pts, r.avg ? Math.round(r.pts / r.avg) : 0]);
+  fs.writeFileSync(path.join(DATA, 'usm-pace.js'), '// US-Manager — Punkte und Spiele der Top 100 je Woche, erzeugt von leagues/usm/scripts/sync-usm.js (Tempo-Vergleich, Plan-Seite)\n'
+    + '// { Stand: [[Team, Punkte, Spiele], …] } in Reihenfolge der Rangliste an diesem Tag\n'
+    + 'const USM_PACE = {\n' + Object.keys(pace).sort().map(d => ` ${jsonLine(d)}: ${jsonLine(pace[d])}`).join(',\n') + '\n};\n');
+  return true;
+}
 function appendSnapshot(date, through, players) {
   const f = path.join(DATA, 'usm-snapshots.js');
   const src = fs.readFileSync(f, 'utf8');
@@ -314,5 +328,6 @@ function priceBefore(day) {
   if (ARGS.has('--dry')) { console.log('--dry: nichts geschrieben'); return; }
   writeLive(live, hist);
   writeRanking(now.date, ranking);
-  console.log('Geschrieben: usm-live.js, usm-ranking.js' + (snap ? ', usm-snapshots.js' : ''));
+  const paceNew = updatePace(now.date, ranking);
+  console.log('Geschrieben: usm-live.js, usm-ranking.js' + (paceNew ? ', usm-pace.js' : '') + (snap ? ', usm-snapshots.js' : ''));
 })().catch(err => { console.error('FEHLER:', err.message); process.exit(1); });

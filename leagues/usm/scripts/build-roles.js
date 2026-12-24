@@ -1,19 +1,24 @@
 #!/usr/bin/env node
-// Rollen-Abhängigkeiten für den US-Manager: Welche Spieler punkten gerade nur deshalb so viel (oder so wenig),
-// weil ein Mitspieler fehlt bzw. gerade zurückgekommen ist?
+// Rollen-Abhängigkeiten und Foul-Quoten für den US-Manager.
 //
-// Quelle: Tages-CSVs sports/nba/scripts/data/daily-9cat_nba_YYYY-MM-DD.csv (Top ~100 je Tag, ab Saisonstart)
-// plus volle Boxscores der letzten 14 Tage (sports/nba/data/livescores-boxscores.js) und die Verletzungsliste
-// (sports/nba/data/injuries.js).
+// 1) Rollen: Welche Spieler punkten gerade nur deshalb so viel (oder so wenig), weil ein Mitspieler fehlt bzw.
+//    gerade zurückgekommen ist? Split nach echter Anwesenheit: Spiele MIT und OHNE den Mitspieler (nur gemeinsame
+//    Zeit im selben Team). Bis 24.12.2026 zählte das Meldedatum der ESPN-Liste als Ausfall-Beginn – das springt bei
+//    jeder Statusänderung nach vorn, deshalb fehlten u. a. Suggs (ohne Wagner/Banchero) und Rollins (ohne Jaquez/Herro).
+//    - kind 'out'  = Mitspieler steht auf der Verletzungsliste (Out) und fehlte im letzten Teamspiel
+//    - kind 'back' = Mitspieler fehlte in ≥ 3 der letzten 9 Teamspiele und hat zuletzt wieder gespielt
+//    Markiert wird, wenn sich FP/G um ≥ 5 und Minuten um ≥ 4 unterscheiden (je ≥ 3 Spiele pro Seite, Spieler ab 9 FP/G).
+//    Wichtig für die Deutung (Test 24.12.2026: 1.113 Fälle aus 14 Spielzeiten + 100 Paare dieser Saison): Nach der
+//    Rückkehr landen Spieler im Schnitt beim Saisonschnitt bzw. der Projection, NICHT beim Wert „mit ihm“.
+// 2) Fouls: Projections und Boxscores enthalten keine Fouls (−0,5 FP je Foul). Aus den offiziellen Manager-FP des
+//    letzten Gehalts-Snapshots minus Boxscore-Punkte ergibt sich die echte Foul-Quote je Minute (gedämpft mit 300 min
+//    Positionsschnitt). Vorher galt ein fester Wert je Position (G 0,061 · F 0,072 · C 0,101), Fehler bis 0,9 FP/G.
 //
-// Zwei Fälle:
-//  1) Mitspieler ist aktuell OUT (Rückkehr bekannt): Split „vor seinem Ausfall“ vs. „seit seinem Ausfall“
-//     (Stichtag = Meldedatum der Verletzung). Beispiel: Buzelis mit/ohne Caleb Wilson.
-//  2) Mitspieler ist gerade zurück (fehlte in den Boxscores der letzten 14 Tage ≥ 3 Teamspiele, hat zuletzt wieder
-//     gespielt): Split „ohne ihn“ (seine Fehlspiele) vs. „mit ihm“ (übrige Spiele). Beispiel: Grimes ohne/mit Reaves.
-// Markiert wird ein Spieler, wenn sich FP/G um ≥ 3 und Minuten um ≥ 3 unterscheiden (je ≥ 3 Spiele pro Seite).
+// Quellen: Tages-CSVs sports/nba/scripts/data/daily-9cat_nba_YYYY-MM-DD.csv (alle Spieler je Tag), Verletzungsliste
+// sports/nba/data/injuries.js, leagues/usm/data/usm-snapshots.js.
 //
-// Ausgabe: leagues/usm/data/usm-roles.js → const USM_ROLES = { updated, players: { "Vorname Nachname": [ … ] } }
+// Ausgabe: leagues/usm/data/usm-roles.js → const USM_ROLES = { updated, players: { "Vorname Nachname": [ … ] },
+//          pfBase: { G, F, C }, pf: { schluessel: Fouls je Minute } }
 
 const fs = require('fs');
 const path = require('path');
@@ -53,85 +58,74 @@ for (const f of fs.readdirSync(DIR).filter(f => /^daily-9cat_nba_\d{4}-\d\d-\d\d
   }
 }
 
-// --- volle Boxscores (letzte 14 Tage): wer hat in welchem Teamspiel gespielt?
-const box = (load('sports/nba/data/livescores-boxscores.js', 'LIVESCORES_BOXSCORES') || {}).nba || {};
-const played = new Map(); // team -> Map(d -> Set(norm name))
-for (const [d, day] of Object.entries(box)) {
-  for (const g of (day.games || [])) {
-    if (!g.completed) continue;
-    for (const side of [g.away, g.home]) {
-      if (!side || !side.players || !side.players.length) continue;
-      const t = team(side.abbr);
-      if (!played.has(t)) played.set(t, new Map());
-      const set = new Set(side.players.filter(p => {
-        const m = p.min ?? p.MIN ?? p.minutes;
-        return m == null ? true : parseFloat(m) > 0;
-      }).map(p => norm(p.name || p.athlete || '')));
-      played.get(t).set(d, set);
-    }
+// --- Foul-Quote je Spieler: offizielle Manager-FP (Snapshot) gegen Boxscore-Punkte derselben Spiele
+const PF_FALLBACK = { G: 0.081, F: 0.086, C: 0.102 }, PF_PRIOR_MIN = 300;
+const snaps = load('leagues/usm/data/usm-snapshots.js', 'USM_SNAPSHOTS') || [], snap = snaps[snaps.length - 1];
+const pf = {}, pfBase = { ...PF_FALLBACK }, posOf = {};
+if (snap) {
+  const flip = n => { const i = n.indexOf(','); return i < 0 ? n.trim() : n.slice(i + 1).trim() + ' ' + n.slice(0, i).trim(); };
+  const rows = [];
+  for (const [name, , pos, , , fp, fpg] of snap.players) {
+    const k = norm(flip(name));
+    posOf[k] = pos;
+    if (!(fp > 0 && fpg > 0)) continue;
+    const l = (games.get(k) || []).filter(g => g.d < snap.date), gp = Math.round(fp / fpg);
+    const min = l.reduce((s, g) => s + g.min, 0), raw = l.reduce((s, g) => s + g.fp, 0);
+    if (Math.abs(l.length - gp) > 1 || min < 60) continue; // fehlt ein Spiel in den Boxscores, passt die Differenz nicht
+    const rate = 2 * (raw - fp) / min;
+    if (rate > 0.01 && rate < 0.3) rows.push({ k, pos, min, rate });
   }
+  for (const p of ['G', 'F', 'C']) {
+    const l = rows.filter(r => r.pos === p), m = l.reduce((s, r) => s + r.min, 0);
+    if (m > 5000) pfBase[p] = +(l.reduce((s, r) => s + r.rate * r.min, 0) / m).toFixed(4);
+  }
+  rows.forEach(r => { pf[r.k] = +((r.rate * r.min + pfBase[r.pos] * PF_PRIOR_MIN) / (r.min + PF_PRIOR_MIN)).toFixed(4); });
 }
+
+// --- wer hat in welchem Teamspiel gespielt?
+const byGame = new Map(); // team|d -> Set(key)
+games.forEach((l, k) => l.forEach(g => { const q = g.team + '|' + g.d; if (!byGame.has(q)) byGame.set(q, new Set()); byGame.get(q).add(k); }));
+const has = (t, d, k) => { const s = byGame.get(t + '|' + d); return !!s && s.has(k); };
 
 const inj = (load('sports/nba/data/injuries.js', 'NBA_INJURIES') || {}).players || {};
 const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
-const stat = a => ({ g: a.length, min: +avg(a.map(x => x.min)).toFixed(1), fpg: +avg(a.map(x => x.fp)).toFixed(1) });
-const seasonFpg = k => { const g = games.get(k) || []; return g.length ? avg(g.map(x => x.fp)) : 0; };
+const stat = (a, k) => ({ g: a.length, min: +avg(a.map(x => x.min)).toFixed(1), fpg: +avg(a.map(x => x.fp - 0.5 * (pf[k] ?? pfBase[posOf[k]] ?? pfBase.F) * x.min)).toFixed(1) }); // inkl. Fouls = Manager-FP
+const out3 = new Map(); // key -> [Status, Rückkehr] (nur Out)
+for (const [name, v] of Object.entries(inj)) if (/out/i.test(v[1] || '')) out3.set(norm(name), { name, status: v[1], ret: v[3] || null });
 
-// Mitspieler-Kandidaten: (a) aktuell Out mit Rückkehrdatum, (b) gerade zurück
-const mates = []; // {key, name, team, kind, from, ret, missed:Set(d)}
-for (const [name, v] of Object.entries(inj)) {
-  const [t, status, , ret, , , since] = v;
-  if (!/out/i.test(status || '') || !since) continue;
-  const k = norm(name);
-  if (seasonFpg(k) < 15) continue; // nur Mitspieler, die selbst eine echte Rolle haben
-  mates.push({ key: k, name, team: team(t), kind: 'out', from: since, ret: ret || null, status });
-}
-for (const [t, byDay] of played) {
-  const days = [...byDay.keys()].sort();
-  if (days.length < 5) continue;
-  const last2 = days.slice(-2);
-  const roster = new Set(); byDay.forEach(s => s.forEach(n => roster.add(n)));
-  for (const k of roster) {
-    if (seasonFpg(k) < 15) continue;
-    const missed = days.filter(d => !byDay.get(d).has(k));
-    const back = last2.some(d => byDay.get(d).has(k));
-    if (missed.length >= 3 && back && !mates.some(m => m.key === k)) {
-      const g = (games.get(k) || [])[0];
-      mates.push({ key: k, name: g ? g.name : k, team: t, kind: 'back', missed: new Set(missed) });
-    }
-  }
+// Mitspieler mit echter Rolle (≥ 24 min, ≥ 15 FP/G im aktuellen Team), die fehlen oder gerade zurück sind
+const mates = []; // {key, name, team, kind, ret, first}
+for (const [k, l] of games) {
+  const t = l[l.length - 1].team, own = l.filter(g => g.team === t);
+  if (own.length < 3 || avg(own.map(g => g.min)) < 24 || avg(own.map(g => g.fp)) < 15) continue;
+  const days = [...(teamDates.get(t) || [])].sort(), last = days[days.length - 1], recent = days.slice(-9);
+  const o = out3.get(k), name = own[own.length - 1].name, first = own[0].d;
+  if (o && !has(t, last, k)) mates.push({ key: k, name, team: t, kind: 'out', status: o.status, ret: o.ret, first });
+  else if (days.slice(-2).some(d => has(t, d, k)) && recent.filter(d => d >= first && !has(t, d, k)).length >= 3) mates.push({ key: k, name, team: t, kind: 'back', status: null, ret: null, first });
 }
 
 const players = {};
 for (const m of mates) {
   for (const [k, gl] of games) {
-    if (k === m.key) continue;
-    const own = gl.filter(g => g.team === m.team);
-    if (own.length < 6) continue;
-    let withM, without;
-    if (m.kind === 'out') {
-      withM = own.filter(g => g.d < m.from);
-      without = own.filter(g => g.d >= m.from);
-    } else {
-      without = own.filter(g => m.missed.has(g.d));
-      withM = own.filter(g => !m.missed.has(g.d));
-    }
+    if (k === m.key || gl[gl.length - 1].team !== m.team) continue;
+    // nur die Zeit, in der beide im Team waren (Mitspieler kam per Trade: ab seinem ersten Spiel hier)
+    const start = m.first > [...teamDates.get(m.team)].sort()[4] ? m.first : '';
+    const own = gl.filter(g => g.team === m.team && g.d >= start);
+    const withM = own.filter(g => has(m.team, g.d, m.key)), without = own.filter(g => !has(m.team, g.d, m.key));
     if (withM.length < 3 || without.length < 3) continue;
-    const a = stat(withM), b = stat(without);
+    const a = stat(withM, k), b = stat(without, k);
     const dFp = b.fpg - a.fpg, dMin = b.min - a.min;
-    if (Math.abs(dFp) < 3 || Math.abs(dMin) < 3 || Math.sign(dFp) !== Math.sign(dMin)) continue;
+    if (Math.abs(dFp) < 5 || Math.abs(dMin) < 4 || Math.sign(dFp) !== Math.sign(dMin) || avg(gl.map(g => g.fp)) < 9) continue;
     const name = own[own.length - 1].name;
-    (players[name] = players[name] || []).push({
-      mate: m.name, kind: m.kind, status: m.status || null, ret: m.ret || null,
-      with: a, without: b,
-    });
+    (players[name] = players[name] || []).push({ mate: m.name, kind: m.kind, status: m.status, ret: m.ret, with: a, without: b });
   }
 }
 
 const out = `// Rollen-Abhängigkeiten (automatisch, leagues/usm/scripts/build-roles.js). Nicht von Hand bearbeiten.\n`
-  + `// kind 'out' = Mitspieler fehlt aktuell (Split vor/seit Ausfall), 'back' = Mitspieler ist gerade zurück (Split ohne/mit).\n`
-  + `const USM_ROLES = ${JSON.stringify({ updated: new Date().toISOString(), players }, null, 1)};\n`;
+  + `// kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.\n`
+  + `// pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.\n`
+  + `const USM_ROLES = ${JSON.stringify({ updated: new Date().toISOString(), players, pfBase }, null, 1).replace(/\n\}$/, '')},\n "pf": ${JSON.stringify(pf)}\n};\n`;
 fs.writeFileSync(OUT, out);
 const n = Object.keys(players).length;
-console.log(`USM_ROLES: ${n} Spieler markiert (${mates.length} Mitspieler geprüft)`);
-for (const [p, l] of Object.entries(players).slice(0, 60)) for (const r of l) console.log(`  ${p}: ${r.kind === 'out' ? 'ohne' : 'mit Rückkehr von'} ${r.mate} — mit ${r.with.fpg} FP/G (${r.with.min} min, ${r.with.g} Sp.) · ohne ${r.without.fpg} (${r.without.min} min, ${r.without.g} Sp.)`);
+console.log(`USM_ROLES: ${n} Spieler markiert (${mates.length} Mitspieler geprüft) · Foul-Quote für ${Object.keys(pf).length} Spieler, Schnitt je Minute G ${pfBase.G} · F ${pfBase.F} · C ${pfBase.C}`);
+for (const [p, l] of Object.entries(players).slice(0, 80)) for (const r of l) console.log(`  ${p}: ${r.kind === 'out' ? 'ohne' : 'mit Rückkehr von'} ${r.mate} — mit ${r.with.fpg} FP/G (${r.with.min} min, ${r.with.g} Sp.) · ohne ${r.without.fpg} (${r.without.min} min, ${r.without.g} Sp.)`);

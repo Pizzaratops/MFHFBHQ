@@ -180,3 +180,14 @@ details.usm-plan-step > summary::after { content: '▾'; margin-left: auto; colo
 details.usm-plan-step[open] > summary::after { content: '▴'; }
 .usm-plan-sum { min-width: 0; font-size: 14px; }
 .usm-plan-sum .usm-sub { display: block; }
+
+/* 24.12.2026: Draft & Value ohne Querscrollen, Vollbild-Knopf (core/share.js) unter statt auf der Tabelle */
+.usm-ovr.min { width: 40px; padding: 3px 4px; }
+.usm-ovr.sm { width: 34px; padding: 0 3px; font-size: 11.5px; }
+.usm-fit input::-webkit-inner-spin-button { display: none; }
+.usm-fit input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+@media (max-width: 760px) { #usmTable td, #usmTable th { padding-left: 5px; padding-right: 5px; } #usmTable td.usm-mv { overflow-wrap: anywhere; } }
+#usmTable td:first-child, #usmTable th:first-child { padding-right: 0; width: 34px; }
+.card.has-fs:has(> .usm-tbl) { padding-bottom: 34px; }
+.usm-kern { font-size: 14px; line-height: 1.5; margin-top: 0; }
+.usm-sub.usm-nw { white-space: nowrap; }

@@ -9,9 +9,10 @@
 //  Projektion (FP/G) pro Spieler:
 //   1. Spieler mit MFHFB-Projection (sport:live-projections, sonst
 //      sport:projections-consensus): Formel direkt auf die Pro-Spiel-Werte.
-//      Fouls fehlen in den Projections → PF/Min je Position, kalibriert an
-//      den echten Manager-FP 2025-26 (G 0,061 · F 0,072 · C 0,101).
+//      Fouls fehlen in den Projections → echte Foul-Quote je Spieler aus usm-roles.js
+//      (offizielle Manager-FP minus Boxscore, seit 24.12.2026), sonst Positionsschnitt.
 //      Live-Projections blenden ab Saisonstart die echten Stats ein.
+//      Ab 6 Spielen kalibriert: Abstand zum Saisonschnitt × 1,45 (siehe calib).
 //   2. Sonst (seit 20.10.2026): 0 – keine Vorjahreswerte, Spieler wird
 //      nicht empfohlen (Tag „ohne Proj.“).
 //   Minuten pro Spieler überschreibbar (FP/G skaliert pro Minute).
@@ -29,7 +30,12 @@
 // ============================================================
 (function () {
   const BUDGET = 63.0, ROSTER = 15, MINPOS = { G: 5, F: 5, C: 2 }, TRADE_COST = 1.5;
-  const PF_PER_MIN = { G: 0.061, F: 0.072, C: 0.101 };
+  const PF_PER_MIN = { G: 0.082, F: 0.088, C: 0.104 }; // Schnitt 2026-27; bis 24.12. standen hier zu kleine Werte (G 0,061 · F 0,072)
+  // Kalibrierung der Projection (Backtest 24.12.2026: Stände vom 15.11.–13.12. gegen die Wochen danach, 1.105 Fälle,
+  // 264 Spieler): Der Abstand Projection − Saisonschnitt trifft in der Richtung, ist aber zu klein – danach kam das
+  // 1,5-Fache (95 %: 1,25–1,79). Bei Stars (ab ~28 FP/G) reicht er. Fehler 3,66 → 3,60; gleich teure Spieler mit
+  // Vorteil laut Tool 1–2 / 2–3 / 3–5 FP/G brachten danach real 1,6 / 3,0 / 4,4.
+  const calib = (act, proj) => Math.max(0, act + (1.45 - 0.45 * Math.min(1, Math.max(0, (act - 22) / 6))) * (proj - act) - 0.2);
   const PRIOR_FPM = 0.55, PRIOR_MIN = 150, PHANTOM_GAMES = 15;
   const SEASON_START = new Date('2026-10-20'), SEASON_END = new Date('2027-04-11');
   // Trade-Lock: Kader ab Anmeldeschluss fix bis zum ersten Trade-Update (Trades gelten ab 22:00)
@@ -41,7 +47,7 @@
     rest: { label: 'Rest-Saison', short: 'Saison', unit: 'FP Rest-Saison' },
     game: { label: 'Pro Spiel', short: 'pro Spiel', unit: 'FP/G' },
   };
-  const defaultHorizon = () => (new Date() < LOCK_END ? 'lock' : 'week');
+  const defaultHorizon = () => (new Date() < LOCK_END ? 'lock' : 'rest'); // bis 24.12.2026 „7 Tage“: schlug Tausche vor, die nur im Spielplan der Woche glänzen
   const horizonOf = st => { const h = st.get('horizon'); return HORIZONS[h] ? h : defaultHorizon(); };
   function horizonWindow(h) {
     const now = new Date();
@@ -266,16 +272,29 @@
   // Rollen-Abhängigkeiten (leagues/usm/scripts/build-roles.js): Spieler, deren aktuelle Rolle an einem
   // verletzten oder gerade zurückgekehrten Mitspieler hängt.
   let ROLES = new Map();
+  // Erwartung aus dem Test vom 24.12.2026 (14 Spielzeiten, 1.113 + 1.339 Fälle): Solange der Mitspieler fehlt, liegt ein
+  // Spieler ~2 FP/G über seinem Saisonschnitt. Nach der Rückkehr landet er bei Saisonschnitt/Projection – der eigene
+  // Schnitt „mit ihm“ sagt fast nichts voraus (Koeffizient 0,02). Der Tag erklärt also die Form, er ist kein Verkaufsgrund.
   function roleTag(p) {
     const l = ROLES.get(nkey(p.short));
     if (!l || !l.length) return '';
+    const num = r => `${f1(r.fpg)} FP/G (${f1(r.min)} min, ${r.g} Sp.)`;
     const txt = l.map(r => r.kind === 'out'
-      ? `${r.mate} fehlt${r.ret ? ' (zurück ~' + fmtDate(r.ret).slice(0, 6) + ')' : ''}: mit ihm ${f1(r.with.fpg)} FP/G (${f1(r.with.min)} min), ohne ihn ${f1(r.without.fpg)} FP/G (${f1(r.without.min)} min)`
-      : `${r.mate} ist zurück: ohne ihn ${f1(r.without.fpg)} FP/G (${f1(r.without.min)} min), mit ihm ${f1(r.with.fpg)} FP/G (${f1(r.with.min)} min)`).join(' · ');
-    // Risiko = aktuelle Rolle besser als die Rolle, die zu erwarten ist
-    const risk = l.some(r => r.kind === 'out' ? r.without.fpg > r.with.fpg : r.with.fpg < r.without.fpg);
+      ? `${r.mate} fehlt${r.ret ? ' (zurück ~' + fmtDate(r.ret).slice(0, 6) + ')' : ''}: ohne ihn ${num(r.without)}, mit ihm ${num(r.with)}`
+      : `${r.mate} ist zurück: ohne ihn ${num(r.without)}, mit ihm ${num(r.with)}`).join(' · ')
+      + (p.fpg > 0 ? ` · Erfahrungswert: ${l.some(r => r.kind === 'out') ? `solange jemand fehlt ~${f1((p.fpgAct || p.fpg) + 2)}, danach` : 'jetzt'} ~${f1(p.fpg)} FP/G (Projection), nicht der Wert „mit ihm“` : '');
+    // ⚠ = aktuelle Form liegt über dem, was mit komplettem Team zu erwarten ist
+    const risk = l.some(r => r.without.fpg > r.with.fpg);
     return `<span class="usm-tag ${risk ? 'role' : 'role up'}" title="${e(txt)}">${risk ? 'Rolle ⚠' : 'Rolle ↑'}</span>`;
   }
+
+  // Handy: title-Erklärungen (Rolle ⚠, Gehalts-Zusammensetzung, Status …) gehen ohne Maus nicht auf. Beim Antippen werden
+  // sie zum Tipp-Kasten des Hubs (core/pages.js, .info-tip[data-tip]); am Rechner bleibt der normale Hover.
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', ev => {
+    const t = ev.target.closest && !ev.target.closest('a,button,input,select,label,summary') && ev.target.closest('.usm-tag[title], .usm-table [title]');
+    if (!t || !t.title) return;
+    t.dataset.tip = t.title; t.removeAttribute('title'); t.classList.add('info-tip'); t.tabIndex = 0; t.focus({ preventScroll: true });
+  });
 
   // Tooltip/Pfeil für den Transfer-Effekt im Zielpreis
   const sg2 = x => (x >= 0 ? '+' : '−') + f1(Math.abs(x), 2);
@@ -292,6 +311,7 @@
   function buildPool(data, st) {
     MFHFB.nba.init(data);
     ROLES = new Map(Object.entries((data.USM_ROLES && data.USM_ROLES.players) || {}).map(([k, v]) => [nkey(k), v]));
+    const pfRate = (data.USM_ROLES && data.USM_ROLES.pf) || {}, pfBase = (data.USM_ROLES && data.USM_ROLES.pfBase) || PF_PER_MIN;
     const gone = new Map(Object.entries(STATUS).map(([n, v]) => [nkey(n), v]));
     const horizon = horizonOf(st);
     const snaps = allSnapshots(data, st);
@@ -313,7 +333,7 @@
       const b = base.get(k), s25 = b && b[5], s26 = b && b[6];
       const P = live.get(k) || cons.get(k), C = cons.get(k);
       const o = ovr[k] || {};
-      const pfm = PF_PER_MIN[pos] || 0.07;
+      const pfm = pfRate[nkey(short)] ?? pfBase[pos] ?? 0.09;
 
       let fpm = null, src = '', baseMin = 0;
       if (P && P.min > 0) {
@@ -360,6 +380,8 @@
       const fpgAct = gp > 0 ? (bx ? fpAct / gp : fpgSnap) : (fpgSnap || 0);
       // Live-Projections enthalten die echten Spiele schon; nur ohne Projection selbst einblenden
       if (gp && src !== 'proj') fpg = (fpg * PHANTOM_GAMES + fpgAct * gp) / (PHANTOM_GAMES + gp);
+      const fpgRaw = fpg;
+      if (src === 'proj' && o.min == null && gp >= MIN_GAMES && fpgAct > 0 && fpg > 0) fpg = calib(fpgAct, fpg);
       const evg = fpg * av;
       // Gehaltsprognose: Ziel = Formel mit den FP/G, die bis zum nächsten Update zu erwarten sind
       // (echte FP + Projection × erwartete Spiele). Unter 6 Spielen wird nicht neu berechnet.
@@ -394,7 +416,7 @@
       const ev = ng == null ? evg : evg * ng;
       out.set(k, {
         key: k, name, short, team, abbr, pos, sal, c: Math.round(sal * 100), rookie: !!rookie,
-        fpm, src, min, minSet: o.min != null, av, avSet: o.av != null, status, fpg, evg, ng, ev, value: sal > 0 ? ev / sal : 0,
+        fpm, src, min, minSet: o.min != null, av, avSet: o.av != null, status, fpg, fpgRaw, evg, ng, ev, value: sal > 0 ? ev / sal : 0,
         gp, fpgAct: fpgAct || 0, prevSal: prevSal.has(k) ? prevSal.get(k) : null, firstSal: firstSal.has(k) ? firstSal.get(k) : null,
         fp26: s26 && s26[0] ? s26[2] / s26[0] : null,
         tgt, tgtF, dem, carry, dnew, dup, gap, frozen, next, eg, fpgN, now, nowSal, gpSnap, gpCut, fpgCut,
@@ -672,6 +694,7 @@
             <div class="usm-pad">
               <div class="usm-filters">
                 <input type="search" class="usm-input" id="usmSearch" placeholder="Spieler oder Team suchen…">
+                <select class="usm-input usm-sel" id="usmSort" aria-label="Sortieren"><option value="value">FP pro Mio</option><option value="ev">EV</option><option value="fpg">FP/G</option><option value="sal">Gehalt</option><option value="min">Minuten</option><option value="av">Verfügbarkeit</option><option value="fp26">FP/G 25-26</option><option value="short">Name</option></select>
                 <div class="seg" id="usmPos"><button class="seg-btn active" data-pos="ALL">Alle</button><button class="seg-btn" data-pos="G">G</button><button class="seg-btn" data-pos="F">F</button><button class="seg-btn" data-pos="C">C</button></div>
               </div>
               <div class="usm-opts">
@@ -681,11 +704,11 @@
                 <label>ab <input type="number" id="usmMinF" value="14" min="0" max="40"> Min.</label>
               </div>
             </div>
-            <div class="usm-tbl"><table class="table compact usm-table" id="usmTable"></table></div>
+            <div class="usm-tbl"><table class="table compact usm-table usm-fit" id="usmTable"></table></div>
             <div class="usm-more" id="usmMore"></div>
           </section>
         </div>
-        <p class="muted usm-foot">Projektion = MFHFB-Projection (Live/Consensus) in Manager-Punkten, Fouls je Position geschätzt; ohne Projection: 0 (keine Vorjahreswerte). EV = FP/G × Verfügbarkeit. Minuten und Verfügbarkeit in der Tabelle überschreibbar. Verletzungsstatus Stand 18.10.2026.</p>`;
+        <p class="muted usm-foot">Projektion = MFHFB-Projection (Live/Consensus) in Manager-Punkten, Fouls je Position geschätzt; ohne Projection: 0 (keine Vorjahreswerte). EV = FP/G × Verfügbarkeit × Spiele im Zeitraum. Minuten und Verfügbarkeit in der Tabelle überschreibbar. Verletzungen kommen täglich aus der ESPN-Liste.</p>`;
     },
     mount(root, ctx) {
       MFHFB.ui.mountCountdowns(root);
@@ -742,8 +765,7 @@
         table(s);
       }
 
-      const COLS = [['', 'l', null], ['Spieler', 'l', 'short'], ['Team', 'l', 'abbr'], ['Pos', 'l', 'pos'], ['Gehalt', 'num', 'sal'], ['Min', 'num', 'min'],
-        ['FP/G', 'num', 'fpg'], ['Verf.', 'num', 'av'], ...(pool.horizon === 'game' ? [] : [['Sp.', 'num', 'ng']]), [pool.horizon === 'game' ? 'EV' : 'EV ' + HORIZONS[pool.horizon].short, 'num', 'ev'], ['FP/Mio', 'num', 'value'], ['FP/G 25-26', 'num', 'fp26']];
+      const COLS = [['', 'l', null], ['Spieler', 'l', 'short'], ['Gehalt', 'num', 'sal'], ['Min', 'num', 'min'], ['FP/G', 'num', 'fpg'], ['FP/Mio', 'num', 'value']];
       function table(s) {
         const q = $('usmSearch').value.trim().toLowerCase(), hit = MFHFB.nba.search(q), minF = +$('usmMinF').value || 0;
         let l = pool.players.filter(p => (view.pos === 'ALL' || p.pos === view.pos) && (!$('usmFA').checked || p.team !== 'Free Agents')
@@ -758,13 +780,11 @@
             const on = draft.includes(p.key), aff = on || canAdd(p, s);
             return `<tr class="${on ? 'usm-on' : ''}${aff ? '' : ' usm-unaff'}">
               <td><button class="usm-pick${on ? ' on' : ''}" data-toggle="${e(p.key)}" aria-label="${on ? 'Entfernen' : 'Hinzufügen'}">${on ? '✓' : '＋'}</button></td>
-              <td class="strong usm-name">${e(p.short)}${tags(p)}</td><td>${p.abbr}</td><td>${p.pos}</td>
+              <td class="usm-mv"><span class="strong">${e(p.short)}</span>${tags(p)}<div class="usm-sub">${p.abbr} ${p.pos}${pool.horizon === 'game' ? '' : ` · ${p.ng ?? '–'} Sp.`}${p.fp26 ? ` · 25-26: ${f1(p.fp26)}` : ''} · <label title="Verfügbarkeit in %, überschreibbar">Verf. <input class="usm-ovr sm${p.avSet ? ' set' : ''}" type="number" min="0" max="100" step="5" value="${Math.round(p.av * 100)}" data-ovr="av" data-key="${e(p.key)}"> %</label></div></td>
               <td class="num">${f1(p.sal, 2)}</td>
-              <td class="num"><input class="usm-ovr${p.minSet ? ' set' : ''}" type="number" min="0" max="48" step="1" value="${Math.round(p.min)}" data-ovr="min" data-key="${e(p.key)}" title="Quelle: ${srcLabel[p.src]}"></td>
+              <td class="num"><input class="usm-ovr min${p.minSet ? ' set' : ''}" type="number" min="0" max="48" step="1" value="${Math.round(p.min)}" data-ovr="min" data-key="${e(p.key)}" title="Quelle: ${srcLabel[p.src]}"></td>
               <td class="num">${f1(p.fpg)}</td>
-              <td class="num"><input class="usm-ovr${p.avSet ? ' set' : ''}" type="number" min="0" max="100" step="5" value="${Math.round(p.av * 100)}" data-ovr="av" data-key="${e(p.key)}" title="Verfügbarkeit in %"></td>
-              ${pool.horizon === 'game' ? '' : `<td class="num">${p.ng ?? '–'}</td>`}<td class="num">${f1(p.ev)}</td><td class="num strong" style="${valueStyle(p.value, pool)}">${f1(p.value)}</td>
-              <td class="num muted">${f1(p.fp26)}</td></tr>`;
+              <td class="num strong" style="${valueStyle(p.value, pool)}">${f1(p.value)}<div class="usm-sub">EV ${f1(p.ev)}</div></td></tr>`;
           }).join('') + '</tbody>';
         $('usmMore').innerHTML = total > view.limit ? `<button class="usm-btn" data-more>Mehr anzeigen (${total - view.limit} weitere)</button>` : `<span class="muted usm-small">${total} Spieler</span>`;
       }
@@ -775,7 +795,7 @@
         if (t.dataset.toggle) return toggle(t.dataset.toggle);
         if (t.dataset.del) return toggle(t.dataset.del);
         if (t.dataset.add) return toggle(t.dataset.add);
-        if (t.dataset.sort) { if (view.sort === t.dataset.sort) view.dir *= -1; else { view.sort = t.dataset.sort; view.dir = ['short', 'abbr', 'pos'].includes(view.sort) ? 1 : -1; } return table(state()); }
+        if (t.dataset.sort) { if (view.sort === t.dataset.sort) view.dir *= -1; else { view.sort = t.dataset.sort; view.dir = view.sort === 'short' ? 1 : -1; } $('usmSort').value = view.sort; return table(state()); }
         if (t.dataset.pos) { view.pos = t.dataset.pos; root.querySelectorAll('#usmPos .seg-btn').forEach(b => b.classList.toggle('active', b === t)); view.limit = 150; return table(state()); }
         if (t.hasAttribute('data-more')) { view.limit += 150; return table(state()); }
         if (t.dataset.fill === 'apply' && fill && fill.add) { draft.push(...fill.add.map(p => p.key)); save(); }
@@ -789,7 +809,8 @@
           else { if (v == null) delete cur.av; else cur.av = Math.max(0, Math.min(100, v)) / 100; }
           if (Object.keys(cur).length) o[t.dataset.key] = cur; else delete o[t.dataset.key];
           st.setJSON('overrides', o); pool = buildPool(ctx.data, st); fill = null; paint();
-        } else if (['usmAff', 'usmFA', 'usmRk'].includes(t.id)) { view.limit = 150; table(state()); }
+        } else if (t.id === 'usmSort') { view.sort = t.value; view.dir = t.value === 'short' ? 1 : -1; view.limit = 150; table(state()); }
+        else if (['usmAff', 'usmFA', 'usmRk'].includes(t.id)) { view.limit = 150; table(state()); }
         else if (t.id === 'usmMinMin') { fill = null; paint(); }
       });
       ['usmSearch', 'usmMinF'].forEach(id => $(id).addEventListener('input', () => { view.limit = 150; table(state()); }));
@@ -1124,7 +1145,7 @@
   // Status je Schritt gegen den echten Kader aus usm-live.js: erledigt / nächster / offen.
   MFHFB.pages.register({
     id: 'usmplan', section: 'home', label: 'Plan', icon: '🗺️', applies: { sport: ['nba'] },
-    when: l => l.key === 'usm', data: ['?usm-plan', '?usm-live', ...DATA],
+    when: l => l.key === 'usm', data: ['?usm-plan', '?usm-live', '?usm-ranking', '?usm-pace', ...DATA],
     render({ data, store }) {
       const P = data.USM_PLAN, L = data.USM_LIVE;
       if (!P) return head('Plan', 'Trade-Plan für die nächsten Wochen') + MFHFB.ui.empty('Noch kein Plan', 'leagues/usm/data/usm-plan.js fehlt.', '🗺️');
@@ -1159,44 +1180,49 @@
         : `<section class="card usm-plan-step ${s.st}"><div class="card-head"><h2>${i + 1}. ${e(s.label)}</h2>${stLabel[s.st]}</div>${stepBody(s)}</section>`).join('');
 
       const R = P.road;
+      // Tempo-Vergleich (usm-pace.js, wöchentliche Stände der Top 100): Gruppen nach dem Rang AM STARTTAG, nicht nach dem
+      // heutigen – sonst steckt das Glück der heutigen Spitze im Vergleich.
+      const paceOf = back => {
+        const PC = data.USM_PACE, RK = data.USM_RANKING;
+        if (!PC || !RK) return null;
+        const age = d => (Date.parse(RK.date) - Date.parse(d)) / 864e5, days = Object.keys(PC).filter(d => age(d) >= 3);
+        if (!days.length) return null;
+        const d0 = days.reduce((x, y) => Math.abs(age(y) - back) < Math.abs(age(x) - back) ? y : x);
+        const now = new Map(RK.rows.map(r => [r[2], [r[4], r[6] ? r[4] / r[6] : 0]])), me = L && L.me ? L.me.team : 'Kenora Hoops';
+        const grp = l => { let p = 0, g = 0, n = 0; l.forEach(([t, p0, g0]) => { const x = now.get(t); if (!x || !(x[1] > g0)) return; p += x[0] - p0; g += x[1] - g0; n++; }); return n ? { pts: p / n, g: g / n, avg: p / g } : null; };
+        const l = PC[d0];
+        return { d0, me: grp(l.filter(r => r[0] === me)), top: grp(l.slice(0, 10)), mid: grp(l.slice(10, 30)), low: grp(l.slice(30, 60)) };
+      };
       const roadCard = () => {
         if (!R) return '';
-        const lead = L && L.top && L.top[0], meL = L && L.me;
-        const gapNow = lead && meL ? lead.pts - meL.pts : R.basis.top - R.basis.me;
-        const gdNow = (L && L.gameday) || R.basis.gameday;
-        const gNow = lead && meL && lead.avg && meL.avg ? Math.round(lead.pts / lead.avg - meL.pts / meL.avg) : R.basis.topG - R.basis.meG;
-        // Soll für heute: linear zwischen den Soll-Punkten
-        const T = d => Date.parse(d + 'T12:00:00Z'), t = T(gdNow);
-        let soll = R.soll[R.soll.length - 1].gap;
-        for (let i = 1; i < R.soll.length; i++) { const a = R.soll[i - 1], b = R.soll[i]; if (t <= T(b.d)) { soll = a.gap + (b.gap - a.gap) * Math.max(0, (t - T(a.d)) / (T(b.d) - T(a.d))); break; } }
-        const ok = gapNow <= soll;
-        const gapTxt = g => g > 0 ? `${deInt(Math.round(g))} hinten` : g < 0 ? `${deInt(Math.round(-g))} vorn` : 'gleichauf';
-        // Verlauf des Rückstands aus USM_HISTORY
+        const lead = L && L.top && L.top[0], meL = L && L.me, RK = data.USM_RANKING;
+        const gdNow = (L && L.gameday) || '';
+        const gapTo = r => { const x = RK && RK.rows[r - 1]; if (!x || !meL) return '–'; const g = x[4] - meL.pts; return g > 0 ? `${deInt(Math.round(g))} <span class="usm-sv-s">FP</span>` : '<span class="up">geschafft</span>'; };
         const hist = (data.USM_HISTORY || []).filter(h => h.top).map(h => [h.g, h.top - h.pts]);
-        const trend = hist.length > 1 ? hist.slice(-7).map(([d, g]) => `${d.slice(8, 10)}.${d.slice(5, 7)}. ${deInt(Math.round(g))}`).join(' · ') : 'Ab morgen hier: Rückstand Tag für Tag.';
-        return `<section class="card usm-mt usm-road"><div class="card-head"><h2>👑 Road to #1</h2><span class="muted usm-small">${lead ? `Platz 1: ${e(lead.team)} (${e(lead.mgr)})` : ''} · Spieltag ${fmtDate(gdNow).slice(0, 6)}</span></div>
+        const trend = hist.length > 1 ? hist.slice(-7).map(([d, g]) => `${d.slice(8, 10)}.${d.slice(5, 7)}. ${deInt(Math.round(g))}`).join(' · ') : '';
+        const W = [paceOf(12), paceOf(27)].filter(x => x && x.me && x.top).filter((x, i, l) => !i || x.d0 !== l[0].d0);
+        const cell = x => x ? `<td class="num">${de(x.avg, 1)}</td><td class="num">${de(x.g, 0)}</td>` : '<td class="num">–</td><td class="num">–</td>';
+        const paceTbl = W.length ? `<div class="usm-lbl usm-mt">Tempo gegen die Spitze</div>
+            <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Gruppe</th>${W.map(w => `<th class="num" title="FP pro Spiel seit ${fmtDate(w.d0)}">FP/G<div class="usm-sub">seit ${fmtDate(w.d0).slice(0, 6)}</div></th><th class="num" title="Spiele je Team seit ${fmtDate(w.d0)}">Spiele</th>`).join('')}</tr></thead><tbody>
+              ${[['me', 'Du', 1], ['top', 'Top 10'], ['mid', 'Platz 11–30'], ['low', 'Platz 31–60']].map(([k, n, m]) => `<tr${m ? ' class="usm-me"' : ''}><td>${n}</td>${W.map(w => cell(w[k])).join('')}</tr>`).join('')}
+            </tbody></table></div>
+            ${(() => { const w = W[0], d = w.me.avg - w.top.avg, g = Math.round(w.top.g - w.me.g); return `<p class="usm-small"><b>Seit ${fmtDate(w.d0).slice(0, 6)}:</b> pro Spiel ${Math.abs(d) < 0.15 ? 'gleichauf mit den Top 10' : `${de(Math.abs(d), 1)} FP ${d > 0 ? 'über' : 'unter'} den Top 10`}, ${g > 0 ? `aber ${g} Spiele weniger ≈ ${deInt(Math.round(g * w.top.avg / 10) * 10)} FP` : g < 0 ? `und ${-g} Spiele mehr` : 'gleich viele Spiele'}.</p>`; })()}
+            <p class="muted usm-small">Gruppen nach dem Rang am Starttag. Wer heute oben steht, hatte zuletzt auch Glück und wäre kein fairer Maßstab.</p>` : '';
+        return `<section class="card usm-mt usm-road"><div class="card-head"><h2>👑 Road to #1</h2><span class="muted usm-small">${lead ? `Platz 1: ${e(lead.team)}` : ''}${gdNow ? ` · Spieltag ${fmtDate(gdNow).slice(0, 6)}` : ''}</span></div>
           <div class="stat-row usm-row usm-pad">
-            ${stat('Rückstand', `${deInt(Math.round(gapNow))} <span class="usm-sv-s">FP</span>`)}
-            ${stat('Soll heute', `${gapTxt(soll)}`)}
-            ${stat('Status', ok ? '<span class="up">im Soll</span>' : `<span class="down">${deInt(Math.round(gapNow - soll))} über Soll</span>`)}
-            ${stat('Spiele-Differenz', `${gNow > 0 ? '−' : '+'}${Math.abs(gNow)} <span class="usm-sv-s">Spiele</span>`)}
-            ${stat('FP/G du / er', meL && lead ? `${de(meL.avg)} / ${de(lead.avg)}` : `${de(R.basis.meFpg)} / ${de(R.basis.topFpg)}`)}
+            ${stat('Dein Platz', meL ? `#${meL.rank}` : '–')}${stat('bis Top 50', gapTo(50))}${stat('bis Top 25', gapTo(25))}${stat('bis Top 10', gapTo(10))}${stat('bis Platz 1', gapTo(1))}
           </div>
           <div class="usm-pad">
-            <p><b>Kern:</b> ${e(R.kern)}</p>
+            <p class="usm-kern"><b>Kern:</b> ${e(R.kern)}</p>
+            ${paceTbl}
             <div class="usm-lbl usm-mt">Der Weg</div>
             ${R.weg.map(w => `<div class="usm-pf-tr"><div class="usm-lbl">${e(w.wann)}</div><div><b>${e(w.was)}</b></div><div class="usm-m">${e(w.warum)}</div></div>`).join('')}
-            <div class="usm-grid usm-live-grid usm-mt">
-              <div><div class="usm-lbl">Soll-Pfad (höchstens so viel Rückstand)</div>
-                <table class="table compact usm-table"><tbody>${R.soll.map(s => `<tr${t >= T(s.d) ? ' class="muted"' : ''}><td>${fmtDate(s.d)}</td><td class="num">${gapTxt(s.gap)}</td></tr>`).join('')}</tbody></table>
-                <p class="muted usm-small">Rückstand zuletzt: ${e(trend)}</p></div>
-              <div><div class="usm-lbl">Was laufen muss</div><ul class="usm-plan-ul">${R.bedingungen.map(x => `<li>${e(x)}</li>`).join('')}</ul></div>
-            </div>
-            <div class="usm-lbl usm-mt">Szenarien bis Saisonende (11.04.)</div>
-            <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Annahme</th><th class="num">du</th><th class="num">Platz 1</th><th class="num">Abstand</th></tr></thead><tbody>
-              ${R.szenarien.map(s => `<tr${s.ziel ? ' class="usm-me"' : ''}><td class="usm-mv">${e(s.name)}<div class="usm-sub">überholt: ${e(s.ueber)}</div></td><td class="num">${deInt(s.me)}</td><td class="num">${deInt(s.top)}</td><td class="num">${sg(s.me - s.top)}</td></tr>`).join('')}
+            <div class="usm-lbl usm-mt">So viel braucht es ab jetzt (Ende 11.04.)</div>
+            <div class="usm-tbl"><table class="table compact usm-table usm-fit"><thead><tr><th>Leistung</th><th class="num" title="Mittlerer Endplatz, darunter der Bereich in 8 von 10 Fällen">Platz</th><th class="num">Top 25</th><th class="num">Platz 1</th></tr></thead><tbody>
+              ${R.szenarien.map(s => `<tr${s.ziel ? ' class="usm-me"' : ''}><td class="usm-mv">${e(s.name)}${s.sub ? `<div class="usm-sub">${e(s.sub)}</div>` : ''}</td><td class="num">${s.platz}<div class="usm-sub usm-nw">${s.von}–${s.bis}</div></td><td class="num">${e(s.top25)}</td><td class="num">${e(s.eins)}</td></tr>`).join('')}
             </tbody></table></div>
-            <p class="muted usm-small">Hervorgehoben = Grundlage des Soll-Pfads. ${e(R.grenzen)}</p>
+            <p class="muted usm-small">${e(R.grenzen)}</p>
+            ${trend ? `<p class="muted usm-small">Rückstand auf Platz 1 zuletzt: ${e(trend)}</p>` : ''}
           </div></section>`;
       };
       // Werte live aus dem Pool (Kader + Kandidaten des Plans) – veraltet nicht mehr zwischen den Plan-Updates
