@@ -20,10 +20,12 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
   - `schliff.py` macht den gemeinsamen Feinschliff (dunkle Kontur, höchstens 16 Farben, keine Störpixel; bei Menschen mit `mensch=True` schonender, sonst verschwinden Finger).
   - `wurf.py` zeichnet die Wurfbewegung der Spielfigur von hinten (fünf Bilder, 108 x 100). Im Spiel läuft sie in `werfen`.
   - `neue.py` baut die Bilder der Ballmons 95 bis 150 (v33) und hängt sie roh an `atlas_roh.png`.
+  - `ovation.py` zeichnet Nummer 151 und die elf Bilder, in denen Ovi schlüpft, ohne Vorlage. Ohne Angabe hängt es Ovation als Zeile 151 an `atlas_roh.png`, mit einem Dateinamen gibt es nur eine Vorschau aus.
   - `einsetzen.py` baut alles samt `atlas_roh.png` in `index.html` ein. Neue Ballmons kommen roh in `atlas_roh.png`.
   - `dexbau.py` baut `dex.html`: Texte aus `dex.json`, Bilder und Werte direkt aus dem Spiel.
 - Neue Ballmons im Spiel immer hinten an `STARTERS` und `AK` hängen, Spielstände speichern die Position.
 - Legendäre: Orte, Bedingungen und Szenen stehen in `LEG`, die Spaßregeln in `freude` (Regelblock), der Ablauf in `K30.legende`. Welche schon dabei sind, steht im Spielstand unter `lg`.
+- Ovi ist ein Ei (Nummer 151, Ovation). Die Szene liegt in `K30.schluepfen` und wird erst im Finale aufgerufen. Hinweise darauf stehen in fast jeder Stadt, suche nach `frierSzene`, `F.naht`, `_horch` und `oviRiss`.
 - Bildregel: Alles wird auf 240 x 160 gezeichnet und in ganzen Stufen vergrößert (`schirmMass`, `zeigen`). Figuren stehen in Originalgröße. Nie mit krummen Faktoren skalieren, dafür gibt es `passend` (kleiner, geduckt) und `verdreht` (gedreht).
 - Design-Docs (Story, Städte, Entwicklungen, Soundtrack) liegen im claude.ai-Projekt „Ball-Monster-Game“.
 

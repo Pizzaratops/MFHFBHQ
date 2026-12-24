@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Baut ../dex.html neu: Texte aus dex.json, Bilder, Typen, Positionen und Spielzüge direkt aus dem Spiel. Aufruf: python3 dexbau.py
-Neue Ballmons: in dex.json an der richtigen Stelle eintragen, die Nummern ergeben sich aus der Reihenfolge. Nummer 151 bleibt frei."""
+Neue Ballmons: in dex.json an der richtigen Stelle eintragen, die Nummern ergeben sich aus der Reihenfolge. Nummer 151 ist Ovation. Verraten wird das hier erst, wenn das Finale spielbar ist."""
 import json, re, sys, pathlib, html
 HIER = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HIER.parent / 'tests'))
 from helpers import serve, sync_playwright
@@ -29,8 +29,8 @@ for g in G:
         hinten = ''.join(bild(m, 'b', '') for m, _ in S); burn = ''.join(bild(m, 'F', '') for m, _ in S) if not leg else ''
         K.append(f'<section class="card{" goldk" if leg else ""}" style="--c:{c["farbe"]}"><header><h3>{e(titel)}</h3><p class="tag">{typ(a["t"])}{e(pos)}</p><p class="reg">{e(c["ort"])}</p></header>\n<div class="evo{" viel" if viel else ""}">{"".join(figs)}</div><div class="grid"><div><p>{e(c["text"])}</p><p class="mv">{e(mv)}</p></div><div class="side"><div class="mini">{hinten}</div>' + (f'<div class="mini burn">{burn}</div>' if burn else '') + f'</div></div><p class="base">Basis: {e(c["basis"])} (Tuxemon, CC BY-SA 4.0)</p></section>')
     teile.append(f'<h2 class="sec">{e(g["name"])}</h2>' + '\n'.join(K))
-fehlt = [n for n, m in M.items() if not m['b'] and n not in namen]; assert not fehlt and nr == 150, (nr, fehlt)
-teile.append('<section class="card goldk frei" style="--c:#c8a020" id="n151"><header><h3>#151 · ???</h3><p class="tag">Typ unbekannt</p><p class="reg">Ort unbekannt</p></header><p>Hat das Spiel erfunden. Mehr steht hier noch nicht.</p></section>')
+fehlt = [n for n, m in M.items() if not m['b'] and n not in namen and n != 'Ovation']; assert not fehlt and nr == 150, (nr, fehlt)
+teile.append('<section class="card goldk frei" style="--c:#c8a020" id="n151"><header><h3>#151 · ???</h3><p class="tag">Typ unbekannt</p><p class="reg">Ort unbekannt</p></header><p>Das Spiel gibt es nur seinetwegen. Wer es sucht, hat es längst dabei.</p></section>')
 kacheln.append('<a href="#n151" class="gold leer" data-t="Legendär"><i>?</i><small>#151</small><b>???</b></a>')
 chips = ''.join(f'<button type="button" data-f="{t}">{t}</button>' for t in list(FARBE) + ['Legendär'])
 CSS = """:root{--bg:#0f1a30;--card:#16264a;--ink:#f2f4f8;--dim:#a2b2cc}

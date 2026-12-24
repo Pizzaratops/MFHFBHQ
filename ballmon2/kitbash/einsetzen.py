@@ -29,7 +29,7 @@ for k, (a, o) in figuren.FERTIG.items():
     if o is not None: O[k] = raster(o, 16, 32)
 # Odette behält ihr grünes Ölzeug aus der bisherigen Fassung
 t = Image.open(HIER / 'odette_kampf.png').convert('RGBA').crop((64, 0, 128, 64)); K['odette'] = schliff(t, n=24, aufhellen=False, mensch=True); b = K['odette'].getbbox(); CROP['odette'] = [b[0], b[2] - b[0]]; O['odette'] = raster(Image.open(HIER / 'odette_karte.png'), 16, 32)
-import wurf
+import wurf, ovation
 K['wurf'] = wurf.streifen()
 def einsetzen(s):
     """Kartenfiguren, Trainerbilder und Ballmons im Quelltext s ersetzen"""
@@ -37,7 +37,8 @@ def einsetzen(s):
     if L[a - 1].startswith('/* Karte: 48'): a -= 1
     lader = L[b][L[b].index('const SPR={}'):]
     L[a:b + 1] = ['/* Karte: 48 x 128, drei Schritte mal vier Richtungen. Kampf: 64 x 64. Beides aus kitbash/figuren.py, jede Figur sieht auf der Karte und im Kampf gleich aus */', 'const OWSRC={' + ',\n'.join(f"{k}:'{uri(im)}'" for k, im in O.items()) + '};', 'const TRSRC={' + ',\n'.join(f"{k}:'{uri(im)}'" for k, im in K.items()) + '};', 'const TRCROP={' + ','.join(f'{k}:[{x},{w}]' for k, (x, w) in CROP.items()) + '};' + lader]
-    s = '\n'.join(L); m = re.search(r"ATLAS\.src='(data:image/png;base64,[^']+)'", s); return s.replace(m.group(1), uri(schliff_atlas(Image.open(HIER / 'atlas_roh.png'))))
+    s = '\n'.join(L); m = re.search(r"OVISRC='(data:image/png;base64,[^']*)'", s); s = s.replace("OVISRC='" + m.group(1) + "'", "OVISRC='" + uri(ovation.streifen(lambda q: schliff(q, n=24))) + "'")   # Ovi schlüpft
+    m = re.search(r"ATLAS\.src='(data:image/png;base64,[^']+)'", s); return s.replace(m.group(1), uri(schliff_atlas(Image.open(HIER / 'atlas_roh.png'))))
 if __name__ == '__main__':
     P = HIER.parent / 'index.html'; s = P.read_text(encoding='utf8'); fehlt = set(re.findall(r"look:'(\w+)'", s)) - set(O); assert not fehlt, fehlt
     P.write_text(einsetzen(s), encoding='utf8'); print(len(K), 'Kampfbilder,', len(O), 'Kartenfiguren')

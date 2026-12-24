@@ -222,7 +222,7 @@ def t_palus_doc(pw, url):
 def t_palus_danach(pw, url):
     """Mit acht Siegeln: Mags erzählt den Rest, besiegte Trainer spielen noch einmal ohne Ergebnis."""
     P8 = {**PALUS, 'siegel': 8, 'li': 1, 'tr': {**PALUS['tr'], 'doc': 1, 'beau': 1}}
-    g = offen(pw, url, **P8, party=[mon(i, 42, 85) for i in range(3)], **spot_next_to(pw, url, 'glacies', 'mags')); g.auto(); g.page.keyboard.press('Enter'); g.idle(); assert 'bis heute nicht fertig' in g.log(); eq(g.saved()['mr'], 1); eq(g.errors, [], 'Mags'); g.close()
+    g = offen(pw, url, **P8, party=[mon(i, 42, 85) for i in range(3)], **spot_next_to(pw, url, 'glacies', 'mags')); g.auto(); g.page.keyboard.press('Enter'); g.idle(); assert 'bis heute nicht fertig' in g.log() and 'Wie ein Brot' in g.log(); eq(g.saved()['mr'], 1); eq(g.errors, [], 'Mags'); g.close()
     g = offen(pw, url, **P8, party=[mon(i, 42, 60) for i in range(3)], **spot_next_to(pw, url, 'route8', 'beau')); g.auto(); r = g.js('__bm.F.rec'); g.page.keyboard.press('Enter'); g.idle(); d = g.saved()
     eq([d['party'][0]['bind'], d['rec']], [63, r], 'freies Spiel zählt nicht'); eq(g.errors, [], 'Beau'); g.close()
 
@@ -256,7 +256,7 @@ def t_spielplan_ende(pw, url):
     P = dict(PALUS, siegel=8, li=1, pa=1, mr=1, pd=1, ka=1, sn=VOLL, tr=dict(sora=1, marlo=1, bruno=1, mags=1, vince=1, zahra=1, doc=1, beau=1, odette=1, ole=1, hank=1, karim=1), party=[mon(i, 44, 85) for i in range(4)])
     for n, (mp, eid, text) in enumerate((('fornax', 'bruno', 'Heute wird gejubelt'), ('messis', 'hilde', 'Kreide ist sowieso alle'), ('lichtung', 'lkade', 'Ich hab verloren, oder?'))):
         g = offen(pw, url, **dict(P, **spot_next_to(pw, url, mp, eid))); g.auto(); g.page.keyboard.press('Enter'); g.idle(1000); d = g.saved(); L = g.log(); eq([len(d['fr']), d['rec']], [n + 1, [10, 2]], eid); assert text.lower() in L.lower() and f'Woche {16 + n} im Spielplan: ' in L, L[-900:]; eq(g.errors, [], eid); g.close(); P['fr'] = d['fr']; P['party'] = [mon(i, 44, 85) for i in range(4)]
-    assert d['se'] == 1 and 'Die Saison ist gespielt. Bilanz: 10 - 2.' in L and 'Die fünf kann ich dir' in L, L[-900:]; eq(d['fr'], ['Bruno', 'Hilde', 'Kade'])
+    assert d['se'] == 1 and 'Die Saison ist gespielt. Bilanz: 10 - 2.' in L and 'Die fünf kann ich dir' in L and 'Das war ich nicht.' in L, L[-900:]; eq(d['fr'], ['Bruno', 'Hilde', 'Kade'])
 
 
 def t_erste_fassung_uebernehmen(pw, url):
@@ -372,7 +372,7 @@ KENNT = """(G,p)=>{const X=__bm.K30.regeln,g=G.leg;if(!g)return null;const o=p.h
 
 
 def t_neue_alle_vollstaendig(pw, url):
-    """150 Ballmons: Bild vorn, hinten und klein, gültige Werte, jede Entwicklung führt irgendwohin, jede Linie hat ihren Signature Play."""
+    """151 Ballmons: Bild vorn, hinten und klein, gültige Werte, jede Entwicklung führt irgendwohin, jede Linie hat ihren Signature Play."""
     g = Game(pw, url); g.js('__bm.SPR_READY')
     r = g.js("""async()=>{await __bm.SPR_READY;const S=__bm.STARTERS,o=[],N=new Set,T=__bm.K30.TYPEN;
       const voll=(c,w)=>{const d=c.getContext('2d').getImageData(0,0,w||c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>40)n++;return n};
@@ -382,7 +382,7 @@ def t_neue_alle_vollstaendig(pw, url):
         if(N.has(s.name))f.push('doppelt');N.add(s.name);const e=__bm.extra({sid:S.indexOf(s),lvl:45});if(e.length!==2||/Supernova/.test(e[1].n)&&!/Solaris|Eklipse/.test(s.name))f.push('Signature '+(e[1]||{}).n);if(f.length)o.push(s.name+': '+f.join(', '))}
       for(const k in __bm.EVO){const z=__bm.EVO[k];if(!N.has(k)||!N.has(z[0]))o.push('Entwicklung '+k+' → '+z[0])}
       return{o,n:S.filter(s=>!s.burnout).length,leg:S.filter(s=>s.leg).length}}""")
-    eq(r['o'], [], 'unvollständig'); eq(r['n'], 150, 'Arten'); eq(r['leg'], 9, 'Legendäre'); eq(g.errors, [], 'Fehler'); g.close()
+    eq(r['o'], [], 'unvollständig'); eq(r['n'], 151, 'Arten'); eq(r['leg'], 10, 'Legendäre samt Ovation'); eq(g.js("__bm.STARTERS.at(-1).name"), 'Ovation', 'Reihenfolge, Spielstände merken sich die Nummer'); eq(g.errors, [], 'Fehler'); g.close()
 
 
 def t_neue_fundorte(pw, url):
@@ -393,7 +393,7 @@ def t_neue_fundorte(pw, url):
             g = offen(pw, url, map=m, x=10, y=8, hs=heist)
             z = g.js("()=>{const o={};for(let i=0;i<6000;i++){__bm.P.y=2+i%30;const w=__bm.pickWild(),n=__bm.STARTERS[w.sid].name;o[n]=(o[n]||0)+1;if(!(w.lvl>0&&w.lvl<50))o.fehler=w.lvl}return o}")
             assert all(x in z for x in n.split()), (m, z); assert 'fehler' not in z, z
-            assert not any(x in z for x in ('Rennahn', 'Brachosaur', 'Optimat', 'Penumbra')), z
+            assert not any(x in z for x in ('Rennahn', 'Brachosaur', 'Optimat', 'Penumbra', 'Ovation')), z
             eq(('Tukani' in z, 'Zitteraff' in z), (bool(heist) and m in ('route', 'route3'), bool(heist) and m in ('route2', 'route4')), f'Free Agents {m} {heist}')
             eq(g.errors, [], 'Fehler'); g.close()
 
@@ -421,7 +421,7 @@ def t_leg_begegnungen(pw, url):
         eq(g.js(f'__bm.F.leg.{k}'), 'da', k); s = g.saved(); alle = s['party'] + s['box']; sid = g.js(f'__bm.STARTERS.findIndex(s=>s.name===__bm.LEG.{k}.n)')
         eq([q['sid'] for q in alle].count(sid), 1, f'{k} im Team oder in der Box'); eq(s['lg'][k], 'da', 'gespeichert')
         eq(g.js(f"__bm.MAPS['{m}'].ents.find(e=>e.id==='leg_{k}').visible"), False, f'{k} noch auf der Karte'); assert s['kap'] == 5, 'Kapsel verbraucht'
-        eq(g.errors, [], f'Fehler {k}'); g.close()
+        eq(['horcht' in g.log(), 'kurz liegen' in g.log()], [k in ('bracho', 'atlan', 'vulkan', 'quetz'), k == 'vulkan'], f'{k}: was Ovi dabei passiert'); eq(g.errors, [], f'Fehler {k}'); g.close()
 
 
 def t_leg_kade_fuehrt_hin(pw, url):
@@ -441,6 +441,31 @@ def t_leg_bedingungen(pw, url):
     g = offen(pw, url, siegel=8, rg=8, gj=15, tr=CHAMPS_DA, lg=dict(bracho='da', quetz=3), **ALLES); g.js('__bm.uhr=12'); eq(da(g), ['atlan', 'vulkan', 'quetz', 'rennahn', 'schubahn', 'purzahn', 'optimat'], 'alles offen'); g.close()
     for gj, wort in ((0, 'nur nicht zählen'), (6, 'Da liegt was')):
         o = spot_next_to(pw, url, 'messis', 'mbauer'); g = offen(pw, url, siegel=5, rg=5, gj=gj, **o); g.auto(); g.page.keyboard.press('Enter'); g.idle(500); assert wort in g.log(), g.log()[-400:]; g.close()
+
+
+def t_ovi_hinweise(pw, url):
+    """Ovi ist kein Ball. Wer aufpasst, merkt es: In Glacies friert er, Ines hört es klopfen, Doc sieht die Naht. Jede Stelle kommt genau einmal."""
+    for sid, wort in ((0, 'damit nichts anbrennt'), (1, 'Gesagt hat ihm das keiner'), (75, None)):
+        g = offen(pw, url, siegel=4, rg=4, k2=1, sh=2, sc=2, ms=True, party=[mon(sid, 30, 80)], map='route5', x=27, y=6, dir='right'); g.auto(); g.js("()=>{Math.random=()=>.9}")
+        g.js(LAUF, [29, 6]); g.wait('__bm.cur==="glacies"'); g.wait('(window.__log||[]).some(t=>/Woher kenne ich das/.test(t))'); g.idle(600); L = g.log(); eq(L.count('Seit wann frieren Bälle?'), 1, 'friert'); assert wort is None or wort in L, L[-400:]; eq(g.saved()['fz'], 1, 'gemerkt')
+        eq(g.js("[__bm.MAPS.glacies.ents.find(e=>e.id==='govi').visible,__bm.P.x,__bm.P.y]"), [False, 1, 8], 'danach'); g.js(LAUF, [0, 8]); g.wait('__bm.cur==="route5"'); g.idle(300); g.js(LAUF, [29, 6]); g.wait('__bm.cur==="glacies"'); g.idle(500)
+        eq(g.log().count('Seit wann frieren Bälle?'), 1, 'nur einmal'); assert g.js(LAUF, [6, 9]) != 'kein Weg', 'Weg frei'; eq(g.js('[__bm.P.x,__bm.P.y]'), [6, 9], 'läuft weiter'); eq(g.errors, [], 'Fehler'); g.close()
+    for mp, eid, einmal, immer, feld, kw in (('oleum', 'oines', 'klopft nicht von innen', '', 'oi', dict(siegel=6, rg=6, ol=1)), ('lichtung', 'ldoc', 'Das geht auf.', 'drei ganz Alte', 'nh', dict(siegel=8, rg=8, pa=1, li=1, tr=CHAMPS_DA)),
+                                             ('lichtung', 'ldoc', 'Das geht auf.', 'Setz dich ruhig dazu', 'nh', dict(siegel=8, rg=8, pa=1, li=1, tr=CHAMPS_DA, lg=dict(rennahn='da', schubahn='da', purzahn='da')))):
+        g = offen(pw, url, party=[mon(1, 40, 80)], k2=1, ms=True, **{**kw, **spot_next_to(pw, url, mp, eid)}); g.auto()
+        for _ in range(2): g.page.keyboard.press('Enter'); g.idle(500)
+        L = g.log(); eq(L.count(einmal), 1, einmal); assert not immer or L.count(immer) == 2, (immer, L[-600:]); eq(g.saved()[feld], 1, 'gemerkt'); eq(g.errors, [], 'Fehler'); g.close()
+    B = []
+    for li, se in ((0, 0), (1, 0), (1, 1)): g = offen(pw, url, siegel=8, li=li, se=se); B.append(g.js('__bm.K30.oviBild()')); g.close()
+    eq(len(set(B)), 3, 'heil, offene Naht, es leuchtet')
+
+
+def t_ovi_schluepft(pw, url):
+    """Die Szene fürs Finale: läuft mit jedem Team durch, danach steht man wieder auf der Karte, und am Team ändert sich nichts."""
+    for team in ([12], [12, 30, 48, 5, 60, 75]):
+        g = offen(pw, url, siegel=8, rg=8, li=1, tr=CHAMPS_DA, party=[mon(i, 45, 85) for i in team], map='lichtung', x=8, y=10); vor = g.js('JSON.stringify(__bm.P.party)'); g.auto(tempo=.05)
+        g.js("async()=>{await __bm.K30.schluepfen()}"); L = g.log(); assert L.index('gar kein Ball') < L.index('zu Ovation entwickelt') < L.index('Ovation: Nochmal!'), L[-600:]
+        eq(g.js('[__bm.mode,__bm.cur,!!__bm.K30.B.schlupf,JSON.stringify(__bm.P.party)]'), ['map', 'lichtung', False, vor], 'danach'); g.js(LAUF, [8, 11]); eq(g.js('__bm.P.y'), 11, 'läuft weiter'); eq(g.errors, [], 'Fehler'); g.close()
 
 
 def main():
