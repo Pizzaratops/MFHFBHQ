@@ -4,9 +4,12 @@
 //  #/<liga>/livedraft   (nur Ligen mit liveDraft in js/leagues.js)
 //
 //  Daten:
-//   - LIVE_DRAFT (live-draft-<jahr>.js): gemachte Picks, von Hand gepflegt
-//   - DRAFT_2026_SLOT_ORDER + PICKS (+ PICKS_LIVE): Reihenfolge + Besitzer
-//   - KEEPERS: Keeper je Team (ESPN League Keepers)
+//   - LIVE_DRAFT_ESPN: gemachte Picks laut ESPN, LIVE_DRAFT (live-draft.js): von Hand
+//   - nba.draftOrder + PICKS (+ PICKS_LIVE): Reihenfolge + Besitzer
+//   - nba.keepers: Keeper je Team (aus ESPN)
+//   - EXPERIENCE + NBA_DRAFT: Rookies, Sophomores und NBA-Pick (aus ESPN)
+//  Gezeigt wird der nächste Draft, sobald die Liga bei ESPN für die neue Saison
+//  da ist, bis dahin der letzte (seit 23.12.2026, vorher feste Jahre).
 //   - BEST_AVAILABLE_BOARD: alle Spieler mit Gesamtrang, Rookie/Sophomore,
 //     NBA-Team, Position (täglich neu aus ESPN + Rankings)
 //  Best Available = Board minus Keeper minus gedraftete Spieler.
@@ -21,42 +24,33 @@
   const getState = ctx => { const st = { ...defaults, ...ctx.store.getJSON('livedraft2', {}) }; if (!st.sort) st.sort = defaults.sort; return st; };
 
   // ---------- Modell ----------
-  // Projections-Rang 2026/27 (LIVE_PROJECTIONS nach 9-Cat-z, Basis = Beyaz' Projections)
+  // Projections-Rang (LIVE_PROJECTIONS nach 9-Cat-z)
   let PROJ = null;
   const projOf = p => (PROJ ? PROJ(p.name) : null);
   function model(ctx) {
     const data = ctx.data, nba = N().init(data);
     PROJ = nba.projRanks(data);
-    const LD0 = data.LIVE_DRAFT || { picks: [] };
+    const D = nba.draftInfo(data), year = D ? D.year : (data.LIVE_DRAFT || {}).jahr;
+    const LD0 = data.LIVE_DRAFT && data.LIVE_DRAFT.jahr === year ? data.LIVE_DRAFT : { jahr: year, start: D && D.date, picks: [] };
     // ESPN (Offline Draft, vom LM eingetragen, per TTHQ-Sync). ACHTUNG: ESPN
     // legt beim Eintragen "pro Team" jeden Spieler auf den EIGENEN Original-Slot
     // des Teams in Runde 1, 2, 3 … (Trades ignoriert) -- die ESPN-Pick-Nummer ist
     // also wertlos. Verlässlich sind nur Team + Reihenfolge innerhalb des Teams:
     // der n-te ESPN-Pick eines Teams = sein n-ter Pick im Board (unten).
-    // Handeinträge (live-draft-2026.js) haben Vorrang und stehen fest auf ihrem Pick.
-    const ESPN = data.LIVE_DRAFT_ESPN || { picks: [] };
+    // Handeinträge (live-draft.js) haben Vorrang und stehen fest auf ihrem Pick.
+    const ESPN = data.LIVE_DRAFT_ESPN && data.LIVE_DRAFT_ESPN.espnSeason === year + 1 ? data.LIVE_DRAFT_ESPN : { picks: [] };
     const stamps = [LD0.aktualisiert, ESPN.picks && ESPN.picks.length ? ESPN.aktualisiert : null].filter(Boolean).sort();
     const LD = { ...LD0, aktualisiert: stamps[stamps.length - 1] || LD0.aktualisiert };
-    const year = LD.jahr || ctx.league.liveDraft;
     const teams = nba.leagueTeams(data, true);
     const byId = {}; teams.forEach(t => { byId[t.id] = t; });
-    // Rookies = ganze Draft-Klasse 2026, Sophomores = Draft-Klasse 2025 (das Board
-    // verpasst einzelne, z. B. Ebuka Okorie, Hugo González)
-    const rk = new Set((data.DRAFT_CLASS_2026 || []).map(p => nba.key(p.name)));
-    const so = new Set((data.DRAFT_CLASS_2025 || []).map(p => nba.key(typeof p === 'string' ? p : p.name)));
-    const board = (data.BEST_AVAILABLE_BOARD || []).map(p => {
-      const k = nba.key(p.name);
-      if (p.experience !== 'rookie' && rk.has(k)) return { ...p, experience: 'rookie', isRookie: true };
-      if (p.experience === 'veteran' && so.has(k)) return { ...p, experience: 'sophomore' };
-      return p;
-    });
-    const npk = new Map((data.NBA_DRAFT_2026 || []).map(d => [nba.key(d.name), d.pick]));
-    if (npk.size) board.forEach((p, i) => { const n = npk.get(nba.key(p.name)); if (n) board[i] = { ...p, nbaPick: n, experience: 'rookie', isRookie: true }; });
+    const pickNo = nba.nbaPicks(data, year);
+    const board = (data.BEST_AVAILABLE_BOARD || []).map(p => { const n = pickNo(p.name); return n ? { ...p, nbaPick: n } : p; });
     const info = new Map(); board.forEach(p => { if (!info.has(nba.key(p.name))) info.set(nba.key(p.name), p); });
 
     // Slot-Reihenfolge (jede Runde gleich), Besitzer aus PICKS + PICKS_LIVE
-    let slots = (data.DRAFT_2026_SLOT_ORDER || []).filter(s => s.round === 1).sort((a, b) => a.slot - b.slot).map(s => ({ slot: s.slot, orig: s.originalOwner, nbaTeam: s.nbaTeam }));
-    if (!slots.length) slots = teams.filter(t => !t.inactive).map((t, i) => ({ slot: i + 1, orig: t.id }));
+    let slots = nba.draftOrder(data, year);
+    const orderKnown = slots.length > 0;
+    if (!orderKnown) slots = teams.filter(t => !t.inactive).map((t, i) => ({ slot: i + 1, orig: t.id }));
     const picks = nba.picks(data).filter(p => p.year === year);
     const rounds = LD.runden || Math.max(1, ...picks.map(p => p.round));
     const made = new Map((LD0.picks || []).map(p => [String(p.pick), { ...p, quelle: 'hand' }]));
@@ -69,7 +63,7 @@
     });
     // ESPN-Picks je Team der Reihe nach auf die freien Picks dieses Teams legen
     const handKeys = new Set([...made.values()].map(p => nba.key(p.spieler)));
-    // „ignorieren“ (live-draft-2026.js): ESPN-Einträge, die nicht gezogen wurden (Eintragsfehler im Offline Draft) -- werden übersprungen
+    // „ignorieren“ (live-draft.js): ESPN-Einträge, die nicht gezogen wurden (Eintragsfehler im Offline Draft) -- werden übersprungen
     (LD0.ignorieren || []).forEach(n => handKeys.add(nba.key(n)));
     const espnByTeam = new Map();
     (ESPN.picks || []).slice().sort((a, b) => (a.overall || 0) - (b.overall || 0)).forEach(p => {
@@ -90,10 +84,12 @@
       o.player = pl;
     });
     LD.picks = order.filter(o => o.made).map(o => o.made);
+    // Läuft der Draft schon? Davor gibt es niemanden „am Zug" (der Hub zeigt den nächsten Draft schon ab Juni)
+    const live = LD.picks.length > 0 || !!(D && D.inProgress) || !!(LD.start && new Date(LD.start) <= new Date());
     const next = LD.amZug ? order.find(o => o.id === String(LD.amZug)) : order.find(o => !o.made);
 
     // Keeper + gedraftete Spieler = vergeben
-    const K = (data.KEEPERS && data.KEEPERS.teams) || {};
+    const KP = nba.keepers(data, year), K = (KP && KP.teams) || {};
     const taken = new Map();
     Object.keys(K).forEach(tid => (K[tid] || []).forEach(n => taken.set(nba.key(n), { tid: +tid, how: 'keeper' })));
     order.filter(o => o.made).forEach(o => taken.set(nba.key(o.made.spieler), { tid: o.owner, how: 'draft', pick: o.id }));
@@ -101,7 +97,7 @@
     const unknownKeepers = [];
     Object.keys(K).forEach(tid => (K[tid] || []).forEach(n => { if (!info.has(nba.key(n))) unknownKeepers.push(n); }));
 
-    return { nba, LD, year, teams, byId, info, slots, order, rounds, next, K, taken, available, unknownKeepers, board };
+    return { nba, LD, year, teams, byId, info, slots, orderKnown, order, rounds, next, live, K, KP, taken, available, unknownKeepers, board };
   }
 
   const short = t => (t ? t.name.split(' ')[0] : '?');
@@ -114,7 +110,7 @@
   function boardHtml(ctx, M) {
     const e = ctx.ui.esc, nba = M.nba;
     const cell = o => {
-      const t = M.byId[o.owner], traded = o.owner !== o.orig, isNext = M.next && M.next.id === o.id;
+      const t = M.byId[o.owner], traded = o.owner !== o.orig, isNext = M.live && M.next && M.next.id === o.id;
       const cls = ['ld-cell', o.made ? 'made' : '', isNext ? 'next' : '', traded ? 'traded' : ''].filter(Boolean).join(' ');
       const who = `<span class="ld-owner">${traded ? '→ ' : ''}${e(short(t))}</span>`;
       if (!o.made) return `<td><div class="${cls}" style="${nba.tcStyle(t)}" title="${e(t ? t.name : '')}${traded ? ' (via ' + e((M.byId[o.orig] || {}).name || '?') + ')' : ''}"><small>${o.id}</small>${who}${isNext ? '<span class="ld-clock">⏱ am Zug</span>' : ''}</div></td>`;
@@ -135,13 +131,13 @@
     const recent = (M.LD.picks || []).slice(-6).reverse().map(p => M.order.find(o => o.id === String(p.pick))).filter(Boolean);
     const upcoming = M.next ? M.order.slice(M.order.indexOf(M.next) + 1).filter(o => !o.made).slice(0, 3) : [];
     const lbl = o => { const t = M.byId[o.owner]; return `<b>${o.id}</b> ${e(t ? t.name : '?')}${o.owner !== o.orig ? ` <span class="muted">(via ${e(short(M.byId[o.orig]))})</span>` : ''}`; };
-    const clock = !made.length && M.LD.start && new Date(M.LD.start) > new Date()
-      ? `🗓️ Start: ${fmtDate(M.LD.start)} Uhr`
+    const clock = !M.live
+      ? (M.LD.start ? `🗓️ Start: ${fmtDate(M.LD.start)} Uhr` : '🗓️ Der Termin steht noch nicht bei ESPN.')
       : M.next ? `⏱ Am Zug: ${lbl(M.next)}` : '🏁 Draft abgeschlossen';
     return `<div class="card ld-status">
       <div class="ld-clockline">${clock}</div>
-      ${M.next && M.auto ? `<div class="ld-auto info-tip" tabindex="0" data-tip="Falls das Team am Zug die Zeit ablaufen lässt: oberster Spieler in Best Available (Sortierung MFHFB Dynasty-Rang). ESPNs echter Autodraft richtet sich nach der ESPN-Rangliste bzw. der Queue des Teams und kann abweichen.">🤖 Autodraft ➜ <b>${cw(ctx, M.auto.name)}</b> <span class="muted">${e(M.auto.pos || '')}${M.auto.nbaTeam ? ' · ' + e(M.auto.nbaTeam) : ''}${M.auto.dynastyRank ? ' · MFHFB #' + M.auto.dynastyRank : ''}</span><i class="tip-i no-share" aria-hidden="true">ⓘ</i></div>` : ''}
-      ${M.next && upcoming.length ? `<div class="ld-upnext">Danach: ${upcoming.map(lbl).join(' · ')}</div>` : ''}
+      ${M.live && M.next && M.auto ? `<div class="ld-auto info-tip" tabindex="0" data-tip="Falls das Team am Zug die Zeit ablaufen lässt: oberster Spieler in Best Available (Sortierung MFHFB Dynasty-Rang). ESPNs echter Autodraft richtet sich nach der ESPN-Rangliste bzw. der Queue des Teams und kann abweichen.">🤖 Autodraft ➜ <b>${cw(ctx, M.auto.name)}</b> <span class="muted">${e(M.auto.pos || '')}${M.auto.nbaTeam ? ' · ' + e(M.auto.nbaTeam) : ''}${M.auto.dynastyRank ? ' · MFHFB #' + M.auto.dynastyRank : ''}</span><i class="tip-i no-share" aria-hidden="true">ⓘ</i></div>` : ''}
+      ${M.next && upcoming.length && (M.live || M.orderKnown) ? `<div class="ld-upnext">${M.live ? 'Danach' : 'Zuerst'}: ${(M.live ? upcoming : [M.next, ...upcoming.slice(0, 2)]).map(lbl).join(' · ')}</div>` : ''}
       ${recent.length ? `<div class="ld-recent"><span class="muted">Zuletzt:</span> ${recent.map(o => `<span class="ld-rchip" style="${M.nba.tcStyle(M.byId[o.owner])}"><b>${o.id}</b> ${e(o.made.spieler)} <small>→ ${e(short(M.byId[o.owner]))}</small></span>`).join('')}</div>` : ''}
     </div>`;
   }
@@ -164,7 +160,7 @@
         <ol class="ld-list">${kept.map(k => { const p = M.info.get(nba.key(k)) || {}; return `<li>${cw(ctx, k)} ${expTag(p.experience)}</li>`; }).join('')}</ol>
       </div>`;
     }).join('');
-    const K = ctx.data.KEEPERS;
+    const K = M.KP;
     return `<div class="card ld-rosters"><div class="card-head"><h2>🔑 Keeper & Draft je Team</h2>${K && K.stand ? `<span class="muted small">Keeper-Stand ${new Date(K.stand).toLocaleDateString('de-DE')}</span>` : ''}</div>
       <div class="ld-tgrid">${cards}</div></div>`;
   }
@@ -176,8 +172,8 @@
       { k: 'name', l: 'Spieler', v: p => String(p.name).toLowerCase() },
       { k: 'age', l: 'Alter', v: p => nba.age(p.dob) ?? p.age ?? null },
       { k: 'dynastyRank', l: 'MFHFB', t: 'MFHFBs Dynastyranking', v: p => p.dynastyRank ?? null },
-      { k: 'proj', l: 'Proj.', t: 'Rang in Beyaz’ Projections 2026/27 (9-Cat z-Score)', v: projOf },
-      { k: 'nbaPick', l: 'Draft', t: 'Pick im NBA Draft 2026', v: p => p.nbaPick ?? null },
+      { k: 'proj', l: 'Proj.', t: 'Rang in den Projections (9-Cat z-Score)', v: projOf },
+      { k: 'nbaPick', l: 'Draft', t: 'Pick im letzten NBA Draft', v: p => p.nbaPick ?? null },
     ];
   }
   // 🤖 Autodraft-Kandidat: oberster Spieler in Best Available mit der Standard-
@@ -211,7 +207,7 @@
         <td class="num">${a != null ? a : '—'}</td>
         <td class="num">${nba.rankBadge(p.dynastyRank ?? null)}</td>
         <td class="num">${nba.rankBadge(projOf(p))}</td>
-        <td class="num">${p.nbaPick ? `<span class="ld-npick${p.nbaPick <= 30 ? ' r1' : ''}" title="Pick ${p.nbaPick} im NBA Draft 2026">${p.nbaPick}</span>` : '<span class="muted">—</span>'}</td>
+        <td class="num">${p.nbaPick ? `<span class="ld-npick${p.nbaPick <= 30 ? ' r1' : ''}" title="Pick ${p.nbaPick} im NBA Draft ${M.year}">${p.nbaPick}</span>` : '<span class="muted">—</span>'}</td>
       </tr>`;
     }).join('');
   }
@@ -237,7 +233,7 @@
 
   function render(ctx) {
     const { data, ui } = ctx;
-    if (!data.LIVE_DRAFT) return ui.empty('Kein Live Draft', 'live-draft-Datei fehlt für diese Liga.', '📋');
+    if (!data.LIVE_DRAFT && !data.LEAGUE_DRAFT_INFO) return ui.empty('Kein Live Draft', 'Für diese Liga gibt es keine Draft-Daten.', '📋');
     const M = model(ctx);
     M.auto = autodraft(ctx, M);
     ctx._ld = M;
@@ -245,7 +241,8 @@
     return `
       <div class="ld-wrap">
         <div class="page-head"><h1 class="page-title display">🔴 Live ${M.year} Draft</h1>
-          <div class="page-sub">${M.order.filter(o => o.made).length} von ${M.order.length} Picks · Stand ${fmtDate(LD.aktualisiert)} Uhr<span class="explain"> · ${M.rounds} Runden, gleiche Reihenfolge in jeder Runde</span></div></div>
+          <div class="page-sub">${M.order.filter(o => o.made).length} von ${M.order.length} Picks ${LD.aktualisiert ? ` · Stand ${fmtDate(LD.aktualisiert)} Uhr` : ''}<span class="explain"> · ${M.rounds} Runden, gleiche Reihenfolge in jeder Runde</span></div></div>
+        ${M.orderKnown ? '' : `<div class="note small">ℹ️ Die Reihenfolge ${M.year} steht noch nicht fest. Sie erscheint hier, sobald sie bei ESPN eingetragen ist (Draft Settings, Draft Order).</div>`}
         ${M.unknownKeepers.length ? `<div class="note small">ℹ️ Nicht im Spieler-Board (bleiben trotzdem als Keeper vergeben): ${ui.esc(M.unknownKeepers.join(', '))}</div>` : ''}
         <div class="ld-grid">
           <div class="ld-main">${statusHtml(ctx, M)}${boardHtml(ctx, M)}</div>
@@ -279,7 +276,7 @@
   MFHFB.pages.register({
     id: 'livedraft', section: 'draft', label: 'Live Draft', icon: '🔴', applies: { sport: ['nba'] },
     when: league => !!league.liveDraft,
-    data: ['teams', '?rosters-live', '?sport:aliases', '?sport:draft-class-2026', '?sport:draft-class-2025', 'picks', '?picks-live', 'best-available-board', 'live-draft', '?live-draft-espn', '?nba-draft', '?sport:live-projections'],
+    data: ['teams', '?rosters-live', '?sport:aliases', '?sport:nba-draft', 'picks', '?picks-live', '?keepers-live', 'best-available-board', '?live-draft', '?live-draft-espn', '?sport:live-projections'],
     title: () => 'Live Draft', render, mount,
   });
 })();

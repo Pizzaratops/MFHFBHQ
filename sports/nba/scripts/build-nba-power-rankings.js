@@ -45,7 +45,8 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const https = require('https');
-const { matchupWeeks } = require('./lib/matchup-weeks');
+const { matchupWeeks, nbaDays } = require('./lib/matchup-weeks');
+const NBA = require('../season.js');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'nba-power-rankings.js');
@@ -224,15 +225,16 @@ async function fetchMatchupWeeks() {
   // Anker: welches scoringPeriodId entspricht welchem Kalendertag?
   // NBA-Fantasy zählt scoringPeriodId als fortlaufenden Spieltag der
   // Saison (jeder Kalendertag = 1 Periode, anders als NFL-Wochen).
-  // ESPN liefert dafür kein direktes Kalenderdatum -- als Anker nutzen
-  // wir status.latestScoringPeriod (die zuletzt abgerechnete Periode)
-  // zusammen mit dem heutigen ET-Datum. Einen Tag Versatz gleicht
-  // matchupWeeks() aus; Handbetrieb: --anchor-date/--anchor-period.
-  const anchorDate = arg('anchor-date') || todayET();
-  const anchorPeriod = parseInt(arg('anchor-period') || data.status?.latestScoringPeriod, 10);
+  // Tag 1 steht im NBA-Spielplan (nbaDays). Fehlt der noch, zählt
+  // status.latestScoringPeriod zusammen mit dem heutigen ET-Datum. Einen
+  // Tag Versatz gleicht matchupWeeks() aus; Handbetrieb:
+  // --anchor-date/--anchor-period.
+  const days = nbaDays(SEASON);
+  const anchorDate = arg('anchor-date') || (days ? days.first : todayET());
+  const anchorPeriod = parseInt(arg('anchor-period') || (days ? 1 : data.status?.latestScoringPeriod), 10);
   if (!anchorPeriod) throw new Error('Kein anchorPeriod ermittelbar (status.latestScoringPeriod fehlt) -- bitte --anchor-period manuell setzen.');
   // Seit 23.12.2026 aus den echten Spieltagen der Matchups (vorher galt jeder Tag als Woche)
-  return matchupWeeks(data, { today: todayET(), anchorDate, anchorPeriod });
+  return matchupWeeks(data, { today: todayET(), anchorDate, anchorPeriod, lastDay: days && days.last });
 }
 
 // ------------------------------------------------------------
@@ -411,6 +413,8 @@ function buildWeekPayload(weekMeta, scheduleGames, boxGames) {
 async function main() {
   console.log(`NBA Power Rankings Sync — Saison ${SEASON}, ESPN-Liga ${cfg.ESPN_LEAGUE_ID}`);
 
+  // Taco Tuesday steht ab Juni schon auf der neuen Saison: bis zum ersten Spieltag bleibt die letzte Tabelle stehen
+  if (!arg('season') && !NBA.started(SEASON - 1)) { console.log(`Die NBA-Saison ${NBA.name(SEASON - 1)} beginnt erst im Oktober, der letzte Stand bleibt.`); return; }
   const weekMetas = await fetchMatchupWeeks();
   if (!weekMetas.length) {
     console.log('Noch keine abgeschlossene Matchup-Woche dieser Saison -- bewusst nichts geschrieben (Empty State auf der Seite).');
@@ -464,6 +468,8 @@ const NBA_POWER_RANKINGS = ${JSON.stringify(payload, null, 2)};
 }
 
 main().then(() => process.exit(0)).catch(err => {
+  // sportsdataverse legt die Dateien einer Saison erst nach den ersten Spielen an
+  if (/_\d{4}\.csv/.test(err.message) && todayET() < `${SEASON - 1}-11-01`) { console.log(`Noch keine Daten der neuen Saison (${err.message}), der letzte Stand bleibt.`); process.exit(0); }
   console.error('❌ NBA Power Rankings Sync fehlgeschlagen:', err.message);
   process.exit(1);
 });

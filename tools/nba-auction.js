@@ -564,17 +564,18 @@
     if (!/(^|\.)espn\.com$/.test(host)) return;
     const d = ev.data; if (!d || d.type !== 'mfhfb-espn-draft' || !d.data || !LIVE.ctx) return;
     const cfg = (LIVE.ctx.league.auctionDraft || {}).espnLive; if (!cfg) return;
-    applyLive(LIVE.ctx, parseRaw(d.data, cfg), 'Bookmarklet');
+    applyLive(LIVE.ctx, parseRaw(d.data, LIVE.ctx), 'Bookmarklet');
   });
-  function parseRaw(data, cfg) {
+  function parseRaw(data, ctx) {
+    const E = N().espnLeague(ctx);
     const names = new Map();
     (data.teams || []).forEach(t => ((t.roster && t.roster.entries) || []).forEach(en => {
       const p = en.playerPoolEntry && en.playerPoolEntry.player; if (p && p.fullName) names.set(en.playerId || p.id, p.fullName);
     }));
     const dd = data.draftDetail || {};
     return {
-      season: data.seasonId || cfg.season, inProgress: dd.inProgress === true, drafted: dd.drafted === true,
-      picks: (dd.picks || []).filter(p => p.playerId > 0).map((p, i) => ({ n: p.overallPickNumber || i + 1, player: names.get(p.playerId) || `ESPN #${p.playerId}`, team: cfg.teamMap[p.teamId] != null ? cfg.teamMap[p.teamId] : null, price: p.bidAmount || 0 })),
+      season: data.seasonId || E.season, inProgress: dd.inProgress === true, drafted: dd.drafted === true,
+      picks: (dd.picks || []).filter(p => p.playerId > 0).map((p, i) => ({ n: p.overallPickNumber || i + 1, player: names.get(p.playerId) || `ESPN #${p.playerId}`, team: E.toTeam[p.teamId] != null ? E.toTeam[p.teamId] : null, price: p.bidAmount || 0 })),
     };
   }
   function applyLive(ctx, live, src) {
@@ -599,7 +600,7 @@
     if (LIVE.err) return `<span class="down">⚠️ ${LIVE.err}</span>`;
     if (!LIVE.last) return 'wartet auf ersten Stand …';
     const t = new Date(LIVE.last).toLocaleTimeString('de-DE');
-    return `Stand ${t} · ${LIVE.count} Zuschläge · via ${LIVE.src}${LIVE.season && LIVE.ctx && (LIVE.ctx.league.auctionDraft.espnLive || {}).season !== LIVE.season ? ` · <b>Test-Daten Saison ${LIVE.season}</b>` : ''}`;
+    return `Stand ${t} · ${LIVE.count} Zuschläge · via ${LIVE.src}${LIVE.season && LIVE.ctx && N().espnLeague(LIVE.ctx).season !== LIVE.season ? ` · <b>Test-Daten Saison ${LIVE.season}</b>` : ''}`;
   }
   async function pollLive() {
     const ctx = LIVE.ctx; if (!ctx) return;
@@ -619,7 +620,7 @@
   function bookmarklet(ctx) {
     const cfg = ctx.league.auctionDraft.espnLive;
     const hub = location.origin + location.pathname + '#/' + ctx.league.key + '/auction';
-    const code = `(()=>{const H=${JSON.stringify(hub)},U='https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.season}/segments/0/leagues/${cfg.leagueId}?view=mDraftDetail&view=mRoster&view=mTeam';let w=window.open('','mfhfb-auction');try{if(!w||w.location.href==='about:blank')w=window.open(H,'mfhfb-auction')}catch(e){}const go=()=>fetch(U,{credentials:'include'}).then(r=>r.json()).then(d=>{try{w.postMessage({type:'mfhfb-espn-draft',data:d},'*')}catch(e){}}).catch(()=>{});go();clearInterval(window.__mfhfb);window.__mfhfb=setInterval(go,4000);document.title='📡 '+document.title.replace(/^📡 /,'')})()`;
+    const code = `(()=>{const H=${JSON.stringify(hub)},U='https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${N().espnLeague(ctx).season}/segments/0/leagues/${cfg.leagueId}?view=mDraftDetail&view=mRoster&view=mTeam';let w=window.open('','mfhfb-auction');try{if(!w||w.location.href==='about:blank')w=window.open(H,'mfhfb-auction')}catch(e){}const go=()=>fetch(U,{credentials:'include'}).then(r=>r.json()).then(d=>{try{w.postMessage({type:'mfhfb-espn-draft',data:d},'*')}catch(e){}}).catch(()=>{});go();clearInterval(window.__mfhfb);window.__mfhfb=setInterval(go,4000);document.title='📡 '+document.title.replace(/^📡 /,'')})()`;
     return 'javascript:' + encodeURIComponent(code);
   }
   function liveHtml(ctx, M) {

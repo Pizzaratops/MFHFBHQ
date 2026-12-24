@@ -152,18 +152,10 @@
   }
   const RADAR_CATS = [['pts', 'PTS'], ['reb', 'REB'], ['ast', 'AST'], ['stl', 'STL'], ['blk', 'BLK'], ['tpm', '3PM'], ['fgImpact', 'FG%'], ['ftImpact', 'FT%'], ['to', 'TO']];
   // immer aus dem Hub ('./'), auch für TTHQ, das die übrigen Sportdaten noch aus dem alten Repo lädt
-  const EXP_FILES = ['?preseason-score', ...['preseason-games', 'draft-class-2026', 'draft-class-2025', 'last-season-stats-2022-23', 'last-season-stats-2023-24', 'last-season-stats-2024-25'].map(f => '?./sports/nba/data/' + f)];
-  // NBA-Rückkehrer ohne Vorsaison-Minuten, die nicht in den Statistik-Dateien 2022–25 stehen
-  const NOT_ROOKIE = ['Mario Hezonja', 'Alpha Diallo', 'Lonnie Walker IV', 'Dane Goodwin', 'Jake Stephens', 'Keenan Evans', 'Jon Elmore', 'Tarik Phillip', 'Tyreke Key', 'Elfrid Payton', 'James Johnson'];
+  // Rookies/Sophomores: experience.js (stellt sich jede Saison von selbst um), Sticky-Modus: preseason-games.js
+  const EXP_FILES = ['preseason-games', 'experience'].map(f => '?./sports/nba/data/' + f);
   let EXPD = null; // geladene Zusatzdaten (je Liga gleich, sportweit)
-  function expOf(d) {
-    const k = N().key, nm = p => k(typeof p === 'string' ? p : p.name);
-    const rk = new Set((d.DRAFT_CLASS_2026 || []).map(nm));
-    const so = new Set((d.DRAFT_CLASS_2025 || []).map(nm));
-    const before = new Set([...NOT_ROOKIE, ...['2022_23', '2023_24', '2024_25'].flatMap(y => d['LAST_SEASON_STATS_' + y] || [])].map(nm));
-    const noPrior = new Set(((d.PRESEASON_SCORE || {}).players || []).filter(p => !p.priorMin).map(nm));
-    return name => { const n = k(name); return rk.has(n) ? 'rookie' : so.has(n) ? 'sophomore' : (noPrior.has(n) && !before.has(n)) ? 'rookie' : 'vet'; };
-  }
+  const expOf = d => { const x = N().experience(d); return name => (x(name) === 'veteran' ? 'vet' : x(name)); };
   const de0 = v => Number(v).toFixed(0);
   const sgn1 = x => (x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x).toFixed(1).replace('.', ','));
   function statLine(p, avg) {

@@ -24,6 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const https = require('https');
+const readDraftInfo = require('../../../sports/nba/scripts/lib/draft-info');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'rosters-live.js');
@@ -37,6 +38,16 @@ function loadConfig() {
     sandbox
   );
   return sandbox.__CFG__;
+}
+
+// Draft-Angaben des letzten Laufs (Reihenfolge der Vorsaison)
+function loadOld() {
+  try {
+    const sandbox = {};
+    vm.createContext(sandbox);
+    vm.runInContext(`${fs.readFileSync(OUT, 'utf8')}\nthis.O = { info: typeof LEAGUE_DRAFT_INFO !== 'undefined' ? LEAGUE_DRAFT_INFO : null, season: TEAM_RECORDS_LIVE.season };`, sandbox);
+    return sandbox.O;
+  } catch (e) { return { info: null, season: null }; }
 }
 
 function httpsGetJson(url) {
@@ -110,20 +121,9 @@ async function main() {
   // Draft-Status + Draft-Einstellungen (seit 08.10.2026). Vor dem Draft sind
   // die Kader bei ESPN leer -- das ist dann KEINE Fehlantwort, sondern der
   // richtige Stand (sonst bliebe der alte Kader der Vorsaison stehen).
-  const dd = data.draftDetail || {};
-  const ds = (data.settings && data.settings.draftSettings) || {};
-  const slots = (data.settings && data.settings.rosterSettings && data.settings.rosterSettings.lineupSlotCounts) || {};
-  // Slot 13 = IR (zählt nicht zur Kadergröße fürs Draften)
-  const rosterSize = Object.entries(slots).reduce((s, [id, n]) => s + (id === '13' ? 0 : Number(n) || 0), 0) || null;
-  const draftInfo = {
-    drafted: dd.drafted === true,
-    inProgress: dd.inProgress === true,
-    type: ds.type || null,
-    budget: ds.auctionBudget || null,
-    date: ds.date ? new Date(ds.date).toISOString() : null,
-    rosterSize,
-  };
-  const preDraft = dd.drafted === false;
+  const old = loadOld();
+  const draftInfo = readDraftInfo(data, { season: cfg.ESPN_SEASON, toId: id => cfg.ESPN_TO_TT_TEAM[id], old: old.info, oldSeason: old.season });
+  const preDraft = (data.draftDetail || {}).drafted === false;
   if (preDraft) teams.forEach(t => { rosters[cfg.ESPN_TO_TT_TEAM[t.id]] = []; });
 
   if (!preDraft && totalPlayers < 100) {
@@ -162,15 +162,16 @@ ${rosterLines.join(',\n')}
 const LEAGUE_DRAFT_INFO = ${JSON.stringify(draftInfo)};
 
 // W-L-T Bilanzen je Team aus derselben ESPN-Antwort (mTeam).
-// "season" ist die ESPN-Saisonkennung (2027 = Saison 2026/27). Das UI
-// (js/navigation.js, _displayRecord) zeigt diese Bilanzen nur, wenn
-// season >= 2027 -- ESPN_SEASON in js/espn-sync.js steht seit 05.08.2026
-// auf 2027, die Bilanzen laufen also bereits live durch diesen Pfad
-// (anfangs plausibel 0-0-0, bis der Spielbetrieb im Oktober beginnt).
+// "season" ist die ESPN-Saisonkennung (2027 = Saison 2026/27).
 const TEAM_RECORDS_LIVE = {
   season: ${cfg.ESPN_SEASON},
   records: ${JSON.stringify(records)}
 };
+
+// Wer in dieser Saison dabei ist (espn = Team-ID bei ESPN). Teams aus TEAMS, die hier fehlen,
+// pausieren; ein neues Team steht hier mit seinem ESPN-Namen, bis es in TEAMS eingetragen ist
+// (sports/nba/nba.js leagueTeams, Zuordnung ergänzt sports/nba/scripts/roll-season.js).
+const TEAMS_LIVE = ${JSON.stringify(teams.map(t => ({ id: cfg.ESPN_TO_TT_TEAM[t.id], espn: t.id, name: (t.name || `${t.location || ''} ${t.nickname || ''}`).replace(/\s+/g, ' ').trim() })))};
 `;
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

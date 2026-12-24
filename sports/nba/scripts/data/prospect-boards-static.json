@@ -1,8 +1,9 @@
 {
- "_comment": "Feste (nicht mehr aktualisierte) Big Boards für den NBA-Konsens. Einträge: [Rang, Name, Position, Schule]. Gewicht im Konsens sinkt mit dem Alter (Halbwertszeit im Sync-Script). Neue Boards hier ergänzen.",
+ "_comment": "Feste (nicht mehr aktualisierte) Big Boards für den NBA-Konsens. Einträge: [Rang, Name, Position, Schule]. Gewicht im Konsens sinkt mit dem Alter (Halbwertszeit im Sync-Script). Neue Boards hier ergänzen, mit draft = Jahr des NBA-Drafts (nach dem Draft fallen sie von selbst raus).",
  "boards": [
   {
    "key": "br",
+   "draft": 2027,
    "label": "Bleacher Report (Wasserman) Top 100",
    "by": "Jonathan Wasserman",
    "date": "2026-08-25",
@@ -612,6 +613,7 @@
   },
   {
    "key": "fs",
+   "draft": 2027,
    "label": "FanSided (Kline) Top 60",
    "by": "Christopher Kline",
    "date": "2026-07-09",
@@ -981,6 +983,7 @@
   },
   {
    "key": "ndr",
+   "draft": 2027,
    "label": "NBA Draft Room Big Board 2.0 Top 70",
    "by": "NBA Draft Room",
    "date": "2026-11-23",
@@ -1410,6 +1413,7 @@
   },
   {
    "key": "gt",
+   "draft": 2027,
    "label": "Game Theory Podcast (Vecenie/Finkelstein) Top 30",
    "by": "Sam Vecenie & Adam Finkelstein",
    "date": "2026-11-25",

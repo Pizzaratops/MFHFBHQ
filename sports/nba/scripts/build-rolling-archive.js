@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // ============================================================
-//  Permanentes Rolling-Rankings-Archiv — Saison 2026/27
+//  Permanentes Rolling-Rankings-Archiv, je Saison eine Datei
 // ============================================================
 //  Liest den Weekly- und Monthly-Eintrag von HEUTE aus
 //  data/livescores-aggregate.js (LIVESCORES_AGGREGATE[period]["nba"]
 //  [datum]) und schreibt einen dauerhaften, gewichteten Rang pro
-//  Spieler nach data/rolling-rankings-2026-27.js.
+//  Spieler nach data/rolling-rankings-<saison>.js. Die Saison ergibt sich
+//  aus dem Stichtag (sports/nba/season.js): Mit der ersten Woche der neuen
+//  Saison beginnt eine neue Datei, die alte bleibt, wie sie ist.
 //
 //  Bewusst NUR Liga "nba" (reguläre Saison) — Summer League/Preseason
 //  fließen nicht ein, analog zu RR_LIVE_LEAGUE im Frontend.
@@ -27,12 +29,13 @@
 //    node scripts/build-rolling-archive.js
 //      → heutiges Datum, Liga "nba"
 //    node scripts/build-rolling-archive.js --date=2026-11-03
-//    node scripts/build-rolling-archive.js --agg=data/livescores-aggregate.js --out=data/rolling-rankings-2026-27.js
+//    node scripts/build-rolling-archive.js --agg=data/livescores-aggregate.js --out-dir=data
 // ============================================================
 
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const NBA = require('../season.js');
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -44,7 +47,6 @@ const dateArg = arg('date', new Date().toISOString().slice(0, 10));
 const LEAGUE = arg('league', 'nba');
 const AGG_PATH = arg('agg', path.join(__dirname, '..', 'data', 'livescores-aggregate.js'));
 const SEASON_PATH = arg('season', path.join(__dirname, '..', 'data', 'livescores-season.js'));
-const OUT = arg('out', path.join(__dirname, '..', 'data', 'rolling-rankings-2026-27.js'));
 
 // Feste Kategorie-Gewichtung fürs Rolling Ranking.
 // Games-Played fließt bewusst NICHT ein.
@@ -120,6 +122,7 @@ if (!AGG) {
 // verankert — mit dem reinen Tagesdatum lief das Archiv sonst ins Leere.
 const aggDates = [...new Set([...Object.keys((AGG.week || {})[LEAGUE] || {}), ...Object.keys((AGG.month || {})[LEAGUE] || {})])].sort();
 const dateStr = aggDates.filter(d => d <= dateArg).pop() || dateArg;
+const YEAR = NBA.of(dateStr), OUT = path.join(arg('out-dir', path.join(__dirname, '..', 'data')), `rolling-rankings-${NBA.tag(YEAR)}.js`);
 if (dateStr !== dateArg) console.log(`Stichtag ${dateArg} ohne Aggregat → letzter vorhandener Stand ${dateStr}.`);
 const weekEntry = AGG.week && AGG.week[LEAGUE] ? AGG.week[LEAGUE][dateStr] : null;
 const monthEntry = AGG.month && AGG.month[LEAGUE] ? AGG.month[LEAGUE][dateStr] : null;
@@ -135,10 +138,10 @@ if (!weekEntry && !monthEntry) {
 // ------------------------------------------------------------
 // 2) Bestehendes Archiv laden (nie kürzen!)
 // ------------------------------------------------------------
-const months = loadVmObject(OUT, 'RR2026_MONTHS') || [];
-const weeks = loadVmObject(OUT, 'RR2026_WEEKS') || [];
-const weekOrder = loadVmObject(OUT, 'RR2026_WEEK_ORDER') || {};
-const flatPlayers = loadVmObject(OUT, 'ROLLING_RANKINGS_2026') || [];
+const months = loadVmObject(OUT, `RR${YEAR}_MONTHS`) || [];
+const weeks = loadVmObject(OUT, `RR${YEAR}_WEEKS`) || [];
+const weekOrder = loadVmObject(OUT, `RR${YEAR}_WEEK_ORDER`) || {};
+const flatPlayers = loadVmObject(OUT, `ROLLING_RANKINGS_${YEAR}`) || [];
 
 const playersByName = {};
 flatPlayers.forEach(p => { playersByName[p.name] = p; });
@@ -208,7 +211,7 @@ function fmtPlayer(p) {
 }
 
 const header = `// ============================================================
-//  ROLLING RANKINGS — Saison 2026/27 (permanentes Archiv)
+//  ROLLING RANKINGS — Saison ${NBA.name(YEAR)} (permanentes Archiv)
 // ============================================================
 //  AUTO-GENERIERT von scripts/build-rolling-archive.js über die
 //  "Daily 9cat Live Scores" GitHub Action. Nicht von Hand editieren
@@ -227,16 +230,16 @@ const header = `// ============================================================
 //  js/rolling-rankings.js beide Saisons identisch behandeln kann:
 //  { name, rankings:{Monat:Rang}, weeklyRanks:{Woche:Rang}, eosRank }
 //
-//  RR2026_WEEK_ORDER (ISO-Wochenstart -> Wochen-Nummer) wird nur intern
+//  RR${YEAR}_WEEK_ORDER (ISO-Wochenstart -> Wochen-Nummer) wird nur intern
 //  von diesem Script benutzt, um die Wochen-Nummerierung über mehrere
 //  Läufe hinweg stabil zu halten — das Frontend braucht nur
-//  RR2026_MONTHS / RR2026_WEEKS / ROLLING_RANKINGS_2026.
+//  RR${YEAR}_MONTHS / RR${YEAR}_WEEKS / ROLLING_RANKINGS_${YEAR}.
 // ============================================================
 
-const RR2026_MONTHS = ${JSON.stringify(months)};
-const RR2026_WEEKS = ${JSON.stringify(weeks)};
-const RR2026_WEEK_ORDER = ${JSON.stringify(weekOrder)};
-const ROLLING_RANKINGS_2026 = [
+const RR${YEAR}_MONTHS = ${JSON.stringify(months)};
+const RR${YEAR}_WEEKS = ${JSON.stringify(weeks)};
+const RR${YEAR}_WEEK_ORDER = ${JSON.stringify(weekOrder)};
+const ROLLING_RANKINGS_${YEAR} = [
 ${playersOut.map(p => '  ' + fmtPlayer(p)).join(',\n')}
 ];
 `;

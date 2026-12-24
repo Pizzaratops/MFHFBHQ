@@ -45,6 +45,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { keyOf } = require('../../../sports/nba/scripts/lib/names');
 
 const ROOT = path.join(__dirname, '..');
 // MFHFB HQ (29.09.2026): sportweite NBA-Dateien (für alle NBA-Ligen gleich,
@@ -63,30 +64,15 @@ function loadVmObject(file, varName) {
 
 const LIVE_PROJECTIONS = loadVmObject(path.join(SPORT_DATA, 'live-projections.js'), 'LIVE_PROJECTIONS') /* sportweit seit 15.10.2026 */;
 const ROSTERS_LIVE = loadVmObject(path.join(ROOT, 'data', 'rosters-live.js'), 'ROSTERS_LIVE');
-const NAME_ALIASES = loadVmObject(path.join(SPORT_DATA, 'aliases.js'), 'NAME_ALIASES') || {};
 
 if (!LIVE_PROJECTIONS) { console.error('LIVE_PROJECTIONS fehlt — Abbruch.'); process.exit(1); }
 if (!ROSTERS_LIVE) { console.error('ROSTERS_LIVE fehlt — Abbruch.'); process.exit(1); }
 
-// ── Namens-Kanonisierung (identische Logik wie build-live-projections) ──
-function stripDiacritics(s) { return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
-function normalizeName(raw) {
-  return stripDiacritics(String(raw))
-    .toLowerCase()
-    .replace(/[.,'’\-]/g, '')
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-const aliasByNorm = new Map(Object.entries(NAME_ALIASES).map(([k, v]) => [normalizeName(k), v]));
-const projByNorm = new Map(Object.keys(LIVE_PROJECTIONS).map(n => [normalizeName(n), n]));
-function findProjection(rawName) {
-  const norm = normalizeName(rawName);
-  if (projByNorm.has(norm)) return LIVE_PROJECTIONS[projByNorm.get(norm)];
-  const alias = aliasByNorm.get(norm);
-  if (alias && projByNorm.has(normalizeName(alias))) return LIVE_PROJECTIONS[projByNorm.get(normalizeName(alias))];
-  return null;
-}
+// ── Namen: gemeinsamer Schlüssel (sports/nba/scripts/lib/names.js) ──
+// Bis 23.12.2026 zählte der Alias nur in eine Richtung: ESPN schreibt „Alex Sarr“ und „Nic Claxton“,
+// die Projektionen „Alexandre Sarr“ und „Nicolas Claxton“, beide fehlten deshalb hier.
+const projByKey = new Map(Object.keys(LIVE_PROJECTIONS).map(n => [keyOf(n), n]));
+const findProjection = name => LIVE_PROJECTIONS[projByKey.get(keyOf(name))] || null;
 
 // ── Attempts bestimmen (real oder Preseason-Naeherung) ──
 function shootingVolumes(s) {

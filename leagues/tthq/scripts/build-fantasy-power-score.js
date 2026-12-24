@@ -20,7 +20,7 @@
 //    bewusst vermieden wurde, indem alles live gegen echte Daten
 //    getestet wurde. Stattdessen: der aktuelle Kader (ROSTERS_LIVE)
 //    kombiniert mit den bereits im Repo vorhandenen, echten
-//    Saison-2025/26-Boxscore-Daten (LAST_SEASON_STATS_2025_26, BBM-
+//    Vorsaison-Boxscore-Daten (LAST_SEASON_STATS, BBM-
 //    Export). Das ist dieselbe Quelle, die data/stats.js (SEASON_STATS)
 //    und js/matchup-planner.js bereits fürs Preseason-/Offseason-
 //    Fenster nutzen -- etabliertes Repo-Muster, keine neue Quelle.
@@ -43,7 +43,7 @@
 //  SEASON_STATS: "Team-Cat-Wert" = Summe über den ganzen Kader, nicht
 //  Durchschnitt) -- für PTS/REB/AST/STL/BLK/3PM/TO. FG%/FT% sind
 //  spielegewichtete Durchschnitte über den Kader (keine FGA/FTA-
-//  Rohdaten in LAST_SEASON_STATS_2025_26 vorhanden, daher Spiele als
+//  Rohdaten in LAST_SEASON_STATS vorhanden, daher Spiele als
 //  bestverfügbarer Gewichtungs-Proxy -- im Kommentar unten offen benannt).
 //
 //  Spieler ohne 2025/26-Statzeile (z.B. Rookies der 2026er Klasse,
@@ -58,7 +58,7 @@
 //  geblendet mit den echten Saison-Boxscores, täglich neu). Damit zählen
 //  Rookies mit, und ab Saisonstart wandert die Saison-Form automatisch
 //  ein. FG%/FT% jetzt korrekt über Σ Treffer / Σ Versuche. Wer dort fehlt,
-//  bekommt weiter die Vorjahres-Zeile (LAST_SEASON_STATS_2025_26).
+//  bekommt weiter die Vorjahres-Zeile (last-season-stats-<saison>.js).
 //  Läuft in jedem tthq-sync.
 //
 //  Usage: node scripts/build-fantasy-power-score.js
@@ -82,7 +82,8 @@ function loadConst(file, constName) {
 
 const TEAMS = loadConst('data/teams-rosters.js', 'TEAMS');
 const ROSTERS_LIVE = loadConst('data/rosters-live.js', 'ROSTERS_LIVE');
-const LAST_SEASON_STATS_2025_26 = loadConst('../../sports/nba/data/last-season-stats-2025-26.js', 'LAST_SEASON_STATS_2025_26');
+const SEASON = require('../../../sports/nba/scripts/lib/season-files'); // Saison-Dateien, stellt sich zum 1. August um
+const LAST_SEASON_STATS = SEASON.lastStats(), NOW_NAME = SEASON.NBA.name(SEASON.YEAR), LAST_NAME = SEASON.NBA.name(SEASON.YEAR - 1);
 const LIVE_PROJECTIONS = (() => {
   try { return loadConst('../../sports/nba/data/live-projections.js', 'LIVE_PROJECTIONS') || {}; } catch (e) { return {}; }
 })();
@@ -95,7 +96,7 @@ const PROJ_ROWS = Object.entries(LIVE_PROJECTIONS).filter(([, p]) => p && (p.pts
 
 // ------------------------------------------------------------
 // Name-Matching: ROSTERS_LIVE (ESPN-Schreibweise) gegen
-// LAST_SEASON_STATS_2025_26 (BBM-Schreibweise) -- beide Quellen
+// LAST_SEASON_STATS (BBM-Schreibweise) -- beide Quellen
 // schreiben denselben Spieler teils unterschiedlich (Punkte bei
 // Initialen, Jr./II/III-Suffixe, Kurzformen wie "Cam" vs "Cameron").
 // Live gegen die echten Kader geprüft (2026-09-05): 358 rosterte
@@ -149,7 +150,7 @@ function indexRows(rows) {
   return { exact, norm };
 }
 const IDX_PROJ = indexRows(PROJ_ROWS);
-const IDX_LAST = indexRows(LAST_SEASON_STATS_2025_26);
+const IDX_LAST = indexRows(LAST_SEASON_STATS);
 
 function lookup(idx, rosterPlayer) {
   if (idx.exact.has(rosterPlayer.name)) return idx.exact.get(rosterPlayer.name);
@@ -256,7 +257,7 @@ function main() {
     };
   });
 
-  console.log('Fantasy Bootleg Power Score — Skip-Report (Spieler ohne Projection und ohne 2025/26-Zeile):');
+  console.log('Fantasy Bootleg Power Score — Skip-Report (Spieler ohne Projection und ohne Zeile in der Vorsaison):');
   teams.forEach(t => {
     if (t.skippedCount) console.log(`  ${t.name}: ${t.skippedCount} übersprungen — ${t.skippedPlayers.join(', ')}`);
   });
@@ -264,8 +265,8 @@ function main() {
   const payload = {
     generatedAt: new Date().toISOString(),
     sourceSeason: PROJ_ROWS.length
-      ? `Live Projections 2026/27 (Projection + bisherige Saison${PROJ_ROWS.some(p => p.gamesPlayed > 0) ? `, bis zu ${Math.max(...PROJ_ROWS.map(p => p.gamesPlayed))} Spiele` : ', noch ohne Saisonspiele'}) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26`
-      : '2025-26 (letzte abgeschlossene Saison, BBM-Export — siehe data/last-season-stats-2025-26.js)',
+      ? `Live Projections ${NOW_NAME} (Projection + bisherige Saison${PROJ_ROWS.some(p => p.gamesPlayed > 0) ? `, bis zu ${Math.max(...PROJ_ROWS.map(p => p.gamesPlayed))} Spiele` : ', noch ohne Saisonspiele'}) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten ${LAST_NAME}`
+      : `${LAST_NAME} (letzte abgeschlossene Saison)`,
     categories: CATEGORIES.map(c => ({ key: c.key, label: c.label, lowerIsBetter: c.asc })),
     teams,
   };
@@ -276,7 +277,7 @@ function main() {
 //
 //  9-Kategorien-Spinnennetz für die 12 TTHQ-Fantasy-Teams. Basis:
 //  aktueller Kader (ROSTERS_LIVE) × Live Projections (Projection +
-//  bisherige Saison, Fallback Vorjahr 2025/26) -- siehe Sync-Script.
+//  bisherige Saison, Fallback Vorjahr) -- siehe Sync-Script.
 //  FANTASY_POWER_SCORE.teams[i].values = Kader-Summe (PTS/REB/AST/
 //  STL/BLK/3PM/TO) bzw. spielegewichteter Durchschnitt (FG%/FT%).
 //  .rank = Liga-Rang (1-12) je Kategorie. Frontend berechnet daraus

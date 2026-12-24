@@ -23,6 +23,13 @@
 //    5. Punkt im Verlauf. Danach zählt build-dynasty-live.js nur noch die Form SEIT
 //       dem Mischen, sonst stünde sie doppelt in Rang und Trade-Wert.
 //
+//  Zwischen den Terminen: Wer neu auf einem NBA-Kader steht (Rookies ab Juli), kommt dort in
+//  die Liste, wo ihn Hashtag Basketball sieht, gemessen an seinen Nachbarn. Kennt Hashtag ihn
+//  noch nicht, zählt sein NBA-Pick: Hashtag führt für jede Klasse Platzhalter („2027 Draft
+//  (Pick 5-8)“). Sonst ans Ende. Diese vorläufigen Plätze stehen in dynasty-state.json („placed“)
+//  und werden neu vergeben, sobald Hashtag die echten Namen hat. So steht die Draft-Klasse vor
+//  dem TTHQ-Draft schon richtig drin.
+//
 //  Kommt eine neue Liste bis 21 Tage nach dem Termin, wird derselbe Punkt neu gemischt.
 //  Verpasste Termine werden so lange nachgeholt.
 //
@@ -102,10 +109,50 @@ function refreshTeams() {
     if (t !== team) moved.push(`${name} ${team} → ${t}`);
     return [rank, name, t, pos, dob];
   });
-  const added = missing(rows);
+  // Vorläufige Plätze prüfen: Kennt Hashtag den Spieler inzwischen, wird er neu einsortiert
+  const how = spots(), placed0 = { ...state.placed }, again = rows.filter(p => placed0[keyOf(p[1])] && how(p[1]).by !== placed0[keyOf(p[1])]);
+  const stay = rows.filter(p => !again.includes(p)).map((p, i) => [i + 1, p[1], p[2], p[3], p[4]]);
+  const fresh = missing(rows), added = fresh.concat(again), all = insert(stay, added, how);
   if (!moved.length && !added.length && meta.next === nextAt()) { console.log(`Dynasty-Ränge: alles aktuell, nächstes Mischen ${meta.next}.`); return; }
-  if (!probe) D.writeRanks(rows.concat(added), { ...meta, next: nextAt() });
-  console.log(`Dynasty-Ränge: ${moved.length} Teams aktualisiert${moved.length ? ` (${moved.slice(0, 12).join(', ')}${moved.length > 12 ? ' …' : ''})` : ''}, ${added.length} neue Spieler hinten angefügt. Nächstes Mischen ${nextAt()}.`);
+  if (!probe) {
+    D.writeRanks(all, { ...meta, next: nextAt() });
+    added.forEach(p => { const k = keyOf(p[1]), by = how(p[1]).by; if (by === 'liste') delete placed0[k]; else placed0[k] = by; });
+    if (JSON.stringify(placed0) !== JSON.stringify(state.placed || {})) { state.placed = placed0; D.writeState(state); }
+  }
+  const placed = added.map(p => all.find(x => x[1] === p[1])).filter(p => p[0] <= stay.length).sort((a, b) => a[0] - b[0]);
+  console.log(`Dynasty-Ränge: ${moved.length} Teams aktualisiert${moved.length ? ` (${moved.slice(0, 12).join(', ')}${moved.length > 12 ? ' …' : ''})` : ''}, ${fresh.length} neue Spieler${again.length ? `, ${again.length} mit neuem Platz` : ''}${placed.length ? `, nach Hashtag einsortiert: ${placed.slice(0, 15).map(p => `${p[1]} #${p[0]}`).join(', ')}` : ''}. Nächstes Mischen ${nextAt()}.`);
+}
+// Wo steht ein Spieler bei Hashtag? name → { by: 'liste' | 'pick' | 'ende', i: Zeile, pick }
+function spots() {
+  const table = F.load(D.FILE.hashtag, ['HASHTAG_RANKINGS']).HASHTAG_RANKINGS || [], own = new Map(), slots = [], picks = new Map();
+  table.forEach((r, i) => {
+    const m = r[1].match(/^(\d{4}) Draft \(Pick (\d+)(?:-(\d+))?\)/);
+    if (m) slots.push({ year: Number(m[1]), from: Number(m[2]), to: Number(m[3] || m[2]), i }); else own.set(keyOf(r[1]), i);
+  });
+  Object.entries(F.load(path.join(F.SPORT_DATA, 'nba-draft.js'), ['NBA_DRAFT']).NBA_DRAFT || {}).forEach(([year, l]) => l.forEach(p => { if (p.pick) picks.set(keyOf(p.name), { year: Number(year), pick: p.pick }); }));
+  return name => {
+    const k = keyOf(name), i = own.get(k), d = picks.get(k), s = d && slots.find(x => x.year === d.year && d.pick >= x.from && d.pick <= x.to);
+    return i !== undefined ? { by: 'liste', i } : s ? { by: 'pick', i: s.i, pick: d.pick } : { by: 'ende' };
+  };
+}
+// Neue Spieler neben ihren Nachbarn aus der Hashtag-Liste (je vier davor und dahinter) einsortieren
+function insert(rows, added, how) {
+  if (!added.length) return rows;
+  const table = (F.load(D.FILE.hashtag, ['HASHTAG_RANKINGS']).HASHTAG_RANKINGS || []).map(r => (r[2] === 'DRA' || /Draft/.test(r[1]) ? null : keyOf(r[1]))); // Platzhalter zählen nicht als Nachbarn
+  const mine = new Map(rows.map(p => [keyOf(p[1]), p[0]]));
+  const place = added.map((p, i) => {
+    const { by, i: h, pick } = how(p[1]);
+    if (by === 'ende') return [rows.length + 1 + i / 1000, p];
+    const near = [];
+    for (let d = 1, up = 0, down = 0; d < 60 && (up < 4 || down < 4); d++) {
+      if (up < 4 && mine.has(table[h - d])) { near.push(mine.get(table[h - d])); up++; }
+      if (down < 4 && mine.has(table[h + d])) { near.push(mine.get(table[h + d])); down++; }
+    }
+    near.sort((a, b) => a - b);
+    const m = near.length ? (near[Math.floor((near.length - 1) / 2)] + near[Math.ceil((near.length - 1) / 2)]) / 2 : rows.length + 1; // Median
+    return [m + h / 10000 + (pick || 0) / 1e6, p];
+  });
+  return rows.map(p => [p[0], p]).concat(place).sort((a, b) => a[0] - b[0]).map(([, p], i) => [i + 1, p[1], p[2], p[3], p[4]]);
 }
 // Spieler auf NBA-Kadern, die nirgends gelistet sind → ans Ende
 function missing(rows) {
@@ -172,6 +219,7 @@ function mix(t) {
     const snap = { date: today, label: m.label, season: t.season, phase: t.phase, ranks: Object.fromEntries(players.map(p => [p[1], p[0]])) };
     D.writeRolling(D.readRolling().filter(s => !(s.season === t.season && s.phase === t.phase)).concat(snap));
     ['mfhfb', 'matt'].forEach(id => { const l = lists.find(x => x.id === id); state.lists[id] = { date: l.date, asOf: today, ranks: l.names }; });
+    delete state.placed; // nach dem Mischen gibt es keine vorläufigen Plätze mehr
     state.mix = { season: t.season, phase: t.phase, date: today, used: { mfhfb: state.lists.mfhfb.date, matt: state.lists.matt.date } };
     D.writeState(state);
   }

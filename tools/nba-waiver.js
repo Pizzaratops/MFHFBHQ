@@ -10,7 +10,7 @@
 //  Kader dieser Liga gefiltert (+ Rookie/Sophomore, NBA-Team, Suche).
 //
 //  Spalten erscheinen nur, wenn das Board sie liefert (TTHQ: Dynasty-Rang,
-//  Funkytown: nicht). Sticky Score seit 03.10.2026 raus (Saison-Projections statt Summer League). „Proj. 26/27“ = Rang in den
+//  Funkytown: nicht). Sticky Score seit 03.10.2026 raus (Saison-Projections statt Summer League). „Proj.“ = Rang in den
 //  Saison-Projektionen dieser Liga (nur wenn die echte z-Werte haben).
 // ============================================================
 
@@ -127,8 +127,8 @@
       cbb && { k: 'zSeason', l: 'Saison z', desc: true, t: '9-Cat-z der laufenden Saison (pro Spiel)', v: p => p.zSeason ?? null, f: (v, p) => (v == null ? '—' : `<span class="ls-comp ${v >= 0 ? 'up' : 'down'}" title="${p.gamesSeason} Spiele">${v >= 0 ? '+' : ''}${v.toFixed(1)}</span>`) },
       cbb && { k: 'nilValue', l: 'NIL', desc: true, t: 'Geschätzter NIL-Wert aus der Auktions-Vorbereitung 2026', v: p => p.nilValue ?? null, f: v => (v == null ? '—' : '$' + v) },
       has('dynastyRank') && { k: 'dynastyRank', l: 'MFHFB', t: 'MFHFB Dynasty-Rang', v: p => p.dynastyRank ?? null, f: v => nba.rankBadge(v) },
-      !cbb && { k: 'season2627Rank', l: 'Rang 26/27', t: 'Rang in der laufenden Saison (Rolling-Rankings-Archiv, füllt sich ab Saisonstart)', v: p => p.season2627Rank ?? null, f: v => nba.rankBadge(v) },
-      proj && { k: 'proj', l: 'Proj. 26/27', t: 'Rang in den Saison-Projektionen dieser Liga', v: p => proj(p.name), f: v => nba.rankBadge(v) },
+      !cbb && { k: 'seasonRank', l: 'Rang ' + MFHFB.nbaSeason.short(MFHFB.nbaSeason.of()), t: 'Rang in der laufenden Saison (Rolling-Rankings-Archiv, füllt sich ab Saisonstart)', v: p => p.seasonRank ?? null, f: v => nba.rankBadge(v) },
+      proj && { k: 'proj', l: 'Proj. ' + nba.projSeason(ctx.data, true), t: 'Rang in den Saison-Projektionen dieser Liga', v: p => proj(p.name), f: v => nba.rankBadge(v) },
     ].filter(Boolean);
   }
 

@@ -82,7 +82,8 @@ const {
   fetchCsv, httpsGetJson, REPO_TRICODES, CONF_DIV,
   createTeamNormalizer, rankBy,
 } = require('./lib/nba-sportsdataverse');
-const { matchupWeeks } = require('./lib/matchup-weeks');
+const { matchupWeeks, nbaDays } = require('./lib/matchup-weeks');
+const NBA = require('../season.js');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'nba-power-score.js');
@@ -136,11 +137,12 @@ function addDaysToDateStr(dateStr, days) {
 async function fetchMatchupWeeks() {
   const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mSettings&view=mStatus&view=mMatchupScore`;
   const data = await httpsGetJson(url);
-  const anchorDate = arg('anchor-date') || todayET();
-  const anchorPeriod = parseInt(arg('anchor-period') || data.status?.latestScoringPeriod, 10);
+  const days = nbaDays(SEASON);
+  const anchorDate = arg('anchor-date') || (days ? days.first : todayET());
+  const anchorPeriod = parseInt(arg('anchor-period') || (days ? 1 : data.status?.latestScoringPeriod), 10);
   if (!anchorPeriod) throw new Error('Kein anchorPeriod ermittelbar -- bitte --anchor-period manuell setzen.');
   // Seit 23.12.2026 aus den echten Spieltagen der Matchups (vorher galt jeder Tag als Woche)
-  return matchupWeeks(data, { today: todayET(), anchorDate, anchorPeriod });
+  return matchupWeeks(data, { today: todayET(), anchorDate, anchorPeriod, lastDay: days && days.last });
 }
 
 // ------------------------------------------------------------
@@ -271,6 +273,8 @@ function buildTeamsPayload(values) {
 async function main() {
   console.log(`NBA Bootleg Power Score Sync — Saison ${SEASON}, ESPN-Liga ${cfg.ESPN_LEAGUE_ID}`);
 
+  // Taco Tuesday steht ab Juni schon auf der neuen Saison: bis zum ersten Spieltag bleibt die letzte Tabelle stehen
+  if (!arg('season') && !NBA.started(SEASON - 1)) { console.log(`Die NBA-Saison ${NBA.name(SEASON - 1)} beginnt erst im Oktober, der letzte Stand bleibt.`); return; }
   const weekMetas = await fetchMatchupWeeks();
   if (!weekMetas.length) {
     console.log('Noch keine gespielte Matchup-Woche dieser Saison -- bewusst nichts geschrieben.');
@@ -325,6 +329,8 @@ const NBA_POWER_SCORE = ${JSON.stringify(payload, null, 2)};
 }
 
 main().then(() => process.exit(0)).catch(err => {
+  // sportsdataverse legt die Dateien einer Saison erst nach den ersten Spielen an
+  if (/_\d{4}\.csv/.test(err.message) && todayET() < `${SEASON - 1}-11-01`) { console.log(`Noch keine Daten der neuen Saison (${err.message}), der letzte Stand bleibt.`); process.exit(0); }
   console.error('❌ NBA Bootleg Power Score Sync fehlgeschlagen:', err.message);
   process.exit(1);
 });

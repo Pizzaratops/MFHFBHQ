@@ -158,6 +158,9 @@ function writeMatchups(seasons) {
     byYear.set(s.espnSeason, s);
   });
   const list = [...byYear.values()].sort((a, b) => b.espnSeason - a.espnSeason);
+  // Nach dem Saisonwechsel ist nur noch die neue Saison die laufende
+  const running = loadConfig().ESPN_SEASON;
+  list.forEach(s => { s.current = s.espnSeason === running; });
   const out = `// ============================================================
 //  SEASON_MATCHUPS — Wochen-Ergebnisse je Saison (Rolling Rankings)
 // ============================================================

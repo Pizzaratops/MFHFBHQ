@@ -33,6 +33,7 @@
   const GRID_CATS = ['fgPct', 'ftPct', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'to'].map(k => CATS.find(c => c.key === k));
   const DAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   const BENCH_SLOTS = { 12: true, 13: true };
+  const LAST = () => MFHFB.nbaSeason.tag(MFHFB.nbaSeason.last()); // Vorsaison, z. B. 2025-26
   const BASIS = [[0, 'Nur Stats'], [25, '75 / 25'], [50, '50 / 50'], [75, '25 / 75'], [100, 'Nur Proj.']];
 
   const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -47,7 +48,7 @@
   };
 
   // ---------- Zustand (pro Liga) ----------
-  const season = ctx => (ctx.league.espn && ctx.league.espn.season) || null;
+  const season = ctx => N().espnLeague(ctx).season;
   function cached(ctx, k) {
     const o = ctx.store.getJSON(k, null);
     return o && o.season === season(ctx) ? o : null;
@@ -94,7 +95,8 @@
       const dates = Object.keys(month).sort(), last = dates[dates.length - 1], snap = last && month[last];
       if (snap && Array.isArray(snap.players) && snap.players.length) out.push({ id: 'reg', label: `Letzte 30 Tage bis ${last}`, short: '30 Tage', players: snap.players, leagueAvg: snap.leagueAvg || { fg: 46, ft: 78 } });
     }
-    if (Array.isArray(d.LAST_SEASON_STATS_2025_26) && d.LAST_SEASON_STATS_2025_26.length) out.push({ id: 'last', label: 'Vorsaison, komplette Saison 2025/26', short: 'Vorsaison', players: d.LAST_SEASON_STATS_2025_26, leagueAvg: { fg: 46.5, ft: 78 } });
+    const prev = d['LAST_SEASON_STATS_' + LAST().replace('-', '_')];
+    if (Array.isArray(prev) && prev.length) out.push({ id: 'last', label: `Vorsaison, komplette Saison ${LAST().replace('-', '/')}`, short: 'Vorsaison', players: prev, leagueAvg: { fg: 46.5, ft: 78 } });
     const O = d.OFFSEASON_RANKINGS;
     if (O && O.players && O.players.length) out.push({ id: 'off', label: `Off Season, ${O.windowStart} bis ${O.windowEnd}`, short: 'Off Season', players: O.players, leagueAvg: O.leagueAvg || { fg: 43, ft: 71 } });
     const rostered = new Set(allRostered(ctx).map(p => key(p.name)));
@@ -293,7 +295,7 @@
 
   // ---------- 4 — ESPN-Abruf ----------
   async function fetchSchedule(ctx) {
-    const L = ctx.league, E = L.espn, espn = MFHFB.espn, problems = [];
+    const L = ctx.league, E = N().espnLeague(ctx), espn = MFHFB.espn, problems = [];
     let sched = null, nbaS = null;
     try {
       const data = await espn.fetchViaProxy(espn.fbaLeagueUrl(E.season, L.platformLeagueId, ['mMatchupScore', 'mSettings', 'mStatus']));
@@ -586,7 +588,7 @@
 
   MFHFB.pages.register({
     id: 'planner', section: 'matchups', label: 'Matchup-Planer', icon: '⚔️', applies: { sport: ['nba'] },
-    data: ['teams', '?rosters-live', '?sport:aliases', '?sport:live-projections', '?sport:livescores-aggregate', '?sport:livescores-season', '?sport:last-season-stats-2025-26', '?sport:offseason-rankings', '?sport:pbp-insights'],
+    data: () => ['teams', '?rosters-live', '?sport:aliases', '?sport:live-projections', '?sport:livescores-aggregate', '?sport:livescores-season', '?sport:last-season-stats-' + LAST(), '?sport:offseason-rankings', '?sport:pbp-insights'],
     title: () => 'Matchup-Planer', render, mount,
   });
 })();

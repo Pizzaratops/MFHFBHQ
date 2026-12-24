@@ -10,9 +10,9 @@
 //   - Dynasty-Rang (data/rankings.js, Beyaz/Matt Lawson kuratiert)  Gewicht 0.35
 //   - BBM-Redraft-Rang (FA_PLAYERS, js/best-available.js)          Gewicht 0.15
 //   - Post-Draft-Score für Rookies (data/postdraft-board.js)       Gewicht 0.30
-//   - Letzte Saison 2025/26 (data/rolling-rankings.js, eosRank)    Gewicht 0.20
-//   - Off-Season 2026 (data/offseason-rankings.js, SL+Preseason)   Gewicht 0.15
-//   - Laufende Saison 2026/27 (livescores-season.js = ganze Saison 60 %
+//   - Letzte Saison (last-season-stats-<saison>.js, sonst eosRank)  Gewicht 0.20
+//   - Off-Season (data/offseason-rankings.js, SL+Preseason)        Gewicht 0.15
+//   - Laufende Saison (livescores-season.js = ganze Saison 60 %
 //     + livescores-aggregate.js 30 Tage 40 %, Liga "nba") — Gewicht wächst
 //     mit den Spielen: 3 Sp. ≈ 0.08, ab 20 Sp. 0.50. Off-Season fällt bis
 //     10 Spiele auf 0, Vorjahr bis 20 Spiele auf die Hälfte.
@@ -35,6 +35,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const SEASON = require('../../../sports/nba/scripts/lib/season-files'); // Saison-Dateien, stellt sich zum 1. August um
 
 const ROOT = path.join(__dirname, '..');
 // MFHFB HQ (29.09.2026): sportweite NBA-Dateien (für alle NBA-Ligen gleich,
@@ -145,7 +146,8 @@ const DYNASTY_PLAYERS = loadVmArray(path.join(ROOT, 'data', 'rankings.js'), 'DYN
 
 const baText = fs.readFileSync(path.join(ROOT, 'js', 'best-available.js'), 'utf8');
 const faSnippet = extractBalanced(baText, 'const FA_PLAYERS = [', '[', ']');
-const FA_PLAYERS = faSnippet ? (() => {
+// BBM-Rangliste vom Sommer 2026, von Hand: zählt nur in der Saison 2026/27
+const FA_PLAYERS = faSnippet && SEASON.YEAR === 2026 ? (() => {
   const sandbox = {};
   vm.createContext(sandbox);
   vm.runInContext(`${faSnippet}\nthis.__R__ = FA_PLAYERS;`, sandbox);
@@ -157,52 +159,25 @@ const POSTDRAFT_BOARD = (() => {
   return fs.existsSync(p) ? (loadVmArray(p, 'POSTDRAFT_BOARD') || []) : [];
 })();
 
-const ROLLING_RANKINGS = (() => {
-  const p = path.join(SPORT_DATA, 'rolling-rankings.js');
-  return fs.existsSync(p) ? (loadVmArray(p, 'ROLLING_RANKINGS') || []) : [];
-})();
+// Rolling-Archiv der Vorsaison (Rang am Saisonende)
+const ROLLING_RANKINGS = SEASON.archive(SEASON.YEAR - 1);
 
-// Laufende Saison 2026/27 (Liga "nba", NICHT Off-Season) — permanentes
-// Archiv aus scripts/build-rolling-archive.js. eosRank wird darin trotz des
-// Namens laufend auf den neuesten verfügbaren Monats-/Wochen-Stand
-// aktualisiert, nicht nur am Saisonende. Aktuell (Off-Season) noch leer —
-// füllt sich automatisch, sobald die reguläre Saison Weekly/Monthly-Daten
-// liefert. Das ist die Quelle für die "2026/27 Rankings"-Spalte in Best
-// Available.
-const ROLLING_RANKINGS_2026_27 = (() => {
-  const p = path.join(SPORT_DATA, 'rolling-rankings-2026-27.js');
-  return fs.existsSync(p) ? (loadVmArray(p, 'ROLLING_RANKINGS_2026') || []) : [];
-})();
-const season2627RankByName = new Map();
-ROLLING_RANKINGS_2026_27.forEach(p => {
-  if (p.eosRank != null) season2627RankByName.set(normalizeName(p.name), p.eosRank);
+// Rolling-Archiv der laufenden Saison (scripts/build-rolling-archive.js): eosRank
+// ist trotz des Namens der Rang bis heute. Quelle der Spalte „Rang“ im Waiver, leer
+// bis zur ersten Woche der Saison.
+const seasonRankByName = new Map();
+SEASON.archive(SEASON.YEAR).forEach(p => {
+  if (p.eosRank != null) seasonRankByName.set(normalizeName(p.name), p.eosRank);
 });
 
-// Voller BBM-Export der letzten Saison (Minuten + Kategorie-Z-Scores) —
-// deutlich reichhaltiger als ROLLING_RANKINGS (nur Gesamt-Rang). Wird
-// bevorzugt für das lastSeason-Signal UND für Beschreibungsfelder
-// (MIN/Beste-Kat/Schwächste-Kat) verwendet, wenn kein Off-Season-/
-// laufende-Saison-Fenster existiert. Statischer Snapshot, kein
-// Live-Scrape — siehe Kommentar in der Datei selbst.
-const LAST_SEASON_STATS = (() => {
-  const p = path.join(SPORT_DATA, 'last-season-stats-2025-26.js');
-  return fs.existsSync(p) ? (loadVmArray(p, 'LAST_SEASON_STATS_2025_26') || []) : [];
-})();
+// Ganze Vorsaison (Minuten + Kategorie-Z-Scores) — deutlich reichhaltiger als
+// ROLLING_RANKINGS (nur Gesamt-Rang). Wird bevorzugt für das lastSeason-Signal
+// UND für Beschreibungsfelder (MIN/Beste-Kat/Schwächste-Kat) verwendet, wenn kein
+// Off-Season-/laufende-Saison-Fenster existiert.
+const LAST_SEASON_STATS = SEASON.lastStats();
 
-// Alter für die 2026er Rookies (nicht in LAST_SEASON_STATS, da keine
-// NBA-Saison gespielt) + Namen des 2025er Draft-Jahrgangs für die
-// "Sophomore"-Filterstufe in Best Available.
-const DRAFT_CLASS_2026 = (() => {
-  const p = path.join(SPORT_DATA, 'draft-class-2026.js');
-  return fs.existsSync(p) ? (loadVmArray(p, 'DRAFT_CLASS_2026') || []) : [];
-})();
-const DRAFT_CLASS_2025 = (() => {
-  const p = path.join(SPORT_DATA, 'draft-class-2025.js');
-  return fs.existsSync(p) ? (loadVmArray(p, 'DRAFT_CLASS_2025') || []) : [];
-})();
-const rookieAgeByName = new Map();
-DRAFT_CLASS_2026.forEach(p => rookieAgeByName.set(normalizeName(p.name), p.age));
-const sophomoreNames = new Set(DRAFT_CLASS_2025.map(normalizeName));
+// Rookie/Sophomore (experience.js) und Alter laut ESPN-Kader
+const experienceOf = SEASON.experience(), NBA_ROSTER = SEASON.rosters();
 
 const OFFSEASON_RANKINGS = (() => {
   const p = path.join(SPORT_DATA, 'offseason-rankings.js');
@@ -223,12 +198,12 @@ function latestWindow(period) {
   if (!LIVESCORES_AGGREGATE || !LIVESCORES_AGGREGATE[period]) return null;
   const leagues = LIVESCORES_AGGREGATE[period];
   const leagueKeys = Object.keys(leagues);
-  const regularSeasonKey = leagueKeys.find(k => !OFFSEASON_LEAGUE_KEYS.has(k));
+  const regularSeasonKey = leagueKeys.find(k => !OFFSEASON_LEAGUE_KEYS.has(k) && Object.keys(leagues[k] || {}).some(SEASON.isCurrent));
   const preferredKeys = regularSeasonKey ? [regularSeasonKey] : leagueKeys;
 
   let best = null;
   preferredKeys.forEach(lk => {
-    const dates = Object.keys(leagues[lk] || {});
+    const dates = Object.keys(leagues[lk] || {}).filter(SEASON.isCurrent);
     dates.forEach(d => {
       if (!best || d > best.date) best = { date: d, window: leagues[lk][d], league: lk };
     });
@@ -249,7 +224,7 @@ const LATEST_SEASON = (() => {
   if (!S) return null;
   const lk = Object.keys(S).find(k => !OFFSEASON_LEAGUE_KEYS.has(k));
   if (!lk) return null;
-  const dates = Object.keys(S[lk] || {}).sort();
+  const dates = Object.keys(S[lk] || {}).filter(SEASON.isCurrent).sort();
   return dates.length ? { date: dates[dates.length - 1], window: S[lk][dates[dates.length - 1]], league: lk } : null;
 })();
 
@@ -291,8 +266,9 @@ function addCandidate(name, nbaTeam, pos, dob) {
 }
 
 DYNASTY_PLAYERS.forEach(p => addCandidate(p[1], p[2], p[3], p[4]));
-FA_PLAYERS.forEach(p => addCandidate(p.name, p.nba, p.pos, null));
-POSTDRAFT_BOARD.forEach(p => { if (p.drafted) addCandidate(p.name, p.nbaTeam, p.pos, null); });
+const teamOf = SEASON.teamNow(); // die übrigen Listen sind vom Herbst
+FA_PLAYERS.forEach(p => addCandidate(p.name, teamOf(p.name, p.nba), p.pos, null));
+POSTDRAFT_BOARD.forEach(p => { if (p.drafted) addCandidate(p.name, teamOf(p.name, p.nbaTeam), p.pos, null); });
 // rolling-rankings.js hat kein Team-Feld — nur aufnehmen, wenn der Name
 // bereits über eine der anderen Quellen ein gültiges Team hat (s.o.); sonst
 // wüssten wir nicht, ob der Spieler überhaupt noch in der NBA ist.
@@ -371,6 +347,11 @@ candidates.forEach((info, key) => {
     ? Math.round((signals.reduce((s, [k, v, w]) => s + v * (weightOf(k, w) / weightSum), 0)) * 100) / 100
     : -99; // keinerlei Signal vorhanden -> ans Ende sortieren
 
+  // Veteranen ohne NBA-Team kommen in der Saison hinter alle anderen, außer sie stehen in den Dynasty Rankings
+  // noch unter den 336 Plätzen der Liga (24.12.2026, vorher war Cameron Payne, Rang 337, der viertbeste freie
+  // Spieler). Rookies und Sophomores bleiben: Stash.
+  const outside = !!isRegularSeason && info.nbaTeam === 'FA' && !(dyn && dyn[0] <= 336) && !['rookie', 'sophomore'].includes(experienceOf(info.name));
+
   // Beschreibungsfelder: laufende Saison > Off-Season, sonst leer
   const statSource = month || off || lastStats;
   const minutesAvg = statSource ? Math.round((statSource.min ?? 0) * 10) / 10 : null;
@@ -385,15 +366,13 @@ candidates.forEach((info, key) => {
     nbaTeam: info.nbaTeam,
     pos: info.pos,
     dob: info.dob,
-    age: lastStats && lastStats.age != null
-      ? Math.floor(lastStats.age)
-      : (rookieAgeByName.has(key) ? Math.floor(rookieAgeByName.get(key)) : null),
-    isRookie: !!pd,
-    experience: pd ? 'rookie' : (sophomoreNames.has(key) ? 'sophomore' : 'veteran'),
+    age: (NBA_ROSTER.get(SEASON.keyOf(info.name)) || {}).age ?? (lastStats && lastStats.age != null ? Math.floor(lastStats.age) : null),
+    isRookie: experienceOf(info.name) === 'rookie',
+    experience: experienceOf(info.name),
     dynastyRank: dyn ? dyn[0] : null,
     bbmRank: bbm ? bbm.rank : null,
     lastSeasonRank: roll ? roll.eosRank : null,
-    season2627Rank: season2627RankByName.get(key) ?? null,
+    seasonRank: seasonRankByName.get(key) ?? null,
     postDraftRank: pd ? pd.rank : null,
     stickyScore: pd ? pd.stickyScore : null,
     minutesAvg,
@@ -405,12 +384,12 @@ candidates.forEach((info, key) => {
     bestCat30: bw30 ? bw30.best.cat : null,
     worstCat30: bw30 ? bw30.worst.cat : null,
     statsWindow: month ? (isRegularSeason ? 'season' : 'offseason-30d') : (off ? 'offseason' : (lastStats ? 'last-season' : null)),
-    compositeScore,
+    compositeScore, outside,
     signalsUsed: signals.map(([k]) => k),
   });
 });
 
-players.sort((a, b) => b.compositeScore - a.compositeScore);
+players.sort((a, b) => a.outside - b.outside || b.compositeScore - a.compositeScore);
 players.forEach((p, i) => { p.rank = i + 1; });
 
 // ------------------------------------------------------------
@@ -419,7 +398,7 @@ players.forEach((p, i) => { p.rank = i + 1; });
 const lines = players.map(p => {
   const f = (v) => v === null || v === undefined ? 'null' : (typeof v === 'string' ? JSON.stringify(v) : v);
   return `  { rank: ${p.rank}, name: ${JSON.stringify(p.name)}, nbaTeam: ${JSON.stringify(p.nbaTeam)}, pos: ${JSON.stringify(p.pos)}, dob: ${f(p.dob)}, age: ${f(p.age)}, ` +
-    `isRookie: ${p.isRookie}, experience: ${JSON.stringify(p.experience)}, dynastyRank: ${f(p.dynastyRank)}, bbmRank: ${f(p.bbmRank)}, lastSeasonRank: ${f(p.lastSeasonRank)}, season2627Rank: ${f(p.season2627Rank)}, ` +
+    `isRookie: ${p.isRookie}, experience: ${JSON.stringify(p.experience)}, dynastyRank: ${f(p.dynastyRank)}, bbmRank: ${f(p.bbmRank)}, lastSeasonRank: ${f(p.lastSeasonRank)}, seasonRank: ${f(p.seasonRank)}, ` +
     `postDraftRank: ${f(p.postDraftRank)}, stickyScore: ${f(p.stickyScore)}, minutesAvg: ${f(p.minutesAvg)}, ` +
     `z7: ${f(p.z7)}, z30: ${f(p.z30)}, zSeason: ${f(p.zSeason)}, gamesSeason: ${f(p.gamesSeason)}, bestCat7: ${f(p.bestCat7)}, bestCat30: ${f(p.bestCat30)}, worstCat30: ${f(p.worstCat30)}, ` +
     `statsWindow: ${f(p.statsWindow)}, compositeScore: ${p.compositeScore}, signalsUsed: ${JSON.stringify(p.signalsUsed)} }`;
@@ -440,7 +419,7 @@ const out = `// ============================================================
 //  durch manuelle Trades/Overrides zwischen den täglichen Läufen ändern kann.
 //
 //  Shape: BEST_AVAILABLE_BOARD = [ { rank, name, nbaTeam, pos, isRookie,
-//    dynastyRank, bbmRank, lastSeasonRank, season2627Rank, postDraftRank, stickyScore,
+//    dynastyRank, bbmRank, lastSeasonRank, seasonRank, postDraftRank, stickyScore,
 //    minutesAvg, z7, z30, bestCat7, bestCat30, worstCat30, statsWindow,
 //    compositeScore, signalsUsed }, ... ]
 // ============================================================

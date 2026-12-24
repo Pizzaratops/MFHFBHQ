@@ -26,6 +26,11 @@
 //  Schlägt ein Live-Abruf fehl, wird die Liste dieser Quelle aus der
 //  vorherigen Datei weiterverwendet (mit ihrem alten Datum).
 //
+//  Jahrgang (seit 23.12.2026 von selbst): Zwei Tage nach dem NBA-Draft zählt der
+//  nächste. Es bleiben nur Quellen, die ihn schon zeigen; feste Boards und Adressen
+//  mit einer Jahreszahl gelten nur für ihr Jahr. Zeigt noch keine den neuen Jahrgang,
+//  bleibt das alte Board stehen. Die Picks des alten Jahrgangs sichert sync-nba-draft.js.
+//
 //  Aufruf:  node sync-nba-prospect-board.js            (holt live)
 //           node sync-nba-prospect-board.js --from=DIR  (HTML-Dateien tankathon*.html/espn*.html aus DIR, zum Testen)
 //  Läuft im Workflow „NBA Prospect Board“ (dienstags + manuell). Keine npm-Deps.
@@ -114,10 +119,16 @@ function loadPrev() {
 async function main() {
   const fromArg = (process.argv.find(a => a.startsWith('--from=')) || '').slice(7);
   const today = new Date().toISOString().slice(0, 10);
-  const prev = loadPrev();
+  const y = Number(today.slice(0, 4)), DRAFT = today >= `${y}-06-27` ? y + 1 : y;
+  const old0 = loadPrev(), prev = old0 && old0.draft === DRAFT ? old0 : null; // Bewegung nur innerhalb eines Jahrgangs
   const boards = [];
+  // Schon gedraftete Spieler: Steht eine Seite noch beim alten Jahrgang, zählt sie nicht
+  let gone = new Set();
+  try { gone = new Set((new Function(fs.readFileSync(path.join(ROOT, 'data', 'nba-draft.js'), 'utf8') + ';return NBA_DRAFT;')()[DRAFT - 1] || []).filter(p => p.pick).map(p => key(p.name))); } catch (e) { /* ohne Abgleich */ }
+  const yearOf = url => Number((String(url).match(/(20\d\d)-nba-draft/) || [])[1]) || null;
 
   for (const src of LIVE) {
+    if (yearOf(src.url) && yearOf(src.url) !== DRAFT) { console.log(`${src.key}: Adresse gehört zum Draft ${yearOf(src.url)}, für ${DRAFT} neue eintragen`); continue; }
     let res = null, err = null;
     try {
       let html;
@@ -127,6 +138,8 @@ async function main() {
         html = fs.readFileSync(path.join(fromArg, f), 'utf8');
       } else html = await fetchText(src.url);
       res = src.parse(html);
+      const top = res.players.slice(0, 30);
+      if (top.filter(p => gone.has(key(p.name))).length > top.length * 0.3) { console.log(`${src.key}: zeigt noch den Jahrgang ${DRAFT - 1}`); continue; }
       if (res.players.length < (src.min || (src.key === 'tk' ? 60 : 40))) throw new Error(`nur ${res.players.length} Einträge erkannt — Seitenstruktur geändert?`);
     } catch (e) { err = e.message; }
     if (res) {
@@ -145,8 +158,9 @@ async function main() {
     }
   }
   const S = JSON.parse(fs.readFileSync(STATIC, 'utf8'));
-  S.boards.forEach(b => boards.push({ key: b.key, label: b.label, by: b.by, url: b.url, date: b.date, players: b.players.map(p => [p[0], p[1], p[2], p[3], null]) }));
-  if (boards.length < 2) throw new Error('weniger als zwei Boards verfügbar — nichts geschrieben');
+  S.boards.filter(b => b.draft === DRAFT).forEach(b => boards.push({ key: b.key, label: b.label, by: b.by, url: b.url, date: b.date, players: b.players.map(p => [p[0], p[1], p[2], p[3], null]) }));
+  if (!boards.length && !prev) { console.log(`Noch kein Board für den Draft ${DRAFT}, das alte bleibt stehen.`); return; }
+  if (boards.length < (prev && prev.sources.length > 1 ? 2 : 1)) throw new Error('weniger als zwei Boards verfügbar — nichts geschrieben');
 
   // Gewichte
   const age = d => Math.max(0, (Date.parse(today) - Date.parse(d)) / 864e5);
@@ -187,7 +201,7 @@ async function main() {
   let tthq = null;
   try { const f = path.join(ROOT, '..', 'cbb', 'data', 'college-prospects.js'); tthq = new Function(fs.readFileSync(f, 'utf8') + ';return COLLEGE_PROSPECTS.meta.tthq;')(); } catch (e) { /* optional */ }
   const data = {
-    asof: today, draft: 2027, tthq,
+    asof: today, draft: DRAFT, tthq,
     method: `Gewichteter Ø-Rang aus ${boards.length} Boards; Gewicht 0,5^(Alter/${HALF_LIFE} Tage), Tankathon laufend = 1; fehlt ein Spieler auf einem Board: Boardlänge + 10.`,
     sources: boards.map(b => ({ key: b.key, label: b.label, by: b.by, url: b.url, date: b.date, weight: b.weight, n: b.players.length, stale: !!b.stale, rolling: !!b.rolling, players: LIVE.some(l => l.key === b.key) ? b.players : undefined })),
     players,

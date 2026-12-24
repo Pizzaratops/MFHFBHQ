@@ -24565,3 +24565,4 @@ const PROJECTIONS_CONSENSUS = {
   }
  }
 };
+const PROJECTIONS_META = { updated: '2026-12-20' };

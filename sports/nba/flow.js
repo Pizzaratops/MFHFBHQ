@@ -9,7 +9,7 @@
 // ============================================================
 
 (function () {
-  const NBA = ['nba-sync'], h1 = 'jede Stunde', SUN_PROJ = [{ bd: [7], bh: [20], min: 37 }];
+  const NBA = ['nba-sync'], h1 = 'jede Stunde', SUN_PROJ = [{ bd: [7], bh: [20], min: 37 }], SN = MFHFB.nbaSeason;
 
   // ---------- Karten, die mehrere Ligen haben ----------
   const CARDS = {
@@ -20,7 +20,7 @@
     // Daten
     'd-box': { stage: 'data', icon: '🔴', title: 'Box Scores', from: ['q-spiele'], files: ['livescores-daily', 'livescores-boxscores'], jobs: NBA, checks: ['nba-boxscores'], every: h1, text: 'Jede Statline von gestern und heute, für jeden Spieler mit Tageswert.' },
     'd-saison': { stage: 'data', icon: '📊', title: 'Saison-Stats', from: ['q-spiele'], files: ['livescores-season', 'livescores-aggregate'], jobs: NBA, checks: ['nba-saison'], every: h1, text: 'Schnitte für 7 Tage, 30 Tage und die ganze Saison, mit Rang über alle Kategorien.' },
-    'd-vorher': { stage: 'data', icon: '🌱', title: 'Vorsaison & Preseason', from: ['q-spiele'], files: ['last-season-stats-2025-26', 'offseason-rankings', 'preseason-score', 'rolling-rankings'], every: 'abgeschlossen', text: 'Werte der letzten Saison, Summer League und Preseason. Zählen umso weniger, je länger die Saison läuft.' },
+    'd-vorher': { stage: 'data', icon: '🌱', title: 'Vorsaison & Preseason', from: ['q-spiele'], files: ['last-season-stats-' + SN.tag(SN.last()), 'offseason-rankings', 'preseason-score', 'rolling-rankings'], checks: ['nba-vorsaison'], every: 'abgeschlossen', text: 'Werte der letzten Saison, Summer League und Preseason. Zählen umso weniger, je länger die Saison läuft.' },
     'd-proj': { stage: 'data', icon: '🔮', title: 'Projektionen', from: ['q-proj'], files: ['projections-consensus'], checks: ['nba-projektionen'], every: 'sonntags', text: 'Mittel aus beiden Seiten für den Rest der Saison.' },
     'd-rollen': { stage: 'data', icon: '🔬', title: 'Rollen & Profiteure', from: ['q-pbp'], files: ['pbp-insights'], jobs: NBA, checks: ['nba-pbp'], every: 'einmal am Tag', text: 'Wer bekommt mehr Minuten, wer profitiert von einem Ausfall, wie schnell spielt ein Team?' },
     'd-teams': { stage: 'data', icon: '🏟️', title: 'NBA-Teams', from: ['q-spiele'], files: ['nba-power-rankings', 'nba-power-score'], jobs: NBA, checks: ['nba-teams'], plan: [{ bh: [9, 21] }], every: '9 und 21 Uhr', text: 'Bilanz, Offensive und Defensive Rating aller 30 Teams je Matchup-Woche.' },
@@ -28,13 +28,14 @@
     'r-live': { stage: 'calc', icon: '📈', title: 'Live Projections', from: ['d-proj', 'd-saison', 'd-rollen'], files: ['live-projections'], jobs: NBA, checks: ['nba-live'], every: h1, text: 'Projektion plus echte Spiele. Bei Minuten und Punkten zählt die Saison schnell, bei Steals und Blocks erst nach vielen Spielen. So wird aus einem heißen Abend kein neuer Star.' },
     'r-planer': { stage: 'calc', icon: '⚔️', title: 'Matchup-Prognose', from: ['d-kader', 'r-live', 'd-vorher'], text: 'Erwartete Spiele mal Stats je Spieler, dazu die übliche Streuung: Daraus wird für jede Kategorie eine Siegchance. Den Spielplan holt der Browser frisch von ESPN.' },
     'r-rumble': { stage: 'calc', icon: '👊', title: 'Royal Rumble', from: ['d-wochen'], text: 'Jedes Team gegen jedes andere in derselben Woche, alle neun Kategorien. Zeigt, wer wirklich stark war und wer nur Glück mit dem Gegner hatte.' },
-    'r-rolling': { stage: 'calc', icon: '📉', title: 'Rolling Rankings', from: ['d-saison'], files: ['rolling-rankings-2026-27'], jobs: NBA, every: h1, text: 'Der Rang jedes Spielers Woche für Woche und Monat für Monat.' },
+    'r-rolling': { stage: 'calc', icon: '📉', title: 'Rolling Rankings', from: ['d-saison'], files: SN.archive().filter(y => y > 2025).map(y => 'rolling-rankings-' + SN.tag(y)), jobs: NBA, every: h1, text: 'Der Rang jedes Spielers Woche für Woche und Monat für Monat.' },
   };
   const card = (id, x) => ({ id, ...CARDS[id], ...x }); // x überschreibt, was in dieser Liga anders ist
 
   const NOTES = {
     waechter: ['🛎️ Wächter', 'Prüft rund stündlich, ob alle Läufe und Daten aktuell sind, und startet Hängengebliebenes neu. Nur wenn das nicht hilft, bekommt der Commish eine Mail mit Anleitung.'],
     ohne: ['🤖 Und ohne Claude?', 'Dann läuft alles weiter, nur die Projektionen von Basketball Monster und Hashtag bleiben stehen. Die Live Projections rechnen trotzdem jede Stunde neue Spiele ein.'],
+    saison: text => ['🔁 Neue Saison', `Nach dem Finale sichert der Abruf den Endstand mit allen Kadern. ${text} Tabelle und Wochen der alten Saison bleiben stehen, bis in der neuen gespielt ist.`],
     wo: ['☁️ Wo läuft das?', 'Auf GitHub, nach festem Zeitplan. Es braucht dafür keinen Rechner.'],
   };
   const NEXT_PROJ = [SUN_PROJ, 'Projektionen (holt Claude)'], NEXT_TEAMS = [[{ bh: [9, 21] }], 'NBA-Teams'];
@@ -52,14 +53,14 @@
         { id: 'q-boards', stage: 'source', icon: '🎓', title: 'Draft-Boards & College', jobs: ['nba-prospect-board'], checks: ['nba-college'], every: 'College viermal am Tag, Boards dienstags', text: 'Barttorvik für College-Statistiken, Tankathon, ESPN und CBS für das Konsens-Board, EuroLeague und NBL für internationale Talente.' },
         { id: 'q-hand', stage: 'source', icon: '✍️', title: 'Vom Commish', every: 'wenn sich etwas ändert', text: 'Pick-Trades, unser Live Draft und die Endstände alter Saisons. Davon weiß ESPN nichts.' },
         // ---------- Daten ----------
-        { id: 'd-kader', stage: 'data', icon: '👥', title: 'Kader', from: ['q-liga'], files: ['rosters-live'], jobs: liga, checks: ['tthq-kader'], every: h1, text: 'Wer gehört wem? Wer nirgends steht, ist frei. Fast jede Seite zeigt damit, zu welchem Team ein Spieler gehört.' },
+        { id: 'd-kader', stage: 'data', icon: '👥', title: 'Kader', from: ['q-liga'], files: ['rosters-live'], jobs: liga, checks: ['tthq-kader', 'tthq-saison'], every: h1, text: 'Wer gehört wem? Wer nirgends steht, ist frei. Fast jede Seite zeigt damit, zu welchem Team ein Spieler gehört.' },
         { id: 'd-trades', stage: 'data', icon: '🔄', title: 'Trades & Picks', from: ['q-liga', 'q-hand'], files: ['trade-history', 'picks', 'picks-live'], jobs: liga, every: h1, text: 'Trades erkennt der Abruf am Kaderwechsel und bewertet sie sofort. Dazu alle Picks der nächsten drei Drafts.' },
         { id: 'd-wochen', stage: 'data', icon: '📅', title: 'Ergebnisse', from: ['q-liga'], files: ['season-matchups', 'week-stats'], jobs: liga, checks: ['tthq-ergebnisse'], every: h1, text: 'Alle neun Kategorien je Team und Woche. Daraus entstehen Tabelle, Royal Rumble und All-Play.' },
-        { id: 'd-draft', stage: 'data', icon: '📋', title: 'Draft Results', from: ['q-liga', 'q-hand'], files: ['draft-results-active', 'live-draft', 'live-draft-espn', 'nba-draft'], every: 'nach dem Draft', text: 'Unser Live-Draft-Board und das Ergebnis aus ESPN.' },
-        { id: 'd-archiv', stage: 'data', icon: '🗄️', title: 'Alte Saisons', from: ['q-hand'], files: ['season-2021-22', 'season-2022-23', 'season-2023-24', 'season-2024-25', 'season-2025-26'], text: 'Tabellen, Kader und Endplatzierungen seit 2021/22.' },
+        { id: 'd-draft', stage: 'data', icon: '📋', title: 'Draft Results', from: ['q-liga', 'q-hand'], files: ['draft-results-active', 'live-draft', 'live-draft-espn', 'keepers-live'], every: 'rund um den Draft', text: 'Termin, Reihenfolge, Keeper und alle Picks, wie sie bei ESPN stehen. Dazu unser Live-Draft-Board.' },
+        { id: 'd-archiv', stage: 'data', icon: '🗄️', title: 'Alte Saisons', from: ['q-hand'], files: ['season-history', 'season-2021-22', 'season-2022-23', 'season-2023-24', 'season-2024-25', 'season-2025-26'], every: 'nach dem Finale', text: 'Tabellen, Kader und Endplatzierungen seit 2021/22.' },
         card('d-box'), card('d-saison'), card('d-vorher'), card('d-proj'), card('d-rollen'), card('d-teams'),
         { id: 'd-dynasty', stage: 'data', icon: '🏆', title: 'Dynasty-Ränge', from: ['q-listen', 'q-impact', 'q-spiele'], files: ['rankings', 'hashtag', 'dynasty-rolling', 'openrapm'], jobs: ['nba-rosters'], checks: ['tthq-dynasty', 'nba-kader'], plan: null, every: 'dreimal pro Saison: zu Beginn, zur Mitte und am Ende der Regular Season', text: 'Ein Rang je Spieler, gemischt aus allen drei Listen. Ältere Listen rücken vorher mit der Form seit ihrem Stand auf denselben Tag. Dazu der Verlauf mit drei Punkten pro Saison. Die NBA-Teams der Spieler sind immer aktuell.' },
-        { id: 'd-prospects', stage: 'data', icon: '🧒', title: 'Prospects', from: ['q-boards'], files: ['college-prospects', 'prospect-board-nba', 'intl-model', 'intl-stats', 'draft2026', 'draft2027', 'mock2027', 'postdraft-board', 'draft-class-2025', 'draft-class-2026'], checks: ['nba-college', 'nba-board'], plan: [{ bh: [7, 10, 14, 22] }], every: 'viermal am Tag, Boards dienstags', text: 'Draft Range, Comps und NBA-Chancen der nächsten Rookies, dazu das Konsens-Board.' },
+        { id: 'd-prospects', stage: 'data', icon: '🧒', title: 'Prospects', from: ['q-boards'], files: ['college-prospects', 'prospect-board-nba', 'intl-model', 'intl-stats', 'draft2026', 'draft2027', 'mock2027', 'nba-draft'], checks: ['nba-college', 'nba-board'], plan: [{ bh: [7, 10, 14, 22] }], every: 'viermal am Tag, Boards dienstags', text: 'Draft Range, Comps und NBA-Chancen der nächsten Rookies, dazu das Konsens-Board.' },
         // ---------- Berechnung ----------
         card('r-live'), card('r-planer'), card('r-rumble'), card('r-rolling'),
         { id: 'r-form', stage: 'calc', icon: '🔥', title: 'Live-Form', from: ['d-dynasty', 'd-saison'], files: ['dynasty-live'], jobs: liga, every: h1, text: 'Spielt jemand deutlich besser oder schlechter als erwartet, verschiebt sich sein Dynasty-Rang um höchstens rund ein Drittel. Erst ab acht Spielen, bei Jungen stärker als bei Alten. Beim Mischen wandert das in den Rang, danach beginnt die Live-Form wieder bei null.' },
@@ -83,7 +84,7 @@
         [null, 'Dynasty-Ränge werden neu gemischt', 'tthq-dynasty'],
         ['nba-prospect-board', 'Konsens-Board'],
       ],
-      notes: [NOTES.waechter, NOTES.ohne, NOTES.wo],
+      notes: [NOTES.waechter, NOTES.saison('Ist die Liga bei ESPN für die nächste Saison verlängert, stellt sich alles von selbst um: Kader, Picks, Keeper und Draft-Termin. Die Reihenfolge nach der Lottery trägt der Commish bei ESPN ein.'), NOTES.ohne, NOTES.wo],
     };
   }
 
@@ -95,20 +96,21 @@
         { id: 'q-liga', stage: 'source', icon: '📱', title: 'ESPN-Liga', jobs: liga, every: h1, text: 'Kader, Wochen-Ergebnisse und Auktion direkt aus unserer Liga.' },
         card('q-spiele'), card('q-pbp'), card('q-proj'),
         { id: 'q-hand', stage: 'source', icon: '✍️', title: 'Von Hand', every: 'wenn sich etwas ändert', text: 'Liga-Beiträge und die Auswertung der letzten Auktionen.' },
-        { id: 'd-kader', stage: 'data', icon: '👥', title: 'Kader', from: ['q-liga'], files: ['rosters-live'], jobs: liga, checks: ['funkytown-kader'], every: h1, text: 'Wer gehört wem? Wer nirgends steht, ist frei. Fast jede Seite zeigt damit, zu welchem Team ein Spieler gehört.' },
+        { id: 'd-kader', stage: 'data', icon: '👥', title: 'Kader', from: ['q-liga'], files: ['rosters-live'], jobs: liga, checks: ['funkytown-kader', 'funkytown-saison'], every: h1, text: 'Wer gehört wem? Wer nirgends steht, ist frei. Fast jede Seite zeigt damit, zu welchem Team ein Spieler gehört.' },
         { id: 'd-wochen', stage: 'data', icon: '📅', title: 'Ergebnisse', from: ['q-liga'], files: ['season-matchups', 'week-stats'], jobs: liga, checks: ['funkytown-ergebnisse'], every: h1, text: 'Alle neun Kategorien je Team und Woche. Daraus entstehen Tabelle, Royal Rumble und All-Play.' },
         { id: 'd-auktion', stage: 'data', icon: '🔨', title: 'Auktion', from: ['q-liga', 'q-hand'], files: ['draft-results-active', 'auction-history', 'auction-plan'], every: 'nach der Auktion', text: 'Alle Zuschläge mit Preis, dazu die Preise der letzten Jahre.' },
-        { id: 'd-archiv', stage: 'data', icon: '🗄️', title: 'Alte Saisons', from: ['q-liga'], files: ['season-history'], every: 'nach der Saison', text: 'Tabellen und Kader seit 2023/24.' },
+        { id: 'd-archiv', stage: 'data', icon: '🗄️', title: 'Alte Saisons', from: ['q-liga'], files: ['season-history'], every: 'nach dem Finale', text: 'Endstände seit 2023/24, ab 2026/27 mit allen Kadern.' },
         { id: 'd-beitrag', stage: 'data', icon: '💰', title: 'Liga-Beiträge', from: ['q-hand'], files: ['league-dues'], text: 'Wer hat bezahlt?' },
         card('d-box'), card('d-saison'), card('d-vorher'), card('d-proj'), card('d-rollen'), card('d-teams'),
+        { id: 'd-spieler', stage: 'data', icon: '🪪', title: 'Spielerverzeichnis', from: ['q-spiele'], files: ['players'], jobs: ['nba-rosters'], checks: ['nba-kader'], plan: [{ bh: [12] }], every: 'täglich 12 Uhr', text: 'NBA-Team, Position und Alter aller Spieler, dazu wer Rookie und wer Sophomore ist.' },
         card('r-live'), card('r-planer'), card('r-rumble'), card('r-rolling'),
-        { id: 'r-waiver', stage: 'calc', icon: '🆓', title: 'Best Available', from: ['r-live', 'd-saison', 'd-vorher'], files: ['best-available-board'], jobs: liga, checks: ['funkytown-waiver'], every: h1, text: 'Ein Wert je Spieler aus Projektion, laufender Saison und Vorsaison. Je mehr Spiele, desto mehr zählt die laufende Saison.' },
+        { id: 'r-waiver', stage: 'calc', icon: '🆓', title: 'Best Available', from: ['r-live', 'd-saison', 'd-vorher', 'd-spieler'], files: ['best-available-board'], jobs: liga, checks: ['funkytown-waiver'], every: h1, text: 'Ein Wert je Spieler aus Projektion, laufender Saison und Vorsaison. Je mehr Spiele, desto mehr zählt die laufende Saison.' },
         { id: 'r-analytics', stage: 'calc', icon: '📐', title: 'Team Analytics', from: ['d-kader', 'r-live'], files: ['team-analytics'], jobs: liga, every: h1, text: 'Stärken und Schwächen jedes Kaders in neun Kategorien, gemessen an den besten 13 Spielern.' },
       ],
       uses: { home: ['r-rumble'], planner: ['r-planer', 'd-rollen'] },
       main: { 'd-kader': ['teams', 'waiver'] },
       next: [['funkytown-sync', 'Kader, Ergebnisse, Box Scores, Live Projections'], NEXT_TEAMS, NEXT_PROJ],
-      notes: [NOTES.waechter, NOTES.ohne, NOTES.wo],
+      notes: [NOTES.waechter, NOTES.saison('Ab August stellt sich alles um, sobald die Liga bei ESPN verlängert ist. Dann läuft auch der Countdown bis zur Auktion, und die Zuschläge kommen live aus ESPN.'), NOTES.ohne, NOTES.wo],
     };
   }
 
@@ -121,8 +123,8 @@
         { id: 'q-liga', stage: 'source', icon: '📱', title: 'ESPN-Liga', jobs: liga, every: h1, text: 'Kader, Matchups, Transaktionen, Scoring und Auktion direkt aus unserer Liga. Sie ist privat, der Abruf braucht deshalb eine ESPN-Anmeldung.' },
         card('q-spiele', { text: 'Box Scores jedes Spiels, Spielplan und Verletzungen von ESPN, dazu Bilanzen und Ratings der NBA-Teams von sportsdataverse.' }),
         card('q-pbp'), card('q-proj'),
-        { id: 'd-kader', stage: 'data', icon: '👥', title: 'Kader', from: ['q-liga'], files: ['rosters-live', 'players'], jobs: liga, checks: ['bbc-kader'], every: h1, text: 'Wer gehört wem, wer startet, wer ist verletzt? Dazu die Positionen aller NBA-Spieler, auch der freien.' },
-        { id: 'd-wochen', stage: 'data', icon: '📅', title: 'Matchups', from: ['q-liga'], files: ['league-info', 'week-stats'], jobs: liga, checks: ['bbc-ergebnisse'], every: h1, text: 'Alle Paarungen mit den Punkten je Tag und Woche, dazu unser Scoring.' },
+        { id: 'd-kader', stage: 'data', icon: '👥', title: 'Kader', from: ['q-liga'], files: ['rosters-live', 'players'], jobs: liga, checks: ['bbc-kader', 'bbc-saison'], every: h1, text: 'Wer gehört wem, wer startet, wer ist verletzt? Dazu die Positionen aller NBA-Spieler, auch der freien.' },
+        { id: 'd-wochen', stage: 'data', icon: '📅', title: 'Matchups', from: ['q-liga'], files: ['league-info', 'week-stats', 'season-history', 'next-season'], jobs: liga, checks: ['bbc-ergebnisse'], every: h1, text: 'Alle Paarungen mit den Punkten je Tag und Woche, dazu unser Scoring und nach dem Finale der Endstand.' },
         { id: 'd-tx', stage: 'data', icon: '🔁', title: 'Transaktionen', from: ['q-liga'], files: ['transactions'], jobs: liga, every: h1, text: 'Adds, Drops und Trades dieser Saison.' },
         { id: 'd-auktion', stage: 'data', icon: '🔨', title: 'Auktion', from: ['q-liga'], files: ['draft-results-active'], every: 'nach der Auktion', text: 'Alle Zuschläge mit Preis.' },
         { id: 'd-plan', stage: 'data', icon: '🗓️', title: 'NBA-Spielplan', from: ['q-spiele'], files: ['nba-schedule'], jobs: liga, every: h1, text: 'Wer spielt an welchem Tag gegen wen?' },
@@ -139,7 +141,7 @@
         ptswaiver: ['r-punkte', 'd-kader', 'd-plan', 'd-rollen'], ptstx: ['d-tx'], ptstrade: ['r-aufstellung'], ptsplayers: ['r-punkte', 'd-rollen'], insights: ['d-rollen'], nbateams: ['d-teams', 'r-live'],
       },
       next: [['bbc-sync', 'Kader, Matchups, Transaktionen, Fantasy-Punkte'], NEXT_TEAMS, NEXT_PROJ],
-      notes: [NOTES.waechter, NOTES.ohne, NOTES.wo],
+      notes: [NOTES.waechter, NOTES.saison('Umgestellt wird zum Draft, sobald ihn die Liga bei ESPN für die neue Saison angesetzt hat. Bis dahin läuft hier der Countdown.'), NOTES.ohne, NOTES.wo],
     };
   }
 

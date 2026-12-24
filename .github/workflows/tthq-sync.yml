@@ -7,6 +7,7 @@ name: TTHQ Sync (Taco Tuesday)
 # Eingaben (aliases, Roh-CSVs, Aggregate, Off-Season, Rolling, Post-Draft)
 # kommen jetzt aus sports/nba/.
 #
+#   0. roll-season.js                -> Endstand nach dem Finale (season-history.js), neue Saison (js/espn-sync.js), seit 23.12.2026
 #   1. sync-espn-rosters.js          -> rosters-live.js (+ Trade-Erkennung -> trade-history.js)
 #   2. sync-espn-picks.js            -> picks-live.js (nur anstehender Draft, nicht fatal)
 #   2b. sync-espn-matchups.js        -> season-matchups.js (Tabellenverlauf, seit 16.10.2026)
@@ -62,14 +63,27 @@ jobs:
         with:
           node-version: 20
 
+      # Endstand sichern (ab März) und auf die neue Saison umstellen, sobald ESPN sie hat
+      - name: Saisonwechsel prüfen
+        id: roll
+        continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+        run: node ../../sports/nba/scripts/roll-season.js tthq
+
       - name: ESPN Kader (+ automatische Trade-Erkennung)
         id: rosters
         continue-on-error: true
         run: node scripts/sync-espn-rosters.js
 
-      - name: ESPN Draft-Picks
+      # Vor dem Draft holt der Schritt auch die Keeper aller Teams, dafür braucht er die Anmeldung
+      - name: ESPN Draft-Picks und Keeper
         id: picks
         continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
         run: node scripts/sync-espn-picks.js
 
       - name: ESPN Wochen-Matchups (Tabellenverlauf)
@@ -128,7 +142,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ ../../sports/nba/data/snapshots/   # Snapshot: einmal pro Saison (build-dynasty-live.js)
+          git add data/ js/ ../../sports/nba/data/snapshots/   # Snapshot: einmal pro Saison (build-dynasty-live.js)
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -145,7 +159,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.dynranks.outcome == 'failure' || steps.weekstats.outcome == 'failure' || steps.draftres.outcome == 'failure' || steps.rosters.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.matchups.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.bestavail.outcome == 'failure' || steps.dynlive.outcome == 'failure' || steps.powerscore.outcome == 'failure'
+        if: steps.roll.outcome == 'failure' || steps.dynranks.outcome == 'failure' || steps.weekstats.outcome == 'failure' || steps.draftres.outcome == 'failure' || steps.rosters.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.matchups.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.bestavail.outcome == 'failure' || steps.dynlive.outcome == 'failure' || steps.powerscore.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden trotzdem gespeichert."
           exit 1

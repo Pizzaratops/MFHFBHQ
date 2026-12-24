@@ -10,7 +10,7 @@
 //   - js/draft2026.js / js/draft2027.js (renderDraft26/27, Scout-Modal)
 //     Daten: sport:draft2026 (DRAFT_2026, TIER_ORDER, TIER_STYLE_*),
 //     sport:draft2027 (DRAFT_2027). Neu: Draft-Ergebnis aus
-//     POSTDRAFT_BOARD (sport:postdraft-board) + Fantasy-Besitzer.
+//     NBA_DRAFT (sport:nba-draft) + Fantasy-Besitzer.
 //   - js/big-board.js — State-Logik (Tiers, HM, Drag & Drop, Notes)
 //     unverändert. Speicher: mfhfb:<liga>:bigboard; ein vorhandenes
 //     Board der alten Seite (localStorage mfhfbs_bigBoard_v3, gleiche
@@ -76,20 +76,21 @@
   // ============================================================
   function prospectSet(ctx) {
     const d = ctx.data;
-    const y2027 = ctx.params[0] === '2027' && Array.isArray(d.DRAFT_2027);
+    // ohne Angabe: der zuletzt gedraftete Jahrgang, für den es eine Liste gibt
+    const y2027 = Array.isArray(d.DRAFT_2027) && (ctx.params[0] ? ctx.params[0] === '2027' : !!(d.NBA_DRAFT || {})[2027]);
     return y2027 ? { year: 2027, list: d.DRAFT_2027 } : { year: 2026, list: d.DRAFT_2026 || [] };
   }
 
   function prospectExtras(ctx) {
     const nba = N(), d = ctx.data;
     const owner = nba.ownerIndex(d);
-    const pd = new Map((d.POSTDRAFT_BOARD || []).map(p => [nba.key(p.name), p]));
-    return { owner, pd };
+    const year = prospectSet(ctx).year, pd = new Map(((d.NBA_DRAFT || {})[year] || []).map(p => [nba.key(p.name), p])); // tatsächliches Ergebnis (sync-nba-draft.js)
+    return { owner, pd, year };
   }
 
-  function draftedTag(e, x) {
+  function draftedTag(e, x, year) {
     if (!x) return '';
-    return x.drafted ? `<span class="lab-chip lab-drafted" title="NBA Draft 2026">#${e(x.draftPick)} ${e(x.nbaTeam || '')}</span>` : '<span class="lab-chip muted">Undrafted</span>';
+    return x.pick ? `<span class="lab-chip lab-drafted" title="NBA Draft ${year}">#${e(x.pick)} ${e(x.team || '')}</span>` : '<span class="lab-chip muted">Undrafted</span>';
   }
 
   function prospectCard(ctx, p, idx, year, X) {
@@ -105,7 +106,7 @@
         ${num}
         <span class="lab-pinfo">
           <span class="lab-pname">${e(p.name)}</span>
-          <span class="lab-pmeta">${posPill(e, p.pos)}${p.school ? `<span class="lab-pschool">${e(p.school)}</span>` : ''}${year === 2026 ? draftedTag(e, X.pd.get(nba.key(p.name))) : ''}</span>
+          <span class="lab-pmeta">${posPill(e, p.pos)}${p.school ? `<span class="lab-pschool">${e(p.school)}</span>` : ''}${draftedTag(e, X.pd.get(nba.key(p.name)), year)}</span>
           ${p.stats && p.stats !== '—' ? `<span class="lab-pline muted">${e(p.stats)}</span>` : ''}
           ${fp ? `<span class="lab-pline lab-pfp">${e(fp)}</span>` : ''}
         </span>
@@ -142,13 +143,13 @@
     const { data, ui, href } = ctx, e = ui.esc;
     N().init(data);
     const set = prospectSet(ctx);
-    const tabs = Array.isArray(data.DRAFT_2027) ? `<div class="seg" role="tablist">${[[2026, href('prospects')], [2027, href('prospects', '2027')]].map(([y, h]) => `<a class="seg-btn${set.year === y ? ' active' : ''}" href="${h}" role="tab" aria-selected="${set.year === y}">${y} Draft</a>`).join('')}</div>` : '';
+    const tabs = Array.isArray(data.DRAFT_2027) ? `<div class="seg" role="tablist">${[[2026, href('prospects', '2026')], [2027, href('prospects', '2027')]].map(([y, h]) => `<a class="seg-btn${set.year === y ? ' active' : ''}" href="${h}" role="tab" aria-selected="${set.year === y}">${y} Draft</a>`).join('')}</div>` : '';
     const head = set.year === 2027
       ? `<div class="page-head"><h1 class="page-title display">📋 MFHFBs Big Board · 2027</h1>
           <div class="page-sub"><span class="explain">Fantasy-gewichtetes Top-${set.list.length} Board, sortiert nach Dynasty-9-Cat-Wert, NICHT nach NBA-Draft-Slot (abgeglichen mit Dizzle Dynasty, Game Theory Rankings, Ben Pfeifers Archetyp-Board u.a.).</span> Volle Reports &amp; Tape bei <a href="https://grindingtape.com/board" target="_blank" rel="noopener">Grinding Tape</a>.</div></div>
         <div class="lab-legend explain"><span><b>Tier</b> = Fantasy-Archetyp-Qualität (MFHFBs Einschätzung)</span><span><b>Große Zahl</b> = Fantasy-Skillset-Rang (MFHFBs)</span><span><b>Kons.</b> = Aggregat-/Konsens-Rang (Tankathon u.a.)</span></div>`
       : `<div class="page-head"><h1 class="page-title display">🔎 Prospect Database · 2026</h1>
-          <div class="page-sub"><span class="explain">Scouting Reports &amp; Fantasy-Insights · Tier-Struktur fest · Karte antippen für den vollen Report.</span> Eigene Rangliste → <a href="${href('bigboard')}">🗂️ Big Board</a>${data.POSTDRAFT_BOARD ? ' · Badge = tatsächlicher NBA-Draft-Pick' : ''}.</div></div>`;
+          <div class="page-sub"><span class="explain">Scouting Reports &amp; Fantasy-Insights · Tier-Struktur fest · Karte antippen für den vollen Report.</span> Eigene Rangliste → <a href="${href('bigboard')}">🗂️ Big Board</a>${data.NBA_DRAFT ? ' · Badge = tatsächlicher NBA-Draft-Pick' : ''}.</div></div>`;
     return `${head}
       <div class="controls">${tabs}<input type="search" class="search" placeholder="Prospect, School oder Position …" data-pq aria-label="Prospects durchsuchen"><span class="muted lab-count">${set.list.length} Prospects</span></div>
       <div data-pgrid>${set.list.length ? prospectGrid(ctx, set, '', prospectExtras(ctx)) : ui.empty('Keine Prospect-Daten', `DRAFT_${set.year} fehlt.`, '🔎')}</div>`;
@@ -165,10 +166,10 @@
       if (!b) return;
       const p = set.list[Number(b.dataset.scout)];
       if (!p) return;
-      const x = set.year === 2026 ? X.pd.get(N().key(p.name)) : null;
+      const x = X.pd.get(N().key(p.name));
       scoutModal(ctx, p, set.year === 2027
-        ? { head: `#${p.pick} MFHFBs Big Board · ${p.tier}`, statsLabel: 'Per-36 Statistiken', scoutLabel: 'Scouting Report (MFHFBs)', extra: p.nbaRank != null ? `<span class="lab-chip">Konsens #${e(p.nbaRank)}</span>` : '' }
-        : { head: `Pick #${p.pick} · ${p.tier}`, statsLabel: 'Statistiken (Per-36 / Col.)', scoutLabel: 'Scouting Report', extra: draftedTag(e, x) });
+        ? { head: `#${p.pick} MFHFBs Big Board · ${p.tier}`, statsLabel: 'Per-36 Statistiken', scoutLabel: 'Scouting Report (MFHFBs)', extra: draftedTag(e, x, 2027) + (p.nbaRank != null ? `<span class="lab-chip">Konsens #${e(p.nbaRank)}</span>` : '') }
+        : { head: `Pick #${p.pick} · ${p.tier}`, statsLabel: 'Statistiken (Per-36 / Col.)', scoutLabel: 'Scouting Report', extra: draftedTag(e, x, 2026) });
     });
   }
 
@@ -610,7 +611,7 @@
           <div><h1 class="page-title display">${e(t.name)}</h1><div class="page-sub">${e(t.owner || '')} · ${e(t.includedCount)} Spieler im Kader berücksichtigt · Ø-Rang ${fpsAvg(t, n, cats).toFixed(1)}</div></div></div>
         <div class="chip-row" aria-label="Team wechseln">${teams.slice().sort((a, b) => a.name.localeCompare(b.name)).map(x => `<a class="chip-link${x.id === t.id ? ' active' : ''}" href="${href('powerscore', x.id)}" title="${e(x.name)}" style="${style(x)}"><span class="nba-chipav">${e(nba.initials(x.name))}</span></a>`).join('')}</div>
         <div class="card lab-fps-detail mp-tc" style="${style(t)}"><div class="lab-fps-radar">${fpsRadar(t, n, cats, 300)}</div><div class="lab-fps-grid">${boxes}</div></div>
-        ${t.skippedCount ? `<div class="note explain">${e(t.skippedCount)} Spieler ohne 2025/26-Saisonstatzeile ausgeschlossen (Rookie oder saisonlange Verletzung): ${e((t.skippedPlayers || []).join(', '))}</div>` : ''}
+        ${t.skippedCount ? `<div class="note explain">${e(t.skippedCount)} Spieler ohne Projection und ohne Zahlen aus der letzten Saison ausgeschlossen: ${e((t.skippedPlayers || []).join(', '))}</div>` : ''}
         ${F.sourceSeason ? `<p class="muted lab-foot explain">Quelle: ${e(F.sourceSeason)}</p>` : ''}`;
     }
 
@@ -618,7 +619,7 @@
     const list = teams.slice().sort(sort === 'avg' ? (a, b) => fpsAvg(a, n, cats) - fpsAvg(b, n, cats) || a.name.localeCompare(b.name) : (a, b) => a.name.localeCompare(b.name));
     return `${head}
       <div class="controls"><div class="seg" role="group" aria-label="Sortierung">${[['name', 'Nach Name'], ['avg', 'Nach Ø-Rang']].map(([k, l]) => `<button type="button" class="seg-btn${sort === k ? ' active' : ''}" data-fpssort="${k}" aria-pressed="${sort === k}">${l}</button>`).join('')}</div></div>
-      <div class="page-sub lab-fps-note explain">Basis: aktueller Kader × echte Saison-2025/26-Boxscores (Summe je Kategorie, FG%/FT% spielegewichtet) · Ø = mittlerer Kategorie-Rang (1 = bester) · Team antippen für Details</div>
+      <div class="page-sub lab-fps-note explain">Basis: ${e(F.sourceSeason || 'aktueller Kader × Live Projections')} (Summe je Kategorie, FG%/FT% nach Würfen gewichtet) · Ø = mittlerer Kategorie-Rang (1 = bester) · Team antippen für Details</div>
       <div class="nba-an-grid">${list.map(t => `<a class="card nba-an-card mp-tc lab-fps-card" style="${style(t)}" href="${href('powerscore', t.id)}">
         <div class="nba-an-head"><span><strong>${e(t.name)}</strong><small>${e(t.owner || '')}</small></span><span class="nba-an-avgv">Ø${fpsAvg(t, n, cats).toFixed(1)}</span></div>
         ${fpsRadar(t, n, cats, 240)}</a>`).join('')}</div>`;
@@ -633,8 +634,8 @@
   // ============================================================
   MFHFB.pages.register({
     id: 'prospects', section: 'draft', label: 'Prospect DB', icon: '🔎', applies: A,
-    data: ['teams', '?rosters-live', '?sport:aliases', 'sport:draft2026', '?sport:draft2027', '?sport:postdraft-board'],
-    title: ctx => (ctx.params[0] === '2027' ? 'Big Board 2027' : 'Prospect DB 2026'),
+    data: ['teams', '?rosters-live', '?sport:aliases', 'sport:draft2026', '?sport:draft2027', '?sport:nba-draft'],
+    title: ctx => (prospectSet(ctx).year === 2027 ? 'Big Board 2027' : 'Prospect DB 2026'),
     render: prospectsPage, mount: prospectsMount,
   });
   MFHFB.pages.register({

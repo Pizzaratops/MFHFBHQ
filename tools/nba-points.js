@@ -7,7 +7,8 @@
 //
 //  Daten (leagues/<liga>/data/, bbc-sync.yml):
 //    TEAMS, ROSTERS_LIVE, LEAGUE_INFO (Matchups mit Tagespunkten, Wochen → Spieltage),
-//    POINTS (FP je Spieler: Saison, Form, Projektion), NBA_PRO_SCHEDULE, TRANSACTIONS
+//    POINTS (FP je Spieler: Saison, Form, Projektion), NBA_PRO_SCHEDULE, TRANSACTIONS,
+//    SEASON_HISTORY (Endstände, nach dem Finale), NEXT_SEASON (Draft-Termin der nächsten Saison)
 //  Sportweit (optional): PBP_INSIGHTS (Pace/Gegner/B2B, Rollen, Profiteure).
 //
 //  Seiten: ptshome Übersicht · ptsmatch Matchups · ptsplanner Matchup-Planer ·
@@ -18,7 +19,7 @@
 (function () {
   const N = () => MFHFB.nba;
   const A = { sport: ['nba'], scoring: ['points'] };
-  const DATA = ['teams', '?rosters-live', 'league-info', '?players', '?points', '?nba-schedule', '?transactions', '?week-stats', '?sport:aliases', '?sport:pbp-insights'];
+  const DATA = ['teams', '?rosters-live', 'league-info', '?players', '?points', '?nba-schedule', '?transactions', '?week-stats', '?season-history', '?sport:aliases', '?sport:pbp-insights'];
   const SLOTS = ['PG', 'SG', 'SF', 'PF', 'C', 'UTIL'];
   const CV = 0.38; // Streuung eines Spieler-Spiels in FP (Variationskoeffizient)
   const DAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -179,10 +180,23 @@
   }
   function noData(ctx) { return ctx.ui.empty('Noch keine Liga-Daten', 'Der Liga-Sync (bbc-sync) läuft jede Stunde – gleich nochmal vorbeischauen.', '🍌'); }
 
+  // Endstände fertiger Saisons (nach den Playoffs), neueste zuerst
+  function finals(ctx) {
+    const e = ctx.ui.esc;
+    return (ctx.data.SEASON_HISTORY || []).map(s => `<h2 class="pt-h2">🏁 Endstand ${e(String(s.label).replace('Saison ', ''))}</h2>
+      <div class="table-wrap"><table class="table compact"><thead><tr><th class="num">#</th><th>Team</th><th class="num">Bilanz</th><th class="num">Punkte</th></tr></thead><tbody>
+        ${s.standings.map(r => `<tr><td class="num rank">${r.place}</td><td class="strong">${['🥇', '🥈', '🥉'][r.place - 1] || ''} ${e(r.name)}</td><td class="num">${e(r.record)}</td><td class="num">${r.points ? f0(r.points) : '—'}</td></tr>`).join('')}</tbody></table></div>
+      <p class="explain small">Platz nach den Playoffs, Bilanz und Punkte aus der Hauptrunde.${s.standings.some(r => r.estimated) ? ' Reihenfolge geschätzt, ESPN hat keinen Endplatz berechnet.' : ''}</p>`).join('');
+  }
+
   // ---------- Übersicht ----------
   function home(ctx) {
     const M = model(ctx), e = ctx.ui.esc, I = M.I;
     if (!I.matchups) return noData(ctx);
+    const dates = MFHFB.ui.countdowns ? MFHFB.ui.countdowns(N().draftDates(ctx)) : '', end = N().endNote(ctx, I.season);
+    // Tag des Drafts: neue Saison, aber noch leere Kader
+    if (N().preDraft(ctx.data)) return `${head(ctx, '🍌', e(I.name || ctx.league.name), `H2H Points · Redraft · ${M.teams.length} Teams ${MFHFB.flow.jump(ctx)}`)}${dates}
+      ${ctx.ui.empty('Die neue Saison beginnt mit dem Draft', 'Kader, Matchups und Tabelle füllen sich, sobald ESPN den Draft als fertig meldet.', '📋')}${MFHFB.flow.html(ctx)}`;
     const cur = I.currentPeriod, my = myTeamId(ctx);
     const week = (I.matchups || []).filter(m => m.p === cur);
     const cards = week.map(m => matchCard(ctx, M, m, my)).join('');
@@ -191,15 +205,15 @@
     const tx = (ctx.data.TRANSACTIONS || []).slice(0, 8);
     const myT = M.tById.get(my);
     const myRow = st.find(r => r.t.id === my);
-    return `${head(ctx, '🍌', e(I.name || ctx.league.name), `H2H Points · Redraft · ${M.teams.length} Teams · ${weekName(M, cur)} (${weekRange(M, cur)}) ${MFHFB.flow.jump(ctx)}`)}
+    return `${head(ctx, '🍌', e(I.name || ctx.league.name), `H2H Points · Redraft · ${M.teams.length} Teams · ${end ? 'Saison beendet' : `${weekName(M, cur)} (${weekRange(M, cur)})`} ${MFHFB.flow.jump(ctx)}`)}${dates}${end}
       ${myT && myRow ? `<div class="pt-mine" style="${N().tcStyle(myT)}"><div><div class="pt-mine-name">${e(myT.name)}</div><div class="muted small">${e(myT.owner || '')}</div></div>
-        <div class="pt-mine-stats"><span><b>${myRow.w}-${myRow.l}${myRow.tie ? '-' + myRow.tie : ''}</b><small>Bilanz</small></span><span><b>${myRow.rank}.</b><small>Platz</small></span><span><b>${f0(myRow.pf)}</b><small>Punkte</small></span><span><b>${myRow.apPct != null ? pctTxt(myRow.apPct) : '—'}</b><small title="Siegquote, wenn du jede Woche gegen alle gespielt hättest">All-Play</small></span></div></div>` : ''}
-      <h2 class="pt-h2">⚔️ ${weekName(M, cur)} live</h2><div class="pt-cards">${cards || ctx.ui.empty('Keine Matchups', '', '⚔️')}</div>
+        <div class="pt-mine-stats"><span><b>${myRow.w}-${myRow.l}${myRow.tie ? '-' + myRow.tie : ''}</b><small>Bilanz</small></span><span><b>${myRow.w + myRow.l + (myRow.tie || 0) ? `${myRow.rank}.` : '—'}</b><small>Platz</small></span><span><b>${f0(myRow.pf)}</b><small>Punkte</small></span><span><b>${myRow.apPct != null ? pctTxt(myRow.apPct) : '—'}</b><small title="Siegquote, wenn du jede Woche gegen alle gespielt hättest">All-Play</small></span></div></div>` : ''}
+      <h2 class="pt-h2">⚔️ ${end ? `Zum Schluss: ${weekName(M, cur)}` : `${weekName(M, cur)}${week.some(m => m.hp || m.ap) ? ' live' : ''}`}</h2><div class="pt-cards">${cards || ctx.ui.empty('Keine Matchups', '', '⚔️')}</div>
       ${rumble(ctx, M)}
       <div class="pt-two">
         <section><h2 class="pt-h2">📈 Tabelle</h2>${standTable(ctx, M, st, true)}</section>
-        <section><h2 class="pt-h2">🔥 Top letzte 7 Tage</h2><div class="table-wrap"><table class="table compact"><thead><tr><th>Spieler</th><th>Team</th><th class="num">FP/Sp.</th><th class="num">Sp.</th></tr></thead><tbody>
-          ${P.map(s => `<tr><td class="strong">${e(s.name)} <span class="muted small">${e(s.team || '')}</span></td><td>${ownerChip(ctx, M, s.name)}</td><td class="num strong">${f1(s.l7)}</td><td class="num">${s.l7g}</td></tr>`).join('')}</tbody></table></div>
+        <section>${P.length ? `<h2 class="pt-h2">🔥 Top letzte 7 Tage</h2><div class="table-wrap"><table class="table compact"><thead><tr><th>Spieler</th><th>Team</th><th class="num">FP/Sp.</th><th class="num">Sp.</th></tr></thead><tbody>
+          ${P.map(s => `<tr><td class="strong">${e(s.name)} <span class="muted small">${e(s.team || '')}</span></td><td>${ownerChip(ctx, M, s.name)}</td><td class="num strong">${f1(s.l7)}</td><td class="num">${s.l7g}</td></tr>`).join('')}</tbody></table></div>` : ''}
           ${tx.length ? `<h2 class="pt-h2">🔁 Letzte Transaktionen</h2>${txList(ctx, M, tx)}` : ''}</section>
       </div>${MFHFB.flow.html(ctx)}`;
   }
@@ -227,7 +241,7 @@
       ${hasCat ? `<td class="num qk-c">${fg(c)}</td>${CC.map(([k]) => `<td class="num qk-c ${isMe ? '' : cmpCls(k, c && c[k])}">${c ? c[k] : '—'}</td>`).join('')}` : ''}</tr>`;
     return `<section class="qk-sec"><div class="qk-head"><h2 class="pt-h2" style="margin:0">👑 Royal Rumble</h2>
         <select class="tr-select" data-rr>${ids.map(id => `<option value="${id}"${id === me ? ' selected' : ''}>${e(M.tById.get(id).name)}</option>`).join('')}</select>
-        <select class="tr-select" data-rrweek>${weeks.slice().reverse().map(w => `<option value="${w}"${w === wk ? ' selected' : ''}>${weekName(M, w)}${w === I.currentPeriod ? ' (läuft)' : ''}</option>`).join('')}</select></div>
+        <select class="tr-select" data-rrweek>${weeks.slice().reverse().map(w => `<option value="${w}"${w === wk ? ' selected' : ''}>${weekName(M, w)}${w === I.currentPeriod && !N().finalOf(ctx.data, I.season) ? ' (läuft)' : ''}</option>`).join('')}</select></div>
       <p class="small muted">${e(M.tById.get(me).name)} gegen jedes Team in ${weekName(M, wk)}: <b>${wins}-${losses}</b>. Kategorien: grün = ${e(M.tById.get(me).name)} hatte mehr (bei TO weniger).</p>
       <div class="table-wrap"><table class="table compact qk-rr"><thead><tr><th>Team</th><th class="num">GP</th><th class="num">FP</th><th class="num">Erg.</th>${hasCat ? `<th class="num">FG%</th>${CC.map(([, l]) => `<th class="num">${l}</th>`).join('')}` : ''}</tr></thead><tbody>
         ${row(me, pts[me], cat[me], true)}${rows.map(r => row(r.id, r.p, r.c, false)).join('')}</tbody></table></div></section>`;
@@ -361,7 +375,7 @@
     if (!M.I.matchups) return noData(ctx);
     const st = standings(M);
     return `${head(ctx, '📈', 'Tabelle', `Hauptrunde ${M.I.regularPeriods || ''} Wochen · Top ${M.I.playoffTeams || '?'} in die Playoffs (Linie) · Seeding nach Bilanz${M.I.median ? ' · jede Woche zusätzlich ein Spiel gegen den Median' : ''}`)}${standTable(ctx, M, st, false)}
-      <p class="explain small">Aus allen entschiedenen Hauptrunden-Wochen. All-Play: jede Woche gegen alle anderen Teams gerechnet – zeigt, wie stark ein Team wirklich gepunktet hat, unabhängig vom Gegner. „Glück“ = echte H2H-Siege minus All-Play-Erwartung.${M.I.median ? ' Median-Spiel: Wer in der Woche mehr Punkte als die Hälfte der Liga holt, bekommt einen zweiten Sieg (W-L enthält beide).' : ''}</p>`;
+      <p class="explain small">Aus allen entschiedenen Hauptrunden-Wochen. All-Play: jede Woche gegen alle anderen Teams gerechnet – zeigt, wie stark ein Team wirklich gepunktet hat, unabhängig vom Gegner. „Glück“ = echte H2H-Siege minus All-Play-Erwartung.${M.I.median ? ' Median-Spiel: Wer in der Woche mehr Punkte als die Hälfte der Liga holt, bekommt einen zweiten Sieg (W-L enthält beide).' : ''}</p>${finals(ctx)}`;
   }
 
   // ---------- Rolling Rankings (Tabellenplatz nach jeder Woche) ----------
@@ -487,7 +501,7 @@
         ${waiver ? `<td class="num" title="Spiele in den restlichen Tagen dieser Woche">${games}</td><td class="num" title="Spiele × Projektion">${f0(games * (s.proj || s.fpg || 0))}</td>` : ''}<td>${role.join(' ') || '<span class="muted">—</span>'}</td><td>${spark(s.log)}</td></tr>`;
     }).join('');
     const srcLabel = st.src === 'wk' ? 'FP Woche' : (SRC.find(x => x[0] === st.src) || SRC[0])[1];
-    return `${head(ctx, waiver ? '🆓' : '🏅', waiver ? 'Waiver & Streaming' : 'Spieler-Rankings', `${list.length} Spieler · Fantasy-Punkte mit eurem Scoring · Stand ${e((ctx.data.POINTS.meta || {}).through || '')}`)}
+    return `${head(ctx, waiver ? '🆓' : '🏅', waiver ? 'Waiver & Streaming' : 'Spieler-Rankings', `${list.length} Spieler · Fantasy-Punkte mit eurem Scoring · ${(ctx.data.POINTS.meta || {}).through ? `Stand ${new Date(`${ctx.data.POINTS.meta.through}T12:00:00Z`).toLocaleDateString('de-DE')}` : 'noch keine Saisonspiele'}`)}
       <div class="controls"><div class="seg" role="group">${(waiver ? SRC.concat([['wk', 'FP Woche', 'Erwartete FP in den restlichen Tagen dieser Woche (Spiele × Projektion) – zum Streamen']]) : SRC).map(([k, l, t]) => `<button type="button" class="seg-btn${st.src === k ? ' active' : ''}" data-src="${k}" title="${t}">${l}</button>`).join('')}</div>
         <input type="search" class="search" placeholder="Spieler oder NBA-Team …" value="${e(st.q)}" data-q>
         <button type="button" class="seg-btn${st.free ? ' on' : ''}" data-free>${st.free ? '☑' : '☐'} nur freie</button></div>
@@ -564,8 +578,8 @@
     };
   }
 
-  MFHFB.pages.register({ id: 'ptshome', section: 'home', label: 'Übersicht', icon: '🏠', applies: A, data: DATA, render: home,
-    mount(root, ctx) { mountCommon(root, ctx); MFHFB.flow.mount(root, ctx); } }); // 🔧 Unter der Haube (sports/nba/flow.js)
+  MFHFB.pages.register({ id: 'ptshome', section: 'home', label: 'Übersicht', icon: '🏠', applies: A, data: DATA.concat(['?next-season']), render: home,
+    mount(root, ctx) { mountCommon(root, ctx); if (MFHFB.ui.mountCountdowns) MFHFB.ui.mountCountdowns(root); MFHFB.flow.mount(root, ctx); } }); // 🔧 Unter der Haube (sports/nba/flow.js)
   MFHFB.pages.register({ id: 'ptsstand', section: 'standings', label: 'Tabelle', icon: '📈', applies: A, data: DATA, render: standPage });
   MFHFB.pages.register({ id: 'ptsrolling', section: 'standings', label: 'Rolling Rankings', icon: '📊', applies: A, data: DATA, render: rollingPage, mount: rollingMount });
   MFHFB.pages.register({ id: 'ptsmatch', section: 'matchups', label: 'Matchups', icon: '⚔️', applies: A, data: DATA, render: matchups,

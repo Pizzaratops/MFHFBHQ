@@ -4,14 +4,14 @@
 //
 //  9-Kategorien-Spinnennetz für die 12 TTHQ-Fantasy-Teams. Basis:
 //  aktueller Kader (ROSTERS_LIVE) × Live Projections (Projection +
-//  bisherige Saison, Fallback Vorjahr 2025/26) -- siehe Sync-Script.
+//  bisherige Saison, Fallback Vorjahr) -- siehe Sync-Script.
 //  FANTASY_POWER_SCORE.teams[i].values = Kader-Summe (PTS/REB/AST/
 //  STL/BLK/3PM/TO) bzw. spielegewichteter Durchschnitt (FG%/FT%).
 //  .rank = Liga-Rang (1-12) je Kategorie. Frontend berechnet daraus
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-24T05:01:33.554Z",
+  "generatedAt": "2026-12-24T05:43:41.200Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 33 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {

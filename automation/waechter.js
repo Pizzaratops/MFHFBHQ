@@ -31,6 +31,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const NBA_SEASON = require('../sports/nba/season.js');
 
 const HUB = process.env.WAECHTER_HUB || path.join(__dirname, '..');
 const REPO = process.env.GITHUB_REPOSITORY || 'Pizzaratops/MFHFBHQ';
@@ -66,7 +67,7 @@ const JOBS = {
   'bbc-sync': { name: 'Banana Boat Crew Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['bbc'], via: 'nba-sync', part: 'bbc / sync', what: 'Kader, Matchups, Transaktionen und Fantasy-Punkte' },
   'usm-sync': { name: 'US-Manager Sync', every: 'täglich 12:35 Uhr und sonntags 22:20 Uhr', plan: [{ bh: [12], min: 35 }, { bd: [7], bh: [22], min: 20 }], due: [...EVERY_DAY.map(d => [d, 12]), [0, 22]], late: 1.6, alarm: 26, leagues: ['usm'], nur: 'usm', what: 'Kader, Rangliste, Gehälter, Spielplan und Rollen', todo: 'usm' },
   'tthq-hashtag': { name: 'Hashtag-Rangliste', every: 'montags', plan: [{ bd: [1], bh: [11] }], late: 7 * 24 + 12, alarm: 10 * 24, leagues: ['tthq'], what: 'Dynasty-Rangliste von Hashtag Basketball' },
-  'nba-rosters': { name: 'NBA-Kader', every: '12 Uhr', plan: [{ bh: [12] }], late: 28, alarm: 5 * 24, leagues: ['tthq'], what: 'NBA-Teams der Spieler in den Dynasty Rankings' },
+  'nba-rosters': { name: 'NBA-Kader', every: '12 Uhr', plan: [{ bh: [12] }], late: 28, alarm: 5 * 24, leagues: ['tthq', 'funkytown'], what: 'NBA-Teams der Spieler, Rookies und Sophomores' },
   'nba-openrapm': { name: 'OpenRAPM', every: '14 und 20 Uhr', plan: [{ bh: [14, 20] }], late: 28, alarm: 5 * 24, leagues: ['tthq'], what: 'Impact-Werte in den Dynasty Rankings' },
   'nba-prospect-board': { name: 'NBA Prospect Board', every: 'dienstags', plan: [{ bd: [2], bh: [10] }], late: 8 * 24, alarm: 11 * 24, leagues: ['tthq'], what: 'Konsens-Board und Statistiken internationaler Talente' },
 };
@@ -231,6 +232,11 @@ function dataChecks(cal) {
       check(k('snapshot'), SN && Object.keys(SN).length > 0, `Woche ${w}`, { job: L.live, leagues, grace: 12, title: `${L.name}: Projektion für Woche ${w} nicht gesichert`, text: `Bis zum Kickoff (${fmt(cal.weeks[w].first)}) muss der Vorab-Stand gespeichert sein, sonst fehlt „Projektion gegen Ergebnis“ für Woche ${w}.` });
     });
   }
+  // Ab August muss die neue Saison da sein (sports/nfl/scripts/roll-season.js stellt um, sobald die Liga verlängert ist)
+  for (const [lg, file, name, app] of [['bwp', 'espn-sync', 'ESPN_SEASON', 'ESPN'], ['dope', 'league-config', 'LEAGUE_SEASON', 'Sleeper']]) safe(`${lg}-saison`, () => {
+    const shown = load(`leagues/${lg}/js/${file}.js`, name), year = NOW.getUTCFullYear(), ok = shown >= year || NOW.getUTCMonth() < 7;
+    check(`${lg}-saison`, ok, `Saison ${shown}`, renew(LEAGUES[lg].name, year, app, [lg], 7 * 24));
+  });
   for (const [lg, L] of Object.entries(LEAGUES)) safe(`${lg}-aufstellung`, () => {
     const key = `${lg}-aufstellung`, w = cal.week, A = load(`leagues/${lg}/data/lineup-check.js`, 'LINEUP_CHECK') || {};
     if (!w || !inSeason) { facts[key] = { ok: true, text: 'Pause bis zum Saisonstart' }; return; }
@@ -300,6 +306,9 @@ function usmSeason() {
   try { return on && load('leagues/usm/data/usm-base.js', 'USM_BASE').date >= `${NOW.getUTCFullYear() - (m < 8 ? 1 : 0)}-08-01`; } catch (e) { return on; }
 }
 
+// Meldung, wenn eine Liga noch nicht für die neue Saison verlängert ist: Das kann nur ihr LM
+const renew = (name, season, app, leagues, grace) => ({ job: null, leagues, grace, title: `${name}: Liga ist noch nicht für ${season} verlängert`, text: `Bei ${app} gibt es die Liga für ${season} noch nicht, der Hub zeigt deshalb weiter die alte Saison. Sobald sie verlängert ist, stellt er sich innerhalb einer Stunde von selbst um.`, todo: 'verlaengern' });
+
 // Basketball: erst die NBA-Daten für alle, dann die einzelnen Ligen
 function nbaChecks(check, safe) {
   const data = lg => (f, n) => load(`leagues/${lg}/data/${f}.js`, n), NB = (f, n) => load(`sports/nba/data/${f}.js`, n), CAT9 = ['tthq', 'funkytown'], NBA = [...CAT9, 'bbc', 'usm'];
@@ -312,7 +321,7 @@ function nbaChecks(check, safe) {
   safe('nba-kader', () => {
     // Irgendein Spieler hat fast jeden Tag Geburtstag oder wechselt. Steht die Datei länger, speichert der Lauf nicht (so passiert vom 29.10. bis 23.12.2026)
     const R = NB('nba-rosters', 'NBA_ROSTERS') || {}, n = sum(R.teams);
-    check('nba-kader', n >= 350 && old(R.updated) < 6, `${n} Spieler, Stand ${de(R.updated)}`, { job: 'nba-rosters', leagues: ['tthq'], grace: 72, title: 'NBA-Kader veraltet', text: `${n} Spieler, Stand ${day(new Date(R.updated))}. Betroffen sind die NBA-Teams in den Dynasty Rankings.` });
+    check('nba-kader', n >= 350 && old(R.updated) < 6, `${n} Spieler, Stand ${de(R.updated)}`, { job: 'nba-rosters', leagues: CAT9, grace: 72, title: 'NBA-Kader veraltet', text: `${n} Spieler, Stand ${day(new Date(R.updated))}. Betroffen sind die NBA-Teams in den Dynasty Rankings und im Waiver.` });
   });
   safe('nba-boxscores', () => { // Tageswerte und die ausführlichen Box Scores entstehen in zwei Schritten, der ältere Stand zählt
     last = top((NB('livescores-daily', 'LIVESCORES_DAILY') || {}).nba);
@@ -355,11 +364,11 @@ function nbaChecks(check, safe) {
   });
 
   // ----- Taco Tuesday und Funkytown (neun Kategorien, gleiche Skripte) -----
-  for (const [lg, teams, min] of [['tthq', 12, 200], ['funkytown', 10, 120]]) {
+  for (const [lg, teams, min] of [['tthq', 12, 200], ['funkytown', 8, 110]]) { // Funkytown schwankt zwischen 10 und 12 Teams
     const D = data(lg), name = NAMES[lg], job = `${lg}-sync`, leagues = [lg];
     safe(`${lg}-kader`, () => {
       // Antwortet ESPN nicht, bleibt der Lauf trotzdem grün: Dann verrät nur der Zeitstempel, dass die Kader stehen
-      const R = D('rosters-live', 'ROSTERS_LIVE') || {}, n = Object.keys(R).length, players = sum(R), when = (head(`leagues/${lg}/data/rosters-live.js`).match(/Zuletzt synchronisiert: (\S+)/) || [])[1], full = n === teams && (!on || players >= min);
+      const R = D('rosters-live', 'ROSTERS_LIVE') || {}, n = Object.keys(R).length, players = sum(R), when = (head(`leagues/${lg}/data/rosters-live.js`).match(/Zuletzt synchronisiert: (\S+)/) || [])[1], full = n >= teams && (!on || players >= min);
       check(`${lg}-kader`, full && old(when) < 0.5, `${players} Spieler, ${n} Teams`, { job, leagues, grace: full ? 12 : 24, at: when, title: `${name}: Kader ${full ? 'veraltet' : 'unvollständig'}`, text: full ? `Der letzte Abruf bei ESPN hat am ${fmt(when)} geklappt.` : `Nur ${players} Spieler in ${n} von ${teams} Teams.` });
     });
     safe(`${lg}-ergebnisse`, () => {
@@ -385,8 +394,8 @@ function nbaChecks(check, safe) {
   // ----- Banana Boat Crew (Points) -----
   const BB = data('bbc'), bbc = { job: 'bbc-sync', leagues: ['bbc'] };
   safe('bbc-kader', () => {
-    const R = BB('rosters-live', 'ROSTERS_LIVE') || {}, I = BB('league-info', 'LEAGUE_INFO') || {}, n = Object.keys(R).length, players = sum(R), full = n >= 10 && (!on || players >= 90);
-    check('bbc-kader', full && old(I.syncedAt) < 0.5, `${players} Spieler, ${n} Teams`, { ...bbc, grace: full ? 12 : 24, at: I.syncedAt, title: `Banana Boat Crew: Kader ${full ? 'veraltet' : 'unvollständig'}`, text: full ? `Der letzte Abruf bei ESPN hat am ${fmt(I.syncedAt)} geklappt.` : `Nur ${players} Spieler in ${n} von 10 Teams.` });
+    const R = BB('rosters-live', 'ROSTERS_LIVE') || {}, I = BB('league-info', 'LEAGUE_INFO') || {}, n = Object.keys(R).length, players = sum(R), full = n >= 8 && (!on || players >= n * 9);
+    check('bbc-kader', full && old(I.syncedAt) < 0.5, `${players} Spieler, ${n} Teams`, { ...bbc, grace: full ? 12 : 24, at: I.syncedAt, title: `Banana Boat Crew: Kader ${full ? 'veraltet' : 'unvollständig'}`, text: full ? `Der letzte Abruf bei ESPN hat am ${fmt(I.syncedAt)} geklappt.` : `Nur ${players} Spieler in ${n} Teams.` });
   });
   safe('bbc-ergebnisse', () => {
     const I = BB('league-info', 'LEAGUE_INFO') || {}, W = BB('week-stats', 'WEEK_STATS') || {}, M = I.matchups || [], want = Math.max(0, (I.currentPeriod || 1) - 1);
@@ -397,6 +406,24 @@ function nbaChecks(check, safe) {
   safe('bbc-punkte', () => {
     const M = (BB('points', 'POINTS') || {}).meta || {};
     check('bbc-punkte', !on || (M.players >= 350 && (!last || at(last) - at(M.through) < 1.5 * DAY)), on ? `${M.players} Spieler, Spiele bis ${de(at(M.through))}` : 'Pause bis zum Saisonstart', { ...bbc, grace: 36, title: 'Banana Boat Crew: Fantasy-Punkte hängen', text: `Box Scores gibt es bis ${last ? de(at(last)) : '–'}, die Fantasy-Punkte enden am ${M.through ? day(at(M.through)) : '–'}. Betroffen sind Rankings, Waiver, Planer und Trade Analyzer.` });
+  });
+
+  // ----- Saisonwechsel: Endstand gesichert, Liga für die neue Saison verlängert? (sports/nba/scripts/roll-season.js) -----
+  const Y = NBA_SEASON.of(NOW), md = NOW.toISOString().slice(5, 10), sname = NBA_SEASON.name(Y);
+  for (const lg of [...CAT9, 'bbc']) safe(`${lg}-saison`, () => {
+    const D = data(lg), shown = (D('rosters-live', 'TEAM_RECORDS_LIVE') || {}).season, key = `${lg}-saison`, now = shown ? `Saison ${NBA_SEASON.name(shown - 1)}` : 'Saison unbekannt';
+    if (md >= '04-14' && md < '08-01') { // Finale ist Ende März
+      const end = (D('season-history', 'SEASON_HISTORY') || []).find(x => x.key === NBA_SEASON.tag(Y));
+      check(key, end, end ? `Endstand ${sname} gesichert` : now, { job: `${lg}-sync`, leagues: [lg], grace: 14 * 24, title: `${NAMES[lg]}: Endstand ${sname} fehlt`, text: 'ESPN hat nach dem Finale noch keine Endplätze gemeldet. Spätestens beim Umstellen auf die neue Saison wird er nach der Setzliste geschätzt.' });
+      return;
+    }
+    const next = lg === 'bbc' && md < '10-25' ? D('next-season', 'NEXT_SEASON') : null; // hier wird erst zum Draft umgestellt
+    const ok = md < '08-01' || shown >= NBA_SEASON.espn(Y) || !!next;
+    check(key, ok || md < '09-15', next ? `${now}, Draft ${next.date ? de(next.date) : 'noch ohne Termin'}` : ok ? now : `${now}, wartet auf ESPN`, renew(NAMES[lg], sname, 'ESPN', [lg], 5 * 24));
+  });
+  safe('nba-vorsaison', () => { // Mitte April entsteht die Statistik der ganzen Saison (build-last-season-stats.js)
+    const y = NBA_SEASON.finished(NOW)[0], f = `last-season-stats-${NBA_SEASON.tag(y)}.js`;
+    check('nba-vorsaison', fs.existsSync(path.join(HUB, 'sports/nba/data', f)), `Statistik ${NBA_SEASON.name(y)}`, { job: 'nba-sync', leagues: CAT9, grace: 72, title: `Statistik der Saison ${NBA_SEASON.name(y)} fehlt`, text: 'Sie entsteht Mitte April aus allen Box Scores (Schritt „Saison-Statistik“ im NBA Sync). Betroffen sind Cat Web, Matchup-Planer und die Rookie-Erkennung.' });
   });
 
   // ----- US-Manager (basketball.de rechnet täglich um 12 Uhr ab, sonntags um 22 Uhr kommen die neuen Gehälter) -----
@@ -481,6 +508,7 @@ const TODO = {
     'Bei https://console.cron-job.org den Job für den NBA Sync öffnen und im Header „Authorization“ den alten Token ersetzen.',
     'Dort „Testlauf“ starten. Kommt HTTP 204 zurück, läuft der Takt wieder. Den Token bitte nirgends sonst eintragen, auch nicht hier.',
   ],
+  verlaengern: ['Die Liga in der App öffnen. Dem LM bzw. Commish bieten ESPN („Reactivate League“) und Sleeper („Renew League“) dort an, sie für die neue Saison zu verlängern.', 'Fertig. Der Hub merkt es von selbst und stellt sich um.', 'Geht die Liga nicht weiter? Dann kurz in einen Claude-Chat im Projekt MFHFBHQ schreiben, damit diese Prüfung rausfällt.'],
   eintraege: ['Den Lauf „Eintragen (Foodball + DOPE)“ auf ' + `https://github.com/${REPO}/actions/workflows/eintragen.yml` + ' ansehen, dort steht der Grund.', 'Eilt es nicht: Der Wächter versucht es einmal am Tag weiter.'],
   usm: ['Den Link oben öffnen und im Lauf auf den roten Schritt schauen (ohne Link: ' + `https://github.com/${REPO}/actions/workflows/usm-sync.yml` + ').', `Steht dort „Falsche Logindaten“: Passwort bei basketball.de prüfen und auf https://github.com/${REPO}/settings/secrets/actions die Secrets \`USM_USER\` und \`USM_PASS\` erneuern.`, 'Sonst hat basketball.de meist die Seite umgebaut. Dann diesen Text in einen Claude-Chat im Projekt MFHFBHQ kopieren.'],
   report: ['Hat jemand sein Team dort noch? Wenn nicht, kann die Liga aus `leagues/bwp/js/status-report-config.js` raus.', 'Bei Ligen von TeamBeermode sind oft seine Cookies abgelaufen: Secrets `ESPN_S2_FELIX` und `SWID_FELIX` erneuern.'],

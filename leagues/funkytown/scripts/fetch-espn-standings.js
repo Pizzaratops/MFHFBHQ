@@ -221,11 +221,12 @@ function loadExistingHistory() {
 function writeHistory(fetched) {
   const byYear = new Map(loadExistingHistory().map(s => [s.espnSeason, s]));
   fetched.forEach(s => byYear.set(s.espnSeason, {
+    ...(byYear.get(s.espnSeason) || {}),
     key: `${s.espnSeason - 1}-${String(s.espnSeason).slice(-2)}`,
     espnSeason: s.espnSeason,
     label: s.label,
     standings: s.standings,
-    rosters: {},
+    rosters: (byYear.get(s.espnSeason) || {}).rosters || {}, // Kader sichert roll-season.js nach dem Finale
   }));
   const list = [...byYear.values()].sort((a, b) => b.espnSeason - a.espnSeason);
   const out = `// ============================================================

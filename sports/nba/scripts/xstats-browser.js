@@ -14,9 +14,12 @@
 //  Weiter mit: node sports/nba/scripts/import-xstats.js <datei.txt> --through=YYYY-MM-DD
 //
 //  Aufruf im Browser:  await window.__xstats('2026-27', '10/20/2026', '10/26/2026')
-//  (Saison, Saisonstart, letzter Spieltag; Datumsformat MM/DD/YYYY)
+//  (Saison, Saisonstart, letzter Spieltag; Datumsformat MM/DD/YYYY). Passt die Saison nicht
+//  zum Kalender, nimmt das Skript die laufende: Der wöchentliche Auftrag nennt feste Werte.
 // ============================================================
 window.__xstats = async (S, df, dt) => {
+  const now = new Date(), y = now.getFullYear() - (now.getMonth() >= 7 ? 0 : 1), cur = `${y}-${String((y + 1) % 100).padStart(2, '0')}`;
+  if (S !== cur) { S = cur; df = `10/01/${y}`; } // ab August zählt die neue Saison, vor dem ersten Spieltag gibt es keine Zahlen
   const H = { headers: { Accept: 'application/json', 'x-nba-stats-origin': 'stats', 'x-nba-stats-token': 'true' }, credentials: 'omit' };
   const P = `College=&Conference=&Country=&DateFrom=${df}&DateTo=${dt}&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=00&Location=&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=Totals&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=${S}&SeasonSegment=&SeasonType=Regular%20Season&ShotClockRange=&StarterBench=&TeamID=0&TwoWay=0&VsConference=&VsDivision=&Weight=`;
   const sleep = ms => new Promise(r => setTimeout(r, ms));

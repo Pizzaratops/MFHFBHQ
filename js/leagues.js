@@ -89,14 +89,14 @@ const LEAGUES = [
     mode: NBA_CUTOVER ? 'native' : 'legacy',
     nativePreview: !NBA_CUTOVER, // bis zum Cutover: neue Version zum Testen (Button „✨ Neue Version“)
     dataBase: NBA_CUTOVER ? 'leagues/tthq/data/' : 'https://pizzaratops.github.io/Taco-Tuesday-HQ/data/',
-    files: { teams: 'teams-rosters', 'live-draft': './leagues/tthq/data/live-draft-2026', 'live-draft-espn': './leagues/tthq/data/live-draft-espn', 'nba-draft': './sports/nba/data/nba-draft-2026', 'preseason-score': './sports/nba/data/preseason-score' },
+    files: { teams: 'teams-rosters', 'preseason-score': './sports/nba/data/preseason-score' },
     keepers: true,
-    // Live-Draft-Seite (#/tthq/livedraft): Jahr des laufenden Drafts. Nach dem
-    // Draft entfernen oder auf das nächste Jahr setzen.
-    liveDraft: 2026,
-    // ESPN-Team-ID → interne Team-ID (TEAMS in teams-rosters.js); 12 + 13 = Taxi Squads
-    espn: { season: 2027, toTeam: { 1: 1, 2: 2, 4: 3, 7: 4, 5: 5, 11: 6, 8: 7, 10: 8, 6: 9, 14: 10, 3: 11, 9: 12 } },
-    // Saison-Archiv (data/season-XXXX-YY.js: Endstand + Kader) — Liga-Historie
+    liveDraft: true, // Live-Draft-Seite (#/tthq/livedraft), das Jahr kommt aus ESPN
+    // ESPN-Team-ID → interne Team-ID (TEAMS in teams-rosters.js); 12 + 13 = Taxi Squads.
+    // Rückfall, sonst TEAMS_LIVE. Die Saison steht in leagues/<liga>/js/espn-sync.js (roll-season.js).
+    espn: { toTeam: { 1: 1, 2: 2, 4: 3, 7: 4, 5: 5, 11: 6, 8: 7, 10: 8, 6: 9, 14: 10, 3: 11, 9: 12 } },
+    // Saison-Archiv bis 2025/26 (data/season-XXXX-YY.js: Endstand + Kader). Ab 2026/27 kommt
+    // jede Saison nach dem Finale von selbst dazu (season-history.js, roll-season.js).
     seasonArchive: ['2021-22', '2022-23', '2023-24', '2024-25', '2025-26'],
     seasonMatchups: true,      // data/season-matchups.js (tthq-sync, seit 16.10.2026) → Seite „Tabellenverlauf“
     // Endplatzierungen (nach Playoffs) je Saison wie oben, pro HEUTIGER Team-ID —
@@ -144,7 +144,7 @@ const LEAGUES = [
     mode: 'native',
     dataBase: 'leagues/funkytown/data/',
     files: { teams: 'teams-rosters', 'draft-results-active': 'draft-results-active', 'preseason-score': './sports/nba/data/preseason-score' },
-    countdowns: [{ label: '📋 Draft Day', iso: '2026-10-11T20:30:00+02:00' }],
+    // Countdown zum Draft: Termin aus ESPN (LEAGUE_DRAFT_INFO).
     // Auction Draft (#/funkytown/auction): Budget + Kaderplätze als Vorgabe;
     // ESPN-Werte aus LEAGUE_DRAFT_INFO (rosters-live.js) haben Vorrang,
     // jeder kann sie auf der Seite für sich überschreiben.
@@ -152,10 +152,10 @@ const LEAGUES = [
     auctionDraft: {
       budget: 200, rosterSize: 14, basic: true,
       // ESPN live: Workflow funkytown-live-auction.yml bzw. Bookmarklet (tools/nba-auction.js)
-      espnLive: { file: './leagues/funkytown/data/live-auction', leagueId: 15679, season: 2027, teamMap: { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 6, 9: 7, 10: 8, 11: 9, 13: 10, 14: 11, 15: 12 } },
+      espnLive: { file: './leagues/funkytown/data/live-auction', leagueId: 15679 },
     },
-    // ESPN-Team-ID → interne Team-ID (Stand 17.08.2026)
-    espn: { season: 2027, toTeam: { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 6, 9: 7, 10: 8, 11: 9, 13: 10, 14: 11, 15: 12 } },
+    // ESPN-Team-ID → interne Team-ID (Rückfall, sonst TEAMS_LIVE; Saison: js/espn-sync.js, roll-season.js)
+    espn: { toTeam: { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 6, 9: 7, 10: 8, 11: 9, 13: 10, 14: 11, 15: 12 } },
     nbaDues: true,             // data/league-dues.js (LEAGUE_DUES_PAID) → Seite „Liga-Beiträge“
     seasonMatchups: true,      // data/season-matchups.js (Wochenergebnisse) → Seite „Tabellenverlauf“
     legacyStoragePrefix: 'cof',
@@ -182,7 +182,7 @@ const LEAGUES = [
     dataBase: 'leagues/bbc/data/',
     files: { 'draft-results-active': 'draft-results' },
     myTeam: 2,
-    espn: { season: 2027 },
+    espn: {}, // Saison: js/espn-sync.js, stellt roll-season.js zum Draft um
     pages: ['ptshome', 'schedule', 'ptsstand', 'ptsrolling', 'ptsmatch', 'ptsplanner', 'ptsteams', 'ptswaiver', 'ptstx', 'ptstrade', 'draftresults', 'ptsplayers', 'insights', 'nbateams'],
   },
   {

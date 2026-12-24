@@ -362,7 +362,8 @@ Spieler ohne x-Werte und Dateien einer anderen Saison: alte k. Live-Zeilen mit x
 ## Wöchentliches Quellen-Update (montags, seit 21.10.2026)
 
 1. **Hashtag:** `hashtagbasketball.com/import-v4/fantasy-basketball-projections` (Login im Claude-Browser),
-   Anzeige „All“ (Wert 900), „2026-27 Rest of Season Projections“. Tabelle `ContentPlaceHolder1_GridView1`.
+   Anzeige „All“ (Wert 900), „Rest of Season Projections“ der laufenden Saison (vor dem Start die der kommenden;
+   die 2026-27 im Auftrag ist nur das Beispiel vom Anfang). Tabelle `ContentPlaceHolder1_GridView1`.
 2. **BBM:** `basketballmonster.com/projections.aspx` (Login im Claude-Browser), Projection Source
    **Combined**, Player Filter **All Players**, Per Game Stats. Tabelle `table.modern-stats-table`,
    Spalten Name/Team/Pos/g/m/g/p/g/3/g/r/g/a/g/s/g/b/g/fg%/fga/g/ft%/fta/g/to/g; Zeilen mit 0 Min weglassen.
@@ -372,6 +373,7 @@ Spieler ohne x-Werte und Dateien einer anderen Saison: alte k. Live-Zeilen mit x
 4. Gewaivte Spieler ohne neues Team in `consensus-exclude.txt` eintragen (und in `tools/usm.js` STATUS).
 5. **xStats:** im Claude-Browser `www.nba.com` öffnen (stats.nba.com blockt Cloud-IPs), Inhalt von
    `scripts/xstats-browser.js` ausführen, dann `await window.__xstats('2026-27', '10/20/2026', '<letzter Spieltag MM/DD/YYYY>')`.
+   Saison und Start korrigiert das Skript selbst, wenn sie nicht mehr zum Kalender passen.
    `window.__xs.text` in eine Datei schreiben und
    `node sports/nba/scripts/import-xstats.js xs.txt --through=YYYY-MM-DD`, danach
    `node scripts/build-live-projections.js --league=nba` (in `sports/nba`).

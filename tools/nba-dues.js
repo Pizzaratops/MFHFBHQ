@@ -7,6 +7,7 @@
 //  (DUES_SEASONS, CURRENT_DUES_SEASON, DUES_AMOUNT, LEAGUE_DUES_PAID).
 //  Eingetragen wird nur, wer bezahlt hat; alles andere wird abgeleitet:
 //  Saison ≤ aktuelle ohne Eintrag = „muss zahlen“, spätere = „offen“.
+//  Die neue Saison kommt mit dem Saisonwechsel bei ESPN von selbst dazu.
 // ============================================================
 
 (function () {
@@ -22,6 +23,9 @@
   function render(ctx) {
     const { data, ui } = ctx, e = ui.esc, nba = N();
     nba.init(data);
+    const live = nba.espnLeague(ctx).season, now = live ? MFHFB.nbaSeason.name(live - 1) : data.CURRENT_DUES_SEASON;
+    if (now > (data.CURRENT_DUES_SEASON || '')) data.CURRENT_DUES_SEASON = now;
+    if (now && !(data.DUES_SEASONS || []).includes(now)) data.DUES_SEASONS = [now].concat(data.DUES_SEASONS || []);
     const S = data.DUES_SEASONS || [];
     if (!S.length) return ui.empty('Keine Beitragsdaten', 'data/league-dues.js fehlt oder ist leer.', '💰');
     const teams = nba.leagueTeams(data);
@@ -42,6 +46,6 @@
 
   MFHFB.pages.register({
     id: 'nbadues', section: 'league', label: 'Liga-Beiträge', icon: '💰', applies: { sport: ['nba'] }, when: l => !!l.nbaDues,
-    data: ['teams', 'league-dues'], title: () => 'Liga-Beiträge', render,
+    data: ['teams', '?rosters-live', 'league-dues'], title: () => 'Liga-Beiträge', render,
   });
 })();

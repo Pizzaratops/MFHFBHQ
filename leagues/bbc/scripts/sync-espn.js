@@ -23,8 +23,8 @@ const path = require('path');
 const https = require('https');
 const vm = require('vm');
 
-const LEAGUE_ID = 1761634032;
-const SEASON = 2027;
+// Liga-ID und Saison: js/espn-sync.js (die Saison stellt sports/nba/scripts/roll-season.js zum Draft um)
+const { LEAGUE_ID, SEASON } = new Function(`${fs.readFileSync(path.join(__dirname, '..', 'js', 'espn-sync.js'), 'utf8')}\n;return { LEAGUE_ID: ESPN_LEAGUE_ID, SEASON: ESPN_SEASON };`)();
 const DATA = path.join(__dirname, '..', 'data');
 const BASE = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${SEASON}`;
 const LEAGUE = `${BASE}/segments/0/leagues/${LEAGUE_ID}`;
@@ -127,8 +127,7 @@ async function main() {
   });
   const dd = L.draftDetail || {}, ds = S.draftSettings || {};
   const slots = (S.rosterSettings && S.rosterSettings.lineupSlotCounts) || {};
-  const LEAGUE_DRAFT_INFO = { drafted: dd.drafted === true, inProgress: dd.inProgress === true, type: ds.type || null, budget: ds.auctionBudget || null,
-    date: ds.date ? new Date(ds.date).toISOString() : null, rosterSize: Object.entries(slots).reduce((s, [id, n]) => s + (id === '13' ? 0 : Number(n) || 0), 0) || null };
+  const LEAGUE_DRAFT_INFO = require('../../../sports/nba/scripts/lib/draft-info')(L, { season: SEASON });
   if (LEAGUE_DRAFT_INFO.drafted && total < 50) throw new Error(`Nur ${total} Spieler auf den Kadern – Teilantwort? Breche ab.`);
 
   // ---------- Scoring + Aufstellung ----------
@@ -140,6 +139,7 @@ async function main() {
 
   // ---------- NBA-Spielplan (Spieltag = ESPN scoringPeriod) ----------
   let NBA_PRO_SCHEDULE = loadConst('nba-schedule.js', 'NBA_PRO_SCHEDULE');
+  if (NBA_PRO_SCHEDULE && NBA_PRO_SCHEDULE.season !== SEASON) NBA_PRO_SCHEDULE = null; // Spielplan der Vorsaison zählt nicht
   try {
     let P = await get(`${BASE}?view=proTeamSchedules_wl`);
     if (!(P.settings && P.settings.proTeams)) P = await get(`${BASE}?view=proTeamSchedules_${SEASON}`);
@@ -241,8 +241,8 @@ async function main() {
     DRAFT_RESULTS.unresolvedCount = DRAFT_RESULTS.picks.filter(p => p.nameSource === 'unresolved').length;
   }
 
-  // ---------- Transaktionen (inkrementell, letzte 3 Spieltage; beim ersten Lauf alle) ----------
-  const old = loadConst('transactions.js', 'TRANSACTIONS') || [];
+  // ---------- Transaktionen dieser Saison (inkrementell, letzte 3 Spieltage; beim ersten Lauf alle) ----------
+  const old = (loadConst('transactions.js', 'TRANSACTIONS') || []).filter(t => t.date >= `${SEASON - 1}-08-01`);
   const seen = new Set(old.map(t => t.id));
   const latest = LEAGUE_INFO.latestSp || 1;
   const fromSp = old.length ? Math.max(1, latest - 2) : 1;

@@ -2,7 +2,9 @@ name: NBA-Kader (ESPN)
 
 # Täglich die aktuellen Kader aller 30 NBA-Teams nach
 # sports/nba/data/nba-rosters.js (Referenz für Team-/Fehlt-Abgleich der
-# Dynasty-Listen). Keine Secrets.
+# Dynasty-Listen), dazu der NBA-Draft (nba-draft.js) und wer Rookie bzw.
+# Sophomore ist (experience.js). Einmal im Jahr, ab Mai, auch die Vorsaison-Werte
+# für den Preseason Score (preseason-baseline-<Saison>.json). Keine Secrets.
 
 on:
   schedule:
@@ -31,12 +33,47 @@ jobs:
           node-version: 20
       - name: Kader holen
         run: node sports/nba/scripts/sync-nba-rosters.js
+      # Seit 23.12.2026: Ende Juni die Picks des NBA-Drafts, danach wer Rookie und wer Sophomore ist
+      - name: NBA-Draft (ab Ende Juni)
+        id: draft
+        continue-on-error: true
+        run: node sports/nba/scripts/sync-nba-draft.js
+      - name: Rookies und Sophomores
+        id: exp
+        continue-on-error: true
+        run: node sports/nba/scripts/build-experience.js
+      # Seit 24.12.2026 automatisch (vorher von Hand): Vorsaison-Werte, mit denen der Preseason Score
+      # ab Ende September vergleicht. Fehlt die Datei der zuletzt beendeten Saison, wird sie gebaut.
+      - name: Fehlt die Basis für den nächsten Preseason Score?
+        id: basis
+        run: |
+          read -r TAG END < <(node -p "const S=require('./sports/nba/season.js'),y=S.finished()[0];S.tag(y)+' '+S.espn(y)")
+          echo "Zuletzt beendet: $TAG"
+          if [ -f "sports/nba/data/preseason-baseline-$TAG.json" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; echo "end=$END" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.basis.outputs.run == 'true'
+        with:
+          python-version: '3.12'
+      - name: Basis für den Preseason Score bauen
+        id: baseline
+        if: steps.basis.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          python -m pip install --quiet pandas pyarrow
+          python sports/nba/scripts/build-baseline.py ${{ steps.basis.outputs.end }}
       - name: Commit & Push falls geändert
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          if git diff --quiet -I 'updated|Stand 20' -- sports/nba/data/nba-rosters.js && git ls-files --error-unmatch sports/nba/data/nba-rosters.js >/dev/null 2>&1; then git checkout -- sports/nba/data/nba-rosters.js; echo "Keine Änderung."; exit 0; fi
-          git add sports/nba/data/nba-rosters.js
+          # nur ein neuer Zeitstempel ist keine Änderung
+          if git diff --quiet -I 'updated|Stand 20' -- sports/nba/data/nba-rosters.js; then git checkout -- sports/nba/data/nba-rosters.js; fi
+          git add sports/nba/data/nba-rosters.js sports/nba/data/nba-draft.js sports/nba/data/experience.js
+          git add sports/nba/data/preseason-baseline-*.json
+          if git diff --cached --quiet; then echo "Keine Änderung."; exit 0; fi
           git commit -m "chore: NBA-Kader (ESPN)"
           for i in 1 2 3 4 5 6 7 8; do git push && exit 0; sleep $((i*5)); git fetch origin "${GITHUB_REF_NAME}"; git rebase -X theirs "origin/${GITHUB_REF_NAME}" || git rebase --abort; done
           exit 1
+
+      - name: Fehlgeschlagene Schritte melden
+        if: steps.draft.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.baseline.outcome == 'failure'
+        run: exit 1

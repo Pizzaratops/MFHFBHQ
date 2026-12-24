@@ -89,7 +89,7 @@ ${sorted.map(s => '  ' + JSON.stringify(s)).join(',\n')}
 function writeState(st) {
   // eine Zeile je Liste, damit Änderungen im Repo lesbar bleiben
   const lists = Object.entries(st.lists).map(([id, l]) => `  ${JSON.stringify(id)}: ${JSON.stringify(l)}`).join(',\n');
-  fs.writeFileSync(FILE.state, `{\n"about": ${JSON.stringify(st.about)},\n"mix": ${JSON.stringify(st.mix)},\n"fixed": ${JSON.stringify(st.fixed)},\n"lists": {\n${lists}\n}\n}\n`, 'utf8');
+  fs.writeFileSync(FILE.state, `{\n"about": ${JSON.stringify(st.about)},\n"mix": ${JSON.stringify(st.mix)},\n"fixed": ${JSON.stringify(st.fixed)},\n${st.placed && Object.keys(st.placed).length ? `"placed": ${JSON.stringify(st.placed)},\n` : ''}"lists": {\n${lists}\n}\n}\n`, 'utf8');
 }
 
 module.exports = { FILE, DATA, DAY, iso, label, dates, calendar, readRanks, readRolling, readState, toIso, writeRanks, writeRolling, writeState };

@@ -21,8 +21,8 @@
 //  Daten: LIVE_PROJECTIONS (Saison "current", je Liga), BEST_AVAILABLE_BOARD
 //  (pos/team/Erfahrung, je Liga), PROJECTIONS_CONSENSUS (Rang wie Seite
 //  Projections, je Liga), Kader (teams + rosters-live). Historische Saisons
-//  LAST_SEASON_STATS_<saison> werden erst bei Bedarf nachgeladen: 2025-26
-//  je Liga (Dateien unterscheiden sich), alle älteren sportweit.
+//  LAST_SEASON_STATS_<saison> werden erst bei Bedarf nachgeladen. Ab 2026/27 kommt
+//  jede Saison Mitte April von selbst dazu (build-last-season-stats.js).
 //  Weggelassen: Bild-Export (html2canvas), einklappbares Auswahl-Panel.
 // ============================================================
 
@@ -41,15 +41,15 @@
     { k: 'FGP', label: 'FG%', raw: 'fgPct', invert: false },
     { k: 'FTP', label: 'FT%', raw: 'ftPct', invert: false },
   ];
-  const HIST = ['2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21', '2019-20', '2018-19',
+  const SN = MFHFB.nbaSeason;
+  const HIST = SN.finished().map(SN.tag).concat(['2024-25', '2023-24', '2022-23', '2021-22', '2020-21', '2019-20', '2018-19',
     // 2017/18 fehlt in den Daten (wie im Original)
     '2016-17', '2015-16', '2014-15', '2013-14', '2012-13', '2011-12', '2010-11', '2009-10', '2008-09',
-    '2007-08', '2006-07', '2005-06', '2004-05', '2003-04'];
-  const SEASONS = [{ key: 'current', label: '2026/27 (Projection)', short: '26/27 Proj.' }]
+    '2007-08', '2006-07', '2005-06', '2004-05', '2003-04']);
+  // „current“ = Projections; welche Saison das ist, steht in den Daten (render)
+  const SEASONS = [{ key: 'current', label: 'Projection', short: 'Proj.' }]
     .concat(HIST.map(k => ({ key: k, label: `${k.slice(0, 4)}/${k.slice(5)} (Saison-Ist-Werte)`, short: `${k.slice(2, 4)}/${k.slice(5)}` })));
-  // 2025-26 unterscheidet sich zwischen den Ligen (Funkytown mit Alter und
-  // anderen Z-Scores) → liga-eigene Datei; ältere Saisons sind identisch.
-  const seasonFile = k => (k === '2025-26' ? 'sport:last-season-stats-2025-26' : 'sport:last-season-stats-' + k);
+  const seasonFile = k => 'sport:last-season-stats-' + k;
   const seasonConst = k => 'LAST_SEASON_STATS_' + k.replace('-', '_');
 
   const PER36_MIN_MPG = 10;
@@ -423,7 +423,8 @@
     const env = envFor(ctx);
     let st = getState(ctx);
     if (!SEASONS.some(s => s.key === st.season)) st.season = 'current';
-    if (!data.LIVE_PROJECTIONS && st.season === 'current') st.season = '2025-26';
+    if (!data.LIVE_PROJECTIONS && st.season === 'current') st.season = HIST[0];
+    Object.assign(SEASONS[0], { label: `${N().projSeason(data)} (Projection)`, short: `${N().projSeason(data, true)} Proj.` });
 
     // Deep-Link: #/<liga>/catweb/<spieler>
     const routeKey = params[0] ? N().key(params[0]) : null;

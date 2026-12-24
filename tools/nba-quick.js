@@ -49,7 +49,11 @@
     const teams = nba.leagueTeams(data);
     const tById = new Map(nba.leagueTeams(data, true).map(t => [t.id, t]));
     const weeks = W ? Object.keys(W.periods || {}).map(Number).sort((a, b) => a - b) : [];
-    return { data, nba, W, teams, tById, weeks, cur: W ? W.current : null };
+    // Läuft die Woche noch? CBB und World Cup nennen fertige Wochen in complete (winner ist dort nur der Zwischenstand),
+    // bei ESPN steht der Sieger erst am Ende fest
+    const done = w => (W.complete ? W.complete.includes(w) : ((W.matchups || {})[w] || []).length > 0 && W.matchups[w].every(m => m.winner && m.winner !== 'UNDECIDED'));
+    const live = w => !!W && w === W.current && !done(w);
+    return { data, nba, W, teams, tById, weeks, live, cur: W ? W.current : null };
   }
   // Matchup-Planer je Liga (World Cup hat keinen)
   const plannerId = ctx => (ctx.league.sport === 'cbb' ? 'cbbplaner' : ctx.league.pages && !ctx.league.pages.includes('planner') ? null : 'planner');
@@ -97,7 +101,7 @@
     };
     return `<section class="qk-sec"><div class="qk-head"><h2>👑 Royal Rumble</h2>
         <select class="tr-select" data-rr aria-label="Team">${ids.map(id => `<option value="${id}"${id === me ? ' selected' : ''}>${e(tName(M, id))}</option>`).join('')}</select>
-        <select class="tr-select" data-rrweek aria-label="Woche">${M.weeks.slice().reverse().map(w => `<option value="${w}"${w === wk ? ' selected' : ''}>Woche ${w}${w === M.cur ? ' (läuft)' : ''}</option>`).join('')}</select></div>
+        <select class="tr-select" data-rrweek aria-label="Woche">${M.weeks.slice().reverse().map(w => `<option value="${w}"${w === wk ? ' selected' : ''}>Woche ${w}${M.live(w) ? ' (läuft)' : ''}</option>`).join('')}</select></div>
       <p class="small muted">${e(tName(M, me))} gegen jedes Team der Liga in Woche ${wk}: <b>${tot.w}-${tot.l}${tot.t ? '-' + tot.t : ''}</b> Matchups. Grün = ${e(tName(M, me))} gewinnt die Kategorie, rot = verliert.</p>
       <div class="table-wrap"><table class="table compact qk-rr"><thead><tr><th>Team</th><th class="num">GP</th><th class="num">Score</th>${CATS.map(([, l]) => `<th class="num">${l}</th>`).join('')}</tr></thead><tbody>
         <tr class="qk-me"><td>${tLink(ctx, M, me)}</td><td class="num">${num(mine.gp)}</td><td class="num muted">—</td>${CATS.map(([k]) => cell(k, mine, null)).join('')}</tr>
@@ -110,7 +114,8 @@
     const e = ctx.ui.esc;
     const tabs = `<div class="seg" role="group">${[['rolling', 'Rolling'], ['allplay', 'All-Play'], ['totals', 'Totals'], ['avg', 'Ø pro Spiel']].map(([k, l]) => `<button type="button" class="seg-btn${st.rank === k ? ' active' : ''}" data-rank="${k}">${l}</button>`).join('')}</div>`;
     if (st.rank === 'rolling') {
-      const S = (M.data.SEASON_MATCHUPS || []).find(s => s.current) || null;
+      // Saison der gezeigten Wochen: Nach dem Saisonwechsel ist das bis zu den ersten Spielen noch die alte
+      const all = M.data.SEASON_MATCHUPS || [], S = all.find(s => M.W && s.espnSeason === M.W.season) || all.find(s => s.current) || null;
       const tot = {};
       // abgeschlossene Wochen (SEASON_MATCHUPS) + laufende Woche live (WEEK_STATS)
       if (S) Object.keys(S.weeks || {}).forEach(w => (S.weeks[w] || []).forEach(x => {
@@ -162,7 +167,7 @@
       const rks = {}; weeks.forEach(w => { rks[w] = rk(w); });
       return `<section class="qk-sec"><div class="qk-head"><h2>📈 Ranking</h2>${tabs}</div>
         <div class="table-wrap"><table class="table compact qk-ap"><thead><tr><th class="num">#</th><th>Team</th><th class="num" title="Matchups gegen alle anderen Teams, alle Wochen (Kategorien-Vergleich)">All-Play</th><th class="num">Pct</th>
-          ${weeks.map(w => `<th class="num" title="Woche ${w}: Siege gegen alle anderen Teams${w === M.cur && !(M.W.complete || []).includes(w) ? ' (läuft)' : ''}">W${w}${w === M.cur && !(M.W.complete || []).includes(w) ? '*' : ''}</th>`).join('')}</tr></thead><tbody>
+          ${weeks.map(w => `<th class="num" title="Woche ${w}: Siege gegen alle anderen Teams${M.live(w) ? ' (läuft)' : ''}">W${w}${M.live(w) ? '*' : ''}</th>`).join('')}</tr></thead><tbody>
         ${list.map((r, i) => `<tr><td class="num rank">${i + 1}</td><td>${tLink(ctx, M, r.id)}</td><td class="num strong">${r.w}-${r.l}${r.t ? '-' + r.t : ''}</td><td class="num">${f3(r.pct)}</td>
           ${weeks.map(w => { const x = r.wk[w]; if (!x) return '<td class="num muted">—</td>'; const p = rks[w](x.w + x.t / 2), hue = Math.round(140 - (p - 1) * 140 / Math.max(1, list.length - 1)); return `<td class="num" style="background:hsl(${hue} 60% 45% / .16)" title="Platz ${p} der Woche">${x.w}-${x.l}${x.t ? '-' + x.t : ''}</td>`; }).join('')}</tr>`).join('')}
         </tbody></table></div><p class="small muted">All-Play = jede Woche jedes Team gegen alle anderen (gewonnene/verlorene Matchups nach Kategorien). Unabhängig vom Spielplan — zeigt, wer wirklich stark war. Farbe = Platz in der Woche, * = laufende Woche.</p></section>`;
@@ -209,12 +214,12 @@
   function render(ctx) {
     const { league, ui } = ctx, e = ui.esc;
     const M = model(ctx), st = getState(ctx);
-    const countdowns = (league.countdowns || []).map(c => ({ label: c.label, at: new Date(c.iso) })).filter(c => c.at > new Date());
+    const countdowns = M.nba.draftDates(ctx).filter(c => c.at > new Date()), end = M.nba.endNote(ctx, M.W && M.W.season);
     return `<div class="page-head"><h1 class="page-title display">${e(league.emoji)} ${e(league.name)}</h1>
-        <div class="page-sub">${e(league.platform)} · ${e(league.format)} · 9-Cat H2H · ${M.teams.length} Teams${M.cur ? ` · Woche ${M.cur}` : ''}${M.W && M.W.updated ? ` · Stand ${new Date(M.W.updated).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''} ${MFHFB.flow.jump(ctx)}</div></div>
-      ${countdowns.length && MFHFB.ui.countdowns ? MFHFB.ui.countdowns(countdowns) : ''}
+        <div class="page-sub">${e(league.platform)} · ${e(league.format)} · 9-Cat H2H · ${M.teams.length} Teams${end ? ' · Saison beendet' : M.cur ? ` · Woche ${M.cur}` : ''}${M.W && M.W.updated ? ` · Stand ${new Date(M.W.updated).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''} ${MFHFB.flow.jump(ctx)}</div></div>
+      ${countdowns.length && MFHFB.ui.countdowns ? MFHFB.ui.countdowns(countdowns) : ''}${end}
       <div class="qk-grid"><div class="qk-main">
-        <section class="qk-sec"><div class="qk-head"><h2>⚔️ Woche ${M.cur || ''} – Matchups</h2>${plannerId(ctx) ? `<a class="small" href="${ctx.href(plannerId(ctx))}">Matchup-Planer →</a>` : ''}</div>${matchupsBlock(ctx, M)}</section>
+        <section class="qk-sec"><div class="qk-head"><h2>⚔️ ${end ? `Letzte Woche (${M.cur})` : `Woche ${M.cur || ''} – Matchups`}</h2>${plannerId(ctx) ? `<a class="small" href="${ctx.href(plannerId(ctx))}">Matchup-Planer →</a>` : ''}</div>${matchupsBlock(ctx, M)}</section>
         ${rumbleBlock(ctx, M, st)}
         ${rankingBlock(ctx, M, st)}
       </div>${bestBlock(ctx, M, st)}</div>${MFHFB.flow.html(ctx)}`;
@@ -235,7 +240,7 @@
 
   MFHFB.pages.register({
     id: 'home', section: 'home', label: 'Übersicht', icon: '🏠', applies: { sport: ['nba', 'cbb'], scoring: ['categories'] },
-    data: ['teams', '?rosters-live', '?week-stats', '?season-matchups', '?sport:aliases', '?sport:livescores-season', '?sport:livescores-aggregate'],
+    data: l => ['teams', '?rosters-live', '?week-stats', '?season-matchups'].concat(l.sport === 'nba' && l.platform === 'ESPN' ? ['?season-history'] : [], ['?sport:aliases', '?sport:livescores-season', '?sport:livescores-aggregate']),
     render, mount,
   });
 })();

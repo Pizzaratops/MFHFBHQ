@@ -74,7 +74,8 @@ for (const name of Object.keys(C)) {
 }
 let head = src.slice(0, i).replace(/\/\/  Quellen-Update .*\n/g, '');
 head = head.replace(/(\/\/  Neu bauen:.*\n)/, `$1//  Quellen-Update ${date} (update-projection-sources.js): ${Object.keys(inputs).filter(l => inputs[l]).map(l => FILE[l]).join(' + ')}\n`);
-fs.writeFileSync(CONS, head + 'const PROJECTIONS_CONSENSUS = ' + JSON.stringify(C, null, 1) + ';\n');
+// PROJECTIONS_META: Daraus lesen die Seiten, für welche Saison die Projections gelten (sports/nba/nba.js projSeason)
+fs.writeFileSync(CONS, head + 'const PROJECTIONS_CONSENSUS = ' + JSON.stringify(C, null, 1) + `;\nconst PROJECTIONS_META = { updated: '${date}' };\n`);
 const cnt = {}; Object.values(C).forEach(e => { cnt[e.sources] = (cnt[e.sources] || 0) + 1; });
 console.log(`Consensus: ${Object.keys(C).length} Spieler ${JSON.stringify(cnt)} · BBM ignoriert ${Object.values(C).filter(e => e.bInflated).length} · g geändert ${gChanged} · ausgeschlossen: ${removed.join(', ') || '—'}`);
 

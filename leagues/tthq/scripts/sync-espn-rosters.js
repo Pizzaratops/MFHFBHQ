@@ -25,6 +25,7 @@ const path = require('path');
 const vm = require('vm');
 const https = require('https');
 const { detectAndSaveTrades } = require('./detect-espn-trades');
+const readDraftInfo = require('../../../sports/nba/scripts/lib/draft-info');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'rosters-live.js');
@@ -51,6 +52,16 @@ function loadConfig() {
     sandbox
   );
   return sandbox.__CFG__;
+}
+
+// Draft-Angaben des letzten Laufs (Reihenfolge der Vorsaison)
+function loadOldDraft() {
+  try {
+    const sandbox = {};
+    vm.createContext(sandbox);
+    vm.runInContext(`${fs.readFileSync(OUT, 'utf8')}\nthis.O = { info: typeof LEAGUE_DRAFT_INFO !== 'undefined' ? LEAGUE_DRAFT_INFO : null, season: TEAM_RECORDS_LIVE.season };`, sandbox);
+    return sandbox.O;
+  } catch (e) { return { info: null, season: null }; }
 }
 
 function httpsGetJson(url) {
@@ -81,7 +92,7 @@ function httpsGetJson(url) {
 async function main() {
   const cfg = loadConfig();
   const oldRosters = loadOldRosters(); // MUSS vor dem Schreiben weiter unten passieren
-  const espnUrl = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mRoster&view=mTeam`;
+  const espnUrl = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mRoster&view=mTeam&view=mDraftDetail&view=mSettings`;
 
   const data = await httpsGetJson(espnUrl);
   const teams = (data.teams || []).filter(t => cfg.ESPN_TO_TT_TEAM[t.id] !== undefined);
@@ -128,6 +139,9 @@ async function main() {
     throw new Error(`Nur ${totalPlayers} Spieler in ESPN-Antwort gefunden — sieht nach Teil-/Fehlantwort aus, breche ab ohne zu schreiben.`);
   }
 
+  const oldDraft = loadOldDraft();
+  const draftInfo = readDraftInfo(data, { season: cfg.ESPN_SEASON, toId: id => cfg.ESPN_TO_TT_TEAM[id], old: oldDraft.info, oldSeason: oldDraft.season });
+
   const now = new Date().toISOString();
   const rosterLines = Object.keys(rosters).sort((a, b) => a - b).map(tid => {
     const players = rosters[tid].map(p => JSON.stringify(p)).join(', ');
@@ -162,16 +176,21 @@ const ROSTERS_LIVE_META = {
   aktualisiert: "${now}",
 };
 
+// Draft dieser Saison laut ESPN: Termin, Keeper Lock, gelaufen ja/nein, Reihenfolge der Slots
+// (sports/nba/scripts/lib/draft-info.js). Daraus rechnet sports/nba/nba.js das nächste Draft-Jahr.
+const LEAGUE_DRAFT_INFO = ${JSON.stringify(draftInfo)};
+
 // W-L-T Bilanzen je Team aus derselben ESPN-Antwort (mTeam).
-// "season" ist die ESPN-Saisonkennung (2027 = Saison 2026/27). Das UI
-// (js/navigation.js, _displayRecord) zeigt diese Bilanzen nur, wenn
-// season >= 2027 -- ESPN_SEASON in js/espn-sync.js steht seit 05.08.2026
-// auf 2027, die Bilanzen laufen also bereits live durch diesen Pfad
-// (anfangs plausibel 0-0-0, bis der Spielbetrieb im Oktober beginnt).
+// "season" ist die ESPN-Saisonkennung (2027 = Saison 2026/27).
 const TEAM_RECORDS_LIVE = {
   season: ${cfg.ESPN_SEASON},
   records: ${JSON.stringify(records)}
 };
+
+// Wer in dieser Saison dabei ist (espn = Team-ID bei ESPN). Teams aus TEAMS, die hier fehlen,
+// pausieren; ein neues Team steht hier mit seinem ESPN-Namen, bis es in TEAMS eingetragen ist
+// (sports/nba/nba.js leagueTeams, Zuordnung ergänzt sports/nba/scripts/roll-season.js).
+const TEAMS_LIVE = ${JSON.stringify(teams.map(t => ({ id: cfg.ESPN_TO_TT_TEAM[t.id], espn: t.id, name: (t.name || `${t.location || ''} ${t.nickname || ''}`).replace(/\s+/g, ' ').trim() })))};
 `;
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

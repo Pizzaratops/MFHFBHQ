@@ -51,7 +51,8 @@
     if (!m) return { entry: null, prev: null };
     const dates = Object.keys(m).sort(), last = dates[dates.length - 1], e = last && m[last];
     if (!(e && e.players && e.players.length)) return { entry: null, prev: null };
-    const p = dates.length > 1 ? m[dates[dates.length - 2]] : null;
+    // Vergleich nur innerhalb einer Saison: Am ersten Spieltag gibt es noch keinen Vortag
+    const p = dates.length > 1 && MFHFB.nbaSeason.of(dates[dates.length - 2]) === MFHFB.nbaSeason.of(last) ? m[dates[dates.length - 2]] : null;
     return { entry: { ...e, _stichtag: last }, prev: p && p.players && p.players.length ? { ...p, _stichtag: dates[dates.length - 2] } : null };
   }
   const regEntry = data => entryFor(data, 'season').entry || entryFor(data, 'reg').entry;
@@ -126,7 +127,8 @@
     const { entry, prev } = entryFor(data, tab);
     const st = getState(ctx);
     const tabs = `<div class="seg" role="tablist">${TABS.map(([k, l]) => `<a class="seg-btn${tab === k ? ' active' : ''}" href="${ctx.href('players', k)}">${l}</a>`).join('')}</div>`;
-    const head = `<div class="page-head"><h1 class="page-title display">🏅 Player Rankings 2026/27</h1>
+    const day = (entry && (entry._stichtag || entry.windowEnd)) || undefined; // Saison der gezeigten Zahlen
+    const head = `<div class="page-head"><h1 class="page-title display">🏅 Player Rankings ${CBB && tab === 'off' ? '2025/26' : MFHFB.nbaSeason.name(MFHFB.nbaSeason.of(day))}</h1>
       <div class="page-sub explain">9-Cat-Rankings automatisch aus den Live-Score-Stats · Bewertung umschaltbar</div></div>`;
     if (!entry) {
       return `${head}<div class="controls">${tabs}</div>${ui.empty(tab === 'off' ? (CBB ? 'Keine Vorsaison-Daten' : 'Noch keine Off-Season-Daten') : 'Noch keine Saison-Daten', tab === 'off' ? (CBB ? 'last-season-rankings.js fehlt.' : 'Summer League / Pre-Season fehlen noch.') : 'Kommt automatisch ab dem ersten Spieltag der regulären Saison (jeden Morgen aktualisiert).', '🏅')}`;

@@ -35,6 +35,7 @@ MFHFB.nba = (function () {
   let FIRST = {};
   function init(data) {
     if (data && data.NAME_FIRST_ALIASES) FIRST = data.NAME_FIRST_ALIASES;
+    if (data && data.TEAMS_LIVE) seasonTeams(data);
     // College (Dizzle CBB): Schul-Kürzel → Name (sports/cbb/data/schools.js)
     if (data && Array.isArray(data.CBB_SCHOOLS)) data.CBB_SCHOOLS.forEach(s => { if (!TEAM_NAMES[s.short]) TEAM_NAMES[s.short] = s.name; });
     return api;
@@ -74,6 +75,21 @@ MFHFB.nba = (function () {
   function leagueTeams(data, withInactive) {
     return (data.TEAMS || []).filter(t => withInactive || !t.inactive);
   }
+  //  TEAMS_LIVE (rosters-live.js, aus ESPN): Wer fehlt, pausiert in dieser Saison. Ein neues
+  //  Team steht mit seinem ESPN-Namen dabei, bis es in teams-rosters.js eingetragen ist.
+  const NEW_COLORS = [['#ffa726', '#b86020'], ['#26c6da', '#1a8080'], ['#e040fb', '#7b3fa8'], ['#66bb6a', '#3d7a30']];
+  function seasonTeams(data) {
+    const live = new Set(data.TEAMS_LIVE.map(t => t.id)), known = new Set((data.TEAMS || []).map(t => t.id));
+    if (!live.size || !known.size) return;
+    data.TEAMS = data.TEAMS.map(t => (!!t.inactive === !live.has(t.id) ? t : { ...t, inactive: !live.has(t.id) }))
+      .concat(data.TEAMS_LIVE.filter(t => !known.has(t.id)).map((t, i) => ({ id: t.id, name: t.name, owner: '', record: '', color: NEW_COLORS[i % 4][0], lightColor: NEW_COLORS[i % 4][1] })));
+  }
+  //  ESPN-Saison und Zuordnung ESPN-Team → unser Team. Stellt sich mit dem Saisonwechsel von
+  //  selbst um (roll-season.js), js/leagues.js ist nur der Rückfall.
+  function espnLeague(ctx) {
+    const E = ctx.league.espn || {}, L = ctx.data.TEAMS_LIVE;
+    return { season: (ctx.data.TEAM_RECORDS_LIVE || {}).season || null, toTeam: L ? Object.fromEntries(L.map(t => [t.espn, t.id])) : E.toTeam || {} };
+  }
   function roster(data, tid) {
     const live = data.ROSTERS_LIVE && data.ROSTERS_LIVE[tid];
     return (Array.isArray(live) ? live : (data.ROSTERS || {})[tid]) || [];
@@ -83,12 +99,11 @@ MFHFB.nba = (function () {
     leagueTeams(data, true).forEach(t => roster(data, t.id).forEach(p => m.set(key(p.name), t)));
     return name => m.get(key(name)) || null;
   }
-  // Vor dem Draft? (Redraft: ESPN-Kader leer bis zum Draft). Quelle:
-  // LEAGUE_DRAFT_INFO aus rosters-live.js, sonst „alle Kader leer“.
+  // Vor dem Draft einer Redraft-Liga? Dann sind alle Kader leer. In der Dynasty-Liga
+  // ziehen die Kader mit in die neue Saison, dort ist die Antwort immer nein.
   function preDraft(data) {
     const D = data.LEAGUE_DRAFT_INFO;
-    if (D && typeof D.drafted === 'boolean') return !D.drafted;
-    if (!data.ROSTERS_LIVE) return false;
+    if ((D && D.drafted) || !data.ROSTERS_LIVE) return false;
     const ts = leagueTeams(data, true);
     return ts.length > 0 && ts.every(t => roster(data, t.id).length === 0);
   }
@@ -134,6 +149,15 @@ MFHFB.nba = (function () {
     const R = data.TEAM_RECORDS_LIVE;
     if (R && R.records && R.records[t.id]) return R.records[t.id];
     return t.record || '';
+  }
+  // Endstand einer Saison (SEASON_HISTORY, schreibt roll-season.js nach dem Finale), null solange sie läuft
+  const finalOf = (data, espnSeason) => (espnSeason && (data.SEASON_HISTORY || []).find(s => s.espnSeason === espnSeason)) || null;
+  // Kurzer Hinweis auf den Endstand für Startseite und Tabelle, leer solange die Saison läuft
+  function endNote(ctx, espnSeason) {
+    const F = finalOf(ctx.data, espnSeason), e = MFHFB.ui.esc;
+    if (!F) return '';
+    const top = ['🥇', '🥈', '🥉'].map((m, i) => { const r = F.standings.find(x => x.place === i + 1); return r ? `${m} <b>${e(r.name)}</b>` : ''; }).filter(Boolean).join(' · ');
+    return `<div class="note nba-end">🏁 Endstand ${e(String(F.label).replace('Saison ', ''))}: ${top} · <a href="${(ctx.league.pages || ['archive']).includes('archive') ? ctx.href('archive', F.key) : ctx.href('ptsstand')}">Alle Plätze →</a></div>`;
   }
   const initials = name => String(name || '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const teamColor = t => (t && t.color) || 'var(--league-accent)';
@@ -270,35 +294,60 @@ MFHFB.nba = (function () {
   // Teamfarbe als CSS-Variablen (dunkles/helles Theme, wie TEAMS.color/lightColor)
   const tcStyle = t => `--tc:${(t && t.color) || 'var(--league-accent)'};--tcl:${(t && (t.lightColor || t.color)) || 'var(--league-accent)'}`;
 
+  // ---------- Draft (TTHQ) ----------
+  //  LEAGUE_DRAFT_INFO (rosters-live.js, aus ESPN): gelaufen ja/nein, Termin, Keeper Lock, Reihenfolge.
+  //  Das Draft-Jahr ist das Startjahr der Saison: ESPN-Saison 2027 = Draft 2026.
+  function draftInfo(data) {
+    const D = data.LEAGUE_DRAFT_INFO, season = (data.TEAM_RECORDS_LIVE || {}).season;
+    return D && season ? { ...D, year: season - 1 } : null;
+  }
+  function lastDraftDone(data) {
+    const D = draftInfo(data);
+    if (D) return D.drafted ? D.year : D.year - 1;
+    const S = MFHFB.nbaSeason, y = S.of(); // ohne Angabe von ESPN: gedraftet wird Anfang Oktober
+    return S.started(y) ? y : y - 1;
+  }
+  const nextDraftYear = data => lastDraftDone(data) + 1;
+  //  Reihenfolge der Slots eines Drafts: [{ slot, orig, nbaTeam }]. Von Hand (DRAFT_SLOT_ORDER in picks.js),
+  //  sonst wie bei ESPN eingetragen. Steht dort noch die vom letzten Jahr, ist sie nicht bekannt (leer).
+  function draftOrder(data, year) {
+    const hand = ((data.DRAFT_SLOT_ORDER || {})[year] || []).filter(s => s.round === 1).sort((x, y) => x.slot - y.slot);
+    if (hand.length) return hand.map(s => ({ slot: s.slot, orig: s.originalOwner, nbaTeam: s.nbaTeam || '', note: s.note || '' }));
+    const D = draftInfo(data), order = (D && D.year === year && D.order) || [];
+    return !order.length || String(order) === String(D.previousOrder || '') ? [] : order.map((id, i) => ({ slot: i + 1, orig: id, nbaTeam: '', note: '' }));
+  }
+  //  Keeper-Auswahl für einen Draft (ESPN: keepers-live.js, für 2026 von Hand in picks.js)
+  const keepers = (data, year) => [data.KEEPERS_LIVE, data.KEEPERS].find(k => k && k.year === year && k.teams) || null;
+  //  Anstehende Termine: Keeper Lock und Draft der eigenen Liga, dazu feste aus js/leagues.js
+  function draftDates(ctx) {
+    const D = draftInfo(ctx.data), N = ctx.data.NEXT_SEASON, out = ((ctx.league.countdowns) || []).map(c => ({ label: c.label, at: new Date(c.iso) }));
+    const add = (label, iso) => { if (iso) out.push({ label, at: new Date(iso) }); };
+    if (D && !D.drafted) {
+      const near = D.keeperLock && D.date && Math.abs(Date.parse(D.keeperLock) - Date.parse(D.date)) < 6 * 36e5;
+      if (near) add('🔒 Keeper Lock & 📋 Draft', D.keeperLock); else { add('🔒 Keeper Lock', D.keeperLock); add('📋 Draft Day', D.date); }
+    }
+    if (N) add(`📋 Draft ${MFHFB.nbaSeason.name(N.season - 1)}`, N.date);
+    return out;
+  }
+
   // ---------- Picks (TTHQ) ----------
-  //  PICKS (data/picks.js, manuell) + PICKS_LIVE.updates (täglicher ESPN-Sync
-  //  für das bevorstehende Draft-Jahr) — wie _hydratePicksFromLiveFile in
-  //  admin.js: nur currentOwner bekannter Picks wird überschrieben.
+  //  PICKS (data/picks.js, von Hand) + PICKS_LIVE: erst das Journal für spätere Jahre, dann ESPN
+  //  für den nächsten Draft. Nach jedem Draft kommt ein neues Zukunftsjahr dazu (Regel der Liga:
+  //  immer die nächsten drei), fehlt es in picks.js, hält dort jedes Team seine eigenen Picks.
   function picks(data) {
-    const base = (data.PICKS || []).map(p => ({ ...p }));
-    const L = data.PICKS_LIVE;
-    if (L && Array.isArray(L.updates)) L.updates.forEach(u => {
+    const base = (data.PICKS || []).map(p => ({ ...p })), L = data.PICKS_LIVE;
+    if (!base.length) return base;
+    const have = new Set(base.map(p => p.year)), rounds = [...new Set(base.map(p => p.round))].sort((x, y) => x - y), next = nextDraftYear(data);
+    for (let y = next; y < next + 3; y++) if (!have.has(y)) rounds.forEach(round => leagueTeams(data).forEach(t => base.push({ year: y, round, originalOwner: t.id, currentOwner: t.id })));
+    if (L) (L.manuell || []).concat(L.automatisch || []).forEach(u => {
       const p = base.find(x => x.year === u.year && x.round === u.round && x.originalOwner === u.originalOwner);
       if (p) p.currentOwner = u.currentOwner;
     });
+    const slot = new Map(draftOrder(data, next).map(s => [s.orig, s.slot]));
+    if (slot.size) base.forEach(p => { if (p.year === next && p.slot == null && slot.has(p.originalOwner)) p.slot = slot.get(p.originalOwner); });
     return base;
   }
 
-  //  Draft-Jahre (TTHQ): Ist DRAFT_EVENT_DATE (data/picks.js) vorbei, gilt dieser Draft als
-  //  gelaufen (Jahr = PICKS_LIVE.ttYear bzw. Jahr des Termins) → nächster Draft = Jahr + 1.
-  //  Seit 22.11.2026: vorher blieb 2026 nach dem Draft vom 01.10. „bevorstehend“, und die
-  //  verbrauchten 2026er Picks tauchten im Trade Analyzer/Finder als handelbar auf.
-  function lastDraftDone(data) {
-    const d = data.DRAFT_EVENT_DATE ? Date.parse(data.DRAFT_EVENT_DATE) : NaN;
-    if (isNaN(d) || Date.now() < d) return null;
-    return (data.PICKS_LIVE && data.PICKS_LIVE.ttYear) || new Date(d).getFullYear();
-  }
-  function nextDraftYear(data) {
-    const done = lastDraftDone(data);
-    if (done) return done + 1;
-    const years = (data.PICKS || []).map(p => p.year);
-    return (data.PICKS_LIVE && data.PICKS_LIVE.ttYear) || (years.length ? Math.min(...years) : null);
-  }
   // Nur Picks künftiger Drafts (handelbar)
   const openPicks = data => { const y = nextDraftYear(data); return picks(data).filter(p => !y || p.year >= y); };
 
@@ -325,6 +374,18 @@ MFHFB.nba = (function () {
   const formText = lv => (lv.mixGames == null ? `Saison-Rang ${lv.seasonRank} statt erwartet ${lv.expRank} (${lv.games} Spiele)`
     : lv.mixRank == null ? `Saison-Rang ${lv.seasonRank} nach ${lv.games} Spielen, beim Mischen waren es erst ${lv.mixGames}`
       : `Saison-Rang ${lv.seasonRank}, beim Mischen ${lv.mixRank} (${lv.games} Spiele, davon ${lv.games - lv.mixGames} seither)`);
+  // Saison, für die die Projections gelten (z. B. „2026/27“): nach dem letzten Quellen-Update
+  const projSeason = (data, kurz) => { const S = MFHFB.nbaSeason, y = S.of((data.PROJECTIONS_META || {}).updated); return kurz ? S.short(y) : S.name(y); };
+  // 'rookie' | 'sophomore' | 'veteran' (EXPERIENCE, sports/nba/scripts/build-experience.js)
+  function experience(data) {
+    const E = data.EXPERIENCE || {}, r = new Set((E.rookies || []).map(key)), s = new Set((E.sophomores || []).map(key));
+    return name => { const k = key(name); return r.has(k) ? 'rookie' : s.has(k) ? 'sophomore' : 'veteran'; };
+  }
+  // Pick im NBA-Draft eines Jahres (NBA_DRAFT, sync-nba-draft.js), null = nicht gewählt
+  function nbaPicks(data, year) {
+    const m = new Map(((data.NBA_DRAFT || {})[year] || []).map(p => [key(p.name), p.pick]));
+    return name => m.get(key(name)) || null;
+  }
   // Stammdaten mit Geburtsdatum: DYNASTY_PLAYERS (TTHQ) bzw. PLAYER_DB (Funkytown)
   function dobIndex(data) {
     const m = new Map();
@@ -392,7 +453,7 @@ MFHFB.nba = (function () {
 
   const api = {
     ESPN_PRO, canonTeam, formText, NBA_ABBRS, CATS, Z_KEYS, MP_WEIGHTS, init, key, teamName, TEAM_NAMES, leagueTeams, roster, ownerIndex, preDraft, unicorn, unicornBadge, record, initials, teamColor, injury,
-    tcStyle, picks, openPicks, nextDraftYear, lastDraftDone, projRanks, dynastyIndex, dobIndex, age, teamAge, periodDays, rankTier, rankBadge,
+    tcStyle, picks, openPicks, nextDraftYear, lastDraftDone, draftOrder, draftDates, draftInfo, keepers, espnLeague, finalOf, endNote, experience, nbaPicks, projSeason, projRanks, dynastyIndex, dobIndex, age, teamAge, periodDays, rankTier, rankBadge,
     MODES, getMode, setMode, modeControl, bindModeControl, fromCatZ, fmtScore, scorePositive, scoreLabel, percentileOf, heat,
   };
   return api;

@@ -13,7 +13,7 @@ name: NBA Sync (sportweit + TTHQ + Funkytown)
 #                   -> update-all-aggregates.js  -> livescores-aggregate.js
 #                   -> build-offseason-rankings.js -> offseason-rankings.js
 #                   -> build-postdraft-board.js  -> postdraft-board.js
-#                   -> build-rolling-archive.js  -> rolling-rankings-2026-27.js
+#                   -> build-rolling-archive.js  -> rolling-rankings-<saison>.js
 #                   (+ 09/21 Uhr: build-nba-power-rankings/-score.js)
 #   3. tthq       ruft tthq-sync.yml auf       (liest die frischen Sportdaten)
 #      funkytown  ruft funkytown-sync.yml auf  (parallel zu tthq)
@@ -345,7 +345,7 @@ jobs:
         continue-on-error: true
         run: node scripts/build-postdraft-board.js
 
-      - name: Rolling-Rankings-Archiv 2026/27
+      - name: Rolling-Rankings-Archiv (je Saison eine Datei)
         id: rolling
         continue-on-error: true
         run: |
@@ -354,6 +354,12 @@ jobs:
           else
             node scripts/build-rolling-archive.js --league=nba
           fi
+
+      # Einmal im Jahr, Mitte April: Statistik der ganzen Saison aufheben (last-season-stats-<saison>.js)
+      - name: Saison-Statistik nach dem letzten Spieltag
+        id: laststats
+        continue-on-error: true
+        run: node scripts/build-last-season-stats.js
 
       # Seit 22./23.10.2026: Play-by-Play von Ramiro Bentes
       # (github.com/ramirobentes/nba_data, fremdes Projekt, frei veröffentlicht):
@@ -429,7 +435,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.daily.outcome == 'failure' || steps.preseason.outcome == 'failure' || steps.livescores.outcome == 'failure' || steps.boxscores.outcome == 'failure' || steps.prune.outcome == 'failure' || steps.aggregate.outcome == 'failure' || steps.offseason.outcome == 'failure' || steps.postdraft.outcome == 'failure' || steps.rolling.outcome == 'failure' || steps.pbpgate.outcome == 'failure' || steps.pbpins.outcome == 'failure' || steps.liveproj.outcome == 'failure' || steps.injuries.outcome == 'failure' || steps.powerrank.outcome == 'failure' || steps.powerscore.outcome == 'failure' || steps.nba30.outcome == 'failure'
+        if: steps.daily.outcome == 'failure' || steps.preseason.outcome == 'failure' || steps.livescores.outcome == 'failure' || steps.boxscores.outcome == 'failure' || steps.prune.outcome == 'failure' || steps.aggregate.outcome == 'failure' || steps.offseason.outcome == 'failure' || steps.laststats.outcome == 'failure' || steps.postdraft.outcome == 'failure' || steps.rolling.outcome == 'failure' || steps.pbpgate.outcome == 'failure' || steps.pbpins.outcome == 'failure' || steps.liveproj.outcome == 'failure' || steps.injuries.outcome == 'failure' || steps.powerrank.outcome == 'failure' || steps.powerscore.outcome == 'failure' || steps.nba30.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden trotzdem gespeichert."
           exit 1

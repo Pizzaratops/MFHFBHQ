@@ -4,28 +4,22 @@
 //  bevorstehenden Draft (siehe getMaxKeepers() in js/navigation.js).
 const MAX_ROSTER_SIZE = 26;
 
-// Keeper Lock Date = Draft Day (ESPN "Linear Draft" ohne Live-Teilnahme,
-// startet automatisch). Laut ESPN "League Keepers" (Export 24.09.2026):
-// "Keeper Lock Date: Oct 1, 2026 @ 2:00 AM GMT+2" -- vorher stand hier
-// faelschlich 08:00 Uhr. Uhrzeit in Europe/Berlin. Aendert sich das Datum,
-// reicht diese eine Stelle -- js/navigation.js (renderDraftCountdown)
-// rendert daraus beide Karten auf der Startseite.
-const DRAFT_EVENT_DATE = "2026-10-01T02:00:00+02:00";
-// Eigene Konstante, falls Lock und Draft doch einmal auseinanderfallen.
-const KEEPER_LOCK_DATE = DRAFT_EVENT_DATE;
+// Termin und Keeper Lock kommen seit 23.12.2026 aus ESPN (LEAGUE_DRAFT_INFO in
+// rosters-live.js), vorher standen sie hier.
 
 // ============================================================
-//  KEEPERS -- Keeper-Auswahl je Team laut ESPN "League Keepers"
+//  KEEPERS -- Keeper-Auswahl 2026 je Team laut ESPN "League Keepers"
 // ============================================================
+//  Ab dem Draft 2027 kommt die Auswahl automatisch (keepers-live.js,
+//  scripts/sync-espn-picks.js).
 //  Quelle: ESPN LM Tools -> League Keepers ("Edit Players"), von Beyaz als
 //  PDF/Text exportiert. ESPN laesst jedes Team bis zu 26 Keeper waehlen
 //  ("Keepers to Select: 26"), die LIGA-Regel ist strenger: Kader 26 =
 //  Picks im bevorstehenden Draft + Keeper (siehe getMaxKeepers() in
 //  js/navigation.js). Die Picks & Keeper Uebersicht vergleicht beides und
 //  markiert Teams mit zu vielen Keepern bzw. freien Slots.
-//  Bei einem neuen ESPN-Export einfach die Listen hier ersetzen und
-//  "stand" anpassen. Namen wie in ESPN geschrieben.
 const KEEPERS = {
+  year: 2026,
   stand: "2026-09-30",
   quelle: "ESPN League Keepers",
   teams: {
@@ -150,9 +144,10 @@ const DRAFT_NOTES = {
   2029:"All teams hold their own picks. No trades recorded yet.",
 };
 
-// 2026 Draft Lottery Order — maps draft slot to fantasy pick ownership
-// slot = actual draft position after lottery
-const DRAFT_2026_SLOT_ORDER = [
+// Reihenfolge der Slots nach der Draft Lottery, je Draft-Jahr (nbaTeam = gewähltes NBA-Team).
+// Fehlt ein Jahr, nimmt der Hub die Reihenfolge, die bei ESPN eingetragen ist
+// (LEAGUE_DRAFT_INFO.order in rosters-live.js, sports/nba/nba.js draftOrder).
+const DRAFT_SLOT_ORDER = { 2026: [
   // R1: slot, originalOwner (fantasy team), currentOwner, note
   {round:1, slot:1,  originalOwner:11, currentOwner:1,  nbaTeam:'WAS', note:'via Double Dribble Trouble'},
   {round:1, slot:2,  originalOwner:9,  currentOwner:1,  nbaTeam:'UTA', note:'via Cooking Show'},
@@ -166,4 +161,4 @@ const DRAFT_2026_SLOT_ORDER = [
   {round:1, slot:10, originalOwner:3,  currentOwner:1,  nbaTeam:'MIL', note:'via Neukoelln'},
   {round:1, slot:11, originalOwner:2, currentOwner:11, nbaTeam:'GSW', note:'an Double Dribble Trouble'},
   {round:1, slot:12, originalOwner:1,  currentOwner:1,  nbaTeam:'OKC', note:'Champ-Regel'},
-];
+] };

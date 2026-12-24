@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // ============================================================
-//  POST-DRAFT BEST AVAILABLE BOARD — 2026 Draft Class
+//  POST-DRAFT BEST AVAILABLE BOARD — der jüngste Draft-Jahrgang
 // ============================================================
 //  Kombiniert vier Signale zu einem gewichteten Gesamtscore für
-//  jeden Spieler der 2026er Draft-Klasse (Erstrundenpicks bis
-//  Undrafted Free Agents aus dem Pre-Draft Big Board):
+//  jeden Spieler des letzten NBA-Drafts (Erstrundenpicks bis
+//  Undrafted aus dem Pre-Draft Big Board). Der Jahrgang wechselt von
+//  selbst, sobald der nächste Draft in data/nba-draft.js steht
+//  (sync-nba-draft.js, Ende Juni):
 //
-//   1) Pre-Draft Big Board   (data/draft2026.js)              Gewicht 0.25
-//   2) Echte Draft Capital   (data/draft-capital-2026.js)     Gewicht 0.20
+//   1) Pre-Draft Big Board   (nba-draft.js, Feld board)       Gewicht 0.25
+//   2) Echte Draft Capital   (nba-draft.js, Feld pick)        Gewicht 0.20
 //   3) Off-Season-Performance (data/offseason-rankings.js —
 //      Summer League + Preseason, kumulativ, läuft täglich mit) Gewicht 0.30
 //   4) Sticky Score          (Pizzaratops/Summer-League-Modell,
@@ -33,7 +35,6 @@ const https = require('https');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'postdraft-board.js');
-const STICKY_CSV_URL = 'https://raw.githubusercontent.com/Pizzaratops/Summer-League-Modell/main/data/current-season-2026.csv';
 
 // ------------------------------------------------------------
 // Helpers
@@ -53,16 +54,6 @@ function extractBalanced(code, marker, openCh, closeCh) {
   }
   if (end === -1) return null;
   return code.slice(start, end) + ';';
-}
-
-function loadVmArray(filePath, varName) {
-  const code = fs.readFileSync(filePath, 'utf8');
-  const snippet = extractBalanced(code, `const ${varName} = [`, '[', ']');
-  if (!snippet) return null;
-  const sandbox = {};
-  vm.createContext(sandbox);
-  vm.runInContext(`${snippet}\nthis.__RESULT__ = ${varName};`, sandbox);
-  return sandbox.__RESULT__;
 }
 
 function loadVmObject(filePath, varName) {
@@ -115,13 +106,13 @@ function httpsGet(url) {
 }
 
 // ------------------------------------------------------------
-// 1) Pre-Draft Big Board + Draft Capital laden
+// 1) Jahrgang laden: Pre-Draft Big Board + Draft Capital
 // ------------------------------------------------------------
-const DRAFT_2026 = loadVmArray(path.join(ROOT, 'data', 'draft2026.js'), 'DRAFT_2026') || [];
-const DRAFT_CAPITAL_2026 = (loadVmArray(path.join(ROOT, 'data', 'draft-capital-2026.js'), 'DRAFT_CAPITAL_2026')) || [];
-
-const capitalByName = new Map();
-DRAFT_CAPITAL_2026.forEach(d => capitalByName.set(normalizeName(d.name), d));
+const NBA_DRAFT = require('./lib/names').load(path.join(ROOT, 'data', 'nba-draft.js'), ['NBA_DRAFT']).NBA_DRAFT || {};
+const YEAR = Math.max(...Object.keys(NBA_DRAFT).map(Number));
+const CLASS = (NBA_DRAFT[YEAR] || []).filter(p => p.board != null).sort((a, b) => a.board - b.board);
+if (!CLASS.length) { console.error(`nba-draft.js ohne Jahrgang (${YEAR}) -- postdraft-board.js bleibt.`); process.exit(1); }
+const STICKY_CSV_URL = `https://raw.githubusercontent.com/Pizzaratops/Summer-League-Modell/main/data/current-season-${YEAR}.csv`;
 
 // ------------------------------------------------------------
 // 2) Off-Season-Performance laden (Summer League + Preseason,
@@ -293,28 +284,22 @@ async function main() {
     console.warn(`Sticky Score konnte nicht geladen werden (${err.message}) — postdraft-board.js wird ohne dieses Signal gebaut.`);
   }
 
-  const preDraftRanks = DRAFT_2026.map(p => p.pick);
-  const maxPreDraft = Math.max(...preDraftRanks, 1);
-
-  const draftedPicks = DRAFT_CAPITAL_2026.map(d => d.pick);
-  const maxPick = Math.max(...draftedPicks, 60);
+  const maxPreDraft = Math.max(...CLASS.map(p => p.board), 1);
+  const maxPick = Math.max(...NBA_DRAFT[YEAR].map(p => p.pick || 0), 60);
   const UNDRAFTED_PICK_VALUE = maxPick + 15; // moderates Straf-"Pick" für Undrafted im Vergleich zu Pick 60
 
-  const players = DRAFT_2026.map(p => {
+  const players = CLASS.map(p => {
     const key = normalizeName(p.name);
-    const cap = capitalByName.get(key);
     const off = offseasonByName.get(key);
     const sticky = stickyByName.has(key) ? stickyByName.get(key) : null;
 
     return {
       name: p.name,
       pos: p.pos,
-      school: p.school,
-      tier: p.tier,
-      preDraftPick: p.pick,
-      draftPick: cap ? cap.pick : null,
-      nbaTeam: cap ? cap.team : null,
-      drafted: !!cap,
+      preDraftPick: p.board,
+      draftPick: p.pick,
+      nbaTeam: p.team,
+      drafted: p.pick != null,
       offseasonComposite: off ? off.composite : null,
       offseasonGames: off ? off.games : null,
       stickyScore: sticky,
@@ -360,14 +345,14 @@ async function main() {
   const lines = players.map(p => {
     return `  { rank: ${p.rank}, name: ${JSON.stringify(p.name)}, pos: ${JSON.stringify(p.pos)}, ` +
       `nbaTeam: ${JSON.stringify(p.nbaTeam)}, drafted: ${p.drafted}, draftPick: ${p.draftPick ?? 'null'}, ` +
-      `preDraftPick: ${p.preDraftPick}, tier: ${JSON.stringify(p.tier)}, ` +
+      `preDraftPick: ${p.preDraftPick}, ` +
       `offseasonComposite: ${p.offseasonComposite ?? 'null'}, stickyScore: ${p.stickyScore !== null && p.stickyScore !== undefined ? Math.round(p.stickyScore * 100) / 100 : 'null'}, ` +
       `compositeScore: ${p.compositeScore}, signalsUsed: ${JSON.stringify(p.signalsUsed)} }`;
   });
 
   const now = new Date().toISOString().slice(0, 10);
   const out = `// ============================================================
-//  POST-DRAFT BEST AVAILABLE BOARD — 2026 Draft Class
+//  POST-DRAFT BEST AVAILABLE BOARD — Jahrgang ${YEAR}
 // ============================================================
 //  AUTO-GENERIERT von scripts/build-postdraft-board.js über die
 //  "Daily 9cat Live Scores" GitHub Action. Nicht von Hand editieren.
@@ -379,7 +364,7 @@ async function main() {
 //  Sticky Score aus Pizzaratops/Summer-League-Modell (25%).
 //
 //  Shape: POSTDRAFT_BOARD = [ { rank, name, pos, nbaTeam, drafted,
-//    draftPick, preDraftPick, tier, offseasonComposite, stickyScore,
+//    draftPick, preDraftPick, offseasonComposite, stickyScore,
 //    compositeScore, signalsUsed }, ... ]
 // ============================================================
 

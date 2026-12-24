@@ -99,7 +99,7 @@
     const W = prWeeks(data), PS = psWeeks(data);
     const pr = W.length ? W[W.length - 1].teams.find(t => nba.canonTeam(t.abbr) === abbr) : null;
     const list = players(ctx, abbr);
-    const rankLabel = Array.isArray(data.DYNASTY_PLAYERS) ? 'Dynasty-Rang' : 'Projections-Rang 26/27';
+    const rankLabel = Array.isArray(data.DYNASTY_PLAYERS) ? 'Dynasty-Rang' : 'Projections-Rang';
 
     let power = '';
     if (pr) {

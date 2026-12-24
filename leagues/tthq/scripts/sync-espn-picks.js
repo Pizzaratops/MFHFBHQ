@@ -37,9 +37,20 @@
 //  scripts/data/pick-trades-manual.txt +
 //  scripts/apply-pick-journal.js.
 //
+//  JAHRESWECHSEL (seit 23.12.2026)
+//  Wird ein Jahr bei ESPN zum naechsten Draft, stehen dort erst einmal alle
+//  Picks beim urspruenglichen Team, bis der LM die frueheren Trades nachtraegt.
+//  Solange ESPN weniger als die Haelfte der Trades kennt, die picks.js und das
+//  Journal fuer dieses Jahr fuehren, zaehlt von ESPN nur, was dort getradet ist.
+//
+//  KEEPER (seit 23.12.2026)
+//  Vor dem Draft kommt die Keeper-Auswahl aller Teams aus ESPN (draftStrategy,
+//  nur mit Cookies sichtbar) nach data/keepers-live.js. Nach dem Draft bleibt
+//  die Datei stehen.
+//
 //  WAS DAS SCRIPT SCHREIBT
 //  NICHT direkt in data/picks.js (das ist von Hand gepflegt, inklusive
-//  Kommentaren und der Sonderstruktur DRAFT_2026_SLOT_ORDER). Stattdessen
+//  Kommentaren und der Sonderstruktur DRAFT_SLOT_ORDER). Stattdessen
 //  nach data/picks-live.js, im selben Muster wie data/rosters-live.js:
 //  eine schlanke Override-Liste, die js/admin.js beim Laden ueber die
 //  handgepflegten Picks legt, BEVOR ein manueller Admin-Override greift
@@ -58,10 +69,14 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const vm = require('vm');
+const { load, SPORT_DATA } = require('../../../sports/nba/scripts/lib/names');
 
 const ROOT = path.join(__dirname, '..');
 const PICKS_JS = path.join(ROOT, 'data', 'picks.js');
 const OUT = path.join(ROOT, 'data', 'picks-live.js');
+const ROUNDS = 4; // Rookie-Draft: vier Runden
+const KEEPERS_OUT = path.join(ROOT, 'data', 'keepers-live.js');
+const COOKIE = process.env.ESPN_S2 ? { Cookie: `espn_s2=${process.env.ESPN_S2}${process.env.SWID ? `; SWID=${process.env.SWID}` : ''}` } : {};
 
 function loadConfig() {
   const code = fs.readFileSync(path.join(ROOT, 'js', 'espn-sync.js'), 'utf8');
@@ -74,24 +89,21 @@ function loadConfig() {
   return sandbox.__CFG__;
 }
 
-// Nur zum Gegenpruefen, ob ein (year,round,originalOwner)-Tripel
-// ueberhaupt in der handgepflegten Basis existiert -- das Script legt
-// NIE einen neuen Pick an, ein unbekanntes Tripel ist immer ein Zeichen
-// fuer eine falsche Team-Zuordnung, kein neuer Pick.
-function loadKnownPickKeys() {
-  const code = fs.readFileSync(PICKS_JS, 'utf8');
+// Stand der Picks eines Jahres laut picks.js + Journal: "runde-ursprung" -> Besitzer. Ein Jahr,
+// das picks.js noch nicht fuehrt, ist leer (dann gilt jeder Pick mit bekanntem Team, siehe nba.js picks()).
+function loadKnownOwners(year, manuell) {
   const sandbox = {};
   vm.createContext(sandbox);
-  vm.runInContext(`${code}\nthis.__PICKS__ = PICKS;`, sandbox);
-  const keys = new Set();
-  (sandbox.__PICKS__ || []).forEach(p => keys.add(`${p.year}-${p.round}-${p.originalOwner}`));
-  return keys;
+  vm.runInContext(`${fs.readFileSync(PICKS_JS, 'utf8')}\nthis.__PICKS__ = PICKS;`, sandbox);
+  const owners = new Map();
+  (sandbox.__PICKS__ || []).concat(manuell).filter(p => p.year === year).forEach(p => owners.set(`${p.round}-${p.originalOwner}`, p.currentOwner));
+  return owners;
 }
 
 function httpsGetJson(url) {
   return new Promise((resolve, reject) => {
     https.get(url, {
-      headers: { 'User-Agent': 'taco-tuesday-hq-bot', 'Accept': 'application/json' },
+      headers: { 'User-Agent': 'taco-tuesday-hq-bot', 'Accept': 'application/json', ...COOKIE },
     }, res => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         return httpsGetJson(res.headers.location).then(resolve, reject);
@@ -114,22 +126,20 @@ function httpsGetJson(url) {
 //  LIVE DRAFT (01.10.2026): gemachte Picks aus ESPN (Offline Draft,
 //  vom LM eingetragen) -> data/live-draft-espn.js. Die Seite
 //  #/tthq/livedraft legt das unter die handgepflegte
-//  data/live-draft-2026.js (Handeinträge haben Vorrang).
+//  data/live-draft.js (Handeinträge haben Vorrang).
 //  Keeper (keeper:true) und leere Picks (playerId <= 0) werden
 //  ignoriert. Namen über view=mRoster wie fetch-draft-results-espn.js.
 // ============================================================
-async function writeLiveDraft(cfg, picks) {
+function writeLiveDraft(cfg, picks, nameById) {
   const LIVE_OUT = path.join(ROOT, 'data', 'live-draft-espn.js');
   const made = picks.filter(p => p.playerId > 0 && !p.keeper);
-  const nameById = new Map();
-  if (made.length) {
-    const base = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}`;
-    const rosterData = await httpsGetJson(`${base}?view=mRoster&view=mTeam`);
-    (rosterData.teams || []).forEach(t => (t.roster?.entries || []).forEach(en => {
-      const pl = (en.playerPoolEntry || {}).player || {};
-      if (pl.id && pl.fullName) nameById.set(pl.id, pl.fullName);
-    }));
-  }
+  // Namen der bisherigen Datei behalten: Wer später gedroppt wird, steht in keinem Kader mehr
+  try {
+    const sandbox = {};
+    vm.createContext(sandbox);
+    vm.runInContext(`${fs.readFileSync(LIVE_OUT, 'utf8')}\nthis.L = LIVE_DRAFT_ESPN;`, sandbox);
+    sandbox.L.picks.forEach(p => { if (p.spieler && !nameById.has(p.playerId)) nameById.set(p.playerId, p.spieler); });
+  } catch (e) { /* erste Datei */ }
   const teamsPerRound = Math.max(...picks.map(p => p.roundPickNumber || 0), 12);
   const rows = made.map(p => {
     const round = p.roundId;
@@ -153,7 +163,7 @@ async function writeLiveDraft(cfg, picks) {
 //  AUTO-GENERIERT von scripts/sync-espn-picks.js (TTHQ-Sync).
 //  Gemachte Picks des laufenden ESPN-Drafts (Saison ${cfg.ESPN_SEASON}) für
 //  die Seite #/tthq/livedraft. Nicht von Hand editieren -- Korrekturen
-//  gehören in data/live-draft-2026.js (hat Vorrang).
+//  gehören in data/live-draft.js (hat Vorrang).
 //  Zuletzt geändert: ${now}
 // ============================================================
 
@@ -166,49 +176,49 @@ const LIVE_DRAFT_ESPN = {
   console.log(`  Live Draft: ${rows.length} Picks nach ${path.relative(ROOT, LIVE_OUT)} geschrieben.`);
 }
 
+// Keeper-Auswahl je Team vor dem Draft
+function writeKeepers(cfg, data, nameById) {
+  if ((data.draftDetail || {}).drafted) return;
+  const year = cfg.ESPN_SEASON - 1, teams = {};
+  (data.teams || []).forEach(t => {
+    const id = cfg.ESPN_TO_TT_TEAM[t.id], keep = (t.draftStrategy || {}).keeperPlayerIds || [];
+    if (id !== undefined && keep.length) teams[id] = keep.map(pid => nameById.get(pid)).filter(Boolean);
+  });
+  if (!Object.keys(teams).length) return;
+  const body = JSON.stringify(teams);
+  if (fs.existsSync(KEEPERS_OUT) && fs.readFileSync(KEEPERS_OUT, 'utf8').includes(`teams: ${body},`)) return;
+  fs.writeFileSync(KEEPERS_OUT, `// AUTO-GENERIERT von scripts/sync-espn-picks.js: Keeper-Auswahl aller Teams laut ESPN vor dem Draft ${year}.
+const KEEPERS_LIVE = {
+  year: ${year},
+  stand: "${new Date().toISOString()}",
+  quelle: "ESPN",
+  teams: ${body},
+};
+`, 'utf8');
+  console.log(`  Keeper ${year}: ${Object.values(teams).reduce((n, l) => n + l.length, 0)} Spieler von ${Object.keys(teams).length} Teams.`);
+}
+
 async function main() {
   const cfg = loadConfig();
   const ttYear = cfg.ESPN_SEASON - 1;
-  const knownKeys = loadKnownPickKeys();
 
-  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mDraftDetail`;
+  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${cfg.ESPN_SEASON}/segments/0/leagues/${cfg.ESPN_LEAGUE_ID}?view=mDraftDetail&view=mRoster&view=mTeam`;
   const data = await httpsGetJson(url);
   const picks = (data.draftDetail && data.draftDetail.picks) || [];
   if (!picks.length) throw new Error('draftDetail.picks ist leer -- ESPN liefert für diese Saison keine Picks');
 
+  const nameById = new Map();
+  (data.teams || []).forEach(t => ((t.roster || {}).entries || []).forEach(en => {
+    const pl = (en.playerPoolEntry || {}).player || {};
+    if (pl.id && pl.fullName) nameById.set(pl.id, pl.fullName);
+  }));
+  // Frisch gezogene Spieler stehen evtl. noch in keinem Kader der Liga: Namen aus den NBA-Kadern (gleiche ESPN-ID)
+  const NBA_TEAMS = (load(path.join(SPORT_DATA, 'nba-rosters.js'), ['NBA_ROSTERS']).NBA_ROSTERS || {}).teams || {};
+  Object.values(NBA_TEAMS).flat().forEach(p => { const id = Number(p.id); if (id && !nameById.has(id)) nameById.set(id, p.n); });
   // Live Draft: bereits gemachte Picks (Spieler) mitschreiben, für
   // #/tthq/livedraft. Fehler hier dürfen den Pick-Besitz-Sync nicht stoppen.
-  try { await writeLiveDraft(cfg, picks); }
+  try { writeLiveDraft(cfg, picks, nameById); writeKeepers(cfg, data, nameById); }
   catch (e) { console.warn('  Live-Draft-Datei nicht geschrieben (nicht kritisch):', e.message); }
-
-  const updates = [];
-  const uebersprungen = [];
-
-  picks.forEach(p => {
-    const espnOriginal = Array.isArray(p.owningTeamIds) ? p.owningTeamIds[0] : undefined;
-    const espnCurrent = p.teamId;
-    if (espnOriginal === undefined || espnCurrent === undefined) return;
-
-    const ttOriginal = cfg.ESPN_TO_TT_TEAM[espnOriginal];
-    const ttCurrent = cfg.ESPN_TO_TT_TEAM[espnCurrent];
-    // Kein Mapping heisst Taxi Squad, Free-Agent-Slot o.ae. -- nichts,
-    // das TTHQ als Liga-Team kennt. Ueberspringen statt raten.
-    if (ttOriginal === undefined || ttCurrent === undefined) return;
-
-    const key = `${ttYear}-${p.roundId}-${ttOriginal}`;
-    if (!knownKeys.has(key)) {
-      // Existiert in data/picks.js nicht -- entweder eine falsche
-      // Team-Zuordnung in ESPN_TO_TT_TEAM, oder ein Pick, den die Basis
-      // (noch) nicht kennt. Wird gemeldet, aber NICHT angelegt.
-      uebersprungen.push({ overallPickNumber: p.overallPickNumber, round: p.roundId, ttOriginal, ttCurrent, grund: 'unbekanntes (year,round,originalOwner)-Tripel' });
-      return;
-    }
-
-    updates.push({
-      year: ttYear, round: p.roundId, originalOwner: ttOriginal, currentOwner: ttCurrent,
-      overallPickNumber: p.overallPickNumber, // nur zur Nachvollziehbarkeit im Diff, nicht fachlich genutzt
-    });
-  });
 
   // data/picks-live.js wird von ZWEI Scripts gemeinsam gefuellt: diesem
   // hier (automatisch, nur der bevorstehende Draft) und
@@ -227,9 +237,48 @@ async function main() {
         bestehendManuell = sandbox.__EXIST__.manuell;
       }
       if (sandbox.__EXIST__ && Array.isArray(sandbox.__EXIST__.automatisch)) {
-        bestehendAuto = sandbox.__EXIST__.automatisch;
+        bestehendAuto = sandbox.__EXIST__.automatisch.filter(u => u.year === ttYear); // nicht die des letzten Drafts
       }
     } catch (e) { /* vorherige Datei kaputt/leer -- ohne manuellen Teil neu schreiben */ }
+  }
+
+  const bekannt = loadKnownOwners(ttYear, bestehendManuell);
+
+  let updates = [];
+  const uebersprungen = [];
+
+  picks.forEach(p => {
+    const espnOriginal = Array.isArray(p.owningTeamIds) ? p.owningTeamIds[0] : undefined;
+    const espnCurrent = p.teamId;
+    if (espnOriginal === undefined || espnCurrent === undefined) return;
+
+    const ttOriginal = cfg.ESPN_TO_TT_TEAM[espnOriginal];
+    const ttCurrent = cfg.ESPN_TO_TT_TEAM[espnCurrent];
+    // Kein Mapping heisst Taxi Squad, Free-Agent-Slot o.ae. -- nichts,
+    // das TTHQ als Liga-Team kennt. Ueberspringen statt raten.
+    if (ttOriginal === undefined || ttCurrent === undefined) return;
+
+    if (p.roundId > ROUNDS) return; // dahinter stehen bei ESPN nur Keeper-Plätze
+    if (bekannt.size && !bekannt.has(`${p.roundId}-${ttOriginal}`)) {
+      // Existiert in data/picks.js nicht -- entweder eine falsche
+      // Team-Zuordnung in ESPN_TO_TT_TEAM, oder ein Pick, den die Basis
+      // (noch) nicht kennt. Wird gemeldet, aber NICHT angelegt.
+      uebersprungen.push({ overallPickNumber: p.overallPickNumber, round: p.roundId, ttOriginal, ttCurrent, grund: 'unbekanntes (year,round,originalOwner)-Tripel' });
+      return;
+    }
+
+    updates.push({
+      year: ttYear, round: p.roundId, originalOwner: ttOriginal, currentOwner: ttCurrent,
+      overallPickNumber: p.overallPickNumber, // nur zur Nachvollziehbarkeit im Diff, nicht fachlich genutzt
+    });
+  });
+
+  // Hat der LM die Trades aus den Vorjahren schon bei ESPN eingetragen? (siehe JAHRESWECHSEL oben)
+  const alteTrades = [...bekannt].filter(([k, owner]) => owner !== Number(k.split('-')[1]));
+  const beiEspn = alteTrades.filter(([k]) => updates.some(u => `${u.round}-${u.originalOwner}` === k && u.currentOwner !== u.originalOwner)).length;
+  if (updates.length && beiEspn < alteTrades.length / 2) {
+    console.log(`  ESPN kennt erst ${beiEspn} von ${alteTrades.length} früheren Trades für ${ttYear}, übernommen wird von dort nur, was getradet ist.`);
+    updates = updates.filter(u => u.currentOwner !== u.originalOwner);
   }
 
   // Schutz (30.09.2026): Seit dem Keeper Lock lieferte ESPN Picks ohne
@@ -238,7 +287,7 @@ async function main() {
   // gar keine Zuordnung, bleibt die letzte bekannte Liste stehen.
   if (!updates.length && bestehendAuto.length) {
     console.warn(`  ESPN lieferte keine zuordenbaren Picks -- behalte ${bestehendAuto.length} bisherige Eintraege.`);
-    updates.push(...bestehendAuto);
+    updates = bestehendAuto;
   }
 
   const out = `// ============================================================

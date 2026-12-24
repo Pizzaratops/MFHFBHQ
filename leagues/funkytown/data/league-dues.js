@@ -15,8 +15,9 @@
 //  DUES_AMOUNT (optional, Zahl in Euro): Beitrag pro Team und Saison.
 //  Ist er gesetzt, zeigt die Seite zusätzlich die eingesammelte Summe.
 //
-//  Neue Saison: DUES_SEASONS vorne ergänzen, CURRENT_DUES_SEASON
-//  umstellen. Alte Einträge bleiben stehen und bilden die Historie.
+//  Neue Saison: kommt mit dem Saisonwechsel bei ESPN von selbst dazu
+//  (tools/nba-dues.js), hier nur die Zahlungen mit season: '2027/28'
+//  eintragen. Alte Einträge bleiben stehen und bilden die Historie.
 // ============================================================
 
 const DUES_SEASONS = ['2026/27'];

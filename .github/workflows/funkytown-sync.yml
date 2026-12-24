@@ -7,10 +7,13 @@ name: Funkytown Sync (Citizens of Funkytown)
 # Citizens-of-Funkytown, nur sportweite Eingaben (aliases, Roh-CSVs,
 # Aggregate, Off-Season, Rolling) kommen jetzt aus sports/nba/.
 #
+#   0. roll-season.js                -> Endstand nach dem Finale (season-history.js), neue Saison (js/espn-sync.js), seit 23.12.2026
 #   1. sync-espn-rosters.js          -> rosters-live.js
 #   2. sync-espn-matchups.js         -> season-matchups.js (Tabellenverlauf)
 #   3. build-team-analytics.js       -> team-analytics.js (braucht 1 + sportweite live-projections.js)
-#   4. build-best-available-board.js -> best-available-board.js
+#   4. refresh-players.js            -> players.js (NBA-Teams, neue Spieler, seit 23.12.2026)
+#   5. build-best-available-board.js -> best-available-board.js
+#   6. auction-day.js                am Draft-Tag: funkytown-live-auction.yml starten
 #   Projections (Baseline/Consensus/Live) sind seit 15.10.2026 sportweit
 #   (sports/nba/data/, gebaut in nba-sync.yml) -- EINE Quelle für alle NBA-Ligen.
 #
@@ -22,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # am Draft-Tag die Live-Mitschrift der Auktion starten
 
 jobs:
   sync:
@@ -52,6 +56,15 @@ jobs:
         with:
           node-version: 20
 
+      # Endstand sichern (ab März) und auf die neue Saison umstellen, sobald ESPN sie hat
+      - name: Saisonwechsel prüfen
+        id: roll
+        continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+        run: node ../../sports/nba/scripts/roll-season.js funkytown
+
       - name: ESPN Kader
         id: rosters
         continue-on-error: true
@@ -74,6 +87,11 @@ jobs:
         continue-on-error: true
         run: node scripts/build-team-analytics.js
 
+      - name: Spielerverzeichnis (NBA-Teams aktuell)
+        id: players
+        continue-on-error: true
+        run: node scripts/refresh-players.js
+
       - name: Best Available Board
         id: bestavail
         continue-on-error: true
@@ -89,11 +107,23 @@ jobs:
           SWID: ${{ secrets.SWID }}
         run: node ../../sports/nba/scripts/sync-week-stats.js --league=funkytown
 
+      # Termin steht in ESPN. Eine Stunde vorher beginnt die Mitschrift und läuft bis zum Ende der Auktion.
+      - name: Auktion heute? Live-Mitschrift starten
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          node scripts/auction-day.js || exit 0
+          N=$(gh run list --workflow=funkytown-live-auction.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$N" != 0 ]; then echo "Die Mitschrift läuft schon."; exit 0; fi
+          gh workflow run funkytown-live-auction.yml --ref main
+
       - name: Commit & Push falls geändert
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/
+          git add data/ js/
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -110,7 +140,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.weekstats.outcome == 'failure' || steps.draftres.outcome == 'failure' || steps.rosters.outcome == 'failure' || steps.matchups.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.bestavail.outcome == 'failure'
+        if: steps.roll.outcome == 'failure' || steps.players.outcome == 'failure' || steps.weekstats.outcome == 'failure' || steps.draftres.outcome == 'failure' || steps.rosters.outcome == 'failure' || steps.matchups.outcome == 'failure' || steps.analytics.outcome == 'failure' || steps.bestavail.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben). Die übrigen Daten wurden trotzdem gespeichert."
           exit 1

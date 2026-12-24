@@ -1,12 +1,13 @@
 // ============================================================
 //  Tool (NBA): Rolling Rankings — Rangverlauf je Spieler
 // ============================================================
-//  #/<liga>/rolling[/<2025|2026>[/<monthly|weekly>]]
+//  #/<liga>/rolling[/<Startjahr>[/<monthly|weekly>]]
 //
 //  Port von js/rolling-rankings.js (TTHQ = Funkytown). Daten sport-weit:
 //  - 2025/26: ROLLING_RANKINGS / RR_WEEKS (handkuratiert + BBM-Exporte)
-//  - 2026/27: ROLLING_RANKINGS_2026 / RR2026_MONTHS / RR2026_WEEKS
-//    (permanentes Archiv, täglich von scripts/build-rolling-archive.js)
+//  - ab 2026/27 je Saison eine Datei rolling-rankings-<saison>.js mit
+//    ROLLING_RANKINGS_<jahr> / RR<jahr>_MONTHS / RR<jahr>_WEEKS (täglich
+//    von scripts/build-rolling-archive.js, neue Saison kommt von selbst dazu)
 //  Form je Spieler: { name, rankings:{Monat:Rang}, weeklyRanks:{Woche:Rang}, eosRank }
 //
 //  Bis zu 3 Spieler anklicken → Verlauf als Bump-Chart. Instagram-
@@ -21,12 +22,15 @@
   const defaults = { sort: 'eos', dir: 1, q: '', sel: [], own: 'all' };
   const getState = ctx => ({ ...defaults, ...ctx.store.getJSON('nbarolling', {}) });
 
-  function season(ctx, key) {
-    const d = ctx.data;
-    if (key === '2026') return { key, label: '2026/27', players: d.ROLLING_RANKINGS_2026 || [], months: d.RR2026_MONTHS || [], weeks: d.RR2026_WEEKS || [], eosTitle: 'Saison-Rang (ganze Saison bis heute)' };
+  const SN = MFHFB.nbaSeason, YEARS = () => SN.archive(); // Startjahre, neueste Saison zuerst
+  function season(ctx, y) {
+    const d = ctx.data, base = { key: String(y), label: SN.name(y), over: SN.done(y) };
+    if (y > 2025) return { ...base, players: d['ROLLING_RANKINGS_' + y] || [], months: d[`RR${y}_MONTHS`] || [], weeks: d[`RR${y}_WEEKS`] || [], eosTitle: base.over ? 'Rang über die ganze Saison' : 'Saison-Rang (ganze Saison bis heute)' };
     // College: Monate kommen aus der Datei (RR_MONTHS, Nov–März)
-    return { key: '2025', label: '2025/26', players: d.ROLLING_RANKINGS || [], months: d.RR_MONTHS || RR_MONTHS_2025, weeks: d.RR_WEEKS || [], eosTitle: 'End of Season Rank' };
+    return { ...base, players: d.ROLLING_RANKINGS || [], months: d.RR_MONTHS || RR_MONTHS_2025, weeks: d.RR_WEEKS || [], eosTitle: 'End of Season Rank' };
   }
+  // gewählte Saison, sonst die neueste mit Daten
+  const yearOf = ctx => { const Y = YEARS(), p = Number(ctx.params[0]); return Y.includes(p) ? p : Y.find(y => season(ctx, y).players.length) || Y[0]; };
   const periods = (S, view) => (view === 'weekly' ? S.weeks.map(w => ({ key: String(w), label: 'W' + w })) : S.months.map(m => ({ key: m, label: MONTH_LABEL[m] || m })));
   const rankAt = (p, view, k) => { const v = (view === 'weekly' ? p.weeklyRanks : p.rankings) || {}; return v[k] ?? null; };
   const tier = r => (r == null ? 'none' : r <= 5 ? 't1' : r <= 15 ? 't2' : r <= 30 ? 't3' : r <= 60 ? 't4' : r <= 100 ? 't5' : 't6');
@@ -71,13 +75,12 @@
   function render(ctx) {
     const { data, ui, params } = ctx, e = ui.esc, nba = N();
     nba.init(data);
-    const S26 = season(ctx, '2026');
-    const sk = params[0] === '2025' || params[0] === '2026' ? params[0] : (S26.players.length ? '2026' : '2025');
+    const sk = yearOf(ctx);
     const view = params[1] === 'weekly' ? 'weekly' : 'monthly';
     const S = season(ctx, sk);
     const st = getState(ctx);
     st.sel = st.sel.filter(id => S.players[+id]).slice(0, MAX_SEL);
-    const tabs = `<div class="seg" role="tablist">${['2026', '2025'].map(k => `<a class="seg-btn${sk === k ? ' active' : ''}" href="${ctx.href('rolling', k, view)}">${season(ctx, k).label}</a>`).join('')}</div>
+    const tabs = `<div class="seg" role="tablist">${YEARS().map(k => `<a class="seg-btn${sk === k ? ' active' : ''}" href="${ctx.href('rolling', k, view)}">${season(ctx, k).label}</a>`).join('')}</div>
       <div class="seg" role="tablist">${[['monthly', 'Monatlich'], ['weekly', 'Wöchentlich']].map(([k, l]) => `<a class="seg-btn${view === k ? ' active' : ''}" href="${ctx.href('rolling', sk, k)}">${l}</a>`).join('')}</div>`;
     const head = `<div class="page-head"><h1 class="page-title display">📈 Rolling Rankings</h1>
       <div class="page-sub"><span class="explain">9-Cat-Rang je ${view === 'weekly' ? 'Woche' : 'Monat'}, bis zu ${MAX_SEL} Spieler antippen für den Verlauf.</span> Saison ${S.label}</div></div>`;
@@ -90,7 +93,7 @@
         <input type="search" class="search" placeholder="Spieler oder Fantasy-Team …" value="${e(st.q)}" data-q aria-label="Suchen">
         ${st.sel.length ? '<button type="button" class="seg-btn mp-btn" data-clear>✕ Auswahl leeren</button>' : ''}</div>
       ${st.sel.length ? `<div class="card bump-card"><div class="bump-names">${MFHFB.charts.chips(st.sel.map(id => S.players[+id]).filter(Boolean).map(p => p.name))}</div><div class="bump-wrap" data-bump>${chart(S, view, st.sel, 900)}</div><div class="bump-tip" hidden></div></div>` : ''}
-      <div class="table-wrap"><table class="table compact nba-rr"><thead><tr>${th('name', 'Spieler', 'nba-sticky')}${th('eos', sk === '2026' ? 'Saison' : 'EOS', 'num', S.eosTitle)}${P.map(x => th(x.key, x.label, 'num')).join('')}</tr></thead>
+      <div class="table-wrap"><table class="table compact nba-rr"><thead><tr>${th('name', 'Spieler', 'nba-sticky')}${th('eos', S.over ? 'EOS' : 'Saison', 'num', S.eosTitle)}${P.map(x => th(x.key, x.label, 'num')).join('')}</tr></thead>
         <tbody data-body>${tbody(ctx, S, view, st)}</tbody></table></div>`;
   }
 
@@ -107,8 +110,7 @@
     const q = root.querySelector('[data-q]');
     if (q) q.addEventListener('input', () => {
       save({ q: q.value }, false);
-      const sk = ctx.params[0] === '2025' || ctx.params[0] === '2026' ? ctx.params[0] : ((ctx.data.ROLLING_RANKINGS_2026 || []).length ? '2026' : '2025');
-      root.querySelector('[data-body]').innerHTML = tbody(ctx, season(ctx, sk), ctx.params[1] === 'weekly' ? 'weekly' : 'monthly', getState(ctx));
+      root.querySelector('[data-body]').innerHTML = tbody(ctx, season(ctx, yearOf(ctx)), ctx.params[1] === 'weekly' ? 'weekly' : 'monthly', getState(ctx));
     });
     const clr = root.querySelector('[data-clear]');
     if (clr) clr.addEventListener('click', () => save({ sel: [] }));
@@ -122,8 +124,7 @@
     });
     const wrap = root.querySelector('[data-bump]');
     if (wrap) {
-      const sk = ctx.params[0] === '2025' || ctx.params[0] === '2026' ? ctx.params[0] : ((ctx.data.ROLLING_RANKINGS_2026 || []).length ? '2026' : '2025');
-      const S = season(ctx, sk), view = ctx.params[1] === 'weekly' ? 'weekly' : 'monthly', sel = getState(ctx).sel;
+      const S = season(ctx, yearOf(ctx)), view = ctx.params[1] === 'weekly' ? 'weekly' : 'monthly', sel = getState(ctx).sel;
       MFHFB.charts.responsive(wrap, w => chart(S, view, sel, w));
       MFHFB.charts.bumpInteract(wrap, root.querySelector('.bump-tip'), id => save({ sel: getState(ctx).sel.filter(x => x !== id) }));
     }
@@ -131,7 +132,7 @@
 
   MFHFB.pages.register({
     id: 'rolling', section: 'players', label: 'Rolling Rankings', icon: '📈', applies: { sport: ['nba', 'cbb'] },
-    data: l => ['teams', '?rosters-live'].concat(l.sport === 'cbb' ? [] : ['?sport:aliases'], ['?sport:rolling-rankings', '?sport:rolling-rankings-2026-27']),
+    data: l => ['teams', '?rosters-live'].concat(l.sport === 'cbb' ? [] : ['?sport:aliases'], ['?sport:rolling-rankings'], YEARS().filter(y => y > 2025).map(y => '?sport:rolling-rankings-' + SN.tag(y))),
     title: () => 'Rolling Rankings', render, mount,
   });
 })();

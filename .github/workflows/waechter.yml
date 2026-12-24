@@ -58,6 +58,7 @@ jobs:
             /leagues/usm/data/
             /sports/nfl/
             /sports/nba/data/*.js
+            /sports/nba/season.js
             /sports/cbb/data/college-prospects.js
 
       - uses: actions/setup-node@v4

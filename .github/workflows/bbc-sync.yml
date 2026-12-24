@@ -5,6 +5,7 @@ name: BBC Sync (Banana Boat Crew)
 # aufgerufen (halbstündlich 06-22 Uhr Berlin, parallel zu TTHQ/Funkytown) und
 # ist zusätzlich manuell startbar. Liga privat → Secrets ESPN_S2 + SWID (wie BWP).
 #
+#   0. roll-season.js -> Endstand nach dem Finale, neue Saison zum Draft (js/espn-sync.js, seit 23.12.2026)
 #   1. sync-espn.js   -> teams, rosters-live, league-info, nba-schedule, draft-results, transactions
 #   2. build-points.js -> points.js (Fantasy-Punkte mit Liga-Scoring, braucht 1 + sportweite CSVs/Projections)
 
@@ -31,6 +32,15 @@ jobs:
         with:
           node-version: 20
 
+      # Endstand sichern (ab März) und auf die neue Saison umstellen, sobald ESPN sie hat
+      - name: Saisonwechsel prüfen
+        id: roll
+        continue-on-error: true
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+        run: node sports/nba/scripts/roll-season.js bbc
+
       - name: ESPN (Kader, Matchups, Spielplan, Draft, Transaktionen)
         id: espn
         continue-on-error: true
@@ -45,7 +55,7 @@ jobs:
         env:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           SWID: ${{ secrets.SWID }}
-        run: node sports/nba/scripts/sync-week-stats.js --league=bbc --espn=1761634032 --season=2027
+        run: node sports/nba/scripts/sync-week-stats.js --league=bbc
 
       - name: Fantasy-Punkte je Spieler
         id: points
@@ -56,7 +66,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add leagues/bbc/data/
+          git add leagues/bbc/data/ leagues/bbc/js/
           if git diff --cached --quiet; then
             echo "Keine Änderungen -- nichts zu committen."
             exit 0
@@ -71,7 +81,7 @@ jobs:
           exit 1
 
       - name: Fehlgeschlagene Schritte melden
-        if: steps.espn.outcome == 'failure' || steps.points.outcome == 'failure' || steps.weekstats.outcome == 'failure'
+        if: steps.roll.outcome == 'failure' || steps.espn.outcome == 'failure' || steps.points.outcome == 'failure' || steps.weekstats.outcome == 'failure'
         run: |
           echo "Mindestens ein Schritt ist fehlgeschlagen (siehe oben)."
           exit 1

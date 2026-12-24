@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt data/preseason-baseline-<Saison>.json (Vorsaison-Werte pro ESPN-Athlete-ID + Positions-Referenz).
 
-Einmal pro Jahr nach Ende der Regular Season laufen lassen (z.B. im September):
+Läuft seit 24.12.2026 von selbst einmal im Jahr ab Mai (.github/workflows/nba-rosters.yml). Von Hand:
     pip install pandas pyarrow
     python3 scripts/build-baseline.py 2027   # im Ordner sports/nba; 2027 = Saison 2026-27 (Endjahr)
                                              # Ausgabe: sports/nba/data/preseason-baseline-2026-27.json

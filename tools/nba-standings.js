@@ -2,14 +2,14 @@
 //  Tool (NBA): Tabelle + Liga-Historie + Saison-Archiv
 // ============================================================
 //  #/<liga>/standings        aktuelle Tabelle, Platzierungsverlauf, Podien
-//  #/<liga>/archive/<saison> Endstand + Kader einer Saison (nur Ligen mit
-//                            league.seasonArchive, aktuell TTHQ)
+//  #/<liga>/archive/<saison> Endstand + Kader einer Saison
 //
 //  Quellen (vorher je Liga verschieden, jetzt ein Modell):
-//  - TTHQ:      data/season-20xx-yy.js (SEASON_20xx_yy.standings, aus den
-//               ESPN-Exporten) — ersetzt die hart codierte Chart-Tabelle
-//               aus js/standings.js
-//  - Funkytown: SEASON_HISTORY (scripts/fetch-espn-standings.js)
+//  - ab 2026/27: SEASON_HISTORY (season-history.js), schreibt nach jedem
+//    Finale sports/nba/scripts/roll-season.js mit Endplatz, Bilanz und Kader
+//  - TTHQ bis 2025/26: data/season-20xx-yy.js (SEASON_20xx_yy.standings, aus
+//    den ESPN-Exporten) + league.finalPlaces
+//  - Funkytown bis 2025/26: SEASON_HISTORY (scripts/fetch-espn-standings.js)
 //  - laufende Saison: TEAM_RECORDS_LIVE (Kategorien-Bilanz) und, wenn
 //    vorhanden, SEASON_MATCHUPS (Matchup-Bilanz je Woche)
 // ============================================================
@@ -22,15 +22,14 @@
 
   function seasons(ctx) {
     const d = ctx.data, L = ctx.league;
-    if (L.seasonArchive) {
-      return L.seasonArchive.map((k, i) => {
-        const S = d[varName(k)];
-        if (!S || !S.standings) return null;
-        return { key: k, label: k.replace('-', '/'), standings: L.finalPlaces ? mergeFinal(ctx, S.standings, i) : S.standings, rosters: S.rosters || null, final: !!L.finalPlaces };
-      }).filter(Boolean);
-    }
-    return (d.SEASON_HISTORY || []).slice().sort((a, b) => a.espnSeason - b.espnSeason)
-      .map(s => ({ key: String(s.espnSeason), label: String(s.label || s.espnSeason).replace('Saison ', ''), standings: s.standings || [], rosters: null }));
+    const hand = (L.seasonArchive || []).map((k, i) => {
+      const S = d[varName(k)];
+      if (!S || !S.standings) return null;
+      return { key: k, label: k.replace('-', '/'), standings: L.finalPlaces ? mergeFinal(ctx, S.standings, i) : S.standings, rosters: S.rosters || null, final: !!L.finalPlaces };
+    }).filter(Boolean);
+    const auto = (d.SEASON_HISTORY || []).filter(s => !hand.some(h => h.key === s.key))
+      .map(s => ({ key: s.key, label: String(s.label || s.key).replace('Saison ', ''), standings: s.standings || [], rosters: Object.keys(s.rosters || {}).length ? s.rosters : null, final: true }));
+    return hand.concat(auto).sort((a, b) => a.key.localeCompare(b.key));
   }
 
   // Endplatzierung (league.finalPlaces, nach Playoffs) + Archiv (Bilanz/Kader
@@ -140,7 +139,7 @@
         <h2 class="group-title">🏆 Podium je Saison</h2>
         <div class="table-wrap"><table class="table compact"><thead><tr><th>Saison</th><th>🥇 Champion</th><th>🥈 Zweiter</th><th>🥉 Dritter</th><th class="num">Teams</th></tr></thead>
           <tbody>${model.S.slice().reverse().map(s => { const at = p => s.standings.find(r => r.place === p); return `<tr>
-            <td class="strong">${league.seasonArchive ? `<a href="${ctx.href('archive', s.key)}" title="Endstand und Kader dieser Saison unten im Archiv">${e(s.label)}</a>` : e(s.label)}</td>
+            <td class="strong">${s.rosters ? `<a href="${ctx.href('archive', s.key)}" title="Endstand und Kader dieser Saison unten im Archiv">${e(s.label)}</a>` : e(s.label)}</td>
             <td>${cell(at(1))}</td><td>${cell(at(2))}</td><td>${cell(at(3))}</td><td class="num">${s.standings.filter(r => r.place != null).length || s.standings.length}</td></tr>`; }).join('')}</tbody></table></div>
         <h2 class="group-title">Ewige Tabelle</h2>
         <div class="table-wrap"><table class="table compact"><thead><tr><th>Team</th><th class="num">Saisons</th><th class="num">Titel</th><th class="num">Podium</th><th class="num">Bestes</th><th class="num">Ø Platz</th></tr></thead>
@@ -175,31 +174,31 @@
   // über die Saison-Auswahl auch die Wochenverläufe der Vorjahre.
   MFHFB.pages.register({
     id: 'standings', section: 'standings', label: 'Tabelle', icon: '🏆', applies: { sport: ['nba'] },
-    data: ['teams', '?rosters-live', '?season-matchups'], title: () => 'Tabelle', render: rsRender, mount: rsMount,
+    data: ['teams', '?rosters-live', '?season-matchups', '?season-history'], title: () => 'Tabelle', render: rsRender, mount: rsMount,
   });
 
   // ---------- Historie & Archiv: ewige Werte oben, Saison-Archiv (Endstand + Kader) darunter ----------
   function archiveHtml(ctx) {
     const { ui, params } = ctx, e = ui.esc, nba = N();
-    const S = seasons(ctx);
-    if (!ctx.league.seasonArchive || !S.length) return '';
+    const S = seasons(ctx).filter(x => x.rosters);
+    if (!S.length) return '';
     const s = S.find(x => x.key === params[0]) || S[S.length - 1];
     const tmap = new Map(nba.leagueTeams(ctx.data, true).map(t => [t.id, t]));
     const tabs = `<div class="seg" role="tablist">${S.slice().reverse().map(x => `<a class="seg-btn${x.key === s.key ? ' active' : ''}" href="${ctx.href('archive', x.key)}">${e(x.label)}</a>`).join('')}</div>`;
     const cards = s.standings.slice().sort((a, b) => (a.place ?? 99) - (b.place ?? 99)).map(r => {
       const t = tmap.get(r.teamId);
-      const roster = (s.rosters && s.rosters[r.rosterKey]) || [];
+      const roster = (s.rosters && s.rosters[r.rosterKey]) || [], has = k => roster.some(p => p[k]);
       const medal = r.place == null ? '–' : r.place === 1 ? '🥇' : r.place === 2 ? '🥈' : r.place === 3 ? '🥉' : `${r.place}.`;
       return `<details class="card nba-arch mp-tc"${t ? ` style="${nba.tcStyle(t)}"` : ''}>
         <summary><span class="nba-arch-place">${medal}</span><span class="nba-arch-name"><strong>${e(r.name)}</strong>${t && t.name.toLowerCase() !== r.name.toLowerCase() ? `<small>heute ${e(t.name)}</small>` : !t ? '<small>existiert nicht mehr</small>' : ''}</span>
           <span class="nba-arch-rec"${s.final ? ' title="Bilanz der regulären Saison"' : ''}>${e(r.record || '')}${s.final && r.regPlace != null && r.regPlace !== r.place ? `<small>Reg. Saison: ${r.regPlace}.</small>` : ''}</span></summary>
-        ${roster.length ? `<div class="table-wrap"><table class="table compact"><thead><tr><th>Slot</th><th>Spieler</th><th>NBA</th><th>Pos</th><th>Zugang</th></tr></thead><tbody>
-          ${roster.map(p => `<tr><td class="muted">${e(p.slot || '')}</td><td class="strong">${e(p.name)}${p.inj ? ` <span class="nba-inj ${p.injStatus === 'DTD' ? 'dtd' : 'out'}">${e(p.injStatus || 'O')}</span>` : ''}</td><td>${e(String(p.team || '').toUpperCase())}</td><td class="muted">${e(p.pos || '')}</td><td class="muted">${e(p.acq || '')}</td></tr>`).join('')}
+        ${roster.length ? `<div class="table-wrap"><table class="table compact"><thead><tr>${has('slot') ? '<th>Slot</th>' : ''}<th>Spieler</th><th>NBA</th><th>Pos</th>${has('acq') ? '<th>Zugang</th>' : ''}</tr></thead><tbody>
+          ${roster.map(p => `<tr>${has('slot') ? `<td class="muted">${e(p.slot || '')}</td>` : ''}<td class="strong">${e(p.name)}${p.inj ? ` <span class="nba-inj ${p.injStatus === 'DTD' ? 'dtd' : 'out'}">${e(p.injStatus || 'O')}</span>` : ''}</td><td>${e(String(p.team || '').toUpperCase())}</td><td class="muted">${e(p.pos || '')}</td>${has('acq') ? `<td class="muted">${e(p.acq || '')}</td>` : ''}</tr>`).join('')}
         </tbody></table></div>` : '<p class="muted small" style="padding:0 14px 12px">Kein Kader überliefert.</p>'}
       </details>`;
     }).join('');
     return `<h2 class="group-title" id="st-archiv">📜 Saison-Archiv ${e(s.label)}</h2>
-      <p class="muted small explain">${s.final ? 'Endplatzierung nach Playoffs · Bilanz und Kader der regulären Saison (ESPN-Export)' : 'Endstand und Kader zum Saisonende (ESPN-Export)'} · Teamnamen wie damals · Team anklicken für den Kader</p>
+      <p class="muted small explain">${s.final ? 'Endplatzierung nach Playoffs · Bilanz und Kader der regulären Saison (ESPN)' : 'Endstand und Kader zum Saisonende (ESPN-Export)'} · Teamnamen wie damals · Team anklicken für den Kader</p>
       <div class="controls">${tabs}</div><div class="nba-arch-list">${cards}</div>`;
   }
 
@@ -211,7 +210,7 @@
     render(ctx) {
       N().init(ctx.data);
       return `<div class="page-head"><h1 class="page-title display">📜 Historie & Archiv</h1>
-        <div class="page-sub explain">Endplatzierungen aller bisherigen Saisons${ctx.league.seasonArchive ? ', darunter Endstand und Kader je Saison' : ''}. Die laufende Saison steht unter „Tabelle“.</div></div>
+        <div class="page-sub explain">Endplatzierungen aller bisherigen Saisons${seasons(ctx).some(s => s.rosters) ? ', darunter Endstand und Kader je Saison' : ''}. Die laufende Saison steht unter „Tabelle“.</div></div>
         ${historyHtml(ctx)}${archiveHtml(ctx)}`;
     },
     mount(root, ctx) {
@@ -264,16 +263,18 @@
     const { ui } = ctx, e = ui.esc, nba = N();
     nba.init(ctx.data);
     const M = rsModel(ctx);
+    // Laufend heißt: aktuelle ESPN-Saison und noch kein Endstand (der kommt nach dem Finale)
+    const running = s => s.current && !nba.finalOf(ctx.data, s.espnSeason);
     const live = !M || M.s.current;
     const mode = M ? M.mode : ((ctx.store.getJSON('rs', {}) || {}).mode || leagueMode(ctx));
     const liga = leagueMode(ctx);
-    const head = `<div class="page-head"><h1 class="page-title display">🏆 Tabelle</h1><div class="page-sub explain">${M ? e(M.s.label) + (M.s.current ? ' (laufend)' : '') : 'Laufende Saison'} · Liga wertet nach ${liga === 'matchups' ? 'Matchups (Most Categories)' : 'Kategorien: jede gewonnene Kategorie zählt als Sieg'}</div></div>`;
+    const head = `<div class="page-head"><h1 class="page-title display">🏆 Tabelle</h1><div class="page-sub explain">${M ? e(M.s.label) + (running(M.s) ? ' (laufend)' : '') : 'Laufende Saison'} · Liga wertet nach ${liga === 'matchups' ? 'Matchups (Most Categories)' : 'Kategorien: jede gewonnene Kategorie zählt als Sieg'}</div></div>`;
     const tmap = new Map(nba.leagueTeams(ctx.data, true).map(t => [t.id, t]));
     const info = id => { const i = (M && M.s.teams && M.s.teams[id]) || {}; const t = tmap.get(i.teamId); return { name: (M && M.s.current && t && t.name) || i.name || (t && t.name) || 'Team ' + id, t }; };
     const lastW = M ? M.weeks[M.weeks.length - 1] : null, prevW = M && M.weeks.length > 1 ? M.weeks[M.weeks.length - 2] : null;
     const final = M ? M.byWeek[lastW] : [];
     const controls = `<div class="controls">
-        ${M ? `<select class="tr-select" data-season aria-label="Saison">${M.S.map(s => `<option value="${s.espnSeason}"${s === M.s ? ' selected' : ''}>${e(s.label)}${s.current ? ' (laufend)' : ''}</option>`).join('')}</select>` : ''}
+        ${M ? `<select class="tr-select" data-season aria-label="Saison">${M.S.map(s => `<option value="${s.espnSeason}"${s === M.s ? ' selected' : ''}>${e(s.label)}${running(s) ? ' (laufend)' : ''}</option>`).join('')}</select>` : ''}
         <div class="seg" role="group" aria-label="Wertung">${[['cats', 'Kategorien'], ['matchups', 'Matchups']].map(([k, l]) => `<button type="button" class="seg-btn${mode === k ? ' active' : ''}" data-rsmode="${k}" title="${k === liga ? 'So wertet die Liga' : 'Alternative Wertung zum Vergleich'}">${l}${k === liga ? ' ✓' : ''}</button>`).join('')}</div>
         ${M ? `<span class="muted small">${M.weeks.length} Woche${M.weeks.length === 1 ? '' : 'n'}</span>` : ''}</div>`;
     let table;
@@ -296,7 +297,7 @@
       <p class="muted small explain">Tabellenplatz nach jeder Woche der regulären Saison (${mode === 'cats' ? 'Kategorien' : 'Matchups'}). Bis zu ${MAX_SEL} Teams hervorheben.</p>
       <div class="pick-row">${final.map(r => { const id = String(r.team), k = M.sel.indexOf(id); return `<button type="button" class="pick${k > -1 ? ' on ' + SEL_CLASSES[k] : ''}" data-rspick="${id}"><span>${e(info(r.team).name)}</span></button>`; }).join('')}</div>
       <div class="card bump-card"><div class="bump-wrap" data-bump>${rsChart(ctx, M, 900)}</div><div class="bump-tip" hidden></div></div>` : '';
-    return `${head}${controls}${table}${verlauf}`;
+    return `${head}${controls}${M ? nba.endNote(ctx, M.s.espnSeason) : ''}${table}${verlauf}`;
   }
   function rsMount(root, ctx) {
     const save = patch => { ctx.store.setJSON('rs', { ...(ctx.store.getJSON('rs', {}) || {}), ...patch }); ctx.refresh(); };

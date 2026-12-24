@@ -19,6 +19,10 @@
 //  Die Rohdateien werden nach 120 Tagen gelöscht — deshalb hält die Output-
 //  Datei alle bereits berechneten Spiele selbst fest und ergänzt nur neue.
 //
+//  Neue Saison (seit 23.12.2026 von selbst): Wochen und erster Spieltag kommen von der
+//  Banana Boat Crew. Steht die noch in der alten Saison, zählen Montag bis Sonntag ab dem
+//  ersten Spieltag. Die alten Wochen bleiben stehen, bis in der neuen gespielt ist.
+//
 //  Output: leagues/nba30/data/teams.js (LEAGUE_TEAMS), nba30-weeks.js (NBA30)
 //  Usage:  node leagues/nba30/scripts/sync-nba30.js   (läuft im NBA-Sync mit)
 // ============================================================
@@ -92,20 +96,28 @@ function bestLineup(players) {
 }
 
 // ---------- Wochen (BBC-Perioden) ----------
-const day0 = INFO.day0 || '2026-10-20';
+const NBA = require('../../../sports/nba/season.js');
+const files = fs.existsSync(RAW) ? fs.readdirSync(RAW).filter(f => /^daily-9cat_nba_\d{4}-\d{2}-\d{2}\.games\.json$/.test(f)).sort() : [];
+const lastDay = files.length ? files[files.length - 1].slice(15, 25) : new Date().toISOString().slice(0, 10), YEAR = NBA.of(lastDay); // Saison des letzten Spieltags
+const sameSeason = INFO.day0 && NBA.of(INFO.day0) === YEAR, firstDay = (files.find(f => NBA.of(f.slice(15, 25)) === YEAR) || '').slice(15, 25);
+const prev = load(OUT, 'NBA30');
+const day0 = sameSeason ? INFO.day0 : (prev && prev.season === NBA.tag(YEAR) && prev.day0) || firstDay || `${YEAR}-10-20`; // Rohdateien reichen nur 120 Tage zurück, der erste Spieltag steht deshalb auch in der Ausgabe
 const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const dayIdx = d => Math.round((new Date(d + 'T12:00:00Z') - new Date(day0 + 'T12:00:00Z')) / 864e5) + 1;
 const periodOf = {};
-Object.entries(INFO.periods || {}).forEach(([p, days]) => days.forEach(d => { periodOf[d] = Number(p); }));
-const weekOf = d => { const i = dayIdx(d); if (i < 1) return null; if (periodOf[i]) return periodOf[i]; return i <= 6 ? 1 : Math.floor((i - 7) / 7) + 2; };
-const weekDays = w => { const ds = Object.entries(periodOf).filter(([, p]) => p === w).map(([d]) => Number(d)); return ds.length ? ds.map(i => addDays(day0, i - 1)) : null; };
+if (sameSeason) Object.entries(INFO.periods || {}).forEach(([p, days]) => days.forEach(d => { periodOf[d] = Number(p); }));
+const toSunday = (7 - (new Date(day0 + 'T12:00:00Z').getUTCDay() || 7)) + 1; // Tage der ersten Woche bis Sonntag
+const weekOf = d => { const i = dayIdx(d); if (i < 1) return null; if (periodOf[i]) return periodOf[i]; return i <= toSunday ? 1 : Math.floor((i - toSunday - 1) / 7) + 2; };
+const weekDays = w => {
+  const ds = Object.entries(periodOf).filter(([, p]) => p === w).map(([d]) => Number(d));
+  if (ds.length) return ds.map(i => addDays(day0, i - 1));
+  return sameSeason ? null : Array.from({ length: w === 1 ? toSunday : 7 }, (_, k) => addDays(day0, (w === 1 ? 0 : toSunday + (w - 2) * 7) + k));
+};
 
 // ---------- bestehende Spiele + neue Rohdateien ----------
-const prev = load(OUT, 'NBA30');
 const games = new Map(); // `${date}|${team}` → Spiel
 if (prev && prev.weeks) Object.values(prev.weeks).forEach(W => Object.values(W.teams || {}).forEach(t => (t.games || []).forEach(g => { if (g.team) games.set(`${g.d}|${g.team}`, g); })));
 const pendingGames = new Map();
-const files = fs.existsSync(RAW) ? fs.readdirSync(RAW).filter(f => /^daily-9cat_nba_\d{4}-\d{2}-\d{2}\.games\.json$/.test(f)) : [];
 let fresh = 0;
 for (const f of files) {
   const date = f.match(/(\d{4}-\d{2}-\d{2})/)[1];
@@ -150,7 +162,8 @@ Object.entries(weeks).forEach(([w, W]) => {
   W.byes = Object.keys(TEAMS).filter(id => !W.teams[id]);
 });
 
-const totalGames = [...games.values()].length;
+const totalGames = [...games.values()].filter(g => g.d >= day0).length;
+if (!Object.values(weeks).some(W => Object.keys(W.teams).length) && prev && Object.keys(prev.weeks || {}).length) { console.log(`NBA 30: Saison ${NBA.name(YEAR)} hat noch keine Spiele, die Wochen von ${prev.season} bleiben stehen.`); process.exit(0); }
 if (!totalGames) { console.error('Abbruch: keine Spiele gefunden.'); process.exit(1); }
 
 fs.mkdirSync(DATA, { recursive: true });
@@ -167,7 +180,7 @@ fs.writeFileSync(path.join(DATA, 'teams.js'), head('LEAGUE_TEAMS — die 30 NBA-
 const season = Number(day0.slice(0, 4)) + 1;
 // Zeitstempel nur bei echter Änderung neu setzen (sonst Commit-Churn bei jedem NBA-Sync)
 const same = prev && JSON.stringify(prev.weeks) === JSON.stringify(weeks);
-const data = { season: `${season - 1}-${String(season).slice(2)}`, updated: same ? prev.updated : new Date().toISOString(), scoring: 'BBC (ESPN Points)', scoringKeys: SC, slots: SLOTS, weeks };
+const data = { season: `${season - 1}-${String(season).slice(2)}`, day0, updated: same ? prev.updated : new Date().toISOString(), scoring: 'BBC (ESPN Points)', scoringKeys: SC, slots: SLOTS, weeks };
 fs.writeFileSync(OUT, head(`NBA30 — Woche für Woche: beste Aufstellung je NBA-Team und Spiel (Saison ${data.season})`,
   'games[]: { d, team, opp, home, score:[eigene, gegnerische], pts, oppPts, lineup:[slot, name, pos, pts], bench:[name, pos, pts] }') +
   `const NBA30 = ${JSON.stringify(data)};\n`, 'utf8');

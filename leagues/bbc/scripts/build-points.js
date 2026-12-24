@@ -51,10 +51,9 @@ const fp = s => Object.entries(SC).reduce((a, [k, w]) => a + (Number(s[k]) || 0)
 const r1 = v => (v == null || !Number.isFinite(v) ? null : Math.round(v * 10) / 10);
 
 // ---------- Saison aus den Tages-CSVs ----------
-const now = new Date();
-const startYear = now.getUTCMonth() >= 7 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
-const SINCE = `${startYear}-10-01`;
-const files = fs.existsSync(CSV_DIR) ? fs.readdirSync(CSV_DIR).filter(f => /^daily-9cat_nba_\d{4}-\d{2}-\d{2}\.csv$/.test(f) && f.slice(15, 25) >= SINCE).sort() : [];
+// Die Saison der Liga (INFO.season = Endjahr), nicht die des Kalenders: Bis zum Draft im Oktober zeigt der Hub noch die alte
+const SINCE = `${INFO.season - 1}-10-01`, UNTIL = `${INFO.season}-07-01`;
+const files = fs.existsSync(CSV_DIR) ? fs.readdirSync(CSV_DIR).filter(f => /^daily-9cat_nba_\d{4}-\d{2}-\d{2}\.csv$/.test(f) && f.slice(15, 25) >= SINCE && f.slice(15, 25) < UNTIL).sort() : [];
 const parse = line => { const out = []; let cur = '', q = false; for (const c of line) { if (c === '"') q = !q; else if (c === ',' && !q) { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out; };
 const P = new Map();
 let lastDate = null;

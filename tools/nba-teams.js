@@ -52,17 +52,6 @@
     return a ? `<span class="nba-tage" title="Ø Alter des Kaders (${a.n} Spieler mit Geburtsdatum) · ${a.rank}. jüngstes von ${a.of} Teams">🎂 Ø ${fmtAge(a.avg)}</span>` : '';
   }
 
-  function countdownTargets(ctx) {
-    const d = ctx.data, out = [];
-    ((ctx.league.countdowns) || []).forEach(c => out.push({ label: c.label, at: new Date(c.iso) }));
-    if (d.KEEPER_LOCK_DATE && d.DRAFT_EVENT_DATE && d.KEEPER_LOCK_DATE === d.DRAFT_EVENT_DATE) out.push({ label: '🔒 Keeper Lock & 📋 Draft', at: new Date(d.DRAFT_EVENT_DATE) });
-    else {
-      if (d.KEEPER_LOCK_DATE) out.push({ label: '🔒 Keeper Lock', at: new Date(d.KEEPER_LOCK_DATE) });
-      if (d.DRAFT_EVENT_DATE) out.push({ label: '📋 Draft Day', at: new Date(d.DRAFT_EVENT_DATE) });
-    }
-    return out;
-  }
-
   function home(ctx) {
     const { league, data, href, ui } = ctx;
     const e = ui.esc, nba = N().init(data);
@@ -77,7 +66,7 @@
         <h1 class="page-title display">${e(league.emoji)} ${e(league.name)}</h1>
         <div class="page-sub">${e(league.platform)} · ${e(league.format)} · 9-Cat H2H · ${teams.filter(t => !t.inactive).length} Teams${season ? ` · Saison ${season - 1}/${String(season).slice(2)}` : ''}</div>
       </div>
-      ${MFHFB.ui.countdowns ? MFHFB.ui.countdowns(countdownTargets(ctx)) : ''}
+      ${MFHFB.ui.countdowns ? MFHFB.ui.countdowns(nba.draftDates(ctx)) : ''}
       <div class="nba-grid">${teams.filter(t => !t.inactive).map(card).join('')}${teams.filter(t => t.inactive).map(card).join('')}</div>`;
   }
 
@@ -126,7 +115,7 @@
   function keeperInfo(data, tid, year, picks) {
     const nPicks = picks.filter(p => p.year === year && p.currentOwner === tid).length;
     const max = (data.MAX_ROSTER_SIZE || 26) - nPicks;
-    const sel = data.KEEPERS && data.KEEPERS.teams ? data.KEEPERS.teams[tid] || null : null;
+    const K = N().keepers(data, year), sel = K ? K.teams[tid] || null : null;
     const n = sel ? sel.length : N().roster(data, tid).length;
     return { nPicks, max, sel, n, over: Math.max(0, n - max), free: sel ? Math.max(0, max - n) : 0 };
   }
@@ -134,8 +123,8 @@
   function keeperCard(ctx, t, year, picks) {
     const e = ctx.ui.esc, nba = N();
     const k = keeperInfo(ctx.data, t.id, year, picks);
-    const badge = k.sel ? (k.over ? `<span class="nba-kbadge bad">⚠️ ${k.over} zu viel</span>` : k.free ? `<span class="nba-kbadge free">${k.free} frei</span>` : '<span class="nba-kbadge ok">✓ passt</span>') : (k.over ? `<span class="nba-kbadge bad">⚠️ −${k.over}</span>` : '');
-    return `<div class="card nba-kcard${k.over ? ' over' : ''}" style="${nba.tcStyle(t)}">
+    const badge = k.sel ? (k.over ? `<span class="nba-kbadge bad">⚠️ ${k.over} zu viel</span>` : k.free ? `<span class="nba-kbadge free">${k.free} frei</span>` : '<span class="nba-kbadge ok">✓ passt</span>') : (k.over ? `<span class="nba-kbadge free">${k.over} ${k.over === 1 ? 'muss' : 'müssen'} bis zum Draft gehen</span>` : ''); // gewählt wird erst kurz vorher
+    return `<div class="card nba-kcard${k.sel && k.over ? ' over' : ''}" style="${nba.tcStyle(t)}">
       <div class="nba-kteam">${e(t.name)}</div>
       <div class="nba-krow"><span>Picks ${year}</span><b>${k.nPicks}</b></div>
       <div class="nba-krow"><span>Max. Keeper</span><b class="acc">${k.max}</b></div>
@@ -204,10 +193,10 @@
     const draftYear = nextDraftYear(data, picks);
     const years = [...new Set(picks.map(p => p.year))].filter(y => y >= draftYear).sort(); // gelaufene Drafts → Draft Results
     const rounds = [...new Set(picks.map(p => p.round))].sort((a, b) => a - b);
-    const slots = (data.DRAFT_2026_SLOT_ORDER || []).filter(s => s.round === 1).sort((a, b) => a.slot - b.slot);
+    const slots = nba.draftOrder(data, draftYear), ownerOf = s => (picks.find(p => p.year === draftYear && p.round === 1 && p.originalOwner === s.orig) || {}).currentOwner;
     const yearHtml = year => {
       const moved = picks.filter(p => p.year === year && p.currentOwner !== p.originalOwner);
-      const cols = year === 2026 && slots.length ? slots.map(s => ({ id: s.originalOwner, sub: `#${s.slot}${s.currentOwner !== s.originalOwner ? ' → ' + short(byId[s.currentOwner]) : ''}`, slot: s.slot })) : teams.map(t => ({ id: t.id }));
+      const cols = year === draftYear && slots.length ? slots.map(s => ({ id: s.orig, sub: `#${s.slot}${ownerOf(s) !== s.orig ? ' → ' + short(byId[ownerOf(s)]) : ''}`, slot: s.slot })) : teams.map(t => ({ id: t.id }));
       const cell = (round, c) => {
         const p = picks.find(x => x.year === year && x.round === round && x.originalOwner === c.id);
         if (!p) return '<td><span class="muted">—</span></td>';
@@ -216,21 +205,21 @@
         return `<td><span class="nba-pcell${traded ? ' traded' : ''}" title="${e(byId[p.currentOwner] ? byId[p.currentOwner].name : '')}${p.note ? ' · ' + e(p.note) : ''}">${traded ? '→ ' + e(short(byId[p.currentOwner])) : 'Eigener'}${c.slot ? `<small>${round}.${c.slot}</small>` : ''}</span></td>`;
       };
       return `<div class="card nba-pboard"><div class="card-head"><h2>${year} Draft</h2>${moved.length ? `<span class="muted" style="font-size:12px">${moved.length} getradet</span>` : ''}</div>
-        ${moved.length ? `<div class="nba-moved">🔄 ${moved.map(p => `${e(short(byId[p.originalOwner]))}s R${p.round} → ${e(short(byId[p.currentOwner]))}`).join(' · ')}</div>` : ''}
+        ${moved.length ? `<div class="nba-moved">🔄 ${moved.map(p => `R${p.round} ${e(short(byId[p.originalOwner]))} → ${e(short(byId[p.currentOwner]))}`).join(' · ')}</div>` : ''}
         ${data.DRAFT_NOTES && data.DRAFT_NOTES[year] ? `<div class="note" style="margin:10px 14px">${data.DRAFT_NOTES[year]}</div>` : ''}
         <div class="table-wrap"><table class="table compact nba-pmatrix"><thead><tr><th>Rnd</th>${cols.map(c => `<th title="${e((byId[c.id] || {}).owner || '')}">${e(short(byId[c.id]))}${c.sub ? `<small>${e(c.sub)}</small>` : ''}</th>`).join('')}</tr></thead>
           <tbody>${rounds.map(r => `<tr><td class="strong">R${r}</td>${cols.map(c => cell(r, c)).join('')}</tr>`).join('')}</tbody></table></div></div>`;
     };
-    const lock = data.KEEPER_LOCK_DATE || data.DRAFT_EVENT_DATE;
+    const D = nba.draftInfo(data), K = nba.keepers(data, draftYear), lock = D && D.year === draftYear ? D.keeperLock || D.date : null;
     const fmt = iso => new Date(iso).toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
     return `
       <div class="page-head"><h1 class="page-title display">🎟️ Pick-Übersicht</h1>
-        <div class="page-sub"><span class="explain">Pick-Besitz je Jahr</span> · ${data.PICKS_LIVE && data.PICKS_LIVE.aktualisiert ? `${draftYear} täglich aus ESPN (Stand ${new Date(data.PICKS_LIVE.aktualisiert).toLocaleDateString('de-DE')})` : 'manuell gepflegt'}</div></div>
+        <div class="page-sub"><span class="explain">Pick-Besitz je Jahr</span> · ${data.PICKS_LIVE && data.PICKS_LIVE.ttYear === draftYear ? `${draftYear} täglich aus ESPN (Stand ${new Date(data.PICKS_LIVE.aktualisiert).toLocaleDateString('de-DE')})` : 'aus der Trade-Historie, ab dem Sommer täglich aus ESPN'}</div></div>
       ${data.MAX_ROSTER_SIZE ? `<div class="card nba-keepers"><div class="card-head"><h2>🔑 Picks & Keeper ${draftYear}</h2>${lock ? `<span class="muted" style="font-size:12px">🔒 Keeper Lock: ${fmt(lock)} Uhr</span>` : ''}</div>
-        <div class="page-sub" style="padding:10px 14px 0"><span class="explain">Kadergröße ${data.MAX_ROSTER_SIZE} = Picks + Keeper. Weniger Picks = mehr mögliche Keeper.</span>${data.KEEPERS ? ` Keeper-Stand ${new Date(data.KEEPERS.stand).toLocaleDateString('de-DE')} (${e(data.KEEPERS.quelle)}).` : ''}</div>
+        <div class="page-sub" style="padding:10px 14px 0"><span class="explain">Kadergröße ${data.MAX_ROSTER_SIZE} = Picks + Keeper. Weniger Picks = mehr mögliche Keeper.</span>${K ? ` Keeper-Stand ${new Date(K.stand).toLocaleDateString('de-DE')} (${e(K.quelle)}).` : ''}</div>
         <div class="nba-kgrid">${teams.filter(t => !t.inactive).map(t => keeperCard(ctx, t, draftYear, picks)).join('')}</div></div>` : ''}
-      ${slots.length && draftYear === 2026 ? `<div class="card nba-lottery"><div class="card-head"><h2>🎰 2026 Lottery-Reihenfolge (R1)</h2></div><div class="table-wrap"><table class="table compact"><thead><tr><th class="num">Slot</th><th>NBA-Team</th><th>Herkunft</th><th>Besitzer</th><th>Notiz</th></tr></thead><tbody>
-        ${slots.map(s => `<tr><td class="num strong">#${s.slot}</td><td>${e(s.nbaTeam || '')}</td><td>${e((byId[s.originalOwner] || {}).name || '?')}</td><td class="${s.currentOwner !== s.originalOwner ? 'strong' : ''}">${e((byId[s.currentOwner] || {}).name || '?')}</td><td class="muted">${e(s.note || '—')}</td></tr>`).join('')}
+      ${slots.length ? `<div class="card nba-lottery"><div class="card-head"><h2>🎰 Reihenfolge ${draftYear}</h2><span class="muted" style="font-size:12px">${(data.DRAFT_SLOT_ORDER || {})[draftYear] ? 'nach der Lottery' : 'wie bei ESPN eingetragen'}</span></div><div class="table-wrap"><table class="table compact"><thead><tr><th class="num">Slot</th>${slots.some(s => s.nbaTeam) ? '<th>NBA-Team</th>' : ''}<th>Herkunft</th><th>Besitzer (R1)</th></tr></thead><tbody>
+        ${slots.map(s => `<tr><td class="num strong">#${s.slot}</td>${slots.some(x => x.nbaTeam) ? `<td>${e(s.nbaTeam)}</td>` : ''}<td>${e((byId[s.orig] || {}).name || '?')}</td><td class="${ownerOf(s) !== s.orig ? 'strong' : ''}">${e((byId[ownerOf(s)] || {}).name || '?')}</td></tr>`).join('')}
       </tbody></table></div></div>` : ''}
       ${years.map(yearHtml).join('')}`;
   }
@@ -292,7 +281,7 @@
   // die Team-Kacheln stehen unter „Teams & Kader“ (gleiche Funktion home()).
   MFHFB.pages.register({
     id: 'teams', section: 'teams', label: 'Teams & Kader', icon: '🧍', applies: A,
-    data: TEAM_DATA.concat(['?rankings', '?hashtag', '?players', '?picks', '?picks-live', '?trade-history']),
+    data: league => TEAM_DATA.concat(['?players'], league.keepers ? ['?rankings', '?hashtag', '?picks', '?picks-live', '?keepers-live', '?trade-history'] : []),
     title: ({ data, params }) => { const t = (data.TEAMS || []).find(x => x.id === Number(params[0])); return t ? t.name : 'Teams'; },
     render: ctx => (ctx.params[0] ? teamPage(ctx) : home(ctx)),
     mount(root, ctx) {
@@ -303,10 +292,10 @@
   });
   MFHFB.pages.register({
     id: 'picks', section: 'draft', label: 'Pick-Übersicht', icon: '🎟️', applies: { sport: ['nba'], keepers: [true] },
-    data: ['teams', '?rosters-live', '?picks', '?picks-live', '?trade-history'], render: picksPage, mount: mountPickLinks,
+    data: ['teams', '?rosters-live', '?picks', '?picks-live', '?keepers-live', '?trade-history'], render: picksPage, mount: mountPickLinks,
   });
   MFHFB.pages.register({
     id: 'draftresults', section: 'draft', label: 'Draft Results', icon: '🏆', applies: A,
-    data: ['teams', '?draft-results-active'], render: draftResults,
+    data: ['teams', '?rosters-live', '?draft-results-active'], render: draftResults,
   });
 })();

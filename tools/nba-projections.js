@@ -1,5 +1,5 @@
 // ============================================================
-//  Tool (NBA): Consensus Projections 2026/27
+//  Tool (NBA): Consensus Projections der Saison
 // ============================================================
 //  #/<liga>/projections
 //
@@ -194,7 +194,7 @@
     const th = (k, l, cls, t) => `<th class="${cls || ''}${st.sort === k ? ' sorted' : ''}"${t ? ` title="${t}"` : ''}><button type="button" class="th-sort" data-sort="${k}">${l}${arrow(k)}</button></th>`;
     const f = st.filters;
     const frow = (k, l) => `<label class="cp-f"><span>${l}</span><input type="number" step="any" placeholder="min" value="${f[k] && f[k].min != null ? f[k].min : ''}" data-filter="${k}|min"><input type="number" step="any" placeholder="max" value="${f[k] && f[k].max != null ? f[k].max : ''}" data-filter="${k}|max"></label>`;
-    return `<div class="page-head"><h1 class="page-title display">🔮 Projections 2026/27</h1>
+    return `<div class="page-head"><h1 class="page-title display">🔮 Projections ${nba.projSeason(data)}</h1>
         <div class="page-sub">${live ? `Saison live: Projection + echte Spiele, je Kategorie gedämpft (ein Spiel bewegt PTS ~14 %, STL ~4 % der Abweichung)${lg.n ? ` · ${lg.n} Spieler mit echten Spielen` : ' · noch keine Saisonspiele'}` : 'Preseason-Consensus: Mittel aus Josh Lloyd (BBM) und Hashtag Basketball, Stand zum Saisonstart'}</div></div>
       <div class="controls">${nba.modeControl()}
         ${ctx.data.LIVE_PROJECTIONS ? `<div class="seg" role="group" aria-label="Ansicht"><button type="button" class="seg-btn${live ? ' active' : ''}" data-view="live" title="Projection mit echten Saisonspielen gemischt">📈 Saison live</button><button type="button" class="seg-btn${live ? '' : ' active'}" data-view="pre" title="Reine Projection vor dem Saisonstart">🔮 Preseason</button></div>` : ''}
@@ -288,6 +288,6 @@
   MFHFB.pages.register({
     id: 'projections', section: 'players', label: 'Projections', icon: '🔮', applies: { sport: ['nba'] },
     data: ['teams', '?rosters-live', '?sport:aliases', 'sport:projections-consensus', '?sport:live-projections'],
-    title: () => 'Projections 2026/27', render, mount,
+    title: ({ data }) => `Projections ${N().projSeason(data)}`, render, mount,
   });
 })();
