@@ -15,8 +15,8 @@
 //                Node    require('…/sports/nba/scripts/lib/names').keyOf(name)
 //                Python  sports/nba/scripts/lib/names.py  key(name)
 //    Football    MFHFB.nflNames.key(name) / .search(q), Node require('…/sports/nfl/names.js').key(name)
-//  College und alte Draft-Jahrgänge haben eigene Regeln: Unter Tausenden Spielern gibt es echte Namensvetter
-//  (Michael Thomas und Mike Thomas), dort darf „Michael“ nicht „Mike“ sein.
+//  College und alte Draft-Jahrgänge ohne Kurzformen (base): Unter Tausenden Spielern gibt es echte Namensvetter
+//  (Nic Anderson von Loyola und Nick Anderson von San Diego State, Michael und Mike Thomas).
 //  Prüfung: node core/names-test.js
 // ============================================================
 
@@ -41,17 +41,18 @@
   const short = b => { const i = b.indexOf(' '), f = i > 0 ? FIRST[b.slice(0, i)] : null; return f ? f + b.slice(i) : b; };
   const plain = s => short(base(s));
 
-  // key(name) mit Alias-Liste { andere Schreibweise: übliche Schreibweise }, beide Seiten dürfen beliebig geschrieben sein
-  function keyer(aliases) {
-    const A = new Map(), back = new Map(), memo = new Map();
+  // key(name) mit Alias-Liste { andere Schreibweise: übliche Schreibweise }, beide Seiten dürfen beliebig geschrieben sein.
+  // rule = base: ohne Kurzformen, für College
+  function keyer(aliases, rule) {
+    const of = rule || plain, A = new Map(), back = new Map(), memo = new Map();
     Object.entries(aliases || {}).forEach(([from, to]) => {
-      const a = plain(from), b = plain(to);
+      const a = of(from), b = of(to);
       if (a !== b) { A.set(a, b); back.set(b, (back.get(b) || []).concat(a)); }
     });
     const key = raw => {
       if (!raw) return '';
       let k = memo.get(raw);
-      if (k === undefined) { k = plain(raw); k = A.get(k) || k; memo.set(raw, k); }
+      if (k === undefined) { k = of(raw); k = A.get(k) || k; memo.set(raw, k); }
       return k;
     };
     key.also = k => back.get(k) || []; // andere Schreibweisen dieses Schlüssels, für Suchfelder

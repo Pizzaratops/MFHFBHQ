@@ -285,7 +285,7 @@
     const files = (typeof page.data === 'function' ? page.data(l) : page.data) || [];
     MFHFB.data.load(l, l.sport === 'nba' && !files.some(f => /sport:aliases$/.test(f)) ? files.concat('?sport:aliases') : files)
       .then(data => {
-        if (MFHFB.nba && l.sport !== 'nfl') MFHFB.nba.aliases(data);
+        if (MFHFB.nba && l.sport !== 'nfl') MFHFB.nba.aliases(data, l.sport);
         const ctx = { league: l, data, params, href, ui: MFHFB.ui, store: leagueStore, sportStore };
         // Neu zeichnen ohne Routenwechsel (z.B. nach Klick auf einen
         // Modus-Umschalter). Daten sind gecacht, daher sofort.

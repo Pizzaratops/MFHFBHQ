@@ -58,6 +58,13 @@ for (const [sport, key, groups] of [['NBA', nba.keyOf, NBA], ['NFL', nfl.key, NF
   });
 }
 
+// College: ohne Kurzformen, dort gibt es echte Namensvetter
+{
+  const cbb = NAMES.keyer({}, NAMES.base);
+  [['Nic Anderson', 'Nick Anderson'], ['Nicholas Randall', 'Nick Randall']].forEach(([a, b]) => ok(cbb(a) !== cbb(b), `College: ${a} und ${b} fallen zusammen`));
+  [['Jamie Kaiser Jr.', 'Jamie Kaiser, Jr.', 'Jamie Kaiser'], ['Joaquim Boumtje Boumtje', 'Joaquim Boumtje-Boumtje']].forEach(g => ok(new Set(g.map(cbb)).size === 1, `College: ${g.join(' / ')}`));
+}
+
 // ---------- 2. Echte Kader: jeder Spieler ein eigener Schlüssel ----------
 const unique = (label, list, key) => {
   const m = new Map();

@@ -34,14 +34,17 @@ MFHFB.nba = (function () {
   // ---------- Namen ----------
   //  key('Luka Dončić') === key('Luka Doncic'), key('Kevin Porter Jr.') === key('Kevin Porter'), key('Alexandre Sarr') === key('Alex Sarr').
   //  Regel: core/names.js, dieselbe wie in den Skripten (sports/nba/scripts/lib/names.js). Ausnahmen: data/aliases.js.
+  //  College (sport 'cbb'): ohne Kurzformen und ohne Aliase, Nic und Nick Anderson sind dort zwei Spieler.
   let aliasSrc = null, keyFn = MFHFB.names.keyer({});
-  function aliases(data) {
-    const src = (data && data.NAME_FIRST_ALIASES) || null;
-    if (src ? src !== aliasSrc : aliasSrc && data && data.CBB_SCHOOLS) { aliasSrc = src; keyFn = MFHFB.names.keyer(src ? { ...data.NAME_AUTO_ALIASES, ...src } : {}); }
+  function aliases(data, sport) {
+    const src = (data && data.NAME_FIRST_ALIASES) || (sport === 'cbb' || (!sport && data && data.CBB_SCHOOLS) ? 'cbb' : null);
+    if (!src || src === aliasSrc) return;
+    aliasSrc = src;
+    keyFn = src === 'cbb' ? MFHFB.names.keyer({}, MFHFB.names.base) : MFHFB.names.keyer({ ...data.NAME_AUTO_ALIASES, ...src });
   }
   const key = raw => keyFn(raw);
   // Suchfeld: const passt = nba.search(q); passt(p.name, p.team). „doncic“ findet „Dončić“, „porter jr“ findet „Kevin Porter“
-  const search = q => MFHFB.names.search(q, key);
+  const search = q => MFHFB.names.search(q, aliasSrc === 'cbb' ? null : key); // Suche immer mit Kurzformen
   function init(data) {
     aliases(data);
     if (data && data.TEAMS_LIVE) seasonTeams(data);
