@@ -23,7 +23,7 @@ core/charts.js        SVG-Radar, Bump-Chart, Modal
 core/espn.js          ESPN-Abruf im Browser über den eigenen Cloudflare-Worker (+ Fallback-Proxies)
 core/flow.js          „Unter der Haube“ auf der Startseite: Weg der Daten von der Quelle bis zur Seite, mit Lämpchen und Zeiten vom Wächter,
                       dazu ein kleines Flow-Chart unter jeder Seite (Inhalt je Sportart: sports/nfl/flow.js, sports/nba/flow.js)
-core/gate.js          Passwort-Vorhang für persönliche Ansichten (Status Report, Meine Teams), kein echter Schutz
+core/gate.js          Passwort-Vorhang für den Status Report, kein echter Schutz
 core/entries.js       „✍️ Eintragen“: was ESPN und Sleeper nicht wissen (Beiträge, Foodball-Trades mit Picks, Verwarnungen, Aushänge,
                       Nachträge zum Regelwerk). Prüft Einträge und mischt sie beim Laden in die Daten; läuft im Browser und in Node
 core/entries-form.js  die Formulare dazu, sichtbar nur im Commish-Modus (#/commish, je Gerät)
@@ -48,7 +48,7 @@ ghost-screen/         Ghost Screen – Basketball-Taktikboard (eigene Seite, kei
                       vereins-plays.js (GS.VEREIN): Plays, die alle sehen („Unser Playbook“)
                       pixel.js: Pixel-Ansicht im Retro-Look (Umschalter „Taktik / 👾 Pixel“, gleiche Simulation)
 meine-teams/          Meine Teams – eigene Teams aller Ligen auf einen Blick, NFL-Playoffs zuerst, dann NBA (eigene Seite, Kachel über HUB_TOOLS,
-                      Passwort wie Status Report: core/gate.js). Team antippen → wer spielt in dieser Nacht, ich gegen Gegner; immer nur eins offen.
+                      ohne Passwort). Team antippen → wer spielt in dieser Nacht, ich gegen Gegner; immer nur eins offen.
                       model.js (Rechenlogik, Personen + Team-IDs in PEOPLE), app.js (Oberfläche), Prüfscript: node meine-teams/check.js
                       Runde und Gegner je NFL-Liga: Feld `po` in leagues/bwp/data/status-report.js (leagues/bwp/scripts/lib/playoff-stand.js)
 ballmon/              Ball-Mon – Monster-RPG im GBA-Stil mit Football-Kämpfen (eigene Seite, Kachel über HUB_TOOLS)

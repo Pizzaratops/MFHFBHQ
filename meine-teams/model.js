@@ -15,9 +15,9 @@
 
   // Wer sieht was? key = owner im Status Report. nba: Team-ID je Liga.
   const PEOPLE = [
-    { key: 'Bear Down', slug: 'bear-down', bwp: 'bear-witch-project', dope: 'milchreis',
+    { key: 'Bear Down', emoji: '🐻', slug: 'bear-down', bwp: 'bear-witch-project', dope: 'milchreis',
       nba: { tthq: 1, funkytown: 1, bbc: 2, worldcup: 1, nbafo: ['PHI', 'UT'], usm: true } },
-    { key: 'TeamBeermode', slug: 'teambeermode', bwp: 'team-beermode', dope: 'teambeermode',
+    { key: 'TeamBeermode', emoji: '🍺', slug: 'teambeermode', bwp: 'team-beermode', dope: 'teambeermode',
       nba: { bbc: 12 } },
   ];
 

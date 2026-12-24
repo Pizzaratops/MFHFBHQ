@@ -1,5 +1,5 @@
 // ============================================================
-//  Passwort-Vorhang für persönliche Ansichten (Status Report, „Meine Teams“)
+//  Passwort-Vorhang für persönliche Ansichten (Status Report)
 // ============================================================
 //  Rein clientseitig, KEIN echter Schutz (Code ist öffentlich) — nur gegen
 //  zufälliges Reinstolpern. Die Schlüssel müssen exakt zu den "label"-Werten

@@ -23,7 +23,7 @@
 @media (min-width: 900px) { .mt-cols { grid-template-columns: 1fr 1fr; } }
 .mt-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px 8px; min-width: 0; }
 .mt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.mt-head .display, .mt-gate .display { font-size: 32px; line-height: 1; font-weight: 800; }
+.mt-head .display { font-size: 32px; line-height: 1; font-weight: 800; }
 .mt-week { color: var(--muted); font-size: 14px; }
 .mt-lead { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.45; }
 
@@ -74,16 +74,9 @@
 .mt-done summary, .mt-install summary { cursor: pointer; min-height: 28px; }
 .mt-done p { padding-top: 4px; line-height: 1.5; }
 
-.mt-gate { max-width: 420px; padding-bottom: 20px; }
-.mt-gate p { margin: 8px 0 14px; color: var(--muted); line-height: 1.45; }
-.mt-gate form { display: grid; gap: 12px; justify-items: start; }
-.mt-gate label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; width: 100%; }
-.mt-gate input { font: inherit; font-size: 16px; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--muted); background: var(--bg); color: var(--text); width: 100%; }
-.mt-gate .mt-err { color: var(--hot); font-weight: 700; margin: 12px 0 0; }
 
 .mt-stand, .mt-foot { font-size: 13px; line-height: 1.5; color: var(--muted); }
 .mt-stand { margin: 14px 0 0; }
-.mt-link { background: none; border: 0; text-decoration: underline; color: inherit; padding: 8px 4px; }
 .mt-foot { max-width: 1080px; margin: 0 auto; padding: 4px 16px 28px; }
 .mt-install { margin: 0 0 10px; color: var(--text); }
 .mt-install p { margin: 6px 0; }

@@ -7,7 +7,7 @@
 // ============================================================
 
 (function () {
-  const M = MFHFB.meineTeams, gate = MFHFB.gate, main = document.getElementById('main');
+  const M = MFHFB.meineTeams, main = document.getElementById('main');
   const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Berlin';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
@@ -62,15 +62,7 @@
   }
 
   // ---------------- Ansicht ----------------
-  const people = () => `<div class="mt-people" role="group" aria-label="Person">${M.PEOPLE.map(p => `<button type="button" class="mt-person${p.key === S.person.key ? ' on' : ''}" data-person="${esc(p.slug)}" aria-pressed="${p.key === S.person.key}">${esc(gate.emoji(p.key))} ${esc(p.key)}${gate.isUnlocked(p.key) ? '' : ' <span aria-label="mit Passwort">🔒</span>'}</button>`).join('')}</div>`;
-
-  function gateView(wrong) {
-    main.innerHTML = `${people()}<section class="mt-card mt-gate"><h1 class="display">${esc(S.person.key)}</h1>
-      <p>Diese Ansicht hat dasselbe Passwort wie der Status Report.</p>
-      <form data-gate><label>Passwort<input type="password" autocomplete="off" required></label><button type="submit" class="mt-btn">Entsperren</button></form>
-      ${wrong ? '<p class="mt-err" role="alert">Falsches Passwort.</p>' : ''}</section>`;
-    const input = main.querySelector('input'); if (wrong) input.focus();
-  }
+  const people = () => `<div class="mt-people" role="group" aria-label="Person">${M.PEOPLE.map(p => `<button type="button" class="mt-person${p.key === S.person.key ? ' on' : ''}" data-person="${esc(p.slug)}" aria-pressed="${p.key === S.person.key}">${p.emoji} ${esc(p.key)}</button>`).join('')}</div>`;
 
   const TIP = { VF: 'Viertelfinale', HF: 'Halbfinale', F: 'Finale', AF: 'Achtelfinale', P3: 'Spiel um Platz 3', PO: 'Playoffs', '✓': 'Noch dabei', '1.': 'Champion' };
   function value(r) {
@@ -123,7 +115,7 @@
     const nba = `<section class="mt-card" aria-labelledby="h-nba"><div class="mt-head"><h2 class="display" id="h-nba">NBA</h2></div>
       <ul class="mt-list">${B.rows.map(row).join('')}</ul>${B.failed.length ? `<p class="mt-none">Gerade nicht erreichbar: ${esc(B.failed.join(', '))}</p>` : ''}</section>`;
     main.innerHTML = `${people()}<div class="mt-cols">${N.rows.length ? nfl + nba : nba + nfl}</div>
-      <p class="mt-stand">${stand ? `NFL-Daten vom ${new Date(stand).toLocaleString('de-DE', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })} Uhr.` : ''} <button type="button" class="mt-link" data-act="lock">Ansicht sperren</button></p>`;
+      <p class="mt-stand">${stand ? `NFL-Daten vom ${new Date(stand).toLocaleString('de-DE', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })} Uhr.` : ''}</p>`;
   }
 
   // Nur das Nötige neu zeichnen, damit das Auf- und Zuklappen weich läuft
@@ -142,7 +134,6 @@
   let run = 0;
   async function start(quiet) {
     const mine = ++run;
-    if (!gate.isUnlocked(S.person.key)) { gateView(); return; }
     if (!quiet) main.innerHTML = `${people()}<p class="mt-wait">Lade deine Teams …</p>`;
     try {
       const D = await load(S.person);
@@ -167,21 +158,15 @@
     else if (b.dataset.night) { S.night = b.dataset.night; const li = b.closest('.mt-row'); li.querySelector('.mt-fold-in').innerHTML = panel(find(S.open)); const on = li.querySelector('.mt-nights .on'); if (on) on.focus({ preventScroll: true }); }
     else if (b.dataset.person) choose(personOf(b.dataset.person));
     else if (b.dataset.act === 'reload') start(!!S.view);
-    else if (b.dataset.act === 'lock') { gate.lock(S.person.key); start(); }
     else if (b.dataset.act === 'theme') {
       const root = document.documentElement, dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, next = dark ? 'light' : 'dark';
       root.setAttribute('data-theme', next); try { localStorage.setItem('mfhfb:theme', next); } catch (e) { /* ignore */ }
     }
   });
-  main.addEventListener('submit', ev => {
-    if (!ev.target.matches('[data-gate]')) return;
-    ev.preventDefault();
-    if (gate.check(S.person.key, ev.target.querySelector('input').value)) { gate.unlock(S.person.key); start(); } else gateView(true);
-  });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S.at && Date.now() - S.at > 30 * 60000) start(true); });
   window.addEventListener('hashchange', () => { const p = personOf(location.hash.slice(1)); if (p && p !== S.person) choose(p); });
 
   if (!matchMedia('(display-mode: standalone)').matches && !navigator.standalone) document.getElementById('install').hidden = false;
-  S.person = personOf(location.hash.slice(1)) || personOf(store.get('person')) || M.PEOPLE.find(p => gate.isUnlocked(p.key)) || M.PEOPLE[0];
+  S.person = personOf(location.hash.slice(1)) || personOf(store.get('person')) || M.PEOPLE[0];
   start();
 })();

@@ -18,7 +18,7 @@
 // ============================================================
 
 (function () {
-  // Passwort-Vorhang: core/gate.js (gemeinsam mit der Seite „Meine Teams“)
+  // Passwort-Vorhang: core/gate.js
   const { isUnlocked, unlock, lock, check, emoji } = MFHFB.gate;
 
   // Status-Report-Dateien aller NFL-Ligen laden und zusammenführen

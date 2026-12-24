@@ -390,13 +390,13 @@ const LEAGUES = [
 // ------------------------------------------------------------
 const HUB_TOOLS = [
   {
-    // Eigene Teams aller Ligen auf einen Blick, NFL-Playoffs zuerst (seit 25.12.2026), Ordner meine-teams/, Passwort wie Status Report
+    // Eigene Teams aller Ligen auf einen Blick, NFL-Playoffs zuerst (seit 25.12.2026), Ordner meine-teams/, ohne Passwort
     key: 'meine-teams',
     name: 'Meine Teams',
     short: 'NFL-Playoffs und NBA auf einen Blick',
     emoji: '📋',
     href: 'meine-teams/',
-    chips: ['Wer spielt heute Nacht?', 'Ich gegen Gegner', 'Mit Passwort'],
+    chips: ['Wer spielt heute Nacht?', 'Ich gegen Gegner'],
     accent: '#e84a0c',
     accent2: '#13294b',
   },
