@@ -49,7 +49,8 @@ ballmon2/             Ball-Mon 2.0 – neue Fassung mit eigenem Spielstand (Kach
 css/hub.css           Shell (MFHFB-Navy/Orange, Barlow Condensed, Hell/Dunkel)
 css/app.css           Basis der nativen Ansicht (Layout, Navigation, Tabellen, Karten, Charts, Teilen)
 css/nfl.css, nba.css, cbb.css, usm.css  sportspezifische Styles
-automation/           waechter.js (prüft Läufe und Daten von Foodball + DOPE, startet neu, meldet per Issue),
+automation/           waechter.js (prüft Läufe und Daten von Foodball, DOPE, Taco Tuesday, Funkytown, Banana Boat Crew
+                      und US-Manager, startet neu, meldet per Issue),
                       aufstellung.js (Foodball + DOPE: leerer Startplatz, Bye oder Out → Karte auf der Startseite),
                       aufstellung-mail.js (dazu Do 18:30 Uhr und Di 10 Uhr eine Mail, nur wenn es etwas gibt),
                       eintragen.js (übernimmt „✍️“-Issues des Repo-Besitzers in leagues/<liga>/data/entries.js),

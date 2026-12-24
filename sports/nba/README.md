@@ -44,11 +44,14 @@ leagues/funkytown/          Repo-Layout von Citizens-of-Funkytown gespiegelt
 | livescores-aggregate.js | update-all-aggregates.js | Weekly/Monthly; letzte 8 Tage komplett, älter nur Sonntage/Monatsende, beendete Wettbewerbe nur der letzte Stand |
 | livescores-season.js | update-all-aggregates.js | **ganze Saison bis heute** (seit 16.10.2026), gleiche Ausdünnung (Monatsende) |
 | offseason-rankings.js | build-offseason-rankings.js | Summer League + Preseason |
-| rolling-rankings-2026-27.js | build-rolling-archive.js | laufende Saison; Stichtag = letzter Aggregat-Tag, eosRank = Saison-Rang |
+| rolling-rankings-<Saison>.js | build-rolling-archive.js | eine Datei je Saison, die laufende wächst mit; Stichtag = letzter Aggregat-Tag, eosRank = Saison-Rang |
 | postdraft-board.js | build-postdraft-board.js | Big Board + Draft Capital + Off-Season + Sticky Score (GitHub-CSV) |
-| nba-power-rankings.js, nba-power-score.js | build-nba-power-rankings.js / -score.js (09/21 Uhr) | Matchup-Wochen aus der TTHQ-Liga (`lib/matchup-weeks.js`: echte Spieltage aus `pointsByScoringPeriod`; ESPNs `matchupPeriods` nennt nur [Woche], bis 23.12.2026 galt deshalb jeder Tag als Woche). Die laufende Woche steht mit dem Stand von gestern dabei |
+| nba-power-rankings.js, nba-power-score.js | build-nba-power-rankings.js / -score.js (09/21 Uhr) | Matchup-Wochen aus der TTHQ-Liga (`lib/matchup-weeks.js`: echte Spieltage aus `pointsByScoringPeriod`; ESPNs `matchupPeriods` nennt nur [Woche], bis 23.12.2026 galt deshalb jeder Tag als Woche). Tag 1 kommt aus dem NBA-Spielplan (leagues/bbc/data/nba-schedule.js). Die laufende Woche steht mit dem Stand von gestern dabei, nach dem Fantasy-Finale geht es bis zum Ende der NBA-Hauptrunde in Kalenderwochen weiter |
 | preseason-score.js (+ preseason/<Saison>/games/*.json Cache) | update-preseason-score.js (Logik: preseason-score.js) | Preseason Score, Seite „🌱 Preseason“; lädt schon vor dem Cutover aus dem Hub (`./`-Pfad in `files`) |
-| preseason-baseline-2025-26.json | build-baseline.py (jährlich) | Vorsaison-Werte je ESPN-Athlete-ID + Positions-Referenz |
+| preseason-baseline-<Saison>.json | build-baseline.py (jährlich ab Mai von selbst, nba-rosters.yml) | Vorsaison-Werte je ESPN-Athlete-ID + Positions-Referenz |
+| nba-rosters.js | sync-nba-rosters.js (täglich, nba-rosters.yml) | Kader aller 30 Teams mit ESPN-ID, Alter und NBA-Jahren |
+| nba-draft.js | sync-nba-draft.js (täglich, holt ab Ende Juni den neuen Draft) | `NBA_DRAFT[Jahr]` = alle Picks laut ESPN |
+| experience.js | build-experience.js (täglich) | wer diese Saison Rookie und wer Sophomore ist (zählt, wer schon NBA gespielt hat) |
 | projections-baseline.js | `scripts/import-projections-baseline.js <xlsx>` | Beyaz' alte Projections – **seit 20.10.2026 ohne Wirkung** (nicht mehr im Consensus, nicht in Live, nicht in Dynasty Live) |
 | projections-consensus.js | **wöchentlich** `scripts/update-projection-sources.js --bbm=… --hashtag=…` (ruft `replace-consensus-source.js`) | BBM „Combined“ × Hashtag (seit 20.10.2026). BBM zählt nicht bei ≥ 10 Min über Hashtag oder ≥ 5 Min UND ≥ 50 % darüber; reine BBM-Zeilen raus; Ausschlüsse `scripts/data/consensus-exclude.txt`; Rohquellen mit Datum in `scripts/data/projection-sources/` |
 | live-projections.js | `scripts/build-live-projections.js` (nba-sync, sportweit) | Consensus + echte Saison-CSVs als **gedämpftes Delta je Kategorie** (siehe „Live Projections“ unten), STL/TO/3PM/FG% mit xStats; z über den Live-Pool |
@@ -56,20 +59,21 @@ leagues/funkytown/          Repo-Layout von Citizens-of-Funkytown gespiegelt
 | pbp-insights.js | `scripts/build-pbp-insights.py` (nba-sync, nur bei neuer PbP-Datei) | Profiteure, Rollen-Radar, Team-Profile, Back-to-backs, Fouls – Seite „Rollen & Matchups“, Matchup-Planer, Waiver |
 | xstats-pbp.js | `scripts/xstats-pbp.py` (nba-sync, lädt nur bei neuer Release-Datei) | x3PM/xFGM täglich aus dem Play-by-Play von **Ramiro Bentes** ([nba_data](https://github.com/ramirobentes/nba_data), fremdes Projekt) |
 | snapshots/projections-2026-27-opening-night.js | eingefroren (20.10.2026) | Board zum Tipoff; Erwartung für Dynasty Live + Saisonend-Abgleich. Nie überschreiben. |
-| last-season-stats-2025-26.js | statisch (BBM-Export inkl. Alter) | Vorsaison, für Planner/Cat Web/Boards |
-| aliases.js, rolling-rankings.js, season-rankings.js, last-season-stats-2003-04 … 2024-25, draft-class-2025/2026, draft2026/2027, draft-capital-2026 | statisch / manuell | in beiden Repos identisch (aliases: TTHQ-Fassung = Obermenge) |
+| last-season-stats-<Saison>.js | bis 2025-26 statisch (BBM-Export), ab 2026-27 build-last-season-stats.js Mitte April | Statistik der ganzen Saison für Planner/Cat Web/Boards |
+| aliases.js, rolling-rankings.js (= 2025-26), season-rankings.js, draft2026/2027 | statisch / manuell | aliases: TTHQ-Fassung = Obermenge |
 
 ### Liga-eigen (`leagues/<liga>/data/`)
 - **beide:** teams-rosters, rosters-live, team-analytics, best-available-board, stats.js, draft-results-*
-  (Projections + last-season-stats-2025-26 seit 15.10.2026 sportweit, s. oben)
+  (Projections + last-season-stats seit 15.10.2026 sportweit, s. oben)
 - **TTHQ:** rankings, hashtag, dynasty-live, dynasty-rolling, dynasty-state.json, picks, picks-live, trade-history,
-  fantasy-power-score, season-matchups (seit 16.10.2026), season-2021-22 … 2025-26
-- **Funkytown:** players, season-history, season-matchups, league-dues
+  fantasy-power-score, season-matchups (seit 16.10.2026), season-2021-22 … 2025-26, season-history (ab 2026-27),
+  live-draft (von Hand), live-draft-espn, keepers-live
+- **Funkytown:** players (NBA-Teams täglich über refresh-players.js), season-history, season-matchups, league-dues
+- **Banana Boat Crew:** rosters-live, league-info, week-stats, points, players, nba-schedule, season-history, next-season
 
 Nicht übernommen: `projectionsbaseline.js`/`projectionsconsensus.js` und die
 Script-Duplikate ohne Bindestrich (nirgends referenziert), `scripts/lib/aggregate-core.js`
-(unbenutzt), `bump-data-version.js`, `probe-espn-picks.js`, `draft-capital-2026.js` im
-Script-Ordner (Kopie der Datendatei), der `projections/`-Ordner (Fantrax/ADP-Toolkit).
+(unbenutzt), `bump-data-version.js`, `probe-espn-picks.js`, der `projections/`-Ordner (Fantrax/ADP-Toolkit).
 
 ## Datenfluss
 
@@ -94,15 +98,44 @@ Die Liga-Scripts lesen sportweite Eingaben über `SPORT_DATA`
 (`sports/nba/data/`) bzw. die Roh-CSVs aus `sports/nba/scripts/data/` — jede
 Änderung ist im Script mit `MFHFB HQ` kommentiert. Formeln unverändert.
 
-## Unter der Haube und Wächter (seit 23.12.2026, bisher Taco Tuesday)
+## Saisonwechsel (seit 24.12.2026 von selbst)
+
+Alle Saisonangaben kommen aus **`sports/nba/season.js`** (Startjahr: 2026 = 2026/27, ESPN zählt das Endjahr 2027).
+Welche Saison eine Liga gerade zeigt, steht nur in `leagues/<liga>/js/espn-sync.js` (`ESPN_SEASON`). **Nie wieder ein
+festes Jahr in Seiten oder Skripte schreiben.**
+
+| Wann | Was | Wer |
+|---|---|---|
+| nach dem Fantasy-Finale (Ende März) | Endstand mit allen Kadern in `season-history.js`, 14 Tage lang nachgeprüft | roll-season.js |
+| Mitte April | `last-season-stats-<Saison>.js`, Dynasty-Ränge „Ende“ | build-last-season-stats.js, dynasty-ranks.js |
+| ab Mai | `preseason-baseline-<Saison>.json` | build-baseline.py (nba-rosters.yml) |
+| ab 1. Juni | Taco Tuesday auf die neue Saison, sobald ESPN sie mit 12 Teams und Kadern hat | roll-season.js |
+| Ende Juni | NBA-Draft, Prospect Board zeigt den nächsten Jahrgang | sync-nba-draft.js, sync-nba-prospect-board.js |
+| ab Juli | Rookies in den Dynasty-Rängen, zuerst nach NBA-Pick (Platzhalter bei Hashtag), dann nach Hashtag | dynasty-ranks.js |
+| ab 1. August | Funkytown (leere Kader sind ok, neue Teams bekommen die nächste freie Nummer), neue NBA-Saison für alle Dateien | roll-season.js |
+| vor den Drafts | Termin, Keeper-Schluss, Reihenfolge und Keeper aus ESPN | lib/draft-info.js, sync-espn-picks.js |
+| Stunde vor der Auktion | funkytown-live-auction.yml startet | auction-day.js |
+| zum Draft (< 24 h) | Banana Boat Crew auf die neue Saison, bis dahin Countdown aus `next-season.js` | roll-season.js |
+
+Tabelle und Wochen der alten Saison bleiben überall stehen, bis in der neuen gespielt ist.
+**Von Hand bleibt:** die Ligen bei ESPN verlängern („Reactivate League“), Draft-Termin und Reihenfolge dort eintragen,
+Pick-Trades für spätere Jahre (`pick-trades-manual.txt`), eigene Prospect-Listen (`draft<Jahr>.js`).
+Der Wächter meldet ab Mitte September, wenn eine Liga noch nicht verlängert ist.
+
+Test ohne Warten: `ROLL_FIXTURE=antworten.json NOW=2027-06-16T09:00:00Z node sports/nba/scripts/roll-season.js tthq`
+(Kopie des Hubs mit `ROLL_HUB=…`, sonst wird die echte Konfiguration umgeschrieben).
+
+## Unter der Haube und Wächter (seit 23.12.2026: Taco Tuesday, Funkytown, Banana Boat Crew, US-Manager)
 
 - **Flow-Chart** unten auf der Startseite: `core/flow.js` (allgemein), Inhalt in `sports/nba/flow.js`. Jede
   Seite hat unten außerdem „Woher kommen diese Zahlen?“ mit dem Weg nur zu ihr. **Neue Datendatei → in `files`
   der passenden Karte eintragen**, sonst fehlt die Linie.
-- **Wächter** (`automation/waechter.js`): prüft Läufe (Sport-Teil und Taco-Tuesday-Kette im NBA Sync einzeln)
+- **Wächter** (`automation/waechter.js`): prüft Läufe (Sport-Teil und jede Liga-Kette im NBA Sync einzeln)
   und Daten (`nbaChecks()`), startet bei stehendem Taktgeber neu und meldet sich nur, wenn das nicht hilft.
+  Der US-Manager-Sync hängt seit 23.12.2026 am selben Taktgeber (Job `fanout`).
   `plan` in `JOBS` füllt „Als Nächstes“ und muss zum Job `fanout` in `nba-sync.yml` passen.
-- Andere NBA-Liga aufnehmen: in `sports/nba/flow.js` zulassen, im Wächter `leagues` und `NAMES` ergänzen.
+- Weitere NBA-Liga aufnehmen: Funktion und Karten in `sports/nba/flow.js`, im Wächter `NAMES`, `leagues` der Jobs und
+  die Prüfungen in `nbaChecks()` ergänzen, dazu die Dateien der Liga im Checkout von `waechter.yml`.
 
 ## Workflows (`.github/workflows/`)
 
