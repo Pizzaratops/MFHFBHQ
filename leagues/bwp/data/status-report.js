@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-24T12:03:41.253Z",
+  "generatedAt": "2026-12-24T14:03:35.461Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1104,7 +1104,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.2
+          "projPoints": 9
         },
         {
           "name": "Makai Lemon",
@@ -1392,7 +1392,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15,
           "last3AvgPoints": 11.2,
-          "projPoints": 8.6
+          "projPoints": 8.5
         },
         {
           "name": "Aaron Jones Sr.",
@@ -1957,7 +1957,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.7,
           "last3AvgPoints": 13.7,
-          "projPoints": 14.1
+          "projPoints": 14
         },
         {
           "name": "Velus Jones Jr.",
@@ -2581,7 +2581,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 15.3,
-          "projPoints": 6.1
+          "projPoints": 6
         },
         {
           "name": "Jared Goff",
@@ -3927,7 +3927,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.5,
           "last3AvgPoints": 8.4,
-          "projPoints": 8.2
+          "projPoints": 8.1
         },
         {
           "name": "Minnesota Vikings",
@@ -4107,7 +4107,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.7,
           "last3AvgPoints": 11.6,
-          "projPoints": 7
+          "projPoints": 6.9
         },
         {
           "name": "Emeka Egbuka",
@@ -4140,7 +4140,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.2
+          "projPoints": 9
         },
         {
           "name": "Malachi Fields",
@@ -4173,7 +4173,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15,
           "last3AvgPoints": 11.2,
-          "projPoints": 8.6
+          "projPoints": 8.5
         },
         {
           "name": "Christian McCaffrey",
