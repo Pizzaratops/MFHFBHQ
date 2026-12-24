@@ -94,7 +94,7 @@
         <th class="num" title="Minuten pro Spiel in der Vorsaison">Vorj.</th>${th('min', 'Min.')}<th class="num" title="Schnitt der letzten 3 Spiele">Letzte 3</th>
         ${th('trend10', 'Trend 10', 'Erwartete Minuten der nächsten 10 Spiele: Saison (gedämpft Richtung Vorjahr) + 0,3 × Abstand der letzten 3 Spiele')}${th('d', 'Δ', 'Trend minus Saison-Schnitt (gedämpft) — positiv = Rolle wächst')}
         ${th('clutchMin', 'Crunch', 'Minuten pro Spiel in engen Schlussphasen (4. Viertel/OT, ≤ 6 Punkte)')}${th('clutchShare', 'Crunch %', 'Anteil der engen Schlussphasen seines Teams, in denen er spielte')}${th('gtMinShare', 'Garbage', 'Anteil seiner Minuten in Garbage Time (nur Info — der Backtest fand keinen Vorteil, sie abzuwerten)')}
-      </tr></thead><tbody>${rows}</tbody></table></div>
+      </tr></thead><tbody>${rows || '<tr><td colspan="13" class="muted">Keine Treffer.</td></tr>'}</tbody></table></div>
       <p class="explain small">Backtest 2023–2026: Die letzten 3 Spiele sagen die Minuten der nächsten 10 besser voraus als der Saisonschnitt allein (Fehler −4 %, β 0,3). Starts und Crunchtime bringen darüber hinaus kaum etwas (&lt; 0,5 %) und stehen hier als Kontext. Die Live Projections nutzen denselben Trend über den Saison-Rest (β 0,2).</p>`;
   }
 
@@ -168,7 +168,11 @@
     root.querySelectorAll('[data-free]').forEach(b => b.addEventListener('click', () => save({ free: !getState(ctx).free })));
     const t = root.querySelector('[data-team]'); if (t) t.addEventListener('change', () => save({ team: t.value }));
     const q = root.querySelector('[data-q]');
-    if (q) q.addEventListener('change', () => save({ q: q.value }));
+    if (q) q.addEventListener('input', () => { // sucht beim Tippen, nur die Tabelle neu
+      ctx.store.setJSON('insights', { ...getState(ctx), q: q.value });
+      const t = document.createElement('div'); t.innerHTML = render(ctx);
+      root.querySelector('.pi-table tbody').replaceWith(t.querySelector('.pi-table tbody'));
+    });
     root.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => {
       const st = getState(ctx), k = b.dataset.sort;
       save(st.sort === k || (!st.sort && k === 'd') ? { sort: k, dir: -st.dir } : { sort: k, dir: -1 });

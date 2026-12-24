@@ -52,7 +52,7 @@
     const key = raw => {
       if (!raw) return '';
       let k = memo.get(raw);
-      if (k === undefined) { k = of(raw); k = A.get(k) || k; memo.set(raw, k); }
+      if (k === undefined) { k = of(raw); for (let i = 0; i < 3 && A.has(k); i++) k = A.get(k); memo.set(raw, k); } // höchstens drei Schritte, falls ein Alias auf einen Alias zeigt
       return k;
     };
     key.also = k => back.get(k) || []; // andere Schreibweisen dieses Schlüssels, für Suchfelder

@@ -8,7 +8,7 @@
 //    2. verschiedene Spieler bleiben getrennt (alle Porters, Gueyes, Martins …), auch in den echten Kadern
 //    3. Suchfelder finden den Spieler, egal wie man tippt
 //    4. Python (names.py) rechnet dieselben Schlüssel aus wie JavaScript
-//    5. die Namensprüfung (check-names.js) findet neue Schreibweisen und verwechselt niemanden
+//    5. die Namensprüfungen (check-names.js) finden neue Schreibweisen und verwechseln niemanden
 //  Nach jeder Änderung an core/names.js oder einer Alias-Liste laufen lassen.
 // ============================================================
 
@@ -111,6 +111,17 @@ const swap = (from, to) => { // die Kader als Quelle, ein Spieler falsch geschri
   ok(r.safe.length === 1 && r.safe[0] === r.name && !r.open.length, `Namensprüfung: ${to} nicht als ${from} erkannt (${JSON.stringify(r).slice(0, 160)})`);
 });
 { const safe = new Map(), open = []; compare('Test', espn.map(x => [x.name, x.team]).concat([['Max Mustermann', 'BOS'], ['Kevin Porter III', 'BOS']]), safe, open); ok(!safe.size && !open.length, 'Namensprüfung: ordnet Fremde zu, obwohl niemand fehlt'); }
+
+// Football: Marvin Harrison unter einem Spitznamen, und ein fehlender Spieler ohne Ersatz
+{
+  const F = require('../sports/nfl/scripts/check-names.js'), base = F.league('dope'), rows = base.filter((p, i) => base.findIndex(q => q.key === p.key) === i);
+  const run = list => { const safe = [], open = []; F.compare('Test', base, list, safe, open); return { safe, open }; }, mh = rows.find(p => p.key === F.key('Marvin Harrison'));
+  if (mh) {
+    const r = run(rows.map(p => (p === mh ? F.row('Maserati Harrison', p.pos, p.team) : p)));
+    ok(r.safe.length === 1 && r.safe[0].target.name === mh.name && !r.open.length, `Football: Spitzname nicht erkannt (${JSON.stringify(r).slice(0, 160)})`);
+    const w = run(rows.filter(p => p !== mh)); ok(!w.safe.length && !w.open.length, 'Football: ordnet jemanden zu, obwohl kein Unbekannter da ist');
+  }
+}
 
 console.log(`${fails ? `${fails} FEHLER` : 'Alles in Ordnung'}: ${checks} Prüfungen (${nNba} NBA-Kaderspieler, ${nNfl.join(' und ')} NFL-Kaderspieler, ${nPy} Namen in Python).`);
 process.exit(fails ? 1 : 0);

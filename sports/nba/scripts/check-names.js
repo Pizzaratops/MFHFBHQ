@@ -22,6 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 const NAMES = require('../../../core/names.js');
+const { distance, saveAliases, saveOpen, report } = require('../../../core/names-check.js');
 const { load, keyOf, SPORT_DATA } = require('./lib/names');
 
 const ROOT = path.join(__dirname, '..', '..', '..'), probe = process.argv.includes('--probe');
@@ -62,12 +63,6 @@ const SOURCES = {
 };
 
 // ---------- Ähnlichkeit ----------
-function distance(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-  for (let j = 0; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
-}
 // 'fast gleich' (Tippfehler, fehlender Namensteil, andere Reihenfolge) · 'nachname' (gleicher Nachname; bei Jones, Williams
 // und Co. muss auch der erste Buchstabe stimmen) · null
 function alike(a, b) {
@@ -91,7 +86,7 @@ function compare(label, rows, safe, open) {
     const best = hits.filter(h => h.same && h.how === 'fast gleich').concat(hits.filter(h => h.same)), one = [...new Set((best.length ? best : hits).map(h => h.p.key))];
     const rivals = strangers.filter(s => s[0] !== name && alike(keyOf(s[0]), one[0]) && (!s[1] || teamOf(s[1]) === (missing.find(p => p.key === one[0]) || {}).team)); // noch ein Unbekannter, der passen könnte
     const target = missing.find(p => p.key === one[0]);
-    if (one.length === 1 && best.length && !rivals.length) safe.set(NAMES.plain(name), { to: NAMES.plain(target.name), name, target, label });
+    if (one.length === 1 && best.length && !rivals.length) safe.set(NAMES.plain(name), { to: target.key, name, target, label });
     else open.push({ quelle: label, name, team: t || null, vielleicht: one.map(x => { const p = missing.find(q => q.key === x); return `${p.name} (${p.team})`; }) });
   });
 }
@@ -112,20 +107,6 @@ if (probe) {
 }
 
 // ---------- Schreiben ----------
-const auto = { ...A.NAME_AUTO_ALIASES };
-const fresh = [...safe.entries()].filter(([from, v]) => auto[from] !== v.to);
-if (fresh.length) {
-  fresh.forEach(([from, v]) => { auto[from] = v.to; });
-  const src = fs.readFileSync(ALIAS_FILE, 'utf8'), head = 'const NAME_AUTO_ALIASES = {', i = src.indexOf(head), j = src.indexOf('\n};', i);
-  if (i < 0 || j < 0) { console.error('aliases.js: NAME_AUTO_ALIASES nicht gefunden.'); process.exit(1); }
-  const q = x => JSON.stringify(x), notes = Object.fromEntries((src.slice(i, j).match(/^ {2}"[^"]+": .*$/gm) || []).map(l => [JSON.parse(l.match(/"[^"]+"/)[0]), l]));
-  const day = new Date().toISOString().slice(0, 10).split('-').reverse().join('.');
-  const lines = Object.keys(auto).sort().map(from => (notes[from] && !fresh.some(([x]) => x === from) ? notes[from] : `  ${q(from)}: ${q(auto[from])}, // ${(safe.get(from) || {}).label || ''}, ${day}`));
-  fs.writeFileSync(ALIAS_FILE, `${src.slice(0, i)}${head}\n${lines.join('\n')}${src.slice(j)}`, 'utf8');
-}
-const list = open.sort((a, b) => a.quelle.localeCompare(b.quelle) || a.name.localeCompare(b.name));
-const old = (load(OUT, ['NAME_CHECK']).NAME_CHECK || {}).open || null;
-if (JSON.stringify(old) !== JSON.stringify(list)) {
-  fs.writeFileSync(OUT, `// AUTO-GENERIERT von sports/nba/scripts/check-names.js: Namen, die vielleicht denselben Spieler meinen. Nicht von Hand editieren.\nconst NAME_CHECK = ${JSON.stringify({ open: list }, null, 1)};\n`, 'utf8');
-}
-console.log(`Namensprüfung: ${fresh.length ? `neu zugeordnet: ${fresh.map(([, v]) => `${v.name} = ${v.target.name}`).join(', ')}` : 'keine neuen Schreibweisen'}${list.length ? `, unklar: ${list.map(o => `${o.name} (${o.quelle})`).join(', ')}` : ''}.`);
+const fresh = saveAliases(ALIAS_FILE, safe);
+saveOpen(OUT, open, 'sports/nba/scripts/check-names.js');
+console.log(report(fresh, open));

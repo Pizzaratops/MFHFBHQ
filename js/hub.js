@@ -281,11 +281,11 @@
       setJSON(k, v) { store.set(sp + k, JSON.stringify(v)); },
     };
     let firstPaint = true;
-    // Jede NBA-Seite bekommt die Alias-Liste mit, sonst findet key() „Alexandre Sarr“ dort nicht als „Alex Sarr“ (24.12.2026)
+    // Jede NBA- und NFL-Seite bekommt die Alias-Liste mit, sonst findet key() „Bam Knight“ dort nicht als „Zonovan Knight“ (24.12.2026)
     const files = (typeof page.data === 'function' ? page.data(l) : page.data) || [];
-    MFHFB.data.load(l, l.sport === 'nba' && !files.some(f => /sport:aliases$/.test(f)) ? files.concat('?sport:aliases') : files)
+    MFHFB.data.load(l, ['nba', 'nfl'].includes(l.sport) && !files.some(f => /sport:aliases$/.test(f)) ? files.concat('?sport:aliases') : files)
       .then(data => {
-        if (MFHFB.nba && l.sport !== 'nfl') MFHFB.nba.aliases(data, l.sport);
+        if (l.sport === 'nfl') MFHFB.nflNames.aliases(data); else MFHFB.nba.aliases(data, l.sport);
         const ctx = { league: l, data, params, href, ui: MFHFB.ui, store: leagueStore, sportStore };
         // Neu zeichnen ohne Routenwechsel (z.B. nach Klick auf einen
         // Modus-Umschalter). Daten sind gecacht, daher sofort.

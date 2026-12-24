@@ -48,7 +48,9 @@ ALIASES = {plain(a): plain(b) for n in ('NAME_AUTO_ALIASES', 'NAME_FIRST_ALIASES
 
 def key(raw):
     k = plain(raw)
-    return ALIASES.get(k, k)
+    for _ in range(3):  # wie in core/names.js: ein Alias darf auf einen Alias zeigen
+        k = ALIASES.get(k, k)
+    return k
 
 
 if __name__ == '__main__':  # eine Zeile je Name von der Standardeingabe, für core/names-test.js

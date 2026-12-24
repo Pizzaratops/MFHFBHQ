@@ -60,7 +60,9 @@ leagues/funkytown/          Repo-Layout von Citizens-of-Funkytown gespiegelt
 | xstats-pbp.js | `scripts/xstats-pbp.py` (nba-sync, lädt nur bei neuer Release-Datei) | x3PM/xFGM täglich aus dem Play-by-Play von **Ramiro Bentes** ([nba_data](https://github.com/ramirobentes/nba_data), fremdes Projekt) |
 | snapshots/projections-2026-27-opening-night.js | eingefroren (20.10.2026) | Board zum Tipoff; Erwartung für Dynasty Live + Saisonend-Abgleich. Nie überschreiben. |
 | last-season-stats-<Saison>.js | bis 2025-26 statisch (BBM-Export), ab 2026-27 build-last-season-stats.js Mitte April | Statistik der ganzen Saison für Planner/Cat Web/Boards |
-| aliases.js, rolling-rankings.js (= 2025-26), season-rankings.js, draft2026/2027 | statisch / manuell | aliases: TTHQ-Fassung = Obermenge |
+| aliases.js | von Hand (`NAME_FIRST_ALIASES`, `NAME_APART`) und `scripts/check-names.js` (`NAME_AUTO_ALIASES`) | nur Schreibweisen, die die Regel in `core/names.js` nicht selbst löst (Spitznamen, Tippfehler). Akzente, Jr./II/III, Punkte und Alex/Alexandre braucht es hier nicht |
+| name-check.js | `scripts/check-names.js` (nba-sync, jede Stunde) | Namen, die vielleicht denselben Spieler meinen. Der Wächter zeigt sie im Hub, leer = alles zugeordnet |
+| rolling-rankings.js (= 2025-26), season-rankings.js, draft2026/2027 | statisch / manuell | |
 
 ### Liga-eigen (`leagues/<liga>/data/`)
 - **beide:** teams-rosters, rosters-live, team-analytics, best-available-board, stats.js, draft-results-*
@@ -83,6 +85,7 @@ nba-sync.yml  (halbstündlich 06–22 Uhr Berlin, :07/:37)
           daily-9cat ─► convert-to-livescores                        sync-espn-rosters (+Trades)
                      └► convert-to-boxscores                         sync-espn-picks, sync-espn-matchups
           prune-raw-data (CSV 400 d, games.json 120 d)               fetch-draft-results-espn --auto
+          check-names (neue Schreibweisen → aliases)
           update-all-aggregates (week, month, season)                build-team-analytics ◄─ live-projections (sport)
           build-offseason-rankings ─► build-postdraft-board          build-best-available-board ◄─ season, aggregate, …
           build-rolling-archive                                      dynasty-ranks, build-dynasty-live ◄─ season vs. Snapshot

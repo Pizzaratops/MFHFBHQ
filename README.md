@@ -15,6 +15,8 @@ js/hub.js             Routing (#/<liga>/<seite>/<params…>), Landing, Switch Le
                       iframe für Ligen im Legacy-Modus
 core/data.js          Daten-Loader (const-Datendateien per fetch, ohne Globals; "?name" optional,
                       "sport:name" = sportweite Daten aus SPORT_DATA[sport].dataBase)
+core/names.js         eine Namensregel für alle Seiten und Skripte (Dončić = Doncic, Trey Murphy = Trey Murphy III, Alexandre = Alex),
+                      Football-Spitznamen in sports/nfl/names.js, Basketball in sports/nba/data/aliases.js, Test: node core/names-test.js
 core/pages.js         Seiten-Registry (applies / when / data) + UI-Helfer
 core/charts.js        SVG-Radar, Bump-Chart, Modal
 core/espn.js          ESPN-Abruf im Browser über den eigenen Cloudflare-Worker (+ Fallback-Proxies)

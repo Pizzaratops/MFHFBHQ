@@ -505,7 +505,7 @@
       <div class="controls"><div class="seg" role="group">${(waiver ? SRC.concat([['wk', 'FP Woche', 'Erwartete FP in den restlichen Tagen dieser Woche (Spiele × Projektion) – zum Streamen']]) : SRC).map(([k, l, t]) => `<button type="button" class="seg-btn${st.src === k ? ' active' : ''}" data-src="${k}" title="${t}">${l}</button>`).join('')}</div>
         <input type="search" class="search" placeholder="Spieler oder NBA-Team …" value="${e(st.q)}" data-q>
         <button type="button" class="seg-btn${st.free ? ' on' : ''}" data-free>${st.free ? '☑' : '☐'} nur freie</button></div>
-      <div class="table-wrap"><table class="table compact pt-players"><thead><tr><th class="num">#</th><th>Spieler</th><th>NBA</th><th>Team</th><th class="num">${e(srcLabel)}</th>${st.src !== 'proj' ? '<th class="num">Proj.</th>' : ''}<th class="num">Saison</th><th class="num">L14</th><th class="num" title="Letzte 14 Tage minus Projektion">Form</th><th class="num">Sp.</th><th class="num">Min.</th>${waiver ? '<th class="num" title="Spiele Rest dieser Woche">Sp. Woche</th><th class="num" title="Erwartete FP Rest dieser Woche">FP Woche</th>' : ''}<th>Rolle</th><th>Letzte Spiele</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="table-wrap"><table class="table compact pt-players"><thead><tr><th class="num">#</th><th>Spieler</th><th>NBA</th><th>Team</th><th class="num">${e(srcLabel)}</th>${st.src !== 'proj' ? '<th class="num">Proj.</th>' : ''}<th class="num">Saison</th><th class="num">L14</th><th class="num" title="Letzte 14 Tage minus Projektion">Form</th><th class="num">Sp.</th><th class="num">Min.</th>${waiver ? '<th class="num" title="Spiele Rest dieser Woche">Sp. Woche</th><th class="num" title="Erwartete FP Rest dieser Woche">FP Woche</th>' : ''}<th>Rolle</th><th>Letzte Spiele</th></tr></thead><tbody>${rows || '<tr><td colspan="13" class="muted">Keine Treffer.</td></tr>'}</tbody></table></div>
       <p class="explain small">FP = ${Object.entries(M.SC).map(([k, w]) => `${k.toUpperCase().replace('TPM', '3PM').replace('TOV', 'TO')} ${w > 0 ? '+' : ''}${w}`).join(' · ')}. Projektion: sportweite Live Projections (BBM + Hashtag, mit echten Spielen gedämpft, Minuten-Trend, xStats) in FP umgerechnet. Rolle aus dem Play-by-Play (📈 Minuten-Trend, 🩹 profitiert von einem Ausfall). ${waiver ? 'Für die konkrete Woche zeigt der Matchup-Planer die besten Streams inkl. Aufstellungs-Platz.' : ''}</p>`;
   }
 
@@ -573,7 +573,12 @@
       const get = () => ({ src: 'proj', q: '', free: key === 'ptswaiver', ...ctx.store.getJSON(key, {}) });
       const save = p => { ctx.store.setJSON(key, { ...get(), ...p }); ctx.refresh(); };
       root.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => save({ src: b.dataset.src })));
-      const q = root.querySelector('[data-q]'); if (q) q.addEventListener('change', () => save({ q: q.value }));
+      const q = root.querySelector('[data-q]');
+      if (q) q.addEventListener('input', () => { // sucht beim Tippen, nur Tabelle und Anzahl neu, damit die Tastatur offen bleibt
+        ctx.store.setJSON(key, { ...get(), q: q.value });
+        const t = document.createElement('div'); t.innerHTML = playersPage(ctx, key === 'ptswaiver');
+        ['.pt-players tbody', '.page-sub'].forEach(s => { const a = root.querySelector(s), b = t.querySelector(s); if (a && b) a.replaceWith(b); });
+      });
       const f = root.querySelector('[data-free]'); if (f) f.addEventListener('click', () => save({ free: !get().free }));
     };
   }

@@ -33,7 +33,7 @@ MFHFB.flow.define('nfl', league => {
         text: 'Mittel aus beiden Quellen für jede restliche Woche. Dazu das aktuelle Niveau pro Spiel: halb Form der Saison, halb Projektionen der letzten Wochen. Wer ausfällt, steht auf 0.' },
       { id: 'd-advantage', stage: 'data', icon: '⚔️', title: 'Matchup Advantage', from: ['q-nfl'], files: ['matchup-advantage'], jobs: ['nfl-sync'], checks: ['nfl-advantage'], every: h12, text: 'Wie viele Punkte jede Defense je Position zulässt, dazu Spielplan und Wettlinien.' },
       { id: 'd-nfl', stage: 'data', icon: '🏈', title: 'NFL-Teams', from: ['q-nfl'], files: ['nfl-power-rankings', 'nfl-power-score'], jobs: ['nfl-sync'], checks: ['nfl-power', 'nfl-tabelle'], every: h12, text: 'NFL-Tabelle und Power Score aus sechs Kategorien.' },
-      { id: 'd-rollen', stage: 'data', icon: '🔎', title: 'Rollen & Stil', from: ['q-nfl'], files: ['opportunity', 'air-yards', 'player-dna', 'player-style'], jobs: ['nfl-sync'], checks: ['nfl-opportunity', 'nfl-airyards', 'nfl-dna', 'nfl-style'], every: h12, text: 'Snaps, Target-Anteil, Air Yards und Spielweise. Grundlage für Opportunity Radar, Rookie-Ampel und Player DNA.' },
+      { id: 'd-rollen', stage: 'data', icon: '🔎', title: 'Rollen & Stil', from: ['q-nfl'], files: ['opportunity', 'air-yards', 'player-dna', 'player-style'], jobs: ['nfl-sync'], checks: ['nfl-opportunity', 'nfl-airyards', 'nfl-dna', 'nfl-style', 'nfl-namen'], every: h12, text: 'Snaps, Target-Anteil, Air Yards und Spielweise. Grundlage für Opportunity Radar, Rookie-Ampel und Player DNA.' },
       { id: 'd-werte', stage: 'data', icon: '⚖️', title: 'Trade-Werte', from: ['q-werte'], files: ['trade-values'], jobs: ['nfl-trade-values'], checks: ['nfl-werte'], every: 'dienstags', text: 'Mittel aus sieben Seiten auf einer gemeinsamen Skala. Bewegt sich eine Seite wochenlang nicht, zählt sie nicht mit.' },
       { id: 'd-college', stage: 'data', icon: '🧒', title: 'Prospects', from: ['q-college'], files: ['college-scouting', 'prospect-recruit', 'college-gamelog'], jobs: ['nfl-college-scouting'], checks: ['nfl-college', 'nfl-konsens'], every: 'täglich 10 Uhr, solange gespielt wird, sonst dienstags', text: 'Produktion, Alter, Recruiting und Draft-Boards je Jahrgang, mit Risiko-Flaggen.' },
       { id: 'd-liga', stage: 'data', icon: '📒', title: 'Beiträge & Regeln', from: ['q-hand'], files: ['league-dues', 'rulebook', 'league-history'], text: 'Wer bezahlt hat, was gilt und was früher war.' },
@@ -63,6 +63,7 @@ MFHFB.flow.define('nfl', league => {
     notes: [
       ['🛎️ Wächter', 'Prüft rund stündlich, ob alle Läufe und Daten aktuell sind, und startet Hängengebliebenes neu. Nur wenn das nicht hilft, bekommt der Commish eine Mail mit Anleitung.'],
       ['🔁 Neue Saison', `Sobald die Liga bei ${app} für die nächste Saison ${bwp ? 'aktiviert' : 'verlängert'} ist, stellt sich alles von selbst um. Tabelle, Max PF und Statistiken der alten Saison bleiben stehen, bis Woche 1 gespielt ist.`],
+      ['🪪 Ein Spieler, viele Schreibweisen', 'Kenneth oder Ken Walker, mit oder ohne III, Hollywood oder Marquise Brown: Jede Quelle schreibt anders. Der Hub erkennt sie als dieselbe Person und sucht zweimal am Tag nach neuen Varianten. Unklare Fälle meldet er hier.'],
       ['☁️ Wo läuft das?', 'Auf GitHub, nach festem Zeitplan. Es braucht dafür weder einen Rechner noch eine KI.'],
     ],
   };

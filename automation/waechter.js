@@ -264,6 +264,7 @@ function dataChecks(cal) {
     nfl('nfl-dna', 'Player DNA', wk('player-dna', 'PLAYER_DNA'));
     nfl('nfl-style', 'Player Style', wk('player-style', 'PLAYER_STYLE'));
   });
+  safe('nfl-namen', () => names(check, 'nfl-namen', load('sports/nfl/data/name-check.js', 'NAME_CHECK'), ['bwp', 'dope']));
   safe('nfl-werte', () => {
     const M = load('sports/nfl/data/trade-values.js', 'TRADE_VALUES_META') || {}, n = (load('sports/nfl/data/trade-values.js', 'TRADE_VALUES') || []).length;
     check('nfl-werte', NOW - new Date(M.updated) < 8.5 * DAY && n >= 300, `${n} Spieler, ${(M.sources || []).length} Quellen`, { job: 'nfl-trade-values', leagues: ['bwp', 'dope'], grace: 48, title: 'Trade-Werte veraltet', text: `Letzter Stand ${fmt(M.updated)}, ${n} Spieler.` });
@@ -292,6 +293,12 @@ function dataChecks(cal) {
   });
   nbaChecks(check, safe);
   return { problems: out, facts, inSeason: !!inSeason };
+}
+
+// sports/nba/scripts/check-names.js, sports/nfl/scripts/check-names.js: Schreibweisen, die vielleicht denselben Spieler meinen. Nur ein Hinweis, keine Mail
+function names(check, key, data, leagues) {
+  const o = (data || {}).open || [];
+  check(key, !o.length, o.length ? `${o.length} unklar` : 'alle zugeordnet', { job: null, leagues, grace: Infinity, title: o.length === 1 ? 'Ein Spielername ist unklar' : `${o.length} Spielernamen sind unklar`, text: `${o.slice(0, 4).map(x => `${x.name} (${x.quelle}) könnte ${x.vielleicht.join(' oder ')} sein`).join('. ')}. Solange fehlen dort Werte. Zum Klären reicht ein Satz in einem Claude-Chat.` });
 }
 
 // Spielzeit der NBA (Hauptrunde). Rund um das All-Star-Wochenende kommen ein paar Tage keine Spiele (gap)
@@ -323,10 +330,7 @@ function nbaChecks(check, safe) {
     const R = NB('nba-rosters', 'NBA_ROSTERS') || {}, n = sum(R.teams);
     check('nba-kader', n >= 350 && old(R.updated) < 6, `${n} Spieler, Stand ${de(R.updated)}`, { job: 'nba-rosters', leagues: CAT9, grace: 72, title: 'NBA-Kader veraltet', text: `${n} Spieler, Stand ${day(new Date(R.updated))}. Betroffen sind die NBA-Teams in den Dynasty Rankings und im Waiver.` });
   });
-  safe('nba-namen', () => { // sports/nba/scripts/check-names.js: Schreibweisen, die vielleicht denselben Spieler meinen. Nur ein Hinweis, keine Mail
-    const o = (NB('name-check', 'NAME_CHECK') || {}).open || [];
-    check('nba-namen', !o.length, o.length ? `${o.length} unklar` : 'alle zugeordnet', { job: null, leagues: NBA, grace: Infinity, title: o.length === 1 ? 'Ein Spielername ist unklar' : `${o.length} Spielernamen sind unklar`, text: `${o.slice(0, 4).map(x => `${x.name} (${x.quelle}) könnte ${x.vielleicht.join(' oder ')} sein`).join('. ')}. Solange fehlen dort Werte. Zum Klären reicht ein Satz in einem Claude-Chat.` });
-  });
+  safe('nba-namen', () => names(check, 'nba-namen', NB('name-check', 'NAME_CHECK'), NBA));
   safe('nba-boxscores', () => { // Tageswerte und die ausführlichen Box Scores entstehen in zwei Schritten, der ältere Stand zählt
     last = top((NB('livescores-daily', 'LIVESCORES_DAILY') || {}).nba);
     const full = top((NB('livescores-boxscores', 'LIVESCORES_BOXSCORES') || {}).nba), have = full < last ? full : last;
