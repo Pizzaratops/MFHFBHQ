@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-24T02:03:34.601Z",
+  "generatedAt": "2026-12-24T04:03:35.503Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1447,7 +1447,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.4,
           "last3AvgPoints": 21.5,
-          "projPoints": 17.5
+          "projPoints": 17.4
         },
         {
           "name": "Brenton Strange",
