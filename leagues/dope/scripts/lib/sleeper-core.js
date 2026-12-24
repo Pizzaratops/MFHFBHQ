@@ -28,16 +28,8 @@
       .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'team';
   }
 
-  // Namens-Schluessel fuer den Abgleich zwischen Quellen (Sleeper vs.
-  // KTC/FantasyPros): Akzente, Satzzeichen und Namenszusaetze (Jr., III ...)
-  // fliegen raus. "Kenneth Walker" == "Kenneth Walker III".
-  function nameKey(s) {
-    return String(s || '')
-      .normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .toLowerCase()
-      .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '')
-      .replace(/[^a-z0-9]/g, '');
-  }
+  // Namens-Schluessel fuer den Abgleich zwischen Quellen: Regel und Aliase in sports/nfl/names.js
+  const nameKey = (typeof require === 'function' ? require('../../../../sports/nfl/names.js') : root.MFHFB.nflNames).key;
 
   function buildCanon(canonNames) {
     const map = {};

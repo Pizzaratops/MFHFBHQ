@@ -28,8 +28,7 @@ const [, , ranksFile, mode = 'auto'] = process.argv;
 const now = process.env.DYN_NOW ? Date.parse(process.env.DYN_NOW) : Date.now();
 const iso = t => new Date(t).toISOString().slice(0, 10);
 const load = (file, name) => (fs.existsSync(file) ? new Function(`${fs.readFileSync(file, 'utf8')};return ${name};`)() : []);
-const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-  .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+const { key: normKey } = require('../names.js'); // eine Regel für alle Football-Seiten und -Skripte
 
 // Week 1 beginnt am Donnerstag nach Labor Day (erster Montag im September), Week 18 endet 17 Wochen später.
 const kickoff = y => Date.UTC(y, 8, 4 + (8 - new Date(Date.UTC(y, 8, 1)).getUTCDay()) % 7);

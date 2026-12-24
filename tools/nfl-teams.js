@@ -23,8 +23,7 @@
 
 (function () {
   const T = () => MFHFB.nfl.teams;
-  const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+  const normKey = MFHFB.nflNames.key;
   const fmtEpa = v => (v >= 0 ? '+' : '') + v.toFixed(2);
   const winLoss = (a, b) => (b.winPct - a.winPct) || ((b.pf - b.pa) - (a.pf - a.pa));
   const rec = t => `${t.wins}-${t.losses}${t.ties ? '-' + t.ties : ''}`;

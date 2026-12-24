@@ -97,7 +97,7 @@
     const total = flagged.reduce((s, x) => s + x.ps.length, 0);
     // Spieler in mehreren Ligen dieser Person
     const cnt = new Map();
-    leagues.forEach(l => (l.players || []).forEach(p => { if (!p.name) return; const c = cnt.get(p.name) || { ...p, n: 0, in: [] }; c.n++; c.in.push(l.leagueName); cnt.set(p.name, c); }));
+    leagues.forEach(l => (l.players || []).forEach(p => { if (!p.name) return; const k = MFHFB.nflNames.key(p.name), c = cnt.get(k) || { ...p, n: 0, in: [] }; c.n++; c.in.push(l.leagueName); cnt.set(k, c); }));
     const most = [...cnt.values()].filter(c => c.n > 1).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 12);
 
     const section = l => {

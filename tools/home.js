@@ -84,7 +84,7 @@ MFHFB.ui.mountCountdowns = root => {
 //  PLAYER_PROJECTIONS, POSITION_POINTS (nur DOPE).
 // ============================================================
 const NQ_POS = [['qbPts', 'QB'], ['rbPts', 'RB'], ['wrPts', 'WR'], ['tePts', 'TE'], ['kPts', 'K'], ['defPts', 'DEF']];
-const nqKey = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[.'’]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
+const nqKey = MFHFB.nflNames.key;
 function nqState(ctx) { return { rr: ctx.league.myTeam || null, rrWeek: null, rank: 'table', sort: 'pf', dir: -1, best: 'season', bestOwn: 'all', pos: '', ...ctx.store.getJSON('nflquick', {}) }; }
 
 function nqMatchups(ctx, team, weekly, season, last) {

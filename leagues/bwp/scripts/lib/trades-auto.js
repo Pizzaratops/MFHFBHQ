@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const FILE = path.join(__dirname, '..', '..', 'data', 'trades-auto.js');
-const key = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+const { key } = require('../../../../sports/nfl/names.js');
 const read = (file, name) => (fs.existsSync(file) ? new Function(`${fs.readFileSync(file, 'utf8')};return typeof ${name} !== 'undefined' ? ${name} : null;`)() : null);
 
 // espnTeams = data.teams aus mRoster, idOf = ESPN-Team-ID → unsere ID, week = scoringPeriodId

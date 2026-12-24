@@ -18,8 +18,7 @@
 (function () {
   const POS = ['QB', 'RB', 'WR', 'TE'];
   const SEL = ['sel-1', 'sel-2', 'sel-3'];
-  const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+  const normKey = MFHFB.nflNames.key;
 
   const defaults = { pos: 'WR', season: null, scale: 'p', stab: true, rostered: true, sameYear: false, q: '', sel: null, early: null, compare: [], compareFor: null };
   const getState = ctx => ({ ...defaults, ...ctx.store.getJSON('dna', {}) });
@@ -174,12 +173,12 @@
 
   function listHtml(ctx, a, st, owner) {
     const e = ctx.ui.esc;
-    const q = normKey(st.q);
+    const q = String(st.q || '').trim(), hit = MFHFB.nflNames.search(q);
     const list = a.players(st.season, st.pos)
       .map(p => ({ p, o: owner(p.n), avg: a.avg(p, st.pos) }))
-      .filter(x => (!st.rostered || x.o || q) && (!q || normKey(x.p.n).includes(q)))
+      .filter(x => (!st.rostered || x.o || q) && hit(x.p.n))
       .sort((x, y) => y.avg - x.avg);
-    const early = a.early(st.season, st.pos).filter(p => (!st.rostered || owner(p.n) || q) && (!q || normKey(p.n).includes(q)));
+    const early = a.early(st.season, st.pos).filter(p => (!st.rostered || owner(p.n) || q) && hit(p.n));
     return (list.length ? list.map((x, i) => `<a class="dna-row${x.p.id === st.sel && !st.early ? ' active' : ''}" href="${ctx.href('playerdna', st.pos, st.season, x.p.id)}">
         <span class="dna-idx">${i + 1}</span>
         <span class="dna-nm">${e(x.p.n)} <small>${e(x.p.t)} · ${x.o ? e(x.o.emoji || '') : 'FA'}</small></span>

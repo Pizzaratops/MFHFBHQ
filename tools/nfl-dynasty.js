@@ -16,8 +16,7 @@
 (function () {
   const POS = ['ALL', 'QB', 'RB', 'WR', 'TE'];
   const SEL = ['sel-1', 'sel-2', 'sel-3'];
-  const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+  const normKey = MFHFB.nflNames.key;
 
   // Spieler → Liga-Team (aus den Live-Kadern)
   function ownerIndex(data) {
@@ -44,12 +43,12 @@
 
   function boardRows(ctx, st) {
     const owner = ownerIndex(ctx.data);
-    const q = normKey(st.q);
+    const hit = MFHFB.nflNames.search(st.q);
     let rows = (ctx.data.DYNASTY_BOARD || [])
       .filter(p => st.pos === 'ALL' || p.pos === st.pos)
       .map(p => ({ ...p, _owner: owner(p.name) }))
       .filter(p => !st.free || !p._owner)
-      .filter(p => !q || normKey(p.name).includes(q));
+      .filter(p => hit(p.name));
     const k = st.sort, col = boardCols(ctx.data).find(c => c.key === k), val = p => (col.i != null ? p.src[col.i] : p[k]);
     rows.sort((a, b) => {
       if (k === 'name') return a.name.localeCompare(b.name);
@@ -184,9 +183,9 @@
 
   function rollingList(ctx, model, st) {
     const e = ctx.ui.esc;
-    const q = normKey(st.q), sel = rollSel(st, model);
+    const hit = MFHFB.nflNames.search(st.q), sel = rollSel(st, model);
     return model.players
-      .filter(p => (st.pos === 'ALL' || p.pos === st.pos) && (!q || p.key.includes(q)))
+      .filter(p => (st.pos === 'ALL' || p.pos === st.pos) && hit(p.name))
       .sort((a, b) => (a.latest ?? 9999) - (b.latest ?? 9999))
       .slice(0, 150)
       .map(p => { const k = sel.indexOf(p.key); return `<button type="button" class="dr-item${k > -1 ? ' on ' + SEL[k] : ''}" data-pick="${p.key}" aria-pressed="${k > -1}">

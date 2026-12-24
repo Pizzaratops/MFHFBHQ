@@ -196,7 +196,7 @@
   // ---------- Tabelle ----------
   function table(B, mode, st, R) {
     const { ctx } = B, e = ctx.ui.esc, dyn = mode === 'dyn', rest = mode === 'rest', w = Number(mode), next = B.weeks.find(x => x > w), team = !!st.team;
-    const q = MFHFB.nflMatchupEngine.normKey(st.q), hit = r => !q || r.p.k.includes(q);
+    const q = String(st.q || '').trim(), find = MFHFB.nflNames.search(q), hit = r => find(r.p.name);
     const stats = new Map((((B.d.PLAYER_SEASON_STATS || {}).players) || []).map(p => [MFHFB.nflMatchupEngine.normKey(p.name) + '|' + MFHFB.nflMatchupEngine.posKey(p), p]));
     let list = R.rows.filter(r => (st.pos === 'ALL' || r.p.pos === st.pos) && hit(r));
     const grouped = st.pos === 'ALL' && !team && !dyn && !q;

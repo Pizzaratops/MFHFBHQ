@@ -55,8 +55,7 @@
   const DEFAULT_SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'DEF', 'K'];
 
   const posKey = p => { const k = (p.pos || '').split('/')[0].toUpperCase(); return k === 'D' || k === 'DEF' ? 'DST' : k; };
-  const normKey = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+  const normKey = (root ? root.MFHFB.nflNames : require('./names.js')).key; // sports/nfl/names.js
 
   // ---------- Projektionen lesen ----------
   function projections(P) {

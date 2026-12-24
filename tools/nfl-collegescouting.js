@@ -44,8 +44,6 @@
     QB: [['passAtt', 'Att'], ['passYds', 'Pass-Yds'], ['passTd', 'TD'], ['compPct', 'Comp %'], ['rushYds', 'Rush-Yds']],
   };
 
-  const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
   const defaults = { pos: 'WR', win: 2, only: null, q: '', sel: null, elig: false, inact: false, sort: 'stat', fmt: null };
   let RENV = null; // Draft-Range-Daten (einmal geladen, für Liste + Box)
   const getState = ctx => ({ ...defaults, ...ctx.store.getJSON('cs', {}) });
@@ -715,11 +713,11 @@
   function listHtml(ctx, st) {
     const e = ctx.ui.esc;
     const C = ctx.data.COLLEGE_SCOUTING;
-    const stat = PRIMARY[st.pos], q = normKey(st.q);
+    const stat = PRIMARY[st.pos], hit = MFHFB.names.search(st.q);
     const byRange = st.sort === 'range' && RENV && !RENV.error;
     const T = rookieCfg(ctx).teams;
     let list = MX.players(C, st.pos, st.win, st.only)
-      .filter(pl => !q || normKey(pl.latest.name).includes(q))
+      .filter(pl => hit(pl.latest.name))
       .filter(pl => !st.elig || DR.eligible(ctx.data.PROSPECT_RECRUIT, C, pl.latest))
       .filter(pl => st.inact || !pl.inactive || pl.rawId === st.sel);
     const byTier = st.sort === 'tier' && RENV && !RENV.error;

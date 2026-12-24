@@ -9,7 +9,9 @@
 //  Quellen (nflverse, frei, ohne Key):
 //   - stats_player_week_<saison>.csv : Targets, Target Share, Air Yards
 //     Share, WOPR, Carries, PPR-Punkte je Spieler und Woche
-//   - snap_counts_<saison>.csv       : Offense-Snap-Anteil (= wer gespielt hat)
+//   - snap_counts_<saison>.csv       : Offense-Snap-Anteil (= wer gespielt hat). Kommt von Pro Football Reference, dort heißt
+//     Kenny Gainwell „Kenneth“ und Bam Knight „Zonovan“ → Zuordnung über players.csv (pfr_id = gsis_id), Name nur als Ersatz.
+//     Bis 24.12.2026 lief sie über den Namen, solche Spieler hatten keinen Snap-Anteil.
 //   - injuries_<saison>.csv          : offizieller Injury Report der Woche
 //  Saisons: laufende + Vorsaison (für „mit/ohne“-Vergleiche bei Ausfällen).
 //  RB/WR/TE + QB (QB nur für die Rookie-Ampel; Rushing-Yards je Woche).
@@ -36,8 +38,7 @@ const REL = 'https://github.com/nflverse/nflverse-data/releases/download';
 const POS = new Set(['RB', 'WR', 'TE', 'FB', 'QB']); // QB seit 24.11.2026 (Rookie-Ampel); Radar-Blöcke filtern QBs raus
 const num = v => (v === '' || v == null || v === 'NA' ? 0 : Number(v) || 0);
 const r3 = v => Math.round(v * 1000) / 1000;
-const key = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-  .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+const { key } = require('../names.js');
 
 function currentSeason() {
   const d = new Date();
@@ -48,14 +49,14 @@ async function csv(url) {
   try { return parseCsv(await httpsGetText(url)); } catch (e) { console.warn(`  übersprungen: ${url.split('/').pop()} (${e.message})`); return null; }
 }
 
-async function season(s, players, teams) {
+async function season(s, players, teams, gsisOf) {
   const stats = await csv(`${REL}/stats_player/stats_player_week_${s}.csv`);
   if (!stats) return 0;
   const snaps = (await csv(`${REL}/snap_counts/snap_counts_${s}.csv`)) || [];
   const T = teams[s] = {};
-  const snapBy = new Map(); // key|team|week -> offense_pct
+  const snapBy = new Map(); // Spieler-ID (ersatzweise Name)|team|week -> offense_pct
   snaps.filter(r => r.game_type === 'REG').forEach(r => {
-    snapBy.set(`${key(r.player)}|${normTeam(r.team)}|${r.week}`, { pct: num(r.offense_pct), snaps: num(r.offense_snaps), pos: r.position, name: r.player, pfr: r.pfr_player_id });
+    snapBy.set(`${gsisOf.get(r.pfr_player_id) || key(r.player)}|${normTeam(r.team)}|${r.week}`, { pct: num(r.offense_pct), snaps: num(r.offense_snaps), pos: r.position, name: r.player, pfr: r.pfr_player_id });
   });
   const reg = stats.filter(r => r.season_type === 'REG');
   // Team-Summen (alle Positionen, damit Shares stimmen)
@@ -70,9 +71,8 @@ async function season(s, players, teams) {
     if (!POS.has(r.position)) return;
     const t = normTeam(r.team), w = Number(r.week);
     lastWeek = Math.max(lastWeek, w);
-    const k = key(r.player_display_name);
-    const sn = snapBy.get(`${k}|${t}|${w}`);
-    seen.add(`${k}|${t}|${w}`);
+    const id3 = [r.player_id, key(r.player_display_name)].map(k => `${k}|${t}|${w}`), sn = snapBy.get(id3[0]) || snapBy.get(id3[1]);
+    id3.forEach(k => seen.add(k));
     const p = players.get(r.player_id) || { id: r.player_id, n: r.player_display_name, pos: r.position === 'FB' ? 'RB' : r.position, t, w: {} };
     p.t = t; p.n = r.player_display_name;
     (p.w[s] = p.w[s] || []).push([w, t, num(r.targets), r3(num(r.target_share)), r3(num(r.air_yards_share)), num(r.carries),
@@ -80,11 +80,11 @@ async function season(s, players, teams) {
     players.set(r.player_id, p);
   });
   // Spieler mit Snaps, aber ohne Statzeile (0 Targets/Carries) → trotzdem „gespielt“
-  const byName = new Map([...players.values()].map(p => [key(p.n) + '|' + p.t, p]));
+  const byName = new Map([...players.values()].flatMap(p => [[p.id, p], [key(p.n) + '|' + p.t, p]]));
   snapBy.forEach((sn, k3) => {
     if (seen.has(k3) || !POS.has(sn.pos) || sn.snaps <= 0) return;
     const [k, t, w] = k3.split('|');
-    let p = byName.get(k + '|' + t);
+    let p = byName.get(k) || byName.get(k + '|' + t) || byName.get(key(sn.name) + '|' + t);
     if (!p) { p = { id: 'pfr:' + sn.pfr, n: sn.name, pos: sn.pos === 'FB' ? 'RB' : sn.pos, t, w: {} }; players.set(p.id, p); byName.set(k + '|' + t, p); }
     (p.w[s] = p.w[s] || []).push([Number(w), t, 0, 0, 0, 0, Math.round(sn.pct * 100), 0, 0, 0]);
   });
@@ -95,8 +95,9 @@ async function season(s, players, teams) {
 async function main() {
   const cur = currentSeason();
   const players = new Map(), teams = {};
-  await season(cur - 1, players, teams);
-  const lastWeek = await season(cur, players, teams);
+  const gsisOf = new Map(((await csv(`${REL}/players/players.csv`)) || []).filter(r => r.pfr_id && r.gsis_id).map(r => [r.pfr_id, r.gsis_id]));
+  await season(cur - 1, players, teams, gsisOf);
+  const lastWeek = await season(cur, players, teams, gsisOf);
   if (!lastWeek) { console.warn(`Noch keine Wochen-Stats für ${cur} -- Datei bleibt unverändert.`); return; }
 
   // Verletzungen: jüngste Woche des Injury Reports, nur RB/WR/TE

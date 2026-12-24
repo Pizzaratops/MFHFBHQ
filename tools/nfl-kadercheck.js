@@ -36,8 +36,7 @@
   const POS = ['QB', 'RB', 'WR', 'TE'];
   const FLEX_OK = { FLEX: ['RB', 'WR', 'TE'], REC_FLEX: ['WR', 'TE'], WRRB_FLEX: ['RB', 'WR'], SUPER_FLEX: ['QB', 'RB', 'WR', 'TE'] };
   const W_FLEX = 0.5, W_DEPTH = 0.15, W_PICKS = 0.5;
-  const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+  const normKey = MFHFB.nflNames.key;
   const posOf = x => String(x || '').split('/')[0].toUpperCase();
 
   function slotsOf(ctx) {

@@ -25,8 +25,7 @@
 
 (function () {
   const POS = ['ALL', 'RB', 'WR', 'TE'];
-  const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+  const normKey = MFHFB.nflNames.key;
   const state = ctx => ({ pos: 'ALL', all: false, ...ctx.store.getJSON('opp', {}) });
   const pct = v => (v == null ? '—' : Math.round(v * 100) + ' %');
   const avg = a => (a.length ? a.reduce((t, x) => t + x, 0) / a.length : null);

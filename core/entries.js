@@ -45,7 +45,7 @@
     regel: { icon: '📕', label: 'Regel', page: 'erklaerung', files: ['?rulebook'] },
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const key = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const key = (typeof window !== 'undefined' && window.MFHFB ? window.MFHFB.names : require('./names.js')).plain; // „Kenneth Walker III“ = „Ken Walker“
   const day = iso => String(iso || '').slice(0, 10).split('-').reverse().join('.');
   const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
   const sectionKey = title => (String(title).match(/^(\d+|Anhang [A-Z])/) || [])[1] || String(title);

@@ -28,8 +28,7 @@
   const FAIR_PCT = 8;
 
   // ---------- Werte ----------
-  const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+  const normKey = MFHFB.nflNames.key;
 
   // slots = MFHFB.draft.pickSlots(ctx) oder null (dann zählen Picks nur nach Runde und Jahr)
   function valuer(data, slots) {
@@ -484,9 +483,9 @@
       const side = input.dataset.search;
       const box = root.querySelector(`[data-suggest="${side}"]`);
       input.addEventListener('input', () => {
-        const q = normKey(input.value);
+        const q = input.value.trim(), hit = MFHFB.nflNames.search(q);
         if (!q) { box.hidden = true; box.innerHTML = ''; return; }
-        const hits = val.list.filter(p => normKey(p.name).includes(q)).slice(0, 8);
+        const hits = val.list.filter(p => hit(p.name)).slice(0, 8);
         box.innerHTML = hits.map(p => `<button type="button" class="tr-sug" data-add="${MFHFB.ui.esc(p.name)}">${MFHFB.ui.esc(p.name)} <small>${MFHFB.ui.esc(p.team || '')} ${MFHFB.ui.esc(rk.of(p.name).dyn || p.pos || '')}${rk.of(p.name).proj ? ' · Proj ' + rk.of(p.name).proj.rk : ''} · ${fmt(p.avg)}</small></button>`).join('') || '<div class="tr-sug muted">Kein Treffer</div>';
         box.hidden = false;
       });

@@ -75,8 +75,7 @@ const SOURCES = [
 ];
 
 const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
-const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-  .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+const { key: normKey } = require('../names.js'); // eine Regel für alle Football-Seiten und -Skripte
 
 async function getJson(url) {
   if (FIX) { if (!FIX[url]) throw new Error('nicht in TV_FIXTURE'); return JSON.parse(fs.readFileSync(FIX[url], 'utf8')); }

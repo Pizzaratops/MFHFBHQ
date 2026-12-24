@@ -239,11 +239,11 @@
       return eng.assignSlots(proj.starters).map(s => ({ slot: s.slot, player: s.player ? { name: s.player.name, pos: s.player.pos, nfl: s.player.nfl, mean: s.player.ms.mean, snapMean: null } : null }));
     };
     const hRows = rowsFor(hp, hSnap), aRows = rowsFor(ap, aSnap);
-    const snapMean = {};
-    [hSnap, aSnap].forEach(s => (s ? s.starters : []).forEach(p => { if (p.name) snapMean[p.name] = p.mean; }));
+    const nk = MFHFB.nflNames.key, snapMean = {};
+    [hSnap, aSnap].forEach(s => (s ? s.starters : []).forEach(p => { if (p.name) snapMean[nk(p.name)] = p.mean; }));
 
     const nflOf = {};
-    Object.values(data.ROSTERS_LIVE || {}).forEach(r => r.forEach(x => { if (x.nfl) nflOf[x.name] = x.nfl; }));
+    Object.values(data.ROSTERS_LIVE || {}).forEach(r => r.forEach(x => { if (x.nfl) nflOf[nk(x.name)] = x.nfl; }));
 
     const value = p => {
       if (!p) return -1;
@@ -254,14 +254,14 @@
 
     const cell = (p, align) => {
       if (!p) return `<div class="mdt-cell ${align} muted">—</div>`;
-      const nfl = p.nfl || nflOf[p.name];
+      const nfl = p.nfl || nflOf[nk(p.name)];
       const meta = `${e(p.pos || '')}${nfl ? ' · ' + e(nfl) : ''}${nfl && data.MATCHUP_ADVANTAGE ? MFHFB.nfl.ma.badgeFor(data.MATCHUP_ADVANTAGE, p.pos, nfl, week) : ''}`;
       let val;
       if (!played) {
         val = `<div class="mdt-val">${ui.num(p.mean)} <small>${p.mean ? 'proj.' : 'kein Einsatz'}</small></div>`;
       } else {
         const act = eng.actualWeekPoints(p.name, week, p.pos);
-        const pm = p.snapMean != null ? p.snapMean : snapMean[p.name];
+        const pm = p.snapMean != null ? p.snapMean : snapMean[nk(p.name)];
         if (act == null) val = `<div class="mdt-val">— <small>kein Wert</small></div>`;
         else if (pm == null) val = `<div class="mdt-val">${ui.num(act)} <small>Punkte</small></div>`;
         else {

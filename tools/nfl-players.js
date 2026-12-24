@@ -13,8 +13,7 @@
 
 (function () {
   const POS = ['ALL', 'QB', 'RB', 'WR', 'TE', 'K', 'DST'];
-  const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+  const normKey = MFHFB.nflNames.key;
   const posOf = p => { const k = String(p || '').split('/')[0].toUpperCase(); return k === 'D' ? 'DST' : k; };
   const state = ctx => ({ pos: 'ALL', free: false, q: '', nc: false, ncw: '', nk: 'top10', ...ctx.store.getJSON('players', {}) });
 
@@ -40,9 +39,9 @@
   const projWeek = ctx => MFHFB.nflMatchupEngine.projections(ctx.data.PLAYER_PROJECTIONS).week;
 
   function rowsFor(ctx, mode, st) {
-    const q = normKey(st.q);
+    const hit = MFHFB.nflNames.search(st.q);
     return model(ctx, mode)
-      .filter(p => (st.pos === 'ALL' || p.pos === st.pos) && (!st.free || !p.owner) && (!q || normKey(p.name).includes(q)))
+      .filter(p => (st.pos === 'ALL' || p.pos === st.pos) && (!st.free || !p.owner) && hit(p.name))
       .sort(mode === 'proj' ? (a, b) => (b.week ?? b.live ?? 0) - (a.week ?? a.live ?? 0) || (b.live ?? 0) - (a.live ?? 0) : (a, b) => b.avg - a.avg || b.total - a.total)
       .slice(0, 300);
   }

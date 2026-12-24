@@ -54,12 +54,10 @@ const DATA = path.join(HUB, 'leagues', lg, 'data'), OUT = process.env.PROJ_OUT |
 const r1 = v => Math.round(v * 10) / 10;
 const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
 const load = (file, name) => { try { return new Function(`${fs.readFileSync(file, 'utf8')};return typeof ${name} !== 'undefined' ? ${name} : null;`)(); } catch (_) { return null; } };
-const normKey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-  .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, '');
+const { key: normKey } = require('../names.js'); // eine Regel für alle Football-Seiten und -Skripte
 const lastName = s => normKey(String(s || '').replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/gi, '').trim().split(/\s+/).slice(1).join(' ') || s);
-// Zweite Schreibweise desselben Spielers: gleicher Vornamen-Anfang (Kenny/Kenneth, Chig/Chigoziem) oder bekannter Spitzname
-const NICK = { zonovan: 'bam', marquise: 'hollywood', nathaniel: 'tank' };
-const firstName = s => { const f = normKey(String(s || '').trim().split(/\s+/)[0]); return NICK[f] || f; };
+// Noch unbekannte zweite Schreibweise desselben Spielers: gleicher Nachname im selben Team, Vorname mit gleichem Anfang
+const firstName = s => normKey(String(s || '').trim().split(/\s+/)[0]);
 const sameFirst = (a, b) => { const x = firstName(a), y = firstName(b); return x === y || (x.length >= 3 && y.length >= 3 && x.slice(0, 3) === y.slice(0, 3)); };
 const canonTeam = t => ({ WAS: 'WSH', JAC: 'JAX', LA: 'LAR' }[t] || t || 'FA');
 
