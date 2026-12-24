@@ -97,7 +97,8 @@ def season_shares(df, ids):
     s['tdShareGP'] = pct(s.td, s.tm_td).fillna(0)
     out = {}
     for pid, r in s.iterrows():
-        out[pid] = [int(r.gp)] + [None if pd.isna(r[k]) else float(r[k]) for k in ('tgtShare', 'tgtShareGP', 'ydShareGP', 'tdShareGP')]
+        # x.0 als Ganzzahl schreiben (wie JSON aus Node), sonst sähe jeder Lauf eine Änderung
+        out[pid] = [int(r.gp)] + [None if pd.isna(r[k]) else (int(r[k]) if float(r[k]).is_integer() else float(r[k])) for k in ('tgtShare', 'tgtShareGP', 'ydShareGP', 'tdShareGP')]
     return out
 
 
