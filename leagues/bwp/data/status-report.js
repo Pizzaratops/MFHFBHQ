@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-24T04:03:35.503Z",
+  "generatedAt": "2026-12-24T06:04:20.456Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -926,7 +926,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.5,
           "last3AvgPoints": 21.6,
-          "projPoints": 23.1
+          "projPoints": 23
         },
         {
           "name": "Denver Broncos",
@@ -1181,7 +1181,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.5,
           "last3AvgPoints": 21.6,
-          "projPoints": 23.1
+          "projPoints": 23
         },
         {
           "name": "Sean Tucker",
