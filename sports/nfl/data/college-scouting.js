@@ -248056,24 +248056,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 250
       },
       {
-        "id": "2023_4702913",
-        "rawId": "4702913",
-        "name": "R.J. Maryland",
-        "team": "SMU",
-        "conf": "American Athletic",
-        "year": 2023,
-        "rec": 34,
-        "yds": 518,
-        "td": 7,
-        "recShare": 12.4,
-        "ydShare": 13.3,
-        "tdShare": 21.2,
-        "usageOverall": 5.7,
-        "avgPPA": 0.981,
-        "heightIn": 76,
-        "weightLb": 240
-      },
-      {
         "id": "2023_4710068",
         "rawId": "4710068",
         "name": "Colin Weber",
@@ -249244,24 +249226,6 @@ const COLLEGE_SCOUTING = {
         "weightLb": 220
       },
       {
-        "id": "2024_4702913",
-        "rawId": "4702913",
-        "name": "R.J. Maryland",
-        "team": "SMU",
-        "conf": "ACC",
-        "year": 2024,
-        "rec": 24,
-        "yds": 359,
-        "td": 4,
-        "recShare": 8.6,
-        "ydShare": 9.9,
-        "tdShare": 14.3,
-        "usageOverall": 4.9,
-        "avgPPA": 1.265,
-        "heightIn": 76,
-        "weightLb": 240
-      },
-      {
         "id": "2024_4709651",
         "rawId": "4709651",
         "name": "Brody Dalton",
@@ -250340,24 +250304,6 @@ const COLLEGE_SCOUTING = {
         "avgPPA": 0.308,
         "heightIn": 75,
         "weightLb": 255
-      },
-      {
-        "id": "2025_4702913",
-        "rawId": "4702913",
-        "name": "R.J. Maryland",
-        "team": "SMU",
-        "conf": "ACC",
-        "year": 2025,
-        "rec": 27,
-        "yds": 322,
-        "td": 2,
-        "recShare": 8.9,
-        "ydShare": 8.8,
-        "tdShare": 7.7,
-        "usageOverall": 5,
-        "avgPPA": 0.45,
-        "heightIn": 76,
-        "weightLb": 240
       },
       {
         "id": "2025_4709804",
@@ -371406,78 +371352,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.773
         }
       ],
-      "2023_4702913": [
-        {
-          "id": "2016_530869",
-          "name": "Pharaoh Brown",
-          "team": "Oregon",
-          "year": 2016,
-          "dist": 0.509
-        },
-        {
-          "id": "2016_3116365",
-          "name": "Mark Andrews",
-          "team": "Oklahoma",
-          "year": 2016,
-          "dist": 0.583
-        },
-        {
-          "id": "2024_5089453",
-          "name": "Miles Kitselman",
-          "team": "Tennessee",
-          "year": 2024,
-          "dist": 0.682
-        },
-        {
-          "id": "2020_4360199",
-          "name": "Christian Trahan",
-          "team": "Houston",
-          "year": 2020,
-          "dist": 0.713
-        },
-        {
-          "id": "2021_4240618",
-          "name": "Kemore Gamble",
-          "team": "Florida",
-          "year": 2021,
-          "dist": 0.729
-        },
-        {
-          "id": "2025_4869728",
-          "name": "Jeremiah Hasley",
-          "team": "Duke",
-          "year": 2025,
-          "dist": 0.729
-        },
-        {
-          "id": "2023_4702556",
-          "name": "Arlis Boardingham",
-          "team": "Florida",
-          "year": 2023,
-          "dist": 0.784
-        },
-        {
-          "id": "2015_546740",
-          "name": "Jordan Leggett",
-          "team": "Clemson",
-          "year": 2015,
-          "dist": 0.786
-        },
-        {
-          "id": "2021_4360086",
-          "name": "Josh Whyle",
-          "team": "Cincinnati",
-          "year": 2021,
-          "dist": 0.793
-        },
-        {
-          "id": "2023_4429949",
-          "name": "Maliq Carr",
-          "team": "Michigan State",
-          "year": 2023,
-          "dist": 0.805
-        }
-      ],
       "2023_4710068": [
         {
           "id": "2020_4361516",
@@ -376158,78 +376032,6 @@ const COLLEGE_SCOUTING = {
           "dist": 0.798
         }
       ],
-      "2024_4702913": [
-        {
-          "id": "2016_3916649",
-          "name": "Nigel Kilby",
-          "team": "Eastern Michigan",
-          "year": 2016,
-          "dist": 0.619
-        },
-        {
-          "id": "2023_4608520",
-          "name": "Sam Olson",
-          "team": "San José State",
-          "year": 2023,
-          "dist": 0.634
-        },
-        {
-          "id": "2014_530869",
-          "name": "Pharaoh Brown",
-          "team": "Oregon",
-          "year": 2014,
-          "dist": 0.733
-        },
-        {
-          "id": "2019_4035611",
-          "name": "Gabe Nabers",
-          "team": "Florida State",
-          "year": 2019,
-          "dist": 0.809
-        },
-        {
-          "id": "2019_4039082",
-          "name": "Jason Pirtle",
-          "team": "North Texas",
-          "year": 2019,
-          "dist": 0.849
-        },
-        {
-          "id": "2020_4567105",
-          "name": "Jahleel Billingsley",
-          "team": "Alabama",
-          "year": 2020,
-          "dist": 0.853
-        },
-        {
-          "id": "2024_4430022",
-          "name": "Anthony Landphere",
-          "team": "Memphis",
-          "year": 2024,
-          "dist": 0.858
-        },
-        {
-          "id": "2024_4678006",
-          "name": "Elijah Arroyo",
-          "team": "Miami",
-          "year": 2024,
-          "dist": 0.884
-        },
-        {
-          "id": "2023_5098435",
-          "name": "Elijah Sohn",
-          "team": "Sam Houston",
-          "year": 2023,
-          "dist": 0.893
-        },
-        {
-          "id": "2021_4372026",
-          "name": "Cameron Latu",
-          "team": "Alabama",
-          "year": 2021,
-          "dist": 0.895
-        }
-      ],
       "2024_4709651": [
         {
           "id": "2013_511843",
@@ -380548,78 +380350,6 @@ const COLLEGE_SCOUTING = {
           "team": "UConn",
           "year": 2018,
           "dist": 1.592
-        }
-      ],
-      "2025_4702913": [
-        {
-          "id": "2020_4039482",
-          "name": "Mitchell Brinkman",
-          "team": "South Florida",
-          "year": 2020,
-          "dist": 0.42
-        },
-        {
-          "id": "2016_549806",
-          "name": "Marcus Baugh",
-          "team": "Ohio State",
-          "year": 2016,
-          "dist": 0.428
-        },
-        {
-          "id": "2014_512107",
-          "name": "Sean McQuillan",
-          "team": "UConn",
-          "year": 2014,
-          "dist": 0.45
-        },
-        {
-          "id": "2022_4426367",
-          "name": "Austin Stogner",
-          "team": "South Carolina",
-          "year": 2022,
-          "dist": 0.466
-        },
-        {
-          "id": "2022_4430166",
-          "name": "Josiah Miamen",
-          "team": "Florida International",
-          "year": 2022,
-          "dist": 0.493
-        },
-        {
-          "id": "2026_4870870",
-          "name": "Ty Lockwood",
-          "team": "Arkansas",
-          "year": 2026,
-          "dist": 0.493
-        },
-        {
-          "id": "2025_4899360",
-          "name": "Jaden Platt",
-          "team": "Arkansas",
-          "year": 2025,
-          "dist": 0.535
-        },
-        {
-          "id": "2026_4685393",
-          "name": "Preston Howard",
-          "team": "Maryland",
-          "year": 2026,
-          "dist": 0.567
-        },
-        {
-          "id": "2014_536357",
-          "name": "Billy Freeman",
-          "team": "San José State",
-          "year": 2014,
-          "dist": 0.57
-        },
-        {
-          "id": "2019_3916166",
-          "name": "Joey Magnifico",
-          "team": "Memphis",
-          "year": 2019,
-          "dist": 0.583
         }
       ],
       "2025_4709804": [
