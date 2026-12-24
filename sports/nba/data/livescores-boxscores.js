@@ -3690,9 +3690,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910172",
-      line: "Detroit Pistons @ Atlanta Hawks (11:21 - 1st)",
+      line: "Detroit Pistons @ Atlanta Hawks (8:49 - 2nd)",
       completed: false,
-      statusText: "11:21 - 1st",
+      statusText: "8:49 - 2nd",
       away: {
         abbr: "DET", name: "Detroit Pistons", score: null,
         players: [
@@ -3708,9 +3708,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910173",
-      line: "Charlotte Hornets @ Orlando Magic (12/23 - 7:00 PM EST)",
+      line: "Charlotte Hornets @ Orlando Magic (0.1 - 1st)",
       completed: false,
-      statusText: "12/23 - 7:00 PM EST",
+      statusText: "0.1 - 1st",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
@@ -3726,9 +3726,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910174",
-      line: "Cleveland Cavaliers @ Washington Wizards (11:33 - 1st)",
+      line: "Cleveland Cavaliers @ Washington Wizards (11:20 - 2nd)",
       completed: false,
-      statusText: "11:33 - 1st",
+      statusText: "11:20 - 2nd",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
@@ -3744,9 +3744,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910175",
-      line: "Portland Trail Blazers @ Boston Celtics (12/23 - 7:30 PM EST)",
+      line: "Portland Trail Blazers @ Boston Celtics (11:23 - 1st)",
       completed: false,
-      statusText: "12/23 - 7:30 PM EST",
+      statusText: "11:23 - 1st",
       away: {
         abbr: "POR", name: "Portland Trail Blazers", score: null,
         players: [
