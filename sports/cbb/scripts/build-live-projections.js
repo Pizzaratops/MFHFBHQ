@@ -81,10 +81,10 @@ const lastName = k => k.split(' ').pop();
 // 07.12.2026: Kein Ersatz-Abgleich, wenn der Box-Score-Name selbst ein Fantrax-Spieler ist (Pool der
 // CBB-Liga). Sonst landeten z. B. Tyler Johnsons Spiele (VaTec) bei „Efrem Johnson“, einem zweiten
 // Fantrax-Eintrag derselben Schule mit Projektion — und Beyaz' Tyler Johnson stand ohne Werte da.
-const POOLK = new Set();
+const POOLK = new Set(), POOLN = new Map();
 try {
   const pf = path.join(__dirname, '..', '..', '..', 'leagues', 'cbb', 'data', 'player-pool.js');
-  if (fs.existsSync(pf)) (new Function(`${fs.readFileSync(pf, 'utf8')}\n;return CBB_PLAYER_POOL;`)() || []).forEach(r => POOLK.add(key(r[1]) + '|' + r[2]));
+  if (fs.existsSync(pf)) (new Function(`${fs.readFileSync(pf, 'utf8')}\n;return CBB_PLAYER_POOL;`)() || []).forEach(r => { POOLK.add(key(r[1]) + '|' + r[2]); POOLN.set(key(r[1]) + '|' + r[2], r[1]); });
 } catch (e) { /* ohne Pool: wie bisher */ }
 const aliasCache = new Map(), aliasLog = [];
 function resolve(name, team) {
@@ -102,14 +102,37 @@ function resolve(name, team) {
   return hit;
 }
 
+// 24.12.2026: Spieler ohne eigene Projektion liefen unter dem ESPN-Namen und hatten in Kader, Planer und
+// Waiver keine Werte (Jaiden Glover ↔ Glover-Toscano, Darrin ↔ Dai Dai Ames, Amarri Tice ↔ Monroe).
+// Ziel ist der Fantrax-Name: gleiche Schule + gleicher Nachname, eindeutig und selbst ohne Box Score.
+const ALIAS = require('./name-aliases');
+const boxKeys = new Set(rows.map(r => key(r.name) + '|' + r.team));
+const poolBySchool = {};
+POOLN.forEach((name, kt) => { const sc = kt.split('|')[1]; (poolBySchool[sc] = poolBySchool[sc] || []).push(name); });
+const fxCache = new Map();
+function fxName(name, team) {
+  const kt = key(name) + '|' + team;
+  if (POOLK.has(kt)) return name;
+  if (!fxCache.has(kt)) {
+    const words = key(name).split(' ').slice(1);
+    const c = (poolBySchool[team] || []).filter(n => !boxKeys.has(key(n) + '|' + team) && words.includes(lastName(key(n))) && !(espnKeys[team] && espnKeys[team].has(key(n))));
+    const hit = ALIAS[kt] || (c.length === 1 ? c[0] : null);
+    if (hit) aliasLog.push(`${name} → ${hit} (${team}, Pool)`);
+    fxCache.set(kt, hit || name);
+  }
+  return fxCache.get(kt);
+}
+
 const tot = new Map();
 const teamDates = {};   // Schule → sortierte Spieltage mit Box Score
 rows.forEach(r => { (teamDates[r.team] = teamDates[r.team] || new Set()).add(r.d); });
 Object.keys(teamDates).forEach(k => { teamDates[k] = Array.from(teamDates[k]).sort(); });
 rows.forEach(r => {
   const p = resolve(r.name, r.team);
-  const id = p ? p.name + '|' + p.team : r.name + '|' + r.team;
-  const t = tot.get(id) || { name: p ? p.name : r.name, team: p ? p.team : r.team, p, g: 0, lastD: null };
+  // Steht die Projektion unter dem ESPN-Namen („Ace Glass“), zählt trotzdem der Fantrax-Name („Aaron Glass“).
+  const nm = p && POOLK.has(key(p.name) + '|' + p.team) ? p.name : fxName(p ? p.name : r.name, p ? p.team : r.team);
+  const id = nm + '|' + (p ? p.team : r.team);
+  const t = tot.get(id) || { name: nm, team: p ? p.team : r.team, p, g: 0, lastD: null };
   t.g++;
   if (r.st.min > 0 && (!t.lastD || r.d > t.lastD)) t.lastD = r.d;
   STATS.forEach(k => { t[k] = (t[k] || 0) + r.st[k]; });

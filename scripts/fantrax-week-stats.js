@@ -41,6 +41,8 @@ if (!FANTRAX_API_KEY) { console.log('FANTRAX_API_KEY fehlt (GitHub-Secret) – F
 const withKey = u => u + (u.includes('?') ? '&' : '?') + 'apiKey=' + encodeURIComponent(FANTRAX_API_KEY);
 const FX_UA = 'mfhfb-hq-bot (privater Liga-Hub, github.com/Pizzaratops/MFHFBHQ)';
 const LEAGUE_ID = CFG.id;
+const CBB_ALIAS = LKEY === 'cbb' ? require('../sports/cbb/scripts/name-aliases') : {};
+const canonRaw = t => String(t || '');
 const CATS = ['pts', 'reb', 'ast', 'stl', 'blk', 'tpm', 'fgp', 'ftp', 'tov'];
 
 const load = (file, name) => {
@@ -182,6 +184,8 @@ async function main() {
           const own = bySchool.get(canon(team)) || [];
           const exact = own.filter(([bk]) => bk === k);
           if (exact.length) return exact.length === 1 ? exact[0][1] : null;
+          const ali = own.filter(([bk]) => key(CBB_ALIAS[`${bk}|${canonRaw(team)}`] || '') === k);
+          if (ali.length === 1) return ali[0][1];
           const kin = own.filter(([bk]) => { const a = lastOf(bk), b = lastOf(k); return a && b && (a === b || a.startsWith(b) || b.startsWith(a)) && !fxNames.has(`${bk}|${canon(team)}`); });
           return kin.length === 1 ? kin[0][1] : null;
         }
