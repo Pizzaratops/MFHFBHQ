@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-24T17:20:35.603Z",
+  "generatedAt": "2026-12-24T18:03:30.330Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -882,7 +882,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 6.6,
-          "projPoints": 8.9
+          "projPoints": 9
         },
         {
           "name": "Brian Robinson Jr.",
@@ -926,7 +926,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.5,
           "last3AvgPoints": 21.6,
-          "projPoints": 22.6
+          "projPoints": 22.7
         },
         {
           "name": "Denver Broncos",
@@ -1005,7 +1005,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.4,
           "last3AvgPoints": 16.2,
-          "projPoints": 13.8
+          "projPoints": 13.9
         },
         {
           "name": "Brock Bowers",
@@ -1181,7 +1181,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.5,
           "last3AvgPoints": 21.6,
-          "projPoints": 22.6
+          "projPoints": 22.7
         },
         {
           "name": "Sean Tucker",
@@ -1581,7 +1581,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 8.6,
-          "projPoints": 7.5
+          "projPoints": 7.6
         },
         {
           "name": "Max Klare",
@@ -1779,7 +1779,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.8,
           "last3AvgPoints": 2.6,
-          "projPoints": 4.1
+          "projPoints": 4.2
         },
         {
           "name": "Parker Washington",
@@ -2047,7 +2047,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 22.4,
           "last3AvgPoints": 15.3,
-          "projPoints": 13
+          "projPoints": 13.1
         },
         {
           "name": "Marvin Harrison Jr.",
@@ -3639,7 +3639,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.1,
           "last3AvgPoints": 10.1,
-          "projPoints": 6.5
+          "projPoints": 6.6
         },
         {
           "name": "Jalen Hurts",
@@ -3850,7 +3850,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.7,
           "last3AvgPoints": 17.5,
-          "projPoints": 14.4
+          "projPoints": 14.5
         },
         {
           "name": "Devin Singletary",
@@ -4052,7 +4052,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.4,
           "last3AvgPoints": 16.2,
-          "projPoints": 13.8
+          "projPoints": 13.9
         },
         {
           "name": "Ladd McConkey",
