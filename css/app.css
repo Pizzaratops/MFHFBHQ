@@ -74,7 +74,7 @@
   .nav-secs::-webkit-scrollbar, .nav-sub::-webkit-scrollbar { display: none; }
   .nav-sec { display: flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap; padding: 7px 11px; border-radius: 99px; text-decoration: none; font-weight: 700; font-size: 13.5px; color: var(--muted); border: 1px solid var(--border); background: var(--surface); }
   .nav-sec.active { color: var(--text); border-color: var(--league-accent); background: color-mix(in srgb, var(--league-accent) 14%, var(--surface)); }
-  .nav-all { position: sticky; left: 0; z-index: 1; color: var(--text); box-shadow: 0 0 0 8px var(--surface); clip-path: inset(-8px -6px -8px -8px round 0); }
+  .nav-all { position: sticky; left: 0; z-index: 1; color: var(--text); box-shadow: 0 0 0 8px var(--surface); clip-path: inset(-8px -4px -8px -8px); }
   .nav-sub { padding-top: 0; }
   .nav-subitem { flex-shrink: 0; white-space: nowrap; padding: 6px 9px; text-decoration: none; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; }
   .nav-subitem.active { color: var(--text); border-bottom-color: var(--league-accent); }
