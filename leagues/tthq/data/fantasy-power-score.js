@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-25T09:01:32.096Z",
+  "generatedAt": "2026-12-25T10:01:54.690Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 33 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -159,26 +159,26 @@ const FANTASY_POWER_SCORE = {
       "name": "Leaveland Cavaliers",
       "owner": "Sven",
       "values": {
-        "pts": 373.2,
-        "reb": 127.5,
-        "ast": 83.7,
-        "stl": 24.08,
-        "blk": 12.42,
-        "tpm": 47.8,
-        "to": 44.5,
-        "fgPct": 45.8,
+        "pts": 379.3,
+        "reb": 125.1,
+        "ast": 85.2,
+        "stl": 24.61,
+        "blk": 12.22,
+        "tpm": 48.5,
+        "to": 45.4,
+        "fgPct": 45.6,
         "ftPct": 81.1
       },
       "rank": {
         "pts": 2,
         "reb": 4,
-        "ast": 4,
+        "ast": 3,
         "stl": 3,
         "blk": 9,
         "tpm": 1,
         "fgPct": 11,
         "ftPct": 2,
-        "to": 10
+        "to": 11
       },
       "includedCount": 28,
       "projCount": 28,
@@ -267,13 +267,13 @@ const FANTASY_POWER_SCORE = {
       "rank": {
         "pts": 3,
         "reb": 2,
-        "ast": 3,
+        "ast": 4,
         "stl": 5,
         "blk": 1,
         "tpm": 8,
         "fgPct": 3,
         "ftPct": 12,
-        "to": 11
+        "to": 10
       },
       "includedCount": 27,
       "projCount": 27,
