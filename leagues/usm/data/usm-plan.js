@@ -2,7 +2,7 @@
 // Die Werte-Tabelle, die Abstände und der Tempo-Vergleich rechnet die Seite selbst, hier stehen nur Plan und Text.
 // annahmen: eigene FP/G für Spieler, deren Rolle die Daten noch nicht zeigen (nutzt analysis/season.js).
 const USM_PLAN = {
- "stand": "2026-12-25T06:09:14.000Z",
+ "stand": "2026-12-25T06:46:01.000Z",
  "bis": "17.01.",
  "daten": "Rangliste und Kader 25.12. 06:29 (Spieltag 23.12.), Gehälter vom 20.12., Boxscores bis 23.12., Verletzungen und News 25.12.",
  "ziel": "Maximale Fantasy-Punkte und Platz 1. Teamwert nur als Mittel. Immer 1 Trade als Reserve für Ausfälle halten (Beyaz, 12.12.).",
@@ -62,7 +62,7 @@ const USM_PLAN = {
    "wirksam": "Fr 25.12. 22:00",
    "spiele": "Jokic spielt heute Nacht um 04:30 bei Golden State, das zählt schon (~36 FP). Doncic fehlt heute sicher, seine nächste Chance ist Mo 28.12. 03:00 gegen Memphis. Klappt es heute nicht: Bis So 21:30 gelten dieselben Preise, dann fehlt nur das Spiel heute Nacht.",
    "warum": "Pro Spiel liegen beide fast gleichauf (erwartet 37,6 und 39,2 FP/G), aber Jokic hat alle 28 Spiele gemacht und Doncic 25 von 30. Die Prellung ist seine zweite Verletzung am rechten Bein im Dezember, und sein Preis fällt am Sonntag auf ~14,4. Bis Saisonende ~+180 FP, dazu 0,8 Mio für Camara am 03.01.",
-   "alternativen": "Shannon → Camara zuerst: Eine Woche warten kostet bei Shannon ~20 FP (spielt wenig) bis ~65 (fehlt ganz), bei Doncic ~30 (zurück am Montag) bis ~100 (erst am Freitag). Deshalb zuerst Doncic · Mitchell → Naz Reid zuerst: bis Saisonende gleich gut, hilft aber nicht, falls Doncic länger fehlt · Doncic → Towns: 3,5 Mio frei, dafür sofort weniger Punkte.",
+   "alternativen": "Mitchell → Gobert (8,28 → 5,69), wenn du Doncic behalten willst: Gobert spielt gerade 36 bis 40 Minuten, weil Ersatzcenter Beringer fehlt, und steigt am Sonntag auf ~6,2. Auf 14 Tage +31 FP und 0,9 Mio, bis Saisonende im Schnitt ~30 FP hinter Jokic. Danach geht am 03.01. Shannon → Naz Reid. · Shannon → Camara zuerst: Eine Woche warten kostet bei Shannon ~20 FP (spielt wenig) bis ~65 (fehlt ganz), bei Doncic ~30 (zurück am Montag) bis ~100 (erst am Freitag). · Doncic → Towns: 3,5 Mio frei, dafür sofort weniger Punkte.",
    "risiko": "Jokic war zuletzt schwächer (letzte 10 Spiele 33,6 FP/G, Saison 38,1). Bleibt er bei 35,5 und spielt Doncic schon am Montag wieder, sind es nur ~+40 FP. In 24 ähnlichen Fällen (Oberschenkelprellung, 2010–2017) fehlten 11 Spieler nur ein Spiel, 13 länger."
   },
   {
@@ -143,14 +143,14 @@ const USM_PLAN = {
    "urteil": "~45 FP weniger, wenn Doncic am Mittwoch zurück ist. Spielt er schon am Montag, ist es fast gleich."
   },
   {
-   "name": "Doncic behalten: Shannon → Camara, Missi → Wagler, Suggs → Naz Reid, Sharpe → Gobert",
-   "fp": 131,
-   "rest": 638,
-   "wert": 0.89,
-   "cash": 0.44,
+   "name": "Doncic behalten: Mitchell → Gobert, Shannon → Naz Reid, Missi → Wagler, Suggs → Alexander-Walker",
+   "fp": 107,
+   "rest": 704,
+   "wert": 1.53,
+   "cash": 0.24,
    "gekauft": 0,
    "trades": "25.12. · 03.01. · 10.01. · 17.01.",
-   "urteil": "~75 FP weniger, ~40 falls Doncic schon am Montag spielt."
+   "urteil": "~35 FP weniger als der Plan, dafür 0,9 Mio mehr Teamwert. Stärkster Tausch für die nächsten 14 Tage."
   },
   {
    "name": "Keine Trades",
@@ -255,7 +255,7 @@ const USM_PLAN = {
   "Trades wirken täglich 22:00; Gratis-Trade und neue Gehälter So 22:00.",
   "Bestes Fenster: Sa 22:00 bis So 21:30 – Trade gilt ab So 22:00, Preise sind noch die alten.",
   "Preis = Formel + Transfer-Rest der Vorwoche + Kauf-Zuschlag bei großen Sprüngen (+0,1 ab ~1,2 Mio).",
-  "Heiße Serien nicht bezahlen: Die letzten 5 Spiele sagen neben Saisonschnitt und Minuten fast nichts über die nächsten aus (981 Fälle dieser Saison).",
+  "Heiße Serien nicht bezahlen: Wer in den letzten 5 Spielen mindestens 5 Minuten mehr spielte, machte kurz 19,3 statt 13,8 FP, in den 14 Tagen danach aber nur 14,6 (106 Fälle dieser Saison). Sicher ist nur der Preissprung am nächsten Sonntag.",
   "Rückkehrer nicht überbewerten: Kommt ein Mitspieler zurück, landet ein Spieler im Schnitt bei der Projektion, nicht bei seinem Wert „mit ihm“ (1.113 Fälle aus 14 Spielzeiten).",
   "Einsätze zählen: Bei gleichem Preis den Spieler nehmen, der jedes Spiel macht.",
   "Zusatz-Trade für 1,5 Mio nur, wenn Sprung und Punkte klar mehr bringen (gerade nicht).",
@@ -274,7 +274,9 @@ const USM_PLAN = {
   "Rudy Gobert",
   "Kingston Flemings",
   "Zaccharie Risacher",
-  "Ryan Rollins"
+  "Ryan Rollins",
+  "LaMelo Ball",
+  "Charles Bassey"
  ],
  "annahmen": {
   "Terrence Shannon Jr.": 12
