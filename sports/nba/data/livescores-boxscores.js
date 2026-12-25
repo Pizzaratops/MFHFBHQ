@@ -3815,9 +3815,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909098",
-      line: "Miami Heat @ Boston Celtics (Halftime)",
+      line: "Miami Heat @ Boston Celtics (7:31 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "7:31 - 3rd",
       away: {
         abbr: "MIA", name: "Miami Heat", score: null,
         players: [
