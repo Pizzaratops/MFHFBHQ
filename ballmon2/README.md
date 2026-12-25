@@ -14,11 +14,12 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 - Spielstand-Code (Knopf „Spielstand“): `BM1.<Base64url(JSON)>.<Prüfsumme>`. Funktioniert zwischen erster Fassung, 2.0, Artifact und Geräten.
 - Tests: `python3 ballmon2/tests/run.py`, einzelne mit Namensteil, z. B. `run.py prolog code`. Vor jedem Release ausführen.
 - Balance eines Trainers messen: `python3 ballmon2/tests/balance.py 1000 hilde`. Mit `stimmen` am Ende sucht das Skript das passende Können (`kl`).
-- Figuren liegen in `ballmon2/kitbash/stil/`. Seit v37 ist alles selbst gezeichnet, ohne Vorlage:
+- Figuren liegen in `ballmon2/kitbash/stil/`. Seit v37 sind alle Figuren, seit v38 auch alle Karten selbst gezeichnet, ohne Vorlage:
   - `stift.py` ist das Zeichenwerkzeug: Flächen und Stränge liegen übereinander, Wölbung, Licht, Schlagschatten, Kontur und Farbstufen rechnet es selbst. Augen, Zähne und Finger werden als Pixelmuster gesetzt.
   - `f*.py` enthält die Ballmons nach Region, `m*.py` die Trainer (Bausteine für Menschen in `menschen.py`). Eine Zeichnung liefert alle Ansichten: vorn, hinten (gespiegelt, nah dran, unten beschnitten), zwei kleinere Fassungen für die Leiste und die zweite Reihe, dazu das Symbol.
   - `karte.py` baut die 46 Kartenfiguren aus Pixelmustern, die wie Anziehsachen übereinanderliegen. Jede Person ist eine Zeile in `LEUTE`.
   - `ich.py` zeichnet die Spielfigur im Kampf von hinten und die Wurfbewegung (fünf Bilder, 108 x 100).
+  - Karten (seit v38): `kacheln.py` enthält Böden (64 x 64, nahtlos) und alles, was auf einer Kachel steht (Bäume, Laternen, Gras, Regale). `bauen.py` ist der Baukasten für Häuser und Stadien, `haeuser.py` enthält alle 43 Gebäude, `kartenatlas.py` packt alles in ein Bild. `python3 kitbash/einsetzen.py -k` baut nur die Karten ein, das dauert wenige Sekunden.
   - Vorschau: `vorschau.py bild.png name name` zeigt alle Ansichten, mit `-v` nur von vorn. `vorschau_m.py bild.png` zeigt die Trainer, `karte.py bild.png [name]` die Karte, `ich.py bild.png` die Spielfigur.
   - `../einsetzen.py` baut alles in `index.html` ein (Atlas 368 breit, eine Zeile je Ballmon, Spalten stehen in `atlas.py`). Danach `../dexbau.py` für `dex.html`: Texte aus `dex.json`, Bilder und Werte direkt aus dem Spiel.
   - `atlas_roh.png`, `odette_*.png`, `neue.py`, `figuren.py`, `wurf.py`, `ovation.py` und `ballmon/kitbash/` sind der Stand bis v35 und werden nicht mehr gebraucht.
@@ -26,6 +27,7 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 - Legendäre: Orte, Bedingungen und Szenen stehen in `LEG`, die Spaßregeln in `freude` (Regelblock), der Ablauf in `K30.legende`. Welche schon dabei sind, steht im Spielstand unter `lg`.
 - Aurum (v35): Ablauf und Zustand in `F.au` (Spielstand `au`), Gegner in `PLAYOFF`, die Ultima in `K30.ultima`. Führt man in den letzten 38 Sekunden mit Ball, kommt die Wahl Abknien oder Playbook weglegen, sonst nach dem Abpfiff. Tests stellen das Ende mit `window.__ende='knie'|'frei'` ein.
 - Ovi ist ein Ei (Nummer 151, Ovation). Die Szene liegt in `K30.schluepfen` und wird im Finale aufgerufen (oder wenn man im Gewölbe seine Zeile streicht). Die Dex-Seite zeigt Ovation, sobald im Spielstand `au.ov` steht. Hinweise darauf stehen in fast jeder Stadt, suche nach `frierSzene`, `F.naht`, `_horch` und `oviRiss`.
+- Karten: Das Gitter je Ort (`G`, ein Zeichen je Kachel) sagt weiter, wo man gehen kann. `karteBild` zeichnet daraus beim ersten Betreten das Bild: erst den Boden (`erde`, `bodenBild`, Übergänge und Ufer rechnet das Spiel), dann Dinge und Häuser von hinten nach vorn. Was über seine Kachel ragt, liegt zusätzlich in `m.oben` und verdeckt Figuren, die dahinter stehen. Bewegung (Rauch, Windmühle, Glitzern, Schnee) steckt in `karteLebt`. Bildpunkte mit Deckkraft 253 leuchten nachts, 252 ist Fensterglas.
 - Bildregel: Alles wird auf 240 x 160 gezeichnet und in ganzen Stufen vergrößert (`schirmMass`, `zeigen`). Figuren stehen in Originalgröße. Nie mit krummen Faktoren skalieren, dafür gibt es `passend` (kleiner, geduckt) und `verdreht` (gedreht).
 - Design-Docs (Story, Städte, Entwicklungen, Soundtrack) liegen im claude.ai-Projekt „Ball-Monster-Game“.
 
