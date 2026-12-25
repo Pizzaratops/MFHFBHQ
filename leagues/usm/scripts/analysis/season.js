@@ -3,6 +3,8 @@
 //   node leagues/usm/scripts/analysis/season.js                      beste Folge + die besten ersten Tausche (je mit bester Fortsetzung)
 //   node … season.js "Terrence Shannon Jr.>Toumani Camara" …         bestimmte erste Schritte vergleichen ("A>B + C>D" = zwei Trades)
 //   FREE=2 (Weihnachts-Trade) · LAM=80 FP je Mio · BEAM=120 Suchbreite · FIX='{"Name":15}' eigene FP/G · TOP=20 Zeilen
+//   PLAN=1 node … season.js "A>B" "C>D" "" "E>F"                      feste Folge, ein Argument je Sonntag, ohne Suche (JSON=1: Zahlen für usm-plan.js)
+//   HEUTE=1: erste Tausche schon heute eintragen (gelten ab 22:00, zählt die Spiele bis Sonntag mit) · RET='{"Name":"2026-12-29"}' eigenes Rückkehrdatum
 // Annahmen: je Sonntag 1 Gratis-Trade zu alten Preisen (vor 22:00, wirkt sofort), Zusatz-Trades 1,5 Mio bis 14.03., All-Star-Trade
 // am 14.02. Preise folgen Saisonschnitt + Projection (Formel + Transfer-Rest). Punkte = FP/G × Spiele × Verfügbarkeit.
 // Lehren vom 24.12.: Die Spitze der Liste liegt immer eng beieinander (±50 FP sind Rauschen) → dann den Weg mit mehr
@@ -22,7 +24,10 @@ const NW = Math.max(1, Math.floor((END - SUN0) / (7 * DAY))), SUN = Array.from({
 const f = x => Math.max(0.5, -1.024 + 0.3247 * x + 0.001717 * x * x, -0.174 + 0.214 * x);
 const games = {};
 for (const g of d.USM_SCHEDULE.games) { const [t, a, h] = g.split(' '), x = Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(8, 10), +t.slice(10, 12)); (games[a] = games[a] || []).push(x); (games[h] = games[h] || []).push(x); }
-const INJ = new Map(Object.entries(d.NBA_INJURIES.players).map(([n, v]) => [ctx.MFHFB.nba.key(n), v]));
+const INJ = new Map(Object.entries(d.NBA_INJURIES.players).map(([n, v]) => [ctx.MFHFB.nba.key(n), v.slice()]));
+for (const [n, dt] of Object.entries(JSON.parse(env.RET || '{}'))) { const k = ctx.MFHFB.nba.key(n), v = INJ.get(k) || ['', 'Out', 'OUT', null, 'eigene Angabe', 0, '']; v[1] = 'Out'; v[2] = 'OUT'; v[3] = dt; INJ.set(k, v); }
+// nächstes 22:00 Berlin: ab dann gilt ein heute eingetragener Trade
+const T22 = (() => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(NOW), h = +p.find(x => x.type === 'hour').value, m = +p.find(x => x.type === 'minute').value; return NOW - NOW % 6e4 + ((22 - h + (h >= 22 ? 24 : 0)) * 60 - m) * 6e4; })();
 const CONS = new Map(Object.entries(d.PROJECTIONS_CONSENSUS).map(([n, v]) => [ctx.MFHFB.nba.key(n), v]));
 const mineN = new Set(d.USM_LIVE.players.map(p => p.name)), CASH0 = d.USM_LIVE.team.budget;
 
@@ -33,10 +38,11 @@ const all = W.players.filter(p => p.team !== 'Free Agents' && p.gp > 0).map(p =>
   const c = FIX[p.short] ?? (p.fpg > 0 ? p.fpg : p.fpgAct), pri = C && C.g ? Math.max(0.55, Math.min(0.97, C.g / 82)) : 0.85;
   const av = 0.6 * Math.max(0.5, Math.min(0.97, (pri * 30 + Math.min(p.gp, seen)) / (30 + seen))) + 0.4 * 0.88;
   const cnt = (a, b) => ofs ? 0 : tg.filter(t => t >= a && t < b).reduce((s, t) => s + (back && t < back ? (gtd ? 0.5 : 0) : t < NOW + 10 * DAY ? 0.95 : av), 0);
+  const pre = env.HEUTE === '1' ? cnt(T22, SUN0) * c : 0;
   const V = SUN.map((s, j) => cnt(s, j < NW ? SUN[j + 1] : END) * c), F = V.slice(); for (let j = NW - 1; j >= 0; j--) F[j] += F[j + 1]; F.push(0);
   const pr = [p.sal, p.next]; let g = p.gp, s = p.fpgAct * p.gp, last = NOW;
   for (let j = 0; j <= NW; j++) { const cut = SUN[j] - 11 * 36e5, n = cnt(last, cut); g += n; s += n * c; last = Math.max(last, cut); if (j) pr.push(g >= 6 ? Math.max(0.5, f(s / g) + (p.carry || 0)) : pr[pr.length - 1]); }
-  return { n: p.short, pos: p.pos, t: p.abbr, mine: mineN.has(p.name), ofs, gp: p.gp, act: p.fpgAct, c, av, V, F, pr, inj: i ? `${i[2]} ${i[3] ? i[3].slice(5) : ''} ${i[4]}` : '' };
+  return { n: p.short, pos: p.pos, t: p.abbr, mine: mineN.has(p.name), ofs, gp: p.gp, act: p.fpgAct, c, av, pre, V, F, pr, inj: i ? `${i[2]} ${i[3] ? i[3].slice(5) : ''} ${i[4]}` : '' };
 });
 const mine = all.filter(p => p.mine), keep = new Set(mine);
 for (const k of [0, 1, 3, 6, 10].filter(k => k < NW)) for (const pos of ['G', 'F', 'C']) for (let lo = 2; lo < 24; lo++)
@@ -92,17 +98,38 @@ function start(list) { // erste Woche vorgegeben
 }
 
 // ---------- Ausgabe ----------
-const F = (x, n = 0) => x.toFixed(n), base = mine.reduce((s, p) => s + p.F[0], 0);
+const F = (x, n = 0) => x.toFixed(n), base = mine.reduce((s, p) => s + p.F[0], 0), preOf = r => r.reduce((a, i) => a + U[i].pre, 0) - mine.reduce((a, p) => a + p.pre, 0);
 console.log(`Sync ${d.USM_LIVE.updated.slice(0, 16)} · Trades ${d.USM_LIVE.team.trades} · Cash ${CASH0} · nächster Sonntag ${new Date(SUN0).toISOString().slice(0, 10)} · ${NW} Sonntage · ohne Trades ${F(base)} FP ab dann`);
 const g = mine.reduce((s, p) => s + p.gp, 0), gs = mine.reduce((s, p) => s + (games[p.t] || []).filter(t => t < NOW).length, 0);
 console.log(`Einsätze: Kader hat ${F(g / gs * 100, 1)} % seiner möglichen Spiele gemacht · am wenigsten: ${mine.map(p => [p.n, p.gp / (games[p.t] || []).filter(t => t < NOW).length]).sort((a, b) => a[1] - b[1]).slice(0, 5).map(x => `${x[0]} ${F(x[1] * 100)} %`).join(', ')}`);
-const args = process.argv.slice(2).map(a => a.split('+').map(t => t.split('>').map(x => x.trim())));
+// PLAN=1: feste Folge, ein Argument je Sonntag ("" = kein Trade), ohne weitere Suche
+if (env.PLAN === '1') {
+  const steps = process.argv.slice(2), zero = mine.map(p => ix(p.n)); let r = zero.slice(), cash = CASH0, sum = 0, z = 0;
+  const v = (q, k) => q.reduce((a, i) => a + U[i].pr[k], 0);
+  steps.forEach((a, k) => {
+    const free = k === 0 ? FREE : 1; let pre = 0;
+    (a.trim() ? a.split('+') : []).forEach((t, j) => { const [o, i] = t.split('>').map(x => ix(x.trim())); if (!r.includes(o)) throw new Error('nicht im Kader: ' + U[o].n); cash += U[o].pr[k] - U[i].pr[k] - (j >= free ? 1.5 : 0); if (k === 0) pre += U[i].pre - U[o].pre; r = r.map(x => x === o ? i : x); console.log(`${k === 0 && env.HEUTE === '1' ? 'heute' : new Date(SUN[k]).toISOString().slice(5, 10)}  ${U[o].n} ${F(U[o].pr[k], 2)} → ${U[i].n} ${F(U[i].pr[k], 2)} · Cash ${F(cash, 2)}${cash < 0 ? '  ⚠ GELD REICHT NICHT' : ''}${posOK(r) ? '' : '  ⚠ POSITION'} · allein bis Saisonende ${F(U[i].F[k] - U[o].F[k] + (k === 0 ? U[i].pre - U[o].pre : 0))} FP`); });
+    sum += pre + r.reduce((x, i) => x + U[i].V[k], 0) - zero.reduce((x, i) => x + U[i].V[k], 0);
+  });
+  const k = steps.length, rest = r.reduce((x, i) => x + U[i].F[k], 0) - zero.reduce((x, i) => x + U[i].F[k], 0);
+  console.log(`bis ${new Date(SUN[k]).toISOString().slice(5, 10)} ${F(sum)} FP · danach ${F(rest)} · gesamt +${F(sum + rest)} FP gegenüber keine Trades · Teamwert ${F(v(r, k) + cash, 2)} statt ${F(v(zero, k) + CASH0, 2)} · Cash ${F(cash, 2)}`);
+  // Zahlen für usm-plan.js: „bis“ = Sonntag des letzten Schritts, Teamwert mit den neuen Gehältern von diesem Tag
+  if (env.JSON === '1') {
+    const now0 = mine.reduce((x, p) => x + (games[p.t] || []).filter(t => t >= NOW && t < SUN0).reduce((y, t) => { const i = INJ.get(ctx.MFHFB.nba.key(p.n)), b = i && i[3] ? Date.parse(i[3] + 'T12:00Z') : i ? Infinity : 0; return y + (t < b ? 0 : 0.95) * p.c; }, 0), 0);
+    const pre1 = steps[0].trim() ? steps[0].split('+').reduce((x, t) => { const [o, i] = t.split('>').map(q => ix(q.trim())); return x + U[i].pre - U[o].pre; }, 0) : 0, w0 = (q, j) => q.reduce((x, i) => x + U[i].V[j], 0);
+    const A = Array.from({ length: k - 1 }, (_, j) => w0(zero, j)).reduce((x, y) => x + y, 0) + now0, R0 = zero.reduce((x, i) => x + U[i].F[k - 1], 0), R1 = r.reduce((x, i) => x + U[i].F[k - 1], 0);
+    let q = zero.slice(), B = now0 + pre1; steps.forEach((a, j) => { (a.trim() ? a.split('+') : []).forEach(t => { const [o, i] = t.split('>').map(x => ix(x.trim())); q = q.map(x => x === o ? i : x); }); if (j < k - 1) B += w0(q, j); });
+    console.log(JSON.stringify({ basis: { fp: Math.round(A), rest: Math.round(R0), wert: +F(v(zero, k) + CASH0, 2) }, ergebnis: { fp: Math.round(B), rest: Math.round(R1), wert: +F(v(r, k) + cash, 2), cash: +F(cash, 2) }, delta: { fp: Math.round(B - A), rest: Math.round(R1 - R0), wert: +F(v(r, k) + cash - v(zero, k) - CASH0, 2) } }));
+  }
+  process.exit(0);
+}
+const args = process.argv.slice(2).map(a => a.trim() ? a.split('+').map(t => t.split('>').map(x => x.trim())) : []); // "" = kein Trade
 let list = args;
 if (!list.length) {
   const b = run({ ...start([]), fp: 0, log: [] }, 0); console.log(`\n== Beste Folge: +${F(b.fp - base)} FP gegenüber keine Trades`); b.log.forEach((l, k) => console.log(new Date(SUN[k]).toISOString().slice(5, 10), l));
-  const one = []; for (const o of mine) for (const i of U) { if (i.mine) continue; const s = start([[o.n, i.n]]); if (s) one.push({ o: o.n, i: i.n, q: i.F[0] - o.F[0] + LAM0 * ((i.pr[1] - i.pr[0]) - (o.pr[1] - o.pr[0]) + s.cash - CASH0) }); }
+  const one = []; for (const o of mine) for (const i of U) { if (i.mine) continue; const s = start([[o.n, i.n]]); if (s) one.push({ o: o.n, i: i.n, q: i.F[0] - o.F[0] + i.pre - o.pre + LAM0 * ((i.pr[1] - i.pr[0]) - (o.pr[1] - o.pr[0]) + s.cash - CASH0) }); }
   const c = {}; list = [[], ...one.sort((a, b) => b.q - a.q).filter(x => (c[x.o] = (c[x.o] || 0) + 1) <= 6).slice(0, 40).map(x => [[x.o, x.i]])];
 }
 console.log('\n== Erste Schritte (Summe bis Saisonende mit bester Fortsetzung | sofortiger Punktgewinn)');
-list.map(l => { const s = start(l); if (!s) return { v: -1e9, t: l.map(x => x.join(' → ')).join(' + ') + '  geht nicht (Geld/Position)' }; const b = run(s, 1); return { v: b.fp - base, t: `direkt ${F(s.r.reduce((a, i) => a + U[i].F[0], 0) - base).padStart(4)} · Cash ${F(s.cash, 2)} · ${b.log[0]}   dann ${b.log.slice(1, 4).join(' | ')}` }; })
+list.map(l => { const s = start(l); if (!s) return { v: -1e9, t: l.map(x => x.join(' → ')).join(' + ') + '  geht nicht (Geld/Position)' }; const b = run(s, 1); const h = preOf(s.r); return { v: b.fp - base + h, t: `direkt ${F(s.r.reduce((a, i) => a + U[i].F[0], 0) - base + h).padStart(4)}${h ? ` (bis So ${F(h)})` : ''} · Cash ${F(s.cash, 2)} · ${b.log[0]}   dann ${b.log.slice(1, 4).join(' | ')}` }; })
   .sort((a, b) => b.v - a.v).slice(0, args.length || TOP).forEach(x => console.log(x.v < -1e8 ? '   –' : ('+' + F(x.v)).padStart(6), x.t));

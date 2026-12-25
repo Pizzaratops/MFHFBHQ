@@ -1,20 +1,20 @@
-// US-Manager — Trade-Plan (Plan-Seite usmplan). Von Claude gepflegt, Stand 24.12.2026.
+// US-Manager — Trade-Plan (Plan-Seite usmplan). Von Claude gepflegt, Stand 25.12.2026.
 // Die Werte-Tabelle, die Abstände und der Tempo-Vergleich rechnet die Seite selbst, hier stehen nur Plan und Text.
 const USM_PLAN = {
- "stand": "2026-12-24T15:59:48.556Z",
- "bis": "10.01.",
- "daten": "Rangliste und Kader 24.12. (Spieltag 23.12.), Gehälter vom 20.12., Boxscores bis 23.12., Verletzungen und News 24.12.",
+ "stand": "2026-12-25T05:42:19.458Z",
+ "bis": "17.01.",
+ "daten": "Rangliste und Kader 25.12. 06:29 (Spieltag 23.12.), Gehälter vom 20.12., Boxscores bis 23.12., Verletzungen und News 25.12.",
  "ziel": "Maximale Fantasy-Punkte und Platz 1. Teamwert nur als Mittel. Immer 1 Trade als Reserve für Ausfälle halten (Beyaz, 12.12.).",
  "basis": {
-  "fp": 2628,
-  "rest": 13028,
-  "wert": 109.35
+  "fp": 3635,
+  "rest": 11952,
+  "wert": 109.53
  },
  "ergebnis": {
-  "fp": 2643,
-  "rest": 13564,
-  "wert": 109.69,
-  "cash": 0.11
+  "fp": 3812,
+  "rest": 12553,
+  "wert": 109.88,
+  "cash": 0.09
  },
  "steps": [
   {
@@ -50,19 +50,19 @@ const USM_PLAN = {
    "risiko": "Suggs profitiert vom Ausfall von Banchero und Wagner (beide laut ESPN ab ~29.12. zurück)."
   },
   {
-   "date": "2026-12-27",
-   "label": "Sa 26.12. 22:00 bis So 27.12. 21:30",
+   "date": "2026-12-25",
+   "label": "Heute, Fr 25.12. vor 22:00",
    "trade": "gehaltener Gratis-Trade (neuer kommt So 22:00)",
-   "out": "Shannon Jr., Terrence",
-   "outSal": 4.24,
-   "in": "Camara, Toumani",
-   "inSal": 4.42,
-   "cashAfter": 0.03,
-   "wirksam": "So 27.12. 22:00",
-   "spiele": "Bis So 22:00 hat jeder nur noch ein Spiel: Shannon Sa 02:00 gegen Oklahoma (fraglich), Camara Sa 19:00 in Washington. Warten kostet ~10–15 FP und hält die Reserve, falls Doncic (Oberschenkel) länger fehlt.",
-   "warum": "Shannon hat 8 von 31 Spielen verpasst, am 23.12. fehlte er wieder (Handgelenk), und DiVincenzo gibt am 25.12. sein Saisondebüt. Camara ist Stammspieler und hat alle 30 Spiele gemacht. Erwartet 17,7 statt 15,2 FP/G, zusammen mit den Einsätzen ~+210 FP bis Saisonende.",
-   "alternativen": "Mitchell → Gobert oder Naz Reid (macht 2,4–2,8 Mio für Missi → Reid am 03.01. frei; bis Saisonende gleichwertig, aber weniger sichere Punkte) · Missi → Flemings 3,55 (dann ist Camara am 03.01. zu teuer).",
-   "risiko": "Danach nur 0,03 Cash. Lillard (Wade) soll um den 02.01. zurückkommen: Ohne ihn machte Camara 19,4 FP/G, mit ihm 13,6. Gerechnet ist mit 17,7, denn nach solchen Rückkehren landen Spieler im Schnitt bei der Projektion."
+   "out": "Doncic, Luka",
+   "outSal": 14.77,
+   "in": "Jokic, Nikola",
+   "inSal": 13.96,
+   "cashAfter": 1.02,
+   "wirksam": "Fr 25.12. 22:00",
+   "spiele": "Jokic spielt heute Nacht um 04:30 bei Golden State, das zählt schon (~36 FP). Doncic fehlt heute sicher, seine nächste Chance ist Mo 28.12. 03:00 gegen Memphis. Klappt es heute nicht: Bis So 21:30 gelten dieselben Preise, dann fehlt nur das Spiel heute Nacht.",
+   "warum": "Pro Spiel liegen beide fast gleichauf (erwartet 37,6 und 39,2 FP/G), aber Jokic hat alle 28 Spiele gemacht und Doncic 25 von 30. Die Prellung ist seine zweite Verletzung am rechten Bein im Dezember, und sein Preis fällt am Sonntag auf ~14,4. Bis Saisonende ~+180 FP, dazu 0,8 Mio für Camara am 03.01.",
+   "alternativen": "Shannon → Camara zuerst: bringt bis zum 03.01. fast nichts, weil Minnesota nächste Woche viermal spielt und Portland dreimal · Mitchell → Naz Reid zuerst: bis Saisonende gleich gut, hilft aber nicht, falls Doncic länger fehlt · Doncic → Towns: 3,5 Mio frei, dafür sofort weniger Punkte.",
+   "risiko": "Jokic war zuletzt schwächer (letzte 10 Spiele 33,6 FP/G, Saison 38,1). Bleibt er bei 35,5 und spielt Doncic schon am Montag wieder, sind es nur ~+40 FP. Fehlt Doncic bis zum 4. Januar, sind es ~+330."
   },
   {
    "date": "2027-01-03",
@@ -70,71 +70,86 @@ const USM_PLAN = {
    "trade": "Gratis-Trade vom 27.12.",
    "out": "Missi, Yves",
    "outSal": 3.63,
-   "in": "Maluach, Khaman",
-   "inSal": 3.25,
-   "cashAfter": 0.41,
+   "in": "Camara, Toumani",
+   "inSal": 4.57,
+   "cashAfter": 0.08,
    "wirksam": "So 03.01. 22:00",
-   "spiele": "Missi hat nur 20 von 32 Spielen gemacht, Maluach alle 30.",
-   "warum": "Niedrigster Restwert im Kader. Der Tausch bringt ~+110 FP, fast nur durch mehr Spiele, und macht 0,4 Mio für Naz Reid frei.",
-   "alternativen": "Keaton Wagler 3,13 (~+140 FP, aber gerade mit der Leiste raus) · Morez Johnson Jr. 2,93 · Draymond Green 3,47.",
-   "risiko": "Mark Williams (Schulter) soll Anfang Februar zurückkommen, dann weniger Minuten für Maluach."
+   "spiele": "Missi hat 20 von 32 Spielen gemacht, Camara alle 30.",
+   "warum": "~+310 FP bis Saisonende: erwartet 17,7 statt 14,4 FP/G und fast jedes Spiel. Bis dahin bleibt der Trade vom Sonntag die Reserve.",
+   "alternativen": "Kostet Camara ab So 22:00 mehr als ~4,65, reicht das Geld nicht. Dann Suggs → Naz Reid (~6,0 → ~6,3, ~+240 FP) mit 0,7 Mio Puffer.",
+   "risiko": "Kommen Morant (Nase) und Lillard (Wade, kein Termin) zurück, wird Camaras Rolle kleiner. Gerechnet ist deshalb mit 17,7 FP/G, nicht mit den 19,4 der letzten 10 Spiele."
   },
   {
    "date": "2027-01-10",
    "label": "Sa 09.01. 22:00 bis So 10.01. 21:30",
    "trade": "Gratis-Trade vom 03.01.",
-   "out": "Suggs, Jalen",
-   "outSal": 6.08,
-   "in": "Reid, Naz",
-   "inSal": 6.39,
-   "cashAfter": 0.11,
+   "out": "Shannon Jr., Terrence",
+   "outSal": 4.2,
+   "in": "Flemings, Kingston",
+   "inSal": 3.87,
+   "cashAfter": 0.41,
    "wirksam": "So 10.01. 22:00",
-   "spiele": "Suggs hat 8 von 29 Spielen verpasst, Reid keines.",
-   "warum": "Suggs nimmt am 27.12. noch den Sprung auf ~6,0 mit. Reid: 22,4 statt 20,6 FP/G erwartet und fast jedes Spiel, ~+230 FP bis Saisonende.",
-   "alternativen": "Alexander-Walker (~6,9, gleich stark, braucht mehr Geld) · Doncic → Jokic (~+110 FP und 0,7 Mio, vor allem wenn Doncic angeschlagen bleibt) · Gobert (~6,3).",
-   "risiko": "Das Geld reicht nur knapp. Fällt Suggs unter ~6,0, wird es Gobert oder Doncic → Jokic."
+   "spiele": "Shannon hat 23 von 31 Spielen gemacht, Flemings 25 von 28.",
+   "warum": "Kleiner Gewinn (~+80 FP), aber er macht die 0,3 Mio frei, die für Suggs → Naz Reid fehlen.",
+   "alternativen": "Wagler (~3,2, macht 1,0 Mio frei, gerade mit der Leiste raus) · Risacher (~3,9, ~+120 FP, dann muss für Suggs ein Guard kommen) · Morez Johnson Jr. (~3,0).",
+   "risiko": "DiVincenzo kommt zurück und kostet Shannon eher Minuten, sein Preis kann bis dahin fallen."
+  },
+  {
+   "date": "2027-01-17",
+   "label": "Sa 16.01. 22:00 bis So 17.01. 21:30",
+   "trade": "Gratis-Trade vom 10.01.",
+   "out": "Suggs, Jalen",
+   "outSal": 6.14,
+   "in": "Reid, Naz",
+   "inSal": 6.46,
+   "cashAfter": 0.09,
+   "wirksam": "So 17.01. 22:00",
+   "spiele": "Suggs hat 21 von 29 Spielen gemacht, Reid alle 29.",
+   "warum": "~+210 FP bis Saisonende: erwartet 22,4 statt 20,6 FP/G und fast jedes Spiel. Den Sprung auf ~6,0 am 27.12. nimmt Suggs vorher noch mit.",
+   "alternativen": "Alexander-Walker (~6,9, ~+230 FP, braucht 0,5 Mio mehr) · Gobert (~6,3).",
+   "risiko": "Kommen Wagner und Banchero früher zurück, kann Suggs fallen. Dann diesen Tausch vorziehen."
   }
  ],
  "szenarien": [
   {
-   "name": "Plan: Shannon → Camara, Missi → Maluach, Suggs → Naz Reid",
-   "fp": 15,
-   "rest": 537,
-   "wert": 0.34,
-   "cash": 0.11,
+   "name": "Plan: Doncic → Jokic, Missi → Camara, Shannon → Flemings, Suggs → Naz Reid",
+   "fp": 177,
+   "rest": 601,
+   "wert": 0.35,
+   "cash": 0.09,
    "gekauft": 0,
-   "trades": "27.12. · 03.01. · 10.01.",
-   "urteil": "Meiste sichere Punkte: ersetzt die drei Spieler mit den meisten Ausfällen. Jeden Sonntag bleibt eine Reserve."
+   "trades": "25.12. · 03.01. · 10.01. · 17.01.",
+   "urteil": "Meiste Punkte ohne gekauften Trade. Ab Sonntag steht wieder eine Reserve."
   },
   {
-   "name": "Mit Weihnachts-Trade: Shannon → Camara und Mitchell → Naz Reid, dann Missi → Rollins, Suggs → Gobert",
-   "fp": 62,
-   "rest": 615,
-   "wert": 1.16,
-   "cash": 0.65,
-   "gekauft": 0,
-   "trades": "27.12. (2×) · 03.01. · 10.01.",
-   "urteil": "Nur falls basketball.de einen Trade verschenkt. ~+130 FP und 0,5 Mio mehr als der Plan."
-  },
-  {
-   "name": "Mitchell → Gobert, Missi → Naz Reid, Shannon → Wagler",
-   "fp": 60,
-   "rest": 398,
+   "name": "Mit Weihnachts-Trade: heute auch Mitchell → Naz Reid, dann Missi → Gobert, Shannon → Flemings, Suggs → Alexander-Walker",
+   "fp": 218,
+   "rest": 709,
    "wert": 1.13,
-   "cash": 1.1,
+   "cash": 0.22,
    "gekauft": 0,
-   "trades": "27.12. · 03.01. · 10.01.",
-   "urteil": "Mehr Geld für später, dafür weniger sichere Punkte. Mit weiteren Tauschen bis April gleichwertig."
+   "trades": "25.12. (2×) · 03.01. · 10.01. · 17.01.",
+   "urteil": "Nur falls basketball.de einen Trade verschenkt: ~+150 FP und 0,8 Mio mehr."
   },
   {
-   "name": "Doncic → Jokic, Missi → Camara, Shannon → Maluach",
-   "fp": 32,
-   "rest": 421,
-   "wert": 0.22,
-   "cash": 0.98,
+   "name": "Shannon → Camara zuerst, dann Missi → Wagler, Doncic → Jokic, Suggs → Naz Reid",
+   "fp": 117,
+   "rest": 568,
+   "wert": 0.5,
+   "cash": 0.9,
    "gekauft": 0,
-   "trades": "27.12. · 03.01. · 10.01.",
-   "urteil": "Die bessere Wahl, falls Doncic länger ausfällt."
+   "trades": "25.12. · 03.01. · 10.01. · 17.01.",
+   "urteil": "Camara zuerst, wie am 24.12. geplant: ~90 FP weniger, weil Jokic erst zwei Wochen später kommt."
+  },
+  {
+   "name": "Mitchell → Naz Reid zuerst, dann Missi → Camara, Doncic → Jokic, Suggs → Alexander-Walker",
+   "fp": 139,
+   "rest": 523,
+   "wert": 0.88,
+   "cash": 1.38,
+   "gekauft": 0,
+   "trades": "25.12. · 03.01. · 10.01. · 17.01.",
+   "urteil": "Mehr Geld für später, weniger Punkte. Mit weiteren Tauschen bis April gleichwertig."
   },
   {
    "name": "Keine Trades",
@@ -144,11 +159,11 @@ const USM_PLAN = {
    "cash": 0.21,
    "gekauft": 0,
    "trades": "–",
-   "urteil": "Teamwert steigt trotzdem (~+1,5 am 27.12.)."
+   "urteil": "Teamwert steigt trotzdem (~+1,4 am 27.12.)."
   }
  ],
  "road": {
-  "kern": "Pro Spiel hältst du mit den Top 10 mit, dir fehlen Spiele: Die 15 Spieler im Kader haben nur 89 % ihrer möglichen Spiele gemacht, nach den drei geplanten Tauschen wären es 95 %. Platz 1 ist weit weg, dafür bräuchte es ab jetzt etwa 25–26 FP/G. Realistisch sind mit einem guten Tausch pro Woche die Top 50, mit Glück die Top 25.",
+  "kern": "Pro Spiel hältst du mit den Top 10 mit, dir fehlen Spiele: Die 15 Spieler im Kader haben nur 89 % ihrer möglichen Spiele gemacht, nach den vier geplanten Tauschen wären es 96 %. Platz 1 ist weit weg, dafür bräuchte es ab jetzt etwa 25–26 FP/G. Realistisch sind mit einem guten Tausch pro Woche die Top 50, mit Glück die Top 25.",
   "weg": [
    {
     "wann": "Jeden Sonntag 12:00–21:30",
@@ -156,9 +171,9 @@ const USM_PLAN = {
     "warum": "Die FP stehen fest, die Preise sind noch alt: Steiger kaufen, Faller verkaufen. Seit den beiden Trades vom 20.12. holst du auf die Top 10 auf."
    },
    {
-    "wann": "Bis 10.01.",
-    "was": "Shannon, Missi und Suggs ersetzen",
-    "warum": "Sie haben 74 %, 63 % und 72 % ihrer Spiele gemacht. Zusammen ~+550 FP bis Saisonende."
+    "wann": "Bis 17.01.",
+    "was": "Doncic, Missi, Shannon und Suggs ersetzen",
+    "warum": "Sie haben 83 %, 63 %, 74 % und 72 % ihrer Spiele gemacht. Zusammen ~+780 FP bis Saisonende."
    },
    {
     "wann": "Danach",
@@ -227,11 +242,12 @@ const USM_PLAN = {
   "grenzen": "Simulation gegen 700 Teams: heutiger Punktestand plus das Tempo ihrer Ranggruppe seit Ende November, dazu +0,3 FP/G, weil alle Kader besser werden. „Platz“ ist der mittlere Endplatz, darunter der Bereich in 8 von 10 Fällen. Fremde Kader sind nicht einsehbar. Bis zum 23.12. stand hier eine zu optimistische Rechnung: Sie setzte die Spitze mit 22,3 FP/G an, tatsächlich schafft sie 23–24."
  },
  "beobachten": [
-  "Doncic: Prellung am rechten Oberschenkel (23.12.), fraglich für Fr 25.12. gegen Philadelphia, keine MRT-Untersuchung geplant. Fällt er länger aus: Doncic → Jokic statt Shannon → Camara.",
-  "Weihnachts-Trade: 2023 gab es am 25.12. einen „Surprise Trade“, für 2026 ist nichts angekündigt. Kommt er, zusätzlich Mitchell → Naz Reid (8,28 → 6,07).",
-  "Shannon: am 23.12. kurzfristig Out (Handgelenk). DiVincenzo debütiert am 25.12. mit Minutenlimit.",
-  "Murray-Boyles: Barnes wird am Wochenende neu untersucht (frühestens Mo 28.12. zurück), Leonard fehlt laut ESPN bis Ende Februar. Behalten.",
-  "Suggs: Wagner soll nächste Woche wieder trainieren, Banchero kommt frühestens nach Neujahr. Bis dahin steigt Suggs eher weiter.",
+  "Doncic: heute Out (Prellung am rechten Oberschenkel), nach der Untersuchung am Donnerstag „day-to-day“. Nächste Chancen: Mo 28.12. 03:00 gegen Memphis, Mi 30.12. gegen Houston.",
+  "Weihnachts-Trade: 2023 gab es am 25.12. einen „Surprise Trade“, für 2026 ist nichts angekündigt. Heute um 06:29 stand das Konto bei 1 Trade. Zeigt es 2 an: zusätzlich Mitchell → Naz Reid (8,28 → 6,07).",
+  "Shannon: auch heute Out (Handgelenk). DiVincenzo soll heute sein Saisondebüt geben.",
+  "Camara: spielt Sa 19:00 in Washington. Morant ist mit gebrochener Nase fraglich, Lillard wartet auf die Freigabe der NBA-Ärzte (Wade, kein Termin).",
+  "Murray-Boyles: Barnes wird um den 27.12. neu untersucht, das ist noch kein Rückkehrtermin. Leonard fehlt bis Ende Februar. Behalten.",
+  "Suggs: Wagner kehrt nächste Woche ins Training zurück, Banchero rechnet selbst mit etwa zwei Wochen. Bis dahin steigt Suggs eher weiter.",
   "Ware und Burries: Bei Milwaukee fehlen Herro, Jaquez, Ament, LeVert und bis ~12.01. Turner. Bis dahin viele Minuten."
  ],
  "regeln": [
@@ -242,20 +258,21 @@ const USM_PLAN = {
   "Rückkehrer nicht überbewerten: Kommt ein Mitspieler zurück, landet ein Spieler im Schnitt bei der Projektion, nicht bei seinem Wert „mit ihm“ (1.113 Fälle aus 14 Spielzeiten).",
   "Einsätze zählen: Bei gleichem Preis den Spieler nehmen, der jedes Spiel macht.",
   "Zusatz-Trade für 1,5 Mio nur, wenn Sprung und Punkte klar mehr bringen (gerade nicht).",
+  "Reihenfolge: Von zwei gleich guten Tauschen zuerst den nehmen, der bis zum nächsten Sonntag mehr Punkte bringt.",
   "1 Trade immer als Reserve.",
   "Nach jedem Trade „Trades bestätigen“ und prüfen."
  ],
- "next": "Nächster Termin: So 27.12. ab 12:00 – FP stehen fest, dann endgültige Wahl. Eintragen bis 21:30.",
+ "next": "Nächster Termin: heute vor 22:00 Doncic → Jokic. Danach Sa 02.01. 22:00 bis So 03.01. 21:30.",
  "kandidaten": [
-  "Toumani Camara",
-  "Khaman Maluach",
-  "Keaton Wagler",
-  "Naz Reid",
-  "Rudy Gobert",
-  "Ryan Rollins",
   "Nikola Jokic",
+  "Toumani Camara",
+  "Naz Reid",
+  "Kingston Flemings",
+  "Zaccharie Risacher",
   "Nickeil Alexander-Walker",
+  "Rudy Gobert",
+  "Keaton Wagler",
   "Morez Johnson Jr.",
-  "Kingston Flemings"
+  "Ryan Rollins"
  ]
 };
