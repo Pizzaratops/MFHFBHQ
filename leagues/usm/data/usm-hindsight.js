@@ -1,8 +1,8 @@
 // US-Manager — „Perfekter Verlauf“ (Rückblick), erzeugt von leagues/usm/scripts/build-hindsight.js. Nicht von Hand bearbeiten.
 const USM_HINDSIGHT = {
- "updated": "2026-12-25T19:38:51.496Z",
- "through": "2026-12-23",
- "days": 62,
+ "updated": "2026-12-25T21:13:54.430Z",
+ "through": "2026-12-25",
+ "days": 63,
  "calibratedOn": "2026-12-21",
  "calibrated": 501,
  "rules": "Draft 63 Mio, 15 Spieler (min. 5 G / 5 F / 2 C), Startgehälter · Helpside Trade ab 01.11. · 3 Start-Trades ab 15.11. · 1 Gratis-Trade je Sonntag ab 22.11. · keine gekauften Trades · ein Trade je Tag, wirksam ab dem Spieltag",
@@ -13,9 +13,9 @@ const USM_HINDSIGHT = {
    "team": "San Antonio Spurs",
    "pos": "C",
    "sal": 13.85,
-   "fp": 1409,
-   "gp": 30,
-   "fpg": 47
+   "fp": 1453,
+   "gp": 31,
+   "fpg": 46.9
   },
   {
    "name": "Mara, Aday",
@@ -153,7 +153,7 @@ const USM_HINDSIGHT = {
    "in": "Castle, Stephon",
    "inSal": 6.67,
    "type": "Start-Trade",
-   "gain": 175
+   "gain": 183
   },
   {
    "date": "2026-11-16",
@@ -166,21 +166,21 @@ const USM_HINDSIGHT = {
   },
   {
    "date": "2026-11-17",
-   "out": "Shannon Jr., Terrence",
-   "outSal": 3.35,
-   "in": "Ware, Kel'el",
-   "inSal": 3.28,
-   "type": "Start-Trade",
-   "gain": 247
-  },
-  {
-   "date": "2026-11-18",
    "out": "Battle, Jamison",
    "outSal": 2.19,
    "in": "Bridges, Mikal",
    "inSal": 2.73,
+   "type": "Start-Trade",
+   "gain": 185
+  },
+  {
+   "date": "2026-11-18",
+   "out": "Shannon Jr., Terrence",
+   "outSal": 3.35,
+   "in": "Ware, Kel'el",
+   "inSal": 3.28,
    "type": "Helpside Trade",
-   "gain": 160
+   "gain": 260
   },
   {
    "date": "2026-11-22",
@@ -239,7 +239,7 @@ const USM_HINDSIGHT = {
    "name": "Wembanyama, Victor",
    "team": "San Antonio Spurs",
    "pos": "C",
-   "fp": 1409
+   "fp": 1453
   },
   {
    "name": "Coward, Cedric",
@@ -257,7 +257,7 @@ const USM_HINDSIGHT = {
    "name": "Bridges, Mikal",
    "team": "New York Knicks",
    "pos": "F",
-   "fp": 503
+   "fp": 511
   },
   {
    "name": "Tatum, Jayson",
@@ -311,7 +311,7 @@ const USM_HINDSIGHT = {
    "name": "Castle, Stephon",
    "team": "San Antonio Spurs",
    "pos": "G",
-   "fp": 812
+   "fp": 820
   },
   {
    "name": "Suggs, Jalen",
@@ -320,8 +320,8 @@ const USM_HINDSIGHT = {
    "fp": 399
   }
  ],
- "fp": 11167,
- "fpNoTrades": 9864,
+ "fp": 11257,
+ "fpNoTrades": 9908,
  "cash": 1.85,
  "compare": {
   "me": {
@@ -448,143 +448,147 @@ const USM_HINDSIGHT = {
   ],
   [
    "2026-11-17",
-   4308
+   4338
   ],
   [
    "2026-11-18",
-   4587
+   4617
   ],
   [
    "2026-11-19",
-   4791
+   4822
   ],
   [
    "2026-11-20",
-   4899
+   4929
   ],
   [
    "2026-11-21",
-   5191
+   5221
   ],
   [
    "2026-11-22",
-   5327
+   5358
   ],
   [
    "2026-11-23",
-   5573
+   5604
   ],
   [
    "2026-11-24",
-   5644
+   5674
   ],
   [
    "2026-11-25",
-   5954
+   5984
   ],
   [
    "2026-11-27",
-   6258
+   6288
   ],
   [
    "2026-11-28",
-   6420
+   6450
   ],
   [
    "2026-11-29",
-   6679
+   6709
   ],
   [
    "2026-11-30",
-   6941
+   6971
   ],
   [
    "2026-12-01",
-   7047
+   7077
   ],
   [
    "2026-12-02",
-   7371
+   7401
   ],
   [
    "2026-12-03",
-   7393
+   7423
   ],
   [
    "2026-12-04",
-   7506
+   7537
   ],
   [
    "2026-12-05",
-   7626
+   7656
   ],
   [
    "2026-12-06",
-   7749
+   7779
   ],
   [
    "2026-12-07",
-   7770
+   7800
   ],
   [
    "2026-12-08",
-   7926
+   7956
   ],
   [
    "2026-12-10",
-   8189
+   8220
   ],
   [
    "2026-12-11",
-   8277
+   8307
   ],
   [
    "2026-12-12",
-   8509
+   8539
   ],
   [
    "2026-12-13",
-   8716
+   8746
   ],
   [
    "2026-12-14",
-   8989
+   9019
   ],
   [
    "2026-12-15",
-   9105
+   9135
   ],
   [
    "2026-12-16",
-   9514
-  ],
-  [
-   "2026-12-17",
    9544
   ],
   [
+   "2026-12-17",
+   9574
+  ],
+  [
    "2026-12-18",
-   9934
+   9964
   ],
   [
    "2026-12-19",
-   10049
+   10079
   ],
   [
    "2026-12-20",
-   10387
+   10417
   ],
   [
    "2026-12-21",
-   10586
+   10616
   ],
   [
    "2026-12-22",
-   10720
+   10750
   ],
   [
    "2026-12-23",
-   11167
+   11197
+  ],
+  [
+   "2026-12-25",
+   11257
   ]
  ]
 };

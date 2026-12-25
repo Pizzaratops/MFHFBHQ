@@ -1,15 +1,15 @@
 // US-Manager (basketball.de) — tägliche Übersicht, erzeugt von leagues/usm/scripts/sync-usm.js
 // (GitHub Action usm-sync.yml, täglich 12:35 Berlin nach dem FP-Update von basketball.de). Nicht von Hand bearbeiten.
 const USM_LIVE = {
- "updated": "2026-12-25T19:38:25.532Z",
+ "updated": "2026-12-25T21:13:36.429Z",
  "date": "2026-12-25",
  "gameday": "2026-12-24",
  "team": {
   "name": "Kenora Hoops",
   "manager": "MFHFB",
-  "trades": 1,
-  "budget": 0.21,
-  "value": 107.13
+  "trades": 0,
+  "budget": 1.02,
+  "value": 106.32
  },
  "me": {
   "rank": 92,
@@ -47,19 +47,6 @@ const USM_LIVE = {
    "last": 30.5,
    "fp": 399.5,
    "fpg": 19.02,
-   "today": 0,
-   "played": 0
-  },
-  {
-   "pos": "G",
-   "name": "Doncic, Luka",
-   "team": "Los Angeles Lakers",
-   "rookie": 0,
-   "sal": 14.77,
-   "gp": 25,
-   "last": 24.5,
-   "fp": 993.5,
-   "fpg": 39.74,
    "today": 0,
    "played": 0
   },
@@ -208,6 +195,19 @@ const USM_LIVE = {
   },
   {
    "pos": "C",
+   "name": "Jokic, Nikola",
+   "team": "Denver Nuggets",
+   "rookie": 0,
+   "sal": 13.96,
+   "gp": 28,
+   "last": 31,
+   "fp": 1067,
+   "fpg": 38.11,
+   "today": null,
+   "played": null
+  },
+  {
+   "pos": "C",
    "name": "Ware, Kel'el",
    "team": "Milwaukee Bucks",
    "rookie": 0,
@@ -220,7 +220,18 @@ const USM_LIVE = {
    "played": 0
   }
  ],
- "sold": [],
+ "sold": [
+  {
+   "name": "Doncic, Luka",
+   "team": "Los Angeles Lakers",
+   "rookie": 0,
+   "sal": 14.77,
+   "gp": 25,
+   "last": 24.5,
+   "fp": 993.5,
+   "fpg": 39.74
+  }
+ ],
  "top": [
   {
    "rank": 1,
@@ -856,5 +867,5 @@ const USM_HISTORY = [
  {"d":"2026-12-22","g":"2026-12-21","rank":94,"pts":8278,"day":209.5,"dayRank":180,"n":1279,"top":9106.5,"dayBest":299.5,"avgDay":154.1,"roster":{"Acuff Jr., Darius":[731.5,28,8.63],"Suggs, Jalen":[369,20,5.39],"Doncic, Luka":[969,24,14.77],"Burries, Brayden":[542,31,5.31],"Shannon Jr., Terrence":[344,23,4.24],"Demin, Egor":[255.5,22,2.32],"Mitchell, Davion":[689,28,8.28],"Lendeborg, Yaxel":[660.5,28,7.37],"Murray-Boyles, Collin":[382,22,4.51],"McDaniels, Jaden":[709,29,8.25],"Randle, Julius":[692.5,29,8.07],"Flagg, Cooper":[987,26,13.8],"Missi, Yves":[263,19,3.64],"Sharpe, Day'Ron":[593.5,28,6.75],"Ware, Kel'el":[579,31,5.8]},"watch":{"MueckeHGW":[79,8338,180.5],"MagicBallers":[27,8598.5,125.5],"Hoopies":[22,8665.5,151.5]}},
  {"d":"2026-12-23","g":"2026-12-22","rank":92,"pts":8386,"day":108,"dayRank":362,"n":1279,"top":9176.5,"dayBest":283.5,"avgDay":84.6,"roster":{"Acuff Jr., Darius":[731.5,28,8.63],"Suggs, Jalen":[369,20,5.39],"Doncic, Luka":[969,24,14.77],"Burries, Brayden":[542,31,5.31],"Shannon Jr., Terrence":[344,23,4.24],"Demin, Egor":[255.5,22,2.32],"Mitchell, Davion":[689,28,8.28],"Lendeborg, Yaxel":[683,29,7.37],"Murray-Boyles, Collin":[427.5,23,4.51],"McDaniels, Jaden":[709,29,8.25],"Randle, Julius":[692.5,29,8.07],"Flagg, Cooper":[1027,27,13.8],"Missi, Yves":[263,19,3.64],"Sharpe, Day'Ron":[593.5,28,6.75],"Ware, Kel'el":[579,31,5.8]},"watch":{"MueckeHGW":[66,8471,133],"MagicBallers":[23,8761.5,163],"Hoopies":[21,8778,112.5]}},
  {"d":"2026-12-24","g":"2026-12-23","rank":92,"pts":8726.5,"day":340.5,"dayRank":205,"n":1279,"top":9540,"dayBest":417,"avgDay":278.8,"roster":{"Acuff Jr., Darius":[764.5,29,8.63],"Suggs, Jalen":[399.5,21,5.39],"Doncic, Luka":[993.5,25,14.77],"Burries, Brayden":[562,32,5.31],"Shannon Jr., Terrence":[344,23,4.24],"Demin, Egor":[264.5,23,2.32],"Mitchell, Davion":[708,29,8.28],"Lendeborg, Yaxel":[706,30,7.37],"Murray-Boyles, Collin":[450,24,4.51],"McDaniels, Jaden":[719,30,8.25],"Randle, Julius":[721.5,30,8.07],"Flagg, Cooper":[1082,28,13.8],"Missi, Yves":[272.5,20,3.64],"Sharpe, Day'Ron":[606.5,29,6.75],"Ware, Kel'el":[621.5,32,5.8]},"watch":{"MueckeHGW":[63,8826.5,355.5],"MagicBallers":[25,9119.5,358],"Hoopies":[23,9131.5,353.5]}},
- {"d":"2026-12-25","g":"2026-12-24","rank":92,"pts":8726.5,"day":0,"dayRank":1,"n":1279,"top":9540,"dayBest":0,"avgDay":0,"roster":{"Acuff Jr., Darius":[764.5,29,8.63],"Suggs, Jalen":[399.5,21,5.39],"Doncic, Luka":[993.5,25,14.77],"Burries, Brayden":[562,32,5.31],"Shannon Jr., Terrence":[344,23,4.24],"Demin, Egor":[264.5,23,2.32],"Mitchell, Davion":[708,29,8.28],"Lendeborg, Yaxel":[706,30,7.37],"Murray-Boyles, Collin":[450,24,4.51],"McDaniels, Jaden":[719,30,8.25],"Randle, Julius":[721.5,30,8.07],"Flagg, Cooper":[1082,28,13.8],"Missi, Yves":[272.5,20,3.64],"Sharpe, Day'Ron":[606.5,29,6.75],"Ware, Kel'el":[621.5,32,5.8]},"watch":{"MueckeHGW":[63,8826.5,0],"MagicBallers":[25,9119.5,0],"Hoopies":[23,9131.5,0]}}
+ {"d":"2026-12-25","g":"2026-12-24","rank":92,"pts":8726.5,"day":0,"dayRank":1,"n":1279,"top":9540,"dayBest":0,"avgDay":0,"roster":{"Acuff Jr., Darius":[764.5,29,8.63],"Suggs, Jalen":[399.5,21,5.39],"Burries, Brayden":[562,32,5.31],"Shannon Jr., Terrence":[344,23,4.24],"Demin, Egor":[264.5,23,2.32],"Mitchell, Davion":[708,29,8.28],"Lendeborg, Yaxel":[706,30,7.37],"Murray-Boyles, Collin":[450,24,4.51],"McDaniels, Jaden":[719,30,8.25],"Randle, Julius":[721.5,30,8.07],"Flagg, Cooper":[1082,28,13.8],"Missi, Yves":[272.5,20,3.64],"Sharpe, Day'Ron":[606.5,29,6.75],"Jokic, Nikola":[1067,28,13.96],"Ware, Kel'el":[621.5,32,5.8]},"moves":[{"date":"2026-12-25","out":"Doncic, Luka","outSal":14.77,"in":"Jokic, Nikola","inSal":13.96}],"watch":{"MueckeHGW":[63,8826.5,0],"MagicBallers":[25,9119.5,0],"Hoopies":[23,9131.5,0]}}
 ];
