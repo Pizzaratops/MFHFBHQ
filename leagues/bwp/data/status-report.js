@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T13:26:31.573Z",
+  "generatedAt": "2026-12-25T14:03:36.909Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2496,7 +2496,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
-          "projPoints": 14
+          "projPoints": 14.2
         },
         {
           "name": "Zach Charbonnet",
