@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T17:03:31.697Z",
+  "generatedAt": "2026-12-25T18:03:33.098Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -419,6 +419,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.6,
           "projPoints": 10.7
+        },
+        {
+          "name": "Tommy Tremble",
+          "pos": "TE",
+          "nfl": "CAR",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
         }
       ],
       "flaggedCount": 0,
@@ -959,7 +970,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 5,
-          "projPoints": 6.1
+          "projPoints": 5.1
         }
       ],
       "flaggedCount": 0,
@@ -1182,7 +1193,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8,
           "last3AvgPoints": 5.7,
-          "projPoints": 8.6
+          "projPoints": 8.7
         },
         {
           "name": "Chris Olave",
@@ -1559,7 +1570,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.4,
           "last3AvgPoints": 21.5,
-          "projPoints": 17.4
+          "projPoints": 17.3
         },
         {
           "name": "Brenton Strange",
@@ -2270,7 +2281,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.3,
           "last3AvgPoints": 16.1,
-          "projPoints": 11.9
+          "projPoints": 12
         },
         {
           "name": "Rico Dowdle",
@@ -2331,7 +2342,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23,
           "last3AvgPoints": 21.2,
-          "projPoints": 16.1
+          "projPoints": 16.3
         },
         {
           "name": "Xavier Worthy",
@@ -2430,7 +2441,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 29.3,
           "last3AvgPoints": 18.9,
-          "projPoints": 14
+          "projPoints": 14.1
         },
         {
           "name": "Mike Gesicki",
@@ -2441,7 +2452,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 4.1,
-          "projPoints": 8
+          "projPoints": 8.1
         },
         {
           "name": "David Montgomery",
@@ -2496,7 +2507,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
-          "projPoints": 14
+          "projPoints": 14.3
         },
         {
           "name": "Zach Charbonnet",
@@ -2671,7 +2682,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 21.4,
           "last3AvgPoints": 23.6,
-          "projPoints": 14.2
+          "projPoints": 14.3
         },
         {
           "name": "Quinshon Judkins",
@@ -3826,7 +3837,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 4.1,
-          "projPoints": 8
+          "projPoints": 8.1
         },
         {
           "name": "Dallas Goedert",
