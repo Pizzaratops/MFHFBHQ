@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401909097",
-      "line": "San Antonio Spurs @ New York Knicks (30.2 - 3rd)",
+      "line": "San Antonio Spurs @ New York Knicks (8:16 - 4th)",
       "completed": false,
-      "statusText": "30.2 - 3rd",
+      "statusText": "8:16 - 4th",
       "away": {
         "abbr": "SA",
         "name": "San Antonio Spurs",
