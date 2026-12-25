@@ -50,6 +50,7 @@ ghost-screen/         Ghost Screen – Basketball-Taktikboard (eigene Seite, kei
 meine-teams/          Meine Teams – eigene Teams aller Ligen auf einen Blick, NFL-Playoffs zuerst, dann NBA (eigene Seite, Kachel über HUB_TOOLS,
                       ohne Passwort). Team antippen → wer spielt in dieser Nacht, ich gegen Gegner; immer nur eins offen.
                       model.js (Rechenlogik, Personen + Team-IDs in PEOPLE), app.js (Oberfläche), Prüfscript: node meine-teams/check.js
+                      (nach jeder Änderung laufen lassen, es nennt auch die neuen ?v=-Nummern für index.html)
                       Runde und Gegner je NFL-Liga: Feld `po` in leagues/bwp/data/status-report.js (leagues/bwp/scripts/lib/playoff-stand.js)
 ballmon/              Ball-Mon – Monster-RPG im GBA-Stil mit Football-Kämpfen (eigene Seite, Kachel über HUB_TOOLS)
                       index.html (Spiel), soundtrack.html (Jukebox), sprites.html (Sprite-Vergleich), README dort

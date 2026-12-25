@@ -45,6 +45,15 @@ assert.strictEqual(new Date(M.fromNewYork('2026-09-13', '13:00')).toISOString(),
 assert.strictEqual(M.nightOf(Date.parse('2026-12-25T00:50:00+01:00'), 'Europe/Berlin'), '2026-12-24');
 assert.strictEqual(M.nightOf(Date.parse('2026-12-25T10:05:00+01:00'), 'Europe/Berlin'), '2026-12-25');
 
+// ---------- Versionsnummern ----------
+// index.html lädt die eigenen Dateien mit ?v=<Prüfsumme>. Ohne neue Nummer mischt der Browser bis zu 10 Minuten
+// lang die neue Seite mit alten Skripten, dann startet sie nicht (so passiert am 25.12.2026).
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+for (const f of ['style.css', 'model.js', 'app.js']) {
+  const v = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(__dirname, f), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
+  assert.ok(html.includes(`"${f}?v=${v}"`), `index.html: bitte "${f}?v=${v}" eintragen, ${f} wurde geändert`);
+}
+
 // ---------- Echte Daten ----------
 const src = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8'), D = {};
 for (const [, key, file, name] of src.matchAll(/(\w+): \['([\w\-/]+)', '(\w+)'\]/g)) { const c = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, file + '.js'), 'utf8') + `\n;this.X = ${name};`, c); D[key] = c.X; }

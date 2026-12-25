@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/hub.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=bdbe3bd8">
 <script>
   try { var t = localStorage.getItem('mfhfb:theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
@@ -37,8 +37,16 @@
   </details>
   <p>Daten: ESPN, Sleeper, Fantrax, basketball.de und nflverse, gesammelt im <a href="../">MFHFB HQ</a>. Ideen: MFHFB · Code: Claude</p>
 </footer>
+<script>
+  // Startet die Seite nicht (z. B. altes Skript im Browser-Speicher), steht hier ein Hinweis statt „Lade …“
+  addEventListener('error', function (ev) {
+    var wait = document.querySelector('#main .mt-wait');
+    if (!wait || !(ev.error || (ev.target && ev.target.tagName === 'SCRIPT'))) return;
+    document.getElementById('main').innerHTML = '<section class="mt-card"><h1 class="display">Start fehlgeschlagen</h1><p class="mt-lead">Dein Browser hat noch eine alte Version gespeichert. Einmal neu laden hilft meistens.</p><button type="button" class="mt-btn" onclick="location.reload()">Neu laden</button></section>';
+  }, true);
+</script>
 <script src="../core/data.js"></script>
-<script src="model.js"></script>
-<script src="app.js"></script>
+<script src="model.js?v=ab7e0e43"></script>
+<script src="app.js?v=715d7d61"></script>
 </body>
 </html>
