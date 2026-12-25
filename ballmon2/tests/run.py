@@ -489,15 +489,15 @@ def t_aurum_einladung_und_zug(pw, url):
 
 def t_aurum_ines_nimmt_starter(pw, url):
     """Niedrige Bindung: Ines nimmt den Starter mit. Ohne ihn kein Anpfiff. Zurück kommt er nur durch Mitspielen."""
-    party = [mon(0, 48, 30)] + [mon(i, 48, 85) for i in (12, 30, 48)]
+    party = [mon(0, 48, 30)] + [mon(i, 48, 85) for i in (13, 29, 50)]   # Endstufen, sonst entwickelt sich beim Levelaufstieg eins weiter
     g = offen(pw, url, **dict(SAISON_VOLL, party=party, map='town', x=11, y=4, dir='up')); g.auto(); g.page.keyboard.press('Enter'); g.wait('__bm.cur==="aurum"'); g.idle(); d = g.saved()
-    eq([d['au']['ines'], [m['sid'] for m in d['party']]], [1, [12, 30, 48]], 'weg'); assert 'Injury Report gelesen' in g.log(), g.log()[-600:]
+    eq([d['au']['ines'], [m['sid'] for m in d['party']]], [1, [13, 29, 50]], 'weg'); assert 'Injury Report gelesen' in g.log(), g.log()[-600:]
     g.js("()=>{const e=__bm.MAPS.aurum.ents.find(e=>e.id==='aoff'),P=__bm.P;P.x=e.x;P.y=e.y+1;P.dir='up'}"); g.page.keyboard.press('Enter'); g.idle(); assert 'Ohne Glimmzisch kein Anpfiff' in g.log(), g.log()[-400:]; eq(g.js('__bm.mode'), 'map', 'kein Spiel')
     g.js("()=>{const e=__bm.MAPS.aurum.ents.find(e=>e.id==='aines'),P=__bm.P;P.x=e.x;P.y=e.y+1;P.dir='up'}"); g.auto(tempo=.001, ms=8); g.js('()=>{window.__wild=' + KENNT + '}')
     for n in range(8):
         if g.js('__bm.F.au.ines') == 2: break
         g.page.keyboard.press('Enter'); g.idle(700)
-    d = g.saved(); eq([d['au']['ines'], sorted(m['sid'] for m in d['party'])], [2, [0, 12, 30, 48]], 'zurück'); assert d['party'][-1]['bind'] >= 72 and 'wollte nur gefragt werden' in g.log(); eq(g.errors, [], 'Fehler'); g.close()
+    d = g.saved(); eq([d['au']['ines'], sorted(m['sid'] for m in d['party'])], [2, [0, 13, 29, 50]], 'zurück'); assert d['party'][-1]['bind'] >= 72 and 'wollte nur gefragt werden' in g.log(); eq(g.errors, [], 'Fehler'); g.close()
 
 
 def t_aurum_playoffs(pw, url):

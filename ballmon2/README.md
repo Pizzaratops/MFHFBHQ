@@ -14,13 +14,14 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 - Spielstand-Code (Knopf „Spielstand“): `BM1.<Base64url(JSON)>.<Prüfsumme>`. Funktioniert zwischen erster Fassung, 2.0, Artifact und Geräten.
 - Tests: `python3 ballmon2/tests/run.py`, einzelne mit Namensteil, z. B. `run.py prolog code`. Vor jedem Release ausführen.
 - Balance eines Trainers messen: `python3 ballmon2/tests/balance.py 1000 hilde`. Mit `stimmen` am Ende sucht das Skript das passende Können (`kl`).
-- Figuren liegen in `ballmon2/kitbash/`. Seit v36 sind alle 151 Ballmons und alle Trainer im Kampf selbst gezeichnet, ohne Vorlage:
-  - `stil/stift.py` ist das Zeichenwerkzeug: Flächen und Stränge liegen übereinander, Wölbung, Licht, Schlagschatten, Kontur und Farbstufen rechnet es selbst. Augen, Zähne und Finger werden als Pixelmuster gesetzt.
-  - `stil/f*.py` enthält die Ballmons nach Region, `stil/m*.py` die Trainer (Bausteine für Menschen in `stil/menschen.py`). Eine Zeichnung liefert alle Ansichten: vorn, hinten (gespiegelt, nah dran, unten beschnitten), zwei kleinere Fassungen für die Leiste und die zweite Reihe, dazu das Symbol.
-  - `stil/vorschau.py bild.png name name` zeigt alle Ansichten, mit `-v` nur von vorn. `stil/vorschau_m.py bild.png` zeigt die Trainer.
-  - `einsetzen.py` baut alles in `index.html` ein (Atlas 368 breit, eine Zeile je Ballmon, Spalten stehen in `stil/atlas.py`). Danach `dexbau.py` für `dex.html`: Texte aus `dex.json`, Bilder und Werte direkt aus dem Spiel.
-  - `figuren.py` färbt die Kartenfiguren aus den Tuxemon-Vorlagen um, `wurf.py` zeichnet die Wurfbewegung der Spielfigur (fünf Bilder, 108 x 100). `schliff.py` macht dafür den Feinschliff.
-  - `atlas_roh.png`, `neue.py`, `ovation.py` und `ballmon/kitbash/` sind der Stand bis v35.
+- Figuren liegen in `ballmon2/kitbash/stil/`. Seit v37 ist alles selbst gezeichnet, ohne Vorlage:
+  - `stift.py` ist das Zeichenwerkzeug: Flächen und Stränge liegen übereinander, Wölbung, Licht, Schlagschatten, Kontur und Farbstufen rechnet es selbst. Augen, Zähne und Finger werden als Pixelmuster gesetzt.
+  - `f*.py` enthält die Ballmons nach Region, `m*.py` die Trainer (Bausteine für Menschen in `menschen.py`). Eine Zeichnung liefert alle Ansichten: vorn, hinten (gespiegelt, nah dran, unten beschnitten), zwei kleinere Fassungen für die Leiste und die zweite Reihe, dazu das Symbol.
+  - `karte.py` baut die 46 Kartenfiguren aus Pixelmustern, die wie Anziehsachen übereinanderliegen. Jede Person ist eine Zeile in `LEUTE`.
+  - `ich.py` zeichnet die Spielfigur im Kampf von hinten und die Wurfbewegung (fünf Bilder, 108 x 100).
+  - Vorschau: `vorschau.py bild.png name name` zeigt alle Ansichten, mit `-v` nur von vorn. `vorschau_m.py bild.png` zeigt die Trainer, `karte.py bild.png [name]` die Karte, `ich.py bild.png` die Spielfigur.
+  - `../einsetzen.py` baut alles in `index.html` ein (Atlas 368 breit, eine Zeile je Ballmon, Spalten stehen in `atlas.py`). Danach `../dexbau.py` für `dex.html`: Texte aus `dex.json`, Bilder und Werte direkt aus dem Spiel.
+  - `atlas_roh.png`, `odette_*.png`, `neue.py`, `figuren.py`, `wurf.py`, `ovation.py` und `ballmon/kitbash/` sind der Stand bis v35 und werden nicht mehr gebraucht.
 - Neue Ballmons im Spiel immer hinten an `STARTERS` und `AK` hängen, Spielstände speichern die Position.
 - Legendäre: Orte, Bedingungen und Szenen stehen in `LEG`, die Spaßregeln in `freude` (Regelblock), der Ablauf in `K30.legende`. Welche schon dabei sind, steht im Spielstand unter `lg`.
 - Aurum (v35): Ablauf und Zustand in `F.au` (Spielstand `au`), Gegner in `PLAYOFF`, die Ultima in `K30.ultima`. Führt man in den letzten 38 Sekunden mit Ball, kommt die Wahl Abknien oder Playbook weglegen, sonst nach dem Abpfiff. Tests stellen das Ende mit `window.__ende='knie'|'frei'` ein.
@@ -29,5 +30,5 @@ Privates Monster-Sammel-RPG im GBA-Look (Pokémon-Spielprinzip, alle Inhalte eig
 - Design-Docs (Story, Städte, Entwicklungen, Soundtrack) liegen im claude.ai-Projekt „Ball-Monster-Game“.
 
 ## Lizenzen
-- Kartenfiguren und die Spielfigur im Kampf: [Tuxemon-Projekt](https://github.com/Tuxemon/Tuxemon), CC BY-SA 4.0. Bearbeitete Versionen stehen ebenfalls unter CC BY-SA 4.0. Einige Ideen für Ballmons gehen auch darauf zurück.
-- Ballmons, Trainer im Kampf, Story, Städte, Musik, Code: eigene Werke.
+- Ballmons, Figuren, Story, Städte, Musik, Code: eigene Werke.
+- Die alten Dateien in `kitbash/` (Stand bis v35, siehe oben) gehen auf das [Tuxemon-Projekt](https://github.com/Tuxemon/Tuxemon) zurück, CC BY-SA 4.0. Einige Ideen für Ballmons ebenso.

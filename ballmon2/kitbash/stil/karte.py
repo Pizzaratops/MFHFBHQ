@@ -43,28 +43,50 @@ KOPF = {'v': (10, """
 ..KjhhhhhhhjjK..
 ...KjjjjjjjjK...
 """)}
-RUMPF = {'v': (21, """
+RUMPF = {('v', 1): (21, """
 ..KKKKddddKKKK..
-.KtTTttttttuuK..
-.KtTKttttttKuuK.
-.KtTKttttttKuuK.
+.K12Tttttttu3K..
+.K12KttttttK33K.
+.K12KttttttK33K.
 .KssKttttttKsdK.
 ..KKKuuuuuuKKK..
-"""), 's': (21, """
+"""), ('v', 0): (21, """
+..KKKKddddKKKK..
+.K12Tttttttu3K..
+.K12KttttttK33K.
+.KssKttttttK33K.
+..KKtttttttKsdK.
+....KuuuuuuKKK..
+"""), ('v', 2): (21, """
+..KKKKddddKKKK..
+.K12Tttttttu3K..
+.K12KttttttK33K.
+.K12KttttttKsdK.
+.KssKtttttttKK..
+..KKKuuuuuuK....
+"""), ('s', 1): (21, """
 ....KKddKKK.....
 ....KtTttuuK....
-....KtTTtuuK....
-....KtTTKuuK....
-....KttTKuuK....
+....Kt112uuK....
+....Kt12KuuK....
+....Kt12KuuK....
 ....KKssKuK.....
-"""), 'h': (21, """
-..KKKKjjjjKKKK..
-.KtTTttttttuuK..
-.KtTKttttttKuuK.
-.KtTKttttttKuuK.
-.KssKttttttKsdK.
-..KKKuuuuuuKKK..
+"""), ('s', 0): (21, """
+....KKddKKK.....
+....KtTttuuK....
+....K112tuuK....
+...K12KttuuK....
+...KssKttuuK....
+....KKKuuuK.....
+"""), ('s', 2): (21, """
+....KKddKKK.....
+....KtTttuuK....
+....Ktt112uK....
+....KtttK12K....
+....KttuKssK....
+....KKuuKKK.....
 """)}
+for n in (0, 1, 2): RUMPF['h', n] = (21, RUMPF['v', n][1].replace('dddd', 'jjjj'))
 BEINE = {('v', 1): (27, """
 ...KpPpppppqK...
 ...KpppKKppqK...
@@ -201,8 +223,8 @@ KKabaaaaaaaabbKK
 """) for k in 'vsh'},
  'beanie': {k: (6, """
 ......KKKK......
-......KwWK......
-....KKKKKKKK....
+.....KwWwvK.....
+....KKwwvvKK....
 ...KaAAaaaabK...
 ..KaAAaaaaaabK..
 ..KaAaaaaaaabK..
@@ -249,9 +271,9 @@ HAAR = {
 .KhHHhhHHhhhhjKK
 KhhHhhhHhhhhhhjK
 .KhHhhhhhhhhhjK.
-.KhhhhKhhhKhhjK.
-.KhKhKsKhKsKhjK.
-.KKhKssssssKhKK.
+.KhhhhhhhhhhhjK.
+.KhhshhshhshhjK.
+.KhsssssssssjjK.
 """), 's': (4, """
 .........K......
 .....KK.KhK..KK.
@@ -261,9 +283,9 @@ KhhHhhhHhhhhhhjK
 .KhHHhhHHhhhhhjK
 ..KHhhhHhhhhhjK.
 ..KhHhhhhhhhhhjK
-..KhKhhhhhhhhjK.
-..KKsKhKhhhhhjK.
-..KssssKhhhhjjK.
+..KhhhhhhhhhhjK.
+..KhshhshhhhhjK.
+..KssssshhhhjjK.
 """), 'h': (4, """
 .........K......
 ..K..K..KhK..K..
@@ -344,10 +366,11 @@ KhhHhhhHhhhhhhjK
 ...KddddddddK...
 """)},
  'dutt': {k: (6, """
-......KKKK......
-.....KhHhjK.....
-.....KhhjjK.....
-......KKKK......
+.....KKKKKK.....
+....KhHHhhjK....
+....KhhhhjjK....
+.....KjjjjK.....
+......jjjj......
 """) for k in 'vsh'},
  'zoepfe': {'v': (14, """
 KKK..........KKK
@@ -518,14 +541,11 @@ KxxK........KxzK
  # Kleidung
  'jacke': {'v': (22, "......Kxx.......\n......xXx.......\n......xxx.......\n......xxx......."), 's': (22, "....Kx..........\n....Kx..........\n....Kx..........\n....Kx.........."), 'h': None},
  'krawatte': {'v': (22, "......wrw.......\n......wrw.......\n.......r........\n.......r........"), 's': (22, "....Kr..........\n....Kr.........."), 'h': None},
- 'aermel': {'v': (22, ".KxXX......zzK..\n.KxXK......KzzK.\n.KxXK......KzzK."), 's': (23, "....KtxXtuuK....\n....KtxXKuuK....\n....KtxxKuuK...."), 'h': (22, ".KxXX......zzK..\n.KxXK......KzzK.\n.KxXK......KzzK.")},
- 'arme': {'v': (22, ".KsSs......ddK..\n.KsSK......KddK.\n.KsSK......KddK."), 's': (23, "....KtsSsuuK....\n....KtsSKuuK....\n....KtssKuuK...."), 'h': (22, ".KsSs......ddK..\n.KsSK......KddK.\n.KsSK......KddK.")},
  'guertel': {'v': (26, "....KxxyyxxzK..."), 's': (26, "....Kyxsszz....."), 'h': (26, "....KxxxxxxzK...")},
  'rock': {'v': (26, "...KpPpppppqK...\n..KpPPpppppqqK..\n..KpPppppppqqK..\n.KpPpppppppqqqK.\n.KKKfFKKKKfgKKK.\n...KKKK..KKKK..."), 's': (26, "....KpPpppK.....\n...KpPppppqK....\n...KpPpppqqK....\n..KpPppppqqqK...\n..KKKfFfgKKKK...\n....KKKKK......."), 'h': (26, "...KpPpppppqK...\n..KpPPpppppqqK..\n..KpPppppppqqK..\n.KpPpppppppqqqK.\n.KKKfFKKKKfgKKK.\n...KKKK..KKKK...")},
  'schuerze': {'v': (22, "......wW........\n......wWw.......\n......www.......\n......www.......\n.....KwwwwK.....\n.....wWwwww.....\n.....wWwwwv.....\n.....wwwwwv....."), 's': (22, "....Kw..........\n....Kw..........\n....Kw..........\n....Kw..........\n....Kww.........\n...KwWw.........\n...KwWw.........\n..KwWww........."), 'h': None},
  'mantel': {'v': (22, ".KmMm......nnK..\n.KmMK......KnnK.\n.KmMK......KnnK.\n.KmsK......KsnK.\n.KmMmK....KnnnK.\n.KmMnK....KnnnK.\n.KmMnK....KnnnK.\n.KKKKK....KKKKK."), 's': (22, "....KmMmmnnK....\n....KmMMmnnK....\n....KmMMKnnnK...\n....KmmMKnnnK...\n....KKssKnnnK...\n....K...KnnnnK..\n........KnnnnK..\n.........KKKKK.."), 'h': (22, ".KmMMmmmmmmnnK..\n.KmMMmmmmmmnnnK.\n.KmMmmmmmmmnnnK.\n.KmMmmmmmmmnnnK.\n.KmMmmmmmmmnnnK.\n.KmMmmmmmmmnnnK.\n.KmmmmmmmmnnnnK.\n.KKKKKKKKKKKKKK.")},
- 'rucksack': {'v': (22, "...xx......xz...\n....x......z....\n....x......z...."), 's': (21, "..........KKK...\n.........KxXzK..\n.........KxxzzK.\n.........KxxzzK.\n.........KxzzzK.\n..........KKKK.."), 'h': (21, "....KKKKKKKK....\n...KxXXxxxxzK...\n...KxXxxxxzzK...\n...KxKKKKKKzK...\n...KxxxxxxzzK...\n....KzzzzzzK....")},
- 'stab': {'v': None, 's': None, 'h': None}}
+ 'rucksack': {'v': (22, "...xx......xz...\n....x......z....\n....x......z...."), 's': (21, "..........KKK...\n.........KxXzK..\n.........KxxzzK.\n.........KxxzzK.\n.........KxzzzK.\n..........KKKK.."), 'h': (21, "....KKKKKKKK....\n...KxXXxxxxzK...\n...KxXxxxxzzK...\n...KxKKKKKKzK...\n...KxxxxxxzzK...\n....KzzzzzzK....")}}
 def farben(d):
     P = {'K': K, 'E': d.get('auge', '#3c2a20'), 'W': '#ffffff', 'y': '#e8b030', 'Y': '#fce888', 'w': '#e4e6f0', 'v': '#a8aec8', 'n': '#2a2a3a', 'N': '#585870'}
     for schl, (b, hell, dunkel) in dict(haut=('s', 'S', 'd'), haar=('h', 'H', 'j'), oben=('t', 'T', 'u'), hose=('p', 'P', 'q'), schuh=('f', 'F', 'g'), hut=('a', 'A', 'b'), schirm=('c', 'C', 'c'), band=('r', 'R', 'r'), akzent=('x', 'X', 'z'), mantel=('m', 'M', 'n')).items():
@@ -538,10 +558,14 @@ def bild(d, sicht, schritt, sp=False):
         if q: leg(g, q[0] + off, q[1])
     rock = 'rock' in X
     leg(g, *BEINE[('s' if sicht == 's' else 'v', 1 if schritt == 1 else 0)], sp=sicht != 's' and schritt == 2)
-    z(RUMPF[sicht], dy)
-    for e in ('schuerze', 'jacke', 'krawatte', 'aermel', 'arme', 'guertel'):
-        if e in X and e != 'schuerze': z(EXTRA[e][sicht], dy)
-    if rock: z(EXTRA['rock'][sicht])
+    z(RUMPF[sicht, schritt], dy)
+    for e in ('jacke', 'krawatte', 'guertel'):
+        if e in X: z(EXTRA[e][sicht], dy)
+    if rock:
+        z(EXTRA['rock'][sicht])
+        if schritt != 1:
+            if sicht == 's': g[31] = [' '] * 16; g[30][3 if schritt == 0 else 9] = 'K'; leg(g, 30, ('..KKfFgKKKKK....\n...KKKKK........' if schritt == 0 else '..KKKKKfFgKK....\n.......KKKKK....'))
+            else: a = 9 if schritt == 0 else 3; g[31][a:a + 4] = ' ' * 4; g[30][a:a + 4] = 'KKKK'
     if 'schuerze' in X: z(EXTRA['schuerze'][sicht], dy)
     if 'mantel' in X: z(EXTRA['mantel'][sicht], dy)
     if 'rucksack' in X and sicht != 's': z(EXTRA['rucksack'][sicht], dy)
@@ -556,12 +580,8 @@ def bild(d, sicht, schritt, sp=False):
         if e in X: z(EXTRA[e][sicht], b)
     if hut: z(HUT[hut][sicht], b)
     if 'kopfhoerer' in X: z(EXTRA['kopfhoerer'][sicht], b)
-    if d.get('stab'):   # senkrecht in der rechten Hand
-        x = {'v': 14, 's': 2, 'h': 1}[sicht]
-        for y in range(d.get('staby', 12) + dy, 32): g[y][x] = 'y' if d['stab'] == 'gold' else 'j' if False else 'o'
-        for y in range(d.get('staby', 12) + dy, 32): pass
     if sicht == 's' and sp: g = [r[::-1] for r in g]
-    P = farben(d); P['o'] = '#8c5c34'; im = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
+    P = farben(d); P.update(zip('123', [P[c] for c in ('Ssd' if 'arme' in X else 'Xxz' if 'aermel' in X else 'Ttu')])); im = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
     for y in range(32):
         for x in range(16):
             c = g[y][x]
@@ -621,10 +641,6 @@ LEUTE = dict(
     freie=dict(haut=HE, haar='#6c4c34', haare='kurz', oben='#7c2c34', hose='#484c60', schuh='#8c5c34', hut='#4c7c50', band='#2c5434', extra=('kapuze',)),
     varga=dict(haut=HE, haar='#9898a8', kopf='kappe', hut='#3c64c0', schirm='#2c4890', oben='#4c9068', hose='#c8b890', schuh='#8c5c34', akzent='#e8e8f4', extra=('bart', 'jacke')))
 if __name__ == '__main__':
-    from PIL import ImageDraw
-    z = 4; N = list(LEUTE); im = Image.new('RGB', (12 * (48 * z + 4), -(-len(N) // 12) * (64 * z + 12)), (130, 185, 110)); q = ImageDraw.Draw(im)
-    for i, n in enumerate(N):
-        v = blatt(n); x, y = (i % 12) * (48 * z + 4), (i // 12) * (64 * z + 12); t = Image.new('RGBA', (48, 64))
-        for r in range(3): t.paste(v.crop((16, r * 32, 32, r * 32 + 32)), (r * 16, 0))
-        t.paste(v.crop((16, 96, 32, 128)), (0, 32)); t.paste(v.crop((0, 0, 16, 32)), (16, 32)); t.paste(v.crop((0, 32, 16, 64)), (32, 32)); g = t.resize((48 * z, 64 * z), 0); im.paste(g, (x, y - 8), g); q.text((x + 2, y + 64 * z - 4), n, fill=(0, 0, 0))
+    N = sys.argv[2:] or list(LEUTE); z = 6 if len(N) < 13 else 4; sp = 8 if z == 6 else 14; im = Image.new('RGB', (sp * (48 * z + 6), -(-len(N) // sp) * (128 * z + 6)), (130, 185, 110))
+    for i, n in enumerate(N): g = blatt(n).resize((48 * z, 128 * z), 0); im.paste(g, ((i % sp) * (48 * z + 6), (i // sp) * (128 * z + 6)), g)
     im.save(sys.argv[1]); print(im.size)
