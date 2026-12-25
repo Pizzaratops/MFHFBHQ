@@ -2,7 +2,7 @@
 // US-Manager — Saison-Rechner (24.12.2026): beste Tauschfolge bis Saisonende
 //   node leagues/usm/scripts/analysis/season.js                      beste Folge + die besten ersten Tausche (je mit bester Fortsetzung)
 //   node … season.js "Terrence Shannon Jr.>Toumani Camara" …         bestimmte erste Schritte vergleichen ("A>B + C>D" = zwei Trades)
-//   FREE=2 (Weihnachts-Trade) · LAM=80 FP je Mio · BEAM=120 Suchbreite · FIX='{"Name":15}' eigene FP/G · TOP=20 Zeilen
+//   FREE=2 (Weihnachts-Trade) · LAM=80 FP je Mio · BEAM=120 Suchbreite · FIX='{"Name":15}' eigene FP/G (dazu gelten USM_PLAN.annahmen) · TOP=20 Zeilen
 //   PLAN=1 node … season.js "A>B" "C>D" "" "E>F"                      feste Folge, ein Argument je Sonntag, ohne Suche (JSON=1: Zahlen für usm-plan.js)
 //   HEUTE=1: erste Tausche schon heute eintragen (gelten ab 22:00, zählt die Spiele bis Sonntag mit) · RET='{"Name":"2026-12-29"}' eigenes Rückkehrdatum
 // Annahmen: je Sonntag 1 Gratis-Trade zu alten Preisen (vor 22:00, wirkt sofort), Zusatz-Trades 1,5 Mio bis 14.03., All-Star-Trade
@@ -13,12 +13,12 @@ const fs = require('fs'), vm = require('vm'), ROOT = require('path').resolve(__d
 const ctx = { console, MFHFB: { ui: { esc: s => s }, pages: { register() {} } } }; ctx.window = ctx; vm.createContext(ctx);
 const load = (f, ...names) => vm.runInContext(fs.readFileSync(ROOT + f, 'utf8') + ';globalThis.__d=globalThis.__d||{};' + names.map(n => `try{__d.${n}=${n}}catch(e){}`).join(';'), ctx, { filename: f });
 load('core/names.js'); load('sports/nba/nba.js'); load('sports/nba/data/aliases.js', 'NAME_FIRST_ALIASES', 'NAME_AUTO_ALIASES');
-for (const [f, n] of [['usm-base', 'USM_BASE'], ['usm-snapshots', 'USM_SNAPSHOTS'], ['usm-schedule', 'USM_SCHEDULE'], ['usm-live', 'USM_LIVE'], ['usm-roles', 'USM_ROLES']]) load(`leagues/usm/data/${f}.js`, n);
+for (const [f, n] of [['usm-base', 'USM_BASE'], ['usm-snapshots', 'USM_SNAPSHOTS'], ['usm-schedule', 'USM_SCHEDULE'], ['usm-live', 'USM_LIVE'], ['usm-roles', 'USM_ROLES'], ['usm-plan', 'USM_PLAN']]) load(`leagues/usm/data/${f}.js`, n);
 for (const [f, n] of [['live-projections', 'LIVE_PROJECTIONS'], ['projections-consensus', 'PROJECTIONS_CONSENSUS'], ['injuries', 'NBA_INJURIES'], ['livescores-boxscores', 'LIVESCORES_BOXSCORES']]) load(`sports/nba/data/${f}.js`, n);
 load('tools/usm.js');
 const d = ctx.__d, W = ctx.MFHFB.usm.buildPool(d, { get: k => k === 'horizon' ? 'game' : null, getJSON: (k, x) => x });
 
-const env = process.env, LAM0 = +(env.LAM || 80), BEAM = +(env.BEAM || 120), FREE = +(env.FREE || 1), TOP = +(env.TOP || 20), FIX = JSON.parse(env.FIX || '{}'), TH = 0.6;
+const env = process.env, LAM0 = +(env.LAM || 80), BEAM = +(env.BEAM || 120), FREE = +(env.FREE || 1), TOP = +(env.TOP || 20), FIX = { ...((d.USM_PLAN || {}).annahmen || {}), ...JSON.parse(env.FIX || '{}') }, TH = 0.6;
 const DAY = 864e5, NOW = Date.now(), END = Date.parse('2027-04-12T12:00Z'), SUN0 = +W.upd + 10 * 36e5;
 const NW = Math.max(1, Math.floor((END - SUN0) / (7 * DAY))), SUN = Array.from({ length: NW + 1 }, (_, k) => SUN0 + k * 7 * DAY);
 const f = x => Math.max(0.5, -1.024 + 0.3247 * x + 0.001717 * x * x, -0.174 + 0.214 * x);
