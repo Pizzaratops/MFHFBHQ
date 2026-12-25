@@ -1,0 +1,96 @@
+{
+  "league": "nba",
+  "date": "2026-12-25",
+  "games": [
+    {
+      "id": "401909097",
+      "line": "San Antonio Spurs @ New York Knicks (12/25 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/25 - 12:00 PM EST",
+      "away": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909098",
+      "line": "Miami Heat @ Boston Celtics (12/25 - 2:30 PM EST)",
+      "completed": false,
+      "statusText": "12/25 - 2:30 PM EST",
+      "away": {
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909099",
+      "line": "Philadelphia 76ers @ Los Angeles Lakers (12/25 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/25 - 5:00 PM EST",
+      "away": {
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909100",
+      "line": "Oklahoma City Thunder @ Minnesota Timberwolves (12/25 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/25 - 8:00 PM EST",
+      "away": {
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909101",
+      "line": "Denver Nuggets @ Golden State Warriors (12/25 - 10:30 PM EST)",
+      "completed": false,
+      "statusText": "12/25 - 10:30 PM EST",
+      "away": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GS",
+        "name": "Golden State Warriors",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
