@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-25T22:46:48.458Z",
+  "updated": "2026-12-25T23:01:23.673Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -12,7 +12,7 @@ const NBA_INJURIES = {
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bennedict Mathurin": ["NO","Out","OUT","2026-12-28","Foot",0,"2026-12-19"],
+    "Bennedict Mathurin": ["NO","Out","GTD","2026-12-26","Foot",0,"2026-12-25"],
     "Bones Hyland": ["MIN","Out","OUT","2026-12-27","Ankle",0,"2026-12-24"],
     "Braden Smith": ["IND","Day-To-Day","GTD","2026-12-26","Illness",0,"2026-12-25"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
@@ -22,7 +22,7 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-29","Calf",0,"2026-12-15"],
-    "Coby White": ["CHA","Day-To-Day","OUT","2026-12-27","Groin",0,"2026-12-24"],
+    "Coby White": ["CHA","Out","OUT","2026-12-27","Groin",0,"2026-12-25"],
     "Collin Gillespie": ["PHX","Out","GTD","2026-12-26","Ankle",0,"2026-12-24"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-26","Ankle",0,"2026-12-24"],
@@ -64,7 +64,7 @@ const NBA_INJURIES = {
     "Josh Green": ["UTAH","Out","OUT","2026-12-30","Ankle",0,"2026-12-22"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
-    "Karlo Matkovic": ["NO","Out","GTD","2026-12-26","Achilles",0,"2026-12-23"],
+    "Karlo Matkovic": ["NO","Out","GTD","2026-12-26","Achilles",0,"2026-12-25"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keaton Wagler": ["LAC","Day-To-Day","GTD","2026-12-26","Groin",0,"2026-12-25"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-31","Ankle",0,"2026-12-24"],
