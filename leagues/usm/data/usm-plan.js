@@ -2,7 +2,7 @@
 // Die Werte-Tabelle, die Abstände und der Tempo-Vergleich rechnet die Seite selbst, hier stehen nur Plan und Text.
 // annahmen: eigene FP/G für Spieler, deren Rolle die Daten noch nicht zeigen (nutzt analysis/season.js).
 const USM_PLAN = {
- "stand": "2026-12-25T06:01:44.073Z",
+ "stand": "2026-12-25T06:09:14.000Z",
  "bis": "17.01.",
  "daten": "Rangliste und Kader 25.12. 06:29 (Spieltag 23.12.), Gehälter vom 20.12., Boxscores bis 23.12., Verletzungen und News 25.12.",
  "ziel": "Maximale Fantasy-Punkte und Platz 1. Teamwert nur als Mittel. Immer 1 Trade als Reserve für Ausfälle halten (Beyaz, 12.12.).",
@@ -243,11 +243,11 @@ const USM_PLAN = {
   "grenzen": "Simulation gegen 700 Teams: heutiger Punktestand plus das Tempo ihrer Ranggruppe seit Ende November, dazu +0,3 FP/G, weil alle Kader besser werden. „Platz“ ist der mittlere Endplatz, darunter der Bereich in 8 von 10 Fällen. Fremde Kader sind nicht einsehbar. Bis zum 23.12. stand hier eine zu optimistische Rechnung: Sie setzte die Spitze mit 22,3 FP/G an, tatsächlich schafft sie 23–24."
  },
  "beobachten": [
-  "Doncic: heute Out (Prellung am rechten Oberschenkel), nach der Untersuchung am Donnerstag „day-to-day“. Nächste Chancen: Mo 28.12. 03:00 gegen Memphis, Mi 30.12. gegen Houston.",
+  "Doncic: heute Out (Prellung am rechten Oberschenkel), „day-to-day“. Sein offizieller Status für Mo 28.12. 03:00 gegen Memphis kommt bis So 27.12. 02:00 (Meldefrist Sa 17:00 in Los Angeles), das Update am Spieltag So 20:00–22:00. Bis So 21:30 bekommst du noch 14,77 für ihn, danach ~14,4.",
   "Weihnachts-Trade: 2023 gab es am 25.12. einen „Surprise Trade“, für 2026 ist nichts angekündigt. Heute um 06:29 stand das Konto bei 1 Trade. Zeigt es 2 an: zusätzlich Mitchell → Naz Reid (8,28 → 6,07).",
   "Shannon: auch heute Out (Handgelenk). DiVincenzo gibt heute sein Saisondebüt, Edwards soll Mitte bis Ende Januar folgen. Dann wird es eng mit Minuten, deshalb nur noch 12 FP/G gerechnet.",
   "Camara: spielt Sa 19:00 in Washington. Morant ist mit gebrochener Nase fraglich, Lillard wartet auf die Freigabe der NBA-Ärzte (Wade, kein Termin).",
-  "Murray-Boyles: Barnes wird um den 27.12. neu untersucht, das ist noch kein Rückkehrtermin. Leonard fehlt bis Ende Februar. Behalten.",
+  "Murray-Boyles: ist im Kader und springt am Sonntag von 4,51 auf ~5,6 (5,3–5,9 je nach Spiel in Orlando, So 01:00). Barnes wird um den 27.12. neu untersucht, das ist noch kein Rückkehrtermin. Leonard fehlt bis Ende Februar. Behalten.",
   "Suggs: Wagner kehrt nächste Woche ins Training zurück, Banchero rechnet selbst mit etwa zwei Wochen. Bis dahin steigt Suggs eher weiter.",
   "Ware und Burries: Bei Milwaukee fehlen Herro, Jaquez, Ament, LeVert und bis ~12.01. Turner. Bis dahin viele Minuten."
  ],
