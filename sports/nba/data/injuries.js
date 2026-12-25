@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-25T23:23:22.785Z",
+  "updated": "2026-12-25T23:32:53.491Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -32,7 +32,7 @@ const NBA_INJURIES = {
     "DeMar DeRozan": ["DEN","Out","OUT","2027-01-02","Personal",0,"2026-12-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-29","Foot",0,"2026-12-21"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
-    "Donte DiVincenzo": ["MIN","Out","GTD","2026-12-25","Achilles",0,"2026-12-24"],
+    "Donte DiVincenzo": ["MIN","Out","","","",0,"2026-12-24"],
     "Draymond Green": ["GS","Out","GTD","2026-12-25","Abdomen",0,"2026-12-25"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-23"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
