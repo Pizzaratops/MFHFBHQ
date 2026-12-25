@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T04:03:27.363Z",
+  "generatedAt": "2026-12-25T05:28:30.745Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -72,17 +72,6 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 0,
           "last3AvgPoints": 4.1,
           "projPoints": 0
-        },
-        {
-          "name": "Will Reichard",
-          "pos": "K",
-          "nfl": "MIN",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 7,
-          "last3AvgPoints": 8.7,
-          "projPoints": 9.3
         },
         {
           "name": "Antonio Williams",
@@ -204,6 +193,17 @@ const STATUS_REPORT_DATA = {
           "lastGamePoints": 3.9,
           "last3AvgPoints": 3.9,
           "projPoints": 10.3
+        },
+        {
+          "name": "Omar Cooper Jr.",
+          "pos": "WR",
+          "nfl": "NYJ",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 7.9
         }
       ],
       "flaggedCount": 1,
