@@ -1,9 +1,10 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-25T01:13:24.654Z",
+  "updated": "2026-12-25T02:01:13.345Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
+    "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-25","Hamstring",0,"2026-12-25"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Amari Williams": ["BOS","Out","OUT","2026-12-28","Teeth",0,"2026-12-24"],
     "Anthony Davis": ["WSH","Out","OUT","2026-12-26","Back",0,"2026-12-23"],
@@ -78,8 +79,8 @@ const NBA_INJURIES = {
     "Landry Shamet": ["NY","Out","OUT","2026-12-27","Calf",0,"2026-12-24"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","OUT","2026-12-27","Ankle",0,"2026-12-23"],
-    "LeBron James": ["PHI","Day-To-Day","GTD","2026-12-25","Back",0,"2026-12-24"],
-    "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-25","Quadriceps",0,"2026-12-24"],
+    "LeBron James": ["PHI","Day-To-Day","GTD","2026-12-25","Back",0,"2026-12-25"],
+    "Luka Doncic": ["LAL","Out","OUT","2026-12-27","Quadriceps",0,"2026-12-25"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-27","Lower Leg",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","OUT","2026-12-27","Groin",0,"2026-12-24"],
