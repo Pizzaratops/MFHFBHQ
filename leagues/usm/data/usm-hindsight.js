@@ -1,6 +1,6 @@
 // US-Manager — „Perfekter Verlauf“ (Rückblick), erzeugt von leagues/usm/scripts/build-hindsight.js. Nicht von Hand bearbeiten.
 const USM_HINDSIGHT = {
- "updated": "2026-12-25T09:59:57.241Z",
+ "updated": "2026-12-25T19:38:51.496Z",
  "through": "2026-12-23",
  "days": 62,
  "calibratedOn": "2026-12-21",
@@ -328,13 +328,13 @@ const USM_HINDSIGHT = {
    "team": "Kenora Hoops",
    "pts": 8726.5,
    "rank": 92,
-   "date": "2026-12-24",
-   "gameday": "2026-12-23"
+   "date": "2026-12-25",
+   "gameday": "2026-12-24"
   },
   "top": {
    "team": "MortyJerks",
    "pts": 9540,
-   "gameday": "2026-12-23"
+   "gameday": "2026-12-24"
   }
  },
  "curve": [
