@@ -1,10 +1,9 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-25T19:26:49.076Z",
+  "updated": "2026-12-25T20:30:32.601Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
-    "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-25","Hamstring",0,"2026-12-25"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Amari Williams": ["BOS","Out","OUT","2026-12-28","Teeth",0,"2026-12-24"],
     "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-26","Back",0,"2026-12-25"],
