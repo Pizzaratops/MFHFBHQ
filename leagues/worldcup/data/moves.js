@@ -138,5 +138,7 @@ const WC_MOVES = [
 ["2026-12-22T14:03:01.231Z",9,["Precious Achiuwa"],["Bones Hyland"]],
 ["2026-12-22T14:03:01.231Z",10,["Bennett Stirtz"],["Luguentz Dort"]],
 ["2026-12-23T14:03:14.702Z",9,["Nikola Vucevic"],["Precious Achiuwa"]],
-["2026-12-24T14:02:55.360Z",3,["Donte DiVincenzo"],["Zaccharie Risacher"]]
+["2026-12-24T14:02:55.360Z",3,["Donte DiVincenzo"],["Zaccharie Risacher"]],
+["2026-12-25T17:02:56.077Z",5,["Kris Dunn"],["Naji Marshall"]],
+["2026-12-25T17:02:56.077Z",10,["Baba Miller"],["Khaman Maluach"]]
 ];

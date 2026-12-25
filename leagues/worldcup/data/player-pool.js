@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-25T16:02:55.873Z
+//  Stand: 2026-12-25T17:02:56.077Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -98,7 +98,7 @@ const WC_PLAYER_POOL = [
 ["05uus","Austin Reaves","LAL","SG","PG,SG,G,SF,F,Flx","T"],
 ["05ujc","Ayo Dosunmu","MIN","SG","PG,SG,G,SF,F,Flx","T"],
 ["06ceu","Azuolas Tubelis","(N/A)","PF","PF,F,Flx","FA"],
-["076ty","Baba Miller","LAC","SF","SF,F,Flx","FA"],
+["076ty","Baba Miller","LAC","SF","SF,F,Flx","T"],
 ["05ujv","Balsa Koprivica","(N/A)","C","C,Flx","FA"],
 ["04ewf","Bam Adebayo","MIA","C","PF,C,F,Flx","T"],
 ["059vu","Barry Brown Jr.","(N/A)","PG","PG,G,Flx","FA"],
@@ -764,7 +764,7 @@ const WC_PLAYER_POOL = [
 ["06cd7","Keyontae Johnson","(N/A)","SF","SF,F,Flx","FA"],
 ["06cby","Keyonte George","UTA","PG","PG,G,Flx","T"],
 ["06222","Khalifa Diop","CLE","C","C,Flx","FA"],
-["06v5f","Khaman Maluach","PHO","C","C,Flx","T"],
+["06v5f","Khaman Maluach","PHO","C","C,Flx","FA"],
 ["02ng3","Khris Middleton","WAS","SF","SF,PF,F,Flx","FA"],
 ["06hsm","Kihei Clark","(N/A)","PG","PG,G,Flx","FA"],
 ["05qt9","Killian Hayes","(N/A)","PG","PG,SG,G,Flx","FA"],
@@ -784,7 +784,7 @@ const WC_PLAYER_POOL = [
 ["06v87","Koby Brea","(N/A)","SG","SG,G,Flx","FA"],
 ["06v5n","Kon Knueppel","CHA","SF","PG,SG,G,SF,F,Flx","T"],
 ["04qt0","Kostas Antetokounmpo","(N/A)","PF","PF,F,Flx","FA"],
-["042n2","Kris Dunn","DEN","PG","PG,SG,G,Flx","FA"],
+["042n2","Kris Dunn","DEN","PG","PG,SG,G,Flx","T"],
 ["06ca5","Kris Murray","MEM","SF","SF,F,Flx","FA"],
 ["03el5","Kristaps Porzingis","GSW","C","PF,C,F,Flx","FA"],
 ["059fx","Ky Bowman","(N/A)","PG","PG,G,Flx","FA"],
@@ -945,7 +945,7 @@ const WC_PLAYER_POOL = [
 ["03ad2","Myles Turner","MIL","C","C,Flx","T"],
 ["06z61","Myron Gardner","MIA","SF","SF,F,Flx","FA"],
 ["06prl","NaeQwan Tomlin","CLE","PF","PF,F,Flx","FA"],
-["05qzh","Naji Marshall","DAL","SF","SG,G,SF,PF,F,Flx","T"],
+["05qzh","Naji Marshall","DAL","SF","SG,G,SF,PF,F,Flx","FA"],
 ["076tx","Narcisse Ngoy","LAC","C","C,Flx","FA"],
 ["051p5","Nassir Little","(N/A)","PF","PF,F,Flx","FA"],
 ["076tm","Nate Ament","MIL","SF","SF,F,Flx","FA"],
