@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T08:03:47.156Z",
+  "generatedAt": "2026-12-25T10:03:49.285Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -860,7 +860,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.8,
           "last3AvgPoints": 8,
-          "projPoints": 6.8
+          "projPoints": 6.9
         },
         {
           "name": "Daniel Jones",
@@ -1171,7 +1171,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.5,
           "last3AvgPoints": 15.4,
-          "projPoints": 15.6
+          "projPoints": 15.5
         },
         {
           "name": "Tyler Bass",
@@ -2193,7 +2193,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.3,
           "last3AvgPoints": 5.9,
-          "projPoints": 9.6
+          "projPoints": 9.7
         },
         {
           "name": "Omarion Hampton",
@@ -2496,7 +2496,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
-          "projPoints": 14
+          "projPoints": 14.2
         },
         {
           "name": "Zach Charbonnet",
@@ -2535,7 +2535,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 8.3,
-          "projPoints": 7.7
+          "projPoints": 7.8
         },
         {
           "name": "Eddy Pineiro",
@@ -2847,7 +2847,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.2,
           "last3AvgPoints": 13.6,
-          "projPoints": 8.7
+          "projPoints": 8.8
         }
       ],
       "flaggedCount": 1,
@@ -4052,7 +4052,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.6,
           "last3AvgPoints": 9,
-          "projPoints": 11.9
+          "projPoints": 12
         },
         {
           "name": "Emmett Johnson",
@@ -4118,7 +4118,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 27.3,
           "last3AvgPoints": 27.1,
-          "projPoints": 19.2
+          "projPoints": 19.1
         },
         {
           "name": "Isaiah Likely",
