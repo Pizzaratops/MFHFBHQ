@@ -68,7 +68,7 @@ seite = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta nam
 <div class="chips" role="group" aria-label="Nach Typ filtern">{chips}</div>
 <nav class="alle" aria-label="Alle Ballmons">{"".join(kacheln)}</nav>
 {chr(10).join(teile)}
-<p class="fuss">Alle Vorlagen: Tuxemon-Projekt, CC BY-SA 4.0. Bearbeitungen ebenfalls CC BY-SA 4.0.</p>
+<p class="fuss">Alle 151 Ballmons sind für dieses Spiel gezeichnet. Einige Ideen gehen auf Monster aus dem Tuxemon-Projekt zurück (CC BY-SA 4.0).</p>
 </main><script type="text/plain" id="atlas">{ATLAS}</script><script>{JS}</script></body></html>
 """
 (HIER.parent / 'dex.html').write_text(seite.replace('<button type="button"', '<button type="button" aria-pressed="false"'), encoding='utf8'); print(nr, 'Einträge,', len(seite) // 1024, 'KB')

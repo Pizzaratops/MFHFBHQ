@@ -104,7 +104,7 @@
       "Lv 34"
      ]
     ],
-    "text": "Rollt sich als Kugel den Hang hinunter, praktisch ein lebender Ball. Ovi findet das gar nicht lustig. Mit Kopfband in Rot-Weiß.",
+    "text": "Rollt sich als Kugel den Hang hinunter, praktisch ein lebender Ball. Ovi findet das gar nicht lustig. Die kleinen Kristalle verraten schon, was einmal daraus wird.",
     "basis": "rockitten-Reihe"
    },
    {
@@ -221,7 +221,7 @@
       "Lv 22"
      ]
     ],
-    "text": "Wollige Bergziege mit rot-weißem Stirnband. Rammt Lücken in die Line, auch wenn da gar keine Line steht.",
+    "text": "Wollige Bergziege, die mit dem Kopf voran denkt. Rammt Lücken in die Line, auch wenn da gar keine Line steht.",
     "basis": "caper/crankus-Linie"
    },
    {
@@ -1247,14 +1247,14 @@
    },
    {
     "farbe": "#e8b828",
-    "ort": "Im Traum",
+    "ort": "Im Traum. Und auf dem Platz von Aurum",
     "stufen": [
      [
       "Solaris",
-      "Noch nicht zu treffen."
+      "In Aurum, wenn das Buch zu ist."
      ]
     ],
-    "text": "Gehört zu Eklipse wie der Tag zur Nacht. Im Traum strahlte es heller als das Flutlicht. Wach hat es noch keiner gesehen.",
+    "text": "Gehört zu Eklipse wie der Tag zur Nacht. Im Traum strahlte es heller als das Flutlicht. Wach zeigt es sich erst, wenn keiner mehr mitzählt.",
     "basis": "criniotherme"
    },
    {
