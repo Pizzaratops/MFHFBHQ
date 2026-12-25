@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T10:03:49.285Z",
+  "generatedAt": "2026-12-25T12:03:35.152Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -860,7 +860,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.8,
           "last3AvgPoints": 8,
-          "projPoints": 6.9
+          "projPoints": 6.8
         },
         {
           "name": "Daniel Jones",
@@ -1449,7 +1449,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 6.7
+          "projPoints": 6.8
         },
         {
           "name": "Carnell Tate",
@@ -2496,7 +2496,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
-          "projPoints": 14.2
+          "projPoints": 14
         },
         {
           "name": "Zach Charbonnet",
@@ -2847,7 +2847,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.2,
           "last3AvgPoints": 13.6,
-          "projPoints": 8.8
+          "projPoints": 8.7
         }
       ],
       "flaggedCount": 1,
@@ -3771,7 +3771,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 6.7
+          "projPoints": 6.8
         },
         {
           "name": "Jalon Daniels",
