@@ -1,7 +1,7 @@
 // ============================================================
 //  ROSTERS_LIVE — Kader aus Fantrax, AUTO-GENERIERT (sync-fantrax.js).
 //  status: A = aktiv, R = Reserve, IR = Injured Reserve · slot = Fantrax-Position
-//  Stand: 2026-12-25T22:03:00.735Z
+//  Stand: 2026-12-25T23:02:56.841Z
 // ============================================================
 
 const ROSTERS_LIVE = {
@@ -23,4 +23,4 @@ const TEAM_RECORDS_LIVE = {"season":2027,"records":{"1":"38-34-0","2":"35-36-1",
 
 const ROSTER_SETTINGS = {"positionConstraints":{"C":{"maxActive":1},"SF":{"maxActive":1},"Flx":{"maxActive":3},"SG":{"maxActive":1},"PF":{"maxActive":1},"F":{"maxActive":1},"G":{"maxActive":1},"PG":{"maxActive":1}},"maxTotalPlayers":14,"maxTotalActivePlayers":10,"maxTotalReservePlayers":4};
 
-const FANTRAX_SYNC = {"at":"2026-12-25T22:03:00.735Z","leagueId":"nq58zcxtmutve46g","division":"Seattle","leagueName":"FBI World Cup 2026-27 [WEST]","period":67,"start":"2026-10-20","end":"2027-01-31"};
+const FANTRAX_SYNC = {"at":"2026-12-25T23:02:56.841Z","leagueId":"nq58zcxtmutve46g","division":"Seattle","leagueName":"FBI World Cup 2026-27 [WEST]","period":67,"start":"2026-10-20","end":"2027-01-31"};
