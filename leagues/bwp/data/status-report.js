@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T02:03:46.667Z",
+  "generatedAt": "2026-12-25T04:03:27.363Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2193,7 +2193,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.3,
           "last3AvgPoints": 5.9,
-          "projPoints": 9.6
+          "projPoints": 9.7
         },
         {
           "name": "Omarion Hampton",
