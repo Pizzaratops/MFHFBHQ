@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-25T02:01:13.345Z",
+  "updated": "2026-12-25T15:08:31.720Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Adem Bona": ["PHI","Day-To-Day","GTD","2026-12-25","Hamstring",0,"2026-12-25"],
@@ -62,7 +62,6 @@ const NBA_INJURIES = {
     "Joel Embiid": ["PHI","Out","OUT","2026-12-29","Ankle",0,"2026-12-20"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
     "Jonathan Kuminga": ["MIN","Day-To-Day","GTD","2026-12-25","Foot",0,"2026-12-24"],
-    "Jordan Clarkson": ["NY","Out","GTD","2026-12-25","Foot",0,"2026-12-24"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-30","Ankle",0,"2026-12-22"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
