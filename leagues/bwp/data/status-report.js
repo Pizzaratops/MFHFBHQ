@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T14:03:36.909Z",
+  "generatedAt": "2026-12-25T16:03:34.750Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -728,7 +728,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 32.5,
           "last3AvgPoints": 23.9,
-          "projPoints": 18.6
+          "projPoints": 18.5
         },
         {
           "name": "Jayden Daniels",
@@ -948,7 +948,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.5,
           "last3AvgPoints": 21.6,
-          "projPoints": 22.9
+          "projPoints": 22.8
         },
         {
           "name": "Denver Broncos",
@@ -1006,7 +1006,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 32.5,
           "last3AvgPoints": 23.9,
-          "projPoints": 18.6
+          "projPoints": 18.5
         },
         {
           "name": "Jayden Daniels",
@@ -1171,7 +1171,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.5,
           "last3AvgPoints": 15.4,
-          "projPoints": 15.5
+          "projPoints": 15.4
         },
         {
           "name": "Tyler Bass",
@@ -1215,7 +1215,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17.5,
           "last3AvgPoints": 21.6,
-          "projPoints": 22.9
+          "projPoints": 22.8
         },
         {
           "name": "Sean Tucker",
@@ -1339,7 +1339,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 32.5,
           "last3AvgPoints": 23.9,
-          "projPoints": 18.6
+          "projPoints": 18.5
         },
         {
           "name": "Rome Odunze",
@@ -2000,7 +2000,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.4,
           "last3AvgPoints": 19.8,
-          "projPoints": 17.7
+          "projPoints": 17.6
         },
         {
           "name": "Colston Loveland",
@@ -2088,7 +2088,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 1.4,
-          "projPoints": 4.8
+          "projPoints": 2.7
         },
         {
           "name": "Bryce Young",
@@ -2160,7 +2160,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.1,
           "last3AvgPoints": 9.3,
-          "projPoints": 11.3
+          "projPoints": 8.3
         },
         {
           "name": "Blake Corum",
@@ -2397,7 +2397,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 13.3,
-          "projPoints": 12.1
+          "projPoints": 12
         },
         {
           "name": "Keenan Allen",
@@ -2535,7 +2535,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3,
           "last3AvgPoints": 8.3,
-          "projPoints": 7.8
+          "projPoints": 7.7
         },
         {
           "name": "Eddy Pineiro",
@@ -4096,7 +4096,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.7,
           "last3AvgPoints": 17.5,
-          "projPoints": 14.7
+          "projPoints": 14.6
         },
         {
           "name": "Devin Singletary",
@@ -4118,7 +4118,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 27.3,
           "last3AvgPoints": 27.1,
-          "projPoints": 19.1
+          "projPoints": 18.9
         },
         {
           "name": "Isaiah Likely",
