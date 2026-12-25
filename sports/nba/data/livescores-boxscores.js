@@ -3780,9 +3780,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401909097",
-      line: "San Antonio Spurs @ New York Knicks (6:43 - 2nd)",
+      line: "San Antonio Spurs @ New York Knicks (2:54 - 2nd)",
       completed: false,
-      statusText: "6:43 - 2nd",
+      statusText: "2:54 - 2nd",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
