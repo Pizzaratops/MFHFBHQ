@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-24T21:15:40.860Z",
+ "updated": "2026-12-25T05:30:01.314Z",
  "players": {
   "Jared McCain": [
    {
@@ -367,9 +367,9 @@ const USM_ROLES = {
    },
    {
     "mate": "Terrence Shannon Jr.",
-    "kind": "back",
-    "status": null,
-    "ret": null,
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-27",
     "with": {
      "g": 17,
      "min": 28.1,
@@ -401,9 +401,9 @@ const USM_ROLES = {
    },
    {
     "mate": "Terrence Shannon Jr.",
-    "kind": "back",
-    "status": null,
-    "ret": null,
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-27",
     "with": {
      "g": 23,
      "min": 31.7,
@@ -541,9 +541,9 @@ const USM_ROLES = {
    },
    {
     "mate": "Terrence Shannon Jr.",
-    "kind": "back",
-    "status": null,
-    "ret": null,
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-27",
     "with": {
      "g": 21,
      "min": 18.9,

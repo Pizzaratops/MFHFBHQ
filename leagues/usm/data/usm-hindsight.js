@@ -1,56 +1,38 @@
 // US-Manager — „Perfekter Verlauf“ (Rückblick), erzeugt von leagues/usm/scripts/build-hindsight.js. Nicht von Hand bearbeiten.
 const USM_HINDSIGHT = {
- "updated": "2026-12-21T22:59:25.166Z",
- "through": "2026-12-20",
- "days": 59,
+ "updated": "2026-12-25T05:29:58.615Z",
+ "through": "2026-12-23",
+ "days": 62,
  "calibratedOn": "2026-12-21",
- "calibrated": 494,
+ "calibrated": 501,
  "rules": "Draft 63 Mio, 15 Spieler (min. 5 G / 5 F / 2 C), Startgehälter · Helpside Trade ab 01.11. · 3 Start-Trades ab 15.11. · 1 Gratis-Trade je Sonntag ab 22.11. · keine gekauften Trades · ein Trade je Tag, wirksam ab dem Spieltag",
- "variant": "Zufallsstart 13",
+ "variant": "Zufallsstart 23",
  "draft": [
   {
    "name": "Wembanyama, Victor",
    "team": "San Antonio Spurs",
    "pos": "C",
    "sal": 13.85,
-   "fp": 1376,
-   "gp": 29,
-   "fpg": 47.5
-  },
-  {
-   "name": "Sharpe, Day'Ron",
-   "team": "Brooklyn Nets",
-   "pos": "C",
-   "sal": 4.49,
-   "fp": 593,
-   "gp": 28,
-   "fpg": 21.2
+   "fp": 1409,
+   "gp": 30,
+   "fpg": 47
   },
   {
    "name": "Mara, Aday",
    "team": "Oklahoma City Thunder",
    "pos": "C",
    "sal": 2.55,
-   "fp": 445,
-   "gp": 23,
-   "fpg": 19.3
-  },
-  {
-   "name": "Beringer, Joan",
-   "team": "Minnesota Timberwolves",
-   "pos": "C",
-   "sal": 0.99,
-   "fp": 335,
+   "fp": 514,
    "gp": 25,
-   "fpg": 13.4
+   "fpg": 20.6
   },
   {
    "name": "Maluach, Khaman",
    "team": "Phoenix Suns",
    "pos": "C",
    "sal": 0.83,
-   "fp": 373,
-   "gp": 28,
+   "fp": 400,
+   "gp": 30,
    "fpg": 13.3
   },
   {
@@ -58,26 +40,26 @@ const USM_HINDSIGHT = {
    "team": "Dallas Mavericks",
    "pos": "F",
    "sal": 9.49,
-   "fp": 987,
-   "gp": 26,
-   "fpg": 38
+   "fp": 1081,
+   "gp": 28,
+   "fpg": 38.6
   },
   {
    "name": "McDaniels, Jaden",
    "team": "Minnesota Timberwolves",
    "pos": "F",
    "sal": 5.88,
-   "fp": 696,
-   "gp": 28,
-   "fpg": 24.9
+   "fp": 721,
+   "gp": 30,
+   "fpg": 24
   },
   {
    "name": "Coward, Cedric",
    "team": "Memphis Grizzlies",
    "pos": "F",
    "sal": 5.53,
-   "fp": 706,
-   "gp": 29,
+   "fp": 755,
+   "gp": 31,
    "fpg": 24.3
   },
   {
@@ -85,66 +67,84 @@ const USM_HINDSIGHT = {
    "team": "Golden State Warriors",
    "pos": "F",
    "sal": 2.6,
-   "fp": 660,
-   "gp": 28,
-   "fpg": 23.6
+   "fp": 705,
+   "gp": 30,
+   "fpg": 23.5
   },
   {
    "name": "Battle, Jamison",
    "team": "Toronto Raptors",
    "pos": "F",
    "sal": 0.66,
-   "fp": 281,
-   "gp": 26,
-   "fpg": 10.8
+   "fp": 293,
+   "gp": 27,
+   "fpg": 10.9
+  },
+  {
+   "name": "Thompson, Ausar",
+   "team": "Detroit Pistons",
+   "pos": "G",
+   "sal": 5.71,
+   "fp": 740,
+   "gp": 29,
+   "fpg": 25.5
   },
   {
    "name": "Mitchell, Davion",
    "team": "Miami Heat",
    "pos": "G",
    "sal": 5.13,
-   "fp": 670,
-   "gp": 27,
-   "fpg": 24.8
-  },
-  {
-   "name": "Jenkins, Daniss",
-   "team": "Detroit Pistons",
-   "pos": "G",
-   "sal": 3.86,
-   "fp": 524,
-   "gp": 28,
-   "fpg": 18.7
+   "fp": 708,
+   "gp": 29,
+   "fpg": 24.4
   },
   {
    "name": "Acuff Jr., Darius",
    "team": "Sacramento Kings",
    "pos": "G",
    "sal": 3.2,
-   "fp": 717,
-   "gp": 27,
-   "fpg": 26.5
+   "fp": 765,
+   "gp": 29,
+   "fpg": 26.4
   },
   {
    "name": "Burries, Brayden",
    "team": "Milwaukee Bucks",
    "pos": "G",
    "sal": 2.7,
-   "fp": 528,
-   "gp": 30,
+   "fp": 563,
+   "gp": 32,
    "fpg": 17.6
+  },
+  {
+   "name": "McCain, Jared",
+   "team": "Oklahoma City Thunder",
+   "pos": "G",
+   "sal": 2.13,
+   "fp": 469,
+   "gp": 30,
+   "fpg": 15.6
+  },
+  {
+   "name": "Hield, Buddy",
+   "team": "Chicago Bulls",
+   "pos": "G",
+   "sal": 2.03,
+   "fp": 394,
+   "gp": 28,
+   "fpg": 14.1
   },
   {
    "name": "Shannon Jr., Terrence",
    "team": "Minnesota Timberwolves",
    "pos": "G",
    "sal": 0.71,
-   "fp": 334,
-   "gp": 22,
-   "fpg": 15.2
+   "fp": 346,
+   "gp": 23,
+   "fpg": 15
   }
  ],
- "draftCost": 62.47,
+ "draftCost": 63,
  "trades": [
   {
    "date": "2026-11-15",
@@ -153,426 +153,438 @@ const USM_HINDSIGHT = {
    "in": "Castle, Stephon",
    "inSal": 6.67,
    "type": "Start-Trade",
-   "gain": 172
+   "gain": 175
   },
   {
    "date": "2026-11-16",
-   "out": "Battle, Jamison",
-   "outSal": 2.19,
+   "out": "Maluach, Khaman",
+   "outSal": 3.74,
    "in": "Spencer, Cam",
    "inSal": 5.13,
    "type": "Start-Trade",
-   "gain": 253
+   "gain": 238
   },
   {
    "date": "2026-11-17",
-   "out": "Maluach, Khaman",
-   "outSal": 3.74,
+   "out": "Shannon Jr., Terrence",
+   "outSal": 3.35,
    "in": "Ware, Kel'el",
    "inSal": 3.28,
    "type": "Start-Trade",
-   "gain": 163
+   "gain": 247
   },
   {
    "date": "2026-11-18",
-   "out": "Beringer, Joan",
-   "outSal": 3.24,
+   "out": "Battle, Jamison",
+   "outSal": 2.19,
    "in": "Bridges, Mikal",
    "inSal": 2.73,
    "type": "Helpside Trade",
-   "gain": 131
+   "gain": 160
   },
   {
    "date": "2026-11-22",
    "out": "Mara, Aday",
    "outSal": 5.27,
-   "in": "Vassell, Devin",
-   "inSal": 5.36,
+   "in": "White, Coby",
+   "inSal": 2.95,
    "type": "Gratis-Trade",
-   "gain": 125
+   "gain": 62
   },
   {
    "date": "2026-11-29",
    "out": "McDaniels, Jaden",
    "outSal": 8.83,
-   "in": "Reaves, Austin",
-   "inSal": 8.05,
+   "in": "Tatum, Jayson",
+   "inSal": 11.72,
    "type": "Gratis-Trade",
-   "gain": 117
+   "gain": 170
   },
   {
    "date": "2026-12-06",
-   "out": "Shannon Jr., Terrence",
-   "outSal": 4.42,
+   "out": "Hield, Buddy",
+   "outSal": 3.76,
    "in": "Suggs, Jalen",
    "inSal": 3.78,
    "type": "Gratis-Trade",
-   "gain": 141
+   "gain": 99
   },
   {
    "date": "2026-12-13",
    "out": "Lendeborg, Yaxel",
    "outSal": 8.04,
-   "in": "Booker, Devin",
-   "inSal": 8.52,
+   "in": "Harden, James",
+   "inSal": 7.86,
    "type": "Gratis-Trade",
-   "gain": 78
+   "gain": 69
   },
   {
    "date": "2026-12-20",
-   "out": "Flagg, Cooper",
-   "outSal": 13.8,
-   "in": "Antetokounmpo, Giannis",
-   "inSal": 14.48,
+   "out": "White, Coby",
+   "outSal": 6.17,
+   "in": "Murray-Boyles, Collin",
+   "inSal": 4.51,
    "type": "Gratis-Trade",
-   "gain": 58
+   "gain": 84
   }
  ],
  "final": [
   {
-   "name": "Sharpe, Day'Ron",
-   "team": "Brooklyn Nets",
+   "name": "Ware, Kel'el",
+   "team": "Milwaukee Bucks",
    "pos": "C",
-   "fp": 593
+   "fp": 621
   },
   {
    "name": "Wembanyama, Victor",
    "team": "San Antonio Spurs",
    "pos": "C",
-   "fp": 1376
-  },
-  {
-   "name": "Ware, Kel'el",
-   "team": "Milwaukee Bucks",
-   "pos": "C",
-   "fp": 556
-  },
-  {
-   "name": "Spencer, Cam",
-   "team": "Memphis Grizzlies",
-   "pos": "F",
-   "fp": 645
-  },
-  {
-   "name": "Antetokounmpo, Giannis",
-   "team": "Miami Heat",
-   "pos": "F",
-   "fp": 1049
+   "fp": 1409
   },
   {
    "name": "Coward, Cedric",
    "team": "Memphis Grizzlies",
    "pos": "F",
-   "fp": 706
+   "fp": 755
   },
   {
-   "name": "Vassell, Devin",
-   "team": "San Antonio Spurs",
+   "name": "Flagg, Cooper",
+   "team": "Dallas Mavericks",
    "pos": "F",
-   "fp": 562
+   "fp": 1081
   },
   {
    "name": "Bridges, Mikal",
    "team": "New York Knicks",
    "pos": "F",
-   "fp": 444
+   "fp": 503
   },
   {
-   "name": "Suggs, Jalen",
-   "team": "Orlando Magic",
-   "pos": "G",
-   "fp": 333
+   "name": "Tatum, Jayson",
+   "team": "Boston Celtics",
+   "pos": "F",
+   "fp": 939
+  },
+  {
+   "name": "Spencer, Cam",
+   "team": "Memphis Grizzlies",
+   "pos": "F",
+   "fp": 700
+  },
+  {
+   "name": "Murray-Boyles, Collin",
+   "team": "Toronto Raptors",
+   "pos": "F",
+   "fp": 448
   },
   {
    "name": "Acuff Jr., Darius",
    "team": "Sacramento Kings",
    "pos": "G",
-   "fp": 717
+   "fp": 765
+  },
+  {
+   "name": "Thompson, Ausar",
+   "team": "Detroit Pistons",
+   "pos": "G",
+   "fp": 740
   },
   {
    "name": "Burries, Brayden",
    "team": "Milwaukee Bucks",
    "pos": "G",
-   "fp": 528
+   "fp": 563
   },
   {
-   "name": "Jenkins, Daniss",
-   "team": "Detroit Pistons",
+   "name": "Harden, James",
+   "team": "Cleveland Cavaliers",
    "pos": "G",
-   "fp": 524
+   "fp": 736
+  },
+  {
+   "name": "McCain, Jared",
+   "team": "Oklahoma City Thunder",
+   "pos": "G",
+   "fp": 469
   },
   {
    "name": "Castle, Stephon",
    "team": "San Antonio Spurs",
    "pos": "G",
-   "fp": 770
+   "fp": 812
   },
   {
-   "name": "Booker, Devin",
-   "team": "Phoenix Suns",
+   "name": "Suggs, Jalen",
+   "team": "Orlando Magic",
    "pos": "G",
-   "fp": 768
-  },
-  {
-   "name": "Reaves, Austin",
-   "team": "Los Angeles Lakers",
-   "pos": "G",
-   "fp": 616
+   "fp": 399
   }
  ],
- "fp": 10463,
- "fpNoTrades": 9224,
- "cash": 1.19,
+ "fp": 11167,
+ "fpNoTrades": 9864,
+ "cash": 1.85,
  "compare": {
   "me": {
    "team": "Kenora Hoops",
-   "pts": 8068.5,
-   "rank": 102,
-   "date": "2026-12-21",
-   "gameday": "2026-12-20"
+   "pts": 8726.5,
+   "rank": 92,
+   "date": "2026-12-24",
+   "gameday": "2026-12-23"
   },
   "top": {
-   "team": "SuperTrooper",
-   "pts": 8913.5,
-   "gameday": "2026-12-20"
+   "team": "MortyJerks",
+   "pts": 9540,
+   "gameday": "2026-12-23"
   }
  },
  "curve": [
   [
    "2026-10-20",
-   42
+   79
   ],
   [
    "2026-10-21",
-   220
+   230
   ],
   [
    "2026-10-22",
-   226
+   234
   ],
   [
    "2026-10-23",
-   444
+   445
   ],
   [
    "2026-10-24",
-   585
+   589
   ],
   [
    "2026-10-25",
-   731
+   684
   ],
   [
    "2026-10-26",
-   967
+   921
   ],
   [
    "2026-10-27",
-   1055
+   1003
   ],
   [
    "2026-10-28",
-   1297
+   1239
   ],
   [
    "2026-10-29",
-   1366
+   1308
   ],
   [
    "2026-10-30",
-   1523
+   1469
   ],
   [
    "2026-10-31",
-   1714
+   1651
   ],
   [
    "2026-11-01",
-   1803
+   1713
   ],
   [
    "2026-11-02",
-   2013
+   1936
   ],
   [
    "2026-11-04",
-   2329
+   2258
   ],
   [
    "2026-11-05",
-   2399
+   2328
   ],
   [
    "2026-11-06",
-   2608
+   2561
   ],
   [
    "2026-11-07",
-   2751
+   2697
   ],
   [
    "2026-11-08",
-   2973
+   2871
   ],
   [
    "2026-11-09",
-   3216
+   3086
   ],
   [
    "2026-11-10",
-   3325
+   3217
   ],
   [
    "2026-11-11",
-   3495
+   3369
   ],
   [
    "2026-11-12",
-   3619
+   3489
   ],
   [
    "2026-11-13",
-   3766
+   3671
   ],
   [
    "2026-11-14",
-   3948
+   3850
   ],
   [
    "2026-11-15",
-   4114
+   4027
   ],
   [
    "2026-11-16",
-   4295
+   4183
   ],
   [
    "2026-11-17",
-   4441
+   4308
   ],
   [
    "2026-11-18",
-   4700
+   4587
   ],
   [
    "2026-11-19",
-   4922
+   4791
   ],
   [
    "2026-11-20",
-   5027
+   4899
   ],
   [
    "2026-11-21",
-   5334
+   5191
   ],
   [
    "2026-11-22",
-   5392
+   5327
   ],
   [
    "2026-11-23",
-   5646
+   5573
   ],
   [
    "2026-11-24",
-   5707
+   5644
   ],
   [
    "2026-11-25",
-   6040
+   5954
   ],
   [
    "2026-11-27",
-   6384
+   6258
   ],
   [
    "2026-11-28",
-   6493
+   6420
   ],
   [
    "2026-11-29",
-   6776
+   6679
   ],
   [
    "2026-11-30",
-   7023
+   6941
   ],
   [
    "2026-12-01",
-   7140
+   7047
   ],
   [
    "2026-12-02",
-   7485
+   7371
   ],
   [
    "2026-12-03",
-   7485
+   7393
   ],
   [
    "2026-12-04",
-   7609
+   7506
   ],
   [
    "2026-12-05",
-   7679
+   7626
   ],
   [
    "2026-12-06",
-   7811
+   7749
   ],
   [
    "2026-12-07",
-   7840
+   7770
   ],
   [
    "2026-12-08",
-   7987
+   7926
   ],
   [
    "2026-12-10",
-   8243
+   8189
   ],
   [
    "2026-12-11",
-   8317
+   8277
   ],
   [
    "2026-12-12",
-   8528
+   8509
   ],
   [
    "2026-12-13",
-   8726
+   8716
   ],
   [
    "2026-12-14",
-   9052
+   8989
   ],
   [
    "2026-12-15",
-   9150
+   9105
   ],
   [
    "2026-12-16",
-   9576
+   9514
   ],
   [
    "2026-12-17",
-   9606
+   9544
   ],
   [
    "2026-12-18",
-   9998
+   9934
   ],
   [
    "2026-12-19",
-   10108
+   10049
   ],
   [
    "2026-12-20",
-   10463
+   10387
+  ],
+  [
+   "2026-12-21",
+   10586
+  ],
+  [
+   "2026-12-22",
+   10720
+  ],
+  [
+   "2026-12-23",
+   11167
   ]
  ]
 };
