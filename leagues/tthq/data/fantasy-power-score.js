@@ -11,8 +11,8 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-25T19:43:27.523Z",
-  "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 33 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
+  "generatedAt": "2026-12-25T20:01:45.756Z",
+  "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 34 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
       "key": "pts",
@@ -128,18 +128,18 @@ const FANTASY_POWER_SCORE = {
       "name": "Neukoelln Hustlers",
       "owner": "Timo Xtremo",
       "values": {
-        "pts": 347.5,
+        "pts": 347.4,
         "reb": 116,
         "ast": 79.1,
         "stl": 25.23,
-        "blk": 11.77,
+        "blk": 11.78,
         "tpm": 46.5,
         "to": 38.5,
         "fgPct": 45.1,
         "ftPct": 78.3
       },
       "rank": {
-        "pts": 4,
+        "pts": 3,
         "reb": 7,
         "ast": 5,
         "stl": 2,
@@ -159,15 +159,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Leaveland Cavaliers",
       "owner": "Sven",
       "values": {
-        "pts": 379.3,
-        "reb": 125.1,
+        "pts": 379.6,
+        "reb": 125.2,
         "ast": 85.2,
-        "stl": 24.61,
+        "stl": 24.6,
         "blk": 12.22,
-        "tpm": 48.5,
+        "tpm": 48.6,
         "to": 45.4,
-        "fgPct": 45.6,
-        "ftPct": 81.1
+        "fgPct": 45.7,
+        "ftPct": 81
       },
       "rank": {
         "pts": 2,
@@ -221,15 +221,15 @@ const FANTASY_POWER_SCORE = {
       "name": "3-POINT MAFIA",
       "owner": "Patrick & Bennet",
       "values": {
-        "pts": 281.2,
-        "reb": 114,
+        "pts": 281.8,
+        "reb": 114.2,
         "ast": 59,
-        "stl": 19.82,
-        "blk": 14.35,
+        "stl": 19.93,
+        "blk": 14.33,
         "tpm": 36.1,
         "to": 35.5,
-        "fgPct": 46.8,
-        "ftPct": 76.6
+        "fgPct": 46.7,
+        "ftPct": 76.7
       },
       "rank": {
         "pts": 11,
@@ -254,18 +254,18 @@ const FANTASY_POWER_SCORE = {
       "name": "Always Money In The BananaStand",
       "owner": "KraftPaket Knödel",
       "values": {
-        "pts": 347.6,
-        "reb": 149.6,
+        "pts": 346.8,
+        "reb": 149.9,
         "ast": 84.2,
-        "stl": 23.98,
-        "blk": 18.82,
-        "tpm": 34.9,
+        "stl": 24.02,
+        "blk": 18.89,
+        "tpm": 34.8,
         "to": 44.5,
-        "fgPct": 47.5,
+        "fgPct": 47.4,
         "ftPct": 75
       },
       "rank": {
-        "pts": 3,
+        "pts": 4,
         "reb": 2,
         "ast": 4,
         "stl": 5,
@@ -287,14 +287,14 @@ const FANTASY_POWER_SCORE = {
       "name": "Kawhi So Serious",
       "owner": "Harald Peterson",
       "values": {
-        "pts": 315.4,
-        "reb": 146.9,
-        "ast": 77,
-        "stl": 22.85,
+        "pts": 314.9,
+        "reb": 146.8,
+        "ast": 77.1,
+        "stl": 22.83,
         "blk": 16.22,
-        "tpm": 33.5,
+        "tpm": 33.4,
         "to": 41.9,
-        "fgPct": 47.7,
+        "fgPct": 47.6,
         "ftPct": 76.4
       },
       "rank": {
@@ -318,15 +318,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Cooking Show",
       "owner": "Stefan Estepham",
       "values": {
-        "pts": 305.5,
-        "reb": 109.9,
+        "pts": 305.6,
+        "reb": 110,
         "ast": 65.5,
-        "stl": 22.64,
-        "blk": 11.48,
+        "stl": 22.66,
+        "blk": 11.46,
         "tpm": 32.3,
-        "to": 36.3,
+        "to": 36.2,
         "fgPct": 47.4,
-        "ftPct": 77.7
+        "ftPct": 77.6
       },
       "rank": {
         "pts": 10,
@@ -349,12 +349,12 @@ const FANTASY_POWER_SCORE = {
       "name": "S-Town Grizzlies",
       "owner": "Jan Schattschneider",
       "values": {
-        "pts": 307.6,
+        "pts": 307.2,
         "reb": 116.8,
-        "ast": 69.3,
-        "stl": 22.24,
-        "blk": 15.1,
-        "tpm": 34.6,
+        "ast": 69.2,
+        "stl": 22.19,
+        "blk": 15.09,
+        "tpm": 34.5,
         "to": 38.3,
         "fgPct": 46.7,
         "ftPct": 78.5
