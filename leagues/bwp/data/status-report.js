@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T22:03:36.833Z",
+  "generatedAt": "2026-12-25T23:49:26.784Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -56,7 +56,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "ARI",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 0,
@@ -1405,7 +1405,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.8,
           "last3AvgPoints": 7.9,
-          "projPoints": 11.7
+          "projPoints": 11.6
         },
         {
           "name": "Woody Marks",
@@ -1460,7 +1460,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 6.8
+          "projPoints": 6.7
         },
         {
           "name": "Carnell Tate",
@@ -1873,7 +1873,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14,
           "last3AvgPoints": 14.4,
-          "projPoints": 7.3
+          "projPoints": 7.2
         },
         {
           "name": "Cade Otton",
@@ -2110,7 +2110,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 30.5,
           "last3AvgPoints": 26.3,
-          "projPoints": 17
+          "projPoints": 16.9
         },
         {
           "name": "Tucker Kraft",
@@ -2204,7 +2204,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.3,
           "last3AvgPoints": 5.9,
-          "projPoints": 9.7
+          "projPoints": 9.6
         },
         {
           "name": "Omarion Hampton",
@@ -2485,7 +2485,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 22.4,
           "last3AvgPoints": 21,
-          "projPoints": 18.6
+          "projPoints": 18.7
         },
         {
           "name": "Rachaad White",
@@ -2671,7 +2671,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.8,
           "last3AvgPoints": 7.9,
-          "projPoints": 11.7
+          "projPoints": 11.6
         },
         {
           "name": "Pat Bryant",
@@ -3459,9 +3459,9 @@ const STATUS_REPORT_DATA = {
           "name": "Bijan Robinson",
           "pos": "RB",
           "nfl": "ATL",
-          "isStarter": true,
+          "isStarter": false,
           "status": "O",
-          "flag": true,
+          "flag": false,
           "lastGamePoints": 11.5,
           "last3AvgPoints": 13.7,
           "projPoints": 0
@@ -3492,7 +3492,7 @@ const STATUS_REPORT_DATA = {
           "name": "Harrison Wallace III",
           "pos": "WR",
           "nfl": "ARI",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 19.4,
@@ -3500,7 +3500,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 1,
+      "flaggedCount": 0,
       "po": {
         "week": 16,
         "state": "raus"
@@ -3782,7 +3782,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 6.8
+          "projPoints": 6.7
         },
         {
           "name": "Jalon Daniels",
@@ -3925,7 +3925,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 17,
           "last3AvgPoints": 16.9,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Jahan Dotson",
