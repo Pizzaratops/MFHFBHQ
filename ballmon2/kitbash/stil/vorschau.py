@@ -6,7 +6,12 @@ from stift import *
 from schliff import lesen, malen, farben_ordnen
 def laden():
     for f in sorted(pathlib.Path(__file__).parent.glob('f[0-9]*.py')): importlib.import_module(f.stem)
-def fertig(name, art, n=16): return malen(farben_ordnen(lesen(ansicht(name, art)), n, nah=8))
+def fertig(name, art, n=16):
+    a = ansicht(name, art); z = malen(farben_ordnen(lesen(a), n, nah=8)); p, q = a.load(), z.load()
+    for y in range(a.height):
+        for x in range(a.width):
+            if p[x, y][3] == 254: q[x, y] = q[x, y][:3] + (254,)
+    return z
 if __name__ == '__main__':
     laden(); N = sys.argv[2:]; nur = '-v' in N; N = [n for n in N if n != '-v']; z = 5; sp = 6 if nur else 1; t = time.time()
     if nur:

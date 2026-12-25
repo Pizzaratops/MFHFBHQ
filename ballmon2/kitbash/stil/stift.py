@@ -179,7 +179,7 @@ class Blatt:
                     X, Y = q[1] + i, q[2] + j
                     if ch in '. ' or not dr(X, Y): continue
                     if ch == '_': B[Y, X] = 0; continue
-                    fa = q[4].get(ch) or dict(K=SCHWARZ, W=(248, 248, 248)).get(ch); B[Y, X, :3] = H(fa) if isinstance(fa, str) else fa; B[Y, X, 3] = 255
+                    fa = q[4].get(ch) or dict(K=SCHWARZ, W=(248, 248, 248)).get(ch); B[Y, X, :3] = H(fa) if isinstance(fa, str) else fa; B[Y, X, 3] = 254 if ch == 'I' else 255   # 254 merkt sich die Iris, sie glüht bei Burnout-Formen
         return Image.fromarray(B, 'RGBA')
 FL1 = F('#7a1410', '#d03018', '#f05820', '#f87828', '#ffb040'); FL2 = F('#c05010', '#f08820', '#f8b830', '#fce060', '#fffcc0')
 MAUL = F('#300812', '#581020', '#8c1c2c', '#b03040', '#d86070'); ZUNGE = F('#601028', '#a02840', '#e05060', '#f88888', '#ffc0c0'); GELBS = F('#6a3008', '#c86810', '#f0a020', '#f8d450', '#fff8c0')
