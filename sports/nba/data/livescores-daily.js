@@ -9342,7 +9342,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-25": {
-      games: ["San Antonio Spurs 93 @ New York Knicks 91 (Final)","Miami Heat 85 @ Boston Celtics 131 (Final)","Philadelphia 76ers @ Los Angeles Lakers (Halftime)","Oklahoma City Thunder @ Minnesota Timberwolves (12/25 - 8:00 PM EST)","Denver Nuggets @ Golden State Warriors (12/25 - 10:30 PM EST)"],
+      games: ["San Antonio Spurs 93 @ New York Knicks 91 (Final)","Miami Heat 85 @ Boston Celtics 131 (Final)","Philadelphia 76ers @ Los Angeles Lakers (6:37 - 3rd)","Oklahoma City Thunder @ Minnesota Timberwolves (12/25 - 8:00 PM EST)","Denver Nuggets @ Golden State Warriors (12/25 - 10:30 PM EST)"],
       leagueAvg: { fg: 41, ft: 75.3 },
       players: [
         { rank: 1, name: "Jayson Tatum", team: "BOS", min: 30, pts: 30, reb: 4, ast: 9, stl: 4, blk: 2, to: 3, tpm: 5, fgPct: 54.5, ftPct: 50, composite: 15.02, zScores: { pts: 2.47, reb: 0.061, ast: 3.174, stl: 3.708, blk: 2.165, tpm: 3.557, fgImpact: 1.961, ftImpact: -0.822, to: -1.262 } },
