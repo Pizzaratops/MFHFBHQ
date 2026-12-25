@@ -9342,7 +9342,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-25": {
-      games: ["San Antonio Spurs 93 @ New York Knicks 91 (Final)","Miami Heat @ Boston Celtics (3:02 - 3rd)","Philadelphia 76ers @ Los Angeles Lakers (12/25 - 5:00 PM EST)","Oklahoma City Thunder @ Minnesota Timberwolves (12/25 - 8:00 PM EST)","Denver Nuggets @ Golden State Warriors (12/25 - 10:30 PM EST)"],
+      games: ["San Antonio Spurs 93 @ New York Knicks 91 (Final)","Miami Heat @ Boston Celtics (3:48 - 4th)","Philadelphia 76ers @ Los Angeles Lakers (12/25 - 5:00 PM EST)","Oklahoma City Thunder @ Minnesota Timberwolves (12/25 - 8:00 PM EST)","Denver Nuggets @ Golden State Warriors (12/25 - 10:30 PM EST)"],
       leagueAvg: { fg: 38.1, ft: 78 },
       players: [
         { rank: 1, name: "Victor Wembanyama", team: "SA", min: 35, pts: 41, reb: 13, ast: 0, stl: 2, blk: 2, to: 4, tpm: 2, fgPct: 41.7, ftPct: 86.4, composite: 10.62, zScores: { pts: 3.012, reb: 2.27, ast: -0.818, stl: 1.324, blk: 2.03, tpm: 1.142, fgImpact: 0.576, ftImpact: 2.692, to: -1.611 } },
