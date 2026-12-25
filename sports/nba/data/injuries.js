@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-25T22:09:57.942Z",
+  "updated": "2026-12-25T22:46:48.458Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -22,7 +22,7 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","OUT","2026-12-29","Calf",0,"2026-12-15"],
-    "Coby White": ["CHA","Day-To-Day","GTD","2026-12-26","Groin",0,"2026-12-24"],
+    "Coby White": ["CHA","Day-To-Day","OUT","2026-12-27","Groin",0,"2026-12-24"],
     "Collin Gillespie": ["PHX","Out","GTD","2026-12-26","Ankle",0,"2026-12-24"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-26","Ankle",0,"2026-12-24"],
@@ -37,11 +37,10 @@ const NBA_INJURIES = {
     "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-23"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
-    "Grayson Allen": ["CHA","Day-To-Day","GTD","2026-12-26","Knee",0,"2026-12-24"],
+    "Grayson Allen": ["CHA","Day-To-Day","GTD","2026-12-26","Knee",0,"2026-12-25"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Day-To-Day","GTD","2026-12-26","Illness",0,"2026-12-25"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
-    "Ja Morant": ["POR","Day-To-Day","GTD","2026-12-26","Nose",0,"2026-12-25"],
     "Jabari Smith Jr.": ["HOU","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
     "Jakob Poeltl": ["TOR","Out","GTD","2026-12-26","Oblique",0,"2026-12-25"],
@@ -85,7 +84,7 @@ const NBA_INJURIES = {
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-27","Calf",0,"2026-12-18"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-16"],
-    "Moussa Diabate": ["CHA","Day-To-Day","GTD","2026-12-26","Concussion",0,"2026-12-25"],
+    "Moussa Diabate": ["CHA","Out","OUT","2026-12-27","Concussion",0,"2026-12-25"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Naji Marshall": ["DAL","Day-To-Day","GTD","2026-12-26","Shoulder",0,"2026-12-25"],
