@@ -9,7 +9,7 @@
 // ============================================================
 const NBA_POWER_RANKINGS = {
   "season": 2027,
-  "generatedAt": "2026-12-26T00:28:22.200Z",
+  "generatedAt": "2026-12-26T08:01:12.531Z",
   "weeks": [
     {
       "matchupPeriodId": 1,
@@ -4937,7 +4937,7 @@ const NBA_POWER_RANKINGS = {
     {
       "matchupPeriodId": 10,
       "label": "Woche 10",
-      "throughDate": "2026-12-24",
+      "throughDate": "2026-12-25",
       "teams": [
         {
           "abbr": "ATL",
