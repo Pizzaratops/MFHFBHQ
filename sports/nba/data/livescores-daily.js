@@ -9342,7 +9342,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-25": {
-      games: ["San Antonio Spurs 93 @ New York Knicks 91 (Final)","Miami Heat 85 @ Boston Celtics 131 (Final)","Philadelphia 76ers 126 @ Los Angeles Lakers 104 (Final)","Oklahoma City Thunder 114 @ Minnesota Timberwolves 107 (Final)","Denver Nuggets @ Golden State Warriors (Halftime)"],
+      games: ["San Antonio Spurs 93 @ New York Knicks 91 (Final)","Miami Heat 85 @ Boston Celtics 131 (Final)","Philadelphia 76ers 126 @ Los Angeles Lakers 104 (Final)","Oklahoma City Thunder 114 @ Minnesota Timberwolves 107 (Final)","Denver Nuggets @ Golden State Warriors (2:21 - 4th)"],
       leagueAvg: { fg: 43.5, ft: 76.9 },
       players: [
         { rank: 1, name: "Shai Gilgeous-Alexander", team: "OKC", min: 38, pts: 38, reb: 4, ast: 7, stl: 3, blk: 3, to: 5, tpm: 2, fgPct: 65.2, ftPct: 100, composite: 15.22, zScores: { pts: 3.209, reb: 0.033, ast: 2.332, stl: 2.543, blk: 3.08, tpm: 0.775, fgImpact: 3.422, ftImpact: 2.367, to: -2.538 } },

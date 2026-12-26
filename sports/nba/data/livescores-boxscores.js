@@ -3898,9 +3898,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909101",
-      line: "Denver Nuggets @ Golden State Warriors (Halftime)",
+      line: "Denver Nuggets @ Golden State Warriors (2:21 - 4th)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "2:21 - 4th",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
