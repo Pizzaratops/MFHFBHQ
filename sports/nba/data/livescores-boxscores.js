@@ -3902,9 +3902,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909100",
-      line: "Oklahoma City Thunder @ Minnesota Timberwolves (12/25 - 8:00 PM EST)",
+      line: "Oklahoma City Thunder @ Minnesota Timberwolves (5:13 - 2nd)",
       completed: false,
-      statusText: "12/25 - 8:00 PM EST",
+      statusText: "5:13 - 2nd",
       away: {
         abbr: "OKC", name: "Oklahoma City Thunder", score: null,
         players: [
