@@ -1,0 +1,572 @@
+{
+ "checked": "2026-12-26T19:24:31.655Z",
+ "season": 2026,
+ "week": 16,
+ "inSeason": true,
+ "clock": "2026-12-26T19:00:37Z",
+ "site": "2026-12-26T19:06:04Z",
+ "jobs": {
+  "bwp-live": {
+   "name": "Foodball Live",
+   "every": "alle 2 Stunden",
+   "plan": [
+    {
+     "even": 1
+    },
+    {
+     "ud": [
+      0,
+      5,
+      6
+     ],
+     "uh": [
+      17
+     ]
+    }
+   ],
+   "ok": "2026-12-26T18:42:22Z",
+   "state": "ok"
+  },
+  "bwp-sync": {
+   "name": "Foodball Sync",
+   "every": "9 und 21 Uhr",
+   "plan": [
+    {
+     "bh": [
+      9,
+      21
+     ]
+    }
+   ],
+   "ok": "2026-12-26T14:41:51Z",
+   "state": "ok"
+  },
+  "dope-sync": {
+   "name": "DOPE Sync",
+   "every": "alle 2 Stunden",
+   "plan": [
+    {
+     "even": 1
+    },
+    {
+     "ud": [
+      0,
+      5,
+      6
+     ],
+     "uh": [
+      17
+     ]
+    }
+   ],
+   "ok": "2026-12-26T18:48:51Z",
+   "state": "ok"
+  },
+  "nfl-sync": {
+   "name": "NFL Sync",
+   "every": "9 und 21 Uhr",
+   "plan": [
+    {
+     "bh": [
+      9,
+      21
+     ]
+    },
+    {
+     "bd": [
+      2
+     ],
+     "bh": [
+      7
+     ]
+    }
+   ],
+   "ok": "2026-12-26T14:39:22Z",
+   "state": "ok"
+  },
+  "nfl-trade-values": {
+   "name": "Trade-Werte",
+   "every": "dienstags",
+   "plan": [
+    {
+     "bd": [
+      2
+     ],
+     "bh": [
+      8
+     ]
+    }
+   ],
+   "ok": "2026-12-22T19:46:13Z",
+   "state": "ok"
+  },
+  "nfl-college-scouting": {
+   "name": "College Scouting",
+   "every": "täglich 10 Uhr",
+   "plan": [
+    {
+     "bh": [
+      10
+     ]
+    }
+   ],
+   "ok": "2026-12-26T15:24:50Z",
+   "state": "ok"
+  },
+  "bwp-archive": {
+   "name": "Foodball Archiv",
+   "every": "mittwochs",
+   "plan": [
+    {
+     "bd": [
+      3
+     ],
+     "bh": [
+      11
+     ]
+    }
+   ],
+   "ok": "2026-12-23T17:25:45Z",
+   "state": "ok"
+  },
+  "dope-archive": {
+   "name": "DOPE Archiv",
+   "every": "mittwochs",
+   "plan": [
+    {
+     "bd": [
+      3
+     ],
+     "bh": [
+      11
+     ]
+    }
+   ],
+   "ok": "2026-12-23T17:34:52Z",
+   "state": "ok"
+  },
+  "aufstellung-mail": {
+   "name": "Aufstellungs-Mail",
+   "every": "dienstags 10 Uhr und donnerstags 18:30 Uhr",
+   "plan": [
+    {
+     "bd": [
+      2
+     ],
+     "bh": [
+      10
+     ]
+    },
+    {
+     "bd": [
+      4
+     ],
+     "bh": [
+      18
+     ],
+     "min": 30
+    }
+   ],
+   "ok": "2026-12-24T17:01:00Z",
+   "state": "ok"
+  },
+  "nba-sync": {
+   "name": "NBA Sync",
+   "every": "stündlich",
+   "plan": [
+    {}
+   ],
+   "ok": "2026-12-26T19:22:58Z",
+   "state": "ok"
+  },
+  "tthq-sync": {
+   "name": "Taco Tuesday Sync",
+   "every": "stündlich",
+   "plan": [
+    {}
+   ],
+   "ok": "2026-12-26T19:22:58Z",
+   "state": "ok"
+  },
+  "funkytown-sync": {
+   "name": "Funkytown Sync",
+   "every": "stündlich",
+   "plan": [
+    {}
+   ],
+   "ok": "2026-12-26T19:22:58Z",
+   "state": "ok"
+  },
+  "bbc-sync": {
+   "name": "Banana Boat Crew Sync",
+   "every": "stündlich",
+   "plan": [
+    {}
+   ],
+   "ok": "2026-12-26T19:22:58Z",
+   "state": "ok"
+  },
+  "usm-sync": {
+   "name": "US-Manager Sync",
+   "every": "täglich 12:35 Uhr und sonntags 22:20 Uhr",
+   "plan": [
+    {
+     "bh": [
+      12
+     ],
+     "min": 35
+    },
+    {
+     "bd": [
+      7
+     ],
+     "bh": [
+      22
+     ],
+     "min": 20
+    }
+   ],
+   "ok": "2026-12-26T17:58:58Z",
+   "state": "ok"
+  },
+  "tthq-hashtag": {
+   "name": "Hashtag-Rangliste",
+   "every": "montags",
+   "plan": [
+    {
+     "bd": [
+      1
+     ],
+     "bh": [
+      11
+     ]
+    }
+   ],
+   "ok": "2026-12-23T13:09:59Z",
+   "state": "ok"
+  },
+  "nba-rosters": {
+   "name": "NBA-Kader",
+   "every": "12 Uhr",
+   "plan": [
+    {
+     "bh": [
+      12
+     ]
+    }
+   ],
+   "ok": "2026-12-26T16:41:11Z",
+   "state": "ok"
+  },
+  "nba-openrapm": {
+   "name": "OpenRAPM",
+   "every": "14 und 20 Uhr",
+   "plan": [
+    {
+     "bh": [
+      14,
+      20
+     ]
+    }
+   ],
+   "ok": "2026-12-26T19:03:00Z",
+   "state": "ok"
+  },
+  "nba-prospect-board": {
+   "name": "NBA Prospect Board",
+   "every": "dienstags",
+   "plan": [
+    {
+     "bd": [
+      2
+     ],
+     "bh": [
+      10
+     ]
+    }
+   ],
+   "ok": "2026-12-24T10:48:27Z",
+   "state": "ok"
+  }
+ },
+ "data": {
+  "bwp-kader": {
+   "ok": true,
+   "text": "202 Spieler, 12 Teams"
+  },
+  "bwp-ergebnisse": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "bwp-statistik": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "bwp-maxpf": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "bwp-power": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "bwp-projektionen": {
+   "ok": true,
+   "text": "Woche 16, 799 Spieler"
+  },
+  "bwp-snapshot": {
+   "ok": true,
+   "text": "Woche 16"
+  },
+  "dope-kader": {
+   "ok": true,
+   "text": "327 Spieler, 14 Teams"
+  },
+  "dope-ergebnisse": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "dope-statistik": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "dope-maxpf": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "dope-power": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "dope-projektionen": {
+   "ok": true,
+   "text": "Woche 16, 809 Spieler"
+  },
+  "dope-snapshot": {
+   "ok": true,
+   "text": "Woche 16"
+  },
+  "bwp-saison": {
+   "ok": true,
+   "text": "Saison 2026"
+  },
+  "dope-saison": {
+   "ok": true,
+   "text": "Saison 2026"
+  },
+  "bwp-aufstellung": {
+   "ok": true,
+   "text": "Woche 16, alles komplett"
+  },
+  "dope-aufstellung": {
+   "ok": true,
+   "text": "Woche 16, alles komplett"
+  },
+  "bwp-report": {
+   "ok": true,
+   "text": "22 Ligen"
+  },
+  "nfl-power": {
+   "ok": true,
+   "text": "Woche 16"
+  },
+  "nfl-tabelle": {
+   "ok": true,
+   "text": "Woche 16"
+  },
+  "nfl-advantage": {
+   "ok": true,
+   "text": "Woche 16"
+  },
+  "nfl-opportunity": {
+   "ok": true,
+   "text": "Woche 16"
+  },
+  "nfl-airyards": {
+   "ok": true,
+   "text": "Woche 16"
+  },
+  "nfl-dna": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "nfl-style": {
+   "ok": true,
+   "text": "Woche 15"
+  },
+  "nfl-namen": {
+   "ok": true,
+   "text": "alle zugeordnet"
+  },
+  "nfl-werte": {
+   "ok": true,
+   "text": "454 Spieler, 7 Quellen"
+  },
+  "nfl-konsens": {
+   "ok": true,
+   "text": "Draft-Board vom 22.12.2026"
+  },
+  "nfl-college": {
+   "ok": false,
+   "text": "Zahlen vom Di., 22.12., 16:28 Uhr, weiter am 1. Januar",
+   "at": "2026-12-22T15:28:40.459Z",
+   "next": "2027-01-01T00:00:00.000Z"
+  },
+  "nfl-modelle": {
+   "ok": true,
+   "text": "aktuell"
+  },
+  "nba-kader": {
+   "ok": true,
+   "text": "529 Spieler, Stand 26.12."
+  },
+  "nba-namen": {
+   "ok": true,
+   "text": "alle zugeordnet"
+  },
+  "nba-boxscores": {
+   "ok": true,
+   "text": "Spiele bis 25.12."
+  },
+  "nba-saison": {
+   "ok": true,
+   "text": "Stand 25.12."
+  },
+  "nba-live": {
+   "ok": true,
+   "text": "523 Spieler"
+  },
+  "nba-projektionen": {
+   "ok": true,
+   "text": "Stand 20.12.",
+   "at": "2026-12-20T19:40:00Z"
+  },
+  "nba-pbp": {
+   "ok": true,
+   "text": "Spiele bis 23.12.",
+   "at": "2026-12-24T17:36:42.000Z"
+  },
+  "nba-teams": {
+   "ok": true,
+   "text": "Woche 10, bis 25.12.",
+   "at": "2026-12-26T15:11:19.849Z"
+  },
+  "nba-verletzte": {
+   "ok": true,
+   "text": "108 Spieler, Stand 26.12."
+  },
+  "nba-board": {
+   "ok": true,
+   "text": "Board vom 24.12."
+  },
+  "nba-college": {
+   "ok": true,
+   "text": "Statistiken vom 26.12.",
+   "at": "2026-12-26T16:02:49.027Z"
+  },
+  "tthq-kader": {
+   "ok": true,
+   "text": "335 Spieler, 12 Teams",
+   "at": "2026-12-26T19:23:50.265Z"
+  },
+  "tthq-ergebnisse": {
+   "ok": true,
+   "text": "Woche 10"
+  },
+  "tthq-waiver": {
+   "ok": true,
+   "text": "Stand 26.12."
+  },
+  "funkytown-kader": {
+   "ok": true,
+   "text": "155 Spieler, 10 Teams",
+   "at": "2026-12-26T19:23:54.111Z"
+  },
+  "funkytown-ergebnisse": {
+   "ok": true,
+   "text": "Woche 10"
+  },
+  "funkytown-waiver": {
+   "ok": true,
+   "text": "Stand 26.12."
+  },
+  "tthq-dynasty": {
+   "ok": true,
+   "text": "Start 26/27, gemischt am 29.10.",
+   "at": "2026-10-29T12:00:00.000Z",
+   "next": "2027-01-18T08:00:00.000Z"
+  },
+  "tthq-listen": {
+   "ok": true,
+   "text": "Hashtag 01.12., Matt 23.10., MFHFB 28.07."
+  },
+  "bbc-kader": {
+   "ok": true,
+   "text": "108 Spieler, 10 Teams",
+   "at": "2026-12-26T19:23:50.653Z"
+  },
+  "bbc-ergebnisse": {
+   "ok": true,
+   "text": "Woche 10"
+  },
+  "bbc-punkte": {
+   "ok": true,
+   "text": "523 Spieler, Spiele bis 25.12."
+  },
+  "tthq-saison": {
+   "ok": true,
+   "text": "Saison 2026/27"
+  },
+  "funkytown-saison": {
+   "ok": true,
+   "text": "Saison 2026/27"
+  },
+  "bbc-saison": {
+   "ok": true,
+   "text": "Saison 2026/27"
+  },
+  "nba-vorsaison": {
+   "ok": true,
+   "text": "Statistik 2025/26"
+  },
+  "usm-stand": {
+   "ok": true,
+   "text": "Spieltag 25.12.",
+   "at": "2026-12-26T17:59:52.636Z"
+  },
+  "usm-gehaelter": {
+   "ok": true,
+   "text": "Preise vom 21.12.",
+   "at": "2026-12-21T12:00:00.000Z"
+  },
+  "usm-spielplan": {
+   "ok": true,
+   "text": "Stand 26.12."
+  },
+  "usm-perfekt": {
+   "ok": true,
+   "text": "Spiele bis 25.12.",
+   "at": "2026-12-25T21:13:54.430Z"
+  },
+  "eintraege": {
+   "ok": true,
+   "text": "nichts offen"
+  }
+ },
+ "problems": [
+  {
+   "key": "nfl-college",
+   "level": "hinweis",
+   "leagues": [
+    "bwp",
+    "dope"
+   ],
+   "title": "College-Zahlen pausieren",
+   "text": "Die Abrufe bei der Quelle sind für diesen Monat aufgebraucht. Der erste Lauf am 1. Januar holt alles nach, zu tun ist nichts.",
+   "since": "2026-12-23T11:44:50.925Z",
+   "todo": "code"
+  }
+ ],
+ "restarts": {},
+ "started": []
+}
