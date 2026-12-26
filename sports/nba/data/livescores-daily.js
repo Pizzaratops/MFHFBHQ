@@ -9245,7 +9245,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-26": {
-      games: ["Portland Trail Blazers 113 @ Washington Wizards 123 (Final)","Charlotte Hornets @ Atlanta Hawks (Halftime)","Indiana Pacers @ Utah Jazz (12/26 - 5:00 PM EST)","New Orleans Pelicans @ Brooklyn Nets (12/26 - 6:00 PM EST)","Toronto Raptors @ Orlando Magic (12/26 - 7:00 PM EST)","Detroit Pistons @ Chicago Bulls (12/26 - 8:00 PM EST)","Phoenix Suns @ Dallas Mavericks (12/26 - 8:00 PM EST)","Memphis Grizzlies @ LA Clippers (12/26 - 10:30 PM EST)"],
+      games: ["Portland Trail Blazers 113 @ Washington Wizards 123 (Final)","Charlotte Hornets @ Atlanta Hawks (7:13 - 3rd)","Indiana Pacers @ Utah Jazz (12/26 - 5:00 PM EST)","New Orleans Pelicans @ Brooklyn Nets (12/26 - 6:00 PM EST)","Toronto Raptors @ Orlando Magic (12/26 - 7:00 PM EST)","Detroit Pistons @ Chicago Bulls (12/26 - 8:00 PM EST)","Phoenix Suns @ Dallas Mavericks (12/26 - 8:00 PM EST)","Memphis Grizzlies @ LA Clippers (12/26 - 10:30 PM EST)"],
       leagueAvg: { fg: 43.5, ft: 81.8 },
       players: [
         { rank: 1, name: "Donovan Clingan", team: "POR", min: 24, pts: 22, reb: 14, ast: 1, stl: 1, blk: 4, to: 0, tpm: 0, fgPct: 61.1, ftPct: 0, composite: 7.39, zScores: { pts: 1.103, reb: 2.495, ast: -0.567, stl: -0.273, blk: 2.524, tpm: -0.83, fgImpact: 1.944, ftImpact: -0.001, to: 0.997 } },
