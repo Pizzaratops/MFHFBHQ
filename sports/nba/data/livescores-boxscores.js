@@ -3975,9 +3975,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910188",
-      line: "Charlotte Hornets @ Atlanta Hawks (8:55 - 1st)",
+      line: "Charlotte Hornets @ Atlanta Hawks (3:22 - 1st)",
       completed: false,
-      statusText: "8:55 - 1st",
+      statusText: "3:22 - 1st",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
