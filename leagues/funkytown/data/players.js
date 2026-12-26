@@ -280,7 +280,7 @@ const PLAYER_DB = [
   ["Garrison Mathews","FA","SG/SF","1996-11-04"],
   ["Gary Harris","FA","SG/SF","1994-09-29"],
   ["Gary Payton II","GSW","SG","1992-12-10"],
-  ["Gary Trent Jr.","MIL","SG/SF","1999-01-16"],
+  ["Gary Trent Jr.","POR","SG/SF","1999-01-16"],
   ["Georges Niang","GSW","PF","1993-06-11"],
   ["GG Jackson II","MEM","SF/PF/C","2004-12-10"],
   ["Giannis Antetokounmpo","MIA","PF/C","1994-12-11"],
