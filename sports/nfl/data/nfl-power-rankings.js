@@ -5,7 +5,7 @@
 //  GitHub Action ".github/workflows/sync-espn-nfl-standings.yml".
 //  Nicht von Hand editieren — Änderungen werden beim nächsten Sync
 //  überschrieben.
-//  Zuletzt synchronisiert: 2026-12-25T23:36:29.938Z
+//  Zuletzt synchronisiert: 2026-12-26T08:05:09.235Z
 //
 //  Quelle: nflverse/nfldata (GitHub-gehostet, MIT-lizenziert), NICHT
 //  ESPN -- ESPNs öffentliche Sport-API blockt GitHub-Actions-Server
@@ -5829,12 +5829,12 @@ const NFL_STANDINGS = {
         "abbr": "BUF",
         "conference": "AFC",
         "division": "East",
-        "wins": 12,
+        "wins": 13,
         "losses": 2,
         "ties": 0,
-        "winPct": 0.8571428571428571,
-        "pf": 424,
-        "pa": 309
+        "winPct": 0.8666666666666667,
+        "pf": 448,
+        "pa": 329
       },
       {
         "name": "Miami Dolphins",
@@ -5974,11 +5974,11 @@ const NFL_STANDINGS = {
         "conference": "AFC",
         "division": "West",
         "wins": 11,
-        "losses": 3,
+        "losses": 4,
         "ties": 0,
-        "winPct": 0.7857142857142857,
-        "pf": 337,
-        "pa": 299
+        "winPct": 0.7333333333333333,
+        "pf": 357,
+        "pa": 323
       },
       {
         "name": "Kansas City Chiefs",
@@ -6178,11 +6178,11 @@ const NFL_STANDINGS = {
         "conference": "NFC",
         "division": "West",
         "wins": 8,
-        "losses": 6,
+        "losses": 7,
         "ties": 0,
-        "winPct": 0.5714285714285714,
-        "pf": 326,
-        "pa": 267
+        "winPct": 0.5333333333333333,
+        "pf": 339,
+        "pa": 287
       },
       {
         "name": "San Francisco 49ers",
@@ -6201,12 +6201,12 @@ const NFL_STANDINGS = {
         "abbr": "SEA",
         "conference": "NFC",
         "division": "West",
-        "wins": 9,
+        "wins": 10,
         "losses": 5,
         "ties": 0,
-        "winPct": 0.6428571428571429,
-        "pf": 339,
-        "pa": 232
+        "winPct": 0.6666666666666666,
+        "pf": 359,
+        "pa": 245
       }
     ]
   }
