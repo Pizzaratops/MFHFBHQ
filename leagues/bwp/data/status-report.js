@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-26T20:03:48.018Z",
+  "generatedAt": "2026-12-26T22:03:34.252Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -110,9 +110,9 @@ const STATUS_REPORT_DATA = {
           "name": "Drake Maye",
           "pos": "QB",
           "nfl": "NE",
-          "isStarter": true,
+          "isStarter": false,
           "status": "O",
-          "flag": true,
+          "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 0,
           "projPoints": 0
@@ -206,7 +206,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 7.9
         }
       ],
-      "flaggedCount": 1,
+      "flaggedCount": 0,
       "po": {
         "week": 16,
         "state": "raus"
@@ -242,7 +242,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 13.7,
-          "projPoints": 19.5
+          "projPoints": 19.2
         },
         {
           "name": "Nico Collins",
@@ -256,26 +256,15 @@ const STATUS_REPORT_DATA = {
           "projPoints": 13
         },
         {
-          "name": "A.J. Brown",
-          "pos": "WR",
-          "nfl": "NE",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": 0,
-          "last3AvgPoints": 0,
-          "projPoints": 0
-        },
-        {
           "name": "Chase Brown",
           "pos": "RB",
           "nfl": "CIN",
-          "isStarter": true,
-          "status": "Q",
+          "isStarter": false,
+          "status": "O",
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
-          "projPoints": 15.1
+          "projPoints": 0
         },
         {
           "name": "Travis Hunter",
@@ -424,12 +413,23 @@ const STATUS_REPORT_DATA = {
           "name": "Brian Robinson Jr.",
           "pos": "RB",
           "nfl": "ATL",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
           "projPoints": 13.9
+        },
+        {
+          "name": "Gunnar Helm",
+          "pos": "TE",
+          "nfl": "TEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 13.8
         }
       ],
       "flaggedCount": 0,
@@ -501,7 +501,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "CIN",
           "isStarter": false,
-          "status": "Q",
+          "status": "O",
           "flag": false,
           "lastGamePoints": 21,
           "last3AvgPoints": 11.8,
@@ -1094,7 +1094,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.2,
           "last3AvgPoints": 12.7,
-          "projPoints": 10.9
+          "projPoints": 11
         },
         {
           "name": "Tory Horton",
@@ -1149,7 +1149,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Makai Lemon",
@@ -1570,7 +1570,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.4,
           "last3AvgPoints": 21.5,
-          "projPoints": 17.1
+          "projPoints": 17
         },
         {
           "name": "Brenton Strange",
@@ -2463,7 +2463,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 4.1,
-          "projPoints": 8.2
+          "projPoints": 8
         },
         {
           "name": "David Montgomery",
@@ -2518,7 +2518,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
-          "projPoints": 14.5
+          "projPoints": null
         },
         {
           "name": "Zach Charbonnet",
@@ -2759,7 +2759,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 15.3,
-          "projPoints": 6.1
+          "projPoints": 6
         },
         {
           "name": "Jared Goff",
@@ -3227,7 +3227,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.9,
           "last3AvgPoints": 8.7,
-          "projPoints": 14
+          "projPoints": 14.1
         },
         {
           "name": "Jordan Love",
@@ -3622,7 +3622,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.9,
           "last3AvgPoints": 8.7,
-          "projPoints": 14
+          "projPoints": 14.1
         },
         {
           "name": "Trevor Lawrence",
@@ -3848,7 +3848,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 4.1,
-          "projPoints": 8.2
+          "projPoints": 8
         },
         {
           "name": "Dallas Goedert",
@@ -4052,7 +4052,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.2,
           "last3AvgPoints": 12.7,
-          "projPoints": 10.9
+          "projPoints": 11
         },
         {
           "name": "Emeka Egbuka",
@@ -4151,7 +4151,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4,
           "last3AvgPoints": 14.1,
-          "projPoints": 14.4
+          "projPoints": 14.5
         },
         {
           "name": "Chris Olave",
@@ -4492,7 +4492,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Malachi Fields",
@@ -4547,7 +4547,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4,
           "last3AvgPoints": 14.1,
-          "projPoints": 14.4
+          "projPoints": 14.5
         },
         {
           "name": "Rachaad White",
