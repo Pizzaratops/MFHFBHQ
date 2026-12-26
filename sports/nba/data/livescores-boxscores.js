@@ -3975,9 +3975,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910188",
-      line: "Charlotte Hornets @ Atlanta Hawks (10:51 - 4th)",
+      line: "Charlotte Hornets @ Atlanta Hawks (3:40 - 4th)",
       completed: false,
-      statusText: "10:51 - 4th",
+      statusText: "3:40 - 4th",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
@@ -3993,9 +3993,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910189",
-      line: "Indiana Pacers @ Utah Jazz (7:33 - 1st)",
+      line: "Indiana Pacers @ Utah Jazz (End of 1st)",
       completed: false,
-      statusText: "7:33 - 1st",
+      statusText: "End of 1st",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
