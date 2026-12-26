@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-26T00:01:25.487Z",
+  "updated": "2026-12-26T00:28:20.787Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -17,7 +17,7 @@ const NBA_INJURIES = {
     "Braden Smith": ["IND","Day-To-Day","GTD","2026-12-26","Illness",0,"2026-12-25"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-12-10"],
-    "Caleb Wilson": ["CHI","Out","GTD","2026-12-26","Hand",0,"2026-12-23"],
+    "Caleb Wilson": ["CHI","Out","GTD","2026-12-26","Hand",0,"2026-12-25"],
     "Caris LeVert": ["MIL","Out","OUT","2026-12-27","Knee",0,"2026-12-22"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
@@ -62,6 +62,7 @@ const NBA_INJURIES = {
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-30","Ankle",0,"2026-12-22"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
+    "Jusuf Nurkic": ["UTAH","Day-To-Day","GTD","2026-12-26","Foot",0,"2026-12-26"],
     "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
     "Karlo Matkovic": ["NO","Out","GTD","2026-12-26","Achilles",0,"2026-12-25"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
@@ -74,6 +75,7 @@ const NBA_INJURIES = {
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-29","Knee",0,"2026-12-25"],
     "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-26","Groin",0,"2026-12-25"],
     "Landry Shamet": ["NY","Out","OUT","2026-12-27","Calf",0,"2026-12-24"],
+    "Lauri Markkanen": ["UTAH","Day-To-Day","GTD","2026-12-26","Calf",0,"2026-12-26"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","OUT","2026-12-27","Ankle",0,"2026-12-23"],
     "Luka Doncic": ["LAL","Out","OUT","2026-12-27","Quadriceps",0,"2026-12-25"],

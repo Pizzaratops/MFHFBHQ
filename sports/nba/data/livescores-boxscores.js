@@ -3860,9 +3860,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401909099",
-      line: "Philadelphia 76ers @ Los Angeles Lakers (3:49 - 3rd)",
+      line: "Philadelphia 76ers @ Los Angeles Lakers (5:48 - 4th)",
       completed: false,
-      statusText: "3:49 - 3rd",
+      statusText: "5:48 - 4th",
       away: {
         abbr: "PHI", name: "Philadelphia 76ers", score: null,
         players: [
