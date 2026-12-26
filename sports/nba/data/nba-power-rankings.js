@@ -9,7 +9,7 @@
 // ============================================================
 const NBA_POWER_RANKINGS = {
   "season": 2027,
-  "generatedAt": "2026-12-26T08:01:12.531Z",
+  "generatedAt": "2026-12-26T14:50:10.354Z",
   "weeks": [
     {
       "matchupPeriodId": 1,
@@ -4961,17 +4961,17 @@ const NBA_POWER_RANKINGS = {
           "abbr": "BOS",
           "conference": "East",
           "division": "Atlantic",
-          "wins": 22,
+          "wins": 23,
           "losses": 8,
-          "winPct": 0.733,
-          "off": 113.9,
-          "def": 105.4,
-          "net": 8.5,
+          "winPct": 0.742,
+          "off": 114.4,
+          "def": 104.7,
+          "net": 9.7,
           "rank": {
-            "league": 3,
+            "league": 2,
             "conference": 1,
             "division": 1,
-            "off": 11,
+            "off": 6,
             "def": 1
           }
         },
@@ -4983,14 +4983,14 @@ const NBA_POWER_RANKINGS = {
           "losses": 19,
           "winPct": 0.367,
           "off": 110,
-          "def": 114.6,
-          "net": -4.6,
+          "def": 114.7,
+          "net": -4.7,
           "rank": {
             "league": 24,
             "conference": 13,
             "division": 5,
             "off": 23,
-            "def": 25
+            "def": 26
           }
         },
         {
@@ -5008,7 +5008,7 @@ const NBA_POWER_RANKINGS = {
             "conference": 12,
             "division": 4,
             "off": 27,
-            "def": 18
+            "def": 17
           }
         },
         {
@@ -5043,7 +5043,7 @@ const NBA_POWER_RANKINGS = {
             "league": 19,
             "conference": 8,
             "division": 2,
-            "off": 6,
+            "off": 7,
             "def": 28
           }
         },
@@ -5062,7 +5062,7 @@ const NBA_POWER_RANKINGS = {
             "conference": 6,
             "division": 4,
             "off": 5,
-            "def": 13
+            "def": 14
           }
         },
         {
@@ -5072,15 +5072,15 @@ const NBA_POWER_RANKINGS = {
           "wins": 16,
           "losses": 12,
           "winPct": 0.571,
-          "off": 114.7,
-          "def": 113,
-          "net": 1.8,
+          "off": 115,
+          "def": 112.8,
+          "net": 2.1,
           "rank": {
             "league": 11,
             "conference": 7,
             "division": 2,
             "off": 4,
-            "def": 15
+            "def": 16
           }
         },
         {
@@ -5098,7 +5098,7 @@ const NBA_POWER_RANKINGS = {
             "conference": 5,
             "division": 1,
             "off": 13,
-            "def": 8
+            "def": 9
           }
         },
         {
@@ -5108,15 +5108,15 @@ const NBA_POWER_RANKINGS = {
           "wins": 15,
           "losses": 15,
           "winPct": 0.5,
-          "off": 112.6,
-          "def": 113.5,
-          "net": -0.8,
+          "off": 112.5,
+          "def": 113.7,
+          "net": -1.2,
           "rank": {
             "league": 16,
             "conference": 10,
             "division": 2,
             "off": 15,
-            "def": 19
+            "def": 18
           }
         },
         {
@@ -5134,7 +5134,7 @@ const NBA_POWER_RANKINGS = {
             "conference": 3,
             "division": 2,
             "off": 1,
-            "def": 6
+            "def": 7
           }
         },
         {
@@ -5178,17 +5178,17 @@ const NBA_POWER_RANKINGS = {
           "conference": "West",
           "division": "Pacific",
           "wins": 23,
-          "losses": 7,
-          "winPct": 0.767,
-          "off": 116.3,
-          "def": 110.9,
-          "net": 5.4,
+          "losses": 8,
+          "winPct": 0.742,
+          "off": 116,
+          "def": 111.4,
+          "net": 4.7,
           "rank": {
-            "league": 2,
+            "league": 3,
             "conference": 2,
             "division": 1,
             "off": 2,
-            "def": 10
+            "def": 13
           }
         },
         {
@@ -5202,11 +5202,11 @@ const NBA_POWER_RANKINGS = {
           "def": 109.6,
           "net": 5.8,
           "rank": {
-            "league": 7,
+            "league": 6,
             "conference": 5,
             "division": 3,
             "off": 3,
-            "def": 7
+            "def": 8
           }
         },
         {
@@ -5214,17 +5214,17 @@ const NBA_POWER_RANKINGS = {
           "conference": "East",
           "division": "Southeast",
           "wins": 20,
-          "losses": 10,
-          "winPct": 0.667,
-          "off": 114.2,
-          "def": 113.4,
-          "net": 0.8,
+          "losses": 11,
+          "winPct": 0.645,
+          "off": 113.2,
+          "def": 114,
+          "net": -0.7,
           "rank": {
-            "league": 6,
+            "league": 7,
             "conference": 2,
             "division": 1,
-            "off": 7,
-            "def": 17
+            "off": 11,
+            "def": 20
           }
         },
         {
@@ -5252,9 +5252,9 @@ const NBA_POWER_RANKINGS = {
           "wins": 21,
           "losses": 10,
           "winPct": 0.677,
-          "off": 114,
-          "def": 106.4,
-          "net": 7.6,
+          "off": 113.8,
+          "def": 106.6,
+          "net": 7.2,
           "rank": {
             "league": 5,
             "conference": 4,
@@ -5286,17 +5286,17 @@ const NBA_POWER_RANKINGS = {
           "conference": "East",
           "division": "Atlantic",
           "wins": 15,
-          "losses": 15,
-          "winPct": 0.5,
-          "off": 111.8,
-          "def": 110,
+          "losses": 16,
+          "winPct": 0.484,
+          "off": 111.3,
+          "def": 109.4,
           "net": 1.9,
           "rank": {
-            "league": 17,
+            "league": 18,
             "conference": 7,
             "division": 3,
-            "off": 19,
-            "def": 9
+            "off": 20,
+            "def": 6
           }
         },
         {
@@ -5307,14 +5307,14 @@ const NBA_POWER_RANKINGS = {
           "losses": 14,
           "winPct": 0.533,
           "off": 113.9,
-          "def": 111.5,
-          "net": 2.4,
+          "def": 111.3,
+          "net": 2.6,
           "rank": {
             "league": 14,
             "conference": 9,
             "division": 4,
-            "off": 10,
-            "def": 14
+            "off": 8,
+            "def": 11
           }
         },
         {
@@ -5332,25 +5332,25 @@ const NBA_POWER_RANKINGS = {
             "conference": 6,
             "division": 3,
             "off": 17,
-            "def": 11
+            "def": 10
           }
         },
         {
           "abbr": "PHI",
           "conference": "East",
           "division": "Atlantic",
-          "wins": 19,
+          "wins": 20,
           "losses": 11,
-          "winPct": 0.633,
-          "off": 111.5,
-          "def": 113,
-          "net": -1.5,
+          "winPct": 0.645,
+          "off": 111.9,
+          "def": 112.8,
+          "net": -0.9,
           "rank": {
             "league": 8,
             "conference": 3,
             "division": 2,
-            "off": 20,
-            "def": 16
+            "off": 18,
+            "def": 15
           }
         },
         {
@@ -5364,11 +5364,11 @@ const NBA_POWER_RANKINGS = {
           "def": 113.9,
           "net": -1,
           "rank": {
-            "league": 18,
+            "league": 17,
             "conference": 11,
             "division": 3,
             "off": 14,
-            "def": 20
+            "def": 19
           }
         },
         {
@@ -5411,17 +5411,17 @@ const NBA_POWER_RANKINGS = {
           "abbr": "SAS",
           "conference": "West",
           "division": "Southwest",
-          "wins": 26,
+          "wins": 27,
           "losses": 6,
-          "winPct": 0.813,
-          "off": 114.2,
-          "def": 105.7,
-          "net": 8.5,
+          "winPct": 0.818,
+          "off": 113.6,
+          "def": 105.4,
+          "net": 8.2,
           "rank": {
             "league": 1,
             "conference": 1,
             "division": 1,
-            "off": 8,
+            "off": 10,
             "def": 2
           }
         },
@@ -5439,7 +5439,7 @@ const NBA_POWER_RANKINGS = {
             "league": 22,
             "conference": 11,
             "division": 4,
-            "off": 18,
+            "off": 19,
             "def": 21
           }
         },
@@ -5476,7 +5476,7 @@ const NBA_POWER_RANKINGS = {
             "conference": 14,
             "division": 5,
             "off": 24,
-            "def": 26
+            "def": 25
           }
         }
       ]
