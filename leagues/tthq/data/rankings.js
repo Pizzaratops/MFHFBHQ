@@ -349,7 +349,7 @@ const DYNASTY_PLAYERS = [
   [331,"Devin Carter","BOS","PG/SG","2002-03-30"],
   [332,"Gradey Dick","LAC","SG/SF","2003-11-04"],
   [333,"Marcus Sasser","DAL","PG","2000-09-28"],
-  [334,"Gary Trent Jr.","MIL","SG/SF","1999-01-16"],
+  [334,"Gary Trent Jr.","POR","SG/SF","1999-01-16"],
   [335,"Khris Middleton","WAS","SF/PF","1991-08-24"],
   [336,"Johnny Furphy","IND","SG/SF","2004-12-10"],
   [337,"Cameron Payne","FA","PG/SG","1994-08-23"],
