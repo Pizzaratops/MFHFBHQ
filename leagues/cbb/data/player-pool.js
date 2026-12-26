@@ -1,7 +1,7 @@
 // ============================================================
 //  CBB_PLAYER_POOL — Spielerpool der Liga (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, Schule, Position, eligiblePos, Status (T = vergeben, FA = frei)]
-//  Stand: 2026-12-26T21:02:30.263Z
+//  Stand: 2026-12-26T22:02:29.371Z
 // ============================================================
 
 const CBB_PLAYER_POOL = [
@@ -451,6 +451,7 @@ const CBB_PLAYER_POOL = [
 ["065ot","Chendall Weaver","Hou","G","G,Flx","FA"],
 ["0799d","Chiek Diallo","StBon","C","F/C,Flx","FA"],
 ["0799x","Chinedum Okpukpara","UTSA","F","F/C,Flx","FA"],
+["065xl","Chisom Okpara","OrSt","F","F/C,Flx","FA"],
 ["071tk","Chol Machot","GTown","C","F/C,Flx","FA"],
 ["07a1w","Chris Bolte","Yale","F","F/C,Flx","FA"],
 ["071ts","Chris Davis","SoFL","G","G,Flx","FA"],

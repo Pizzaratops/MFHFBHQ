@@ -1,6 +1,6 @@
 // ============================================================
 //  BEST_AVAILABLE_BOARD — Dizzle CBB, AUTO-GENERIERT von
-//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-26T21:02:44.806Z
+//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-26T22:02:43.287Z
 // ============================================================
 
 const BEST_AVAILABLE_BOARD = [
@@ -2430,6 +2430,7 @@ const BEST_AVAILABLE_BOARD = [
   {"name":"Yaqub Mir","nbaTeam":"UCSD","pos":"G","cls":"Jr","experience":"veteran","minutesAvg":3.3,"projZ":-6.7,"projMin":3.3,"role":"Tiefe","compositeScore":-2.13,"signalsUsed":1,"rosZ":-7.19,"rosG":18,"rosSit":true,"zAct":-11.11,"gLive":1,"rank":2424},
   {"name":"Max Lipacis","nbaTeam":"LaSal","pos":"F","cls":"Sr","experience":"veteran","minutesAvg":4.8,"projZ":-6.28,"projMin":4.8,"role":"Tiefe","compositeScore":-2.04,"signalsUsed":1,"rosZ":-7.33,"rosG":16,"rosSit":true,"zAct":-10.15,"gLive":3,"rank":2425},
   {"name":"Xzavion Mitchell","nbaTeam":"IaSt","pos":"F","cls":"Fr","experience":"rookie","minutesAvg":5.6,"projZ":-5.96,"projMin":5.6,"role":"Tiefe","compositeScore":-1.96,"signalsUsed":1,"rosZ":-7.35,"rosG":18,"rosSit":true,"zAct":-9.58,"gLive":5,"rank":2426},
-  {"name":"Yohan Traore","nbaTeam":"NW","pos":"F","experience":"veteran","minutesAvg":19.6,"z30":-2.11,"bestCat30":"TO","worstCat30":"STL","lastSeasonRank":2148,"statsWindow":"last-season","compositeScore":-0.7,"signalsUsed":1,"rosG":17,"rank":2427},
-  {"name":"Noah Williamson","nbaTeam":"Bama","pos":"C","experience":"veteran","compositeScore":-119,"signalsUsed":0,"gone":true,"rosG":17,"rank":2428}
+  {"name":"Chisom Okpara","nbaTeam":"OrSt","pos":"F","experience":"veteran","minutesAvg":28.5,"z30":-0.83,"bestCat30":"PTS","worstCat30":"TO","lastSeasonRank":1722,"statsWindow":"last-season","compositeScore":-0.28,"signalsUsed":1,"rosG":15,"rank":2427},
+  {"name":"Yohan Traore","nbaTeam":"NW","pos":"F","experience":"veteran","minutesAvg":19.6,"z30":-2.11,"bestCat30":"TO","worstCat30":"STL","lastSeasonRank":2148,"statsWindow":"last-season","compositeScore":-0.7,"signalsUsed":1,"rosG":17,"rank":2428},
+  {"name":"Noah Williamson","nbaTeam":"Bama","pos":"C","experience":"veteran","compositeScore":-119,"signalsUsed":0,"gone":true,"rosG":17,"rank":2429}
 ];
