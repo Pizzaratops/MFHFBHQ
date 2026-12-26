@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-26T16:03:31.801Z",
+  "generatedAt": "2026-12-26T17:03:37.841Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2726,7 +2726,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
-          "projPoints": 10.6
+          "projPoints": 10.7
         },
         {
           "name": "Eli Stowers",
@@ -4085,7 +4085,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
-          "projPoints": 10.6
+          "projPoints": 10.7
         },
         {
           "name": "Chris Boswell",
