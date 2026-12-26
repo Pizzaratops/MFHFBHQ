@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-25T23:49:26.784Z",
+  "generatedAt": "2026-12-26T00:03:33.832Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -761,7 +761,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.4
+          "projPoints": 18.5
         },
         {
           "name": "Rome Odunze",
@@ -867,7 +867,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "LAC",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 10.8,
           "last3AvgPoints": 8,
@@ -1035,7 +1035,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "TB",
           "isStarter": false,
-          "status": "D",
+          "status": "O",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 15.3,
@@ -1061,7 +1061,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.4
+          "projPoints": 18.5
         },
         {
           "name": "Rome Odunze",
@@ -1412,7 +1412,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "HOU",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 7,
@@ -1467,8 +1467,8 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "TEN",
           "isStarter": true,
-          "status": "Q",
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 5.1,
           "last3AvgPoints": 19.7,
           "projPoints": null
@@ -1588,14 +1588,14 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "LV",
           "isStarter": false,
-          "status": "Q",
+          "status": "O",
           "flag": false,
           "lastGamePoints": 3.8,
           "last3AvgPoints": 4.8,
-          "projPoints": 7
+          "projPoints": null
         }
       ],
-      "flaggedCount": 0,
+      "flaggedCount": 1,
       "po": {
         "week": 16,
         "state": "raus"
@@ -2029,7 +2029,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "TEN",
           "isStarter": false,
-          "status": "Q",
+          "status": "O",
           "flag": false,
           "lastGamePoints": 5.1,
           "last3AvgPoints": 19.7,
@@ -2051,7 +2051,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "ARI",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -2233,7 +2233,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "ARI",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -2255,8 +2255,8 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "CAR",
           "isStarter": true,
-          "status": "Q",
-          "flag": false,
+          "status": "D",
+          "flag": true,
           "lastGamePoints": null,
           "last3AvgPoints": 10.6,
           "projPoints": 4.9
@@ -2317,7 +2317,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 14
         }
       ],
-      "flaggedCount": 0,
+      "flaggedCount": 1,
       "po": {
         "week": 16,
         "state": "raus"
@@ -2382,8 +2382,8 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "CHI",
           "isStarter": true,
-          "status": null,
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 12.9,
           "last3AvgPoints": 12.3,
           "projPoints": 8.2
@@ -2393,7 +2393,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "ARI",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -2404,7 +2404,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 13.3,
@@ -2426,7 +2426,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "SF",
           "isStarter": false,
-          "status": "Q",
+          "status": "O",
           "flag": false,
           "lastGamePoints": 15.6,
           "last3AvgPoints": 9.3,
@@ -2521,7 +2521,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 0,
+      "flaggedCount": 1,
       "po": {
         "week": 16,
         "state": "raus"
@@ -2689,7 +2689,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "CLE",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 10.4,
@@ -3855,8 +3855,8 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "SF",
           "isStarter": true,
-          "status": "Q",
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 9.5,
           "last3AvgPoints": 11.9,
           "projPoints": null
@@ -3994,7 +3994,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 6.1
         }
       ],
-      "flaggedCount": 0,
+      "flaggedCount": 1,
       "po": {
         "week": 16,
         "state": "raus"
@@ -4030,7 +4030,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.4
+          "projPoints": 18.5
         },
         {
           "name": "Cam Skattebo",
@@ -4092,7 +4092,7 @@ const STATUS_REPORT_DATA = {
           "pos": "K",
           "nfl": "PIT",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 9,
@@ -4643,7 +4643,7 @@ const STATUS_REPORT_DATA = {
             "Mike Evans",
             "WR",
             "SF",
-            "Q"
+            "O"
           ],
           [
             "Brian Thomas Jr.",
@@ -4667,7 +4667,7 @@ const STATUS_REPORT_DATA = {
             "Woody Marks",
             "RB",
             "HOU",
-            null
+            "Q"
           ],
           [
             "Stefon Diggs",
@@ -4685,7 +4685,7 @@ const STATUS_REPORT_DATA = {
             "Deebo Samuel Sr.",
             "WR",
             "SF",
-            "Q"
+            "O"
           ],
           [
             "Colby Parkinson",
