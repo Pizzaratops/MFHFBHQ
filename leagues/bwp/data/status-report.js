@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-26T18:42:54.609Z",
+  "generatedAt": "2026-12-26T20:03:48.018Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -816,7 +816,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 13.9,
-          "projPoints": 16.3
+          "projPoints": 16.4
         },
         {
           "name": "Tory Horton",
@@ -1460,7 +1460,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 6.8
+          "projPoints": 6.7
         },
         {
           "name": "Carnell Tate",
@@ -1675,7 +1675,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 13.7,
-          "projPoints": 15.2
+          "projPoints": 15.3
         },
         {
           "name": "Quinn Ewers",
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.3,
           "last3AvgPoints": 2.7,
-          "projPoints": 10.3
+          "projPoints": 10.1
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -3793,7 +3793,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 10.6,
           "last3AvgPoints": 5.8,
-          "projPoints": 6.8
+          "projPoints": 6.7
         },
         {
           "name": "Jalon Daniels",
