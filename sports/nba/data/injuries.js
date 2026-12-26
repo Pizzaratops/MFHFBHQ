@@ -1,11 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-26T07:01:14.154Z",
+  "updated": "2026-12-26T16:37:29.354Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
-    "Amari Williams": ["BOS","Out","OUT","2026-12-28","Teeth",0,"2026-12-24"],
+    "Amari Williams": ["BOS","Day-To-Day","GTD","2026-12-28","Teeth",0,"2026-12-26"],
     "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-26","Back",0,"2026-12-25"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -38,7 +38,7 @@ const NBA_INJURIES = {
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Isaiah Jackson": ["LAC","Out","OUT","2026-12-27","Illness",0,"2026-12-26"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
-    "Jabari Smith Jr.": ["HOU","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
+    "Jabari Smith Jr.": ["HOU","Out","GTD","2026-12-27","Ankle",0,"2026-12-22"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2026-12-27","Ankle",0,"2026-12-22"],
     "Jakob Poeltl": ["TOR","Out","GTD","2026-12-26","Oblique",0,"2026-12-25"],
     "Jalen Duren": ["DET","Out","OUT","2026-12-27","Hamstring",0,"2026-12-25"],
@@ -87,7 +87,7 @@ const NBA_INJURIES = {
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Naji Marshall": ["DAL","Day-To-Day","GTD","2026-12-26","Shoulder",0,"2026-12-25"],
-    "Nate Ament": ["MIL","Out","OUT","2026-12-27","Back",0,"2026-12-24"],
+    "Nate Ament": ["MIL","Out","GTD","2026-12-27","Back",0,"2026-12-24"],
     "Noa Essengue": ["CHI","Day-To-Day","GTD","2026-12-26","Hip",0,"2026-12-25"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
