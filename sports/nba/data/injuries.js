@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-26T02:01:25.094Z",
+  "updated": "2026-12-26T03:01:15.275Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -32,7 +32,6 @@ const NBA_INJURIES = {
     "DeMar DeRozan": ["DEN","Out","OUT","2027-01-02","Personal",0,"2026-12-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-29","Foot",0,"2026-12-21"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
-    "Draymond Green": ["GS","Out","GTD","2026-12-25","Abdomen",0,"2026-12-25"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-23"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
@@ -51,6 +50,7 @@ const NBA_INJURIES = {
     "Jamison Battle": ["TOR","Day-To-Day","GTD","2026-12-26","Ankle",0,"2026-12-25"],
     "Jase Richardson": ["ORL","Day-To-Day","GTD","2026-12-26","Concussion",0,"2026-12-25"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
+    "Jaylen Clark": ["MIN","Out","OUT","2026-12-27","Hamstring",0,"2026-12-26"],
     "Jaylin Williams": ["OKC","Out","OUT","2026-12-27","Illness",0,"2026-12-24"],
     "Jaylon Tyson": ["CLE","Out","OUT","2026-12-31","Ankle",0,"2026-12-23"],
     "Jett Howard": ["DAL","Out","OUT","2026-12-29","Knee",0,"2026-12-23"],
@@ -102,7 +102,6 @@ const NBA_INJURIES = {
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-27","Thumb",0,"2026-12-25"],
-    "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-25","Elbow",0,"2026-12-25"],
     "Tarik Biberovic": ["DAL","Out","GTD","2026-12-26","Heel",0,"2026-12-25"],
     "Taurean Prince": ["DET","Out","OUT","2026-12-27","Knee",0,"2026-11-24"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-27","Wrist",0,"2026-12-24"],
