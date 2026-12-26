@@ -1,0 +1,18 @@
+{
+  "league": "nba",
+  "date": "2026-12-26",
+  "games": [
+    "Portland Trail Blazers 113 @ Washington Wizards 123 (Final)",
+    "Charlotte Hornets @ Atlanta Hawks (8:55 - 1st)",
+    "Indiana Pacers @ Utah Jazz (12/26 - 5:00 PM EST)",
+    "New Orleans Pelicans @ Brooklyn Nets (12/26 - 6:00 PM EST)",
+    "Toronto Raptors @ Orlando Magic (12/26 - 7:00 PM EST)",
+    "Detroit Pistons @ Chicago Bulls (12/26 - 8:00 PM EST)",
+    "Phoenix Suns @ Dallas Mavericks (12/26 - 8:00 PM EST)",
+    "Memphis Grizzlies @ LA Clippers (12/26 - 10:30 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 43.5,
+    "ft": 81.8
+  }
+}

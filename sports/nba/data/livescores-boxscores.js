@@ -3938,27 +3938,46 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910187",
-      line: "Portland Trail Blazers @ Washington Wizards (5:38 - 4th)",
-      completed: false,
-      statusText: "5:38 - 4th",
+      line: "Portland Trail Blazers 113 @ Washington Wizards 123 (Final)",
+      completed: true,
+      statusText: "Final",
       away: {
-        abbr: "POR", name: "Portland Trail Blazers", score: null,
+        abbr: "POR", name: "Portland Trail Blazers", score: 113,
         players: [
-
+          { name: "Toumani Camara", min: 35, pts: 16, reb: 7, ast: 2, stl: 2, blk: 0, to: 1, tpm: 2, fgm: 7, fga: 17, ftm: 0, fta: 1, composite: 0.37, zScores: { pts: 0.488, reb: 0.605, ast: -0.206, stl: 0.443, blk: -0.688, tpm: 0.564, fgImpact: -0.237, ftImpact: -0.994, to: 0.399 } },
+          { name: "Deni Avdija", min: 34, pts: 9, reb: 6, ast: 4, stl: 2, blk: 1, to: 3, tpm: 0, fgm: 3, fga: 11, ftm: 3, fta: 5, composite: -2.86, zScores: { pts: -0.229, reb: 0.334, ast: 0.516, stl: 0.443, blk: 0.115, tpm: -0.83, fgImpact: -1.088, ftImpact: -1.325, to: -0.798 } },
+          { name: "Donovan Clingan", min: 24, pts: 22, reb: 14, ast: 1, stl: 1, blk: 4, to: 0, tpm: 0, fgm: 11, fga: 18, ftm: 0, fta: 0, composite: 7.39, zScores: { pts: 1.103, reb: 2.495, ast: -0.567, stl: -0.273, blk: 2.524, tpm: -0.83, fgImpact: 1.943, ftImpact: 0, to: 0.997 } },
+          { name: "Ja Morant", min: 36, pts: 35, reb: 8, ast: 9, stl: 0, blk: 0, to: 6, tpm: 3, fgm: 12, fga: 26, ftm: 8, fta: 9, composite: 3.82, zScores: { pts: 2.436, reb: 0.875, ast: 2.321, stl: -0.989, blk: -0.688, tpm: 1.261, fgImpact: 0.429, ftImpact: 0.773, to: -2.593 } },
+          { name: "Jayson Kent", min: 14, pts: 3, reb: 1, ast: 0, stl: 1, blk: 0, to: 0, tpm: 1, fgm: 1, fga: 3, ftm: 0, fta: 0, composite: -3.07, zScores: { pts: -0.845, reb: -1.016, ast: -0.928, stl: -0.273, blk: -0.688, tpm: -0.133, fgImpact: -0.186, ftImpact: 0, to: 0.997 } },
+          { name: "Robert Williams III", min: 17, pts: 6, reb: 10, ast: 1, stl: 0, blk: 1, to: 1, tpm: 0, fgm: 3, fga: 3, ftm: 0, fta: 0, composite: 0.04, zScores: { pts: -0.537, reb: 1.415, ast: -0.567, stl: -0.989, blk: 0.115, tpm: -0.83, fgImpact: 1.037, ftImpact: 0, to: 0.399 } },
+          { name: "Yang Hansen", min: 3, pts: 0, reb: 0, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -4.52, zScores: { pts: -1.152, reb: -1.286, ast: -0.567, stl: -0.989, blk: -0.688, tpm: -0.83, fgImpact: 0, ftImpact: 0, to: 0.997 } },
+          { name: "Jrue Holiday", min: 29, pts: 13, reb: 4, ast: 4, stl: 5, blk: 0, to: 3, tpm: 2, fgm: 3, fga: 9, ftm: 5, fta: 5, composite: 2.71, zScores: { pts: 0.181, reb: -0.206, ast: 0.516, stl: 2.592, blk: -0.688, tpm: 0.564, fgImpact: -0.557, ftImpact: 1.104, to: -0.798 } },
+          { name: "Gary Trent Jr.", min: 11, pts: 0, reb: 2, ast: 0, stl: 1, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 7, ftm: 0, fta: 0, composite: -5.48, zScores: { pts: -1.152, reb: -0.746, ast: -0.928, stl: -0.273, blk: -0.688, tpm: -0.83, fgImpact: -1.86, ftImpact: 0, to: 0.997 } },
+          { name: "Scoot Henderson", min: 25, pts: 9, reb: 3, ast: 0, stl: 1, blk: 0, to: 2, tpm: 2, fgm: 2, fga: 11, ftm: 3, fta: 4, composite: -4.26, zScores: { pts: -0.229, reb: -0.476, ast: -0.928, stl: -0.273, blk: -0.688, tpm: 0.564, fgImpact: -1.7, ftImpact: -0.331, to: -0.199 } },
+          { name: "Sidy Cissoko", min: 12, pts: 0, reb: 2, ast: 1, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 0, fga: 2, ftm: 0, fta: 0, composite: -4.39, zScores: { pts: -1.152, reb: -0.746, ast: -0.567, stl: -0.273, blk: -0.688, tpm: -0.83, fgImpact: -0.531, ftImpact: 0, to: 0.399 } }
         ]
       },
       home: {
-        abbr: "WSH", name: "Washington Wizards", score: null,
+        abbr: "WSH", name: "Washington Wizards", score: 123,
         players: [
-
+          { name: "AJ Dybantsa", min: 34, pts: 25, reb: 3, ast: 5, stl: 2, blk: 2, to: 4, tpm: 0, fgm: 5, fga: 9, ftm: 15, fta: 16, composite: 3.93, zScores: { pts: 1.411, reb: -0.476, ast: 0.877, stl: 0.443, blk: 0.918, tpm: -0.83, fgImpact: 0.666, ftImpact: 2.319, to: -1.396 } },
+          { name: "Alex Sarr", min: 32, pts: 24, reb: 10, ast: 0, stl: 4, blk: 4, to: 1, tpm: 4, fgm: 10, fga: 18, ftm: 0, fta: 3, composite: 6.9, zScores: { pts: 1.308, reb: 1.415, ast: -0.928, stl: 1.875, blk: 2.524, tpm: 1.958, fgImpact: 1.332, ftImpact: -2.982, to: 0.399 } },
+          { name: "Trae Young", min: 34, pts: 13, reb: 5, ast: 10, stl: 4, blk: 0, to: 4, tpm: 1, fgm: 3, fga: 8, ftm: 6, fta: 6, composite: 3.62, zScores: { pts: 0.181, reb: 0.064, ast: 2.682, stl: 1.875, blk: -0.688, tpm: -0.133, fgImpact: -0.291, ftImpact: 1.325, to: -1.396 } },
+          { name: "Bilal Coulibaly", min: 19, pts: 0, reb: 1, ast: 4, stl: 1, blk: 1, to: 2, tpm: 0, fgm: 0, fga: 5, ftm: 0, fta: 0, composite: -4.17, zScores: { pts: -1.152, reb: -1.016, ast: 0.516, stl: -0.273, blk: 0.115, tpm: -0.83, fgImpact: -1.329, ftImpact: 0, to: -0.199 } },
+          { name: "Will Riley", min: 42, pts: 24, reb: 9, ast: 2, stl: 2, blk: 2, to: 4, tpm: 4, fgm: 9, fga: 16, ftm: 2, fta: 2, composite: 5.86, zScores: { pts: 1.308, reb: 1.145, ast: -0.206, stl: 0.443, blk: 0.918, tpm: 1.958, fgImpact: 1.252, ftImpact: 0.442, to: -1.396 } },
+          { name: "Felix Okpara", min: 2, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 1, ftm: 0, fta: 0, composite: -5.14, zScores: { pts: -1.152, reb: -1.286, ast: -0.928, stl: -0.989, blk: -0.688, tpm: -0.83, fgImpact: -0.266, ftImpact: 0, to: 0.997 } },
+          { name: "John Ukomadu", min: 17, pts: 7, reb: 6, ast: 1, stl: 1, blk: 2, to: 1, tpm: 0, fgm: 2, fga: 4, ftm: 3, fta: 4, composite: -0.62, zScores: { pts: -0.435, reb: 0.334, ast: -0.567, stl: -0.273, blk: 0.918, tpm: -0.83, fgImpact: 0.16, ftImpact: -0.331, to: 0.399 } },
+          { name: "Deandre Ayton", min: 15, pts: 8, reb: 5, ast: 2, stl: 0, blk: 1, to: 1, tpm: 0, fgm: 4, fga: 4, ftm: 0, fta: 0, composite: -0.4, zScores: { pts: -0.332, reb: 0.064, ast: -0.206, stl: -0.989, blk: 0.115, tpm: -0.83, fgImpact: 1.383, ftImpact: 0, to: 0.399 } },
+          { name: "Bub Carrington", min: 23, pts: 9, reb: 2, ast: 5, stl: 1, blk: 0, to: 0, tpm: 3, fgm: 3, fga: 8, ftm: 0, fta: 0, composite: 0.91, zScores: { pts: -0.229, reb: -0.746, ast: 0.877, stl: -0.273, blk: -0.688, tpm: 1.261, fgImpact: -0.291, ftImpact: 0, to: 0.997 } },
+          { name: "Tre Johnson", min: 23, pts: 13, reb: 2, ast: 2, stl: 0, blk: 0, to: 1, tpm: 3, fgm: 5, fga: 11, ftm: 0, fta: 0, composite: -0.65, zScores: { pts: 0.181, reb: -0.746, ast: -0.206, stl: -0.989, blk: -0.688, tpm: 1.261, fgImpact: 0.134, ftImpact: 0, to: 0.399 } }
         ]
       }
     },
       {
       id: "401910188",
-      line: "Charlotte Hornets @ Atlanta Hawks (12/26 - 3:30 PM EST)",
+      line: "Charlotte Hornets @ Atlanta Hawks (8:55 - 1st)",
       completed: false,
-      statusText: "12/26 - 3:30 PM EST",
+      statusText: "8:55 - 1st",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
