@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-26T12:03:42.553Z",
+  "generatedAt": "2026-12-26T12:44:49.402Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1570,7 +1570,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.4,
           "last3AvgPoints": 21.5,
-          "projPoints": 17.2
+          "projPoints": 17.1
         },
         {
           "name": "Brenton Strange",
@@ -2452,7 +2452,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 4.1,
-          "projPoints": 8.1
+          "projPoints": 8.2
         },
         {
           "name": "David Montgomery",
@@ -2507,7 +2507,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
-          "projPoints": 14.4
+          "projPoints": 14.5
         },
         {
           "name": "Zach Charbonnet",
@@ -3837,7 +3837,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 4.1,
-          "projPoints": 8.1
+          "projPoints": 8.2
         },
         {
           "name": "Dallas Goedert",
