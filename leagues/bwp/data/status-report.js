@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-26T10:03:31.765Z",
+  "generatedAt": "2026-12-26T12:03:42.553Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1515,7 +1515,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15,
           "last3AvgPoints": 11.2,
-          "projPoints": 8.5
+          "projPoints": 8.6
         },
         {
           "name": "Aaron Jones Sr.",
@@ -2110,7 +2110,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 30.5,
           "last3AvgPoints": 26.3,
-          "projPoints": 17
+          "projPoints": 16.9
         },
         {
           "name": "Tucker Kraft",
@@ -4514,7 +4514,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15,
           "last3AvgPoints": 11.2,
-          "projPoints": 8.5
+          "projPoints": 8.6
         },
         {
           "name": "Christian McCaffrey",
