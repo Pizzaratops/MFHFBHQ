@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-26T22:03:34.252Z",
+  "generatedAt": "2026-12-26T23:29:35.914Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -93,7 +93,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.5,
           "last3AvgPoints": 2,
-          "projPoints": 7.6
+          "projPoints": 8.1
         },
         {
           "name": "Matthew Golden",
@@ -1149,7 +1149,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Makai Lemon",
@@ -2737,7 +2737,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
-          "projPoints": 10.7
+          "projPoints": 10.6
         },
         {
           "name": "Eli Stowers",
@@ -2759,7 +2759,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 15.3,
-          "projPoints": 6
+          "projPoints": 6.1
         },
         {
           "name": "Jared Goff",
@@ -2897,7 +2897,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.2,
           "last3AvgPoints": 8.5,
-          "projPoints": 9.9
+          "projPoints": 10
         },
         {
           "name": "Jahmyr Gibbs",
@@ -2930,7 +2930,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19.4,
           "last3AvgPoints": 16.3,
-          "projPoints": 15.5
+          "projPoints": 15.4
         },
         {
           "name": "Denzel Boston",
@@ -3216,7 +3216,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 26.9,
           "last3AvgPoints": 21.8,
-          "projPoints": 16.9
+          "projPoints": 16.8
         },
         {
           "name": "Jaylen Warren",
@@ -4096,7 +4096,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
-          "projPoints": 10.7
+          "projPoints": 10.6
         },
         {
           "name": "Chris Boswell",
@@ -4492,7 +4492,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Malachi Fields",
