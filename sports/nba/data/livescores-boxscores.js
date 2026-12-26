@@ -4011,9 +4011,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910189",
-      line: "Indiana Pacers @ Utah Jazz (7:31 - 3rd)",
+      line: "Indiana Pacers @ Utah Jazz (11:57 - 4th)",
       completed: false,
-      statusText: "7:31 - 3rd",
+      statusText: "11:57 - 4th",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [
@@ -4029,9 +4029,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910190",
-      line: "New Orleans Pelicans @ Brooklyn Nets (30.3 - 1st)",
+      line: "New Orleans Pelicans @ Brooklyn Nets (4:31 - 2nd)",
       completed: false,
-      statusText: "30.3 - 1st",
+      statusText: "4:31 - 2nd",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [

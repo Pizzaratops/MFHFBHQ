@@ -1,10 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-26T23:35:04.407Z",
+  "updated": "2026-12-26T23:56:06.316Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
+    "Alex Caruso": ["OKC","Out","OUT","2026-12-29","Ankle",0,"2026-12-26"],
     "Amari Williams": ["BOS","Day-To-Day","GTD","2026-12-28","Teeth",0,"2026-12-26"],
     "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-27","Back",0,"2026-12-26"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
@@ -34,6 +35,7 @@ const NBA_INJURIES = {
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Grayson Allen": ["CHA","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-26"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
+    "Isaiah Hartenstein": ["OKC","Out","OUT","2026-12-29","Back",0,"2026-12-26"],
     "Isaiah Jackson": ["LAC","Out","OUT","2026-12-27","Illness",0,"2026-12-26"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jabari Smith Jr.": ["HOU","Day-To-Day","GTD","2026-12-27","Ankle",0,"2026-12-26"],
@@ -47,7 +49,7 @@ const NBA_INJURIES = {
     "Jase Richardson": ["ORL","Out","OUT","2026-12-27","Concussion",0,"2026-12-26"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jaylen Clark": ["MIN","Day-To-Day","GTD","2026-12-27","Hamstring",0,"2026-12-26"],
-    "Jaylin Williams": ["OKC","Out","OUT","2026-12-29","Illness",0,"2026-12-24"],
+    "Jaylin Williams": ["OKC","Out","OUT","2026-12-29","Illness",0,"2026-12-26"],
     "Jaylon Tyson": ["CLE","Out","OUT","2026-12-31","Ankle",0,"2026-12-23"],
     "Jett Howard": ["DAL","Out","OUT","2026-12-29","Knee",0,"2026-12-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
