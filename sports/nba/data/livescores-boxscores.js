@@ -4011,9 +4011,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910189",
-      line: "Indiana Pacers @ Utah Jazz (3:53 - 2nd)",
+      line: "Indiana Pacers @ Utah Jazz (2:27 - 2nd)",
       completed: false,
-      statusText: "3:53 - 2nd",
+      statusText: "2:27 - 2nd",
       away: {
         abbr: "IND", name: "Indiana Pacers", score: null,
         players: [

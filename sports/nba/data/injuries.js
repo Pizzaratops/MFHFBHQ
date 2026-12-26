@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-26T22:59:41.418Z",
+  "updated": "2026-12-26T23:03:03.854Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -45,7 +45,7 @@ const NBA_INJURIES = {
     "Jalen Smith": ["CHI","Out","OUT","2026-12-29","Calf",0,"2026-12-25"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
-    "Jamison Battle": ["TOR","Day-To-Day","GTD","2026-12-26","Ankle",0,"2026-12-25"],
+    "Jamison Battle": ["TOR","Day-To-Day","OUT","2026-12-28","Ankle",0,"2026-12-25"],
     "Jase Richardson": ["ORL","Out","OUT","2026-12-27","Concussion",0,"2026-12-26"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jaylen Clark": ["MIN","Day-To-Day","GTD","2026-12-27","Hamstring",0,"2026-12-26"],
