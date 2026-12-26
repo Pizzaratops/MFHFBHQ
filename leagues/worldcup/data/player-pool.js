@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-26T17:02:55.048Z
+//  Stand: 2026-12-26T18:03:14.654Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -418,7 +418,7 @@ const WC_PLAYER_POOL = [
 ["052fs","Garrison Mathews","(N/A)","SG","SG,G,SF,F,Flx","FA"],
 ["03apx","Gary Harris","(N/A)","SG","SG,G,Flx","FA"],
 ["043cj","Gary Payton II","GSW","SG","PG,SG,G,Flx","FA"],
-["04qse","Gary Trent","POR","SG","SG,G,SF,F,Flx","FA"],
+["04qse","Gary Trent","(N/A)","SG","SG,G,SF,F,Flx","FA"],
 ["06giy","George Conditt","(N/A)","PF","PF,F,Flx","FA"],
 ["042o9","Georges Niang","GSW","PF","PF,F,Flx","FA"],
 ["05ujy","Georgios Kalaitzakis","(N/A)","SF","SF,F,Flx","FA"],
