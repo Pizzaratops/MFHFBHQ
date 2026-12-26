@@ -1,12 +1,12 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-26T17:01:11.136Z",
+  "updated": "2026-12-26T17:37:24.985Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Amari Williams": ["BOS","Day-To-Day","GTD","2026-12-28","Teeth",0,"2026-12-26"],
-    "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-26","Back",0,"2026-12-25"],
+    "Anthony Davis": ["WSH","Out","OUT","2026-12-27","Back",0,"2026-12-26"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -28,6 +28,7 @@ const NBA_INJURIES = {
     "Darryn Peterson": ["UTAH","Out","OUT","2026-12-30","Groin",0,"2026-12-15"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","GTD","2026-12-27","Knee",0,"2026-12-25"],
+    "Deandre Ayton": ["WSH","Out","GTD","2026-12-26","Illness",0,"2026-12-26"],
     "DeMar DeRozan": ["DEN","Out","OUT","2027-01-02","Personal",0,"2026-12-24"],
     "Dereck Lively II": ["DAL","Out","OUT","2026-12-29","Foot",0,"2026-12-21"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
@@ -71,7 +72,7 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-29","Hamstring",0,"2026-12-20"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyrie Irving": ["DAL","Out","OUT","2026-12-29","Knee",0,"2026-12-25"],
-    "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-26","Groin",0,"2026-12-25"],
+    "Kyshawn George": ["WSH","Out","OUT","2026-12-27","Groin",0,"2026-12-26"],
     "Landry Shamet": ["NY","Out","GTD","2026-12-27","Calf",0,"2026-12-24"],
     "Lauri Markkanen": ["UTAH","Day-To-Day","GTD","2026-12-26","Calf",0,"2026-12-26"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
