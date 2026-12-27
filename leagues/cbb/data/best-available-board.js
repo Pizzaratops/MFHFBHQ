@@ -1,6 +1,6 @@
 // ============================================================
 //  BEST_AVAILABLE_BOARD — Dizzle CBB, AUTO-GENERIERT von
-//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-27T23:18:14.199Z
+//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2026-12-27T23:55:54.180Z
 // ============================================================
 
 const BEST_AVAILABLE_BOARD = [
@@ -1060,7 +1060,7 @@ const BEST_AVAILABLE_BOARD = [
   {"name":"Dezdrick Lindsay","nbaTeam":"KSU","pos":"F","cls":"Sr","experience":"veteran","minutesAvg":19.3,"z30":-2.8,"bestCat30":"TO","worstCat30":"PTS","lastSeasonRank":2359,"projZ":-1.39,"projMin":19.3,"role":"Rotation","statsWindow":"last-season","compositeScore":-0.88,"signalsUsed":1,"rosZ":-1.17,"rosG":17,"zAct":-1.01,"gLive":11,"rank":1054},
   {"name":"William Whorton","nbaTeam":"Mem","pos":"F","cls":"Sr","experience":"veteran","minutesAvg":10.6,"z30":-2.31,"zSeason":-1.64,"gamesSeason":12,"bestCat30":"BLK","worstCat30":"FT%","projZ":-3.95,"projMin":9.6,"role":"Bank","statsWindow":"season","compositeScore":-0.88,"signalsUsed":2,"rosZ":-1.17,"rosG":17,"zAct":0.68,"gLive":12,"rank":1055},
   {"name":"Davion Hannah","nbaTeam":"SouthCar","pos":"G","cls":"So","experience":"sophomore","nilValue":2,"minutesAvg":14.7,"z30":-3.85,"zSeason":-3.2,"gamesSeason":13,"bestCat30":"FG%","worstCat30":"AST","lastSeasonRank":2816,"projZ":-0.77,"projMin":21.6,"role":"Starter","statsWindow":"season","compositeScore":-1.03,"signalsUsed":2,"rosZ":-1.18,"rosG":17,"zAct":-1.43,"gLive":13,"rank":1056},
-  {"name":"James Nnaji","nbaTeam":"GMas","pos":"C","cls":"So","experience":"sophomore","minutesAvg":15,"z7":-3.76,"z30":-1.76,"bestCat7":"BLK","bestCat30":"BLK","worstCat30":"FT%","projZ":-2.59,"projMin":13.9,"role":"Bank","compositeScore":-1.04,"signalsUsed":2,"rosZ":-1.18,"rosG":16,"zAct":0.23,"gLive":8,"rank":1057},
+  {"name":"James Nnaji","nbaTeam":"GMas","pos":"C","cls":"So","experience":"sophomore","minutesAvg":15.1,"z7":-3.76,"z30":-1.76,"bestCat7":"BLK","bestCat30":"BLK","worstCat30":"FT%","projZ":-2.59,"projMin":13.9,"role":"Bank","compositeScore":-1.04,"signalsUsed":2,"rosZ":-1.18,"rosG":16,"zAct":0.23,"gLive":8,"rank":1057},
   {"name":"Tyler Kropp","nbaTeam":"WaSt","pos":"F","cls":"So","experience":"sophomore","nilValue":1,"minutesAvg":17.2,"z30":-3.39,"zSeason":-3.62,"gamesSeason":15,"bestCat30":"FG%","worstCat30":"AST","projZ":0.91,"projMin":18.5,"role":"Starter","statsWindow":"season","compositeScore":-0.94,"signalsUsed":2,"rosZ":-1.19,"rosG":16,"zAct":-2.32,"gLive":15,"rank":1058},
   {"name":"Tyrell Ward","nbaTeam":"VCU","pos":"G","cls":"Sr","experience":"veteran","minutesAvg":10.9,"z30":-1.63,"zSeason":-3.5,"gamesSeason":13,"bestCat30":"TO","worstCat30":"REB","lastSeasonRank":2709,"projZ":-0.34,"projMin":18,"role":"Rotation","statsWindow":"season","compositeScore":-0.84,"signalsUsed":2,"rosZ":-1.19,"rosG":16,"zAct":-1.71,"gLive":13,"rank":1059},
   {"name":"Andrija Grbovic","nbaTeam":"OkSt","pos":"F","cls":"Sr","experience":"veteran","minutesAvg":13.2,"z30":-5.04,"zSeason":-2.45,"gamesSeason":12,"bestCat30":"FT%","worstCat30":"PTS","lastSeasonRank":2111,"projZ":-2.49,"projMin":13.6,"role":"Bank","statsWindow":"season","compositeScore":-1.16,"signalsUsed":2,"rosZ":-1.2,"rosG":17,"zAct":-0.34,"gLive":12,"rank":1060},
