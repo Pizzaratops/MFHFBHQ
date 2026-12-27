@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-27T20:35:16.626Z",
+ "updated": "2026-12-27T21:21:05.841Z",
  "players": {
   "Jared McCain": [
    {
@@ -47,7 +47,7 @@ const USM_ROLES = {
     "with": {
      "g": 3,
      "min": 22.3,
-     "fpg": 12.7
+     "fpg": 12.8
     },
     "without": {
      "g": 26,
@@ -63,7 +63,7 @@ const USM_ROLES = {
     "with": {
      "g": 3,
      "min": 22.3,
-     "fpg": 12.7
+     "fpg": 12.8
     },
     "without": {
      "g": 26,
@@ -170,7 +170,7 @@ const USM_ROLES = {
     "without": {
      "g": 28,
      "min": 22.2,
-     "fpg": 12.2
+     "fpg": 12.3
     }
    },
    {
@@ -186,7 +186,7 @@ const USM_ROLES = {
     "without": {
      "g": 28,
      "min": 22.2,
-     "fpg": 12.2
+     "fpg": 12.3
     }
    }
   ],
@@ -199,12 +199,12 @@ const USM_ROLES = {
     "with": {
      "g": 14,
      "min": 11.2,
-     "fpg": 4.6
+     "fpg": 4.5
     },
     "without": {
      "g": 9,
      "min": 20,
-     "fpg": 14
+     "fpg": 13.9
     }
    }
   ],
@@ -238,7 +238,7 @@ const USM_ROLES = {
     "without": {
      "g": 5,
      "min": 32,
-     "fpg": 22.1
+     "fpg": 22.2
     }
    }
   ],
@@ -310,7 +310,7 @@ const USM_ROLES = {
     "without": {
      "g": 3,
      "min": 17.7,
-     "fpg": 14
+     "fpg": 14.1
     }
    }
   ],
@@ -341,7 +341,7 @@ const USM_ROLES = {
     "with": {
      "g": 4,
      "min": 25,
-     "fpg": 17.7
+     "fpg": 17.8
     },
     "without": {
      "g": 21,
@@ -362,7 +362,7 @@ const USM_ROLES = {
     "without": {
      "g": 8,
      "min": 33.3,
-     "fpg": 26.8
+     "fpg": 26.9
     }
    }
   ],
@@ -461,7 +461,7 @@ const USM_ROLES = {
     "with": {
      "g": 18,
      "min": 30,
-     "fpg": 13.6
+     "fpg": 13.7
     },
     "without": {
      "g": 13,
@@ -585,7 +585,7 @@ const USM_ROLES = {
     "with": {
      "g": 20,
      "min": 21.1,
-     "fpg": 11.4
+     "fpg": 11.5
     },
     "without": {
      "g": 11,
@@ -608,7 +608,7 @@ const USM_ROLES = {
     "without": {
      "g": 9,
      "min": 31.2,
-     "fpg": 18.5
+     "fpg": 18.6
     }
    },
    {
@@ -619,12 +619,12 @@ const USM_ROLES = {
     "with": {
      "g": 24,
      "min": 25,
-     "fpg": 11.7
+     "fpg": 11.8
     },
     "without": {
      "g": 4,
      "min": 31.3,
-     "fpg": 21.2
+     "fpg": 21.3
     }
    }
   ],
@@ -728,7 +728,7 @@ const USM_ROLES = {
     "without": {
      "g": 8,
      "min": 24.3,
-     "fpg": 17.7
+     "fpg": 17.8
     }
    },
    {
@@ -755,7 +755,7 @@ const USM_ROLES = {
     "with": {
      "g": 17,
      "min": 16.4,
-     "fpg": 8.2
+     "fpg": 8.3
     },
     "without": {
      "g": 5,
@@ -812,7 +812,7 @@ const USM_ROLES = {
     "without": {
      "g": 4,
      "min": 19.3,
-     "fpg": 14.4
+     "fpg": 14.5
     }
    }
   ],
@@ -848,7 +848,7 @@ const USM_ROLES = {
     "without": {
      "g": 6,
      "min": 27.8,
-     "fpg": 19.2
+     "fpg": 19.1
     }
    }
   ],
@@ -861,7 +861,7 @@ const USM_ROLES = {
     "with": {
      "g": 20,
      "min": 24.3,
-     "fpg": 16.1
+     "fpg": 16.2
     },
     "without": {
      "g": 6,
@@ -920,7 +920,7 @@ const USM_ROLES = {
     "without": {
      "g": 7,
      "min": 22.9,
-     "fpg": 14.3
+     "fpg": 14.4
     }
    }
   ],
@@ -969,12 +969,12 @@ const USM_ROLES = {
     "with": {
      "g": 21,
      "min": 18,
-     "fpg": 8.8
+     "fpg": 8.9
     },
     "without": {
      "g": 8,
      "min": 25.5,
-     "fpg": 19.2
+     "fpg": 19.3
     }
    }
   ],
@@ -1034,9 +1034,9 @@ const USM_ROLES = {
   ]
  },
  "pfBase": {
-  "G": 0.0824,
-  "F": 0.0882,
-  "C": 0.1039
+  "G": 0.0822,
+  "F": 0.0878,
+  "C": 0.1042
  },
- "pf": {"precious achiuwa":0.0954,"darius acuff":0.0641,"steven adams":0.1078,"bam adebayo":0.0666,"santi aldama":0.1025,"nickeil alexander walker":0.0803,"grayson allen":0.0705,"jarrett allen":0.0721,"jose alvarado":0.0966,"nate ament":0.1021,"christian anderson":0.0828,"kyle anderson":0.1004,"giannis antetokounmpo":0.0863,"og anunoby":0.0891,"deni avdija":0.0768,"deandre ayton":0.0984,"marvin bagley":0.112,"ace bailey":0.0834,"lamelo ball":0.111,"mo bamba":0.1032,"paolo banchero":0.0857,"desmond bane":0.0896,"dominick barlow":0.0979,"harrison barnes":0.062,"scottie barnes":0.0875,"rj barrett":0.0795,"charles bassey":0.1243,"jamison battle":0.0875,"joan beringer":0.0936,"saddiq bey":0.0564,"goga bitadze":0.1218,"anthony black":0.0902,"leaky black":0.1092,"bogdan bogdanovic":0.0944,"adem bona":0.1357,"devin booker":0.0729,"cam boozer":0.0814,"jamaree bouyea":0.0687,"tony bradley":0.102,"christian braun":0.0789,"trevon brazile":0.0886,"mikal bridges":0.0658,"miles bridges":0.0794,"dillon brooks":0.1025,"mikel brown":0.0821,"jaylen brown":0.079,"kobe brown":0.09,"jalen brunson":0.0659,"carter bryant":0.1046,"thomas bryant":0.1023,"brayden burries":0.0898,"matas buzelis":0.0896,"jamal cain":0.0939,"kentavious caldwell pope":0.08,"toumani camara":0.0926,"clint capela":0.1031,"dylan cardwell":0.1282,"branden carlson":0.1042,"bub carrington":0.0895,"wendell carter":0.1053,"jevon carter":0.0886,"alex caruso":0.0764,"stephon castle":0.0774,"chris cenac":0.0986,"julian champagnie":0.0827,"justin champagnie":0.0868,"max christie":0.0798,"moussa cisse":0.0888,"sidy cissoko":0.099,"jaylen clark":0.0931,"jordan clarkson":0.1123,"nic claxton":0.093,"walter clayton":0.0911,"nique clifford":0.1038,"donovan clingan":0.11,"noah clowney":0.1045,"isaiah collier":0.1021,"john collins":0.1042,"zach collins":0.1165,"mike conley":0.0899,"ryan conwell":0.0942,"bilal coulibaly":0.1109,"cedric coward":0.0842,"isaiah crawford":0.0914,"lj cryer":0.0768,"cade cunningham":0.0761,"steph curry":0.0569,"tristan da silva":0.0699,"pacome dadiet":0.1001,"dyson daniels":0.0817,"anthony davis":0.0721,"demar derozan":0.0865,"egor demin":0.0946,"rayj dennis":0.0995,"moussa diabate":0.0829,"alpha diallo":0.0927,"mohamed diawara":0.1077,"gradey dick":0.098,"ousmane dieng":0.1063,"josh dix":0.0831,"luka doncic":0.0842,"luguentz dort":0.1004,"ayo dosunmu":0.0842,"andre drummond":0.1156,"kris dunn":0.0863,"ryan dunn":0.0657,"kevin durant":0.0604,"aj dybantsa":0.0718,"tari eason":0.0875,"zach edey":0.1366,"vj edgecombe":0.0846,"anthony edwards":0.0752,"justin edwards":0.0829,"zuby ejiofor":0.0963,"keon ellis":0.088,"joel embiid":0.0777,"noa essengue":0.1543,"tacko fall":0.1238,"jeremiah fears":0.0954,"kyle filipowski":0.1194,"cooper flagg":0.0741,"rasheer fleming":0.0869,"kingston flemings":0.0998,"simone fontecchio":0.1067,"deaaron fox":0.0737,"dan gafford":0.1068,"myron gardner":0.0932,"darius garland":0.0614,"luka garza":0.1317,"keyonte george":0.0745,"kyshawn george":0.0992,"paul george":0.0959,"josh giddey":0.0583,"shai gilgeous alexander":0.0633,"collin gillespie":0.0719,"jakobi gillespie":0.0935,"rudy gobert":0.0888,"hugo gonzalez":0.0863,"jordan goodwin":0.0914,"aaron gordon":0.0891,"jerami grant":0.0781,"allen graves":0.1026,"aj green":0.0971,"draymond green":0.088,"jalen green":0.0641,"javonte green":0.0908,"josh green":0.0914,"quentin grimes":0.067,"rui hachimura":0.0654,"tyrese haliburton":0.0578,"tim hardaway":0.0713,"james harden":0.0617,"ej harkless":0.0991,"ron harper":0.089,"dylan harper":0.0667,"tobias harris":0.0846,"josh hart":0.086,"isaiah hartenstein":0.0985,"sam hauser":0.0737,"jordan hawkins":0.0641,"jaxson hayes":0.1122,"scoot henderson":0.1103,"taylor hendricks":0.0841,"tyler herro":0.0514,"mario hezonja":0.0935,"buddy hield":0.0902,"jrue holiday":0.0648,"ron holland":0.1124,"chet holmgren":0.0807,"bryce hopkins":0.0914,"al horford":0.0816,"kevin huerter":0.0744,"jay huff":0.1066,"deandre hunter":0.0838,"bones hyland":0.0806,"oso ighodaro":0.1234,"graham ike":0.1188,"brandon ingram":0.0741,"kyrie irving":0.0696,"jaren jackson":0.1125,"gg jackson":0.0947,"isaiah jackson":0.1497,"quenton jackson":0.0968,"trayce jackson davis":0.0846,"kasparas jakucionis":0.0991,"lebron james":0.0641,"sion james":0.0908,"jaime jaquez":0.0761,"daniss jenkins":0.0809,"ty jerome":0.0606,"isaiah joe":0.0734,"morez johnson":0.1298,"cam johnson":0.0691,"chaney johnson":0.1122,"jalen johnson":0.0789,"keldon johnson":0.0867,"tre johnson":0.0897,"nikola jokic":0.0827,"derrick jones":0.0692,"herb jones":0.1269,"spencer jones":0.0979,"tre jones":0.063,"tyus jones":0.067,"deandre jordan":0.0994,"nikola jovic":0.0909,"ryan kalkbrenner":0.1002,"alex karaban":0.0914,"luke kennard":0.0737,"jayson kent":0.0816,"walker kessler":0.0946,"corey kispert":0.0689,"dalton knecht":0.0936,"tyler kolek":0.088,"luke kornet":0.1007,"vit krejci":0.0933,"jonathan kuminga":0.0906,"kyle kuzma":0.0792,"jake laravia":0.1106,"zach lavine":0.0745,"jock landale":0.1046,"chaz lanier":0.0806,"pelle larsson":0.0873,"caris levert":0.0777,"yaxel lendeborg":0.0868,"malevy leons":0.0943,"damian lillard":0.0544,"brook lopez":0.1031,"trey lyles":0.065,"khaman maluach":0.1264,"sandro mamukelashvili":0.0776,"terrence mann":0.1071,"aday mara":0.0912,"lauri markkanen":0.0754,"naji marshall":0.0792,"alijah martin":0.0941,"caleb martin":0.0885,"jahmai mashack":0.0977,"bennedict mathurin":0.0812,"karlo matkovic":0.1072,"tyrese maxey":0.0679,"miles mcbride":0.0851,"jared mccain":0.0779,"cj mccollum":0.0803,"tj mcconnell":0.0682,"jaden mcdaniels":0.102,"bryce mcgowens":0.1044,"jordan mclaughlin":0.0775,"liam mcneeley":0.0914,"deanthony melton":0.0929,"sam merrill":0.1156,"khris middleton":0.1031,"baba miller":0.1081,"brandon miller":0.0944,"leonard miller":0.1131,"yves missi":0.1035,"ajay mitchell":0.0943,"davion mitchell":0.0731,"donovan mitchell":0.0806,"evan mobley":0.0777,"jonathan mogbo":0.0956,"malik monk":0.0799,"alex morales":0.0922,"ja morant":0.0753,"trey murphy":0.0712,"dejounte murray":0.0729,"jamal murray":0.0636,"keegan murray":0.0687,"kris murray":0.086,"collin murray boyles":0.1115,"svi mykhailiuk":0.0827,"larry nance":0.0983,"pete nance":0.0809,"grant nelson":0.0964,"andrew nembhard":0.0774,"ryan nembhard":0.1041,"aaron nesmith":0.0976,"georges niang":0.0875,"yanic konan niederhauser":0.1284,"jusuf nurkic":0.1253,"royce oneale":0.0776,"josh okogie":0.0956,"onyeka okongwu":0.0976,"ebuka okorie":0.0783,"isaac okoro":0.0895,"norchad omier":0.1206,"kelly oubre":0.0912,"gary payton":0.0897,"koa peat":0.1035,"micah peavy":0.0889,"darryn peterson":0.092,"labaron philon":0.0739,"jaron pierre":0.0964,"scotty pippen":0.0975,"daeqwon plowden":0.0815,"brandin podziemski":0.0746,"jakob poeltl":0.1301,"jordan poole":0.1169,"kevin porter":0.0951,"mike porter":0.0735,"craig porter":0.0818,"bobby portis":0.0927,"quinten post":0.1248,"micah potter":0.0966,"norman powell":0.0771,"payton pritchard":0.0681,"tyrese proctor":0.0979,"olivier maxence prosper":0.1048,"zyon pullin":0.0811,"derik queen":0.0943,"neemias queta":0.1216,"immanuel quickley":0.0699,"julius randle":0.0911,"maxime raynaud":0.1137,"austin reaves":0.0672,"tarris reed":0.1457,"paul reed":0.1067,"naz reid":0.0843,"will richard":0.0902,"jase richardson":0.0846,"will riley":0.09,"zaccharie risacher":0.0917,"duncan robinson":0.082,"mitch robinson":0.1131,"ryan rollins":0.097,"domantas sabonis":0.1099,"tidjane salaun":0.1004,"kobe sanders":0.076,"gui santos":0.0843,"alex sarr":0.0926,"marcus sasser":0.0868,"baylor scheierman":0.0876,"dennis schroder":0.0835,"jaylin sellers":0.0904,"alperen sengun":0.1016,"brice sensabaugh":0.077,"collin sexton":0.1054,"landry shamet":0.0634,"terrence shannon":0.0743,"emanuel sharp":0.1474,"dayron sharpe":0.1175,"jamal shead":0.1003,"reed sheppard":0.0764,"pascal siakam":0.0682,"anfernee simons":0.0821,"jericho sims":0.1043,"jalen slawson":0.0956,"javon small":0.0781,"marcus smart":0.1017,"tolu smith":0.1064,"jabari smith":0.0777,"braden smith":0.0842,"dru smith":0.1057,"jalen smith":0.1046,"malachi smith":0.0821,"cam spencer":0.0685,"hannes steinbach":0.0777,"isaiah stewart":0.1295,"bennett stirtz":0.0791,"julian strawther":0.11,"max strus":0.0898,"jalen suggs":0.099,"dailyn swain":0.089,"jaesean tate":0.0937,"jayson tatum":0.0555,"adou thiero":0.0876,"cam thomas":0.0768,"meleek thomas":0.103,"amen thompson":0.0717,"ausar thompson":0.0917,"klay thompson":0.0773,"bruce thornton":0.0826,"matisse thybulle":0.0768,"nikola topic":0.0973,"obi toppin":0.0652,"karl anthony towns":0.1087,"nolan traore":0.0812,"gary trent":0.0928,"oscar tshiebwe":0.1002,"myles turner":0.1219,"jaylon tyson":0.1131,"fred vanvleet":0.0797,"jarred vanderbilt":0.1105,"devin vassell":0.058,"gabe vincent":0.1038,"nikola vucevic":0.088,"dean wade":0.0738,"keaton wagler":0.098,"franz wagner":0.0747,"moe wagner":0.1152,"jabari walker":0.0936,"jarace walker":0.0817,"jordan walsh":0.1124,"jakobe walter":0.0879,"kelel ware":0.1062,"pj washington":0.0827,"trendon watford":0.1136,"peyton watson":0.0905,"jaylen wells":0.0856,"victor wembanyama":0.0776,"coby white":0.0761,"derrick white":0.062,"aaron wiggins":0.0706,"andrew wiggins":0.0803,"rob williams":0.0935,"brandon williams":0.0877,"cody williams":0.0877,"grant williams":0.0906,"jalen williams":0.0879,"jaylin williams":0.0739,"kenrich williams":0.075,"pat williams":0.0863,"ziaire williams":0.108,"zion williamson":0.0934,"caleb wilson":0.0831,"james wiseman":0.1254,"danny wolf":0.1063,"yang hansen":0.1124,"trae young":0.0595,"chris youngblood":0.1104,"ivica zubac":0.0826}
+ "pf": {"precious achiuwa":0.0952,"darius acuff":0.0651,"steven adams":0.1049,"bam adebayo":0.0691,"santi aldama":0.095,"nickeil alexander walker":0.0842,"grayson allen":0.0704,"jarrett allen":0.0693,"jose alvarado":0.0988,"nate ament":0.0995,"christian anderson":0.0744,"kyle anderson":0.1021,"giannis antetokounmpo":0.0886,"og anunoby":0.0899,"deni avdija":0.0779,"deandre ayton":0.1015,"marvin bagley":0.1073,"ace bailey":0.0846,"lamelo ball":0.1079,"mo bamba":0.1034,"paolo banchero":0.0854,"desmond bane":0.0878,"dominick barlow":0.1053,"harrison barnes":0.061,"scottie barnes":0.0874,"rj barrett":0.0833,"charles bassey":0.1252,"jamison battle":0.0849,"joan beringer":0.0937,"saddiq bey":0.0566,"tyler bilodeau":0.0897,"goga bitadze":0.1219,"nate bittle":0.1263,"anthony black":0.0866,"leaky black":0.1081,"bogdan bogdanovic":0.094,"adem bona":0.1386,"devin booker":0.0761,"cam boozer":0.0813,"jamaree bouyea":0.0661,"tony bradley":0.1022,"christian braun":0.0803,"trevon brazile":0.0885,"mikal bridges":0.0653,"miles bridges":0.0775,"dillon brooks":0.1024,"mikel brown":0.0816,"jaylen brown":0.0789,"kobe brown":0.0897,"jalen brunson":0.0636,"carter bryant":0.1101,"thomas bryant":0.102,"brayden burries":0.0905,"matas buzelis":0.0919,"jamal cain":0.0925,"kentavious caldwell pope":0.0822,"toumani camara":0.0887,"clint capela":0.1033,"dylan cardwell":0.1304,"branden carlson":0.1019,"cam carr":0.0851,"bub carrington":0.0895,"wendell carter":0.1052,"jevon carter":0.0863,"alex caruso":0.0733,"stephon castle":0.0784,"chris cenac":0.097,"julian champagnie":0.0791,"justin champagnie":0.0865,"cam christie":0.0726,"max christie":0.0758,"moussa cisse":0.0859,"sidy cissoko":0.1016,"jaylen clark":0.0867,"jordan clarkson":0.1151,"nic claxton":0.0983,"walter clayton":0.0882,"nique clifford":0.1004,"donovan clingan":0.1124,"noah clowney":0.1066,"isaiah collier":0.1011,"john collins":0.1046,"zach collins":0.1197,"mike conley":0.0883,"ryan conwell":0.1006,"bilal coulibaly":0.11,"cedric coward":0.084,"isaiah crawford":0.0901,"lj cryer":0.0784,"cade cunningham":0.076,"steph curry":0.055,"tristan da silva":0.0686,"pacome dadiet":0.0996,"dyson daniels":0.0837,"anthony davis":0.0719,"sergio de larrea":0.084,"demar derozan":0.0839,"egor demin":0.0904,"rayj dennis":0.1056,"moussa diabate":0.083,"alpha diallo":0.0889,"mohamed diawara":0.1074,"gradey dick":0.0993,"ousmane dieng":0.1014,"josh dix":0.0806,"luka doncic":0.0858,"luguentz dort":0.0953,"ayo dosunmu":0.0856,"andre drummond":0.1154,"kris dunn":0.0896,"ryan dunn":0.0691,"kevin durant":0.0612,"aj dybantsa":0.069,"tari eason":0.087,"zach edey":0.1433,"vj edgecombe":0.0829,"anthony edwards":0.0751,"justin edwards":0.0829,"zuby ejiofor":0.0936,"keon ellis":0.0868,"joel embiid":0.0777,"noa essengue":0.1586,"tacko fall":0.1333,"jeremiah fears":0.0952,"kyle filipowski":0.1196,"cooper flagg":0.0713,"rasheer fleming":0.0904,"kingston flemings":0.0986,"simone fontecchio":0.106,"deaaron fox":0.0736,"dan gafford":0.1014,"myron gardner":0.0843,"darius garland":0.0609,"luka garza":0.1304,"keyonte george":0.0742,"kyshawn george":0.0968,"paul george":0.0916,"josh giddey":0.0589,"shai gilgeous alexander":0.0648,"collin gillespie":0.0709,"jakobi gillespie":0.0871,"rudy gobert":0.085,"hugo gonzalez":0.0843,"jordan goodwin":0.0916,"aaron gordon":0.0881,"jerami grant":0.0741,"allen graves":0.0978,"aj green":0.0945,"draymond green":0.0907,"jalen green":0.0608,"javonte green":0.0915,"josh green":0.0913,"quentin grimes":0.0661,"rui hachimura":0.0697,"tyrese haliburton":0.0577,"tim hardaway":0.0704,"james harden":0.0613,"ej harkless":0.096,"ron harper":0.0916,"dylan harper":0.0642,"tobias harris":0.0913,"josh hart":0.09,"isaiah hartenstein":0.097,"sam hauser":0.0733,"jordan hawkins":0.0631,"jaxson hayes":0.1142,"scoot henderson":0.1099,"taylor hendricks":0.0879,"tyler herro":0.0514,"mario hezonja":0.0933,"buddy hield":0.0896,"jrue holiday":0.0647,"ron holland":0.1114,"chet holmgren":0.0804,"bryce hopkins":0.0938,"al horford":0.0803,"kevin huerter":0.0736,"jay huff":0.1041,"deandre hunter":0.0859,"bones hyland":0.0811,"oso ighodaro":0.1227,"graham ike":0.1205,"brandon ingram":0.0703,"kyrie irving":0.0696,"jaren jackson":0.1208,"gg jackson":0.0945,"isaiah jackson":0.1495,"quenton jackson":0.0967,"trayce jackson davis":0.0843,"kasparas jakucionis":0.099,"lebron james":0.0628,"sion james":0.0889,"jaime jaquez":0.076,"daniss jenkins":0.0804,"ty jerome":0.0605,"isaiah joe":0.0717,"morez johnson":0.1252,"cam johnson":0.0709,"jalen johnson":0.0788,"keldon johnson":0.0866,"tre johnson":0.0916,"nikola jokic":0.0829,"derrick jones":0.0681,"herb jones":0.1267,"spencer jones":0.0995,"tre jones":0.0585,"tyus jones":0.0658,"deandre jordan":0.1001,"nikola jovic":0.081,"ryan kalkbrenner":0.0988,"alex karaban":0.0911,"luke kennard":0.08,"jayson kent":0.0829,"walker kessler":0.0945,"corey kispert":0.067,"dalton knecht":0.0892,"tyler kolek":0.0946,"luke kornet":0.0955,"vit krejci":0.0932,"jonathan kuminga":0.0897,"kyle kuzma":0.0776,"jake laravia":0.1071,"zach lavine":0.0767,"jock landale":0.1066,"chaz lanier":0.0791,"pelle larsson":0.0877,"caris levert":0.0776,"yaxel lendeborg":0.0837,"malevy leons":0.0957,"damian lillard":0.0544,"brook lopez":0.1006,"trey lyles":0.0644,"khaman maluach":0.1283,"sandro mamukelashvili":0.0842,"terrence mann":0.1069,"aday mara":0.0904,"lauri markkanen":0.0705,"naji marshall":0.0777,"alijah martin":0.0926,"caleb martin":0.0898,"jahmai mashack":0.0976,"bennedict mathurin":0.0811,"karlo matkovic":0.107,"tyrese maxey":0.0671,"miles mcbride":0.085,"jared mccain":0.0755,"cj mccollum":0.0802,"tj mcconnell":0.0652,"jaden mcdaniels":0.1036,"bryce mcgowens":0.1029,"jordan mclaughlin":0.0767,"liam mcneeley":0.091,"deanthony melton":0.0928,"sam merrill":0.1097,"khris middleton":0.1036,"baba miller":0.1088,"brandon miller":0.0901,"leonard miller":0.1123,"yves missi":0.1021,"ajay mitchell":0.0942,"davion mitchell":0.0744,"donovan mitchell":0.0809,"evan mobley":0.0761,"jonathan mogbo":0.0953,"malik monk":0.0756,"alex morales":0.0929,"ja morant":0.0726,"trey murphy":0.0749,"dejounte murray":0.0715,"jamal murray":0.0628,"keegan murray":0.0685,"kris murray":0.0854,"collin murray boyles":0.1084,"svi mykhailiuk":0.0807,"larry nance":0.0988,"pete nance":0.0912,"grant nelson":0.1055,"andrew nembhard":0.0737,"ryan nembhard":0.1051,"aaron nesmith":0.0992,"georges niang":0.0888,"yanic konan niederhauser":0.1372,"jusuf nurkic":0.1252,"royce oneale":0.0773,"josh okogie":0.0955,"onyeka okongwu":0.0963,"ebuka okorie":0.0835,"isaac okoro":0.0889,"norchad omier":0.1218,"kelly oubre":0.0894,"gary payton":0.0916,"koa peat":0.1031,"micah peavy":0.0924,"darryn peterson":0.092,"labaron philon":0.0742,"jalen pickett":0.0734,"jaron pierre":0.0961,"scotty pippen":0.1029,"daeqwon plowden":0.0837,"brandin podziemski":0.074,"jakob poeltl":0.128,"jordan poole":0.1184,"kevin porter":0.0997,"mike porter":0.0728,"craig porter":0.0852,"bobby portis":0.0982,"quinten post":0.125,"micah potter":0.0946,"norman powell":0.0804,"payton pritchard":0.0681,"tyrese proctor":0.0978,"olivier maxence prosper":0.1024,"zyon pullin":0.0772,"derik queen":0.0951,"neemias queta":0.1189,"immanuel quickley":0.0712,"julius randle":0.0895,"maxime raynaud":0.1189,"austin reaves":0.0658,"tarris reed":0.1469,"paul reed":0.1096,"naz reid":0.085,"will richard":0.0895,"jase richardson":0.0845,"will riley":0.0907,"zaccharie risacher":0.0918,"duncan robinson":0.0838,"mitch robinson":0.1167,"ryan rollins":0.0971,"domantas sabonis":0.1105,"tidjane salaun":0.1015,"kobe sanders":0.0855,"gui santos":0.0822,"alex sarr":0.0951,"marcus sasser":0.0884,"baylor scheierman":0.0877,"dennis schroder":0.0829,"jaylin sellers":0.0929,"alperen sengun":0.099,"brice sensabaugh":0.0764,"collin sexton":0.1081,"landry shamet":0.0634,"terrence shannon":0.0779,"emanuel sharp":0.1499,"dayron sharpe":0.1201,"jamal shead":0.098,"reed sheppard":0.0772,"pascal siakam":0.0677,"anfernee simons":0.0802,"jericho sims":0.107,"jalen slawson":0.0955,"javon small":0.0795,"marcus smart":0.1005,"tolu smith":0.1127,"jabari smith":0.0776,"braden smith":0.0841,"dru smith":0.1008,"jalen smith":0.1044,"malachi smith":0.0808,"cam spencer":0.0687,"hannes steinbach":0.0766,"isaiah stewart":0.1286,"bennett stirtz":0.0776,"julian strawther":0.1136,"max strus":0.0843,"jalen suggs":0.0997,"dailyn swain":0.0869,"jaesean tate":0.0922,"jayson tatum":0.054,"adou thiero":0.0961,"cam thomas":0.0791,"meleek thomas":0.0996,"amen thompson":0.0723,"ausar thompson":0.0915,"klay thompson":0.0738,"bruce thornton":0.084,"matisse thybulle":0.0747,"nikola topic":0.0947,"obi toppin":0.064,"karl anthony towns":0.1073,"nolan traore":0.0811,"gary trent":0.0911,"oscar tshiebwe":0.0998,"myles turner":0.122,"jaylon tyson":0.1129,"fred vanvleet":0.0787,"jarred vanderbilt":0.1103,"devin vassell":0.0579,"gabe vincent":0.1012,"nikola vucevic":0.091,"dean wade":0.0701,"keaton wagler":0.1004,"franz wagner":0.0745,"moe wagner":0.119,"jabari walker":0.0951,"jarace walker":0.0811,"jordan walsh":0.1111,"jakobe walter":0.0872,"kelel ware":0.1052,"pj washington":0.0826,"trendon watford":0.1173,"peyton watson":0.0892,"jaylen wells":0.0878,"victor wembanyama":0.0789,"blake wesley":0.0848,"coby white":0.0797,"derrick white":0.0622,"aaron wiggins":0.0705,"andrew wiggins":0.0693,"rob williams":0.0947,"brandon williams":0.0825,"cody williams":0.0876,"grant williams":0.0896,"jalen williams":0.0877,"jaylin williams":0.0736,"kenrich williams":0.0744,"pat williams":0.0867,"ziaire williams":0.1074,"zion williamson":0.0938,"caleb wilson":0.0832,"james wiseman":0.128,"danny wolf":0.1115,"yang hansen":0.1101,"trae young":0.0616,"chris youngblood":0.1103,"ivica zubac":0.0856}
 };
