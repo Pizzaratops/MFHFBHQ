@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T22:03:32.482Z",
+  "generatedAt": "2026-12-27T23:37:06.639Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -805,7 +805,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 13.9,
-          "projPoints": 16.3
+          "projPoints": 16.4
         },
         {
           "name": "Tory Horton",
@@ -2474,7 +2474,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.1,
           "last3AvgPoints": 12.5,
-          "projPoints": 20.6
+          "projPoints": 20.7
         },
         {
           "name": "Justin Herbert",
@@ -2926,7 +2926,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
@@ -3651,7 +3651,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
@@ -4285,7 +4285,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5,
           "last3AvgPoints": 4.5,
-          "projPoints": 10
+          "projPoints": 10.1
         },
         {
           "name": "Cam Little",
@@ -4296,7 +4296,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12,
           "last3AvgPoints": 7.7,
-          "projPoints": 10.7
+          "projPoints": 10.8
         },
         {
           "name": "Baltimore Ravens",
