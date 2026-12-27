@@ -100,7 +100,7 @@ const DYNASTY_LIVE = [
   { name: "DeMar DeRozan", baseRank: 210, liveRank: 244, delta: -34, games: 26, expRank: 100, seasonRank: 245, shift: -0.15, source: "season" },
   { name: "Nolan Traoré", baseRank: 229, liveRank: 200, delta: 29, games: 14, expRank: 319, seasonRank: 150, shift: 0.13, source: "season" },
   { name: "Brice Sensabaugh", baseRank: 231, liveRank: 211, delta: 20, games: 32, expRank: 249, seasonRank: 167, shift: 0.09, source: "season" },
-  { name: "Bennett Stirtz", baseRank: 234, liveRank: 202, delta: 32, games: 32, expRank: 350, seasonRank: 183, shift: 0.15, source: "season" },
+  { name: "Bennett Stirtz", baseRank: 234, liveRank: 202, delta: 32, games: 32, expRank: 350, seasonRank: 182, shift: 0.15, source: "season" },
   { name: "Keon Ellis", baseRank: 236, liveRank: 259, delta: -23, games: 28, expRank: 161, seasonRank: 276, shift: -0.09, source: "season" },
   { name: "Meleek Thomas", baseRank: 252, liveRank: 216, delta: 36, games: 26, expRank: 320, seasonRank: 170, shift: 0.15, source: "season" },
   { name: "Nikola Vučević", baseRank: 253, liveRank: 282, delta: -29, games: 27, expRank: 135, seasonRank: 256, shift: -0.11, source: "season" },
