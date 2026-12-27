@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-27T06:01:10.299Z",
+  "updated": "2026-12-27T07:01:26.550Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -23,7 +23,7 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","OUT","2026-12-29","Calf",0,"2026-12-15"],
     "Coby White": ["CHA","Day-To-Day","GTD","2026-12-29","Groin",0,"2026-12-26"],
     "Damian Lillard": ["POR","Out","OUT","2027-01-02","Calf",0,"2026-12-15"],
-    "Darius Garland": ["LAC","Out","OUT","2026-12-27","Ankle",0,"2026-12-26"],
+    "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-27","Ankle",0,"2026-12-27"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","OUT","2026-12-28","Knee",0,"2026-12-27"],
@@ -93,9 +93,9 @@ const NBA_INJURIES = {
     "Ousmane Dieng": ["MIL","Out","OUT","2026-12-29","Finger",0,"2026-12-26"],
     "P.J. Washington": ["DAL","Out","GTD","2026-12-29","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
-    "Patrick Williams": ["CHI","Out","OUT","2026-12-29","Hamstring",0,"2026-12-26"],
+    "Patrick Williams": ["CHI","Day-To-Day","GTD","2026-12-29","Hamstring",0,"2026-12-27"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
-    "Quinten Post": ["MEM","Out","OUT","2026-12-27","Ankle",0,"2026-12-26"],
+    "Quinten Post": ["MEM","Out","GTD","2026-12-27","Ankle",0,"2026-12-26"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Day-To-Day","GTD","2026-12-27","Illness",0,"2026-12-27"],
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-28","Knee",0,"2026-12-20"],
