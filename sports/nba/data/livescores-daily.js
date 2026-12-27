@@ -9245,7 +9245,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-26": {
-      games: ["Portland Trail Blazers 113 @ Washington Wizards 123 (Final)","Charlotte Hornets 111 @ Atlanta Hawks 107 (Final)","Indiana Pacers 118 @ Utah Jazz 114 (Final)","New Orleans Pelicans 110 @ Brooklyn Nets 113 (Final)","Toronto Raptors 84 @ Orlando Magic 94 (Final)","Detroit Pistons 115 @ Chicago Bulls 106 (Final)","Phoenix Suns 109 @ Dallas Mavericks 117 (Final)","Memphis Grizzlies @ LA Clippers (2:59 - 1st)"],
+      games: ["Portland Trail Blazers 113 @ Washington Wizards 123 (Final)","Charlotte Hornets 111 @ Atlanta Hawks 107 (Final)","Indiana Pacers 118 @ Utah Jazz 114 (Final)","New Orleans Pelicans 110 @ Brooklyn Nets 113 (Final)","Toronto Raptors 84 @ Orlando Magic 94 (Final)","Detroit Pistons 115 @ Chicago Bulls 106 (Final)","Phoenix Suns 109 @ Dallas Mavericks 117 (Final)","Memphis Grizzlies @ LA Clippers (8:57 - 3rd)"],
       leagueAvg: { fg: 45.8, ft: 77.7 },
       players: [
         { rank: 1, name: "Alex Sarr", team: "WSH", min: 32, pts: 24, reb: 10, ast: 0, stl: 4, blk: 4, to: 1, tpm: 4, fgPct: 55.6, ftPct: 0, composite: 10.86, zScores: { pts: 1.537, reb: 1.711, ast: -0.906, stl: 3.103, blk: 4.533, tpm: 2.165, fgImpact: 1.122, ftImpact: -2.647, to: 0.244 } },

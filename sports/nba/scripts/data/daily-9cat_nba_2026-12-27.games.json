@@ -1,0 +1,222 @@
+{
+  "league": "nba",
+  "date": "2026-12-27",
+  "games": [
+    {
+      "id": "401910195",
+      "line": "Oklahoma City Thunder @ Houston Rockets (12/27 - 3:30 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 3:30 PM EST",
+      "away": {
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "HOU",
+        "name": "Houston Rockets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910196",
+      "line": "Washington Wizards @ Cleveland Cavaliers (12/27 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 6:00 PM EST",
+      "away": {
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910197",
+      "line": "Charlotte Hornets @ Miami Heat (12/27 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 6:00 PM EST",
+      "away": {
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910198",
+      "line": "Brooklyn Nets @ New York Knicks (12/27 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 6:00 PM EST",
+      "away": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910199",
+      "line": "Milwaukee Bucks @ Orlando Magic (12/27 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 6:00 PM EST",
+      "away": {
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910200",
+      "line": "Utah Jazz @ Sacramento Kings (12/27 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 6:00 PM EST",
+      "away": {
+        "abbr": "UTAH",
+        "name": "Utah Jazz",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910201",
+      "line": "Portland Trail Blazers @ Detroit Pistons (12/27 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 7:00 PM EST",
+      "away": {
+        "abbr": "POR",
+        "name": "Portland Trail Blazers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910202",
+      "line": "Atlanta Hawks @ San Antonio Spurs (12/27 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 7:00 PM EST",
+      "away": {
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910203",
+      "line": "Indiana Pacers @ Denver Nuggets (12/27 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 8:00 PM EST",
+      "away": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910204",
+      "line": "Minnesota Timberwolves @ Golden State Warriors (12/27 - 8:30 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 8:30 PM EST",
+      "away": {
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GS",
+        "name": "Golden State Warriors",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910205",
+      "line": "Philadelphia 76ers @ LA Clippers (12/27 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 9:00 PM EST",
+      "away": {
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LAC",
+        "name": "LA Clippers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910206",
+      "line": "Memphis Grizzlies @ Los Angeles Lakers (12/27 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 9:00 PM EST",
+      "away": {
+        "abbr": "MEM",
+        "name": "Memphis Grizzlies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
