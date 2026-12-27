@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T12:03:46.699Z",
+  "generatedAt": "2026-12-27T12:55:59.824Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2496,7 +2496,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 22.4,
           "last3AvgPoints": 21,
-          "projPoints": 18.4
+          "projPoints": 18.3
         },
         {
           "name": "Rachaad White",
@@ -3958,7 +3958,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.2,
           "last3AvgPoints": 12.2,
-          "projPoints": 17
+          "projPoints": 17.1
         },
         {
           "name": "De'Von Achane",
