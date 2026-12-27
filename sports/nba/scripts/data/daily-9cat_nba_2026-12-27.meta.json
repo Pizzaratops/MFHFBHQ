@@ -1,0 +1,22 @@
+{
+  "league": "nba",
+  "date": "2026-12-27",
+  "games": [
+    "Oklahoma City Thunder 119 @ Houston Rockets 102 (Final)",
+    "Washington Wizards @ Cleveland Cavaliers (12/27 - 6:00 PM EST)",
+    "Charlotte Hornets @ Miami Heat (12/27 - 6:00 PM EST)",
+    "Brooklyn Nets @ New York Knicks (12/27 - 6:00 PM EST)",
+    "Milwaukee Bucks @ Orlando Magic (12/27 - 6:00 PM EST)",
+    "Utah Jazz @ Sacramento Kings (12/27 - 6:00 PM EST)",
+    "Portland Trail Blazers @ Detroit Pistons (12/27 - 7:00 PM EST)",
+    "Atlanta Hawks @ San Antonio Spurs (12/27 - 7:00 PM EST)",
+    "Indiana Pacers @ Denver Nuggets (12/27 - 8:00 PM EST)",
+    "Minnesota Timberwolves @ Golden State Warriors (12/27 - 8:30 PM EST)",
+    "Philadelphia 76ers @ LA Clippers (12/27 - 9:00 PM EST)",
+    "Memphis Grizzlies @ Los Angeles Lakers (12/27 - 9:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 45,
+    "ft": 76.7
+  }
+}
