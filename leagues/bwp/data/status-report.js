@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-26T23:29:35.914Z",
+  "generatedAt": "2026-12-27T00:03:30.248Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -812,11 +812,11 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "JAX",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 13.9,
-          "projPoints": 16.4
+          "projPoints": 16.3
         },
         {
           "name": "Tory Horton",
@@ -1559,14 +1559,14 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.8,
           "last3AvgPoints": 8.8,
-          "projPoints": 9
+          "projPoints": 9.1
         },
         {
           "name": "Anthony Richardson Sr.",
           "pos": "QB",
           "nfl": "IND",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 16.4,
           "last3AvgPoints": 21.5,
@@ -1671,18 +1671,18 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "JAX",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 13.7,
-          "projPoints": 15.3
+          "projPoints": 15.2
         },
         {
           "name": "Quinn Ewers",
           "pos": "QB",
           "nfl": "JAX",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 2.9,
           "last3AvgPoints": 2.9,
@@ -2288,7 +2288,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "BUF",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 26.3,
           "last3AvgPoints": 16.1,
@@ -2448,7 +2448,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "BUF",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 29.3,
           "last3AvgPoints": 18.9,
@@ -2514,8 +2514,8 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "CIN",
           "isStarter": true,
-          "status": "Q",
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
           "projPoints": null
@@ -2532,7 +2532,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 1,
+      "flaggedCount": 2,
       "po": {
         "week": 16,
         "state": "raus"
@@ -4103,7 +4103,7 @@ const STATUS_REPORT_DATA = {
           "pos": "K",
           "nfl": "PIT",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 9,
