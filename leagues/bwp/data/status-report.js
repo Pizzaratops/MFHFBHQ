@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T12:55:59.824Z",
+  "generatedAt": "2026-12-27T14:03:25.022Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -110,9 +110,9 @@ const STATUS_REPORT_DATA = {
           "name": "Drake Maye",
           "pos": "QB",
           "nfl": "NE",
-          "isStarter": false,
+          "isStarter": true,
           "status": "O",
-          "flag": false,
+          "flag": true,
           "lastGamePoints": 0,
           "last3AvgPoints": 0,
           "projPoints": 0
@@ -206,7 +206,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 7.9
         }
       ],
-      "flaggedCount": 0,
+      "flaggedCount": 1,
       "po": {
         "week": 16,
         "state": "raus"
@@ -1548,7 +1548,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.6,
           "last3AvgPoints": 24.1,
-          "projPoints": 20.4
+          "projPoints": 20.5
         },
         {
           "name": "Jordan Mason",
@@ -1697,7 +1697,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.4,
           "last3AvgPoints": 3.4,
-          "projPoints": 6.4
+          "projPoints": 6.5
         },
         {
           "name": "Gavin Bartholomew",
@@ -1829,7 +1829,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.8,
           "last3AvgPoints": 11.5,
-          "projPoints": 11.4
+          "projPoints": 11.5
         },
         {
           "name": "Courtland Sutton",
@@ -1906,7 +1906,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 23.6,
           "last3AvgPoints": 24.1,
-          "projPoints": 20.4
+          "projPoints": 20.5
         },
         {
           "name": "Rashid Shaheed",
@@ -2270,7 +2270,7 @@ const STATUS_REPORT_DATA = {
           "flag": true,
           "lastGamePoints": null,
           "last3AvgPoints": 10.6,
-          "projPoints": 4.9
+          "projPoints": 4.8
         },
         {
           "name": "Patrick Mahomes",
@@ -2281,7 +2281,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.5,
           "last3AvgPoints": 12.5,
-          "projPoints": 17.8
+          "projPoints": 17.9
         },
         {
           "name": "DJ Moore",
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.3,
           "last3AvgPoints": 2.7,
-          "projPoints": 10.1
+          "projPoints": 10.2
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -2496,7 +2496,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 22.4,
           "last3AvgPoints": 21,
-          "projPoints": 18.3
+          "projPoints": 18.4
         },
         {
           "name": "Rachaad White",
@@ -3958,7 +3958,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.2,
           "last3AvgPoints": 12.2,
-          "projPoints": 17.1
+          "projPoints": 17
         },
         {
           "name": "De'Von Achane",
@@ -4085,7 +4085,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.9,
           "last3AvgPoints": 2.8,
-          "projPoints": 6.1
+          "projPoints": 6.2
         },
         {
           "name": "Denzel Boston",
@@ -4591,7 +4591,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 24.8,
           "last3AvgPoints": 18.1,
-          "projPoints": 19
+          "projPoints": 19.1
         },
         {
           "name": "Jalen Nailor",
