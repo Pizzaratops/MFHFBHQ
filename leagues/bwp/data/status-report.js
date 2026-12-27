@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T18:03:58.757Z",
+  "generatedAt": "2026-12-27T18:46:25.959Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -772,7 +772,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2,
-          "projPoints": 3.9
+          "projPoints": 4
         },
         {
           "name": "Ricky Pearsall",
@@ -1570,7 +1570,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4,
           "last3AvgPoints": 4,
-          "projPoints": 10.6
+          "projPoints": 10.7
         },
         {
           "name": "Michael Mayer",
@@ -1917,7 +1917,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.8,
           "last3AvgPoints": 5.8,
-          "projPoints": 14
+          "projPoints": 14.2
         },
         {
           "name": "Kayshon Boutte",
@@ -1989,7 +1989,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2,
-          "projPoints": 3.9
+          "projPoints": 4
         },
         {
           "name": "Matthew Golden",
@@ -2248,7 +2248,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.5,
           "last3AvgPoints": 4.5,
-          "projPoints": 4.7
+          "projPoints": 4.8
         },
         {
           "name": "Darren Waller",
@@ -2314,7 +2314,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.8,
           "last3AvgPoints": 5.8,
-          "projPoints": 14
+          "projPoints": 14.2
         }
       ],
       "flaggedCount": 1,
@@ -2474,7 +2474,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.1,
           "last3AvgPoints": 12.5,
-          "projPoints": 20.4
+          "projPoints": 20.6
         },
         {
           "name": "Justin Herbert",
@@ -2590,7 +2590,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13,
           "last3AvgPoints": 8.3,
-          "projPoints": 6.4
+          "projPoints": 6.5
         },
         {
           "name": "Minnesota Vikings",
@@ -3344,7 +3344,7 @@ const STATUS_REPORT_DATA = {
           "pos": "QB",
           "nfl": "NYJ",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 12.3,
           "last3AvgPoints": 12.3,
@@ -4285,7 +4285,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5,
           "last3AvgPoints": 4.5,
-          "projPoints": 9.9
+          "projPoints": 10
         },
         {
           "name": "Cam Little",
