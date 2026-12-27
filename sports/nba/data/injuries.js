@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-27T20:36:26.879Z",
+  "updated": "2026-12-27T20:54:50.326Z",
   "players": {
     "Aaron Nesmith": ["IND","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -105,6 +105,7 @@ const NBA_INJURIES = {
     "Shai Gilgeous-Alexander": ["OKC","Out","OUT","2026-12-29","Ankle",0,"2026-12-26"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-28","Thumb",0,"2026-12-27"],
     "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-27","Elbow",0,"2026-12-27"],
+    "Stephon Castle": ["SA","Day-To-Day","GTD","2026-12-27","Biceps",0,"2026-12-27"],
     "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-27","Hamstring",0,"2026-12-27"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-28","Wrist",0,"2026-12-27"],
