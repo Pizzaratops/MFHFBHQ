@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T10:03:37.110Z",
+  "generatedAt": "2026-12-27T12:03:46.699Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1149,7 +1149,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Makai Lemon",
@@ -2496,7 +2496,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 22.4,
           "last3AvgPoints": 21,
-          "projPoints": 18.3
+          "projPoints": 18.4
         },
         {
           "name": "Rachaad White",
@@ -2759,7 +2759,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 15.3,
-          "projPoints": 6.1
+          "projPoints": 6
         },
         {
           "name": "Jared Goff",
@@ -2869,7 +2869,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.2,
           "last3AvgPoints": 13.6,
-          "projPoints": 10.5
+          "projPoints": 10.6
         }
       ],
       "flaggedCount": 1,
@@ -3958,7 +3958,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.2,
           "last3AvgPoints": 12.2,
-          "projPoints": 17.1
+          "projPoints": 17
         },
         {
           "name": "De'Von Achane",
@@ -4492,7 +4492,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Malachi Fields",
