@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T08:03:54.203Z",
+  "generatedAt": "2026-12-27T10:03:37.110Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1581,7 +1581,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4,
           "last3AvgPoints": 4,
-          "projPoints": 10.5
+          "projPoints": 10.6
         },
         {
           "name": "Michael Mayer",
@@ -1928,7 +1928,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.8,
           "last3AvgPoints": 5.8,
-          "projPoints": 13.9
+          "projPoints": 14
         },
         {
           "name": "Kayshon Boutte",
@@ -2325,7 +2325,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.8,
           "last3AvgPoints": 5.8,
-          "projPoints": 13.9
+          "projPoints": 14
         }
       ],
       "flaggedCount": 1,
@@ -2485,7 +2485,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.1,
           "last3AvgPoints": 12.5,
-          "projPoints": 20.2
+          "projPoints": 20.3
         },
         {
           "name": "Justin Herbert",
@@ -4301,7 +4301,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12,
           "last3AvgPoints": 7.7,
-          "projPoints": 10.6
+          "projPoints": 10.7
         },
         {
           "name": "Baltimore Ravens",
