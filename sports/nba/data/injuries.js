@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-27T15:35:52.271Z",
+  "updated": "2026-12-27T17:01:11.251Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -66,7 +66,6 @@ const NBA_INJURIES = {
     "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-31","Ankle",0,"2026-12-24"],
-    "Kel'el Ware": ["MIL","Day-To-Day","GTD","2026-12-27","Hamstring",0,"2026-12-26"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Kevin Porter Jr.": ["ORL","Day-To-Day","GTD","2026-12-27","Hip",0,"2026-12-27"],
     "Koa Peat": ["PHX","Out","OUT","2026-12-30","Ankle",0,"2026-12-24"],
