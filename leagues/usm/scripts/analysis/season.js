@@ -22,6 +22,7 @@ const env = process.env, LAM0 = +(env.LAM || 80), BEAM = +(env.BEAM || 120), FRE
 const DAY = 864e5, NOW = Date.now(), END = Date.parse('2027-04-12T12:00Z'), SUN0 = +W.upd + 10 * 36e5;
 const NW = Math.max(1, Math.floor((END - SUN0) / (7 * DAY))), SUN = Array.from({ length: NW + 1 }, (_, k) => SUN0 + k * 7 * DAY);
 const f = x => Math.max(0.5, -1.024 + 0.3247 * x + 0.001717 * x * x, -0.174 + 0.214 * x);
+const PEND = Date.parse(W.date + 'T00:00Z') < +W.upd - 7.5 * DAY; // Stichtag vorbei, neue Gehälter (So 22:00) noch nicht eingelesen → mit den festen neuen rechnen
 const games = {};
 for (const g of d.USM_SCHEDULE.games) { const [t, a, h] = g.split(' '), x = Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(8, 10), +t.slice(10, 12)); (games[a] = games[a] || []).push(x); (games[h] = games[h] || []).push(x); }
 const INJ = new Map(Object.entries(d.NBA_INJURIES.players).map(([n, v]) => [ctx.MFHFB.nba.key(n), v.slice()]));
@@ -40,7 +41,7 @@ const all = W.players.filter(p => p.team !== 'Free Agents' && p.gp > 0).map(p =>
   const cnt = (a, b) => ofs ? 0 : tg.filter(t => t >= a && t < b).reduce((s, t) => s + (back && t < back ? (gtd ? 0.5 : 0) : t < NOW + 10 * DAY ? 0.95 : av), 0);
   const pre = env.HEUTE === '1' ? cnt(T22, SUN0) * c : 0;
   const V = SUN.map((s, j) => cnt(s, j < NW ? SUN[j + 1] : END) * c), F = V.slice(); for (let j = NW - 1; j >= 0; j--) F[j] += F[j + 1]; F.push(0);
-  const pr = [p.sal, p.next]; let g = p.gp, s = p.fpgAct * p.gp, last = NOW;
+  const pr = [PEND ? p.nowSal : p.sal, p.next]; let g = p.gp, s = p.fpgAct * p.gp, last = NOW;
   for (let j = 0; j <= NW; j++) { const cut = SUN[j] - 11 * 36e5, n = cnt(last, cut); g += n; s += n * c; last = Math.max(last, cut); if (j) pr.push(g >= 6 ? Math.max(0.5, f(s / g) + (p.carry || 0)) : pr[pr.length - 1]); }
   return { n: p.short, pos: p.pos, t: p.abbr, mine: mineN.has(p.name), ofs, gp: p.gp, act: p.fpgAct, c, av, pre, V, F, pr, inj: i ? `${i[2]} ${i[3] ? i[3].slice(5) : ''} ${i[4]}` : '' };
 });

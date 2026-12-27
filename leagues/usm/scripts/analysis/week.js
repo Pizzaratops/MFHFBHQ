@@ -18,6 +18,7 @@ const d = ctx.__d, W = ctx.MFHFB.usm.buildPool(d, { get: k => k === 'horizon' ? 
 
 const DAY = 864e5, END = Date.parse('2027-04-12T12:00Z'), LAM = +(process.env.LAM || 60), N = +(process.argv[2] || 20);
 const FIX = JSON.parse(process.env.FIX || '{}'), INJ = d.NBA_INJURIES.players;
+const PEND = Date.parse(W.date + 'T00:00Z') < +W.upd - 7.5 * DAY; // Stichtag vorbei → feste neue Gehälter (So 22:00)
 const games = {};
 for (const g of d.USM_SCHEDULE.games) { const [t, a, h] = g.split(' '), x = Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(8, 10), +t.slice(10, 12)); (games[a] = games[a] || []).push(x); (games[h] = games[h] || []).push(x); }
 const SUN = [0, 1, 2].map(k => +W.upd + 10 * 36e5 + k * 7 * DAY); // Sonntage 22:00 Berlin (Winter)
@@ -29,7 +30,7 @@ const rows = W.players.filter(p => p.team !== 'Free Agents' && p.gp > 0).map(p =
   const proj = FIX[p.short] ?? (p.fpg > 0 ? p.fpg : p.fpgAct), av = Math.min(0.95, (Math.min(0.95, Math.max(0.6, p.av || 0.85)) + 0.9) / 2);
   const cnt = (a, b) => out ? 0 : (games[p.abbr] || []).filter(t => t >= a && t < b).reduce((s, t) => s + (back && t < back ? (gtd ? 0.5 : 0) : 1), 0);
   const val = a => { const m = Math.max(a, NEAR); return cnt(a, m) * 0.95 * proj + cnt(m, END) * av * proj; };
-  return { n: p.short, pos: p.pos, t: p.abbr, sal: p.sal, np: p.next, J: p.next - p.sal, gp: p.gp, act: p.fpgAct, proj, av: p.av, out, late: back > SUN[0] + 10 * DAY, V: SUN.map(val), V0: val(Date.now()), inj: i ? `${i[2]} ${i[3] ? i[3].slice(5) : ''} ${i[4]}` : '', mine: have ? have.has(p.short) : mineN.has(p.name) };
+  return { n: p.short, pos: p.pos, t: p.abbr, sal: PEND ? p.nowSal : p.sal, np: p.next, J: p.next - (PEND ? p.nowSal : p.sal), gp: p.gp, act: p.fpgAct, proj, av: p.av, out, late: back > SUN[0] + 10 * DAY, V: SUN.map(val), V0: val(Date.now()), inj: i ? `${i[2]} ${i[3] ? i[3].slice(5) : ''} ${i[4]}` : '', mine: have ? have.has(p.short) : mineN.has(p.name) };
 });
 const mine = rows.filter(r => r.mine), CASH = d.USM_LIVE.team.budget, F = (x, k = 2) => x.toFixed(k);
 const ok = s => { const c = { G: 0, F: 0, C: 0 }; s.forEach(r => c[r.pos]++); return c.G >= 5 && c.F >= 5 && c.C >= 2; };
