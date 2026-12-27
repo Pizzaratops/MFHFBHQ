@@ -1,0 +1,13 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-27",
+  "games": [
+    "Cleary University Cougars 77 @ Duquesne Dukes 100 (Final)",
+    "Missouri Baptist Spartans @ Saint Louis Billikens (Halftime)",
+    "McDaniel Green Terror @ George Mason Patriots (19:59 - 1st)"
+  ],
+  "leagueAvg": {
+    "fg": 48,
+    "ft": 58.1
+  }
+}
