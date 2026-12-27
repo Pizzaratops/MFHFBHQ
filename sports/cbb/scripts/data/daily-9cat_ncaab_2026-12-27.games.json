@@ -1,0 +1,60 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-27",
+  "games": [
+    {
+      "id": "401925784",
+      "line": "Cleary University Cougars @ Duquesne Dukes (12/27 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 2:00 PM EST",
+      "away": {
+        "abbr": "CLRY",
+        "name": "Cleary University Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Duques",
+        "name": "Duquesne Dukes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911260",
+      "line": "Missouri Baptist Spartans @ Saint Louis Billikens (12/27 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 3:00 PM EST",
+      "away": {
+        "abbr": "MOBU",
+        "name": "Missouri Baptist Spartans",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StLou",
+        "name": "Saint Louis Billikens",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920083",
+      "line": "McDaniel Green Terror @ George Mason Patriots (12/27 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/27 - 4:00 PM EST",
+      "away": {
+        "abbr": "MCD",
+        "name": "McDaniel Green Terror",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GMas",
+        "name": "George Mason Patriots",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
