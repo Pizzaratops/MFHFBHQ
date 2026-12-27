@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-27T22:01:11.417Z",
+  "updated": "2026-12-27T22:37:22.906Z",
   "players": {
     "Aaron Nesmith": ["IND","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -113,14 +113,13 @@ const NBA_INJURIES = {
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-28","Wrist",0,"2026-12-27"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobi Lawal": ["DAL","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-27"],
-    "Tolu Smith": ["DET","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-27"],
+    "Tolu Smith": ["DET","Out","OUT","2026-12-30","Knee",0,"2026-12-27"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-30","Ankle",0,"2026-12-27"],
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-28","Thumb",0,"2026-12-27"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2027-01-05","Hip",0,"2026-12-27"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Victor Wembanyama": ["SA","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
-    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
-    "Will Riley": ["WSH","Day-To-Day","GTD","2026-12-27","Head",0,"2026-12-27"]
+    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"]
   }
 };
