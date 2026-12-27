@@ -1,7 +1,7 @@
 // ============================================================
 //  TEAMS — Dizzle CBB Dynasty (Fantrax), AUTO-GENERIERT von
 //  leagues/cbb/scripts/sync-fantrax.js. IDs/Owner/Farben: TEAM_META im Script.
-//  Stand: 2026-12-27T19:02:25.974Z
+//  Stand: 2026-12-27T19:11:43.261Z
 // ============================================================
 
 const TEAMS = [
