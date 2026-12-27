@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T18:46:25.959Z",
+  "generatedAt": "2026-12-27T20:03:28.950Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -34,7 +34,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "NYJ",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 17.7,
           "last3AvgPoints": 9.1,
@@ -750,7 +750,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.2
+          "projPoints": 18.3
         },
         {
           "name": "Rome Odunze",
@@ -1050,7 +1050,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.2
+          "projPoints": 18.3
         },
         {
           "name": "Rome Odunze",
@@ -3190,7 +3190,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "NYJ",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 17.7,
           "last3AvgPoints": 9.1,
@@ -3333,11 +3333,11 @@ const STATUS_REPORT_DATA = {
           "pos": "?",
           "nfl": "LV",
           "isStarter": true,
-          "status": "Q",
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 6,
           "last3AvgPoints": 3,
-          "projPoints": 6.8
+          "projPoints": 0
         },
         {
           "name": "Geno Smith",
@@ -3351,7 +3351,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 16
         }
       ],
-      "flaggedCount": 0,
+      "flaggedCount": 1,
       "po": {
         "week": 16,
         "state": "raus"
@@ -4030,7 +4030,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 20,
           "last3AvgPoints": 14.3,
-          "projPoints": 18.2
+          "projPoints": 18.3
         },
         {
           "name": "Cam Skattebo",
@@ -4597,7 +4597,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 1.7,
-          "projPoints": 3.7
+          "projPoints": 3.8
         }
       ],
       "flaggedCount": 2,
