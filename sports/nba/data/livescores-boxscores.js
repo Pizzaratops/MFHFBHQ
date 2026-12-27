@@ -3932,9 +3932,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910195",
-      line: "Oklahoma City Thunder @ Houston Rockets (3:19 - 2nd)",
+      line: "Oklahoma City Thunder @ Houston Rockets (9:13 - 3rd)",
       completed: false,
-      statusText: "3:19 - 2nd",
+      statusText: "9:13 - 3rd",
       away: {
         abbr: "OKC", name: "Oklahoma City Thunder", score: null,
         players: [
