@@ -4,7 +4,7 @@
 //  AUTO-GENERIERT von scripts/sync-nfl-power-score.js über die GitHub
 //  Action ".github/workflows/sync-nfl-power-score.yml". Nicht von Hand
 //  editieren — Änderungen werden beim nächsten Sync überschrieben.
-//  Zuletzt synchronisiert: 2026-12-26T23:11:17.764Z
+//  Zuletzt synchronisiert: 2026-12-27T08:04:42.294Z
 //
 //  6 Kategorien, datengestützt ausgewählt (siehe Kommentar oben im
 //  Script für die Korrelationsanalyse gegen echte Season-Siege
@@ -28524,7 +28524,7 @@ const NFL_POWER_SCORE = {
             "ranks": {
               "passOffEpa": 3,
               "turnoverDiff": 26,
-              "passDefEpa": 14,
+              "passDefEpa": 15,
               "rushDefEpa": 28,
               "pointsFor": 2,
               "pointsAgainst": 13
@@ -28583,11 +28583,11 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 14,
-              "turnoverDiff": 8,
+              "turnoverDiff": 9,
               "passDefEpa": 23,
-              "rushDefEpa": 10,
+              "rushDefEpa": 9,
               "pointsFor": 22,
-              "pointsAgainst": 18
+              "pointsAgainst": 19
             },
             "gamesPlayed": 14
           },
@@ -28614,22 +28614,22 @@ const NFL_POWER_SCORE = {
           {
             "abbr": "CIN",
             "values": {
-              "passOffEpa": 0.176,
-              "turnoverDiff": 0.21,
-              "passDefEpa": 0.038,
-              "rushDefEpa": 0.035,
-              "pointsFor": 26.93,
-              "pointsAgainst": 22.57
+              "passOffEpa": 0.179,
+              "turnoverDiff": 0.53,
+              "passDefEpa": 0.019,
+              "rushDefEpa": 0.041,
+              "pointsFor": 27.87,
+              "pointsAgainst": 22.6
             },
             "ranks": {
               "passOffEpa": 4,
-              "turnoverDiff": 14,
-              "passDefEpa": 16,
+              "turnoverDiff": 5,
+              "passDefEpa": 13,
               "rushDefEpa": 31,
-              "pointsFor": 7,
-              "pointsAgainst": 15
+              "pointsFor": 6,
+              "pointsAgainst": 16
             },
-            "gamesPlayed": 14
+            "gamesPlayed": 15
           },
           {
             "abbr": "CLE",
@@ -28666,7 +28666,7 @@ const NFL_POWER_SCORE = {
               "turnoverDiff": 4,
               "passDefEpa": 7,
               "rushDefEpa": 4,
-              "pointsFor": 26,
+              "pointsFor": 25,
               "pointsAgainst": 5
             },
             "gamesPlayed": 14
@@ -28685,7 +28685,7 @@ const NFL_POWER_SCORE = {
               "passOffEpa": 15,
               "turnoverDiff": 15,
               "passDefEpa": 8,
-              "rushDefEpa": 17,
+              "rushDefEpa": 16,
               "pointsFor": 14,
               "pointsAgainst": 9
             },
@@ -28694,22 +28694,22 @@ const NFL_POWER_SCORE = {
           {
             "abbr": "IND",
             "values": {
-              "passOffEpa": -0.146,
-              "turnoverDiff": -0.86,
-              "passDefEpa": 0.033,
-              "rushDefEpa": -0.002,
-              "pointsFor": 20.14,
-              "pointsAgainst": 25.07
+              "passOffEpa": -0.154,
+              "turnoverDiff": -1.13,
+              "passDefEpa": 0.044,
+              "rushDefEpa": 0.005,
+              "pointsFor": 20.33,
+              "pointsAgainst": 26.13
             },
             "ranks": {
               "passOffEpa": 32,
-              "turnoverDiff": 31,
-              "passDefEpa": 15,
-              "rushDefEpa": 21,
+              "turnoverDiff": 32,
+              "passDefEpa": 17,
+              "rushDefEpa": 22,
               "pointsFor": 24,
-              "pointsAgainst": 21
+              "pointsAgainst": 23
             },
-            "gamesPlayed": 14
+            "gamesPlayed": 15
           },
           {
             "abbr": "JAX",
@@ -28723,7 +28723,7 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 9,
-              "turnoverDiff": 9,
+              "turnoverDiff": 10,
               "passDefEpa": 1,
               "rushDefEpa": 1,
               "pointsFor": 8,
@@ -28765,7 +28765,7 @@ const NFL_POWER_SCORE = {
               "passOffEpa": 19,
               "turnoverDiff": 16,
               "passDefEpa": 11,
-              "rushDefEpa": 22,
+              "rushDefEpa": 21,
               "pointsFor": 12,
               "pointsAgainst": 11
             },
@@ -28783,7 +28783,7 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 7,
-              "turnoverDiff": 10,
+              "turnoverDiff": 11,
               "passDefEpa": 4,
               "rushDefEpa": 7,
               "pointsFor": 10,
@@ -28803,7 +28803,7 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 11,
-              "turnoverDiff": 5,
+              "turnoverDiff": 6,
               "passDefEpa": 28,
               "rushDefEpa": 30,
               "pointsFor": 9,
@@ -28864,10 +28864,10 @@ const NFL_POWER_SCORE = {
             "ranks": {
               "passOffEpa": 18,
               "turnoverDiff": 20,
-              "passDefEpa": 17,
+              "passDefEpa": 16,
               "rushDefEpa": 19,
               "pointsFor": 18,
-              "pointsAgainst": 19
+              "pointsAgainst": 20
             },
             "gamesPlayed": 14
           },
@@ -28887,29 +28887,29 @@ const NFL_POWER_SCORE = {
               "passDefEpa": 25,
               "rushDefEpa": 27,
               "pointsFor": 30,
-              "pointsAgainst": 23
+              "pointsAgainst": 22
             },
             "gamesPlayed": 15
           },
           {
             "abbr": "WSH",
             "values": {
-              "passOffEpa": -0.006,
-              "turnoverDiff": 0.79,
-              "passDefEpa": 0.067,
-              "rushDefEpa": -0.022,
-              "pointsFor": 22,
-              "pointsAgainst": 23.43
+              "passOffEpa": 0.004,
+              "turnoverDiff": 0.87,
+              "passDefEpa": 0.058,
+              "rushDefEpa": -0.019,
+              "pointsFor": 21.67,
+              "pointsAgainst": 22.53
             },
             "ranks": {
-              "passOffEpa": 22,
+              "passOffEpa": 21,
               "turnoverDiff": 1,
-              "passDefEpa": 21,
-              "rushDefEpa": 16,
+              "passDefEpa": 20,
+              "rushDefEpa": 18,
               "pointsFor": 21,
-              "pointsAgainst": 20
+              "pointsAgainst": 15
             },
-            "gamesPlayed": 14
+            "gamesPlayed": 15
           },
           {
             "abbr": "CHI",
@@ -28926,7 +28926,7 @@ const NFL_POWER_SCORE = {
               "turnoverDiff": 17,
               "passDefEpa": 9,
               "rushDefEpa": 23,
-              "pointsFor": 6,
+              "pointsFor": 7,
               "pointsAgainst": 10
             },
             "gamesPlayed": 15
@@ -28943,11 +28943,11 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 2,
-              "turnoverDiff": 6,
+              "turnoverDiff": 7,
               "passDefEpa": 19,
               "rushDefEpa": 20,
               "pointsFor": 5,
-              "pointsAgainst": 16
+              "pointsAgainst": 17
             },
             "gamesPlayed": 14
           },
@@ -28963,9 +28963,9 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 6,
-              "turnoverDiff": 7,
+              "turnoverDiff": 8,
               "passDefEpa": 10,
-              "rushDefEpa": 18,
+              "rushDefEpa": 17,
               "pointsFor": 13,
               "pointsAgainst": 14
             },
@@ -28974,22 +28974,22 @@ const NFL_POWER_SCORE = {
           {
             "abbr": "MIN",
             "values": {
-              "passOffEpa": -0.042,
-              "turnoverDiff": 0.36,
-              "passDefEpa": -0.097,
-              "rushDefEpa": -0.043,
-              "pointsFor": 19.86,
-              "pointsAgainst": 16.29
+              "passOffEpa": -0.044,
+              "turnoverDiff": 0.2,
+              "passDefEpa": -0.083,
+              "rushDefEpa": -0.037,
+              "pointsFor": 19.2,
+              "pointsAgainst": 16.33
             },
             "ranks": {
               "passOffEpa": 24,
-              "turnoverDiff": 11,
-              "passDefEpa": 2,
-              "rushDefEpa": 8,
-              "pointsFor": 25,
+              "turnoverDiff": 14,
+              "passDefEpa": 3,
+              "rushDefEpa": 10,
+              "pointsFor": 26,
               "pointsAgainst": 1
             },
-            "gamesPlayed": 14
+            "gamesPlayed": 15
           },
           {
             "abbr": "ATL",
@@ -29003,11 +29003,11 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 28,
-              "turnoverDiff": 32,
+              "turnoverDiff": 31,
               "passDefEpa": 27,
               "rushDefEpa": 2,
               "pointsFor": 28,
-              "pointsAgainst": 22
+              "pointsAgainst": 21
             },
             "gamesPlayed": 14
           },
@@ -29024,7 +29024,7 @@ const NFL_POWER_SCORE = {
             "ranks": {
               "passOffEpa": 8,
               "turnoverDiff": 2,
-              "passDefEpa": 20,
+              "passDefEpa": 21,
               "rushDefEpa": 29,
               "pointsFor": 4,
               "pointsAgainst": 27
@@ -29042,7 +29042,7 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 27.21
             },
             "ranks": {
-              "passOffEpa": 21,
+              "passOffEpa": 22,
               "turnoverDiff": 30,
               "passDefEpa": 22,
               "rushDefEpa": 26,
@@ -29067,7 +29067,7 @@ const NFL_POWER_SCORE = {
               "passDefEpa": 5,
               "rushDefEpa": 24,
               "pointsFor": 16,
-              "pointsAgainst": 17
+              "pointsAgainst": 18
             },
             "gamesPlayed": 14
           },
@@ -29085,7 +29085,7 @@ const NFL_POWER_SCORE = {
               "passOffEpa": 26,
               "turnoverDiff": 24,
               "passDefEpa": 32,
-              "rushDefEpa": 9,
+              "rushDefEpa": 8,
               "pointsFor": 29,
               "pointsAgainst": 32
             },
@@ -29124,7 +29124,7 @@ const NFL_POWER_SCORE = {
             "ranks": {
               "passOffEpa": 1,
               "turnoverDiff": 3,
-              "passDefEpa": 13,
+              "passDefEpa": 14,
               "rushDefEpa": 3,
               "pointsFor": 1,
               "pointsAgainst": 7
@@ -29144,7 +29144,7 @@ const NFL_POWER_SCORE = {
             "ranks": {
               "passOffEpa": 10,
               "turnoverDiff": 13,
-              "passDefEpa": 3,
+              "passDefEpa": 2,
               "rushDefEpa": 5,
               "pointsFor": 11,
               "pointsAgainst": 2
@@ -29165,8 +29165,8 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 1,
-              "turnoverDiff": 29,
-              "passDefEpa": 27,
+              "turnoverDiff": 28,
+              "passDefEpa": 28,
               "rushDefEpa": 32,
               "pointsFor": 2,
               "pointsAgainst": 25
@@ -29184,8 +29184,8 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 32.67
             },
             "ranks": {
-              "passOffEpa": 28,
-              "turnoverDiff": 8,
+              "passOffEpa": 27,
+              "turnoverDiff": 10,
               "passDefEpa": 31,
               "rushDefEpa": 21,
               "pointsFor": 30,
@@ -29205,11 +29205,11 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 22,
-              "turnoverDiff": 9,
+              "turnoverDiff": 11,
               "passDefEpa": 3,
               "rushDefEpa": 16,
-              "pointsFor": 23,
-              "pointsAgainst": 8
+              "pointsFor": 22,
+              "pointsAgainst": 9
             },
             "gamesPlayed": 3
           },
@@ -29225,10 +29225,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 10,
-              "turnoverDiff": 6,
-              "passDefEpa": 7,
+              "turnoverDiff": 7,
+              "passDefEpa": 6,
               "rushDefEpa": 2,
-              "pointsFor": 7,
+              "pointsFor": 8,
               "pointsAgainst": 4
             },
             "gamesPlayed": 3
@@ -29244,7 +29244,7 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 24
             },
             "ranks": {
-              "passOffEpa": 14,
+              "passOffEpa": 15,
               "turnoverDiff": 18,
               "passDefEpa": 12,
               "rushDefEpa": 8,
@@ -29256,19 +29256,19 @@ const NFL_POWER_SCORE = {
           {
             "abbr": "CIN",
             "values": {
-              "passOffEpa": -0.049,
-              "turnoverDiff": 0,
-              "passDefEpa": 0.238,
-              "rushDefEpa": 0.069,
-              "pointsFor": 20,
-              "pointsAgainst": 30.67
+              "passOffEpa": 0.063,
+              "turnoverDiff": 2,
+              "passDefEpa": 0.076,
+              "rushDefEpa": 0.11,
+              "pointsFor": 30.33,
+              "pointsAgainst": 29.33
             },
             "ranks": {
-              "passOffEpa": 25,
-              "turnoverDiff": 12,
-              "passDefEpa": 28,
-              "rushDefEpa": 29,
-              "pointsFor": 22,
+              "passOffEpa": 14,
+              "turnoverDiff": 1,
+              "passDefEpa": 18,
+              "rushDefEpa": 30,
+              "pointsFor": 3,
               "pointsAgainst": 28
             },
             "gamesPlayed": 3
@@ -29285,9 +29285,9 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 8,
-              "turnoverDiff": 24,
+              "turnoverDiff": 23,
               "passDefEpa": 14,
-              "rushDefEpa": 5,
+              "rushDefEpa": 4,
               "pointsFor": 18,
               "pointsAgainst": 2
             },
@@ -29304,8 +29304,8 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 16.67
             },
             "ranks": {
-              "passOffEpa": 27,
-              "turnoverDiff": 13,
+              "passOffEpa": 26,
+              "turnoverDiff": 14,
               "passDefEpa": 9,
               "rushDefEpa": 6,
               "pointsFor": 31,
@@ -29325,10 +29325,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 29,
-              "turnoverDiff": 22,
+              "turnoverDiff": 21,
               "passDefEpa": 1,
               "rushDefEpa": 24,
-              "pointsFor": 29,
+              "pointsFor": 28,
               "pointsAgainst": 6
             },
             "gamesPlayed": 3
@@ -29336,20 +29336,20 @@ const NFL_POWER_SCORE = {
           {
             "abbr": "IND",
             "values": {
-              "passOffEpa": 0.062,
-              "turnoverDiff": 0,
-              "passDefEpa": -0.068,
-              "rushDefEpa": -0.061,
-              "pointsFor": 23.67,
-              "pointsAgainst": 18
+              "passOffEpa": -0.045,
+              "turnoverDiff": -1.67,
+              "passDefEpa": -0.047,
+              "rushDefEpa": -0.033,
+              "pointsFor": 21.33,
+              "pointsAgainst": 20.33
             },
             "ranks": {
-              "passOffEpa": 13,
-              "turnoverDiff": 14,
+              "passOffEpa": 24,
+              "turnoverDiff": 30,
               "passDefEpa": 8,
-              "rushDefEpa": 13,
-              "pointsFor": 13,
-              "pointsAgainst": 9
+              "rushDefEpa": 15,
+              "pointsFor": 19,
+              "pointsAgainst": 12
             },
             "gamesPlayed": 3
           },
@@ -29365,10 +29365,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 32,
-              "turnoverDiff": 25,
+              "turnoverDiff": 24,
               "passDefEpa": 2,
               "rushDefEpa": 1,
-              "pointsFor": 27,
+              "pointsFor": 26,
               "pointsAgainst": 3
             },
             "gamesPlayed": 3
@@ -29385,11 +29385,11 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 7,
-              "turnoverDiff": 7,
+              "turnoverDiff": 8,
               "passDefEpa": 13,
               "rushDefEpa": 23,
               "pointsFor": 14,
-              "pointsAgainst": 13
+              "pointsAgainst": 14
             },
             "gamesPlayed": 3
           },
@@ -29406,9 +29406,9 @@ const NFL_POWER_SCORE = {
             "ranks": {
               "passOffEpa": 9,
               "turnoverDiff": 19,
-              "passDefEpa": 16,
+              "passDefEpa": 17,
               "rushDefEpa": 27,
-              "pointsFor": 10,
+              "pointsFor": 11,
               "pointsAgainst": 21
             },
             "gamesPlayed": 3
@@ -29424,12 +29424,12 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 21
             },
             "ranks": {
-              "passOffEpa": 24,
-              "turnoverDiff": 26,
+              "passOffEpa": 23,
+              "turnoverDiff": 25,
               "passDefEpa": 11,
-              "rushDefEpa": 11,
-              "pointsFor": 24,
-              "pointsAgainst": 12
+              "rushDefEpa": 10,
+              "pointsFor": 23,
+              "pointsAgainst": 13
             },
             "gamesPlayed": 3
           },
@@ -29445,10 +29445,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 21,
-              "turnoverDiff": 4,
-              "passDefEpa": 26,
+              "turnoverDiff": 5,
+              "passDefEpa": 27,
               "rushDefEpa": 22,
-              "pointsFor": 19,
+              "pointsFor": 20,
               "pointsAgainst": 26
             },
             "gamesPlayed": 3
@@ -29466,9 +29466,9 @@ const NFL_POWER_SCORE = {
             "ranks": {
               "passOffEpa": 12,
               "turnoverDiff": 20,
-              "passDefEpa": 20,
-              "rushDefEpa": 10,
-              "pointsFor": 11,
+              "passDefEpa": 22,
+              "rushDefEpa": 9,
+              "pointsFor": 12,
               "pointsAgainst": 17
             },
             "gamesPlayed": 3
@@ -29485,7 +29485,7 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 11,
-              "turnoverDiff": 30,
+              "turnoverDiff": 29,
               "passDefEpa": 30,
               "rushDefEpa": 28,
               "pointsFor": 15,
@@ -29504,11 +29504,11 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 28
             },
             "ranks": {
-              "passOffEpa": 16,
+              "passOffEpa": 17,
               "turnoverDiff": 15,
               "passDefEpa": 32,
-              "rushDefEpa": 12,
-              "pointsFor": 26,
+              "rushDefEpa": 11,
+              "pointsFor": 25,
               "pointsAgainst": 24
             },
             "gamesPlayed": 3
@@ -29525,8 +29525,8 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 31,
-              "turnoverDiff": 27,
-              "passDefEpa": 24,
+              "turnoverDiff": 26,
+              "passDefEpa": 26,
               "rushDefEpa": 25,
               "pointsFor": 32,
               "pointsAgainst": 18
@@ -29536,20 +29536,20 @@ const NFL_POWER_SCORE = {
           {
             "abbr": "WSH",
             "values": {
-              "passOffEpa": -0.034,
-              "turnoverDiff": -0.33,
-              "passDefEpa": 0.176,
-              "rushDefEpa": -0.112,
-              "pointsFor": 21,
-              "pointsAgainst": 22.67
+              "passOffEpa": 0.07,
+              "turnoverDiff": 0.67,
+              "passDefEpa": 0.059,
+              "rushDefEpa": -0.094,
+              "pointsFor": 20,
+              "pointsAgainst": 17
             },
             "ranks": {
-              "passOffEpa": 23,
-              "turnoverDiff": 21,
-              "passDefEpa": 25,
-              "rushDefEpa": 4,
+              "passOffEpa": 13,
+              "turnoverDiff": 9,
+              "passDefEpa": 16,
+              "rushDefEpa": 5,
               "pointsFor": 21,
-              "pointsAgainst": 14
+              "pointsAgainst": 7
             },
             "gamesPlayed": 3
           },
@@ -29564,11 +29564,11 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 25.33
             },
             "ranks": {
-              "passOffEpa": 15,
-              "turnoverDiff": 10,
-              "passDefEpa": 22,
-              "rushDefEpa": 14,
-              "pointsFor": 8,
+              "passOffEpa": 16,
+              "turnoverDiff": 12,
+              "passDefEpa": 24,
+              "rushDefEpa": 13,
+              "pointsFor": 9,
               "pointsAgainst": 22
             },
             "gamesPlayed": 3
@@ -29585,10 +29585,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 6,
-              "turnoverDiff": 2,
+              "turnoverDiff": 3,
               "passDefEpa": 5,
               "rushDefEpa": 18,
-              "pointsFor": 9,
+              "pointsFor": 10,
               "pointsAgainst": 11
             },
             "gamesPlayed": 3
@@ -29605,10 +29605,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 5,
-              "turnoverDiff": 11,
-              "passDefEpa": 19,
+              "turnoverDiff": 13,
+              "passDefEpa": 21,
               "rushDefEpa": 17,
-              "pointsFor": 5,
+              "pointsFor": 6,
               "pointsAgainst": 15
             },
             "gamesPlayed": 3
@@ -29616,20 +29616,20 @@ const NFL_POWER_SCORE = {
           {
             "abbr": "MIN",
             "values": {
-              "passOffEpa": 0.018,
-              "turnoverDiff": -1.33,
-              "passDefEpa": -0.083,
-              "rushDefEpa": -0.071,
-              "pointsFor": 21.33,
+              "passOffEpa": -0.091,
+              "turnoverDiff": -1.67,
+              "passDefEpa": -0.057,
+              "rushDefEpa": -0.064,
+              "pointsFor": 14.67,
               "pointsAgainst": 17.67
             },
             "ranks": {
-              "passOffEpa": 19,
+              "passOffEpa": 28,
               "turnoverDiff": 31,
-              "passDefEpa": 6,
-              "rushDefEpa": 9,
-              "pointsFor": 20,
-              "pointsAgainst": 7
+              "passDefEpa": 7,
+              "rushDefEpa": 12,
+              "pointsFor": 29,
+              "pointsAgainst": 8
             },
             "gamesPlayed": 3
           },
@@ -29644,11 +29644,11 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 22.67
             },
             "ranks": {
-              "passOffEpa": 17,
+              "passOffEpa": 18,
               "turnoverDiff": 16,
               "passDefEpa": 29,
               "rushDefEpa": 3,
-              "pointsFor": 28,
+              "pointsFor": 27,
               "pointsAgainst": 16
             },
             "gamesPlayed": 3
@@ -29665,8 +29665,8 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 3,
-              "turnoverDiff": 3,
-              "passDefEpa": 23,
+              "turnoverDiff": 4,
+              "passDefEpa": 25,
               "rushDefEpa": 26,
               "pointsFor": 1,
               "pointsAgainst": 27
@@ -29684,11 +29684,11 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 35
             },
             "ranks": {
-              "passOffEpa": 18,
+              "passOffEpa": 19,
               "turnoverDiff": 17,
               "passDefEpa": 15,
               "rushDefEpa": 31,
-              "pointsFor": 4,
+              "pointsFor": 5,
               "pointsAgainst": 32
             },
             "gamesPlayed": 3
@@ -29705,10 +29705,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 20,
-              "turnoverDiff": 23,
-              "passDefEpa": 17,
+              "turnoverDiff": 22,
+              "passDefEpa": 19,
               "rushDefEpa": 20,
-              "pointsFor": 12,
+              "pointsFor": 13,
               "pointsAgainst": 23
             },
             "gamesPlayed": 3
@@ -29726,8 +29726,8 @@ const NFL_POWER_SCORE = {
             "ranks": {
               "passOffEpa": 30,
               "turnoverDiff": 32,
-              "passDefEpa": 18,
-              "rushDefEpa": 15,
+              "passDefEpa": 20,
+              "rushDefEpa": 14,
               "pointsFor": 16,
               "pointsAgainst": 30
             },
@@ -29744,11 +29744,11 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 23.33
             },
             "ranks": {
-              "passOffEpa": 26,
-              "turnoverDiff": 28,
-              "passDefEpa": 21,
-              "rushDefEpa": 30,
-              "pointsFor": 25,
+              "passOffEpa": 25,
+              "turnoverDiff": 27,
+              "passDefEpa": 23,
+              "rushDefEpa": 29,
+              "pointsFor": 24,
               "pointsAgainst": 19
             },
             "gamesPlayed": 3
@@ -29765,10 +29765,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 4,
-              "turnoverDiff": 5,
+              "turnoverDiff": 6,
               "passDefEpa": 10,
               "rushDefEpa": 7,
-              "pointsFor": 3,
+              "pointsFor": 4,
               "pointsAgainst": 10
             },
             "gamesPlayed": 3
@@ -29785,10 +29785,10 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 2,
-              "turnoverDiff": 1,
+              "turnoverDiff": 2,
               "passDefEpa": 4,
               "rushDefEpa": 19,
-              "pointsFor": 6,
+              "pointsFor": 7,
               "pointsAgainst": 1
             },
             "gamesPlayed": 3
@@ -29807,11 +29807,11 @@ const NFL_POWER_SCORE = {
             },
             "ranks": {
               "passOffEpa": 1,
-              "turnoverDiff": 5,
-              "passDefEpa": 5,
+              "turnoverDiff": 7,
+              "passDefEpa": 7,
               "rushDefEpa": 5,
-              "pointsFor": 1,
-              "pointsAgainst": 5
+              "pointsFor": 2,
+              "pointsAgainst": 7
             }
           },
           {
@@ -29893,20 +29893,20 @@ const NFL_POWER_SCORE = {
           {
             "abbr": "CIN",
             "values": {
-              "passOffEpa": null,
-              "turnoverDiff": null,
-              "passDefEpa": null,
-              "rushDefEpa": null,
-              "pointsFor": null,
-              "pointsAgainst": null
+              "passOffEpa": 0.235,
+              "turnoverDiff": 5,
+              "passDefEpa": -0.253,
+              "rushDefEpa": 0.106,
+              "pointsFor": 41,
+              "pointsAgainst": 23
             },
             "ranks": {
-              "passOffEpa": null,
-              "turnoverDiff": null,
-              "passDefEpa": null,
-              "rushDefEpa": null,
-              "pointsFor": null,
-              "pointsAgainst": null
+              "passOffEpa": 2,
+              "turnoverDiff": 1,
+              "passDefEpa": 2,
+              "rushDefEpa": 12,
+              "pointsFor": 1,
+              "pointsAgainst": 10
             }
           },
           {
@@ -29958,31 +29958,31 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 13
             },
             "ranks": {
-              "passOffEpa": 5,
-              "turnoverDiff": 2,
+              "passOffEpa": 7,
+              "turnoverDiff": 4,
               "passDefEpa": 1,
               "rushDefEpa": 2,
-              "pointsFor": 6,
-              "pointsAgainst": 1
+              "pointsFor": 8,
+              "pointsAgainst": 2
             }
           },
           {
             "abbr": "IND",
             "values": {
-              "passOffEpa": null,
-              "turnoverDiff": null,
-              "passDefEpa": null,
-              "rushDefEpa": null,
-              "pointsFor": null,
-              "pointsAgainst": null
+              "passOffEpa": -0.253,
+              "turnoverDiff": -5,
+              "passDefEpa": 0.235,
+              "rushDefEpa": 0.083,
+              "pointsFor": 23,
+              "pointsAgainst": 41
             },
             "ranks": {
-              "passOffEpa": null,
-              "turnoverDiff": null,
-              "passDefEpa": null,
-              "rushDefEpa": null,
-              "pointsFor": null,
-              "pointsAgainst": null
+              "passOffEpa": 11,
+              "turnoverDiff": 12,
+              "passDefEpa": 11,
+              "rushDefEpa": 11,
+              "pointsFor": 3,
+              "pointsAgainst": 12
             }
           },
           {
@@ -30034,12 +30034,12 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 24
             },
             "ranks": {
-              "passOffEpa": 4,
-              "turnoverDiff": 3,
-              "passDefEpa": 8,
-              "rushDefEpa": 6,
-              "pointsFor": 3,
-              "pointsAgainst": 8
+              "passOffEpa": 6,
+              "turnoverDiff": 5,
+              "passDefEpa": 12,
+              "rushDefEpa": 7,
+              "pointsFor": 5,
+              "pointsAgainst": 11
             }
           },
           {
@@ -30148,31 +30148,31 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 17
             },
             "ranks": {
-              "passOffEpa": 8,
-              "turnoverDiff": 6,
-              "passDefEpa": 4,
+              "passOffEpa": 12,
+              "turnoverDiff": 8,
+              "passDefEpa": 6,
               "rushDefEpa": 3,
-              "pointsFor": 7,
-              "pointsAgainst": 3
+              "pointsFor": 10,
+              "pointsAgainst": 4
             }
           },
           {
             "abbr": "WSH",
             "values": {
-              "passOffEpa": null,
-              "turnoverDiff": null,
-              "passDefEpa": null,
-              "rushDefEpa": null,
-              "pointsFor": null,
-              "pointsAgainst": null
+              "passOffEpa": 0.2,
+              "turnoverDiff": 2,
+              "passDefEpa": -0.068,
+              "rushDefEpa": 0.023,
+              "pointsFor": 17,
+              "pointsAgainst": 10
             },
             "ranks": {
-              "passOffEpa": null,
-              "turnoverDiff": null,
-              "passDefEpa": null,
-              "rushDefEpa": null,
-              "pointsFor": null,
-              "pointsAgainst": null
+              "passOffEpa": 3,
+              "turnoverDiff": 2,
+              "passDefEpa": 5,
+              "rushDefEpa": 6,
+              "pointsFor": 9,
+              "pointsAgainst": 1
             }
           },
           {
@@ -30186,12 +30186,12 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 19
             },
             "ranks": {
-              "passOffEpa": 6,
-              "turnoverDiff": 4,
-              "passDefEpa": 6,
+              "passOffEpa": 9,
+              "turnoverDiff": 6,
+              "passDefEpa": 8,
               "rushDefEpa": 1,
-              "pointsFor": 2,
-              "pointsAgainst": 4
+              "pointsFor": 4,
+              "pointsAgainst": 6
             }
           },
           {
@@ -30224,31 +30224,31 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 21
             },
             "ranks": {
-              "passOffEpa": 3,
-              "turnoverDiff": 7,
-              "passDefEpa": 3,
-              "rushDefEpa": 8,
-              "pointsFor": 5,
-              "pointsAgainst": 7
+              "passOffEpa": 5,
+              "turnoverDiff": 9,
+              "passDefEpa": 4,
+              "rushDefEpa": 10,
+              "pointsFor": 7,
+              "pointsAgainst": 9
             }
           },
           {
             "abbr": "MIN",
             "values": {
-              "passOffEpa": null,
-              "turnoverDiff": null,
-              "passDefEpa": null,
-              "rushDefEpa": null,
-              "pointsFor": null,
-              "pointsAgainst": null
+              "passOffEpa": -0.068,
+              "turnoverDiff": -2,
+              "passDefEpa": 0.2,
+              "rushDefEpa": 0.031,
+              "pointsFor": 10,
+              "pointsAgainst": 17
             },
             "ranks": {
-              "passOffEpa": null,
-              "turnoverDiff": null,
-              "passDefEpa": null,
-              "rushDefEpa": null,
-              "pointsFor": null,
-              "pointsAgainst": null
+              "passOffEpa": 8,
+              "turnoverDiff": 10,
+              "passDefEpa": 10,
+              "rushDefEpa": 8,
+              "pointsFor": 12,
+              "pointsAgainst": 5
             }
           },
           {
@@ -30357,12 +30357,12 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 20
             },
             "ranks": {
-              "passOffEpa": 7,
-              "turnoverDiff": 8,
-              "passDefEpa": 7,
+              "passOffEpa": 10,
+              "turnoverDiff": 11,
+              "passDefEpa": 9,
               "rushDefEpa": 4,
-              "pointsFor": 8,
-              "pointsAgainst": 6
+              "pointsFor": 11,
+              "pointsAgainst": 8
             }
           },
           {
@@ -30395,12 +30395,12 @@ const NFL_POWER_SCORE = {
               "pointsAgainst": 13
             },
             "ranks": {
-              "passOffEpa": 2,
-              "turnoverDiff": 1,
-              "passDefEpa": 2,
-              "rushDefEpa": 7,
-              "pointsFor": 4,
-              "pointsAgainst": 2
+              "passOffEpa": 4,
+              "turnoverDiff": 3,
+              "passDefEpa": 3,
+              "rushDefEpa": 9,
+              "pointsFor": 6,
+              "pointsAgainst": 3
             }
           }
         ]
