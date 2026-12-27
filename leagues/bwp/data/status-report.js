@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T04:03:30.068Z",
+  "generatedAt": "2026-12-27T05:11:32.977Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1171,7 +1171,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 11,
-          "projPoints": 14.1
+          "projPoints": 14
         },
         {
           "name": "Josh Jacobs",
@@ -2419,7 +2419,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 13.3,
-          "projPoints": 12.1
+          "projPoints": 12.2
         },
         {
           "name": "Keenan Allen",
@@ -2737,7 +2737,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
-          "projPoints": 10.6
+          "projPoints": 10.8
         },
         {
           "name": "Eli Stowers",
@@ -3892,7 +3892,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.4,
           "last3AvgPoints": 5,
-          "projPoints": 4.3
+          "projPoints": 4.4
         },
         {
           "name": "Colby Parkinson",
@@ -4096,7 +4096,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
-          "projPoints": 10.6
+          "projPoints": 10.8
         },
         {
           "name": "Chris Boswell",
