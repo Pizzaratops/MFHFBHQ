@@ -3899,9 +3899,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401925784",
-      line: "Cleary University Cougars @ Duquesne Dukes (15:38 - 1st)",
+      line: "Cleary University Cougars @ Duquesne Dukes (Halftime)",
       completed: false,
-      statusText: "15:38 - 1st",
+      statusText: "Halftime",
       away: {
         abbr: "CLRY", name: "Cleary University Cougars", score: null,
         players: [
