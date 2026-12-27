@@ -1,8 +1,9 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-27T19:39:14.021Z",
+  "updated": "2026-12-27T20:36:26.879Z",
   "players": {
+    "Aaron Nesmith": ["IND","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-29","Ankle",0,"2026-12-26"],
@@ -54,6 +55,7 @@ const NBA_INJURIES = {
     "Joan Beringer": ["MIN","Out","OUT","2026-12-28","Knee",0,"2026-12-27"],
     "Joel Embiid": ["PHI","Out","GTD","2026-12-27","Ankle",0,"2026-12-27"],
     "John Collins": ["DET","Out","OUT","2026-12-30","Ankle",0,"2026-12-27"],
+    "Johnny Furphy": ["IND","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-27"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
     "Jonathan Kuminga": ["MIN","Day-To-Day","GTD","2026-12-27","Foot",0,"2026-12-27"],
     "Jordan McLaughlin": ["SA","Day-To-Day","GTD","2026-12-27","Illness",0,"2026-12-27"],
@@ -91,6 +93,7 @@ const NBA_INJURIES = {
     "Ousmane Dieng": ["MIL","Out","OUT","2026-12-29","Finger",0,"2026-12-26"],
     "P.J. Washington": ["DAL","Out","GTD","2026-12-29","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-21"],
+    "Pascal Siakam": ["IND","Out","OUT","2026-12-29","Personal",0,"2026-12-27"],
     "Patrick Williams": ["CHI","Day-To-Day","GTD","2026-12-29","Hamstring",0,"2026-12-27"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","GTD","2026-12-27","Ankle",0,"2026-12-26"],
@@ -102,6 +105,7 @@ const NBA_INJURIES = {
     "Shai Gilgeous-Alexander": ["OKC","Out","OUT","2026-12-29","Ankle",0,"2026-12-26"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-28","Thumb",0,"2026-12-27"],
     "Stephen Curry": ["GS","Day-To-Day","GTD","2026-12-27","Elbow",0,"2026-12-27"],
+    "T.J. McConnell": ["IND","Day-To-Day","GTD","2026-12-27","Hamstring",0,"2026-12-27"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-28","Wrist",0,"2026-12-27"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
