@@ -9,7 +9,7 @@
 // ============================================================
 const NBA_POWER_RANKINGS = {
   "season": 2027,
-  "generatedAt": "2026-12-26T23:56:07.296Z",
+  "generatedAt": "2026-12-27T08:01:13.603Z",
   "weeks": [
     {
       "matchupPeriodId": 1,
@@ -4937,7 +4937,7 @@ const NBA_POWER_RANKINGS = {
     {
       "matchupPeriodId": 10,
       "label": "Woche 10",
-      "throughDate": "2026-12-25",
+      "throughDate": "2026-12-26",
       "teams": [
         {
           "abbr": "ATL",
@@ -5069,9 +5069,9 @@ const NBA_POWER_RANKINGS = {
           "abbr": "DEN",
           "conference": "West",
           "division": "Northwest",
-          "wins": 16,
+          "wins": 17,
           "losses": 12,
-          "winPct": 0.571,
+          "winPct": 0.586,
           "off": 115,
           "def": 112.8,
           "net": 2.1,
@@ -5106,15 +5106,15 @@ const NBA_POWER_RANKINGS = {
           "conference": "West",
           "division": "Pacific",
           "wins": 15,
-          "losses": 15,
-          "winPct": 0.5,
+          "losses": 16,
+          "winPct": 0.484,
           "off": 112.5,
           "def": 113.7,
           "net": -1.2,
           "rank": {
-            "league": 16,
-            "conference": 10,
-            "division": 2,
+            "league": 17,
+            "conference": 11,
+            "division": 3,
             "off": 15,
             "def": 18
           }
@@ -5202,8 +5202,8 @@ const NBA_POWER_RANKINGS = {
           "def": 109.6,
           "net": 5.8,
           "rank": {
-            "league": 6,
-            "conference": 5,
+            "league": 5,
+            "conference": 4,
             "division": 3,
             "off": 3,
             "def": 8
@@ -5250,14 +5250,14 @@ const NBA_POWER_RANKINGS = {
           "conference": "West",
           "division": "Northwest",
           "wins": 21,
-          "losses": 10,
-          "winPct": 0.677,
+          "losses": 11,
+          "winPct": 0.656,
           "off": 113.8,
           "def": 106.6,
           "net": 7.2,
           "rank": {
-            "league": 5,
-            "conference": 4,
+            "league": 6,
+            "conference": 5,
             "division": 1,
             "off": 9,
             "def": 3
@@ -5303,9 +5303,9 @@ const NBA_POWER_RANKINGS = {
           "abbr": "OKC",
           "conference": "West",
           "division": "Northwest",
-          "wins": 16,
+          "wins": 17,
           "losses": 14,
-          "winPct": 0.533,
+          "winPct": 0.548,
           "off": 113.9,
           "def": 111.3,
           "net": 2.6,
@@ -5364,9 +5364,9 @@ const NBA_POWER_RANKINGS = {
           "def": 113.9,
           "net": -1,
           "rank": {
-            "league": 17,
-            "conference": 11,
-            "division": 3,
+            "league": 16,
+            "conference": 10,
+            "division": 2,
             "off": 14,
             "def": 19
           }
