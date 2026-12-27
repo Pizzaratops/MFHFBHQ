@@ -1,13 +1,12 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-27T17:20:25.625Z",
+  "updated": "2026-12-27T17:58:54.492Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Alex Caruso": ["OKC","Out","OUT","2026-12-29","Ankle",0,"2026-12-26"],
     "Amari Williams": ["BOS","Day-To-Day","GTD","2026-12-28","Teeth",0,"2026-12-26"],
-    "Anthony Davis": ["WSH","Day-To-Day","GTD","2026-12-27","Back",0,"2026-12-26"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -72,7 +71,7 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-29","Abdomen",0,"2026-12-26"],
     "Kyrie Irving": ["DAL","Out","GTD","2026-12-29","Knee",0,"2026-12-25"],
-    "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-27","Groin",0,"2026-12-26"],
+    "Kyshawn George": ["WSH","Out","OUT","2026-12-30","Groin",0,"2026-12-27"],
     "Landry Shamet": ["NY","Out","GTD","2026-12-27","Calf",0,"2026-12-26"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","OUT","2026-12-29","Ankle",0,"2026-12-26"],
@@ -107,10 +106,11 @@ const NBA_INJURIES = {
     "Tobi Lawal": ["DAL","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-27"],
     "Trayce Jackson-Davis": ["TOR","Out","GTD","2026-12-28","Ankle",0,"2026-12-21"],
     "Trevon Brazile": ["DEN","Out","OUT","2026-12-28","Thumb",0,"2026-12-27"],
-    "Tristan Vukcevic": ["WSH","Out","GTD","2026-12-27","Hip",0,"2026-12-02"],
+    "Tristan Vukcevic": ["WSH","Out","OUT","2027-01-05","Hip",0,"2026-12-27"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-27","Ankle",0,"2026-12-26"],
-    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"]
+    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
+    "Will Riley": ["WSH","Day-To-Day","GTD","2026-12-27","Head",0,"2026-12-27"]
   }
 };
