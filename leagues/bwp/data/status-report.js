@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T00:03:30.248Z",
+  "generatedAt": "2026-12-27T02:03:53.696Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -750,7 +750,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.8,
           "last3AvgPoints": 10.3,
-          "projPoints": 16.1
+          "projPoints": 16
         },
         {
           "name": "Brock Bowers",
@@ -805,7 +805,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7,
           "last3AvgPoints": 8.7,
-          "projPoints": 10.1
+          "projPoints": 10
         },
         {
           "name": "Bhayshul Tuten",
@@ -1028,7 +1028,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.8,
           "last3AvgPoints": 10.3,
-          "projPoints": 16.1
+          "projPoints": 16
         },
         {
           "name": "Bucky Irving",
@@ -1559,7 +1559,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.8,
           "last3AvgPoints": 8.8,
-          "projPoints": 9.1
+          "projPoints": 9
         },
         {
           "name": "Anthony Richardson Sr.",
@@ -2000,7 +2000,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7,
           "last3AvgPoints": 8.7,
-          "projPoints": 10.1
+          "projPoints": 10
         },
         {
           "name": "Corey Kiner",
@@ -2077,7 +2077,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.6,
           "last3AvgPoints": 14.6,
-          "projPoints": 9.3
+          "projPoints": 9.2
         },
         {
           "name": "Nico Collins",
@@ -2612,7 +2612,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1,
           "last3AvgPoints": 5.3,
-          "projPoints": 8.7
+          "projPoints": 8.6
         }
       ],
       "flaggedCount": 0,
@@ -4206,7 +4206,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1,
           "last3AvgPoints": 5.3,
-          "projPoints": 8.7
+          "projPoints": 8.6
         }
       ],
       "flaggedCount": 0,
@@ -4393,7 +4393,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 15.8,
           "last3AvgPoints": 10.3,
-          "projPoints": 16.1
+          "projPoints": 16
         },
         {
           "name": "Blake Corum",
