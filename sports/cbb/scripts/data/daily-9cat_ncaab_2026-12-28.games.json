@@ -1,0 +1,222 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-28",
+  "games": [
+    {
+      "id": "401923267",
+      "line": "St. Thomas (FL) Bobcats @ Florida Atlantic Owls (12/28 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 1:00 PM EST",
+      "away": {
+        "abbr": "STFL",
+        "name": "St. Thomas (FL) Bobcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "FAU",
+        "name": "Florida Atlantic Owls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911269",
+      "line": "Roberts Wesleyan Redhawks @ St. Bonaventure Bonnies (12/28 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 2:00 PM EST",
+      "away": {
+        "abbr": "RWC",
+        "name": "Roberts Wesleyan Redhawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StBon",
+        "name": "St. Bonaventure Bonnies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917590",
+      "line": "Evergreen State Geoducks @ Portland Pilots (12/28 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 5:00 PM EST",
+      "away": {
+        "abbr": "ESC",
+        "name": "Evergreen State Geoducks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Portl",
+        "name": "Portland Pilots",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921041",
+      "line": "Jackson State Tigers @ Ole Miss Rebels (12/28 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 7:00 PM EST",
+      "away": {
+        "abbr": "JKST",
+        "name": "Jackson State Tigers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Miss",
+        "name": "Ole Miss Rebels",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911400",
+      "line": "Gardner-Webb Runnin' Bulldogs @ Kentucky Wildcats (12/28 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 7:00 PM EST",
+      "away": {
+        "abbr": "GWEB",
+        "name": "Gardner-Webb Runnin' Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "KY",
+        "name": "Kentucky Wildcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921138",
+      "line": "Mississippi Valley State Delta Devils @ Texas Tech Red Raiders (12/28 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 7:30 PM EST",
+      "away": {
+        "abbr": "MVSU",
+        "name": "Mississippi Valley State Delta Devils",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TxTch",
+        "name": "Texas Tech Red Raiders",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906799",
+      "line": "Campbell Fighting Camels @ Mississippi State Bulldogs (12/28 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 7:30 PM EST",
+      "away": {
+        "abbr": "CAM",
+        "name": "Campbell Fighting Camels",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MissSt",
+        "name": "Mississippi State Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921814",
+      "line": "Washington State Cougars @ LSU Tigers (12/28 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 8:00 PM EST",
+      "away": {
+        "abbr": "WaSt",
+        "name": "Washington State Cougars",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LSU",
+        "name": "LSU Tigers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401906814",
+      "line": "UL Monroe Warhawks @ Oklahoma Sooners (12/28 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 8:00 PM EST",
+      "away": {
+        "abbr": "ULM",
+        "name": "UL Monroe Warhawks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Okla",
+        "name": "Oklahoma Sooners",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401909749",
+      "line": "Incarnate Word Cardinals @ Arizona Wildcats (12/28 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 9:00 PM EST",
+      "away": {
+        "abbr": "UIW",
+        "name": "Incarnate Word Cardinals",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ariz",
+        "name": "Arizona Wildcats",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401911530",
+      "line": "Pacific Union Pioneers @ UC Davis Aggies (12/28 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 9:00 PM EST",
+      "away": {
+        "abbr": "PUC",
+        "name": "Pacific Union Pioneers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCDav",
+        "name": "UC Davis Aggies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924726",
+      "line": "Cornell Big Red @ Washington Huskies (12/28 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/28 - 10:00 PM EST",
+      "away": {
+        "abbr": "Corn",
+        "name": "Cornell Big Red",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Wash",
+        "name": "Washington Huskies",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
