@@ -1,96 +1,41 @@
-  2022 W1 4-9: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W1 11-5: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W1 8-1: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W1 2-10: ESPN 0-0-9, gerechnet 3-5-1
-  2022 W2 5-6: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W2 1-4: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W2 3-11: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W2 7-8: ESPN 0-0-9, gerechnet 6-3-0
-  2022 W3 9-1: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W3 6-3: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W3 4-7: ESPN 0-0-9, gerechnet 5-4-0
-  2022 W3 11-10: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W3 8-2: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W4 3-5: ESPN 0-0-9, gerechnet 7-2-0
-  2022 W4 7-9: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W4 10-6: ESPN 0-0-9, gerechnet 5-4-0
-  2022 W4 2-4: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W5 1-7: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W5 5-10: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W5 9-2: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W5 11-8: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W6 10-3: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W6 2-1: ESPN 0-0-9, gerechnet 5-4-0
-  2022 W6 8-6: ESPN 0-0-9, gerechnet 3-5-1
-  2022 W6 11-4: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W7 7-2: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W7 5-8: ESPN 0-0-9, gerechnet 4-4-1
-  2022 W7 9-11: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W7 6-4: ESPN 0-0-9, gerechnet 6-3-0
-  2022 W8 8-3: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W8 11-1: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W8 4-5: ESPN 0-0-9, gerechnet 6-3-0
-  2022 W8 6-9: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W9 10-8: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W9 7-11: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W9 3-4: ESPN 0-0-9, gerechnet 5-4-0
-  2022 W9 1-6: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W9 5-9: ESPN 0-0-9, gerechnet 6-3-0
-  2022 W10 11-2: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W10 4-10: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W10 6-7: ESPN 0-0-9, gerechnet 6-2-1
-  2022 W10 9-3: ESPN 0-0-9, gerechnet 5-4-0
-  2022 W10 5-1: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W11 2-6: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W11 10-9: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W11 7-5: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W11 3-1: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W12 4-8: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W12 5-2: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W12 1-10: ESPN 0-0-9, gerechnet 7-2-0
-  2022 W12 3-7: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W13 11-6: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W13 8-9: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W13 2-3: ESPN 0-0-9, gerechnet 7-2-0
-  2022 W13 10-7: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W14 9-4: ESPN 0-0-9, gerechnet 7-2-0
-  2022 W14 5-11: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W14 1-8: ESPN 0-0-9, gerechnet 6-3-0
-  2022 W14 10-2: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W15 6-5: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W15 4-1: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W15 11-3: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W15 8-7: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W16 1-9: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W16 3-6: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W16 7-4: ESPN 0-0-9, gerechnet 6-3-0
-  2022 W16 10-11: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W16 2-8: ESPN 0-0-9, gerechnet 5-3-1
-  2022 W17 5-3: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W17 9-7: ESPN 0-0-9, gerechnet 3-5-1
-  2022 W17 6-10: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W17 4-2: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W18 7-1: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W18 10-5: ESPN 0-0-9, gerechnet 5-4-0
-  2022 W18 2-9: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W18 8-11: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W19 3-10: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W19 1-2: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W19 6-8: ESPN 0-0-9, gerechnet 6-3-0
-  2022 W19 4-11: ESPN 0-0-9, gerechnet 8-1-0
-  2022 W20 8-10: ESPN 0-0-9, gerechnet 5-4-0
-  2022 W20 7-6: ESPN 0-0-9, gerechnet 3-6-0
-  2022 W20 11-3: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W21 10-1: ESPN 0-0-9, gerechnet 2-7-0
-  2022 W21 9-6: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W21 8-7: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W21 5-4: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W22 6-1: ESPN 0-0-9, gerechnet 4-5-0
-  2022 W22 9-10: ESPN 0-0-9, gerechnet 5-4-0
-  2022 W22 8-7: ESPN 0-0-9, gerechnet 5-3-1
-  2022 W22 11-5: ESPN 0-0-9, gerechnet 1-8-0
-  2022 W22 3-2: ESPN 0-0-9, gerechnet 4-5-0
-Error: 2022: 92 von 92 Spielen weichen von ESPN ab
-    at buildSeason (/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/tthq/scripts/sync-espn-archive.js:129:48)
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async run (/home/runner/work/MFHFBHQ/MFHFBHQ/leagues/tthq/scripts/sync-espn-archive.js:177:38)
+2022: 11 Teams, Wochen 22, Spiele 92 (0 geprüft, 0 anders, 0 Stats anders, 36 ohne Wertung), Draft 129, Tx 0, ohne Namen 0
+    {"DRAFT/EXECUTED":1600}
+    Bear Down 101-34-0 P1/1 o0 trades 0/0 | Angry Ducks 71-62-2 P6/9 o1 trades 0/0 | Devin Kurant 69-57-0 P3/11 o2 trades 0/0 | New York Nix 62-73-0 P10/10 o3 trades 0/0 | Crappy Chicken 59-66-1 P8/8 o4 trades 0/0 | Team Beermode 71-53-2 P2/2 o5 trades 0/0 | Leaveland Cavaliers 65-59-2 P7/5 o6 trades 0/0 | James LeBrontosaurus 62-70-3 P9/6 o7 trades 0/0 | Vancouver Curry-Wurst 67-58-1 P5/3 o8 trades 0/0 | Kawhi So Serious 72-62-1 P4/4 o9 trades 0/0 | Dreschvitz Beerdrinkers 15-120-0 P11/7 o10 trades 0/0
+HTTP 400 2023 view=kona_player_info
+HTTP 400 2023 view=kona_player_info
+HTTP 400 2023 view=kona_player_info
+HTTP 400 2023 view=kona_player_info
+2023: 12 Teams, Wochen 23, Spiele 139 (137 geprüft, 0 anders, 2 Stats anders, 0 ohne Wertung), Draft 156, Tx 393, ohne Namen 1
+    {"FUTURE_ROSTER/EXECUTED":1122,"FREEAGENT/EXECUTED":369,"DRAFT/EXECUTED":110,"TRADE_PROPOSAL/PENDING":39,"TRADE_PROPOSAL/CANCELED":36,"WAIVER/PENDING":6,"TRADE_DECLINE/EXECUTED":29,"TRADE_ACCEPT/undefined":6,"WAIVER/EXECUTED":16,"TRADE_ACCEPT/EXECUTED":8,"WAIVER/CANCELED":5,"TRADE_UPHOLD/EXECUTED":1,"WAIVER/FAILED_INVALIDPLAYERSOURCE":3}
+    Bear Down 96-82-2 P3/3 o0 trades 9/6 | Angry Ducks 92-87-1 P6/8 o1 trades 2/0 | Schweizer Taschenmesser 81-96-3 P11/12 o2 trades 5/2 | Neukoelln Hustlers 82-95-3 P10/11 o11 trades 2/0 | Anadolu Ballers 87-90-3 P7/7 o4 trades 0/0 | Team Beermode 107-71-2 P1/2 o5 trades 1/0 | Leaveland Cavaliers 86-92-2 P8/6 o6 trades 2/1 | James LeBrontosaurus 86-92-2 P9/10 o7 trades 2/0 | Vancouver Curry-Wurst 105-72-3 P2/1 o8 trades 3/0 | Kawhi So Serious 95-83-2 P4/4 o9 trades 2/1 | Dreschvitz Beerdrinkers 94-85-1 P5/5 o10 trades 1/1 | S-Town Grizzlies 56-122-2 P12/9 o12 trades 1/1
+HTTP 400 2024 view=kona_player_info
+HTTP 400 2024 view=kona_player_info
+HTTP 400 2024 view=kona_player_info
+HTTP 400 2024 view=kona_player_info
+2024: 12 Teams, Wochen 21, Spiele 127 (125 geprüft, 0 anders, 1 Stats anders, 0 ohne Wertung), Draft 156, Tx 399, ohne Namen 15
+    {"ROSTER/EXECUTED":5315,"FUTURE_ROSTER/EXECUTED":1148,"FREEAGENT/EXECUTED":371,"WAIVER/EXECUTED":21,"TRADE_ACCEPT/EXECUTED":25,"TRADE_PROPOSAL/PENDING":63,"TRADE_PROPOSAL/CANCELED":55,"TRADE_DECLINE/EXECUTED":19,"DRAFT/EXECUTED":44,"TRADE_ACCEPT/undefined":9,"TRADE_UPHOLD/EXECUTED":3,"WAIVER/FAILED_INVALIDPLAYERSOURCE":3,"WAIVER/PENDING":2,"WAIVER/CANCELED":4}
+    Bear Down 102-59-1 P1/2 o0 trades 13/12 | Angry Ducks 88-73-1 P5/6 o13 trades 2/2 | WebEmbiid 57-104-1 P10/10 o14 trades 2/2 | Neukoelln Hustlers 97-64-1 P3/4 o11 trades 5/5 | Anadolu Ballers 77-82-3 P8/5 o4 trades 2/2 | Cooking Show 76-84-2 P9/11 o15 trades 3/2 | Leaveland Cavaliers 81-78-3 P7/8 o6 trades 2/1 | Always Money in the BananaStand 84-76-2 P6/7 o16 trades 6/5 | Vancouver Curry-Wurst 99-62-1 P2/1 o8 trades 1/1 | Kawhi So Serious 95-64-3 P4/3 o9 trades 1/1 | Pats Pats 53-107-2 P11/12 o17 trades 7/7 | S-Town Grizzlies 52-108-2 P12/9 o12 trades 0/0
+HTTP 400 2025 view=kona_player_info
+HTTP 400 2025 view=kona_player_info
+HTTP 400 2025 view=kona_player_info
+HTTP 400 2025 view=kona_player_info
+2025: 12 Teams, Wochen 21, Spiele 127 (125 geprüft, 0 anders, 5 Stats anders, 0 ohne Wertung), Draft 276, Tx 198, ohne Namen 18
+    {"FUTURE_ROSTER/EXECUTED":2692,"FREEAGENT/EXECUTED":157,"TRADE_ACCEPT/EXECUTED":40,"DRAFT/EXECUTED":16,"TRADE_PROPOSAL/CANCELED":49,"TRADE_PROPOSAL/PENDING":58,"TRADE_UPHOLD/EXECUTED":7,"TRADE_ACCEPT/undefined":12,"ROSTER/EXECUTED":35,"TRADE_DECLINE/EXECUTED":17,"WAIVER/EXECUTED":4}
+    Bear Down 120-42-0 P1/1 o0 trades 22/22 | Hospital Squad 91-67-4 P3/2 o18 trades 2/2 | Double Dribble Trouble 60-98-4 P11/10 o14 trades 9/7 | Neukoelln Hustlers 82-78-2 P7/4 o11 trades 3/3 | Anadolu Ballers 91-68-3 P4/3 o4 trades 2/2 | Cooking Show 85-76-1 P6/8 o15 trades 7/6 | Leaveland Cavaliers 97-62-3 P2/7 o6 trades 1/1 | Always Money in the BananaStand 80-79-3 P8/6 o16 trades 4/3 | Vancouver Curry-Wurst 85-74-3 P5/5 o8 trades 2/2 | Kawhi So Serious 64-97-1 P10/12 o9 trades 1/1 | 3-POINT MAFIA 39-123-0 P12/11 o17 trades 1/1 | S-Town Grizzlies 66-96-0 P9/9 o12 trades 1/1
+  2026 W17 7-8: ESPN 7-1-1, gerechnet 6-1-2
+HTTP 400 2026 view=kona_player_info
+HTTP 400 2026 view=kona_player_info
+HTTP 400 2026 view=kona_player_info
+HTTP 400 2026 view=kona_player_info
+2026: 12 Teams, Wochen 20, Spiele 121 (119 geprüft, 1 anders, 4 Stats anders, 0 ohne Wertung), Draft 348, Tx 240, ohne Namen 21
+    {"FUTURE_ROSTER/EXECUTED":2528,"FREEAGENT/EXECUTED":192,"DRAFT/EXECUTED":406,"TRADE_ACCEPT/EXECUTED":47,"TRADE_PROPOSAL/CANCELED":73,"ROSTER/EXECUTED":66,"TRADE_DECLINE/EXECUTED":58,"TRADE_PROPOSAL/PENDING":68,"TRADE_UPHOLD/EXECUTED":12,"WAIVER/CANCELED":3,"TRADE_ACCEPT/undefined":22,"WAIVER/PENDING":3,"WAIVER/EXECUTED":11,"WAIVER/FAILED_INVALIDPLAYERSOURCE":3}
+    Fighting Illini 112-41-0 P1/1 o0 trades 34/12 | Seagulls 99-53-1 P2/2 o18 trades 12/3 | Double Dribble Trouble 45-107-1 P11/12 o19 trades 11/3 | Neukoelln Hustlers 95-57-1 P3/3 o11 trades 6/3 | Anadolu Ballers 82-68-3 P5/4 o4 trades 7/5 | Cooking Show 65-85-3 P9/10 o15 trades 10/6 | Leaveland Cavaliers 87-65-1 P4/8 o6 trades 3/2 | Always Money in the BananaStand 70-75-8 P7/7 o16 trades 14/2 | Vancouver Curry-Wurst 39-114-0 P12/11 o8 trades 12/2 | Kawhi So Serious 73-78-2 P8/6 o9 trades 1/1 | 3-POINT MAFIA 77-74-2 P6/5 o17 trades 11/6 | S-Town Grizzlies 62-89-2 P10/9 o12 trades 12/7
+HTTP 400 2027 view=kona_player_info
+HTTP 400 2027 view=kona_player_info
+HTTP 400 2027 view=kona_player_info
+HTTP 400 2027 view=kona_player_info
+2027 (live): 12 Teams, Wochen 10, Spiele 60 (60 geprüft, 0 anders, 0 Stats anders, 0 ohne Wertung), Draft 311, Tx 119, ohne Namen 11
+    {"ROSTER/EXECUTED":1982,"FUTURE_ROSTER/EXECUTED":1133,"FREEAGENT/EXECUTED":107,"WAIVER/EXECUTED":2,"WAIVER/PENDING":1,"TRADE_PROPOSAL/CANCELED":6,"TRADE_ACCEPT/undefined":3,"TRADE_PROPOSAL/PENDING":8,"TRADE_ACCEPT/EXECUTED":28,"DRAFT/EXECUTED":43,"TRADE_DECLINE/EXECUTED":11,"TRADE_UPHOLD/EXECUTED":2}
+    Fighting Illini 52-37-1 P3/null o0 trades 1/7 | Seagulls 50-39-1 P4/null o18 trades 0/0 | Double Dribble Trouble 44-45-1 P7/null o19 trades 1/5 | Neukoelln Hustlers 45-45-0 P6/null o11 trades 0/1 | Anadolu Ballers 42-48-0 P9/null o4 trades 0/0 | Cooking Show 38-52-0 P10/null o15 trades 0/1 | Leaveland Cavaliers 62-26-2 P1/null o6 trades 0/0 | Always Money in the BananaStand 49-41-0 P5/null o16 trades 0/0 | Vancouver Curry-Wurst 28-62-0 P12/null o8 trades 0/4 | Kawhi So Serious 53-36-1 P2/null o9 trades 0/1 | 3-POINT MAFIA 29-60-1 P11/null o17 trades 0/1 | S-Town Grizzlies 44-45-1 P8/null o12 trades 0/0
+history-archive.js 282 KB
+history-lineups.js 858 KB
