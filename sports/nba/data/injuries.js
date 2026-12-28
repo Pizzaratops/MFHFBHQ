@@ -1,11 +1,12 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T04:01:12.110Z",
+  "updated": "2026-12-28T05:01:13.864Z",
   "players": {
     "Aaron Nesmith": ["IND","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
+    "Al Horford": ["GS","Out","OUT","2026-12-30","Rest",0,"2026-12-28"],
     "Alex Caruso": ["OKC","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-27"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -27,7 +28,7 @@ const NBA_INJURIES = {
     "Darius Garland": ["LAC","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
-    "De'Anthony Melton": ["GS","Out","OUT","2026-12-28","Knee",0,"2026-12-27"],
+    "De'Anthony Melton": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-12-28"],
     "DeMar DeRozan": ["DEN","Out","OUT","2027-01-02","Personal",0,"2026-12-24"],
     "Dereck Lively II": ["DAL","Out","GTD","2026-12-29","Foot",0,"2026-12-27"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
@@ -106,6 +107,7 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Shai Gilgeous-Alexander": ["OKC","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-27"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-28","Thumb",0,"2026-12-27"],
+    "Stephen Curry": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-12-28"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-28","Wrist",0,"2026-12-27"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
