@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-28T00:03:52.179Z",
+  "generatedAt": "2026-12-28T02:03:36.187Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -259,9 +259,9 @@ const STATUS_REPORT_DATA = {
           "name": "Travis Hunter",
           "pos": "WR",
           "nfl": "JAX",
-          "isStarter": true,
+          "isStarter": false,
           "status": "O",
-          "flag": true,
+          "flag": false,
           "lastGamePoints": 15.6,
           "last3AvgPoints": 10.9,
           "projPoints": 0
@@ -421,7 +421,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 13.8
         }
       ],
-      "flaggedCount": 1,
+      "flaggedCount": 0,
       "po": {
         "week": 16,
         "state": "drin",
@@ -1664,7 +1664,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 13.7,
-          "projPoints": 15.2
+          "projPoints": 15.3
         },
         {
           "name": "Quinn Ewers",
@@ -1917,7 +1917,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.8,
           "last3AvgPoints": 5.8,
-          "projPoints": 14.2
+          "projPoints": 14.3
         },
         {
           "name": "Kayshon Boutte",
@@ -2314,7 +2314,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.8,
           "last3AvgPoints": 5.8,
-          "projPoints": 14.2
+          "projPoints": 14.3
         }
       ],
       "flaggedCount": 1,
