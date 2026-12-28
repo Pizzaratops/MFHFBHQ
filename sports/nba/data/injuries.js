@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T23:29:55.393Z",
+  "updated": "2026-12-28T23:45:04.874Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -42,7 +42,6 @@ const NBA_INJURIES = {
     "Jalen Smith": ["CHI","Out","OUT","2027-01-04","Calf",0,"2026-12-27"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
-    "Jamison Battle": ["TOR","Day-To-Day","","","",0,"2026-12-27"],
     "Jarace Walker": ["IND","Day-To-Day","GTD","2026-12-29","Illness",0,"2026-12-28"],
     "Jase Richardson": ["ORL","Out","GTD","2026-12-29","Concussion",0,"2026-12-28"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
@@ -85,7 +84,6 @@ const NBA_INJURIES = {
     "Moussa Diabate": ["CHA","Out","GTD","2026-12-29","Concussion",0,"2026-12-28"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
-    "Nate Bittle": ["TOR","Day-To-Day","","","",0,"2026-12-28"],
     "Naz Reid": ["CHA","Day-To-Day","GTD","2026-12-29","Knee",0,"2026-12-28"],
     "Nic Claxton": ["CHI","Day-To-Day","GTD","2026-12-29","Foot",0,"2026-12-28"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-12","Hamstring",0,"2026-12-15"],
@@ -94,7 +92,7 @@ const NBA_INJURIES = {
     "Paolo Banchero": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Pascal Siakam": ["IND","Day-To-Day","GTD","2026-12-29","Personal",0,"2026-12-28"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
-    "Quinten Post": ["MEM","Out","OUT","2027-01-03","Ankle",0,"2026-12-27"],
+    "Quinten Post": ["MEM","Out","OUT","2027-01-03","Ankle",0,"2026-12-28"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Robert Williams III": ["POR","Day-To-Day","GTD","2026-12-29","Rest",0,"2026-12-28"],
     "Rui Hachimura": ["DEN","Day-To-Day","GTD","2026-12-28","Illness",0,"2026-12-28"],
