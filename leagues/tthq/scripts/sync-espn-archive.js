@@ -63,7 +63,7 @@ async function buildSeason(y, owners) {
   const st = d.settings, sch = st.scheduleSettings, real = id => HUB[id] != null;
   const T = d.teams.filter(t => real(t.id)), unscored = y < CUR && !d.schedule.some(m => { const c = (m.home || {}).cumulativeScore || {}; return c.wins || c.losses; });
   const live = !unscored && !T.every(t => t.rankCalculatedFinal > 0), cur = d.status.currentMatchupPeriod;
-  const LU = { w: {}, d: {} }, players = {}, dayWeek = {}, sums = {}, official = {}, bySc = {};
+  const LU = { w: {}, d: {} }, players = {}, dayWeek = {}, sums = {}, official = {}, bySc = {}, squad = {};
   const want = w => (live ? w < cur : true);
 
   // Jeder Spieltag: Woche, Aufstellung, Tagesstats. Am letzten Tag einer Woche stehen dort auch die Wochensummen.
@@ -73,7 +73,8 @@ async function buildSeason(y, owners) {
     const b = await get(y, `view=mBoxscore&view=mMatchupScore&scoringPeriodId=${sc}`);
     const ms = b.schedule.filter(m => (m.home || {}).rosterForCurrentScoringPeriod || (m.away || {}).rosterForCurrentScoringPeriod);
     if (!ms.length) return;
-    const w = ms[0].matchupPeriodId; dayWeek[sc] = w;
+    const w = ms[0].matchupPeriodId; dayWeek[sc] = w; squad[sc] = {};
+    ms.flatMap(m => [m.home, m.away]).filter(Boolean).forEach(s => ((s.rosterForCurrentScoringPeriod || {}).entries || []).forEach(e => { squad[sc][e.playerId] = s.teamId; }));
     bySc[sc] = ms.flatMap(m => [m.home, m.away]).filter(s => s && real(s.teamId)).map(s => {
       const conv = (e, day) => {
         const pl = (e.playerPoolEntry || {}).player || {};
@@ -151,15 +152,34 @@ async function buildSeason(y, owners) {
       kinds[`${x.type}/${x.status}`] = (kinds[`${x.type}/${x.status}`] || 0) + 1;
       if (!/^(FREEAGENT|WAIVER|TRADE_ACCEPT)$/.test(x.type) || x.status !== 'EXECUTED' || seen.has(x.id)) return; seen.add(x.id);
       const items = (x.items || []).filter(i => /^(ADD|DROP|TRADE)$/.test(i.type)).map(i => [i.playerId, i.type, i.fromTeamId || 0, i.toTeamId || 0]);
+      if (x.type === 'TRADE_ACCEPT' && process.env.DEBUG_TRADES) console.log(`   ${y} Tag ${sc}`, items.map(i => i.join(' ')).join(', '));
       if (items.length) tx.push([x.processDate || x.proposedDate || 0, x.type, x.teamId || 0, dayWeek[sc] || 0, items, sc]);
     });
   });
-  tx.sort((a, b) => a[0] - b[0]);
+  // ESPN vergisst Trades (vor allem ältere) und hat für 2021/22 gar keine Transaktionen. Deshalb zusätzlich der
+  // Vergleich der Kader von Tag zu Tag: Wer direkt von Team A zu Team B wechselt, ohne dass ESPN dazu etwas bucht,
+  // wurde getradet. Ohne Buchungen (2021/22) zählt das nur, wenn in beide Richtungen Spieler gingen.
+  const scs = Object.keys(squad).map(Number).sort((a, b) => a - b), booked = !!tx.length, found = [];
+  scs.slice(1).forEach((sc, i) => {
+    const A = squad[scs[i]], B = squad[sc], mv = {};
+    Object.entries(B).forEach(([p, to]) => {
+      const id = +p, from = A[p]; if (from === to) return;
+      const near = tx.some(x => x[4].some(q => q[0] === id && q[3] === to) && Math.abs((x[5] || 0) - sc) <= 3);
+      if (near) return;
+      if (from) { if (real(from) && real(to)) { const k = [from, to].sort((a, b) => a - b).join('-'); (mv[k] = mv[k] || []).push([id, 'TRADE', from, to]); } }
+      else if (!booked && real(to)) found.push([0, 'FREEAGENT', to, dayWeek[sc], [[id, 'ADD', 0, to]], sc]);
+    });
+    Object.values(mv).forEach(l => {
+      if (booked || new Set(l.map(q => q[3])).size === 2) { found.push([0, 'TRADE_ACCEPT', l[0][2], dayWeek[sc], l, sc]); console.log(`   Trade aus Kadern: ${y} Tag ${sc} W${dayWeek[sc]} ` + l.map(q => `${(players[q[0]] || [q[0]])[0]} ${q[2]}→${q[3]}`).join(', ')); }
+    });
+  });
+  tx.push(...found);
+  tx.sort((a, b) => a[5] - b[5] || a[0] - b[0]);
   const draft = ((d.draftDetail || {}).picks || []).filter(p => real(p.teamId) && p.playerId > 0).map(p => [p.overallPickNumber, p.roundId, p.teamId, p.playerId, p.keeper ? 1 : 0]);
   // Namen, die in keiner Aufstellung standen (gedraftet oder getradet, nie gespielt)
   const miss = [...new Set(draft.map(p => p[3]).concat(tx.flatMap(x => x[4].map(i => i[0]))))].filter(id => id > 0 && !players[id]);
   for (let i = 0; i < miss.length; i += 50) {
-    const k = await get(y, 'view=kona_player_info', { players: { filterIds: { value: miss.slice(i, i + 50) }, limit: 50 } }).catch(() => null);
+    const k = await get(y, 'view=kona_playercard', { players: { filterIds: { value: miss.slice(i, i + 50) }, filterStatsForTopScoringPeriodIds: { value: 1, additionalValue: [`00${y}`] } } }).catch(() => null);
     ((k && k.players) || []).forEach(e => { const p = e.player || {}; if (p.fullName) players[p.id] = [p.fullName, p.defaultPositionId || 0, CFG.ESPN_NBA_MAP[p.proTeamId] || '']; });
   }
   console.log(`${y}${live ? ' (live)' : ''}: ${teams.length} Teams, Wochen ${Object.keys(LU.w).length}, Spiele ${games.length} (${checked} geprüft, ${off} anders, ${diff} Stats anders, ${skipped} ohne Wertung), Draft ${draft.length}, Tx ${tx.length}, ohne Namen ${miss.filter(id => !players[id]).length}`);

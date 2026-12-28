@@ -16,6 +16,7 @@ jobs:
       - env:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           SWID: ${{ secrets.SWID }}
+          FIRST_SEASON: 2022
         run: set -o pipefail; node leagues/tthq/scripts/sync-espn-archive.js 2>&1 | tee _probe/tthq/log.txt
       - if: always()
         run: |
