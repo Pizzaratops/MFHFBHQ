@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T17:01:13.902Z",
+  "updated": "2026-12-28T17:40:29.287Z",
   "players": {
     "Aaron Nesmith": ["IND","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -12,7 +12,7 @@ const NBA_INJURIES = {
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
     "Baba Miller": ["LAC","Day-To-Day","GTD","2026-12-29","Foot",0,"2026-12-28"],
-    "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
+    "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bones Hyland": ["MIN","Day-To-Day","GTD","2026-12-28","Ankle",0,"2026-12-28"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
@@ -91,8 +91,9 @@ const NBA_INJURIES = {
     "Moussa Diabate": ["CHA","Out","GTD","2026-12-29","Concussion",0,"2026-12-27"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
+    "Nate Bittle": ["TOR","Day-To-Day","GTD","2026-12-28","Lower Leg",0,"2026-12-28"],
     "Naz Reid": ["CHA","Day-To-Day","GTD","2026-12-29","Knee",0,"2026-12-28"],
-    "Noah Penda": ["ORL","Out","OUT","2027-01-06","Hamstring",0,"2026-12-15"],
+    "Noah Penda": ["ORL","Out","OUT","2027-01-12","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "Ousmane Dieng": ["MIL","Day-To-Day","GTD","2026-12-29","Finger",0,"2026-12-28"],
     "P.J. Washington": ["DAL","Out","GTD","2026-12-29","Finger",0,"2026-12-16"],
