@@ -3,7 +3,7 @@
 // ============================================================
 //  AUTO-GENERIERT von scripts/sync-espn-rosters.js über die
 //  "Daily 9cat Live Scores" GitHub Action. Nicht von Hand editieren.
-//  Zuletzt synchronisiert: 2026-12-28T07:02:01.523Z
+//  Zuletzt synchronisiert: 2026-12-28T08:01:37.451Z
 //
 //  Wird von js/admin.js beim Seitenstart als Basis für ROSTERS geladen
 //  (ersetzt die statischen Rosters aus data/teams-rosters.js), bevor
@@ -34,7 +34,7 @@ const ROSTERS_LIVE = {
 // ist, statt dass ein seit Tagen hängender Sync unbemerkt bleibt, weil
 // alles "grün" aussieht.
 const ROSTERS_LIVE_META = {
-  aktualisiert: "2026-12-28T07:02:01.523Z",
+  aktualisiert: "2026-12-28T08:01:37.451Z",
 };
 
 // Draft dieser Saison laut ESPN: Termin, Keeper Lock, gelaufen ja/nein, Reihenfolge der Slots
@@ -45,7 +45,7 @@ const LEAGUE_DRAFT_INFO = {"drafted":true,"inProgress":false,"type":"OFFLINE","b
 // "season" ist die ESPN-Saisonkennung (2027 = Saison 2026/27).
 const TEAM_RECORDS_LIVE = {
   season: 2027,
-  records: {"1":"47-33-1","2":"47-33-1","3":"42-39-0","4":"56-23-2","5":"39-42-0","6":"27-53-1","7":"43-38-0","8":"48-32-1","9":"32-49-0","10":"37-43-1","11":"40-40-1","12":"24-57-0"}
+  records: {"1":"52-37-1","2":"50-39-1","3":"45-45-0","4":"62-26-2","5":"42-48-0","6":"29-60-1","7":"49-41-0","8":"53-36-1","9":"38-52-0","10":"44-45-1","11":"44-45-1","12":"28-62-0"}
 };
 
 // Wer in dieser Saison dabei ist (espn = Team-ID bei ESPN). Teams aus TEAMS, die hier fehlen,
