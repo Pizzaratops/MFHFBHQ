@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-28T22:19:06.298Z",
+  "generatedAt": "2026-12-28T22:54:41.701Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 35 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -303,7 +303,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 6,
         "stl": 8,
         "blk": 3,
-        "tpm": 11,
+        "tpm": 12,
         "fgPct": 2,
         "ftPct": 11,
         "to": 8
@@ -334,7 +334,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 10,
         "stl": 7,
         "blk": 10,
-        "tpm": 10,
+        "tpm": 11,
         "fgPct": 4,
         "ftPct": 9,
         "to": 3
@@ -411,15 +411,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Vancouver Curry-Wurst",
       "owner": "German Bratwurst",
       "values": {
-        "pts": 273.5,
-        "reb": 88.6,
-        "ast": 61,
-        "stl": 19.72,
-        "blk": 10.22,
-        "tpm": 32.2,
+        "pts": 276.6,
+        "reb": 90,
+        "ast": 60.8,
+        "stl": 19.64,
+        "blk": 10.19,
+        "tpm": 33.3,
         "to": 34.8,
-        "fgPct": 46.5,
-        "ftPct": 78.7
+        "fgPct": 46.4,
+        "ftPct": 79
       },
       "rank": {
         "pts": 12,
@@ -427,7 +427,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 11,
         "stl": 11,
         "blk": 12,
-        "tpm": 12,
+        "tpm": 10,
         "fgPct": 8,
         "ftPct": 5,
         "to": 1
