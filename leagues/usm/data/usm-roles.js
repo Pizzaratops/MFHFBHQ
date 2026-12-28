@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-28T21:41:43.686Z",
+ "updated": "2026-12-28T23:17:58.907Z",
  "players": {
   "Jared McCain": [
    {
@@ -504,6 +504,22 @@ const USM_ROLES = {
      "min": 31,
      "fpg": 24
     }
+   },
+   {
+    "mate": "Coby White",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-31",
+    "with": {
+     "g": 10,
+     "min": 18.5,
+     "fpg": 9.2
+    },
+    "without": {
+     "g": 3,
+     "min": 30,
+     "fpg": 19.4
+    }
    }
   ],
   "Hannes Steinbach": [
@@ -697,7 +713,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2026-12-31",
     "with": {
      "g": 19,
      "min": 23.4,
@@ -731,7 +747,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2026-12-31",
     "with": {
      "g": 18,
      "min": 24.1,
@@ -765,7 +781,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2026-12-31",
     "with": {
      "g": 15,
      "min": 14.2,
@@ -889,7 +905,7 @@ const USM_ROLES = {
     "mate": "Kyrie Irving",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2027-01-01",
     "with": {
      "g": 14,
      "min": 14.7,
@@ -943,7 +959,7 @@ const USM_ROLES = {
     "mate": "P.J. Washington",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2027-01-04",
     "with": {
      "g": 17,
      "min": 31.4,
@@ -961,7 +977,7 @@ const USM_ROLES = {
     "mate": "P.J. Washington",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2027-01-04",
     "with": {
      "g": 21,
      "min": 18,
