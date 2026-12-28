@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T20:42:45.664Z",
+  "updated": "2026-12-28T21:01:23.275Z",
   "players": {
     "Aaron Nesmith": ["IND","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -40,7 +40,7 @@ const NBA_INJURIES = {
     "Isaiah Hartenstein": ["OKC","Day-To-Day","GTD","2026-12-29","Back",0,"2026-12-27"],
     "Isaiah Jackson": ["LAC","Out","GTD","2026-12-29","Illness",0,"2026-12-27"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
-    "Jaime Jaquez Jr.": ["MIL","Out","GTD","2026-12-29","Ankle",0,"2026-12-26"],
+    "Jaime Jaquez Jr.": ["MIL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Jalen Duren": ["DET","Out","GTD","2026-12-30","Hamstring",0,"2026-12-27"],
     "Jalen Johnson": ["ATL","Out","GTD","2026-12-29","Ankle",0,"2026-12-14"],
     "Jalen Smith": ["CHI","Out","OUT","2027-01-04","Calf",0,"2026-12-27"],
@@ -73,7 +73,7 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","GTD","2026-12-29","Hamstring",0,"2026-12-20"],
     "Kris Murray": ["MEM","Day-To-Day","GTD","2026-12-29","Back",0,"2026-12-28"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-06","Illness",0,"2026-11-06"],
-    "Kyle Kuzma": ["MIL","Day-To-Day","GTD","2026-12-29","Abdomen",0,"2026-12-28"],
+    "Kyle Kuzma": ["MIL","Out","OUT","2026-12-31","Abdomen",0,"2026-12-28"],
     "Kyrie Irving": ["DAL","Out","GTD","2026-12-29","Knee",0,"2026-12-28"],
     "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-30","Groin",0,"2026-12-28"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-28","Toe",0,"2026-12-15"],
@@ -94,7 +94,6 @@ const NBA_INJURIES = {
     "Nic Claxton": ["CHI","Day-To-Day","GTD","2026-12-29","Foot",0,"2026-12-28"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-12","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
-    "Ousmane Dieng": ["MIL","Day-To-Day","GTD","2026-12-29","Finger",0,"2026-12-28"],
     "P.J. Washington": ["DAL","Out","GTD","2026-12-29","Finger",0,"2026-12-16"],
     "Paolo Banchero": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Pascal Siakam": ["IND","Day-To-Day","GTD","2026-12-29","Personal",0,"2026-12-28"],
