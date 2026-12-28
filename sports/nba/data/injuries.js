@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T22:54:16.984Z",
+  "updated": "2026-12-28T23:01:28.315Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -72,7 +72,7 @@ const NBA_INJURIES = {
     "Kris Murray": ["MEM","Day-To-Day","GTD","2026-12-29","Back",0,"2026-12-28"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-06","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-31","Abdomen",0,"2026-12-28"],
-    "Kyrie Irving": ["DAL","Out","GTD","2026-12-29","Knee",0,"2026-12-28"],
+    "Kyrie Irving": ["DAL","Out","OUT","2027-01-01","Knee",0,"2026-12-28"],
     "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-30","Groin",0,"2026-12-28"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-28","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
@@ -92,7 +92,7 @@ const NBA_INJURIES = {
     "Nic Claxton": ["CHI","Day-To-Day","GTD","2026-12-29","Foot",0,"2026-12-28"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-12","Hamstring",0,"2026-12-15"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
-    "P.J. Washington": ["DAL","Out","GTD","2026-12-29","Finger",0,"2026-12-16"],
+    "P.J. Washington": ["DAL","Out","OUT","2027-01-04","Finger",0,"2026-12-28"],
     "Paolo Banchero": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Pascal Siakam": ["IND","Day-To-Day","GTD","2026-12-29","Personal",0,"2026-12-28"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
@@ -108,7 +108,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-31","Wrist",0,"2026-12-28"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
-    "Tobi Lawal": ["DAL","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-27"],
+    "Tobi Lawal": ["DAL","Out","OUT","2027-01-01","Ankle",0,"2026-12-28"],
     "Tolu Smith": ["DET","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-28"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2026-12-30","Ankle",0,"2026-12-27"],
     "Trevon Brazile": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
