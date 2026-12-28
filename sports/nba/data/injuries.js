@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T16:01:15.591Z",
+  "updated": "2026-12-28T16:08:36.339Z",
   "players": {
     "Aaron Nesmith": ["IND","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -18,7 +18,7 @@ const NBA_INJURIES = {
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-29","Heel",0,"2026-12-28"],
     "Cade Cunningham": ["DET","Out","OUT","2027-01-10","Knee",0,"2026-12-26"],
-    "Cameron Carr": ["LAL","Out","GTD","2026-12-29","Hip",0,"2026-12-28"],
+    "Cameron Carr": ["LAL","Day-To-Day","GTD","2026-12-29","Hip",0,"2026-12-28"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "CJ McCollum": ["ATL","Out","GTD","2026-12-29","Calf",0,"2026-12-28"],
@@ -67,7 +67,7 @@ const NBA_INJURIES = {
     "Josh Okogie": ["UTAH","Day-To-Day","GTD","2026-12-30","Back",0,"2026-12-28"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Jusuf Nurkic": ["UTAH","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-28"],
-    "Karim Lopez": ["MEM","Out","OUT","2026-12-29","Hamstring",0,"2026-12-21"],
+    "Karim Lopez": ["MEM","Out","GTD","2026-12-29","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-31","Ankle",0,"2026-12-24"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
