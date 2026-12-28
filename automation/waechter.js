@@ -59,6 +59,7 @@ const JOBS = {
   'nfl-college-scouting': { name: 'College Scouting', every: 'täglich 10 Uhr', plan: [{ bh: [10] }], late: 28, alarm: 96, leagues: ['bwp', 'dope'], what: 'College Scouting und Konsens-Board' },
   'bwp-archive': { name: 'Foodball Archiv', every: 'mittwochs', plan: [{ bd: [3], bh: [11] }], late: 8 * 24, alarm: 15 * 24, leagues: ['bwp'], what: 'League History' },
   'dope-archive': { name: 'DOPE Archiv', every: 'mittwochs', plan: [{ bd: [3], bh: [11] }], late: 8 * 24, alarm: 15 * 24, leagues: ['dope'], what: 'League History' },
+  'tthq-archive': { name: 'Taco Tuesday Archiv', every: 'mittwochs', plan: [{ bd: [3], bh: [11] }], late: 8 * 24, alarm: 15 * 24, leagues: ['tthq'], what: 'League History' },
   'aufstellung-mail': { name: 'Aufstellungs-Mail', every: 'dienstags 10 Uhr und donnerstags 18:30 Uhr', plan: [{ bd: [2], bh: [10] }, { bd: [4], bh: [18], min: 30 }], due: [[2, 10], [4, 18]], late: 1, alarm: 24, leagues: ['bwp', 'dope'], what: 'Mail bei Lücken in der Aufstellung', until: 'So lange kommt keine Mail.' },
   // Basketball (seit 23.12.2026). Der NBA Sync läuft jede Stunde: erst der Sport-Teil, dann die Ligen
   'nba-sync': { name: 'NBA Sync', every: 'stündlich', plan: [{}], late: 3, alarm: 12, leagues: ['tthq', 'funkytown', 'bbc', 'usm'], via: 'nba-sync', part: 'sport', inputs: { fanout: 'false' }, what: 'Box Scores, Saison-Stats, Rollen und Live Projections' },

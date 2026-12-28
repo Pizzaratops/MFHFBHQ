@@ -522,5 +522,7 @@ MFHFB.nflWrapped = (function () {
   }
 
   AR.TABS.unshift({ id: 'wrapped', label: '🎁 Wrapped', fn: render, mount });
-  return { base, season, career, versus, allCards, render };
+  // Bausteine ohne Football-Bezug, genutzt von tools/nba-wrapped.js
+  const bits = { sum, avg, sd, max, min, de, plus, rec, pct, cap, mal, plural, add, rankOf, last, ini, card, tiles, row, ranks, fact, facts };
+  return { base, season, career, versus, allCards, render, bits };
 })();

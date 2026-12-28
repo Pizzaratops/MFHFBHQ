@@ -1,0 +1,57 @@
+name: TTHQ Archiv-Sync (Taco-Tuesday-Historie)
+
+# Hält leagues/tthq/data/history-archive.js (League History: Ewige Tabelle, Rekorde, H2H, Kategorien,
+# Draft, Trades) und history-lineups.js (Season Wrapped, Stats je Spieler und Woche) aktuell.
+# Läuft mittwochs: erneuert die aktuelle Saison, fertige bleiben, wie sie sind. Der Takt kommt aus
+# nba-sync.yml, der eigene Zeitplan ist die Reserve. Handstart mit first_season/last_season lädt diese
+# Jahre neu (2022 = 2021/22).
+
+on:
+  schedule:
+    - cron: "35 10 * * 3"
+  workflow_dispatch:
+    inputs:
+      first_season:
+        description: 'Ab dieser Saison neu laden (leer = nur fehlende und die aktuelle)'
+        required: false
+        default: ''
+      last_season:
+        description: 'Bis zu dieser Saison'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tthq-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Archiv abrufen
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+          FIRST_SEASON: ${{ inputs.first_season }}
+          LAST_SEASON: ${{ inputs.last_season }}
+        run: node leagues/tthq/scripts/sync-espn-archive.js
+      - name: Nachrechnen
+        run: node scripts/check-nba-wrapped.js
+      - name: Commit
+        run: |
+          git config user.name "mfhfb-hq-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add leagues/tthq/data/history-archive.js leagues/tthq/data/history-lineups.js
+          git commit -m "chore: Taco-Tuesday-Archiv aktualisiert" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git push && exit 0; sleep $((RANDOM % 8 + 3)); git fetch origin "${GITHUB_REF_NAME}" || continue; git rebase -X theirs "origin/${GITHUB_REF_NAME}" || git rebase --abort; done
+          exit 1

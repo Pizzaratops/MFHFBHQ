@@ -104,6 +104,7 @@ const LEAGUES = [
     // Saison-Archiv bis 2025/26 (data/season-XXXX-YY.js: Endstand + Kader). Ab 2026/27 kommt
     // jede Saison nach dem Finale von selbst dazu (season-history.js, roll-season.js).
     seasonArchive: ['2021-22', '2022-23', '2023-24', '2024-25', '2025-26'],
+    historyArchive: true,      // League History + Season Wrapped (history-archive.js, history-lineups.js, tthq-archive.yml)
     seasonMatchups: true,      // data/season-matchups.js (tthq-sync, seit 16.10.2026) → Seite „Tabellenverlauf“
     // Endplatzierungen (nach Playoffs) je Saison wie oben, pro HEUTIGER Team-ID —
     // aus dem alten Standings-Chart (js/standings.js), von Beyaz bestätigt

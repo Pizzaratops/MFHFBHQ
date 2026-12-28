@@ -74,6 +74,13 @@ automation/           waechter.js (prüft Läufe und Daten von Foodball, DOPE, T
 - Foodball 2026 W1/W2 und der echte Draft fehlen auf ESPN seit dem Draft-Reset: fest in `frozen-lineups-2026.js`.
 - Nach Änderungen: `node scripts/check-wrapped.js` (rechnet nach und rendert jede Liga × Saison × Team).
 
+### League History und Season Wrapped für 9-Cat (Taco Tuesday)
+`tools/nba-archive.js` (Modell und Reiter), `tools/nba-wrapped.js` (Karten, nutzt die Bausteine aus `nfl-wrapped.js`), Schalter `historyArchive` in `js/leagues.js`. Daten: `leagues/tthq/scripts/sync-espn-archive.js`, Workflow „TTHQ Archiv-Sync“ (mittwochs, nur die aktuelle Saison).
+- **Stärke** = Kategorien im Schnitt gegen alle Teams der Woche. **Extra-Kategorien** = Wert eines Spielers über Waiver-Niveau (Stat-Unterschied ÷ Streuung der Teams × 0,28).
+- 2021/22 hat ESPN nie gewertet (überall 0-0-9): aus Spielerstats nachgerechnet, Duelle gegen Taxi Squads zählen nicht, Dreschvitz Beerdrinkers hatten nie einen Spieler.
+- Trades: ESPN-Buchungen, dazu Kadervergleich von Tag zu Tag, weil ESPN Trades vergisst. Picks kennt ESPN nicht. Trades nach dem Finale zählen zur nächsten Saison.
+- Nach Änderungen: `node scripts/check-nba-wrapped.js`.
+
 ### Neues Tool hinzufügen
 1. Datei `tools/<sport>-<name>.js` anlegen, darin `MFHFB.pages.register({ id, section, label, icon, applies, data, render, mount })`.
 2. In `index.html` vor `js/hub.js` einbinden und in `core/menu.js` eine Zeile ergänzen: `['id', 'Was findet man hier?']`. Position in der Liste = Platz im Menü. Oben steht, was man jede Woche braucht, Spezielleres unter „Für Tüftler“, Altes unter „Archiv“.
