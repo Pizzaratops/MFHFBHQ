@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T19:58:08.714Z",
+  "updated": "2026-12-28T20:16:33.381Z",
   "players": {
     "Aaron Nesmith": ["IND","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -14,7 +14,7 @@ const NBA_INJURIES = {
     "Baba Miller": ["LAC","Day-To-Day","GTD","2026-12-29","Foot",0,"2026-12-28"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bones Hyland": ["MIN","Day-To-Day","GTD","2026-12-28","Ankle",0,"2026-12-28"],
+    "Bones Hyland": ["MIN","Out","OUT","2026-12-31","Ankle",0,"2026-12-28"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
     "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-29","Heel",0,"2026-12-28"],
     "Cade Cunningham": ["DET","Out","OUT","2027-01-10","Knee",0,"2026-12-26"],
@@ -32,7 +32,6 @@ const NBA_INJURIES = {
     "Dereck Lively II": ["DAL","Out","GTD","2026-12-29","Foot",0,"2026-12-28"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
     "Donovan Clingan": ["POR","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
-    "Donte DiVincenzo": ["MIN","Day-To-Day","GTD","2026-12-28","Achilles",0,"2026-12-28"],
     "Draymond Green": ["GS","Out","OUT","2026-12-30","Rest",0,"2026-12-28"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-31","Ankle",0,"2026-12-23"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
@@ -59,7 +58,7 @@ const NBA_INJURIES = {
     "John Collins": ["DET","Day-To-Day","GTD","2026-12-30","Ankle",0,"2026-12-28"],
     "Johnny Furphy": ["IND","Day-To-Day","GTD","2026-12-29","Knee",0,"2026-12-28"],
     "Jonathan Isaac": ["ORL","Out","GTD","2026-12-29","Knee",0,"2026-12-28"],
-    "Jonathan Kuminga": ["MIN","Day-To-Day","GTD","2026-12-28","Shoulder",0,"2026-12-28"],
+    "Jonathan Kuminga": ["MIN","Out","OUT","2026-12-31","Shoulder",0,"2026-12-28"],
     "Jordan McLaughlin": ["SA","Day-To-Day","GTD","2026-12-29","Illness",0,"2026-12-28"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","GTD","2026-12-30","Ankle",0,"2026-12-26"],
@@ -110,7 +109,7 @@ const NBA_INJURIES = {
     "Spencer Jones": ["DEN","Out","GTD","2026-12-28","Thumb",0,"2026-12-27"],
     "Stephen Curry": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-12-28"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
-    "Terrence Shannon Jr.": ["MIN","Out","GTD","2026-12-28","Wrist",0,"2026-12-27"],
+    "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-31","Wrist",0,"2026-12-27"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobi Lawal": ["DAL","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-27"],
     "Tolu Smith": ["DET","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-28"],
