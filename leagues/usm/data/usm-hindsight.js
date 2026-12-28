@@ -1,6 +1,6 @@
 // US-Manager — „Perfekter Verlauf“ (Rückblick), erzeugt von leagues/usm/scripts/build-hindsight.js. Nicht von Hand bearbeiten.
 const USM_HINDSIGHT = {
- "updated": "2026-12-28T00:00:56.567Z",
+ "updated": "2026-12-28T01:24:17.419Z",
  "through": "2026-12-27",
  "days": 65,
  "calibratedOn": "2026-12-27",
