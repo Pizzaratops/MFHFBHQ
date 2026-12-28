@@ -14,6 +14,20 @@ const TRADES_SEASON = 2026;
 
 const TRADES = [
  {
+  "date": "2026-12-28",
+  "week": 16,
+  "teamA": "South Steglitz Sharknados",
+  "teamAGives": [
+   "Dylan Sampson"
+  ],
+  "teamB": "San José Salamancas",
+  "teamBGives": [
+   "2028 3rd (via dseinn)",
+   "2027 2nd (via Tempelhof Thunder Turtles)"
+  ],
+  "id": "1443259570502770688"
+ },
+ {
   "date": "2026-12-17",
   "week": 15,
   "teamA": "Tokyo Titi Twisters",
@@ -640,7 +654,7 @@ const FUTURE_PICKS = {
   {
    "round": "2nd",
    "from": "Tempelhof Thunder Turtles",
-   "owner": "San José Salamancas"
+   "owner": "South Steglitz Sharknados"
   },
   {
    "round": "2nd",
@@ -737,7 +751,7 @@ const FUTURE_PICKS = {
   {
    "round": "3rd",
    "from": "dseinn",
-   "owner": "San José Salamancas"
+   "owner": "South Steglitz Sharknados"
   },
   {
    "round": "3rd",
