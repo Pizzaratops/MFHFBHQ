@@ -102,7 +102,7 @@
       out[id] = {
         full_name: p.full_name, first_name: p.first_name, last_name: p.last_name,
         position: p.position, fantasy_positions: p.fantasy_positions, team: p.team,
-        injury_status: p.injury_status, years_exp: p.years_exp,
+        injury_status: p.injury_status, years_exp: p.years_exp, espn_id: p.espn_id, // espn_id: Spielerfoto im Season Wrapped
       };
     });
     return out;

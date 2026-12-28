@@ -146,7 +146,7 @@ MFHFB.menu = (function () {
       ['erklaerung', 'So läuft die Liga: Regelwerk, Aushänge, Einstellungen'],
       ['dues', 'Wer hat für welche Saison bezahlt?'],
       ['nbadues', 'Wer hat für diese Saison bezahlt?'],
-      ['leaguehistory', 'Champions, Rekorde und ewige Tabelle'],
+      ['leaguehistory', 'Season Wrapped, Champions, Rekorde und ewige Tabelle'],
       ['archive', 'Wer stand in den früheren Saisons wo?'],
       ['usmimport', 'Gehälter von basketball.de übernehmen'],
       'Privat',

@@ -68,6 +68,12 @@ automation/           waechter.js (prüft Läufe und Daten von Foodball, DOPE, T
 .github/workflows/    Sync-Workflows (nfl-*, bwp-*, dope-*, nba-*, tthq-*, funkytown-*)
 ```
 
+### Season Wrapped (League History, Foodball und DOPE)
+`tools/nfl-wrapped.js` + `css/wrapped.css`, Link `#/<liga>/leaguehistory/wrapped/<jahr|alle>/<team-id>`. Rechnet alles im Browser aus `history-archive.js` (Spiele, Draft, Transaktionen) und `history-lineups.js` (komplette Wochenaufstellungen, laufende Saison inklusive). Beide schreiben die Workflows „Archiv-Sync“ (mittwochs).
+- DOPE 2024 und 2025 liefen auf ESPN (Liga 219319620): einmalig geholt mit `leagues/dope/scripts/import-espn-seasons.js`, fest in `espn-seasons.js`.
+- Foodball 2026 W1/W2 und der echte Draft fehlen auf ESPN seit dem Draft-Reset: fest in `frozen-lineups-2026.js`.
+- Nach Änderungen: `node scripts/check-wrapped.js` (rechnet nach und rendert jede Liga × Saison × Team).
+
 ### Neues Tool hinzufügen
 1. Datei `tools/<sport>-<name>.js` anlegen, darin `MFHFB.pages.register({ id, section, label, icon, applies, data, render, mount })`.
 2. In `index.html` vor `js/hub.js` einbinden und in `core/menu.js` eine Zeile ergänzen: `['id', 'Was findet man hier?']`. Position in der Liste = Platz im Menü. Oben steht, was man jede Woche braucht, Spezielleres unter „Für Tüftler“, Altes unter „Archiv“.
