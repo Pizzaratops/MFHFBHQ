@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T06:01:11.226Z",
+  "updated": "2026-12-28T07:01:19.737Z",
   "players": {
     "Aaron Nesmith": ["IND","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -78,7 +78,7 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-29","Abdomen",0,"2026-12-26"],
     "Kyrie Irving": ["DAL","Out","GTD","2026-12-29","Knee",0,"2026-12-25"],
     "Kyshawn George": ["WSH","Out","OUT","2026-12-30","Groin",0,"2026-12-27"],
-    "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-27","Toe",0,"2026-12-15"],
+    "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-28","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","OUT","2026-12-29","Ankle",0,"2026-12-26"],
     "LeBron James": ["PHI","Out","OUT","2026-12-29","Back",0,"2026-12-27"],
     "Luka Doncic": ["LAL","Out","OUT","2026-12-29","Quadriceps",0,"2026-12-28"],
