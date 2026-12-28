@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T21:40:26.025Z",
+  "updated": "2026-12-28T22:01:16.032Z",
   "players": {
     "Aaron Nesmith": ["IND","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -57,7 +57,7 @@ const NBA_INJURIES = {
     "Joan Beringer": ["MIN","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "John Collins": ["DET","Day-To-Day","GTD","2026-12-30","Ankle",0,"2026-12-28"],
     "Johnny Furphy": ["IND","Day-To-Day","GTD","2026-12-29","Knee",0,"2026-12-28"],
-    "Jonathan Isaac": ["ORL","Out","GTD","2026-12-29","Knee",0,"2026-12-28"],
+    "Jonathan Isaac": ["ORL","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
     "Jordan McLaughlin": ["SA","Day-To-Day","GTD","2026-12-29","Illness",0,"2026-12-28"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
@@ -65,12 +65,12 @@ const NBA_INJURIES = {
     "Josh Okogie": ["UTAH","Day-To-Day","GTD","2026-12-30","Back",0,"2026-12-28"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Jusuf Nurkic": ["UTAH","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-28"],
-    "Karim Lopez": ["MEM","Out","GTD","2026-12-29","Hamstring",0,"2026-12-21"],
+    "Karim Lopez": ["MEM","Out","OUT","2027-01-02","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-31","Ankle",0,"2026-12-24"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Out","OUT","2026-12-30","Ankle",0,"2026-12-24"],
-    "Kon Knueppel": ["CHA","Out","GTD","2026-12-29","Hamstring",0,"2026-12-20"],
+    "Kon Knueppel": ["CHA","Out","OUT","2026-12-31","Hamstring",0,"2026-12-20"],
     "Kris Murray": ["MEM","Day-To-Day","GTD","2026-12-29","Back",0,"2026-12-28"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-06","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-31","Abdomen",0,"2026-12-28"],
