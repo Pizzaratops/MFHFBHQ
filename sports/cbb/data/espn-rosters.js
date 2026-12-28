@@ -1,6 +1,6 @@
 // ============================================================
 //  CBB_ESPN_ROSTERS — ESPN-Kader der Pool-Schulen, AUTO-GENERIERT (sync-espn-rosters.js)
-//  Stand: 2026-12-28T06:03:27.976Z · Zeile: [espnId, Name, Pos, Größe (Zoll), Gewicht (lbs), Klasse, Jahre]
+//  Stand: 2026-12-28T16:39:31.223Z · Zeile: [espnId, Name, Pos, Größe (Zoll), Gewicht (lbs), Klasse, Jahre]
 // ============================================================
 
 const CBB_ESPN_ROSTERS = {
