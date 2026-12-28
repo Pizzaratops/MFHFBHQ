@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T16:08:36.339Z",
+  "updated": "2026-12-28T17:01:13.902Z",
   "players": {
     "Aaron Nesmith": ["IND","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -30,7 +30,7 @@ const NBA_INJURIES = {
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-12-28"],
     "DeMar DeRozan": ["DEN","Out","OUT","2027-01-02","Personal",0,"2026-12-24"],
-    "Dereck Lively II": ["DAL","Out","GTD","2026-12-29","Foot",0,"2026-12-27"],
+    "Dereck Lively II": ["DAL","Out","GTD","2026-12-29","Foot",0,"2026-12-28"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
     "Donovan Clingan": ["POR","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Donte DiVincenzo": ["MIN","Day-To-Day","GTD","2026-12-28","Achilles",0,"2026-12-28"],
@@ -74,7 +74,7 @@ const NBA_INJURIES = {
     "Koa Peat": ["PHX","Out","OUT","2026-12-30","Ankle",0,"2026-12-24"],
     "Kon Knueppel": ["CHA","Out","GTD","2026-12-29","Hamstring",0,"2026-12-20"],
     "Kris Murray": ["MEM","Day-To-Day","GTD","2026-12-29","Back",0,"2026-12-28"],
-    "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
+    "Kristaps Porzingis": ["GS","Out","OUT","2027-01-06","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","GTD","2026-12-29","Abdomen",0,"2026-12-26"],
     "Kyrie Irving": ["DAL","Out","GTD","2026-12-29","Knee",0,"2026-12-25"],
     "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-30","Groin",0,"2026-12-28"],
@@ -118,6 +118,7 @@ const NBA_INJURIES = {
     "Trevon Brazile": ["DEN","Out","GTD","2026-12-28","Thumb",0,"2026-12-27"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2027-01-05","Hip",0,"2026-12-27"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
+    "Tyler Nickel": ["NY","Day-To-Day","GTD","2026-12-29","Hamstring",0,"2026-12-28"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
