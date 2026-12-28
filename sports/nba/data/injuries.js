@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T22:01:16.032Z",
+  "updated": "2026-12-28T22:18:40.021Z",
   "players": {
     "Aaron Nesmith": ["IND","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -16,7 +16,7 @@ const NBA_INJURIES = {
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bones Hyland": ["MIN","Out","OUT","2026-12-31","Ankle",0,"2026-12-28"],
     "Bradley Beal": ["LAC","Out","OUT","2026-12-31","Knee",0,"2026-10-15"],
-    "Brandon Ingram": ["LAC","Day-To-Day","GTD","2026-12-29","Heel",0,"2026-12-28"],
+    "Brandon Ingram": ["LAC","Day-To-Day","","","",0,"2026-12-28"],
     "Cade Cunningham": ["DET","Out","OUT","2027-01-10","Knee",0,"2026-12-26"],
     "Cameron Carr": ["LAL","Day-To-Day","GTD","2026-12-29","Hip",0,"2026-12-28"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
@@ -105,7 +105,7 @@ const NBA_INJURIES = {
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Shai Gilgeous-Alexander": ["OKC","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-27"],
-    "Spencer Jones": ["DEN","Out","OUT","2026-12-31","Thumb",0,"2026-12-28"],
+    "Spencer Jones": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
     "Stephen Curry": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-12-28"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2026-12-31","Wrist",0,"2026-12-28"],
