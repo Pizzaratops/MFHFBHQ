@@ -21,7 +21,8 @@
 //               Noch nicht migrierte: der data/-Ordner der bisherigen Seite.
 //  notes:       liga-spezifische Hinweistexte für einzelne Tools.
 //  dues:        Beitragsregeln (siehe tools/nfl-league.js).
-//  announcements: Aushänge auf der Seite "Regeln & Erklärung".
+//  announcements: Aushänge auf der Seite "Regeln & Erklärung" (Football immer,
+//               Basketball nur, wenn die Liga hier Aushänge hat).
 //  entries:     was der Commish über „✍️ Eintragen“ selbst eintragen kann
 //               (Arten siehe core/entries.js, gespeichert in data/entries.js).
 //  countdowns:  zusätzliche Termine für die Übersicht [{ label, iso }].
@@ -72,6 +73,10 @@ const SPORTS = {
   cbb: { label: 'College Basketball', emoji: '🎓' },
 };
 
+// Grundregel für Ligen ohne eigenes Regelwerk (28.12.2026). Foodball und DOPE haben
+// denselben Text als ersten Abschnitt in data/rulebook.js; beim Umformulieren alle ändern.
+const GRUNDREGEL = { title: '🤝 Grundregel: Respekt', highlight: true, html: '<p><b>Wer ein Mitglied dieser Liga beleidigt, fliegt raus: sofort, ohne Verwarnung, ohne Diskussion.</b> Das gilt innerhalb wie außerhalb der Liga. Wir sind alle erwachsen und klären Konflikte anders.</p>' };
+
 const LEAGUES = [
   {
     key: 'tthq',
@@ -90,6 +95,7 @@ const LEAGUES = [
     nativePreview: !NBA_CUTOVER, // bis zum Cutover: neue Version zum Testen (Button „✨ Neue Version“)
     dataBase: NBA_CUTOVER ? 'leagues/tthq/data/' : 'https://pizzaratops.github.io/Taco-Tuesday-HQ/data/',
     files: { teams: 'teams-rosters', 'preseason-score': './sports/nba/data/preseason-score' },
+    announcements: [GRUNDREGEL],
     keepers: true,
     liveDraft: true, // Live-Draft-Seite (#/tthq/livedraft), das Jahr kommt aus ESPN
     // ESPN-Team-ID → interne Team-ID (TEAMS in teams-rosters.js); 12 + 13 = Taxi Squads.
@@ -156,6 +162,7 @@ const LEAGUES = [
     },
     // ESPN-Team-ID → interne Team-ID (Rückfall, sonst TEAMS_LIVE; Saison: js/espn-sync.js, roll-season.js)
     espn: { toTeam: { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 6, 9: 7, 10: 8, 11: 9, 13: 10, 14: 11, 15: 12 } },
+    announcements: [GRUNDREGEL],
     nbaDues: true,             // data/league-dues.js (LEAGUE_DUES_PAID) → Seite „Liga-Beiträge“
     seasonMatchups: true,      // data/season-matchups.js (Wochenergebnisse) → Seite „Tabellenverlauf“
     legacyStoragePrefix: 'cof',
@@ -182,8 +189,9 @@ const LEAGUES = [
     dataBase: 'leagues/bbc/data/',
     files: { 'draft-results-active': 'draft-results' },
     myTeam: 2,
+    announcements: [GRUNDREGEL],
     espn: {}, // Saison: js/espn-sync.js, stellt roll-season.js zum Draft um
-    pages: ['ptshome', 'schedule', 'ptsstand', 'ptsrolling', 'ptsmatch', 'ptsplanner', 'ptsteams', 'ptswaiver', 'ptstx', 'ptstrade', 'draftresults', 'ptsplayers', 'insights', 'nbateams'],
+    pages: ['ptshome', 'schedule', 'ptsstand', 'ptsrolling', 'ptsmatch', 'ptsplanner', 'ptsteams', 'ptswaiver', 'ptstx', 'ptstrade', 'draftresults', 'ptsplayers', 'insights', 'nbateams', 'erklaerung'],
   },
   {
     key: 'bwp',

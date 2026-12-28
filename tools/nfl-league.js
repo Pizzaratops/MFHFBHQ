@@ -106,7 +106,7 @@
       nfl.airYardsExplainHtml && ['📏 Air Yards (Player DNA)', nfl.airYardsExplainHtml()],
       nfl.playerStyleExplainHtml && ['🎯 Spielstil (Player DNA)', nfl.playerStyleExplainHtml()],
     ].filter(Boolean);
-    const settings = settingsHtml(ctx);
+    const settings = league.sport === 'nfl' ? settingsHtml(ctx) : '';
     const rb = ctx.data.RULEBOOK;
     const rulebook = rb && rb.sections && rb.sections.length ? `
       <h2 class="group-title">📕 ${e(rb.title || 'Regelwerk')}${rb.updated ? ` <small class="muted">· Stand ${new Date(rb.updated).toLocaleDateString('de-DE')}</small>` : ''}</h2>
@@ -341,7 +341,7 @@
   }
 
   MFHFB.pages.register({
-    id: 'erklaerung', section: 'league', label: 'Regeln & Erklärung', icon: '📜', applies: { sport: ['nfl'] },
+    id: 'erklaerung', section: 'league', label: 'Regeln & Erklärung', icon: '📜', when: l => l.sport === 'nfl' || !!(l.announcements || []).length,
     data: ['teams', '?league-info', '?draft', '?rulebook'], render: erklaerung,
   });
   MFHFB.pages.register({

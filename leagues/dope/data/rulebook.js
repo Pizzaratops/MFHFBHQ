@@ -8,8 +8,12 @@
 
 const RULEBOOK = {
  "title": "DOPE Regelwerk",
- "updated": "2026-12-23",
+ "updated": "2026-12-28",
  "sections": [
+  {
+   "title": "Grundregel: Respekt",
+   "html": "<p><strong>Wer ein Mitglied dieser Liga beleidigt, fliegt raus: sofort, ohne Verwarnung, ohne Diskussion.</strong> Das gilt innerhalb wie außerhalb der Liga. Wir sind alle erwachsen und klären Konflikte anders.</p>"
+  },
   {
    "title": "1. Liga",
    "html": "<p>DOPE (Dynasty of Pretend Experts) ist eine Dynasty-Liga mit 14 Teams auf Sleeper (Liga-ID 1312799736218017792), seit 2026 auf Sleeper: Head-to-Head nach Punkten plus Median-Spiel, volles PPR, ein Quarterback (kein Superflex), kein TE Premium.</p>\n<ul>\n<li><strong>Commissioner:</strong> Uggi (Tokyo Titi Twisters, Milchreis) und Bomba12 (Blowout Arctic Yetis).</li>\n<li><strong>Plattform:</strong> Was Sleeper technisch erzwingt (Aufstellung, Waiver, Trades, Taxi Squad), gilt automatisch. Dieses Regelwerk regelt alles, was Sleeper nicht abbildet. Punktewertung und Kader stehen im Anhang.</li>\n<li><strong>Liga-Hub:</strong> Standings, Trades, Picks und Beiträge stehen im MFHFB HQ.</li>\n</ul>"

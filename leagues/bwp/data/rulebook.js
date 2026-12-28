@@ -8,8 +8,12 @@
 
 const RULEBOOK = {
  "title": "Foodball Regelwerk",
- "updated": "2026-12-23",
+ "updated": "2026-12-28",
  "sections": [
+  {
+   "title": "Grundregel: Respekt",
+   "html": "<p><strong>Wer ein Mitglied dieser Liga beleidigt, fliegt raus: sofort, ohne Verwarnung, ohne Diskussion.</strong> Das gilt innerhalb wie außerhalb der Liga. Wir sind alle erwachsen und klären Konflikte anders.</p>"
+  },
   {
    "title": "1. Liga",
    "html": "<p>Foodball ist eine Keeper-Liga mit 12 Teams auf ESPN (Liga-ID 91260355), gespielt seit 2018: Head-to-Head nach Punkten, volles PPR, ein Quarterback (kein Superflex), kein TE Premium.</p>\n<ul>\n<li><strong>Commissioner:</strong> Marv (Beastmode) und Uggi (The Bear Witch Project).</li>\n<li><strong>Plattform:</strong> Was ESPN technisch erzwingt (Aufstellung, Waiver, Trade Deadline), gilt automatisch. Dieses Regelwerk regelt alles, was ESPN nicht abbildet. Punktewertung und Kader stehen im Anhang.</li>\n<li><strong>Liga-Hub:</strong> Standings, Trades und Picks stehen im MFHFB HQ. Die Picks-Übersicht dort ist die verbindliche Liste getradeter Picks.</li>\n</ul>"
