@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-28T13:03:02.621Z
+//  Stand: 2026-12-28T14:03:08.731Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -39,7 +39,7 @@ const WC_PLAYER_POOL = [
 ["05qud","Aleksej Pokusevski","(N/A)","PF","PF,F,Flx","FA"],
 ["051pj","Alen Smailagic","(N/A)","PF","PF,F,Flx","FA"],
 ["0728q","Alex Antetokounmpo","(N/A)","SF","SF,F,Flx","FA"],
-["0496e","Alex Caruso","OKC","SG","PG,SG,G,SF,F,Flx","T"],
+["0496e","Alex Caruso","OKC","SG","PG,SG,G,SF,F,Flx","FA"],
 ["06mmj","Alex Ducas","(N/A)","SG","SG,G,SF,F,Flx","FA"],
 ["06fwl","Alex Fudge","(N/A)","SF","SF,F,Flx","FA"],
 ["076t5","Alex Karaban","SAC","SF","SF,F,Flx","FA"],
@@ -194,7 +194,7 @@ const WC_PLAYER_POOL = [
 ["07a24","Chance McMillian","(N/A)","PG","PG,G,Flx","FA"],
 ["07asl","Chance Moore","(N/A)","SG","SG,G,Flx","FA"],
 ["0722s","Chaney Johnson","BKN","SF","SF,PF,F,Flx","FA"],
-["05ujr","Charles Bassey","GSW","C","C,Flx","FA"],
+["05ujr","Charles Bassey","GSW","C","C,Flx","T"],
 ["06he2","Charles Bediako","(N/A)","C","C,Flx","FA"],
 ["05qyo","Charles Matthews","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["06mnt","Charles Pride","(N/A)","G","PG,SG,G,Flx","FA"],
@@ -827,7 +827,7 @@ const WC_PLAYER_POOL = [
 ["049ka","Lonzo Ball","(N/A)","PG","PG,G,Flx","FA"],
 ["059qc","Louis King","(N/A)","SF","SF,F,Flx","FA"],
 ["065b9","Lucas Williamson","(N/A)","G","PG,SG,G,Flx","FA"],
-["0527l","Luguentz Dort","ATL","SF","SG,G,SF,PF,F,Flx","T"],
+["0527l","Luguentz Dort","ATL","SF","SG,G,SF,PF,F,Flx","FA"],
 ["04kj6","Luka Doncic","LAL","PG","PG,SG,G,Flx","T"],
 ["05ujq","Luka Garza","BOS","C","C,Flx","FA"],
 ["051oz","Luka Samanic","(N/A)","PF","PF,F,Flx","FA"],
@@ -1001,7 +1001,7 @@ const WC_PLAYER_POOL = [
 ["0622z","Orlando Robinson","(N/A)","C","C,Flx","FA"],
 ["06cef","Oscar Tshiebwe","HOU","C","C,Flx","FA"],
 ["059ca","Oshae Brissett","(N/A)","SF","SF,F,Flx","FA"],
-["06mlm","Oso Ighodaro","PHO","PF","PF,C,F,Flx","FA"],
+["06mlm","Oso Ighodaro","PHO","PF","PF,C,F,Flx","T"],
 ["076u7","Otega Oweh","(N/A)","SG","SG,G,Flx","FA"],
 ["0621a","Ousmane Dieng","MIL","C","PF,C,F,Flx","FA"],
 ["051os","P.J. Washington","DAL","PF","SF,PF,C,F,Flx","T"],

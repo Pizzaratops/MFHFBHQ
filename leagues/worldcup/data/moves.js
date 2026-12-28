@@ -144,5 +144,7 @@ const WC_MOVES = [
 ["2026-12-26T14:03:05.091Z",1,["Sam Merrill","Jordan Goodwin"],["Kevin Porter","JaKobe Walter"]],
 ["2026-12-26T14:03:05.091Z",5,["Kevin Huerter"],["Julian Strawther"]],
 ["2026-12-26T14:03:05.091Z",6,["Ryan Kalkbrenner"],[]],
-["2026-12-26T14:03:05.091Z",10,["Luguentz Dort","Jamal Shead"],["Charles Bassey","Bennett Stirtz"]]
+["2026-12-26T14:03:05.091Z",10,["Luguentz Dort","Jamal Shead"],["Charles Bassey","Bennett Stirtz"]],
+["2026-12-28T14:03:08.731Z",3,["Charles Bassey"],["Alex Caruso"]],
+["2026-12-28T14:03:08.731Z",10,["Oso Ighodaro"],["Luguentz Dort"]]
 ];
