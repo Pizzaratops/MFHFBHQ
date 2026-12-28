@@ -1,9 +1,10 @@
 name: BWP Archiv-Sync (Foodball-Historie)
 
 # Hält leagues/bwp/data/history-archive.js aktuell (League History: Ewige Tabelle,
-# Rekorde, H2H, Draft, Lineup-IQ, Trades). Läuft mittwochs und beendet sich sofort,
-# solange keine abgeschlossene Saison fehlt. Nach dem Finale kommt die Saison so von
-# selbst dazu. Handstart mit first_season/last_season lädt diese Jahre neu.
+# Rekorde, H2H, Draft, Lineup-IQ, Trades) und history-lineups.js (Season Wrapped).
+# Läuft mittwochs: erneuert die laufende Saison fürs Wrapped und ergänzt nach dem
+# Finale die fertige Saison im Archiv von selbst. Handstart mit
+# first_season/last_season lädt diese Jahre neu.
 
 on:
   schedule:
@@ -48,7 +49,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add leagues/bwp/data/history-archive.js
+          git add leagues/bwp/data/history-archive.js leagues/bwp/data/history-lineups.js
           git commit -m "chore: Foodball-Archiv aktualisiert" || exit 0
           for i in 1 2 3 4 5 6 7 8; do git push && exit 0; sleep $((RANDOM % 8 + 3)); git fetch origin "${GITHUB_REF_NAME}" || continue; git rebase -X theirs "origin/${GITHUB_REF_NAME}" || git rebase --abort; done
           exit 1

@@ -30,7 +30,9 @@ const core = require('./lib/sleeper-core.js');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'history-archive.js');
-const { API, API2, getJson } = sfetch;
+const OUT_LU = path.join(ROOT, 'data', 'history-lineups.js'); // komplette Aufstellungen je Woche (Season Wrapped)
+const { getJson } = sfetch;
+const API = process.env.SLEEPER_API || sfetch.API, API2 = process.env.SLEEPER_API2 || sfetch.API2; // zum Testen: https://sleeper.com/v1 und https://sleeper.com
 const POSQ = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'].map(p => `position[]=${p}`).join('&');
 const POS_ID = { QB: 1, RB: 2, WR: 3, TE: 4, K: 5, DEF: 16, 'D/ST': 16 };
 // Sleeper-Slot → ESPN-Slot-ID (für settings.slots, das UI rechnet damit)
@@ -113,6 +115,7 @@ async function season(leagueId, players, teamsHub) {
   };
 
   // ---- Matchups, Wochen-Aufstellungen ----
+  const LU = { w: {}, p: {} };
   const wkPts = {}; // pid -> {w: pts} aus Matchups
   const pickNames = {}; // pick:<jahr>-<runde>-<roster> -> Anzeigename
   const h2h = {}; rosters.forEach(r => { h2h[r.roster_id] = { w: 0, l: 0, t: 0 }; });
@@ -134,7 +137,7 @@ async function season(leagueId, players, teamsHub) {
     S._stat = S._stat || {}; S._stat[w] = statPts;
     const byM = {};
     (ms || []).forEach(m => { if (m.matchup_id != null) (byM[m.matchup_id] = byM[m.matchup_id] || []).push(m); });
-    const wk = S.weeks[w] = {};
+    const wk = S.weeks[w] = {}, lw = LU.w[w] = {};
     Object.values(byM).forEach(pair => {
       if (pair.length !== 2) return;
       const [a, b] = pair;
@@ -151,6 +154,7 @@ async function season(leagueId, players, teamsHub) {
         const ps = (m.players || []).map(id => ({ id, pos: P(id).pos, act: pp[id] != null ? pp[id] : (statPts[id] || 0), prj: prjPts[id] || 0 }));
         const starters = startIds.map((id, i) => ({ ...(ps.find(p => p.id === id) || { id, pos: P(id).pos, act: 0, prj: prjPts[id] || 0 }), slot: starterSlots[i] })).filter(p => p.id && p.id !== '0');
         const bench = ps.filter(p => !startIds.includes(p.id));
+        lw[m.roster_id] = [starters, bench].map(l => l.flatMap(p => { const q = P(p.id); LU.p[p.id] = [q.name, q.posId, q.team]; return [p.id, r2(p.act)]; }));
         const act = r2(m.points);
         const opt = r2(bestLineup(ps, starterSlots, 'act'));
         // Projektions-Bestaufstellung: Auswahl nach Projektion, gezählt die echten Punkte
@@ -248,7 +252,7 @@ async function season(leagueId, players, teamsHub) {
   Object.entries(pickNames).forEach(([id, n]) => { S.players[id] = [n, 0, '']; });
 
   console.log(`${y}: Spiele ${S.games.length}, Wochen ${Object.keys(S.weeks).length}, Draft ${S.draft.length}, Tx ${S.tx.length}, live ${S.live}`);
-  return { y, S, managers, rosters, prev: league.previous_league_id && league.previous_league_id !== '0' ? league.previous_league_id : null };
+  return { y, S, LU, managers, rosters, prev: league.previous_league_id && league.previous_league_id !== '0' ? league.previous_league_id : null };
 }
 
 async function run() {
@@ -262,6 +266,7 @@ async function run() {
   // drin: dort wurde kaum aufgestellt (Ø 12–23 Pkt/Woche), gespielt wurde
   // 2025 woanders. Bei Bedarf über EXTRA_LEAGUES (Workflow-Eingabe) zuschalten.
   const EXTRA = [].concat(String(process.env.EXTRA_LEAGUES || '').split(',').filter(Boolean));
+  const lu = { seasons: {}, live: {} };
   const queue = [id, ...EXTRA]; const seen = new Set();
   let first = true;
   while (queue.length) {
@@ -269,7 +274,7 @@ async function run() {
     if (!id || seen.has(id)) continue; seen.add(id);
     const r = await season(id, players, hub);
     if (out.seasons[r.y]) { console.log(`${r.y} doppelt, übersprungen`); continue; }
-    out.seasons[r.y] = r.S;
+    out.seasons[r.y] = r.S; lu.seasons[r.y] = r.LU;
     if (r.prev) queue.unshift(r.prev);
     Object.assign(out.managers, r.managers, out.managers);
     if (first) {
@@ -284,6 +289,8 @@ async function run() {
   const ys = Object.keys(out.seasons).sort();
   const header = `// ============================================================\n//  HISTORY_ARCHIVE — automatisch aus Sleeper (scripts/sync-sleeper-archive.js)\n//  DOPE-Saisons ${ys[0]}–${ys[ys.length - 1]}. Nicht von Hand editieren.\n//  games: [Woche, Team A, Team B, Pkt A, Pkt B, Playoff-Tier, Sieger]\n//  draft: [Pick, Runde, Team, Spieler, Keeper]\n//  weeks[w][team]: [Punkte, Optimal, Optimal-nach-Projektion (echte Pkt), Projektion eigene Aufstellung, Gegner, Bank]\n//  teams: w/l/t = nur Head-to-Head, mw/ml = Median-Spiel\n// ============================================================\n`;
   fs.writeFileSync(OUT, header + 'const HISTORY_ARCHIVE = ' + JSON.stringify(out) + ';\n');
+  lu.syncedAt = out.syncedAt;
+  fs.writeFileSync(OUT_LU, `// ============================================================\n//  HISTORY_LINEUPS — automatisch aus Sleeper (scripts/sync-sleeper-archive.js), für das Season Wrapped\n//  seasons[Jahr].w[Woche][Team] = [Starter, Bank], je [Spieler, Punkte, Spieler, Punkte, …] · p[Spieler] = [Name, Position, NFL-Team]\n//  Nicht von Hand editieren.\n// ============================================================\nconst HISTORY_LINEUPS = ${JSON.stringify(lu)};\n`);
   console.log('geschrieben', OUT, Math.round(fs.statSync(OUT).size / 1024) + ' KB');
 }
 run().catch(e => { console.error(e); process.exit(1); });
