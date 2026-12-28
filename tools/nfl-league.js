@@ -189,10 +189,24 @@
     }).filter(Boolean);
   }
 
+  // Dasselbe aus dem Saison-Archiv, für Jahre ohne Handeintrag (DOPE 2024/2025 auf ESPN). Alte Teamnamen
+  // führen über das Konto des Managers zum heutigen Namen (aliases).
+  function archiveSeasons(ctx) {
+    const { data, ui } = ctx, A = data.HISTORY_ARCHIVE; if (!A) return [];
+    const team = ui.teamIndex(data.LEAGUE_TEAMS), manual = new Set([...(data.LEAGUE_HISTORY || []), ...(data.SEASON_HISTORY_STANDINGS || [])].map(x => x.year));
+    return Object.entries(A.seasons).filter(([y, S]) => !manual.has(+y) && !S.live && S.teams.some(t => t.final === 1)).map(([y, S]) => {
+      const at = n => (S.teams.find(t => t.final === n) || {}).name || '', aliases = {};
+      S.teams.forEach(t => { const cur = (A.current || {})[t.owner]; if (cur && team(cur).name !== t.name) aliases[t.name] = { canonical: team(cur).name }; });
+      return { year: +y, champion: at(1), runnerUp: at(2), thirdPlace: at(3), notes: '', aliases,
+        standings: S.teams.slice().sort((a, b) => a.seed - b.seed).map(t => ({ team: t.name, rank: t.seed, record: `${t.w + (t.mw || 0)}-${t.l + (t.ml || 0)}-${t.t || 0}` })) };
+    });
+  }
+
   function historyModel(ctx) {
     const { data } = ctx;
-    const auto = autoSeasons(ctx);
-    const aliases = data.TEAM_NAME_ALIASES || {};
+    const auto = autoSeasons(ctx), arch = archiveSeasons(ctx);
+    arch.forEach(a => { if (!auto.some(x => x.year === a.year)) auto.push(a); });
+    const aliases = Object.assign({}, ...arch.map(a => a.aliases), data.TEAM_NAME_ALIASES);
     const canon = n => (aliases[n] ? aliases[n].canonical : n);
     const S = (data.SEASON_HISTORY_STANDINGS || []).slice();
     auto.forEach(a => { if (!S.some(s => s.year === a.year)) S.push({ year: a.year, standings: a.standings }); });
@@ -222,8 +236,8 @@
   function historyTabs(ctx, st) {
     const AR = MFHFB.nflArchive && ctx.data.HISTORY_ARCHIVE ? MFHFB.nflArchive : null;
     if (!AR) return { tabs: [], tab: 'overview', AR: null };
-    // Ohne manuelle Historie (DOPE) gibt es keine Übersicht: direkt die Archiv-Reiter
-    const hasManual = (ctx.data.LEAGUE_HISTORY || []).length || (ctx.data.SEASON_HISTORY_STANDINGS || []).length || autoSeasons(ctx).length;
+    // Ohne jede abgeschlossene Saison gibt es keine Übersicht: direkt die Archiv-Reiter
+    const hasManual = (ctx.data.LEAGUE_HISTORY || []).length || (ctx.data.SEASON_HISTORY_STANDINGS || []).length || autoSeasons(ctx).length || archiveSeasons(ctx).length;
     const tabs = (hasManual ? [{ id: 'overview', label: '🏛️ Übersicht' }] : []).concat(AR.TABS);
     const want = (ctx.params || [])[0] || st.tab; // Link auf einen Reiter: #/<liga>/leaguehistory/<reiter>
     const tab = tabs.some(t => t.id === want) ? want : tabs[0].id;

@@ -90,7 +90,7 @@
 .wr-duel b { margin-top: 5px; line-height: 1.2; } .wr-duel strong { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 25px; color: var(--good); } .wr-duel .lose strong { color: var(--bad); }
 .wr-duel .wr-by { flex: 0 0 76px; } .wr-duel .wr-by b { font-size: 20px; color: var(--a); margin: 0; }
 .wr-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
-.wr-row.on { background: #24426f; border-radius: 10px; padding: 9px 8px; margin: 0 -8px; border-top-color: transparent; }
+.wr-row.on { background: #24426f; border-radius: 10px; padding: 9px 8px; margin: 0 -8px 2px; border-top-color: transparent; }
 .wr-duel + .wr-sub + .wr-row, .wr-sub + .wr-row, .wr-h + .wr-row { border-top: 0; }
 .wr-mid { flex: 1; min-width: 0; } .wr-mid b, .wr-mid small { display: block; line-height: 1.3; overflow-wrap: anywhere; } .wr-card .wr-tag { color: var(--dim); font-weight: 700; }
 .wr-card .up { color: var(--good); } .wr-card .down { color: var(--bad); } .wr-card .gold { color: #ffc94d; }
@@ -127,6 +127,12 @@
 .wr-book span { display: inline-block; position: relative; } .wr-book .wr-av { display: inline-flex; } .wr-book i { position: absolute; right: -12px; bottom: -3px; font-style: normal; font-size: 21px; }
 .wr-book b { display: block; font-size: 15px; margin-top: 5px; color: var(--a); } .wr-book strong { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.3; } .wr-book small { display: block; line-height: 1.3; margin-top: 2px; }
 .wr-facts > div { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .wr-facts > div:first-child { border-top: 0; padding-top: 0; }
-.wr-facts span { font-size: 23px; line-height: 1.2; flex: none; width: 28px; text-align: center; } .wr-facts p { margin: 1px 0 0; color: #d5dfF1; }
+.wr-facts span { font-size: 23px; line-height: 1.2; flex: none; width: 28px; text-align: center; } .wr-facts p { margin: 1px 0 0; color: #d5dff1; }
 
 @media (max-width: 760px) { .wr-cards { columns: auto; } .wr-hero .wr-h { font-size: 36px; } .wr-h { font-size: 29px; } }
+
+/* Vollbild und Teilen-Bild: Karte bleibt dunkel und schmal */
+.fs-stage:has(> .wr-card) { --fs-bg: #13294b; }
+.wr-card.fs-on { width: 100% !important; max-width: 520px !important; margin: 0 auto !important; }
+.wr-card.mf-shot { border-radius: 0; }
+.wr-card .mf-shot-foot { color: #d5dff1 !important; }

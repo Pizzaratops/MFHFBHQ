@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 let bad = 0; const fail = m => { bad++; if (bad < 40) console.log('  ✗ ' + m); };
 
-const FILES = ['teams', 'history-archive', 'history-lineups', 'league-history', 'trades', 'trades-auto', 'rosters-live', 'player-stats'];
+const FILES = ['teams', 'history-archive', 'history-lineups', 'league-history', 'trades', 'trades-auto', 'rosters-live', 'player-stats', 'weekly-scores', 'schedule', 'league-info', 'playoff-scores'];
 function loadData(id) {
   const out = {};
   [...FILES.map(f => `leagues/${id}/data/${f}.js`), 'sports/nfl/data/trade-values.js'].forEach(f => {
@@ -24,9 +24,9 @@ function loadData(id) {
   for (const id of ['bwp', 'dope']) {
     const data = loadData(id), sb = { console, URLSearchParams, setTimeout, localStorage: { getItem: () => null, setItem() {} }, document: { addEventListener() {}, querySelector: () => null }, addEventListener() {} };
     sb.window = sb; vm.createContext(sb);
-    sb.MFHFB = { data: { load: () => Promise.resolve(data) }, ui: { esc: s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), empty: (a, b) => `LEER ${a}` }, registerTool() {}, charts: {} };
-    ['core/ui.js', 'sports/nfl/names.js', 'tools/nfl-archive.js', 'tools/nfl-trades.js', 'tools/nfl-wrapped.js'].forEach(f => { try { vm.runInContext(rd(f), sb, { filename: f }); } catch (e) { console.log('  (Laden) ' + f + ': ' + e.message); if (!/ui\.js/.test(f)) bad++; } });
-    const M = sb.MFHFB, m = M.nflArchive.model(data), W = M.nflWrapped, B = W.base({ data, league: { id } }, m);
+    sb.MFHFB = { data: { load: () => Promise.resolve(data) }, };
+    ['core/names.js', 'core/entries.js', 'core/charts.js', 'core/pages.js', 'sports/nfl/names.js', 'sports/nfl/matchup-engine.js', 'tools/nfl-archive.js', 'tools/nfl-draft.js', 'tools/nfl-trades.js', 'tools/nfl-wrapped.js'].forEach(f => { try { vm.runInContext(rd(f), sb, { filename: f }); } catch (e) { console.log('  (Laden) ' + f + ': ' + e.message); bad++; } });
+    const M = sb.MFHFB, m = M.nflArchive.model({ data, ui: M.ui, league: { id } }), W = M.nflWrapped, B = W.base({ data, league: { id } }, m);
     console.log(`${id}: Saisons ${B.years.join(', ')}`);
     B.years.forEach(y => {
       const Y = B.seasons[y], S = Y.S; let sums = 0;
@@ -52,7 +52,7 @@ function loadData(id) {
         const txt = h.replace(/<[^>]+>/g, ' '), x = h.match(/NaN|undefined|Infinity|\[object|null/);
         if (x) fail(`${y} ${key}: „${x[0]}“ in ${h.slice(Math.max(0, x.index - 90), x.index + 30).replace(/\s+/g, ' ')}`);
         if (!h.includes(`data-wrt="${key}" aria-pressed="true"`)) fail(`${y} ${key}: falsches Team gewählt`);
-        if (/ \? | LEER /.test(txt)) fail(`${y} ${key}: Platzhalter im Text`);
+        if (/ \? | LEER /.test(txt)) fail(`${y} ${key}: Platzhalter im Text: ${txt.replace(/\s+/g, ' ').match(/.{60}( \? | LEER ).{20}/)}`);
       } catch (e) { fail(`${y} ${key}: ${e.stack.split('\n').slice(0, 3).join(' ')}`); }
     }
     console.log(`  ${n} Ansichten gerendert`);

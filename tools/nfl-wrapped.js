@@ -28,9 +28,10 @@ MFHFB.nflWrapped = (function () {
   const max = (a, f) => a.reduce((b, x) => (b == null || f(x) > f(b) ? x : b), null), min = (a, f) => max(a, x => -f(x));
   const de = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d + 0).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
   const plus = (x, d = 1) => (x >= 0 ? '+' : '−') + de(Math.abs(x), d);
-  const rec = r => `${r.w}-${r.l}${r.t ? '-' + r.t : ''}`;
+  const rec = r => [r.w, r.l, ...(r.t ? [r.t] : [])].join('\u2060-\u2060'); // Wortverbinder: Bilanz bricht nicht um
   const pct = r => (r.w + r.t / 2) / Math.max(1, r.w + r.l + r.t);
-  const mal = n => (n === 1 ? 'einmal' : n === 2 ? 'zweimal' : n === 3 ? 'dreimal' : `${n}-mal`);
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const mal = n => (n === 0 ? 'nie' : n === 1 ? 'einmal' : n === 2 ? 'zweimal' : n === 3 ? 'dreimal' : `${n}-mal`);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const add = (o, k, v) => { o[k] = (o[k] || 0) + v; };
   const kindOf = g => (g[5] === 'NONE' ? 'reg' : g[5] === 'WINNERS_BRACKET' ? 'po' : 'cons');
@@ -159,11 +160,13 @@ MFHFB.nflWrapped = (function () {
       return Object.keys(sides).length === 2 ? { w: x[3], sides } : null;
     }).filter(Boolean);
   }
+  // Nur Spieler, keine Picks. ESPN verschweigt Picks bei alten Trades, dann steht die Gegenseite leer da.
+  const pure = l => l.length > 0 && l.every(i => i.id);
   // Bilanz eines Trades aus Sicht eines Teams: Startelf-Punkte danach, bekommen gegen abgegeben
   function tradeNet(Y, tr, tid) {
     const other = Object.keys(tr.sides).find(x => String(x) !== String(tid)), val = (l, to) => sum(l.map(i => (i.id ? Y.startPts(to, i.id, tr.w ? tr.w + 1 : 0) : 0)));
     const inn = val(tr.sides[tid], tid), out = val(tr.sides[other], other);
-    return { tr, other: Y.T[other], got: tr.sides[tid], gave: tr.sides[other], inn, out, net: inn - out };
+    return { tr, other: Y.T[other], got: tr.sides[tid], gave: tr.sides[other], inn, out, net: inn - out, noGot: pure(tr.sides[tid]), noGave: pure(tr.sides[other]) };
   }
 
   // Draft: gleiche Bewertung wie im Reiter „Draft“ (Punkte gegen den Schnitt der Position in derselben Runde)
@@ -255,12 +258,12 @@ MFHFB.nflWrapped = (function () {
   }
   function cCourse(Y, t) {
     const G = t.games, hi = Math.max(...G.map(g => Math.max(g.pf, g.pa))), tops = t.reg.filter(g => g.rank === 1).length, lows = t.reg.filter(g => g.rank === g.n).length;
-    const title = tops ? `${tops === 1 ? 'Einmal' : mal(tops)} das beste Team der Woche` : `Beste Woche: Platz ${min(t.reg, g => g.rank).rank} von ${t.reg[0].n}`;
+    const title = tops ? `${cap(mal(tops))} das beste Team der Woche` : `Beste Woche: Platz ${min(t.reg, g => g.rank).rank} von ${t.reg[0].n}`;
     const po = t.po, poTxt = po.length ? `<div class="wr-sub">Playoffs</div>${po.map(g => row(ava(g.op.f, 's'), g.res === 'w' ? 'Weiter' : 'Verloren', e(g.op.f.name), `Woche ${g.w}`, `${de(g.pf, 2)}`, `zu ${de(g.pa, 2)}`, g.res === 'w' ? 'up' : 'down')).join('')}` : '';
     return card('c-blue', `${t.f.name} · Saisonverlauf ${Y.y}`, 'Woche für Woche', title, `
       <div class="wr-bars" style="--n:${G.length}">${G.map(g => `<div class="${g.res}${g.kind === 'po' ? ' po' : ''}" title="Woche ${g.w}: ${de(g.pf, 2)} zu ${de(g.pa, 2)} gegen ${e(g.op.f.name)}"><span><small>${de(g.pf, 0)}</small><i style="height:${Math.round(g.pf / hi * 110)}px"></i><u style="bottom:${Math.round(g.pa / hi * 110)}px"></u></span><em>${g.w}</em></div>`).join('')}</div>
       <div class="wr-leg"><span class="w">Sieg</span><span class="l">Niederlage</span><span class="o">Punkte des Gegners</span></div>${poTxt}`,
-    `${mal(tops).replace(/^./, c => c.toUpperCase())} Wochenbester, ${mal(lows)} Wochenletzter.`.replace(/0-mal/gi, 'nie').replace(/^nie/, 'Nie'));
+    `${cap(mal(tops))} Wochenbester, ${mal(lows)} Wochenletzter.`);
   }
   function cTops(Y, t) {
     if (!t.tops.length) return '';
@@ -322,14 +325,14 @@ MFHFB.nflWrapped = (function () {
   const names = l => e(l.map(i => i.name).slice(0, 3).join(', ') + (l.length > 3 ? ` und ${l.length - 3} mehr` : '')) || 'nichts';
   const tradeRow = (Y, x, tag, cls) => row(ava(x.other.f, 's'), tag, names(x.got), `für ${names(x.gave)} · ${e(x.other.f.name)}`, plus(x.net, 0), x.tr.w ? `ab Woche ${x.tr.w + 1}` : 'vor der Saison', cls);
   function cMoves(Y, t) {
-    const M = moveData(Y, t), tr = M.trades, val = tr.filter(x => x.inn || x.out);
+    const M = moveData(Y, t), tr = M.trades, val = tr.filter(x => x.inn || x.out), good = val.filter(x => x.noGave && x.net > 0), poor = val.filter(x => x.noGot && x.net < 0);
     if (!M.picks.length && !val.length) return '';
-    const b = val[0], w = val[val.length - 1];
+    const b = good[0], w = poor[poor.length - 1];
     return card('c-lime', `${t.f.name} · Waiver und Trades ${Y.y}`, 'Waiver und Trades', M.picks.length ? `${e(last(M.picks[0].p.name))} war der beste Griff vom Waiver` : `${plural(tr.length, 'Trade', 'Trades')} in dieser Saison`, `
       ${tiles([[t.adds.length, 'Adds'], [t.trades.length, 'Trades'], [de(sum(M.picks.map(p => p.pts)), 0), 'Punkte aus Adds']])}
       ${M.picks.length ? `<div class="wr-sub">Beste Pickups</div>${M.picks.slice(0, 3).map(p => row(photo(p.p, 's'), '', e(p.p.name), `${meta(p.p)} · geholt in Woche ${p.w}`, de(p.pts), plural(p.n, 'Start', 'Starts'))).join('')}` : ''}
-      ${val.length ? `<div class="wr-sub">Trades</div>${b.net > 0 ? tradeRow(Y, b, 'Bester Trade', 'up') : ''}${w.net < 0 ? tradeRow(Y, w, 'Teuerster Trade', 'down') : ''}` : ''}`,
-    'Gezählt werden Punkte in der Startelf nach dem Wechsel, Hauptrunde. Draft-Picks zählen null.');
+      ${b || w ? `<div class="wr-sub">Trades</div>${b ? tradeRow(Y, b, 'Bester Trade', 'up') : ''}${w ? tradeRow(Y, w, 'Teuerster Trade', 'down') : ''}` : ''}`,
+    'Gezählt werden Punkte in der Startelf nach dem Wechsel, Hauptrunde. Bester und teuerster Trade nur, wenn die Gegenseite aus Spielern bestand (ohne Draft-Picks).');
   }
   function cDraft(Y, t) {
     const D = Y.draft; if (!D) return '';
@@ -410,7 +413,7 @@ MFHFB.nflWrapped = (function () {
   function cLeague(Y, t) {
     const W = Y.teams.flatMap(x => x.reg.filter(g => g.res === 'w')), big = max(W, g => g.d), up = max(W.filter(g => g.me.seed > g.op.seed), g => (g.me.seed - g.op.seed) * 100 + g.d);
     const ad = {}; Y.teams.forEach(x => x.adds.forEach(a => add(ad, a.id, 1))); const mostAdd = max(Object.keys(ad), k => ad[k]);
-    const tr = max(Y.trades.flatMap(x => Object.keys(x.sides).map(s => ({ me: Y.T[s], ...tradeNet(Y, x, s) }))), x => x.net), lucky = max(Y.teams, x => x.luck), un = min(Y.teams, x => x.luck), busy = max(Y.teams, x => x.moves);
+    const tr = max(Y.trades.flatMap(x => Object.keys(x.sides).map(s => ({ me: Y.T[s], ...tradeNet(Y, x, s) }))).filter(x => x.noGave), x => x.net), lucky = max(Y.teams, x => x.luck), un = min(Y.teams, x => x.luck), busy = max(Y.teams, x => x.moves);
     return card('c-blue', `Liga-Momente ${Y.y}`, 'Das war die Liga', `${de(sum(Y.teams.map(x => x.pf)), 0)} Punkte, ${sum(Y.teams.map(x => x.adds.length))} Adds, ${plural(Y.trades.length, 'Trade', 'Trades')}`, facts([
       fact('💥', 'Höchster Sieg', `${e(big.me.f.name)} schlägt ${e(big.op.f.name)} in Woche ${big.w} mit ${de(big.pf, 2)} zu ${de(big.pa, 2)}.`),
       up && fact('🪓', 'Größte Überraschung', `Nummer ${up.me.seed} ${e(up.me.f.name)} schlägt Nummer ${up.op.seed} ${e(up.op.f.name)} in Woche ${up.w}.`),
@@ -457,7 +460,7 @@ MFHFB.nflWrapped = (function () {
     const GG = [...C.G, ...C.PO], N = nemesis(GG), np = {}; GG.forEach(g => g.olu && g.olu.start.forEach(p => { const q = B.seasons[g.y].player(p.id), k = MFHFB.nflNames.key(q.name) + q.pos, x = np[k] || (np[k] = { id: p.id, pts: 0, n: 0, y: g.y }); x.pts += p.pts; x.n++; x.y = g.y; x.id = p.id; })); const nt = max(Object.values(np).filter(x => !/^(D\/ST|K)$/.test(B.seasons[x.y].player(x.id).pos)), x => x.pts);
     const loyal = max(C.players.filter(p => !['K', 'D/ST'].includes(p.pos)), p => p.n), wk1 = C.players.filter(p => p.best).reduce((b, p) => (!b || p.best.pts > b.best.pts ? p : b), null), stack = {}; C.players.forEach(p => Object.entries(p.st).forEach(([k, v]) => { if (k) add(stack, k === 'WAS' ? 'WSH' : k, v); })); const st = Object.entries(stack).sort((a, b) => b[1] - a[1])[0];
     const drafts = C.ts.map(x => ({ Y: x.Y, d: x.Y.draft && x.Y.draft.teams.find(q => q.t === x.t) })).filter(x => x.d), picks = drafts.flatMap(x => x.d.picks.map(p => ({ ...p, Y: x.Y }))), bp = max(picks, p => p.val), wp = min(picks, p => p.val);
-    const ups = C.ts.flatMap(x => moveData(x.Y, x.t).picks.map(p => ({ ...p, y: x.Y.y }))), pu = max(ups, p => p.pts), trs = C.ts.flatMap(x => moveData(x.Y, x.t).trades.map(q => ({ ...q, y: x.Y.y }))), bt = max(trs, x => x.net), part = {}; trs.forEach(x => add(part, x.other.m, 1)); const pt = max(Object.keys(part), k => part[k]);
+    const ups = C.ts.flatMap(x => moveData(x.Y, x.t).picks.map(p => ({ ...p, y: x.Y.y }))), pu = max(ups, p => p.pts), trs = C.ts.flatMap(x => moveData(x.Y, x.t).trades.map(q => ({ ...q, y: x.Y.y }))), bt = max(trs.filter(x => x.noGave), x => x.net), part = {}; trs.forEach(x => add(part, x.other.m, 1)); const pt = max(Object.keys(part), k => part[k]);
     const big = max(GG, g => g.d), bad = min(GG, g => g.d), pp = (Y, pid) => e(Y.player(pid).name);
     const ff = card('c-gold wr-wide', `${C.f.label} · Fun Facts aller Saisons`, 'Fun Facts & Gun Facts', loyal ? `${e(loyal.name)} stand ${loyal.n}-mal in der Startelf` : 'Was sonst noch auffiel', facts([
       wk1 && fact('⚡', 'Bestes Einzelspiel', `${e(wk1.name)} mit ${de(wk1.best.pts)} Punkten (${wk1.best.g.y} W${wk1.best.g.w} gegen ${e(wk1.best.g.op.f.name)}).`),
