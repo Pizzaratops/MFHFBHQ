@@ -122,7 +122,7 @@ const LEAGUES = [
       8: [4, 4, 3, 12, 6],      // Kawhi So Serious
       9: [2, 2, 11, 8, 10],     // Cooking Show
       10: [null, 9, 9, 9, 9],   // S-Town Grizzlies
-      11: [null, 12, 10, 10, 12], // Double Dribble Trouble
+      11: [11, 12, 10, 10, 12], // Double Dribble Trouble (2021/22 als Devin Kurant, von Beyaz bestätigt 28.12.2026)
       12: [3, 1, 1, 5, 11],     // Vancouver Curry-Wurst
     },
     legacyStoragePrefix: 'tthq',
