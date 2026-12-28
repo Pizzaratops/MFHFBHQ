@@ -61,7 +61,7 @@ async function buildSeason(y, owners) {
   const d = await get(y, 'view=mSettings&view=mTeam&view=mMatchupScore&view=mDraftDetail&view=mStatus');
   if (!d || !d.teams) { console.log(y, 'nicht verfügbar'); return null; }
   const st = d.settings, sch = st.scheduleSettings, real = id => HUB[id] != null;
-  const T = d.teams.filter(t => real(t.id)), unscored = d.schedule.every(m => !m.winner || m.winner === 'UNDECIDED') && y < CUR;
+  const T = d.teams.filter(t => real(t.id)), unscored = y < CUR && !d.schedule.some(m => { const c = (m.home || {}).cumulativeScore || {}; return c.wins || c.losses; });
   const live = !unscored && !T.every(t => t.rankCalculatedFinal > 0), cur = d.status.currentMatchupPeriod;
   const LU = { w: {}, d: {} }, players = {}, dayWeek = {}, sums = {}, official = {}, bySc = {};
   const want = w => (live ? w < cur : true);
@@ -69,7 +69,7 @@ async function buildSeason(y, owners) {
   // Jeder Spieltag: Woche, Aufstellung, Tagesstats. Am letzten Tag einer Woche stehen dort auch die Wochensummen.
   const last = live ? d.status.latestScoringPeriod : Math.min(d.status.finalScoringPeriod || 175, 175);
   const days = Array.from({ length: last }, (_, i) => i + 1);
-  await pool(days, 5, async sc => {
+  await pool(days, 10, async sc => {
     const b = await get(y, `view=mBoxscore&view=mMatchupScore&scoringPeriodId=${sc}`);
     const ms = b.schedule.filter(m => (m.home || {}).rosterForCurrentScoringPeriod || (m.away || {}).rosterForCurrentScoringPeriod);
     if (!ms.length) return;
@@ -145,7 +145,7 @@ async function buildSeason(y, owners) {
 
   // Transaktionen aller Spieltage
   const tx = [], seen = new Set(), kinds = {};
-  await pool(days, 5, async sc => {
+  await pool(days, 10, async sc => {
     const t = await get(y, `view=mTransactions2&scoringPeriodId=${sc}`);
     ((t && t.transactions) || []).forEach(x => {
       kinds[`${x.type}/${x.status}`] = (kinds[`${x.type}/${x.status}`] || 0) + 1;
