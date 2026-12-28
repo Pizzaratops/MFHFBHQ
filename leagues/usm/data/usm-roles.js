@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-27T21:21:05.841Z",
+ "updated": "2026-12-28T00:00:59.598Z",
  "players": {
   "Jared McCain": [
    {
@@ -16,9 +16,9 @@ const USM_ROLES = {
      "fpg": 6.4
     },
     "without": {
-     "g": 28,
+     "g": 29,
      "min": 30,
-     "fpg": 17.2
+     "fpg": 17.7
     }
    },
    {
@@ -32,9 +32,9 @@ const USM_ROLES = {
      "fpg": 6.4
     },
     "without": {
-     "g": 28,
+     "g": 29,
      "min": 30,
-     "fpg": 17.2
+     "fpg": 17.7
     }
    }
   ],
@@ -100,9 +100,9 @@ const USM_ROLES = {
      "fpg": 4.4
     },
     "without": {
-     "g": 28,
+     "g": 29,
      "min": 25.2,
-     "fpg": 14.3
+     "fpg": 14.4
     }
    },
    {
@@ -116,9 +116,9 @@ const USM_ROLES = {
      "fpg": 4.4
     },
     "without": {
-     "g": 28,
+     "g": 29,
      "min": 25.2,
-     "fpg": 14.3
+     "fpg": 14.4
     }
    }
   ],
@@ -134,9 +134,9 @@ const USM_ROLES = {
      "fpg": 5.7
     },
     "without": {
-     "g": 23,
-     "min": 25.8,
-     "fpg": 22.5
+     "g": 24,
+     "min": 25.9,
+     "fpg": 22.3
     }
    },
    {
@@ -150,9 +150,25 @@ const USM_ROLES = {
      "fpg": 5.7
     },
     "without": {
-     "g": 23,
-     "min": 25.8,
-     "fpg": 22.5
+     "g": 24,
+     "min": 25.9,
+     "fpg": 22.3
+    }
+   },
+   {
+    "mate": "Isaiah Hartenstein",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 24,
+     "min": 23.7,
+     "fpg": 19.2
+    },
+    "without": {
+     "g": 3,
+     "min": 31,
+     "fpg": 30.6
     }
    }
   ],
@@ -168,9 +184,9 @@ const USM_ROLES = {
      "fpg": 1
     },
     "without": {
-     "g": 28,
-     "min": 22.2,
-     "fpg": 12.3
+     "g": 29,
+     "min": 22.7,
+     "fpg": 12.8
     }
    },
    {
@@ -184,9 +200,25 @@ const USM_ROLES = {
      "fpg": 1
     },
     "without": {
-     "g": 28,
-     "min": 22.2,
-     "fpg": 12.3
+     "g": 29,
+     "min": 22.7,
+     "fpg": 12.8
+    }
+   },
+   {
+    "mate": "Isaiah Hartenstein",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 29,
+     "min": 20.3,
+     "fpg": 11.1
+    },
+    "without": {
+     "g": 3,
+     "min": 28,
+     "fpg": 17.4
     }
    }
   ],
@@ -581,7 +613,7 @@ const USM_ROLES = {
     "mate": "Scottie Barnes",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-28",
+    "ret": "2026-12-30",
     "with": {
      "g": 20,
      "min": 21.1,
