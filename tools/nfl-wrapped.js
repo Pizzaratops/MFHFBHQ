@@ -426,7 +426,7 @@ MFHFB.nflWrapped = (function () {
     const ts = B.years.flatMap(y => B.seasons[y].teams.filter(t => t.m === id).map(t => ({ Y: B.seasons[y], t })));
     if (!ts.length) return null;
     const G = ts.flatMap(x => x.t.reg), PO = ts.flatMap(x => x.t.po), c = (l, r) => l.filter(g => g.res === r).length, pl = {};
-    // Spieler über Jahre zusammenführen: ESPN-/Sleeper-IDs bleiben gleich
+    // Spieler über Jahre zusammenführen: Name + Position, denn ESPN und Sleeper haben verschiedene IDs
     ts.forEach(({ Y, t }) => t.games.forEach(g => g.lu && g.lu.start.forEach(p => { const q = Y.player(p.id), k = MFHFB.nflNames.key(q.name) + q.pos, x = pl[k] || (pl[k] = { ...q, pts: 0, n: 0, ys: new Set() }); Object.assign(x, { nfl: q.nfl || x.nfl, espn: x.espn || q.espn }); add(x.st = x.st || {}, q.nfl || '', p.pts); x.pts += p.pts; x.n++; x.ys.add(Y.y); if (!x.best || p.pts > x.best.pts) x.best = { pts: p.pts, g }; })));
     let run = 0, best = 0; G.forEach(g => { run = g.res === 'w' ? run + 1 : 0; best = Math.max(best, run); });
     const fin = ts.filter(x => x.t.final);
@@ -501,7 +501,7 @@ MFHFB.nflWrapped = (function () {
         cards = [cHero(Y, t), cCourse(Y, t), cTops(Y, t), t.mvp ? cMvps(Y, t) : '', cClose(Y, t), cScores(Y, t), cVersus(B, f.id, y, false), cPos(Y, t), cMoves(Y, t), cDraft(Y, t), y === B.years[B.years.length - 1] ? cOutlook(B, Y, t) : '', cYearbook(Y, t), cLeague(Y, t), cFacts(Y, t)];
       }
       return `<div class="wr"><div class="wr-ctl"><div class="seg wr-years" role="group" aria-label="Saison">${seg}</div>
-        <div class="pick-row" role="group" aria-label="Team">${fs.map(x => `<button type="button" class="pick${x === f ? ' on sel-a' : ''}" data-wrt="${e(x.key)}" aria-pressed="${x === f}">${e(x.emoji)}<span>${e(x.name)}</span></button>`).join('')}</div>
+        <div class="pick-row" role="group" aria-label="Team">${fs.map(x => `<button type="button" class="pick${x === f ? ' on sel-1' : ''}" data-wrt="${e(x.key)}" aria-pressed="${x === f}">${e(x.emoji)}<span>${e(x.name)}</span></button>`).join('')}</div>
         ${B.years.length === 1 ? `<div class="page-sub">„Alle Saisons“ kommt dazu, sobald eine zweite Saison im Archiv ist.</div>` : ''}</div>
         <div class="wr-cards">${cards.filter(Boolean).join('')}</div></div>`;
     });

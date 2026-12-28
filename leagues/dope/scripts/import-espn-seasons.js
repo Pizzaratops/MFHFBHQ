@@ -23,7 +23,7 @@ const USER = {
   4: '849643295792574464',   // Blowout Arctic Yetis (André) → Bomba12
   5: '870677627218882560',   // Tempelhof Thunder Turtles (Marvin) → GiantMarv
   6: '1137406948250521600',  // Delhi Duck Daybreaks (Stefan) → AngryDucks
-  7: '736344959132778496',   // Winterfell Wildfire Wolves (Dennis) → dseinn, per Ausschluss zugeordnet
+  7: '736344959132778496',   // Winterfell Wildfire Wolves (Dennis) → dseinn (von Beyaz bestätigt)
   8: '1219608182842728448',  // Lightning Sloths (Oliver) → jiggydee2312
   9: '1137072884335190016',  // Holstein Hurricanes, ab 2025 Husum Husos (Bennet) → R4xon
   10: '1219641303764058112', // Fulham Fire Flamingos (Dan) → danfre
