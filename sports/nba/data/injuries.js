@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T01:01:09.569Z",
+  "updated": "2026-12-28T02:01:11.023Z",
   "players": {
     "Aaron Nesmith": ["IND","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -10,7 +10,6 @@ const NBA_INJURIES = {
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
-    "Austin Reaves": ["LAL","Day-To-Day","GTD","2026-12-27","Illness",0,"2026-12-28"],
     "Baba Miller": ["LAC","Out","OUT","2026-12-29","Foot",0,"2026-12-28"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-02","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
@@ -55,11 +54,9 @@ const NBA_INJURIES = {
     "Jett Howard": ["DAL","Out","GTD","2026-12-29","Knee",0,"2026-12-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2026-12-28","Knee",0,"2026-12-27"],
-    "Joel Embiid": ["PHI","Out","GTD","2026-12-27","Ankle",0,"2026-12-28"],
     "John Collins": ["DET","Out","OUT","2026-12-30","Ankle",0,"2026-12-27"],
     "Johnny Furphy": ["IND","Out","OUT","2026-12-29","Knee",0,"2026-12-27"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
-    "Jonathan Kuminga": ["MIN","Day-To-Day","","","",0,"2026-12-27"],
     "Jordan McLaughlin": ["SA","Out","OUT","2026-12-29","Illness",0,"2026-12-27"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2026-12-30","Ankle",0,"2026-12-26"],
@@ -72,7 +69,7 @@ const NBA_INJURIES = {
     "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Out","OUT","2026-12-30","Ankle",0,"2026-12-24"],
     "Kon Knueppel": ["CHA","Out","OUT","2026-12-29","Hamstring",0,"2026-12-20"],
-    "Kris Murray": ["MEM","Day-To-Day","GTD","2026-12-27","Back",0,"2026-12-27"],
+    "Kris Murray": ["MEM","Out","OUT","2026-12-29","Back",0,"2026-12-28"],
     "Kristaps Porzingis": ["GS","Out","OUT","2027-01-02","Illness",0,"2026-11-06"],
     "Kyle Kuzma": ["MIL","Out","OUT","2026-12-29","Abdomen",0,"2026-12-26"],
     "Kyrie Irving": ["DAL","Out","GTD","2026-12-29","Knee",0,"2026-12-25"],
@@ -104,7 +101,6 @@ const NBA_INJURIES = {
     "Robert Williams III": ["POR","Out","OUT","2026-12-29","Rest",0,"2026-12-27"],
     "Rui Hachimura": ["DEN","Out","OUT","2026-12-28","Illness",0,"2026-12-27"],
     "Scottie Barnes": ["TOR","Out","OUT","2026-12-30","Knee",0,"2026-12-27"],
-    "Scotty Pippen Jr.": ["MEM","Day-To-Day","GTD","2026-12-27","Back",0,"2026-12-27"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Shai Gilgeous-Alexander": ["OKC","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-27"],
     "Spencer Jones": ["DEN","Out","OUT","2026-12-28","Thumb",0,"2026-12-27"],
@@ -119,6 +115,7 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Victor Wembanyama": ["SA","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
-    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"]
+    "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
+    "Will Riley": ["WSH","Day-To-Day","GTD","2026-12-30","Head",0,"2026-12-28"]
   }
 };
