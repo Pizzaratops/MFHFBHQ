@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-28T11:35:59.869Z",
+ "updated": "2026-12-28T21:07:04.756Z",
  "players": {
   "Jared McCain": [
    {
@@ -238,22 +238,6 @@ const USM_ROLES = {
      "min": 20,
      "fpg": 13.9
     }
-   },
-   {
-    "mate": "LeBron James",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 18,
-     "min": 12.9,
-     "fpg": 6.4
-    },
-    "without": {
-     "g": 6,
-     "min": 19.8,
-     "fpg": 13.7
-    }
    }
   ],
   "Isaiah Joe": [
@@ -290,24 +274,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Luke Kornet": [
-   {
-    "mate": "Victor Wembanyama",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 27,
-     "min": 13.4,
-     "fpg": 7
-    },
-    "without": {
-     "g": 4,
-     "min": 24,
-     "fpg": 17.4
-    }
-   }
-  ],
   "Keldon Johnson": [
    {
     "mate": "De'Aaron Fox",
@@ -323,24 +289,6 @@ const USM_ROLES = {
      "g": 3,
      "min": 29.3,
      "fpg": 17.4
-    }
-   }
-  ],
-  "Jabari Walker": [
-   {
-    "mate": "LeBron James",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 19,
-     "min": 12.4,
-     "fpg": 7.1
-    },
-    "without": {
-     "g": 7,
-     "min": 18.6,
-     "fpg": 12.1
     }
    }
   ],
@@ -403,7 +351,7 @@ const USM_ROLES = {
     "mate": "Ty Jerome",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-03",
+    "ret": "2027-01-05",
     "with": {
      "g": 19,
      "min": 22.6,
@@ -455,7 +403,7 @@ const USM_ROLES = {
     "mate": "Terrence Shannon Jr.",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-28",
+    "ret": "2026-12-31",
     "with": {
      "g": 23,
      "min": 31.7,
@@ -540,24 +488,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Quentin Grimes": [
-   {
-    "mate": "Luka Doncic",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 23,
-     "min": 27.2,
-     "fpg": 12.7
-    },
-    "without": {
-     "g": 7,
-     "min": 36.3,
-     "fpg": 22.7
-    }
-   }
-  ],
   "Dennis Schroder": [
    {
     "mate": "Moussa Diabate",
@@ -573,22 +503,6 @@ const USM_ROLES = {
      "g": 3,
      "min": 31,
      "fpg": 24
-    }
-   },
-   {
-    "mate": "Coby White",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 10,
-     "min": 18.5,
-     "fpg": 9.2
-    },
-    "without": {
-     "g": 3,
-     "min": 30,
-     "fpg": 19.4
     }
    }
   ],
@@ -631,7 +545,7 @@ const USM_ROLES = {
     "mate": "Jaime Jaquez Jr.",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2027-01-05",
     "with": {
      "g": 22,
      "min": 24,
@@ -665,7 +579,7 @@ const USM_ROLES = {
     "mate": "Jaime Jaquez Jr.",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2027-01-05",
     "with": {
      "g": 14,
      "min": 14.3,
@@ -697,7 +611,7 @@ const USM_ROLES = {
     "mate": "Kyle Kuzma",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2026-12-31",
     "with": {
      "g": 17,
      "min": 16.4,
@@ -731,7 +645,7 @@ const USM_ROLES = {
     "mate": "Jaime Jaquez Jr.",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2027-01-05",
     "with": {
      "g": 24,
      "min": 20.9,
@@ -765,7 +679,7 @@ const USM_ROLES = {
     "mate": "Scottie Barnes",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-30",
+    "ret": "2027-01-05",
     "with": {
      "g": 20,
      "min": 21.1,
@@ -934,30 +848,12 @@ const USM_ROLES = {
     }
    }
   ],
-  "Gradey Dick": [
-   {
-    "mate": "Darius Garland",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 21,
-     "min": 14.9,
-     "fpg": 8.2
-    },
-    "without": {
-     "g": 3,
-     "min": 20,
-     "fpg": 13.7
-    }
-   }
-  ],
   "Goga Bitadze": [
    {
     "mate": "Franz Wagner",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2026-12-31",
     "with": {
      "g": 21,
      "min": 17,
@@ -975,7 +871,7 @@ const USM_ROLES = {
     "mate": "Franz Wagner",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2026-12-31",
     "with": {
      "g": 20,
      "min": 12.4,
@@ -1011,7 +907,7 @@ const USM_ROLES = {
     "mate": "Kyle Kuzma",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-29",
+    "ret": "2026-12-31",
     "with": {
      "g": 26,
      "min": 24.1,
@@ -1083,7 +979,7 @@ const USM_ROLES = {
     "mate": "Terrence Shannon Jr.",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-28",
+    "ret": "2026-12-31",
     "with": {
      "g": 21,
      "min": 18.9,
@@ -1147,78 +1043,6 @@ const USM_ROLES = {
      "g": 20,
      "min": 21.8,
      "fpg": 16.9
-    }
-   }
-  ],
-  "Obi Toppin": [
-   {
-    "mate": "Aaron Nesmith",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 26,
-     "min": 19.8,
-     "fpg": 13.7
-    },
-    "without": {
-     "g": 3,
-     "min": 24,
-     "fpg": 20.6
-    }
-   }
-  ],
-  "Jarace Walker": [
-   {
-    "mate": "Aaron Nesmith",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 20,
-     "min": 14,
-     "fpg": 7.5
-    },
-    "without": {
-     "g": 4,
-     "min": 25.3,
-     "fpg": 13.7
-    }
-   }
-  ],
-  "Jalen Slawson": [
-   {
-    "mate": "Aaron Nesmith",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 26,
-     "min": 12.8,
-     "fpg": 8.1
-    },
-    "without": {
-     "g": 3,
-     "min": 27.3,
-     "fpg": 25.9
-    }
-   }
-  ],
-  "Braden Smith": [
-   {
-    "mate": "Aaron Nesmith",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 14,
-     "min": 12.6,
-     "fpg": 6.7
-    },
-    "without": {
-     "g": 3,
-     "min": 29,
-     "fpg": 17.4
     }
    }
   ]

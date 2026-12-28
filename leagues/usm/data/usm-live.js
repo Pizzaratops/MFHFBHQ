@@ -1,7 +1,7 @@
 // US-Manager (basketball.de) — tägliche Übersicht, erzeugt von leagues/usm/scripts/sync-usm.js
 // (GitHub Action usm-sync.yml, täglich 12:35 Berlin nach dem FP-Update von basketball.de). Nicht von Hand bearbeiten.
 const USM_LIVE = {
- "updated": "2026-12-28T11:35:36.721Z",
+ "updated": "2026-12-28T21:06:34.145Z",
  "date": "2026-12-28",
  "gameday": "2026-12-27",
  "team": {
