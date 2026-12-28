@@ -9323,7 +9323,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-27": {
-      games: ["Oklahoma City Thunder 119 @ Houston Rockets 102 (Final)","Washington Wizards @ Cleveland Cavaliers (Halftime)","Charlotte Hornets @ Miami Heat (Halftime)","Brooklyn Nets @ New York Knicks (3:08 - 2nd)","Milwaukee Bucks @ Orlando Magic (Halftime)","Utah Jazz @ Sacramento Kings (Halftime)","Portland Trail Blazers @ Detroit Pistons (12/27 - 7:00 PM EST)","Atlanta Hawks @ San Antonio Spurs (12/27 - 7:00 PM EST)","Indiana Pacers @ Denver Nuggets (12/27 - 8:00 PM EST)","Minnesota Timberwolves @ Golden State Warriors (12/27 - 8:30 PM EST)","Philadelphia 76ers @ LA Clippers (12/27 - 9:00 PM EST)","Memphis Grizzlies @ Los Angeles Lakers (12/27 - 9:00 PM EST)"],
+      games: ["Oklahoma City Thunder 119 @ Houston Rockets 102 (Final)","Washington Wizards @ Cleveland Cavaliers (8:33 - 4th)","Charlotte Hornets @ Miami Heat (10:31 - 4th)","Brooklyn Nets @ New York Knicks (End of 3rd)","Milwaukee Bucks @ Orlando Magic (9:33 - 4th)","Utah Jazz @ Sacramento Kings (9:35 - 4th)","Portland Trail Blazers @ Detroit Pistons (6:22 - 2nd)","Atlanta Hawks @ San Antonio Spurs (43.8 - 2nd)","Indiana Pacers @ Denver Nuggets (12/27 - 8:00 PM EST)","Minnesota Timberwolves @ Golden State Warriors (12/27 - 8:30 PM EST)","Philadelphia 76ers @ LA Clippers (12/27 - 9:00 PM EST)","Memphis Grizzlies @ Los Angeles Lakers (12/27 - 9:00 PM EST)"],
       leagueAvg: { fg: 45, ft: 76.7 },
       players: [
         { rank: 1, name: "Alperen Sengun", team: "HOU", min: 40, pts: 36, reb: 18, ast: 4, stl: 2, blk: 2, to: 5, tpm: 1, fgPct: 48.1, ftPct: 90, composite: 10.11, zScores: { pts: 2.726, reb: 3.439, ast: 1.065, stl: 1.476, blk: 2.121, tpm: -0.03, fgImpact: 0.697, ftImpact: 1.525, to: -2.906 } },
