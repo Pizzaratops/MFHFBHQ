@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T23:01:28.315Z",
+  "updated": "2026-12-28T23:19:25.681Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -83,7 +83,7 @@ const NBA_INJURIES = {
     "Miles McBride": ["NY","Out","GTD","2026-12-30","Groin",0,"2026-12-26"],
     "Mohamed Diawara": ["NY","Out","GTD","2026-12-30","Calf",0,"2026-12-26"],
     "Moses Moody": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
-    "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-07","Foot",0,"2026-12-28"],
+    "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-11","Foot",0,"2026-12-28"],
     "Moussa Diabate": ["CHA","Out","GTD","2026-12-29","Concussion",0,"2026-12-28"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
