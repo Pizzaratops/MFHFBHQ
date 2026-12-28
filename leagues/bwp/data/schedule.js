@@ -4,7 +4,7 @@
 //  AUTO-GENERIERT von scripts/sync-espn-weekly-scores.js (selbe ESPN-
 //  Antwort wie WEEKLY_SCORES, hier aber ungefiltert -- auch Wochen ohne
 //  Punkte, fuer den Matchup-Planer).
-//  Zuletzt synchronisiert: 2026-12-28T08:04:22.157Z
+//  Zuletzt synchronisiert: 2026-12-28T17:29:55.260Z
 // ============================================================
 
 const SCHEDULE = {
