@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T05:01:13.864Z",
+  "updated": "2026-12-28T06:01:11.226Z",
   "players": {
     "Aaron Nesmith": ["IND","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -34,6 +34,7 @@ const NBA_INJURIES = {
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
     "Donovan Clingan": ["POR","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Donte DiVincenzo": ["MIN","Out","OUT","2026-12-28","Achilles",0,"2026-12-27"],
+    "Draymond Green": ["GS","Out","OUT","2026-12-30","Rest",0,"2026-12-28"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-29","Ankle",0,"2026-12-23"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
@@ -81,7 +82,7 @@ const NBA_INJURIES = {
     "Leaky Black": ["SAC","Out","OUT","2026-12-29","Ankle",0,"2026-12-26"],
     "LeBron James": ["PHI","Out","OUT","2026-12-29","Back",0,"2026-12-27"],
     "Luka Doncic": ["LAL","Out","OUT","2026-12-29","Quadriceps",0,"2026-12-28"],
-    "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-27","Lower Leg",0,"2026-12-22"],
+    "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-29","Lower Leg",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","OUT","2026-12-30","Groin",0,"2026-12-26"],
     "Mohamed Diawara": ["NY","Out","OUT","2026-12-30","Calf",0,"2026-12-26"],
