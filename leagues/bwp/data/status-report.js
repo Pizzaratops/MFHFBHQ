@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-27T23:37:06.639Z",
+  "generatedAt": "2026-12-28T00:03:52.179Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -260,11 +260,11 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "JAX",
           "isStarter": true,
-          "status": "Q",
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 15.6,
           "last3AvgPoints": 10.9,
-          "projPoints": 11.7
+          "projPoints": 0
         },
         {
           "name": "Rome Odunze",
@@ -421,7 +421,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 13.8
         }
       ],
-      "flaggedCount": 0,
+      "flaggedCount": 1,
       "po": {
         "week": 16,
         "state": "drin",
@@ -856,7 +856,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "LAC",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 10.8,
           "last3AvgPoints": 8,
@@ -933,7 +933,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "ARI",
           "isStarter": false,
-          "status": null,
+          "status": "O",
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 0.9,
@@ -1277,7 +1277,7 @@ const STATUS_REPORT_DATA = {
             "Garrett Wilson",
             "WR",
             "NYJ",
-            null
+            "Q"
           ],
           [
             "Stefon Diggs",
@@ -1390,7 +1390,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CAR",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 4.8,
           "last3AvgPoints": 7.9,
@@ -2095,7 +2095,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "NYJ",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 17.7,
           "last3AvgPoints": 13.7,
@@ -2200,7 +2200,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CAR",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 3.3,
           "last3AvgPoints": 5.9,
@@ -2255,7 +2255,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "CAR",
           "isStarter": true,
-          "status": "D",
+          "status": "O",
           "flag": true,
           "lastGamePoints": null,
           "last3AvgPoints": 10.6,
@@ -2667,7 +2667,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CAR",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 4.8,
           "last3AvgPoints": 7.9,
@@ -2722,7 +2722,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
@@ -2810,7 +2810,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "NE",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 16.4,
           "last3AvgPoints": 13.2,
@@ -4103,7 +4103,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 2.6,
           "last3AvgPoints": 2.9,
@@ -4417,7 +4417,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "LAC",
           "isStarter": false,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
