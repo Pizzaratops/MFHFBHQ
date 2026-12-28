@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-28T01:24:19.976Z",
+ "updated": "2026-12-28T02:49:48.343Z",
  "players": {
   "Jared McCain": [
    {
@@ -219,24 +219,6 @@ const USM_ROLES = {
      "g": 3,
      "min": 28,
      "fpg": 17.4
-    }
-   }
-  ],
-  "Adem Bona": [
-   {
-    "mate": "Joel Embiid",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-27",
-    "with": {
-     "g": 14,
-     "min": 11.2,
-     "fpg": 4.5
-    },
-    "without": {
-     "g": 9,
-     "min": 20,
-     "fpg": 13.9
     }
    }
   ],
@@ -556,21 +538,55 @@ const USM_ROLES = {
     }
    }
   ],
-  "Ryan Kalkbrenner": [
+  "Dennis Schroder": [
    {
     "mate": "Moussa Diabate",
     "kind": "out",
     "status": "Out",
     "ret": "2026-12-29",
     "with": {
-     "g": 24,
-     "min": 16.8,
-     "fpg": 11.5
+     "g": 17,
+     "min": 24.1,
+     "fpg": 10.2
     },
     "without": {
+     "g": 3,
+     "min": 31,
+     "fpg": 24
+    }
+   },
+   {
+    "mate": "Coby White",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-29",
+    "with": {
+     "g": 10,
+     "min": 18.5,
+     "fpg": 9.2
+    },
+    "without": {
+     "g": 3,
+     "min": 30,
+     "fpg": 19.4
+    }
+   }
+  ],
+  "Hannes Steinbach": [
+   {
+    "mate": "Moussa Diabate",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-29",
+    "with": {
      "g": 5,
-     "min": 27.8,
-     "fpg": 16.8
+     "min": 7,
+     "fpg": 4.1
+    },
+    "without": {
+     "g": 6,
+     "min": 17.7,
+     "fpg": 12.2
     }
    }
   ],
@@ -605,6 +621,156 @@ const USM_ROLES = {
      "g": 4,
      "min": 10.5,
      "fpg": 7.8
+    }
+   }
+  ],
+  "Ryan Rollins": [
+   {
+    "mate": "Tyler Herro",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 25,
+     "min": 24.8,
+     "fpg": 14.9
+    },
+    "without": {
+     "g": 6,
+     "min": 32.3,
+     "fpg": 26
+    }
+   },
+   {
+    "mate": "Jaime Jaquez Jr.",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-29",
+    "with": {
+     "g": 22,
+     "min": 24,
+     "fpg": 13.7
+    },
+    "without": {
+     "g": 9,
+     "min": 31.6,
+     "fpg": 25.3
+    }
+   }
+  ],
+  "Ousmane Dieng": [
+   {
+    "mate": "Tyler Herro",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 16,
+     "min": 15.6,
+     "fpg": 8.7
+    },
+    "without": {
+     "g": 6,
+     "min": 24,
+     "fpg": 14.8
+    }
+   },
+   {
+    "mate": "Jaime Jaquez Jr.",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-29",
+    "with": {
+     "g": 14,
+     "min": 14.3,
+     "fpg": 6.1
+    },
+    "without": {
+     "g": 8,
+     "min": 24.3,
+     "fpg": 17.8
+    }
+   },
+   {
+    "mate": "Myles Turner",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-12",
+    "with": {
+     "g": 10,
+     "min": 13.3,
+     "fpg": 6.9
+    },
+    "without": {
+     "g": 12,
+     "min": 21.8,
+     "fpg": 13.2
+    }
+   },
+   {
+    "mate": "Kyle Kuzma",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-29",
+    "with": {
+     "g": 17,
+     "min": 16.4,
+     "fpg": 8.3
+    },
+    "without": {
+     "g": 5,
+     "min": 23,
+     "fpg": 17.5
+    }
+   }
+  ],
+  "Kel'el Ware": [
+   {
+    "mate": "Tyler Herro",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 27,
+     "min": 22.4,
+     "fpg": 17.3
+    },
+    "without": {
+     "g": 6,
+     "min": 29,
+     "fpg": 28.2
+    }
+   },
+   {
+    "mate": "Jaime Jaquez Jr.",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-29",
+    "with": {
+     "g": 24,
+     "min": 20.9,
+     "fpg": 16.2
+    },
+    "without": {
+     "g": 9,
+     "min": 30.8,
+     "fpg": 27.7
+    }
+   },
+   {
+    "mate": "Myles Turner",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-12",
+    "with": {
+     "g": 19,
+     "min": 19.3,
+     "fpg": 16.4
+    },
+    "without": {
+     "g": 14,
+     "min": 29.4,
+     "fpg": 23.3
     }
    }
   ],
@@ -691,142 +857,6 @@ const USM_ROLES = {
      "g": 4,
      "min": 32.5,
      "fpg": 19.3
-    }
-   }
-  ],
-  "Brayden Burries": [
-   {
-    "mate": "Jaime Jaquez Jr.",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 24,
-     "min": 23.2,
-     "fpg": 16.3
-    },
-    "without": {
-     "g": 8,
-     "min": 30.5,
-     "fpg": 21.6
-    }
-   },
-   {
-    "mate": "Kyle Kuzma",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 26,
-     "min": 24.1,
-     "fpg": 16.4
-    },
-    "without": {
-     "g": 6,
-     "min": 29.2,
-     "fpg": 23
-    }
-   }
-  ],
-  "Ryan Rollins": [
-   {
-    "mate": "Jaime Jaquez Jr.",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 22,
-     "min": 24,
-     "fpg": 13.7
-    },
-    "without": {
-     "g": 8,
-     "min": 32.4,
-     "fpg": 27
-    }
-   }
-  ],
-  "Ousmane Dieng": [
-   {
-    "mate": "Jaime Jaquez Jr.",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 14,
-     "min": 14.3,
-     "fpg": 6.1
-    },
-    "without": {
-     "g": 8,
-     "min": 24.3,
-     "fpg": 17.8
-    }
-   },
-   {
-    "mate": "Myles Turner",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-12",
-    "with": {
-     "g": 10,
-     "min": 13.3,
-     "fpg": 6.9
-    },
-    "without": {
-     "g": 12,
-     "min": 21.8,
-     "fpg": 13.2
-    }
-   },
-   {
-    "mate": "Kyle Kuzma",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 17,
-     "min": 16.4,
-     "fpg": 8.3
-    },
-    "without": {
-     "g": 5,
-     "min": 23,
-     "fpg": 17.5
-    }
-   }
-  ],
-  "Kel'el Ware": [
-   {
-    "mate": "Jaime Jaquez Jr.",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2026-12-29",
-    "with": {
-     "g": 24,
-     "min": 20.9,
-     "fpg": 16.2
-    },
-    "without": {
-     "g": 8,
-     "min": 30.8,
-     "fpg": 29.1
-    }
-   },
-   {
-    "mate": "Myles Turner",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-12",
-    "with": {
-     "g": 19,
-     "min": 19.3,
-     "fpg": 16.4
-    },
-    "without": {
-     "g": 13,
-     "min": 29.3,
-     "fpg": 23.8
     }
    }
   ],
@@ -932,9 +962,9 @@ const USM_ROLES = {
      "fpg": 7
     },
     "without": {
-     "g": 7,
-     "min": 24,
-     "fpg": 19.5
+     "g": 8,
+     "min": 24.3,
+     "fpg": 18.7
     }
    }
   ],
@@ -953,6 +983,24 @@ const USM_ROLES = {
      "g": 7,
      "min": 22.9,
      "fpg": 14.4
+    }
+   }
+  ],
+  "Brayden Burries": [
+   {
+    "mate": "Kyle Kuzma",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-29",
+    "with": {
+     "g": 26,
+     "min": 24.1,
+     "fpg": 16.4
+    },
+    "without": {
+     "g": 7,
+     "min": 28.4,
+     "fpg": 21.7
     }
    }
   ],
