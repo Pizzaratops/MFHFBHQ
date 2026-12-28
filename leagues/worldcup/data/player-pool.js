@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-28T20:02:54.830Z
+//  Stand: 2026-12-28T21:02:52.923Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -222,7 +222,7 @@ const WC_PLAYER_POOL = [
 ["05r0e","Christian Vital","(N/A)","SG","SG,G,Flx","FA"],
 ["03nwq","Christian Wood","(N/A)","PF","PF,F,Flx","FA"],
 ["07apf","Christoph Tilly","(N/A)","C","C,Flx","FA"],
-["06vy2","Chucky Hepburn","(N/A)","PG","PG,G,Flx","FA"],
+["06vy2","Chucky Hepburn","UTA","PG","PG,G,Flx","FA"],
 ["051ow","Chuma Okeke","(N/A)","PF","PF,F,Flx","FA"],
 ["05quc","CJ Elleby","(N/A)","SF","SF,F,Flx","FA"],
 ["06y4e","CJ Huntley","(N/A)","SF","SF,F,Flx","FA"],
@@ -776,7 +776,7 @@ const WC_PLAYER_POOL = [
 ["027ou","Klay Thompson","MIA","SF","SG,G,SF,F,Flx","T"],
 ["076tg","Koa Peat","PHO","PF","PF,F,Flx","FA"],
 ["06ca2","Kobe Brown","IND","PF","PF,F,Flx","FA"],
-["06ca4","Kobe Bufkin","UTA","SG","SG,G,Flx","FA"],
+["06ca4","Kobe Bufkin","(N/A)","SG","SG,G,Flx","FA"],
 ["07apx","Kobe Johnson","(N/A)","G","PG,SG,G,Flx","FA"],
 ["06v8g","Kobe Sanders","LAC","SG","SG,G,SF,F,Flx","FA"],
 ["078g2","Kobe Stewart","(N/A)","SG","SG,G,Flx","FA"],
