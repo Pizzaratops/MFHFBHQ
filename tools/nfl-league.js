@@ -225,7 +225,8 @@
     // Ohne manuelle Historie (DOPE) gibt es keine Übersicht: direkt die Archiv-Reiter
     const hasManual = (ctx.data.LEAGUE_HISTORY || []).length || (ctx.data.SEASON_HISTORY_STANDINGS || []).length || autoSeasons(ctx).length;
     const tabs = (hasManual ? [{ id: 'overview', label: '🏛️ Übersicht' }] : []).concat(AR.TABS);
-    const tab = tabs.some(t => t.id === st.tab) ? st.tab : tabs[0].id;
+    const want = (ctx.params || [])[0] || st.tab; // Link auf einen Reiter: #/<liga>/leaguehistory/<reiter>
+    const tab = tabs.some(t => t.id === want) ? want : tabs[0].id;
     return { tabs, tab, AR };
   }
 
@@ -239,9 +240,9 @@
       const am = T.AR.model(ctx);
       const tab = T.AR.TABS.find(t => t.id === T.tab);
       const ys = am.years;
-      return `<div class="page-head"><h1 class="page-title display">🏛️ League History</h1>
-        <div class="page-sub">${e(T.AR.model(ctx).A.source || 'ESPN')}-Archiv ${ys[0]}–${ys[ys.length - 1]}${am.liveY ? ` (${am.liveY} läuft)` : ''} · ${Object.keys(am.mgr).length} Manager</div></div>
-        ${tabBar}<div class="ah-body">${tab.fn(ctx, am, st0)}</div>`;
+      return Promise.resolve(tab.fn(ctx, am, st0)).then(body => `<div class="page-head"><h1 class="page-title display">🏛️ League History</h1>
+        <div class="page-sub">${e(am.A.source || 'ESPN')}-Archiv ${ys[0]}–${ys[ys.length - 1]}${am.liveY ? ` (${am.liveY} läuft)` : ''} · ${Object.keys(am.mgr).length} Manager</div></div>
+        ${tabBar}<div class="ah-body">${body}</div>`);
     }
     const m = historyModel(ctx);
     if (!m.hist.length && !m.list.length) return ui.empty('Noch keine Historie hinterlegt', 'Einfach vergangene Saisons in data/league-history.js eintragen (Champion, Vize, Dritter je Jahr) — die Tabelle hier befüllt sich dann automatisch.', '🏛️');
@@ -292,7 +293,12 @@
   function mountHistory(root, ctx) {
     const st = histState(ctx);
     const save = patch => { ctx.store.setJSON('history', { ...histState(ctx), ...patch }); ctx.refresh(); };
-    root.querySelectorAll('[data-htab]').forEach(b => b.addEventListener('click', () => save({ tab: b.dataset.htab })));
+    root.querySelectorAll('[data-htab]').forEach(b => b.addEventListener('click', () => {
+      if (ctx.params.length) { ctx.params = []; window.history.replaceState(null, '', ctx.href('leaguehistory')); }
+      save({ tab: b.dataset.htab });
+    }));
+    const AT = MFHFB.nflArchive && MFHFB.nflArchive.TABS.find(t => t.id === historyTabs(ctx, st).tab);
+    if (AT && AT.mount) AT.mount(root, ctx);
     if (MFHFB.nflArchive && MFHFB.nflArchive.annotate) MFHFB.nflArchive.annotate(root);
     root.querySelectorAll('[data-h2hpo]').forEach(b => b.addEventListener('click', () => save({ h2hPo: b.dataset.h2hpo === '1' })));
     root.querySelectorAll('[data-draftr]').forEach(b => b.addEventListener('click', () => save({ draftRounds: +b.dataset.draftr })));

@@ -25,7 +25,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const LEAGUE = 91260355;
+const LEAGUE = Number(process.env.ESPN_ARCHIVE_LEAGUE || 91260355); // andere Liga nur über leagues/dope/scripts/import-espn-seasons.js
 const DATA = path.join(__dirname, '..', 'data');
 const evalFile = (file, name) => (fs.existsSync(file) ? new Function(`${fs.readFileSync(file, 'utf8')};return ${name};`)() : null);
 const CUR = evalFile(path.join(__dirname, '..', 'js', 'espn-sync.js'), 'ESPN_SEASON');
@@ -272,4 +272,5 @@ async function run() {
   fs.writeFileSync(OUT, header + 'const HISTORY_ARCHIVE = ' + JSON.stringify(out) + ';\n');
   console.log('geschrieben', OUT, Math.round(fs.statSync(OUT).size / 1024) + ' KB', 'fehlend', out.missing);
 }
-run().catch(e => { console.error(e); process.exit(1); });
+if (require.main === module) run().catch(e => { console.error(e); process.exit(1); });
+module.exports = { buildSeason };

@@ -42,7 +42,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /tmp/sleeper-players-slim.json
-          key: sleeper-players-slim-${{ steps.cachekey.outputs.date }}
+          key: sleeper-players-slim-v2-${{ steps.cachekey.outputs.date }}
+      - name: ESPN-Saisons 2024 und 2025 (nur falls die Datei fehlt)
+        run: node leagues/dope/scripts/import-espn-seasons.js
       - name: Archiv abrufen
         env:
           SLEEPER_PLAYERS_CACHE_PATH: /tmp/sleeper-players-slim.json
@@ -52,7 +54,7 @@ jobs:
         run: |
           git config user.name "mfhfb-hq-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add leagues/dope/data/history-archive.js leagues/dope/data/history-lineups.js
+          git add leagues/dope/data/history-archive.js leagues/dope/data/history-lineups.js leagues/dope/data/espn-seasons.js
           git commit -m "chore: DOPE-Archiv aktualisiert" || exit 0
           for i in 1 2 3 4 5 6 7 8; do git push && exit 0; sleep $((RANDOM % 8 + 3)); git fetch origin "${GITHUB_REF_NAME}" || continue; git rebase -X theirs "origin/${GITHUB_REF_NAME}" || git rebase --abort; done
           exit 1

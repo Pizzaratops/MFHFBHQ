@@ -127,7 +127,7 @@
     };
     return { of, tag, hasProj: proj.size > 0 };
   }
-  MFHFB.trade = { valuer, normKey, ranker };
+  MFHFB.trade = { valuer, normKey, ranker, all: (data, season) => allTrades(data, season) };
 
   // ---------- Trade History ----------
   function allTrades(data, season) {

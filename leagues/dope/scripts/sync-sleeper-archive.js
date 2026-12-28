@@ -7,8 +7,8 @@
 //  Trades & Waiver auch für DOPE funktionieren.
 //
 //  Quelle: öffentliche Sleeper-API, alle Saisons der Liga über die Kette
-//  previous_league_id (DOPE: ab 2026; die Jahre davor liefen nicht auf
-//  Sleeper). Eine laufende Saison wird mit "live: true" geschrieben
+//  previous_league_id (DOPE: ab 2026). 2024 und 2025 liefen auf ESPN und
+//  kommen aus data/espn-seasons.js (import-espn-seasons.js). Eine laufende Saison wird mit "live: true" geschrieben
 //  (Endplatz erst nach dem Finale).
 //
 //  Läuft nur in GitHub Actions (Sandbox erreicht Sleeper nicht):
@@ -50,6 +50,12 @@ function load(file, names) {
   vm.runInContext(fs.readFileSync(file, 'utf8') + '\n' + names.map(n => `this.${n} = typeof ${n} !== 'undefined' ? ${n} : undefined;`).join('\n'), sb);
   return sb;
 }
+
+// Sleeper kennt die ESPN-ID vieler jüngerer Spieler nicht, die Aufstellungen aus Foodball schon (für die Fotos im Wrapped)
+const nameKey = require('../../../sports/nfl/names.js').key;
+const espnByName = {};
+Object.values((load(path.join(ROOT, '..', 'bwp', 'data', 'history-lineups.js'), ['HISTORY_LINEUPS']).HISTORY_LINEUPS || { seasons: {} }).seasons)
+  .forEach(S => Object.entries(S.p).forEach(([id, p]) => { if (Number(id) > 0) espnByName[nameKey(p[0]) + p[1]] = Number(id); }));
 
 async function loadPlayers() {
   const cache = process.env.SLEEPER_PLAYERS_CACHE_PATH;
@@ -105,7 +111,7 @@ async function season(leagueId, players, teamsHub) {
     if (pinfo[id]) return pinfo[id];
     const d = core.describePlayer(id, players[id]);
     const pos = d.pos === 'D/ST' ? 'DEF' : d.pos;
-    return (pinfo[id] = { name: d.name, pos, posId: POS_ID[pos] || 0, team: d.nfl });
+    return (pinfo[id] = { name: d.name, pos, posId: POS_ID[pos] || 0, team: d.nfl, espn: (players[id] || {}).espn_id || espnByName[nameKey(d.name) + (POS_ID[pos] || 0)] || 0 });
   };
 
   const S = {
@@ -154,7 +160,7 @@ async function season(leagueId, players, teamsHub) {
         const ps = (m.players || []).map(id => ({ id, pos: P(id).pos, act: pp[id] != null ? pp[id] : (statPts[id] || 0), prj: prjPts[id] || 0 }));
         const starters = startIds.map((id, i) => ({ ...(ps.find(p => p.id === id) || { id, pos: P(id).pos, act: 0, prj: prjPts[id] || 0 }), slot: starterSlots[i] })).filter(p => p.id && p.id !== '0');
         const bench = ps.filter(p => !startIds.includes(p.id));
-        lw[m.roster_id] = [starters, bench].map(l => l.flatMap(p => { const q = P(p.id); LU.p[p.id] = [q.name, q.posId, q.team]; return [p.id, r2(p.act)]; }));
+        lw[m.roster_id] = [starters, bench].map(l => l.flatMap(p => { const q = P(p.id); LU.p[p.id] = [q.name, q.posId, q.team, q.espn]; return [p.id, r2(p.act)]; }));
         const act = r2(m.points);
         const opt = r2(bestLineup(ps, starterSlots, 'act'));
         // Projektions-Bestaufstellung: Auswahl nach Projektion, gezählt die echten Punkte
@@ -286,11 +292,15 @@ async function run() {
       first = false;
     }
   }
+  // Saisons vor Sleeper (ESPN 2024/2025, scripts/import-espn-seasons.js)
+  const E = load(path.join(ROOT, 'data', 'espn-seasons.js'), ['ESPN_SEASONS']).ESPN_SEASONS;
+  if (E) Object.keys(E.seasons).forEach(y => { if (!out.seasons[y]) { out.seasons[y] = E.seasons[y]; lu.seasons[y] = E.lineups[y]; } });
+  if (E) out.source = 'ESPN/Sleeper';
   const ys = Object.keys(out.seasons).sort();
   const header = `// ============================================================\n//  HISTORY_ARCHIVE — automatisch aus Sleeper (scripts/sync-sleeper-archive.js)\n//  DOPE-Saisons ${ys[0]}–${ys[ys.length - 1]}. Nicht von Hand editieren.\n//  games: [Woche, Team A, Team B, Pkt A, Pkt B, Playoff-Tier, Sieger]\n//  draft: [Pick, Runde, Team, Spieler, Keeper]\n//  weeks[w][team]: [Punkte, Optimal, Optimal-nach-Projektion (echte Pkt), Projektion eigene Aufstellung, Gegner, Bank]\n//  teams: w/l/t = nur Head-to-Head, mw/ml = Median-Spiel\n// ============================================================\n`;
   fs.writeFileSync(OUT, header + 'const HISTORY_ARCHIVE = ' + JSON.stringify(out) + ';\n');
   lu.syncedAt = out.syncedAt;
-  fs.writeFileSync(OUT_LU, `// ============================================================\n//  HISTORY_LINEUPS — automatisch aus Sleeper (scripts/sync-sleeper-archive.js), für das Season Wrapped\n//  seasons[Jahr].w[Woche][Team] = [Starter, Bank], je [Spieler, Punkte, Spieler, Punkte, …] · p[Spieler] = [Name, Position, NFL-Team]\n//  Nicht von Hand editieren.\n// ============================================================\nconst HISTORY_LINEUPS = ${JSON.stringify(lu)};\n`);
+  fs.writeFileSync(OUT_LU, `// ============================================================\n//  HISTORY_LINEUPS — automatisch aus Sleeper (scripts/sync-sleeper-archive.js), für das Season Wrapped\n//  seasons[Jahr].w[Woche][Team] = [Starter, Bank], je [Spieler, Punkte, Spieler, Punkte, …] · p[Spieler] = [Name, Position, NFL-Team, ESPN-ID]\n//  Nicht von Hand editieren.\n// ============================================================\nconst HISTORY_LINEUPS = ${JSON.stringify(lu)};\n`);
   console.log('geschrieben', OUT, Math.round(fs.statSync(OUT).size / 1024) + ' KB');
 }
 run().catch(e => { console.error(e); process.exit(1); });
