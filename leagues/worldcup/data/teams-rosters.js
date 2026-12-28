@@ -1,20 +1,20 @@
 // ============================================================
 //  TEAMS — FBI World Cup [WEST], Division Seattle (Fantrax), AUTO-GENERIERT von
 //  leagues/worldcup/scripts/sync-fantrax.js. IDs/Farben: TEAM_META im Script.
-//  Stand: 2026-12-28T05:02:54.725Z
+//  Stand: 2026-12-28T06:03:16.359Z
 // ============================================================
 
 const TEAMS = [
-  {"id":1,"name":"flyingillini","short":"flyingil","owner":"flyingillini","fx":"rlfabx4hmuy61r8b","record":"38-34-0","color":"#6c63ff","lightColor":"#4a3fd6"},
-  {"id":2,"name":"_lfresh","short":"lfresh","owner":"_lfresh","fx":"lq0ogiggmuy5zs9p","record":"35-36-1","color":"#29b6f6","lightColor":"#2a7ab8"},
-  {"id":3,"name":"Avdija Kedabra","short":"AvdijaKe","owner":"Avdija Kedabra","fx":"ditmzjeamuy60zjq","record":"33-38-1","color":"#4caf81","lightColor":"#2d7a50"},
-  {"id":4,"name":"b4100552","short":"b4100552","owner":"b4100552","fx":"hyz1mc1wmuy5zaih","record":"29-43-0","color":"#f5c842","lightColor":"#9a6e10"},
-  {"id":5,"name":"bruce2109","short":"bruce210","owner":"bruce2109","fx":"leoegnnrmuy5z127","record":"39-31-2","color":"#ef5350","lightColor":"#a83030"},
-  {"id":6,"name":"derekderekson81","short":"derekder","owner":"derekderekson81","fx":"iqm65vfzmuy629si","record":"53-18-1","color":"#26c6da","lightColor":"#1a8080"},
-  {"id":7,"name":"dermie2124","short":"dermie21","owner":"dermie2124","fx":"dlbdsgd2muy6015e","record":"33-39-0","color":"#ff9800","lightColor":"#c06020"},
-  {"id":8,"name":"elcubain","short":"elcubain","owner":"elcubain","fx":"osjg64uwmuy619ar","record":"20-52-0","color":"#e040fb","lightColor":"#7b3fa8"},
-  {"id":9,"name":"jasonr.0419_29989","short":"jasonr04","owner":"jasonr.0419_29989","fx":"80tkvtfvmuy60zjl","record":"36-35-1","color":"#66bb6a","lightColor":"#3d7a30"},
-  {"id":10,"name":"legend5027","short":"legend50","owner":"legend5027","fx":"xfxanufamuy629t7","record":"33-39-0","color":"#ff6584","lightColor":"#b43c64"},
-  {"id":11,"name":"marivan1999","short":"marivan1","owner":"marivan1999","fx":"t5amh3g1muy619ad","record":"40-32-0","color":"#8d6e63","lightColor":"#5d4037"},
-  {"id":12,"name":"robin.93","short":"robin93","owner":"robin.93","fx":"jdab7oq8muy61i90","record":"40-32-0","color":"#78909c","lightColor":"#506070"}
+  {"id":1,"name":"flyingillini","short":"flyingil","owner":"flyingillini","fx":"rlfabx4hmuy61r8b","record":"45-36-0","color":"#6c63ff","lightColor":"#4a3fd6"},
+  {"id":2,"name":"_lfresh","short":"lfresh","owner":"_lfresh","fx":"lq0ogiggmuy5zs9p","record":"38-42-1","color":"#29b6f6","lightColor":"#2a7ab8"},
+  {"id":3,"name":"Avdija Kedabra","short":"AvdijaKe","owner":"Avdija Kedabra","fx":"ditmzjeamuy60zjq","record":"40-40-1","color":"#4caf81","lightColor":"#2d7a50"},
+  {"id":4,"name":"b4100552","short":"b4100552","owner":"b4100552","fx":"hyz1mc1wmuy5zaih","record":"31-50-0","color":"#f5c842","lightColor":"#9a6e10"},
+  {"id":5,"name":"bruce2109","short":"bruce210","owner":"bruce2109","fx":"leoegnnrmuy5z127","record":"45-34-2","color":"#ef5350","lightColor":"#a83030"},
+  {"id":6,"name":"derekderekson81","short":"derekder","owner":"derekderekson81","fx":"iqm65vfzmuy629si","record":"60-20-1","color":"#26c6da","lightColor":"#1a8080"},
+  {"id":7,"name":"dermie2124","short":"dermie21","owner":"dermie2124","fx":"dlbdsgd2muy6015e","record":"35-46-0","color":"#ff9800","lightColor":"#c06020"},
+  {"id":8,"name":"elcubain","short":"elcubain","owner":"elcubain","fx":"osjg64uwmuy619ar","record":"22-59-0","color":"#e040fb","lightColor":"#7b3fa8"},
+  {"id":9,"name":"jasonr.0419_29989","short":"jasonr04","owner":"jasonr.0419_29989","fx":"80tkvtfvmuy60zjl","record":"42-38-1","color":"#66bb6a","lightColor":"#3d7a30"},
+  {"id":10,"name":"legend5027","short":"legend50","owner":"legend5027","fx":"xfxanufamuy629t7","record":"35-46-0","color":"#ff6584","lightColor":"#b43c64"},
+  {"id":11,"name":"marivan1999","short":"marivan1","owner":"marivan1999","fx":"t5amh3g1muy619ad","record":"47-34-0","color":"#8d6e63","lightColor":"#5d4037"},
+  {"id":12,"name":"robin.93","short":"robin93","owner":"robin.93","fx":"jdab7oq8muy61i90","record":"43-38-0","color":"#78909c","lightColor":"#506070"}
 ];
