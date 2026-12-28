@@ -7,7 +7,8 @@
 //  (HISTORY_LINEUPS, Stats je Spieler und Woche). Workflow „TTHQ Archiv-Sync“ (mittwochs), lokal
 //  nicht möglich, wenn ESPN gesperrt ist.
 //
-//  - Fertige Saisons bleiben, wie sie sind. Fehlende und die laufende (live: true) werden geholt.
+//  - Fertige Saisons bleiben, wie sie sind. Fehlende und die aktuelle werden geholt (auch nach dem Finale,
+//    wegen der Trades im Sommer).
 //    FIRST_SEASON/LAST_SEASON lädt diese Jahre neu.
 //  - Gezählt wird, was in der aktiven Aufstellung stand (rosterForMatchupPeriod). Die Kategorien
 //    rechnet das Skript daraus selbst und vergleicht sie mit ESPN. Weicht zu viel ab: Abbruch.
@@ -156,6 +157,10 @@ async function buildSeason(y, owners) {
       if (items.length) tx.push([x.processDate || x.proposedDate || 0, x.type, x.teamId || 0, dayWeek[sc] || 0, items, sc]);
     });
   });
+  // Buchungen nach dem Finale legt ESPN auf einen Tag mitten in der Saison. Der Spieltag kommt dann aus dem Datum.
+  // Woche 0 = nach dem Finale, zählt zur nächsten Saison (tools/nba-archive.js).
+  const offs = tx.filter(x => x[0] && x[5] > 1).map(x => x[0] / 864e5 - x[5]).sort((a, b) => a - b), day0 = offs.length ? offs[Math.floor(offs.length / 2)] : null;
+  if (day0) tx.forEach(x => { const n = Math.round(x[0] / 864e5 - day0); if (x[0] && n - x[5] > 5) { x[5] = n; x[3] = dayWeek[n] || 0; } });
   // ESPN vergisst Trades (vor allem ältere) und hat für 2021/22 gar keine Transaktionen. Deshalb zusätzlich der
   // Vergleich der Kader von Tag zu Tag: Wer direkt von Team A zu Team B wechselt, ohne dass ESPN dazu etwas bucht,
   // wurde getradet. Ohne Buchungen (2021/22) zählt das nur, wenn in beide Richtungen Spieler gingen.
@@ -173,6 +178,7 @@ async function buildSeason(y, owners) {
       if (booked || new Set(l.map(q => q[3])).size === 2) { found.push([0, 'TRADE_ACCEPT', l[0][2], dayWeek[sc], l, sc]); console.log(`   Trade aus Kadern: ${y} Tag ${sc} W${dayWeek[sc]} ` + l.map(q => `${(players[q[0]] || [q[0]])[0]} ${q[2]}→${q[3]}`).join(', ')); }
     });
   });
+  if (day0) found.forEach(x => { x[0] = Math.round((day0 + x[5]) * 864e5); });
   tx.push(...found);
   tx.sort((a, b) => a[5] - b[5] || a[0] - b[0]);
   const draft = ((d.draftDetail || {}).picks || []).filter(p => real(p.teamId) && p.playerId > 0).map(p => [p.overallPickNumber, p.roundId, p.teamId, p.playerId, p.keeper ? 1 : 0]);
@@ -192,7 +198,7 @@ async function buildSeason(y, owners) {
 async function run() {
   const A = evalFile(OUT, 'HISTORY_ARCHIVE') || { seasons: {} }, L = evalFile(OUT_LU, 'HISTORY_LINEUPS') || { seasons: {} };
   const a = Number(process.env.FIRST_SEASON) || 0, b = Number(process.env.LAST_SEASON) || CUR, owners = A.owners || [];
-  const years = Array.from({ length: CUR - FIRST + 1 }, (_, i) => FIRST + i).filter(y => (a ? y >= a && y <= b : !A.seasons[y] || A.seasons[y].live));
+  const years = Array.from({ length: CUR - FIRST + 1 }, (_, i) => FIRST + i).filter(y => (a ? y >= a && y <= b : y === CUR || !A.seasons[y] || A.seasons[y].live));
   // Besitzer nur als laufende Nummer: Gleiche Nummer = gleiches ESPN-Konto. Konten stehen nicht im Repo.
   for (const y of years) { const r = await buildSeason(y, owners); if (r && Object.keys(r.LU.w).length) { A.seasons[y] = r.S; L.seasons[y] = r.LU; } }
   A.syncedAt = L.syncedAt = new Date().toISOString(); A.league = LEAGUE;
@@ -201,7 +207,7 @@ async function run() {
 //  HISTORY_ARCHIVE — automatisch aus ESPN (scripts/sync-espn-archive.js), nicht von Hand editieren
 //  games: [Woche, Heim, Gast, Kat. gewonnen, verloren, unentschieden (Sicht Heim), reg|po|cons, Sieger 1/2/0]
 //  cat[Woche][Team]: [GP, PTS, REB, AST, STL, BLK, TO, 3PM, FGM, FGA, FTM, FTA] · Teams = ESPN-IDs, hub = Hub-ID
-//  draft: [Pick, Runde, Team, Spieler, Keeper] · tx: [Zeit, Art, Team, Woche, [[Spieler, Art, von, nach]], Spieltag]
+//  draft: [Pick, Runde, Team, Spieler, Keeper] · tx: [Zeit, Art, Team, Woche, [[Spieler, Art, von, nach]], Spieltag], Woche 0 = nach dem Finale
 //  rebuilt = Bilanz aus Spielerstats nachgerechnet (2021/22) · live = läuft noch
 // ============================================================
 const HISTORY_ARCHIVE = ${JSON.stringify(A)};\n`);

@@ -73,6 +73,8 @@ MFHFB.nbaArchive = (function () {
       teams.sort((a, b) => a.seed - b.seed);
       seasons[y] = { y, lab: lab(y), S, T, teams, weeks, reg, live: !!S.live, rebuilt: !!S.rebuilt, n: teams.length, played: Math.max(0, ...Object.keys(weeks).map(Number)), regDone: Math.max(0, ...Object.keys(weeks).map(Number)) >= reg };
     });
+    // Buchungen nach dem Finale (Woche 0) zählen zur nächsten Saison, vor dem ersten Spieltag
+    years.forEach((y, i) => { const old = i ? A.seasons[years[i - 1]].tx.filter(x => !x[3]).map(x => [...x.slice(0, 3), 1, ...x.slice(4)]) : []; seasons[y].tx = old.concat(A.seasons[y].tx.filter(x => x[3])); });
     Object.values(fr).forEach(f => {
       const last = f.names[Math.max(...Object.keys(f.names).map(Number))];
       f.label = (f.t && f.t.name) || last; f.color = (f.t && f.t.color) || '#7f8ea8'; f.owner = (f.t && f.t.owner) || ''; f.active = !!f.t && !f.t.inactive;
@@ -112,7 +114,7 @@ MFHFB.nbaArchive = (function () {
         const q = (own[t] = own[t] || {}), z = q[p.id] || (q[p.id] = { id: p.id, v: 0, gp: 0, r: Array(12).fill(0), weeks: [] });
         z.v += p.v; z.gp += p.gp; z.weeks.push(p); p.r.forEach((x, i) => { z.r[i] += x; });
       })));
-      const player = id => { const p = S.p[id] || [`Spieler ${id}`, 0, '']; return { id: +id, name: p[0], pos: POS[p[1]] || '', nba: p[2] }; };
+      const player = id => { const p = S.p[id] || (m.years.map(q => m.seasons[q].S.p[id]).find(Boolean)) || [`Spieler ${id}`, 0, '']; return { id: +id, name: p[0], pos: POS[p[1]] || '', nba: p[2] }; };
       out[y] = { W, own, D: L.seasons[y].d, player, base, sd,
         // Beitrag eines Spielers für ein Team ab einer Woche (Hauptrunde)
         from: (tid, id, w0) => sum(((own[tid] || {})[id] || { weeks: [] }).weeks.filter(p => p.w >= w0).map(p => p.v)),
@@ -127,7 +129,7 @@ MFHFB.nbaArchive = (function () {
   function trades(Y) {
     if (Y.tr) return Y.tr;
     const out = [];
-    Y.S.tx.filter(x => x[1] === 'TRADE_ACCEPT').forEach(x => {
+    Y.tx.filter(x => x[1] === 'TRADE_ACCEPT').forEach(x => {
       const it = x[4].filter(i => i[1] === 'TRADE' && Y.T[i[2]] && Y.T[i[3]]); if (!it.length) return;
       const ids = [...new Set(it.flatMap(i => [i[2], i[3]]))]; if (ids.length !== 2) return;
       const k = ids.slice().sort((a, b) => a - b).join('-'), old = out.find(o => o.k === k && Math.abs(o.at - x[0]) < 36e5);
@@ -147,7 +149,7 @@ MFHFB.nbaArchive = (function () {
   }
   // Zugänge vom Waiver: erste Aufnahme je Spieler und Team
   function adds(Y, tid) {
-    if (!Y.ad) { Y.ad = {}; Y.S.tx.filter(x => x[1] !== 'TRADE_ACCEPT').forEach(x => x[4].forEach(i => { if (i[1] === 'ADD' && Y.T[i[3]]) (Y.ad[i[3]] = Y.ad[i[3]] || []).push({ id: i[0], w: x[3] || 1 }); })); }
+    if (!Y.ad) { Y.ad = {}; Y.tx.filter(x => x[1] !== 'TRADE_ACCEPT').forEach(x => x[4].forEach(i => { if (i[1] === 'ADD' && Y.T[i[3]]) (Y.ad[i[3]] = Y.ad[i[3]] || []).push({ id: i[0], w: x[3] || 1 }); })); }
     return Y.ad[tid] || [];
   }
   function pickups(Y, V, tid) {
@@ -333,7 +335,7 @@ MFHFB.nbaArchive = (function () {
     const pair = {}; TR.forEach(x => { const k = x.s.map(s => s.me.f.id).sort((a, b) => a - b).join('|'); pair[k] = (pair[k] || 0) + 1; });
     const often = {}; TR.forEach(x => x.t.ids.forEach(i => x.t.got[i].forEach(id => { const o = often[id] || (often[id] = { n: 0, y: x.y }); o.n++; o.y = x.y; })));
     const ups = ys.flatMap(y => m.seasons[y].teams.flatMap(t => pickups(m.seasons[y], V[y], t.tid).slice(0, 5).map(p => ({ ...p, y, t })))).sort((a, b) => b.v - a.v).slice(0, 12);
-    return `<div class="ah-toolbar">${P.bar}</div>${note(`Gezählt wird, was die Spieler nach dem Wechsel in derselben Hauptrunde brachten, in Extra-Kategorien. <b>Picks kennt ESPN nicht:</b> Trades mit einer leeren Seite zählen mit, bekommen aber keine Bilanz. Bei Trades für die Zukunft sagt die Zahl wenig aus.${ys.includes(2022) ? ' Für 2021/22 hat ESPN keine Trades und Adds gespeichert.' : ''}`)}
+    return `<div class="ah-toolbar">${P.bar}</div>${note(`Gezählt wird, was die Spieler nach dem Wechsel in derselben Hauptrunde brachten, in Extra-Kategorien. <b>Picks kennt ESPN nicht:</b> Trades mit einer leeren Seite zählen mit, bekommen aber keine Bilanz. Bei Trades für die Zukunft sagt die Zahl wenig aus.${ys.includes(2022) ? ' Für 2021/22 hat ESPN keine Trades gespeichert, die Adds stammen aus dem Vergleich der Kader.' : ''}`)}
       ${table('', [['Team', 'Heutiger Teamname', ''], ['Trades', 'Anzahl Trades mit anderen Teams'], ['Gewonnen', 'Trades Spieler gegen Spieler mit mehr Ertrag als die Gegenseite'], ['Trade-Netto', 'Extra-Kategorien bekommen minus abgegeben, nur Spieler gegen Spieler'], ['Adds', 'Spieler vom Waiver oder als Free Agent geholt'], ['Ertrag Adds', 'Extra-Kategorien aller Zugänge mit positivem Beitrag'], ['Bester Zugang', 'Wertvollster Spieler vom Waiver', '']], rows.map(r => `<tr><td>${cell(r.f)}</td>${td(r.n)}${td(`${r.won} von ${r.both}`, r.won / Math.max(1, r.both))}${td(sgn(r.net), r.net, r.net >= 0 ? 'up' : 'down')}${td(r.ad)}${td(fmt(r.pv), r.pv)}<td>${r.best ? `${e(V[r.best.y].player(r.best.id).name)} <small class="muted">${lab(r.best.y)}, ${sgn(r.best.v)}</small>` : '–'}</td></tr>`))}
       ${clear.length ? `<h2 class="group-title">🦊 Einseitigste Trades</h2>${table('', [['Wann', 'Saison und Woche', ''], ['Gewinner', 'Team mit mehr Ertrag', ''], ['bekam', 'Spieler', ''], ['Verlierer', 'Team mit weniger Ertrag', ''], ['bekam', 'Spieler', ''], ['Netto', 'Extra-Kategorien Unterschied']], clear.map(x => `<tr><td>${lab(x.y)} ${x.win.w0 > 1 ? 'W' + x.t.w : 'vor Saison'}</td><td>${inY(x.win.me)}</td><td>${pn(x.y, x.win.got)}</td><td>${inY(x.win.other)}</td><td>${pn(x.y, x.win.gave)}</td>${td(sgn(x.win.net), x.win.net, 'strong')}</tr>`))}` : ''}
       <div class="ah-recs"><div class="card ah-rec"><h3 title="Zugänge mit dem meisten Ertrag danach">🛒 Beste Waiver-Griffe</h3><table class="table compact"><tbody>${ups.map((p, i) => `<tr><td class="num muted">${i + 1}</td><td>${e(V[p.y].player(p.id).name)} <small class="muted">${lab(p.y)} W${p.w}</small></td><td>${inY(p.t)}</td><td class="num strong">${sgn(p.v)}</td></tr>`).join('')}</tbody></table></div>
