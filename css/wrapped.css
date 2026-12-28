@@ -136,3 +136,8 @@
 .wr-card.fs-on { width: 100% !important; max-width: 520px !important; margin: 0 auto !important; }
 .wr-card.mf-shot { border-radius: 0; }
 .wr-card .mf-shot-foot { color: #d5dff1 !important; }
+
+/* 9-Cat-Ligen (tools/nba-wrapped.js, nba-archive.js): Teams ohne Emoji, dafür Kürzel in Teamfarbe */
+.wr-av.wr-ini { border: 2px solid; font-size: 14px; font-weight: 800; color: #f3f6fc; } .wr-av.wr-ini.s { font-size: 12.5px; } .wr-av.wr-ini.l { font-size: 18px; }
+.wr-yr.wr-yr2 { font-size: 18px; width: 56px; }
+.hx-av { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 10px; font-weight: 800; line-height: 1; color: #101a2c; vertical-align: middle; }

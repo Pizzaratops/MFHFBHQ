@@ -76,6 +76,8 @@ MFHFB.nbaArchive = (function () {
     Object.values(fr).forEach(f => {
       const last = f.names[Math.max(...Object.keys(f.names).map(Number))];
       f.label = (f.t && f.t.name) || last; f.color = (f.t && f.t.color) || '#7f8ea8'; f.owner = (f.t && f.t.owner) || ''; f.active = !!f.t && !f.t.inactive;
+      // Seit wann führt der heutige Besitzer das Team? (gleiches ESPN-Konto)
+      const ts = f.ts.slice().sort((a, b) => b.y - a.y); let i = 0; while (i + 1 < ts.length && ts[i + 1].s.o === ts[0].s.o) i++; f.since = ts[i].y; f.changed = i + 1 < ts.length;
     });
     const list = Object.values(fr).sort((a, b) => a.label.localeCompare(b.label, 'de'));
     const M = { A, years, seasons, fr, list, done: years.filter(y => !seasons[y].live), liveY: years.find(y => seasons[y].live) || null, all: years.flatMap(y => seasons[y].teams) };
@@ -208,9 +210,9 @@ MFHFB.nbaArchive = (function () {
   }
   function alltime(ctx, m) {
     const rows = m.list.map(f => careerRow(m, f)).filter(r => r.G.length).sort((a, b) => pct(b.rec) - pct(a.rec));
-    return `${note(`Alle Hauptrunden ${lab(m.years[0])} bis ${lab(m.years[m.years.length - 1])}${m.liveY ? ' (läuft)' : ''}, je Team über alle Namen hinweg. Es zählen gewonnene Kategorien, wie in unserer Tabelle. <b>Stärke</b> = Kategorien pro Woche gegen alle anderen Teams zugleich, 4,5 ist Durchschnitt. <b>Glück</b> = echte minus erwartete Kategorien.${REBUILT(m)}`)}
+    return `${note(`Alle Hauptrunden ${lab(m.years[0])} bis ${lab(m.years[m.years.length - 1])}${m.liveY ? ' (läuft)' : ''}, je Team über alle Namen hinweg, auch wenn der Manager gewechselt hat (dann steht dabei, seit wann der heutige da ist). Es zählen gewonnene Kategorien, wie in unserer Tabelle. <b>Stärke</b> = Kategorien pro Woche gegen alle anderen Teams zugleich, 4,5 ist Durchschnitt. <b>Glück</b> = echte minus erwartete Kategorien.${REBUILT(m)}`)}
       ${table('ah-table', [['#', 'Rang nach Quote'], ['Team', 'Heutiger Teamname und Manager', ''], ['S', 'Saisons'], ['Kategorien', 'Gewonnen, verloren, unentschieden (Hauptrunde)'], ['Quote', 'Anteil gewonnener Kategorien, Unentschieden zählen halb'], ['Matchups', 'Wochenduelle, Hauptrunde'], ['Stärke', 'Ø Kategorien pro Woche, wenn man gegen jedes andere Team gespielt hätte'], ['Glück', 'Echte Kategorien minus erwartete'], ['PO', 'Playoff-Teilnahmen'], ['PO-Duelle', 'Siege und Niederlagen in Playoff-Duellen, ohne Platzierungsspiele'], ['Finals', 'Finalteilnahmen'], ['🏆', 'Meisterschaften'], ['🥄', 'Letzter Platz der Hauptrunde']],
-        rows.map((r, i) => `<tr>${td(i + 1)}<td>${cell(r.f, e(r.f.owner))}</td>${td(r.f.ts.length)}${td(rec(r.rec), r.rec.w)}${td(p1(pct(r.rec)), pct(r.rec), 'strong')}${td(rec(r.mu), pct(r.mu))}${td(fmt(r.x, 2), r.x)}${td(sgn(r.luck), r.luck, r.luck >= 0 ? 'up' : 'down')}${td(r.apps)}${td(rec(r.po), r.po.w)}${td(r.finals)}<td class="num" data-sort-value="${r.titles.length}" title="${r.titles.map(lab).join(', ')}">${'🏆'.repeat(r.titles.length)}</td><td class="num" data-sort-value="${r.spoons.length}" title="${r.spoons.map(lab).join(', ')}">${r.spoons.length || ''}</td></tr>`))}`;
+        rows.map((r, i) => `<tr>${td(i + 1)}<td>${cell(r.f, `${e(r.f.owner)}${r.f.changed ? `, seit ${lab(r.f.since)}` : ''}`)}</td>${td(r.f.ts.length)}${td(rec(r.rec), r.rec.w)}${td(p1(pct(r.rec)), pct(r.rec), 'strong')}${td(rec(r.mu), pct(r.mu))}${td(fmt(r.x, 2), r.x)}${td(sgn(r.luck), r.luck, r.luck >= 0 ? 'up' : 'down')}${td(r.apps)}${td(rec(r.po), r.po.w)}${td(r.finals)}<td class="num" data-sort-value="${r.titles.length}" title="${r.titles.map(lab).join(', ')}">${'🏆'.repeat(r.titles.length)}</td><td class="num" data-sort-value="${r.spoons.length}" title="${r.spoons.map(lab).join(', ')}">${r.spoons.length || ''}</td></tr>`))}`;
   }
 
   // ---------- Rekorde ----------
