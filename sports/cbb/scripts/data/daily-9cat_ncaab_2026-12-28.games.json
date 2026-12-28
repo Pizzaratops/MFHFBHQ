@@ -3,6 +3,24 @@
   "date": "2026-12-28",
   "games": [
     {
+      "id": "401917590",
+      "line": "Evergreen State Geoducks @ Portland Pilots (12:15 - 2nd)",
+      "completed": false,
+      "statusText": "12:15 - 2nd",
+      "away": {
+        "abbr": "ESC",
+        "name": "Evergreen State Geoducks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Portl",
+        "name": "Portland Pilots",
+        "score": null,
+        "players": []
+      }
+    },
+    {
       "id": "401923267",
       "line": "St. Thomas (FL) Bobcats 61 @ Florida Atlantic Owls 109 (Final)",
       "completed": true,
@@ -471,7 +489,7 @@
           },
           {
             "name": "Ari Fulton",
-            "min": 17,
+            "min": 18,
             "pts": 6,
             "reb": 8,
             "ast": 1,
@@ -767,24 +785,6 @@
             }
           }
         ]
-      }
-    },
-    {
-      "id": "401917590",
-      "line": "Evergreen State Geoducks @ Portland Pilots (12/28 - 5:00 PM EST)",
-      "completed": false,
-      "statusText": "12/28 - 5:00 PM EST",
-      "away": {
-        "abbr": "ESC",
-        "name": "Evergreen State Geoducks",
-        "score": null,
-        "players": []
-      },
-      "home": {
-        "abbr": "Portl",
-        "name": "Portland Pilots",
-        "score": null,
-        "players": []
       }
     },
     {

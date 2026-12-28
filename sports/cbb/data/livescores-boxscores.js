@@ -3277,6 +3277,24 @@ const LIVESCORES_BOXSCORES = {
     "2026-12-28": {
     games: [
       {
+      id: "401917590",
+      line: "Evergreen State Geoducks @ Portland Pilots (12:15 - 2nd)",
+      completed: false,
+      statusText: "12:15 - 2nd",
+      away: {
+        abbr: "ESC", name: "Evergreen State Geoducks", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Portl", name: "Portland Pilots", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
       id: "401923267",
       line: "St. Thomas (FL) Bobcats 61 @ Florida Atlantic Owls 109 (Final)",
       completed: true,
@@ -3323,7 +3341,7 @@ const LIVESCORES_BOXSCORES = {
           { name: "Zach Philipkoski", min: 20, pts: 8, reb: 0, ast: 4, stl: 3, blk: 0, to: 2, tpm: 2, fgm: 3, fga: 7, ftm: 0, fta: 0, composite: 0.3, zScores: { pts: 0.142, reb: -1.233, ast: 1.127, stl: 1.8, blk: -0.354, tpm: 1.095, fgImpact: -0.937, ftImpact: 0, to: -1.336 } },
           { name: "Ilia Ermakov", min: 16, pts: 7, reb: 2, ast: 1, stl: 1, blk: 0, to: 2, tpm: 1, fgm: 3, fga: 3, ftm: 0, fta: 0, composite: -1.2, zScores: { pts: -0.06, reb: -0.517, ast: -0.475, stl: 0.064, blk: -0.354, tpm: 0.296, fgImpact: 1.182, ftImpact: 0, to: -1.336 } },
           { name: "Taj Au-Duke", min: 20, pts: 6, reb: 4, ast: 6, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 2, fga: 6, ftm: 2, fta: 4, composite: -1.03, zScores: { pts: -0.261, reb: 0.199, ast: 2.196, stl: 0.064, blk: -0.354, tpm: -0.503, fgImpact: -1.332, ftImpact: -0.908, to: -0.134 } },
-          { name: "Ari Fulton", min: 17, pts: 6, reb: 8, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 3, fga: 6, ftm: 0, fta: 0, composite: -0.1, zScores: { pts: -0.261, reb: 1.631, ast: -0.475, stl: -0.804, blk: -0.354, tpm: -0.503, fgImpact: -0.408, ftImpact: 0, to: 1.069 } },
+          { name: "Ari Fulton", min: 18, pts: 6, reb: 8, ast: 1, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 3, fga: 6, ftm: 0, fta: 0, composite: -0.1, zScores: { pts: -0.261, reb: 1.631, ast: -0.475, stl: -0.804, blk: -0.354, tpm: -0.503, fgImpact: -0.408, ftImpact: 0, to: 1.069 } },
           { name: "Cameron Blankenberg", min: 12, pts: 4, reb: 4, ast: 2, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 2, fga: 3, ftm: 0, fta: 0, composite: -0.74, zScores: { pts: -0.663, reb: 0.199, ast: 0.059, stl: -0.804, blk: -0.354, tpm: -0.503, fgImpact: 0.258, ftImpact: 0, to: 1.069 } },
           { name: "Joe Grahovac", min: 11, pts: 4, reb: 3, ast: 2, stl: 1, blk: 0, to: 0, tpm: 0, fgm: 1, fga: 3, ftm: 2, fta: 2, composite: 0.12, zScores: { pts: -0.663, reb: -0.159, ast: 0.059, stl: 0.064, blk: -0.354, tpm: -0.503, fgImpact: -0.666, ftImpact: 1.271, to: 1.069 } },
           { name: "John Ikpotokin", min: 10, pts: 4, reb: 1, ast: 1, stl: 0, blk: 0, to: 1, tpm: 0, fgm: 2, fga: 2, ftm: 0, fta: 0, composite: -3.02, zScores: { pts: -0.663, reb: -0.875, ast: -0.475, stl: -0.804, blk: -0.354, tpm: -0.503, fgImpact: 0.788, ftImpact: 0, to: -0.134 } },
@@ -3334,24 +3352,6 @@ const LIVESCORES_BOXSCORES = {
           { name: "Ryan Heath", min: 17, pts: 4, reb: 1, ast: 3, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 2, fga: 5, ftm: 0, fta: 0, composite: -2.67, zScores: { pts: -0.663, reb: -0.875, ast: 0.593, stl: 0.064, blk: -0.354, tpm: -0.503, fgImpact: -0.802, ftImpact: 0, to: -0.134 } },
           { name: "Akbar Waheed III", min: 14, pts: 2, reb: 0, ast: 1, stl: 1, blk: 1, to: 0, tpm: 0, fgm: 1, fga: 4, ftm: 0, fta: 1, composite: -1.6, zScores: { pts: -1.065, reb: -1.233, ast: -0.475, stl: 0.064, blk: 2.828, tpm: -0.503, fgImpact: -1.196, ftImpact: -1.09, to: 1.069 } },
           { name: "Jack DeRose", min: 4, pts: 3, reb: 1, ast: 0, stl: 0, blk: 0, to: 0, tpm: 1, fgm: 1, fga: 2, ftm: 0, fta: 0, composite: -2.68, zScores: { pts: -0.864, reb: -0.875, ast: -1.009, stl: -0.804, blk: -0.354, tpm: 0.296, fgImpact: -0.136, ftImpact: 0, to: 1.069 } }
-        ]
-      }
-    },
-      {
-      id: "401917590",
-      line: "Evergreen State Geoducks @ Portland Pilots (12/28 - 5:00 PM EST)",
-      completed: false,
-      statusText: "12/28 - 5:00 PM EST",
-      away: {
-        abbr: "ESC", name: "Evergreen State Geoducks", score: null,
-        players: [
-
-        ]
-      },
-      home: {
-        abbr: "Portl", name: "Portland Pilots", score: null,
-        players: [
-
         ]
       }
     },
