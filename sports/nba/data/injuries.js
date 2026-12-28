@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-28T21:26:58.124Z",
+  "updated": "2026-12-28T21:40:26.025Z",
   "players": {
     "Aaron Nesmith": ["IND","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -29,7 +29,7 @@ const NBA_INJURIES = {
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-12-28"],
-    "Dereck Lively II": ["DAL","Out","GTD","2026-12-29","Foot",0,"2026-12-28"],
+    "Dereck Lively II": ["DAL","Out","OUT","2027-01-01","Foot",0,"2026-12-28"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
     "Donovan Clingan": ["POR","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Draymond Green": ["GS","Out","OUT","2026-12-30","Rest",0,"2026-12-28"],
@@ -58,7 +58,7 @@ const NBA_INJURIES = {
     "John Collins": ["DET","Day-To-Day","GTD","2026-12-30","Ankle",0,"2026-12-28"],
     "Johnny Furphy": ["IND","Day-To-Day","GTD","2026-12-29","Knee",0,"2026-12-28"],
     "Jonathan Isaac": ["ORL","Out","GTD","2026-12-29","Knee",0,"2026-12-28"],
-    "Jonathan Kuminga": ["MIN","Out","OUT","2026-12-31","Shoulder",0,"2026-12-28"],
+    "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
     "Jordan McLaughlin": ["SA","Day-To-Day","GTD","2026-12-29","Illness",0,"2026-12-28"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","GTD","2026-12-30","Ankle",0,"2026-12-26"],
