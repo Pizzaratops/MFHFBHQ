@@ -106,6 +106,8 @@
     'tony bradley': [0, 'gewaivt'], 'mason plumlee': [0, 'gewaivt'], 'reece beekman': [0, 'gewaivt'],
     // 20.12.2026: Kevin McCullar Jr. (TOR, Two-Way) am 19.12. gewaivt
     'kevin mccullar': [0, 'gewaivt'],
+    // 28.12.2026: Drew Peterson (CHI) am 24.12., Kobe Bufkin (UTA, Two-Way) am 26.12. gewaivt
+    'drew peterson': [0, 'gewaivt'], 'kobe bufkin': [0, 'gewaivt'],
     'ben simmons': [0, 'Out Saison'], 'kristaps porzingis': [0, 'Karriereende'],
   };
   // Gehaltsformel von basketball.de, gelöst am 1. Update (15.11.2026): Fit über 364 Spieler
