@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-27T23:43:20.247Z",
+  "updated": "2026-12-28T00:03:31.491Z",
   "players": {
     "Aaron Nesmith": ["IND","Out","OUT","2026-12-29","Ankle",0,"2026-12-27"],
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-10","Achilles",0,"2026-12-19"],
@@ -56,7 +56,7 @@ const NBA_INJURIES = {
     "Joan Beringer": ["MIN","Out","OUT","2026-12-28","Knee",0,"2026-12-27"],
     "Joel Embiid": ["PHI","Out","GTD","2026-12-27","Ankle",0,"2026-12-27"],
     "John Collins": ["DET","Out","OUT","2026-12-30","Ankle",0,"2026-12-27"],
-    "Johnny Furphy": ["IND","Day-To-Day","GTD","2026-12-27","Knee",0,"2026-12-27"],
+    "Johnny Furphy": ["IND","Out","OUT","2026-12-29","Knee",0,"2026-12-27"],
     "Jonathan Isaac": ["ORL","Out","OUT","2026-12-29","Knee",0,"2026-12-15"],
     "Jonathan Kuminga": ["MIN","Day-To-Day","GTD","2026-12-27","Foot",0,"2026-12-27"],
     "Jordan McLaughlin": ["SA","Out","OUT","2026-12-29","Illness",0,"2026-12-27"],

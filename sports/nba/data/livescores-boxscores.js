@@ -3970,9 +3970,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910196",
-      line: "Washington Wizards @ Cleveland Cavaliers (9:37 - 2nd)",
+      line: "Washington Wizards @ Cleveland Cavaliers (2:41 - 2nd)",
       completed: false,
-      statusText: "9:37 - 2nd",
+      statusText: "2:41 - 2nd",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -3988,9 +3988,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910197",
-      line: "Charlotte Hornets @ Miami Heat (9:55 - 2nd)",
+      line: "Charlotte Hornets @ Miami Heat (2:32 - 2nd)",
       completed: false,
-      statusText: "9:55 - 2nd",
+      statusText: "2:32 - 2nd",
       away: {
         abbr: "CHA", name: "Charlotte Hornets", score: null,
         players: [
@@ -4006,9 +4006,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910198",
-      line: "Brooklyn Nets @ New York Knicks (10:40 - 2nd)",
+      line: "Brooklyn Nets @ New York Knicks (5:00 - 2nd)",
       completed: false,
-      statusText: "10:40 - 2nd",
+      statusText: "5:00 - 2nd",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
@@ -4024,9 +4024,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910199",
-      line: "Milwaukee Bucks @ Orlando Magic (9:55 - 2nd)",
+      line: "Milwaukee Bucks @ Orlando Magic (3:19 - 2nd)",
       completed: false,
-      statusText: "9:55 - 2nd",
+      statusText: "3:19 - 2nd",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [
@@ -4042,9 +4042,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910200",
-      line: "Utah Jazz @ Sacramento Kings (9:43 - 2nd)",
+      line: "Utah Jazz @ Sacramento Kings (1:28 - 2nd)",
       completed: false,
-      statusText: "9:43 - 2nd",
+      statusText: "1:28 - 2nd",
       away: {
         abbr: "UTAH", name: "Utah Jazz", score: null,
         players: [
