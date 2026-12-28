@@ -73,10 +73,11 @@ MFHFB.nbaWrapped = (function () {
   ];
   function awards(Y) {
     const c = [];
-    AW.forEach((a, i) => { const v = Y.teams.map(a[2]), m = avg(v), s = sd(v) || 1; Y.teams.forEach((t, k) => { if (a[5](t)) c.push({ t, i, z: (v[k] - m) / s }); }); });
+    AW.forEach((a, i) => { const v = Y.teams.map(a[2]), m = avg(v), s = sd(v) || 1; Y.teams.forEach((t, k) => { if (!t.empty && a[5](t)) c.push({ t, i, z: (v[k] - m) / s }); }); });
     c.sort((a, b) => b.z - a.z);
     const out = {}, used = new Set();
     c.forEach(x => { if (out[x.t.tid] || used.has(x.i)) return; used.add(x.i); const a = AW[x.i]; out[x.t.tid] = { icon: a[0], name: a[1], short: a[3](x.t), text: a[4](x.t) }; });
+    Y.teams.filter(t => t.empty).forEach(t => { out[t.tid] = { icon: '👻', name: 'Geisterteam', short: 'Nie ein Spieler im Kader', text: 'Stand in der Tabelle, hatte aber die ganze Saison keinen Spieler.' }; });
     Y.teams.forEach(t => { if (!out[t.tid]) out[t.tid] = { icon: '🏀', name: 'Teamplayer', short: `Bilanz ${rec(t.rec)}`, text: 'Hat die Liga am Laufen gehalten.' }; });
     return out;
   }
@@ -89,10 +90,10 @@ MFHFB.nbaWrapped = (function () {
       <div class="wr-who">${ava(t.f)}<div><b>${e(t.name)}</b><small>Kategorien der Hauptrunde, ${rec(t.mu)} in Matchups${fin}</small></div></div>
       ${five(t.players)}
       <div class="wr-type"><span class="wr-emo" aria-hidden="true">${aw.icon}</span><small>Saison-Typ</small><b>${aw.name}</b><p>${e(aw.text)}</p></div>
-      ${tiles([[t.rec.w, 'Kategorien'], [`${t.best.cw}:${t.best.cl}`, `Stärkste Woche · W${t.best.w}`], [t.winRun, 'Siege in Folge']])}
-      <div class="wr-sub">Rang von ${n}</div>
-      ${ranks([['Stärke', rankOf(Y.teams, x => x.x, t), 'Kategorien im Schnitt gegen alle anderen Teams'], ['Glück', rankOf(Y.teams, x => x.luck, t), 'Echte minus erwartete Kategorien'], ['Konstanz', rankOf(Y.teams, x => -x.sd, t), 'Kleinste Schwankung der Wochenstärke'], ['Gewertete Spiele', rankOf(Y.teams, x => x.gp, t), 'Spiele in der aktiven Aufstellung'], ...(Y.rebuilt ? [] : [['Kaderbewegungen', rankOf(Y.teams, x => x.moves, t), 'Waiver und Trades']])], n)}`,
-    `Nach Stats verdient: ${de(t.rec.w + t.rec.t / 2 - t.luck)} Kategorien. Geholt: ${de(t.rec.w + t.rec.t / 2)}.${Y.rebuilt ? ' ESPN hat diese Saison nie gewertet, alles ist aus den Spielerstats nachgerechnet.' : ''}`);
+      ${t.empty ? '' : tiles([[t.rec.w, 'Kategorien'], [`${t.best.cw}:${t.best.cl}`, `Stärkste Woche · W${t.best.w}`], [t.winRun, 'Siege in Folge']])}
+      ${t.empty ? '' : `<div class="wr-sub">Rang von ${n}</div>`}
+      ${t.empty ? '' : ranks([['Stärke', rankOf(Y.teams, x => x.x, t), 'Kategorien im Schnitt gegen alle anderen Teams'], ['Glück', rankOf(Y.teams, x => x.luck, t), 'Echte minus erwartete Kategorien'], ['Konstanz', rankOf(Y.teams, x => -x.sd, t), 'Kleinste Schwankung der Wochenstärke'], ['Gewertete Spiele', rankOf(Y.teams, x => x.gp, t), 'Spiele in der aktiven Aufstellung'], ...(Y.rebuilt ? [] : [['Kaderbewegungen', rankOf(Y.teams, x => x.moves, t), 'Waiver und Trades']])], n)}`,
+    t.empty ? 'Die gewonnenen Kategorien sind Ballverluste: Wer nicht spielt, verliert keinen Ball.' : `Nach Stats verdient: ${de(t.rec.w + t.rec.t / 2 - t.luck)} Kategorien. Geholt: ${de(t.rec.w + t.rec.t / 2)}.${Y.rebuilt ? ' ESPN hat diese Saison nie gewertet, alles ist aus den Spielerstats nachgerechnet.' : ''}`);
   }
   function cCourse(W, t) {
     const { Y } = W, G = t.games, tops = t.reg.filter(g => g.rank === 1).length, lows = t.reg.filter(g => g.rank === g.n).length;
@@ -292,7 +293,7 @@ MFHFB.nbaWrapped = (function () {
     const seg = [...m.years.map(x => [keyOfYear(x), lab(x), x === y]), ['alle', '🌍 Alle Saisons', R.all]].map(([k, l, on]) => `<button type="button" class="seg-btn${on ? ' active' : ''}" data-wry="${k}" aria-pressed="${on}">${l}</button>`).join('');
     let cards;
     if (R.all) cards = allCards(m, V, f);
-    else { const W = season(m, V, y), t = W.Y.teams.find(x => x.f === f); cards = [cHero(W, t), cCourse(W, t), cTops(W, t), t.mvp ? cMvps(W, t) : '', cClose(W, t), cScores(W, t), cVersus(m, f, y), cCats(W, t), cMoves(W, t), cDraft(W, t), y === m.years[m.years.length - 1] ? cOutlook(c, W, t) : '', cYearbook(W, t), cLeague(W, t), cFacts(W, V, t)]; }
+    else { const W = season(m, V, y), t = W.Y.teams.find(x => x.f === f); cards = t.empty ? [cHero(W, t), cYearbook(W, t), cLeague(W, t)] : [cHero(W, t), cCourse(W, t), cTops(W, t), t.mvp ? cMvps(W, t) : '', cClose(W, t), cScores(W, t), cVersus(m, f, y), cCats(W, t), cMoves(W, t), cDraft(W, t), y === m.years[m.years.length - 1] ? cOutlook(c, W, t) : '', cYearbook(W, t), cLeague(W, t), cFacts(W, V, t)]; }
     const nameOf = x => (R.all ? x.label : m.seasons[y].teams.find(t => t.f === x).name);
     return `<div class="wr"><div class="wr-ctl"><div class="seg wr-years" role="group" aria-label="Saison">${seg}</div>
       <div class="pick-row" role="group" aria-label="Team">${R.fs.map(x => `<button type="button" class="pick${x === f ? ' on sel-1' : ''}" data-wrt="${x.id}" aria-pressed="${x === f}"><span style="display:inline">${e(nameOf(x))}</span></button>`).join('')}</div></div>

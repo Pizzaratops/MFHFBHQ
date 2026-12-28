@@ -141,3 +141,5 @@
 .wr-av.wr-ini { border: 2px solid; font-size: 14px; font-weight: 800; color: #f3f6fc; } .wr-av.wr-ini.s { font-size: 12.5px; } .wr-av.wr-ini.l { font-size: 18px; }
 .wr-yr.wr-yr2 { font-size: 18px; width: 56px; }
 .hx-av { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 10px; font-weight: 800; line-height: 1; color: #101a2c; vertical-align: middle; }
+.hx-line { min-width: 190px; }
+.ah-toolbar .seg { flex-wrap: wrap; }

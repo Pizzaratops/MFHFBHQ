@@ -64,6 +64,7 @@ MFHFB.nbaArchive = (function () {
         l.forEach(g => { g.rank = 1 + l.filter(x => x.x > g.x + 1e-9).length; g.n = l.length; });
       });
       teams.forEach(t => {
+        t.empty = t.games.every(g => !g.sums[0]); // stand in der Tabelle, hatte aber nie einen Spieler (2021/22)
         t.rec = { w: sum(t.reg.map(g => g.cw)), l: sum(t.reg.map(g => g.cl)), t: sum(t.reg.map(g => g.ct)) };
         t.mu = tally(t.reg); t.x = avg(t.reg.map(g => g.x)); t.luck = t.rec.w + t.rec.t / 2 - sum(t.reg.map(g => g.x));
         // Je Kategorie: Bilanz gegen die echten Gegner
@@ -172,11 +173,11 @@ MFHFB.nbaArchive = (function () {
   const dot = f => `<span class="hx-av" style="background:${e(f.color)}">${e(N().initials(f.label))}</span>`;
   const cell = (f, sub) => `<span class="team-cell">${dot(f)}<span class="team-name">${e(f.label)}${sub ? `<small class="muted ah-sub">${sub}</small>` : ''}</span></span>`;
   const inY = t => `${dot(t.f)} ${e(t.name)}`;
-  const table = (cls, heads, rows) => `<div class="table-wrap"><table class="table compact ${cls}"><thead><tr>${heads.map(([h, tip, c]) => `<th${c === '' ? '' : ' class="num"'} title="${e(tip)}">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  const table = (cls, heads, rows) => `<div class="table-wrap"><table class="table compact ${cls}"><thead><tr>${heads.map(([h, tip, c]) => `<th${c === '' ? '' : ` class="${c || 'num'}"`} title="${e(tip)}">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   const td = (v, sort, cls = '') => `<td class="num ${cls}"${sort != null ? ` data-sort-value="${sort}"` : ''}>${v}</td>`;
   const seg = (name, cur, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" class="seg-btn${String(v) === String(cur) ? ' active' : ''}" data-hx="${name}:${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join('')}</div>`;
   const note = t => `<div class="page-sub explain" style="margin:6px 0 10px">${t}</div>`;
-  const REBUILT = m => (m.years.some(y => m.seasons[y].rebuilt) ? ` 2021/22 hat ESPN die Kategorien nie gewertet, die Ergebnisse sind aus den Spielerstats nachgerechnet.` : '');
+  const REBUILT = m => (m.years.some(y => m.seasons[y].rebuilt) ? ` 2021/22 hat ESPN die Kategorien nie gewertet, die Ergebnisse sind aus den Spielerstats nachgerechnet. Teams, die nie einen Spieler hatten (Dreschvitz Beerdrinkers 2021/22), bleiben bei Rekorden außen vor.` : '');
   const wk = g => `${lab(g.y)} W${g.w}${g.kind === 'po' ? ' (Playoffs)' : ''}`;
   const seasonPick = (m, st, key, withAll = true) => { const v = st[key] != null && (st[key] === 'alle' ? withAll : m.seasons[st[key]]) ? st[key] : withAll ? 'alle' : m.years[m.years.length - 1]; return { v, bar: seg(key, v, [...(withAll ? [['alle', 'Alle']] : []), ...m.years.map(y => [y, lab(y)])]) }; };
 
@@ -220,7 +221,7 @@ MFHFB.nbaArchive = (function () {
   // ---------- Rekorde ----------
   function streaks(m, typ) {
     const out = [];
-    m.list.forEach(f => { let c = []; const G = f.ts.slice().sort((a, b) => a.y - b.y).flatMap(t => t.reg); G.forEach((g, i) => { if (g.res === typ) c.push(g); if (g.res !== typ || i === G.length - 1) { if (c.length > 2) out.push({ f, n: c.length, a: c[0], b: c[c.length - 1], open: g.res === typ && !!m.liveY }); c = []; } }); });
+    m.list.forEach(f => { let c = []; const G = f.ts.filter(t => !t.empty).sort((a, b) => a.y - b.y).flatMap(t => t.reg); G.forEach((g, i) => { if (g.res === typ) c.push(g); if (g.res !== typ || i === G.length - 1) { if (c.length > 2) out.push({ f, n: c.length, a: c[0], b: c[c.length - 1], open: g.res === typ && !!m.liveY }); c = []; } }); });
     return out.sort((a, b) => b.n - a.n);
   }
   const lineTxt = r => [`${r[0]} PTS`, `${r[1]} REB`, `${r[2]} AST`, ...(r[3] > 2 ? [`${r[3]} STL`] : []), ...(r[4] > 2 ? [`${r[4]} BLK`] : []), ...(r[6] > 4 ? [`${r[6]} 3PM`] : [])].join(' · ');
@@ -229,7 +230,7 @@ MFHFB.nbaArchive = (function () {
     return m.years.flatMap(y => Object.entries(V[y].D).flatMap(([w, o]) => Object.entries(o).filter(([t, x]) => x[idx] && m.seasons[y].T[t]).map(([t, x]) => { const r = x[idx].slice(2), sd = V[y].sd; return { y, w: +w, t: m.seasons[y].T[t], p: V[y].player(x[idx][1]), r, v: K * ((r[0] / sd[0]) + r[1] / sd[1] + r[2] / sd[2] + r[3] / sd[3] + r[4] / sd[4] + r[6] / sd[5] + (r[7] - 0.47 * r[8]) / sd[6] + (r[9] - 0.78 * r[10]) / sd[7] - r[5] / sd[8]) - V[y].base }; }))).sort((a, b) => b.v - a.v);
   }
   function records(ctx, m, st, V) {
-    const G = m.all.flatMap(t => t.games), R = m.all.flatMap(t => t.reg), top = (l, n = 10) => l.slice(0, n);
+    const all = m.all.filter(t => !t.empty), G = all.flatMap(t => t.games), R = all.flatMap(t => t.reg), top = (l, n = 10) => l.slice(0, n);
     const tbl = (title, tip, l, f) => `<div class="card ah-rec"><h3 title="${e(tip)}">${title}</h3><table class="table compact"><tbody>${l.map((x, i) => `<tr><td class="num muted">${i + 1}</td>${f(x)}</tr>`).join('')}</tbody></table></div>`;
     const r3 = (a, b, c) => `<td>${a}</td><td class="num strong">${b}</td><td class="muted">${c}</td>`;
     const vs = g => `${inY(g.me)} <small class="muted">vs ${e(g.op.name)}</small>`;
@@ -261,7 +262,7 @@ MFHFB.nbaArchive = (function () {
   const hair = g => CATS.map((c, i) => ({ c, i, d: Math.abs(g.mine[i] - g.theirs[i]), lost: !beats(g.mine, g.theirs, i) })).filter(x => x.lost && x.d > 1e-9 && (x.i > 5 && x.i < 8 ? x.d < 0.001 : x.d <= 1));
   function shame(ctx, m) {
     const rows = m.list.map(f => {
-      const G = f.ts.flatMap(t => t.reg), r = careerRow(m, f);
+      const G = f.ts.filter(t => !t.empty).flatMap(t => t.reg), r = careerRow(m, f);
       return { f, n: G.length, low: G.filter(g => g.rank === g.n).length, high: G.filter(g => g.rank === 1).length, swept: G.filter(g => g.cl === 9).length, bad: G.filter(g => g.cl >= 8).length, luck: G.filter(g => g.res === 'l' && g.rank <= 3).length, hair: sum(G.map(g => hair(g).length)), turn: G.filter(g => g.res === 'l' && g.d >= -2 && hair(g).length).length, spoons: r.spoons };
     }).filter(r => r.n).sort((a, b) => b.low / b.n - a.low / a.n);
     const c = (v, n) => td(`${v} <small class="muted">(${p1(v / n)})</small>`, v / n);
@@ -346,12 +347,12 @@ MFHFB.nbaArchive = (function () {
   // ---------- Aufstellung ----------
   function bench(ctx, m, st, V) {
     const P = seasonPick(m, st, 'bkY'), ys = P.v === 'alle' ? m.years : [+P.v];
-    const rows = m.list.map(f => { const r = { f, s: 0, b: 0, w: 0, td: 0 }; f.ts.filter(t => ys.includes(t.y)).forEach(t => Object.entries(V[t.y].D).filter(([w]) => +w <= m.seasons[t.y].reg).forEach(([, o]) => { const x = o[t.tid]; if (x) { r.s += x[0]; r.b += x[1]; r.td += x[2]; r.w++; } })); return r.w ? r : null; }).filter(Boolean).sort((a, b) => b.s / b.w - a.s / a.w);
+    const rows = m.list.map(f => { const r = { f, s: 0, b: 0, w: 0, td: 0 }; f.ts.filter(t => ys.includes(t.y) && !t.empty).forEach(t => Object.entries(V[t.y].D).filter(([w]) => +w <= m.seasons[t.y].reg).forEach(([, o]) => { const x = o[t.tid]; if (x) { r.s += x[0]; r.b += x[1]; r.td += x[2]; r.w++; } })); return r.w ? r : null; }).filter(Boolean).sort((a, b) => b.s / b.w - a.s / a.w);
     const best = dayGames({ ...m, years: ys }, V, 4).slice(0, 15);
     return `<div class="ah-toolbar">${P.bar}</div>${note('Wie viele Spiele kamen in die Wertung, und welche blieben auf der Bank? An vollen Tagen passt nicht jeder in die Aufstellung, ein paar Bankspiele hat also jeder. Verletztenplätze zählen nicht mit. Nur Hauptrunde.')}
       ${table('', [['Team', 'Heutiger Teamname', ''], ['Spiele / Woche', 'Gewertete Spiele pro Woche'], ['Bank / Woche', 'Spiele pro Woche, die auf der Bank verfielen'], ['Genutzt', 'Anteil der Spiele, die gewertet wurden'], ['🎩', 'Triple-Doubles in der Aufstellung']], rows.map(r => `<tr><td>${cell(r.f)}</td>${td(fmt(r.s / r.w), r.s / r.w, 'strong')}${td(fmt(r.b / r.w), r.b / r.w)}${td(p1(r.s / Math.max(1, r.s + r.b)), r.s / Math.max(1, r.s + r.b))}${td(r.td)}</tr>`))}
       <h2 class="group-title">🪑 Beste Spiele auf der Bank</h2>
-      ${table('', [['#', 'Rang'], ['Spieler', 'Spieler auf der Bank', ''], ['Stats', 'Statline des Spiels', ''], ['Team', 'Team, das ihn draußen ließ', ''], ['Wann', 'Saison und Woche', '']], best.map((s, i) => `<tr>${td(i + 1)}<td class="strong">${e(s.p.name)}</td><td>${lineTxt(s.r)}</td><td>${inY(s.t)}</td><td class="muted">${lab(s.y)} W${s.w}</td></tr>`))}`;
+      ${table('', [['#', 'Rang'], ['Spieler', 'Spieler auf der Bank', ''], ['Stats', 'Statline des Spiels', 'hx-line'], ['Team', 'Team, das ihn draußen ließ', ''], ['Wann', 'Saison und Woche', '']], best.map((s, i) => `<tr>${td(i + 1)}<td class="strong">${e(s.p.name)}</td><td>${lineTxt(s.r)}</td><td>${inY(s.t)}</td><td class="muted">${lab(s.y)} W${s.w}</td></tr>`))}`;
   }
 
   // ---------- Seite ----------
