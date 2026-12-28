@@ -78,7 +78,7 @@ automation/           waechter.js (prüft Läufe und Daten von Foodball, DOPE, T
 `tools/nba-archive.js` (Modell und Reiter), `tools/nba-wrapped.js` (Karten, nutzt die Bausteine aus `nfl-wrapped.js`), Schalter `historyArchive` in `js/leagues.js`. Daten: `leagues/tthq/scripts/sync-espn-archive.js`, Workflow „TTHQ Archiv-Sync“ (mittwochs, nur die aktuelle Saison).
 - **Stärke** = Kategorien im Schnitt gegen alle Teams der Woche. **Extra-Kategorien** = Wert eines Spielers über Waiver-Niveau (Stat-Unterschied ÷ Streuung der Teams × 0,28).
 - 2021/22 hat ESPN nie gewertet (überall 0-0-9): aus Spielerstats nachgerechnet, Duelle gegen Taxi Squads zählen nicht, Dreschvitz Beerdrinkers hatten nie einen Spieler.
-- Trades: ESPN-Buchungen, dazu Kadervergleich von Tag zu Tag, weil ESPN Trades vergisst. Picks kennt ESPN nicht. Trades nach dem Finale zählen zur nächsten Saison.
+- Trades: ESPN-Buchungen, dazu Kadervergleich von Tag zu Tag, weil ESPN Trades vergisst. Picks kennt ESPN nicht, sie kommen aus `trade-history.js` (Seite Trade History) und `history-trades.js` (ältere Trades, von Hand). Trades nach dem Finale zählen zur nächsten Saison.
 - Nach Änderungen: `node scripts/check-nba-wrapped.js`.
 
 ### Neues Tool hinzufügen

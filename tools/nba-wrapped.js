@@ -150,8 +150,8 @@ MFHFB.nbaWrapped = (function () {
       <div class="wr-leg"><span class="o">Hälfte der Duelle</span></div>
       ${tiles([[catFmt(6, t.per[6]), 'Wurfquote'], [de(t.per[0], 0), 'Punkte pro Woche'], [de(t.gp / t.reg.length), 'Spiele pro Woche']])}`, `So oft ging die Kategorie an dieses Team. ${pct(t.cat[w]) < 0.3 ? `${CNAME[CATS[w]]} sieht nach Absicht aus: nur ${de(pct(t.cat[w]) * 100, 0)} % gewonnen.` : `Luft nach oben: ${CNAME[CATS[w]]} (Platz ${t.crank[w]} von ${Y.n}).`}`);
   }
-  const names = (W, l) => (l.length ? e(l.map(id => W.v.player(id).name).slice(0, 3).join(', ') + (l.length > 3 ? ` und ${l.length - 3} mehr` : '')) : 'Picks');
-  const tradeRow = (W, x, tag, cls) => row(ava(x.other.f, 's'), tag, names(W, x.got), `für ${names(W, x.gave)} · ${e(x.other.name)}`, plus(x.net), x.w0 > 1 ? `ab Woche ${x.w0}` : 'vor der Saison', cls);
+  const names = (W, l, pk = []) => { const q = [...l.map(id => W.v.player(id).name), ...pk.map(p => `Pick ${p}`)]; return q.length ? e(q.slice(0, 3).join(', ') + (q.length > 3 ? ` und ${q.length - 3} mehr` : '')) : 'Picks'; };
+  const tradeRow = (W, x, tag, cls) => row(ava(x.other.f, 's'), tag, names(W, x.got, x.gotP), `für ${names(W, x.gave, x.gaveP)} · ${e(x.other.name)}`, plus(x.net), x.w0 > 1 ? `ab Woche ${x.w0}` : 'vor der Saison', cls);
   function cMoves(W, t) {
     const pk = t.pick.filter(p => p.v > 0), tr = t.trades.filter(x => x.both && (x.inn || x.out)).sort((a, b) => b.net - a.net), b = tr[0] && tr[0].net > 0 ? tr[0] : null, w = tr.length && tr[tr.length - 1].net < 0 ? tr[tr.length - 1] : null, blind = t.trades.filter(x => !x.both);
     if (!pk.length && !t.trades.length) return '';
@@ -159,8 +159,8 @@ MFHFB.nbaWrapped = (function () {
       ${tiles([[t.adds.length, 'Adds'], [t.trades.length, 'Trades'], [plus(sum(pk.map(p => p.v))), `${EK} aus Adds`]])}
       ${pk.length ? `<div class="wr-sub">Beste Pickups</div>${pk.slice(0, 3).map(p => { const q = W.v.player(p.id); return row(photo(q, 's'), '', e(q.name), `${meta(q)} · geholt in Woche ${p.w}`, plus(p.v), plural(p.gp, 'Spiel', 'Spiele')); }).join('')}` : ''}
       ${b || w ? `<div class="wr-sub">Trades</div>${b ? tradeRow(W, b, 'Bester Trade', 'up') : ''}${w ? tradeRow(W, w, 'Teuerster Trade', 'down') : ''}` : ''}
-      ${blind.length ? `<div class="wr-sub">Mit Picks bezahlt oder bekommen</div>${blind.slice(0, 2).map(x => row(ava(x.other.f, 's'), x.got.length ? 'Geholt' : 'Abgegeben', names(W, x.got.length ? x.got : x.gave), e(x.other.name), '', '')).join('')}` : ''}`,
-    `Zahlen = ${EK} nach dem Wechsel, nur diese Hauptrunde. ESPN verrät keine Picks, deshalb bekommen nur Trades Spieler gegen Spieler eine Bilanz.`);
+      ${blind.length ? `<div class="wr-sub">Mit Picks bezahlt oder bekommen</div>${blind.slice(0, 2).map(x => row(ava(x.other.f, 's'), x.got.length ? 'Geholt' : x.gave.length ? 'Abgegeben' : 'Pick-Tausch', x.got.length || !x.gave.length ? names(W, x.got, x.gotP) : names(W, x.gave, x.gaveP), `${(x.got.length ? x.gaveP : x.gotP).length || !x.got.length && !x.gave.length ? `für ${x.got.length || !x.gave.length ? names(W, x.gave, x.gaveP) : names(W, x.got, x.gotP)} · ` : ''}${e(x.other.name)}`, '', '')).join('')}` : ''}`,
+    `Zahlen = ${EK} nach dem Wechsel, nur diese Hauptrunde. Picks zählen nicht mit, deshalb bekommen nur Trades Spieler gegen Spieler eine Bilanz.`);
   }
   function cDraft(W, t) {
     const D = W.draft; if (!D || !D.cls.some(p => p.gp)) return '';
