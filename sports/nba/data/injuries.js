@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T20:44:09.925Z",
+  "updated": "2026-12-29T21:08:48.561Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -39,7 +39,7 @@ const NBA_INJURIES = {
     "Isaiah Jackson": ["LAC","Out","GTD","2026-12-29","Illness",0,"2026-12-29"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
-    "Jalen Duren": ["DET","Out","GTD","2026-12-30","Hamstring",0,"2026-12-27"],
+    "Jalen Duren": ["DET","Out","GTD","2026-12-30","Hamstring",0,"2026-12-29"],
     "Jalen Johnson": ["ATL","Out","OUT","2027-01-07","Ankle",0,"2026-12-28"],
     "Jalen Smith": ["CHI","Out","OUT","2027-01-04","Calf",0,"2026-12-27"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
@@ -108,7 +108,7 @@ const NBA_INJURIES = {
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2027-01-05","Wrist",0,"2026-12-28"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tobi Lawal": ["DAL","Out","OUT","2027-01-01","Ankle",0,"2026-12-28"],
-    "Tolu Smith": ["DET","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-28"],
+    "Tolu Smith": ["DET","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-29"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2027-01-05","Ankle",0,"2026-12-27"],
     "Trevon Brazile": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2027-01-05","Hip",0,"2026-12-27"],
