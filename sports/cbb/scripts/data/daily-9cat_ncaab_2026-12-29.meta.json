@@ -2,12 +2,12 @@
   "league": "ncaab",
   "date": "2026-12-29",
   "games": [
-    "Stonehill Skyhawks @ Dartmouth Big Green (0:08 - 2nd)",
+    "Bethune-Cookman Wildcats @ Cincinnati Bearcats (11:46 - 1st)",
     "Texas A&M-Corpus Christi Islanders 58 @ Houston Cougars 95 (Final)",
     "Virginia Cavaliers 74 @ Clemson Tigers 65 (Final)",
     "Harvard Crimson 75 @ Bryant Bulldogs 51 (Final)",
+    "Stonehill Skyhawks 55 @ Dartmouth Big Green 47 (Final)",
     "Houston Christian Huskies 52 @ Oklahoma State Cowboys 87 (Final)",
-    "Bethune-Cookman Wildcats @ Cincinnati Bearcats (12/29 - 5:00 PM EST)",
     "Long Island University Sharks @ Florida Gators (12/29 - 6:00 PM EST)",
     "Delaware State Hornets @ Rutgers Scarlet Knights (12/29 - 6:00 PM EST)",
     "South Carolina State Bulldogs @ South Carolina Gamecocks (12/29 - 6:00 PM EST)",
@@ -59,7 +59,7 @@
     "Samford Bulldogs @ Alabama Crimson Tide (12/29 - 10:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 49.5,
-    "ft": 73.8
+    "fg": 45.7,
+    "ft": 72
   }
 }
