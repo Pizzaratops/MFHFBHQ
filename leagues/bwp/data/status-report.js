@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-29T00:03:44.102Z",
+  "generatedAt": "2026-12-29T01:39:59.564Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -249,7 +249,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "CIN",
           "isStarter": false,
-          "status": "O",
+          "status": null,
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 14.1,
@@ -490,7 +490,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "CIN",
           "isStarter": false,
-          "status": "O",
+          "status": null,
           "flag": false,
           "lastGamePoints": 21,
           "last3AvgPoints": 11.8,
@@ -2303,7 +2303,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.9,
           "last3AvgPoints": 11.4,
-          "projPoints": 14.9
+          "projPoints": 15
         },
         {
           "name": "Parker Washington",
@@ -2759,7 +2759,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 18.4
+          "projPoints": 18.5
         },
         {
           "name": "Chris Godwin Jr.",
@@ -4162,7 +4162,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 30.2,
           "last3AvgPoints": 26.9,
-          "projPoints": 27.4
+          "projPoints": 27.5
         },
         {
           "name": "Tank Bigsby",
@@ -4575,7 +4575,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.8,
           "last3AvgPoints": 16.2,
-          "projPoints": 14.1
+          "projPoints": 14.2
         },
         {
           "name": "Kenneth Walker III",
