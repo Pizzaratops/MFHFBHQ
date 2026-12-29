@@ -102,9 +102,9 @@ MFHFB.nbaArchive = (function () {
       const side = l => ({ hub: own(l), orig: (l.find(i => i.isPick) || {}).origName, pl: l.filter(i => !i.isPick).map(i => i.name), pk: l.filter(i => i.isPick).map(i => [`${i.year} R${i.round}`, hub[low(i.origName)]]) });
       out.push({ at: x.id > 1e12 ? x.id : Date.UTC(+yr, m, 15), s: [side(x.sideA), side(x.sideB)] });
     });
-    (data.HISTORY_TRADES || []).forEach(x => out.push({ at: Date.parse(x.date), s: [x.a, x.b].map(q => ({ hub: hub[low(q.team)], pl: q.players || [], pk: (q.picks || []).map(p => (Array.isArray(p) ? [p[0], hub[low(p[1])]] : [p, hub[low(q.team)]])) })) }));
+    (data.HISTORY_TRADES || []).forEach(x => out.push({ at: Date.parse(x.date), label: x.label, s: [x.a, x.b].map(q => ({ hub: hub[low(q.team)], pl: q.players || [], pk: (q.picks || []).map(p => (Array.isArray(p) ? [p[0], hub[low(p[1])]] : [p, hub[low(q.team)]])) })) }));
     out.forEach(x => {
-      x.s.forEach(q => { q.ids = q.pl.map(n => ids[N().key(n)]).filter(Boolean); });
+      x.s.forEach(q => { q.all = q.pl.map(n => [n, ids[N().key(n)]]); q.ids = q.all.map(p => p[1]).filter(Boolean); });
       const d = new Date(x.at), y = d.getUTCFullYear() + (d.getUTCMonth() > 2 ? 1 : 0); if (seasons[y]) (seasons[y].hand = seasons[y].hand || []).push(x);
     });
   }
@@ -161,20 +161,28 @@ MFHFB.nbaArchive = (function () {
       if (!old) out.push(t);
     });
     const near = (a, b) => Math.abs(a - b) < 40 * 864e5, tidOf = h => (Y.teams.find(t => t.f.id === h) || {}).tid, name = (p, from) => p[0] + (p[1] && p[1] !== from ? ` (${(Y.teams.find(t => t.f.id === p[1]) || { name: 'anderes Team' }).name})` : '');
+    const filler = [];
     (Y.hand || []).forEach(x => {
       const [A, B] = x.s, all = [...A.ids, ...B.ids];
       // Gleicher Trade: beide bekannten Teams passen, mindestens ein Spieler ging denselben Weg
       let t = out.filter(o => near(o.at, x.at) && o.ids.some(i => o.got[i].some(id => all.includes(id))) && x.s.every(q => !q.hub || o.ids.includes(tidOf(q.hub)))).sort((a, b) => Math.abs(a.at - x.at) - Math.abs(b.at - x.at))[0];
       const known = x.s.map(q => tidOf(q.hub)), tid = known.map((k, i) => k || (t ? t.ids.find(z => z !== known[1 - i]) : tidOf((x.s[i].pk[0] || [])[1]))); if (!tid[0] || !tid[1] || tid[0] === tid[1]) return;
-      if (!t) { t = { k: tid.slice().sort((a, b) => a - b).join('-'), at: x.at, w: 1, y: Y.y, ids: tid, got: { [tid[0]]: B.ids, [tid[1]]: A.ids }, hand: true }; out.push(t); }
+      if (!t) { t = { k: tid.slice().sort((a, b) => a - b).join('-'), at: x.at, w: (Y.tx.filter(q => q[0] && q[0] <= x.at).sort((a, b) => b[0] - a[0])[0] || [0, 0, 0, 1])[3], y: Y.y, ids: tid, got: { [tid[0]]: B.ids, [tid[1]]: A.ids }, hand: true, label: x.label }; out.push(t); }
+      // Nur Picks notiert, bei ESPN aber ein Spieler? Dann war er Platzhalter, weil ESPN keine Picks kann
+      x.s.forEach((q, i) => { if (!q.pl.length && q.pk.length) { filler.push(...t.got[tid[1 - i]]); t.got[tid[1 - i]] = []; } });
       t.pk = t.pk || { [tid[0]]: [], [tid[1]]: [] };
       x.s.forEach((q, i) => q.pk.forEach(p => { const n = name(p, (Y.T[tid[i]] || { f: {} }).f.id), l = t.pk[tid[1 - i]]; if (!l.includes(n)) l.push(n); }));
+      // Notierte Spieler, die bei ESPN im Trade fehlen (Taxi Squad)
+      x.s.forEach((q, i) => q.all.forEach(([n, id]) => { if (!id || !t.ids.some(z => t.got[z].includes(id))) t.pk[tid[1 - i]].push(n); }));
     });
-    return (Y.tr = out.filter(t => t.ids.some(i => t.got[i].length || (t.pk && t.pk[i].length))));
+    // Platzhalter, die danach allein zurückgingen, sind kein eigener Trade
+    const back = t => !t.pk && t.ids.flatMap(i => t.got[i]).length === 1 && filler.includes(t.ids.flatMap(i => t.got[i])[0]);
+    return (Y.tr = out.filter(t => !back(t) && t.ids.some(i => t.got[i].length || (t.pk && t.pk[i].length))));
   }
   // Woche, ab der ein Zugang zählt: Buchungen vor Saisonstart ab Woche 1, sonst ab der Folgewoche
   const startW = (Y, t) => (t.w ? (t.w === 1 && t.at < firstDay(Y) ? 1 : t.w + 1) : 1);
   const firstDay = Y => Date.UTC(Y.y - 1, 9, 20); // rund um den Saisonstart Ende Oktober
+  const pickTxt = p => (/^(20\d\d|zweimal)/.test(p) ? `Pick ${p}` : p); // sonst ein Spieler aus dem Taxi Squad
   function tradeNet(Y, V, t, tid) {
     const o = t.ids.find(x => x !== tid), w0 = startW(Y, t), val = (team, l) => sum(l.map(id => V.from(team, id, w0)));
     const inn = val(tid, t.got[tid]), out = val(o, t.got[o]);
@@ -361,7 +369,7 @@ MFHFB.nbaArchive = (function () {
 
   // ---------- Trades & Waiver ----------
   function moves(ctx, m, st, V) {
-    const P = seasonPick(m, st, 'mvY'), ys = P.v === 'alle' ? m.years : [+P.v], pn = (y, l, pk) => (l.length || pk.length ? [...l.map(id => e(V[y].player(id).name)), ...pk.map(p => `<span class="muted">Pick ${e(p)}</span>`)].join(', ') : '<i>Picks</i>');
+    const P = seasonPick(m, st, 'mvY'), ys = P.v === 'alle' ? m.years : [+P.v], pn = (y, l, pk) => (l.length || pk.length ? [...l.map(id => e(V[y].player(id).name)), ...pk.map(p => `<span class="muted">${e(pickTxt(p))}</span>`)].join(', ') : '<i>Picks</i>');
     const TR = ys.flatMap(y => trades(m.seasons[y]).map(t => ({ y, t, s: t.ids.map(id => tradeNet(m.seasons[y], V[y], t, id)) })));
     const rows = m.list.map(f => { const ts = f.ts.filter(t => ys.includes(t.y)); if (!ts.length) return null; const mine = TR.flatMap(x => x.s).filter(s => s.me.f === f), both = mine.filter(s => s.both), ad = ts.flatMap(t => adds(m.seasons[t.y], t.tid)), pu = ts.flatMap(t => pickups(m.seasons[t.y], V[t.y], t.tid).map(p => ({ ...p, y: t.y }))); return { f, n: mine.length, won: both.filter(s => s.net > 0).length, both: both.length, net: sum(both.map(s => s.net)), ad: ad.length, pv: sum(pu.filter(p => p.v > 0).map(p => p.v)), best: pu[0] }; }).filter(Boolean).sort((a, b) => b.net - a.net);
     const list = TR.map(x => ({ ...x, win: x.s.slice().sort((a, b) => b.net - a.net)[0] })), clear = list.filter(x => x.win.both).sort((a, b) => b.win.net - a.win.net).slice(0, 12);
@@ -371,7 +379,7 @@ MFHFB.nbaArchive = (function () {
     return `<div class="ah-toolbar">${P.bar}</div>${note(`Gezählt wird, was die Spieler nach dem Wechsel in derselben Hauptrunde brachten, in Extra-Kategorien. <b>Picks kennt ESPN nicht.</b> Wo wir sie selbst notiert haben, stehen sie dabei, gewertet werden nur die Spieler. Trades ohne Spieler auf einer Seite zählen mit, bekommen aber keine Bilanz. Bei Trades für die Zukunft sagt die Zahl wenig aus.${ys.includes(2022) ? ' Für 2021/22 hat ESPN weder Trades noch Adds gespeichert.' : ''}`)}
       ${table('', [['Team', 'Heutiger Teamname', ''], ['Trades', 'Anzahl Trades mit anderen Teams'], ['Gewonnen', 'Trades Spieler gegen Spieler mit mehr Ertrag als die Gegenseite'], ['Trade-Netto', 'Extra-Kategorien bekommen minus abgegeben, nur Spieler gegen Spieler'], ['Adds', 'Spieler vom Waiver oder als Free Agent geholt'], ['Ertrag Adds', 'Extra-Kategorien aller Zugänge mit positivem Beitrag'], ['Bester Zugang', 'Wertvollster Spieler vom Waiver', '']], rows.map(r => `<tr><td>${cell(r.f)}</td>${td(r.n)}${td(`${r.won} von ${r.both}`, r.won / Math.max(1, r.both))}${td(sgn(r.net), r.net, r.net >= 0 ? 'up' : 'down')}${td(r.ad)}${td(fmt(r.pv), r.pv)}<td>${r.best ? `${e(V[r.best.y].player(r.best.id).name)} <small class="muted">${lab(r.best.y)}, ${sgn(r.best.v)}</small>` : '–'}</td></tr>`))}
       ${clear.length ? `<h2 class="group-title">🦊 Einseitigste Trades</h2>${table('', [['Wann', 'Saison und Woche', ''], ['Gewinner', 'Team mit mehr Ertrag', ''], ['bekam', 'Spieler', ''], ['Verlierer', 'Team mit weniger Ertrag', ''], ['bekam', 'Spieler', ''], ['Netto', 'Extra-Kategorien Unterschied']], clear.map(x => `<tr><td>${lab(x.y)} ${x.win.w0 > 1 ? 'W' + x.t.w : 'vor Saison'}</td><td>${inY(x.win.me)}</td><td>${pn(x.y, x.win.got, x.win.gotP)}</td><td>${inY(x.win.other)}</td><td>${pn(x.y, x.win.gave, x.win.gaveP)}</td>${td(sgn(x.win.net), x.win.net, 'strong')}</tr>`))}` : ''}
-      ${TR.some(x => x.t.pk) || P.v !== 'alle' ? `<h2 class="group-title">📒 ${P.v === 'alle' ? 'Trades mit notierten Picks' : 'Alle Trades der Saison'}</h2>${table('', [['Wann', 'Datum', ''], ['Team', 'Erstes Team', ''], ['bekam', 'Spieler und Picks', ''], ['Team', 'Zweites Team', ''], ['bekam', 'Spieler und Picks', '']], TR.filter(x => P.v !== 'alle' || (x.t.pk && x.t.ids.some(i => x.t.pk[i].length))).sort((a, b) => b.t.at - a.t.at).map(x => `<tr><td>${new Date(x.t.at).toLocaleDateString('de-DE', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</td>${x.s.map(s => `<td>${inY(s.me)}</td><td>${pn(x.y, s.got, s.gotP)}</td>`).join('')}</tr>`))}` : ''}
+      ${TR.some(x => x.t.pk) || P.v !== 'alle' ? `<h2 class="group-title">📒 ${P.v === 'alle' ? 'Trades mit notierten Picks' : 'Alle Trades der Saison'}</h2>${table('', [['Wann', 'Datum', ''], ['Team', 'Erstes Team', ''], ['bekam', 'Spieler und Picks', ''], ['Team', 'Zweites Team', ''], ['bekam', 'Spieler und Picks', '']], TR.filter(x => P.v !== 'alle' || (x.t.pk && x.t.ids.some(i => x.t.pk[i].length))).sort((a, b) => b.t.at - a.t.at).map(x => `<tr><td>${x.t.label ? e(x.t.label) : new Date(x.t.at).toLocaleDateString('de-DE', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</td>${x.s.map(s => `<td>${inY(s.me)}</td><td>${pn(x.y, s.got, s.gotP)}</td>`).join('')}</tr>`))}` : ''}
       <div class="ah-recs"><div class="card ah-rec"><h3 title="Zugänge mit dem meisten Ertrag danach">🛒 Beste Waiver-Griffe</h3><table class="table compact"><tbody>${ups.map((p, i) => `<tr><td class="num muted">${i + 1}</td><td>${e(V[p.y].player(p.id).name)} <small class="muted">${lab(p.y)} W${p.w}</small></td><td>${inY(p.t)}</td><td class="num strong">${sgn(p.v)}</td></tr>`).join('')}</tbody></table></div>
       <div class="card ah-rec"><h3 title="Paare mit den meisten gemeinsamen Trades">🤝 Häufigste Trade-Partner</h3><table class="table compact"><tbody>${Object.entries(pair).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => { const [a, b] = k.split('|'); return `<tr><td>${dot(m.fr[a])} ${e(m.fr[a].label)}<br>${dot(m.fr[b])} ${e(m.fr[b].label)}</td><td class="num strong">${n}</td></tr>`; }).join('')}</tbody></table></div>
       <div class="card ah-rec"><h3 title="Spieler, die am häufigsten den Besitzer wechselten">🧳 Wanderpokale</h3><table class="table compact"><tbody>${Object.entries(often).sort((a, b) => b[1].n - a[1].n).slice(0, 10).map(([id, o]) => `<tr><td>${e(V[o.y].player(id).name)}</td><td class="num strong">${o.n}</td><td class="muted">Trades</td></tr>`).join('')}</tbody></table></div></div>`;
@@ -429,5 +437,5 @@ MFHFB.nbaArchive = (function () {
     id: 'leaguehistory', section: 'league', label: 'League History', icon: '🏛️', applies: { sport: ['nba'] }, when: l => !!l.historyArchive,
     data: ['teams', '?rosters-live', 'history-archive', '?trade-history', '?history-trades'], title: () => 'League History', render, mount,
   });
-  return { CATS, CNAME, model, values, trades, tradeNet, adds, pickups, draftOf, dayGames, careerRow, hair, swap, beats, catFmt, lineTxt, tally, pct, rec, lab, keyOfYear, TABS, render };
+  return { CATS, CNAME, model, values, trades, tradeNet, pickTxt, adds, pickups, draftOf, dayGames, careerRow, hair, swap, beats, catFmt, lineTxt, tally, pct, rec, lab, keyOfYear, TABS, render };
 })();
