@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T18:01:08.071Z",
+  "updated": "2026-12-29T18:15:39.340Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -46,6 +46,7 @@ const NBA_INJURIES = {
     "Jarace Walker": ["IND","Day-To-Day","GTD","2026-12-29","Illness",0,"2026-12-28"],
     "Jase Richardson": ["ORL","Out","GTD","2026-12-29","Concussion",0,"2026-12-28"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
+    "Jaylen Brown": ["PHI","Day-To-Day","GTD","2026-12-30","Hamstring",0,"2026-12-29"],
     "Jaylen Clark": ["MIN","Day-To-Day","GTD","2026-12-31","Hamstring",0,"2026-12-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2027-01-06","Illness",0,"2026-12-28"],
     "Jaylon Tyson": ["CLE","Out","GTD","2026-12-31","Ankle",0,"2026-12-23"],
@@ -53,7 +54,7 @@ const NBA_INJURIES = {
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Joel Embiid": ["PHI","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-29"],
-    "John Collins": ["DET","Day-To-Day","GTD","2026-12-30","Ankle",0,"2026-12-28"],
+    "John Collins": ["DET","Day-To-Day","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Jonathan Isaac": ["ORL","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
     "Jordan McLaughlin": ["SA","Day-To-Day","GTD","2026-12-29","Illness",0,"2026-12-28"],
@@ -97,6 +98,7 @@ const NBA_INJURIES = {
     "Quinten Post": ["MEM","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Out","GTD","2026-12-31","Illness",0,"2026-12-29"],
+    "Ryan Rollins": ["MIL","Out","OUT","2026-12-31","Back",0,"2026-12-29"],
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
