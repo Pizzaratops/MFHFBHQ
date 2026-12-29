@@ -169,6 +169,7 @@
     const seg = (key, opts, label) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" class="seg-btn${st[key] === v ? ' active' : ''}" data-set="${key}:${v}" aria-pressed="${st[key] === v}">${l}</button>`).join('')}</div>`;
     return `<div class="page-head"><h1 class="page-title display">🗂️ Rookie Big Board ${YEAR}</h1>
         <div class="page-sub">Rangliste von MFHFB vom ${dat(BM.asof)}: ${L.length} Talente in ${BM.tiers} Tiers.${M ? ` Profile mit College-Statistik${M.statsAt ? ` vom ${dat(M.statsAt)}` : ''}.` : ''} Antippen zeigt den ganzen Steckbrief.</div></div>
+      ${M && M.cache ? '<div class="note">⚠️ Vorläufig: Die College-Statistik ist noch von Mitte November, weil Barttorvik gerade nicht erreichbar war. Der nächste Abruf um 7 Uhr ersetzt sie.</div>' : ''}
       <div class="controls">${yearTabs(ctx)}${seg('view', [['profil', 'Profil'], ['stats', 'NBA-Stats']], 'Ansicht')}
         <input type="search" class="search" placeholder="Name, Schule oder Position …" value="${e(st.q)}" data-q aria-label="Big Board durchsuchen">
         ${seg('grp', GROUPS, 'Rolle')}

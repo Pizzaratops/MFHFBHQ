@@ -11,6 +11,8 @@
 //  Läuft im CBB Sync direkt nach build-college-prospects.js. Keine npm-Abhängigkeiten.
 //
 //  Anders als college-prospects.js sind hier ALLE Spieler vom Board drin, auch mit kleiner Draft-Chance.
+//  Ist Barttorvik beim ersten Lauf nach einem neuen Board nicht erreichbar, rechnet es mit dem Repo-Cache (meta.cache),
+//  der Lauf am nächsten Tag ersetzt das.
 //  Wer diese Saison noch nicht gespielt hat, bekommt sein Profil aus der Vorsaison (old: true).
 //  Ohne College-Spiel in beiden Saisons (Europa, Verletzte) gibt es keine Projektion: Für andere Ligen ist die
 //  Übersetzung nicht geprüft.
@@ -154,7 +156,7 @@ function main() {
     };
   });
   const bt = {}; Object.entries(S.backtest).forEach(([c, x]) => { bt[c] = { r: x.r, hi: x.hi, lo: x.lo, err: S.models[c].err }; });
-  const meta = { built: new Date().toISOString(), statsAt: fresh ? new Date().toISOString() : null, season: CUR, board: META.asof, n: S.n, nTest: S.nTest, years: S.years, level: S.level, levelSeason: S.levelSeason,
+  const meta = { built: new Date().toISOString(), statsAt: fresh ? new Date().toISOString() : null, ...(fresh ? {} : { cache: true }), season: CUR, board: META.asof, n: S.n, nTest: S.nTest, years: S.years, level: S.level, levelSeason: S.levelSeason,
     reliableMin: M.dna.reliableMin, bt, arch: S.arch.backtest, examples: S.arch.examples, nTraits: S.nTraits };
   fs.writeFileSync(OUT, `// ============================================================
 //  BIG_BOARD_PROFILES — Profile zum Rookie Big Board (AUTO-GENERIERT von
