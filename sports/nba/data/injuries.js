@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T16:44:04.823Z",
+  "updated": "2026-12-29T17:29:40.478Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -18,7 +18,7 @@ const NBA_INJURIES = {
     "Cameron Carr": ["LAL","Out","OUT","2026-12-31","Hip",0,"2026-12-29"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
-    "CJ McCollum": ["ATL","Out","GTD","2026-12-29","Calf",0,"2026-12-28"],
+    "CJ McCollum": ["ATL","Out","GTD","2026-12-29","Calf",0,"2026-12-29"],
     "Coby White": ["CHA","Out","OUT","2026-12-31","Groin",0,"2026-12-28"],
     "Corey Kispert": ["ATL","Day-To-Day","GTD","2026-12-29","Personal",0,"2026-12-28"],
     "Damian Lillard": ["POR","Out","GTD","2026-12-29","Calf",0,"2026-12-29"],
