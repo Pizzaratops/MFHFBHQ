@@ -2653,9 +2653,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401918095",
-      line: "Virginia Cavaliers @ Clemson Tigers (12/29 - 12:00 PM EST)",
+      line: "Virginia Cavaliers @ Clemson Tigers (11:37 - 1st)",
       completed: false,
-      statusText: "12/29 - 12:00 PM EST",
+      statusText: "11:37 - 1st",
       away: {
         abbr: "UVA", name: "Virginia Cavaliers", score: null,
         players: [
