@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T00:58:28.507Z",
+  "updated": "2026-12-29T01:01:16.779Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -72,7 +72,7 @@ const NBA_INJURIES = {
     "Kyrie Irving": ["DAL","Out","OUT","2027-01-01","Knee",0,"2026-12-28"],
     "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-30","Groin",0,"2026-12-28"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-28","Toe",0,"2026-12-15"],
-    "Leaky Black": ["SAC","Day-To-Day","OUT","2026-12-31","Ankle",0,"2026-12-28"],
+    "Leaky Black": ["SAC","Out","OUT","2026-12-31","Foot",0,"2026-12-29"],
     "LeBron James": ["PHI","Day-To-Day","GTD","2026-12-29","Back",0,"2026-12-28"],
     "Luka Doncic": ["LAL","Day-To-Day","GTD","2026-12-29","Quadriceps",0,"2026-12-28"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-29","Lower Leg",0,"2026-12-22"],
