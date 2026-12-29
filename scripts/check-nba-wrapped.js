@@ -18,7 +18,7 @@ const M = sb.MFHFB, LEAGUES = vm.runInContext('LEAGUES', sb);
 (async () => {
   for (const league of LEAGUES.filter(l => l.sport === 'nba' && l.historyArchive)) {
     const ev = f => (fs.existsSync(path.join(ROOT, f)) ? M.data._evaluate(rd(f), f) : {}), file = n => ev(`leagues/${league.key}/data/${n}.js`);
-    const data = Object.assign({}, file('teams-rosters'), file('rosters-live'), file('rankings'), file('history-archive'), file('history-lineups'), ev('sports/nba/data/aliases.js'));
+    const data = Object.assign({}, file('teams-rosters'), file('rosters-live'), file('rankings'), file('history-archive'), file('trade-history'), file('history-trades'), file('history-lineups'), ev('sports/nba/data/aliases.js'));
     M.data.load = () => Promise.resolve(data); M.nba.init(data);
     const AR = M.nbaArchive, m = AR.model({ data }), V = AR.values(m, data.HISTORY_LINEUPS);
     m.years.forEach((y, yi) => {
@@ -42,6 +42,7 @@ const M = sb.MFHFB, LEAGUES = vm.runInContext('LEAGUES', sb);
     });
     const vs = {}; m.list.forEach(f => { vs[f.id] = Object.fromEntries(M.nbaWrapped.versus(m, f, 9999).list.map(r => [r.f.id, r])); });
     m.list.forEach(f => Object.values(vs[f.id]).forEach(r => { const q = vs[r.f.id][f.id]; if (q.w !== r.l || q.t !== r.t || q.c.w !== r.c.l) fail(`H2H ${f.label}/${r.f.label} nicht spiegelbildlich`); }));
+    m.years.forEach(y => { const h = m.seasons[y].hand || []; if (!h.length) return; const T = AR.trades(m.seasons[y]); console.log(`  ${y}: ${h.length} Trades von Hand, ${T.filter(t => t.pk && !t.hand).length} davon bei ESPN gefunden, ${T.filter(t => t.hand).length} ergänzt`); h.forEach(x => x.s.forEach(q => { if (q.ids.length !== q.pl.length) console.log(`    Spieler nicht im Archiv: ${q.pl.join(', ')}`); })); });
     let views = 0;
     const view = async (name, params, hist) => {
       const ctx = { data, league, params, store: { getJSON: k => (k === 'history' ? hist : {}), setJSON() {} }, ui: M.ui, href: () => '#' };
