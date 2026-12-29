@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T02:36:15.489Z",
+  "updated": "2026-12-29T04:01:22.510Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -113,6 +113,7 @@ const NBA_INJURIES = {
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
+    "Will Richard": ["GS","Out","OUT","2026-12-30","Back",0,"2026-12-29"],
     "Will Riley": ["WSH","Day-To-Day","GTD","2026-12-30","Head",0,"2026-12-28"]
   }
 };
