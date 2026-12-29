@@ -439,8 +439,8 @@ def t_leg_bedingungen(pw, url):
     g = offen(pw, url, siegel=2, gj=50); g.js('__bm.uhr=18'); eq(da(g), [], 'zwei Siegel'); g.close()
     g = offen(pw, url, siegel=6, rg=6, gj=2, hs=1); g.js('__bm.uhr=12'); eq(da(g), ['optimat'], 'kaum gespielt'); g.js('__bm.F.gespielt=9'); eq(da(g), ['bracho', 'atlan', 'optimat'], 'neun Spiele'); g.js('__bm.uhr=6.5'); assert 'penum' in da(g), 'morgens'; g.js('__bm.uhr=23'); assert 'penum' not in da(g), 'nachts'; g.close()
     g = offen(pw, url, siegel=8, rg=8, gj=15, tr=CHAMPS_DA, lg=dict(bracho='da', quetz=3), **ALLES); g.js('__bm.uhr=12'); eq(da(g), ['atlan', 'vulkan', 'quetz', 'rennahn', 'schubahn', 'purzahn', 'optimat'], 'alles offen'); g.close()
-    for gj, wort in ((0, 'nur nicht zählen'), (6, 'Da liegt was')):
-        o = spot_next_to(pw, url, 'messis', 'mbauer'); g = offen(pw, url, siegel=5, rg=5, gj=gj, **o); g.auto(); g.page.keyboard.press('Enter'); g.idle(500); assert wort in g.log(), g.log()[-400:]; g.close()
+    for gj, wort, vs in ((0, 'nur nicht zählen', 3), (6, 'Da liegt was', 1)):   # auch wenn die Vogelscheuchen-Quest noch läuft
+        o = spot_next_to(pw, url, 'messis', 'mbauer'); g = offen(pw, url, siegel=5, rg=5, gj=gj, q=dict(scheuche=vs), **o); g.auto(); g.page.keyboard.press('Enter'); g.idle(500); assert wort in g.log(), g.log()[-400:]; g.close()
 
 
 def t_ovi_hinweise(pw, url):
@@ -537,6 +537,98 @@ def t_aurum_ultima_knie(pw, url):
     eq([d['au']['ende'], d['au'].get('ov'), d['au']['gw'], d['map']], ['knie', None, 1, 'gewoelbe'], 'Ende'); assert 'Willkommen im Buch' in L and 'Mir ist kalt' in L and 'Ergebnis: ' in L, L[-900:]
     g.js("()=>{const P=__bm.P;P.x=7;P.y=3;P.dir='right'}"); g.page.keyboard.press('Enter'); g.idle(1500); d = g.saved(); L = g.log()
     eq([d['au']['strich'], d['au']['ov'], d['au']['weg']], [1, 1, 1], 'gestrichen'); assert 'Mir wird warm' in L and 'Ergebnis: keins.' in L, L[-600:]; eq(g.errors, [], 'Fehler'); g.close()
+
+
+# ---------- v39: Nebenquests ----------
+QVOLL = dict(siegel=8, rec=[9, 2], pd=1, ms=True, k2=1, sh=2, sc=2, kz=1, ne=1, fz=1, hs=1, hf=1, hl=1, ka=1, ol=1, pa=1, mine=1,
+             tr={k: 1 for k in ('sora', 'marlo', 'bruno', 'mags', 'vince', 'zahra', 'doc')}, party=[mon(i, 60, 90) for i in (13, 29, 50, 33)])
+
+
+def reise(pw, url, d, ort, wahl=(), **kw):
+    """Mit einem Spielstand in einer anderen Stadt weitermachen"""
+    x, y = dict(town=(12, 6), messis=(12, 5), altus=(12, 5), portus=(14, 5), fornax=(8, 15), siccum=(18, 8), glacies=(12, 5), neonis=(4, 9), oleum=(12, 7), palus=(12, 9), aurum=(12, 12), route=(11, 3), hall=(6, 6))[ort]
+    g = offen(pw, url, **{**d, **kw, 'map': ort, 'x': x, 'y': y, 'dir': 'down'}); g.auto(tempo=.001, ms=8); g.js('w=>window.__wahl=w', list(wahl)); return g
+
+
+def fertig(g):
+    d = g.saved(); eq(g.errors, [], 'Fehler'); g.close(); return d
+
+
+def t_quest_anpfiff(pw, url):
+    """Praetempus: Pfeife, Schiri, Hoppkick auf Route 1, Ball zurück. Danach fährt der Nachtzug, aber nur dorthin, wo man schon war."""
+    g = reise(pw, url, make_save(party=[mon(0, 6)]), 'town'); g.zu('kind'); eq(g.js('__bm.qs("anpfiff")'), 0, 'erst Ada'); g.zu('ada'); g.zu('kind'); eq(g.js('__bm.qs("anpfiff")'), 2, 'Schiri'); d = fertig(g)
+    g = reise(pw, url, d, 'route', ['Den Ball nehmen']); [g.zu('hopp') for _ in range(3)]; eq(g.js('__bm.qs("anpfiff")'), 3, 'Ball'); d = fertig(g)
+    g = reise(pw, url, d, 'town', ['Hierbleiben']); g.zu('kind'); g.zu('ada'); L = g.log(); d = fertig(g); eq(d['q']['anpfiff'], 5, 'fertig'); assert 'FOUL' in L or 'Abpfiff' in L
+    g = reise(pw, url, d, 'town'); g.zu('ada'); assert 'noch nirgendwo' in g.log(); eq(g.js('__bm.cur'), 'town', 'bleibt da'); fertig(g)
+    g = reise(pw, url, dict(d, siegel=3, ms=True), 'town', ['Portus Magnus']); g.zu('ada'); eq(g.js('__bm.cur'), 'portus', 'Zug'); g.js("()=>{window.__wahl=['Messis']}"); g.zu('halt_portus'); eq(g.js('__bm.cur'), 'messis', 'weiter'); d = fertig(g); eq([d['q']['zug'], d['map']], [1, 'messis'], 'gespeichert')
+
+
+def t_quest_waiver(pw, url):
+    """Die ganze Geschichte der Waiver: Zettel in der Halle, Messis, Fornax, Neonis, Palus, Praetempus. Am Ende kommt das dritte Ballmon mit und der Laden hat auf."""
+    g = reise(pw, url, make_save(**QVOLL), 'hall'); g.zu('hzettel'); eq(g.js('__bm.qs("uebrig")'), 1, 'Zettel in der Halle'); d = fertig(g)
+    g = reise(pw, url, d, 'messis', ['Kuchen erwähnen']); g.zu('mbauer'); g.zu('sch1'); g.zu('sch2'); g.zu('sch3'); eq([g.js('__bm.qs("uebrig")'), g.js('__bm.qs("scheuche")')], [2, 2], 'Messis'); g.zu('mbauer'); L = g.log(); assert 'Größe 52' in L and 'Prio' in L and 'Haftling' in L or 'Krokolino' in L; d = fertig(g); eq(d['q']['scheuche'], 3, 'Kuchen')
+    g = reise(pw, url, d, 'fornax', ['Spielen']); g.zu('rwim'); eq(g.js('__bm.qs("uebrig")'), 3, 'Fornax'); assert 'Weil keiner kommt' in g.log(); g.zu('hof1'); d = fertig(g)
+    g = reise(pw, url, d, 'neonis', ['Emsling']); g.zu('nfritzi'); eq([g.js('__bm.qs("uebrig")'), g.js('__bm.qs("greifer")')], [4, 2], 'Neonis'); g.zu('automat'); d = fertig(g); eq(len(d['party']), 5, 'eins kommt mit')
+    g = reise(pw, url, d, 'palus'); g.zu('mokind')
+    for n in range(3): g.zu(g.js("__bm.MAPS.palus.ents.find(e=>/^irr/.test(e.id)&&e.huepft).id"))
+    eq(g.js('__bm.qs("irrlicht")'), 4, 'Lichter'); g.zu('pwim'); d = fertig(g); eq([d['q']['uebrig'], d['q']['irrlicht']], [5, 5], 'Wim gefunden')
+    g = reise(pw, url, dict(d, siegel=7), 'town'); g.zu('trest'); assert 'alle acht' in g.log(); fertig(g)
+    g = reise(pw, url, d, 'town', ['Spielen', 'Sie fragen']); g.zu('trest'); L = g.log(); eq(g.js('__bm.qs("uebrig")'), 6, 'Schluss'); d = g.saved(); dritte = {1, 15, 17} if d['starter'] == 0 else set()
+    for t in ('Nummer 54', 'Schlösser aufmacht', 'Frag sie mal nach dem Unterschied', 'Zwölf Jahre hängt der', 'FUNDBÜRO'): assert t in L, t
+    assert dritte & {m['sid'] for m in d['party'] + d['box']}, 'das dritte Ballmon kommt mit'
+    g.js("()=>{__bm.F.kap=3;window.__wahl=['Kapseln'];const P=__bm.P;P.x=4;P.y=15;P.dir='up'}"); g.page.keyboard.press('Enter'); g.idle(500); eq(g.js('__bm.F.kap'), 10, 'Fundbüro'); eq(g.js("['trest','tk0','tfritzi','twim'].map(i=>__bm.MAPS.town.ents.find(e=>e.id===i).visible)"), [False, False, True, True], 'wer steht da'); fertig(g)
+
+
+def t_quest_niederlage(pw, url):
+    """Wer gegen die Waiver verliert, bleibt nicht hängen und kann es noch einmal versuchen."""
+    g = reise(pw, url, make_save(**{**QVOLL, 'party': [dict(mon(0, 5), hp=1)]}, q=dict(scheuche=1)), 'messis', ['Kitzeln']); g.zu('sch3'); eq([g.js('__bm.qs("scheuche")'), g.js('__bm.mode')], [1, 'map'], 'noch offen'); assert 'Bis zum nächsten Mal' in g.log() or 'bis zum nächsten Mal' in g.log(), g.log()[-300:]; g.zu('sch3'); assert 'Noch mal? Ich hab heute Prio' in g.log(); fertig(g)
+
+
+def t_quest_staedte(pw, url):
+    """Altus, Portus, Fornax, Glacies, Oleum: je eine Quest von Anfang bis Ende. Das Echo wartet, bis die Mine frei ist."""
+    V = make_save(**QVOLL)
+    g = reise(pw, url, dict(V, mine=0), 'altus', ['„Spielst du mit?“']); g.zu('rosl'); g.zu('abank'); eq(g.js('__bm.qs("echo")'), 2, 'Mine noch offen'); g.zu('abank'); assert 'Dann bin ich nicht da' in g.log(); d = fertig(g)
+    g = reise(pw, url, dict(d, mine=1), 'altus'); g.zu('abank'); eq(g.js('__bm.qs("echo")'), 3, 'Emil'); g.zu('emil'); g.zu('rosl'); d = fertig(g); eq(d['party'][-1]['sid'], 141, 'Heiterling')
+    g = reise(pw, url, V, 'portus'); g.zu('enno'); eq(g.js('__bm.qs("lichter")'), 2, 'Portus'); assert 'Marlo ist durch' in g.log(); d = fertig(g); eq(d['kap'], 10, 'Kapseln')
+    g = reise(pw, url, V, 'fornax'); g.zu('henni'); eq(g.js('__bm.qs("schicht")'), 2, 'Fornax'); assert 'TUUUU' in g.log(); fertig(g)
+    g = reise(pw, url, V, 'glacies'); g.zu('juna'); g.zu('gkarla'); eq(g.js('__bm.qs("schnee")'), 2, 'Glacies'); assert 'PATSCH' in g.log(); fertig(g)
+    g = reise(pw, url, V, 'oleum', ['Ich!']); g.zu('prunk'); eq(g.js('__bm.qs("wette")'), 1, 'falsche Antwort'); g.js("()=>{window.__wahl=['Hab nicht mitgezählt']}"); g.zu('protz'); eq(g.js('__bm.qs("wette")'), 2, 'Oleum'); assert 'keine Spalte' in g.log(); fertig(g)
+
+
+def t_quest_post_und_funk(pw, url):
+    """Briefe zwischen Siccum und Portus, Millas vier Fragen und das Radio, die zehn Zettel, der Sockel in Aurum."""
+    V = make_save(**QVOLL, li=1, au=dict(ein=1, seed=3, r=0, da=1), q=dict(uebrig=3)); orte = ('town', 'messis', 'altus', 'portus', 'fornax', 'siccum', 'glacies', 'neonis', 'oleum', 'palus'); d = V
+    for k, n in (('siccum', 'skm'), ('portus', 'pkind'), ('siccum', 'skm')): g = reise(pw, url, d, k); g.zu(n); d = fertig(g)
+    eq(d['q']['post'], 3, 'Post')
+    for k, n in (('messis', 'milla1'), ('fornax', 'milla2'), ('neonis', 'milla3'), ('aurum', 'milla4')): g = reise(pw, url, d, k, ['Gute Frage', 'Alle', 'Wer ist Magnus Thorne?', 'Nochmal!']); g.zu(n); d = fertig(g)
+    eq([d['q']['funk'], d['q']['funk_']], [4, ['Gute Frage', 'Alle', 'Wer ist Magnus Thorne?', 'Nochmal!']], 'Funk')
+    for i, k in enumerate(orte): g = reise(pw, url, d, k); g.zu(f'zet{i}'); d = fertig(g); eq(d['q']['zettel'], i + 1, k)
+    g = reise(pw, url, d, 'town'); g.zu('greta'); g.js("()=>{const P=__bm.P;P.x=17;P.y=15;P.dir='up'}"); g.page.keyboard.press('Enter'); g.idle(500); L = g.log(); eq(g.js('__bm.qs("zettel")'), 11, 'Greta'); assert 'Zitat: Gute Frage' in L and 'Nochmal!' in L and 'MICH' in L; d = fertig(g)
+    g = reise(pw, url, d, 'aurum', ['Eine Bank']); [g.zu(n) for n in ('ignaz', 'ahilde', 'amags', 'aopa', 'ignaz', 'sockel')]; L = g.log(); d = fertig(g); eq([d['q']['sockel'], d['q']['sockel_']], [3, 3], 'Sockel'); assert 'BITTE SETZEN' in L
+
+
+def t_quest_nach_dem_finale(pw, url):
+    """Nach dem freien Ende reagiert die Welt, Varga ist in Siccum, und niemand steht an zwei Orten zugleich."""
+    V = make_save(**QVOLL, li=1, se=1, oi=1, pi=1, gj=9, au=dict(ein=1, seed=3, r=4, da=1, ines=2, varga=1, aur=1, uvor=1, ende='frei', ov=1, gw=1, weg=1), q=dict(sockel=3, sockel_=1, uebrig=6))
+    da = "()=>{const o={};for(const k in __bm.MAPS)for(const e of __bm.MAPS[k].ents)if(e.visible&&['ines','varga','hilde','mags'].includes(e.look))(o[e.look]=o[e.look]||[]).push(k);return o}"
+    g = reise(pw, url, V, 'siccum'); g.zu('svarga'); g.zu('soma'); L = g.log(); assert 'Der Brunnen ist voll' in L and 'geregnet' in L, L; o = g.js(da); eq({k: sorted(v) for k, v in o.items()}, dict(ines=['aurum'], varga=['siccum'], hilde=['messis'], mags=['glacies']), 'wer wo'); fertig(g)
+    g = reise(pw, url, dict(V, au=dict(ein=1, seed=3, r=1, da=1), q={}), 'aurum'); o = g.js(da); eq({k: sorted(v) for k, v in o.items()}, dict(ines=['aurum'], hilde=['aurum'], mags=['aurum']), 'Playoffs'); fertig(g)
+    g = reise(pw, url, V, 'town'); g.zu('kind'); g.zu('opa'); assert 'Zäune sind weg' in g.log(); fertig(g)
+
+
+def t_notizbuch(pw, url):
+    """Notizbuch mit N: offene und erledigte Quests, Laufen ist solange gesperrt. Alte Spielstände ohne q laufen weiter, kaputte q werden abgelehnt."""
+    g = offen(pw, url, **{**QVOLL, 'q': dict(anpfiff=5, echo=1)}, map='town', x=12, y=9); eq(g.js("document.getElementById('notizBtn').hidden"), False, 'Knopf'); g.page.keyboard.press('n'); t = g.js("document.getElementById('kbuch').innerText")
+    assert 'Geht so' in t and 'Anpfiff' in t and 'Erledigt' in t and 'undefined' not in t, t; g.page.keyboard.down('ArrowRight'); g.page.wait_for_timeout(300); g.page.keyboard.up('ArrowRight'); eq(g.js('__bm.P.x'), 12, 'läuft nicht weg'); g.page.keyboard.press('n'); eq(g.js("document.getElementById('pbook').classList.contains('on')"), False, 'zu')
+    eq(g.js("__bm.QUESTS.flatMap(q=>{const o=[];for(let n=0;n<=q.ende;n++){const t=typeof q.notiz==='function'?q.notiz(n):q.notiz[n];if(n&&!t)o.push(q.id+n)}return o})"), [], 'Notizen vollständig'); eq(g.errors, [], 'Fehler'); g.close()
+    g = offen(pw, url, **{k: v for k, v in QVOLL.items()}); eq(g.js('[__bm.qs("uebrig"),__bm.MAPS.town.ents.find(e=>e.id==="ada").marke]'), [0, 1], 'alter Stand'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_nie_in_der_wand(pw, url):
+    """Neben dem Weg aus einer Route laufen: Man kommt immer auf einem freien Feld an."""
+    for ort, x, y, d, ziel in (('route5', 28, 10, 'ArrowRight', 'glacies'), ('route6', 28, 3, 'ArrowRight', 'neonis'), ('route6', 28, 8, 'ArrowRight', 'neonis'), ('route5', 1, 2, 'ArrowLeft', 'altus'), ('route6', 1, 1, 'ArrowLeft', 'fornax'), ('route3', 1, 7, 'ArrowLeft', 'messis')):
+        g = offen(pw, url, **{**QVOLL, 'map': ort, 'x': x, 'y': y}); g.page.keyboard.down(d); g.wait(f'__bm.cur==="{ziel}"', 9000); g.page.keyboard.up(d); g.page.wait_for_timeout(300)
+        eq(g.js("(()=>{const b=__bm,m=b.MAPS[b.cur],P=b.P;return m.solid.includes(m.g[P.y][P.x])||m.ents.some(e=>e.visible&&e.x===P.x&&e.y===P.y)})()"), False, f'{ort} {y}: {g.js("[__bm.P.x,__bm.P.y]")}'); eq(g.errors, [], 'Fehler'); g.close()
 
 
 def main():

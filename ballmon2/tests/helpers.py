@@ -50,6 +50,8 @@ const klick=()=>{for(let n=0;n<6;n++){
   if($('teamOv').classList.contains('on')){const q=[...document.querySelectorAll('#teamList button:not(:disabled)')];(q[0]||document.body).click();return}
   if(K.menue&&b.mode!=='battle')console.error('Kampfmenü außerhalb eines Kampfes: '+K.menue.liste.map(x=>x.t).join('|'));
   if(K.menue){const L=K.menue.liste.filter(x=>!x.aus&&!x.leise&&!x.zurueck),l=L[opt.zufall?Math.floor(r()*L.length):0]||K.menue.liste.find(x=>!x.aus);window.__log.push('['+K.menue.liste.map(x=>x.t).join('|')+'] '+l.t);K.menue.nimm(l);return}
+  if(b.mini){const k=b.mini.soll(),t=performance.now();if(k&&t-(window.__mt||0)>70){window.__mt=t;key({a:'Enter',left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp'}[k])}return}
+  if(b.ch&&window.__wahl){const n=b.ch.opts.findIndex(o=>window.__wahl.includes(o));if(n>=0)b.ch.i=n}
   if($('ch').classList.contains('on')||b.dlg){const t=b.dlg?b.dlg.full:$('tbText').textContent;if(t!==last){last=t;window.__log.push(($('tbName').hidden?'':$('tbName').textContent+': ')+t)}key('Enter')}
 }};window.__auto=setInterval(klick,opt.ms||12)}
 """
@@ -80,6 +82,14 @@ class Game:
 
     def auto(self, tactic=True, **o):
         self.js(AUTO, dict(tactic=tactic, **o))
+
+    def zu(self, eid, enter=True):
+        """Neben eine Figur auf der aktuellen Karte stellen und sie ansprechen"""
+        r = self.js("""id=>{const b=__bm,M=b.MAPS[b.cur],P=b.P,e=M.ents.find(e=>e.id===id);if(!e||!e.visible)return 'nicht da: '+id;
+          for(const[dx,dy,dir]of[[0,1,'up'],[-1,0,'right'],[1,0,'left'],[0,-1,'down']]){const x=e.x+dx,y=e.y+dy,t=(M.g[y]||[])[x];
+            if(t&&!M.solid.includes(t)&&!M.ents.some(o=>o.visible&&o.x===x&&o.y===y)){P.x=x;P.y=y;P.dir=dir;P.moving=false;return ''}}return 'kein Platz neben '+id}""", eid)
+        assert not r, r
+        if enter: self.page.keyboard.press('Enter'); self.idle(500)
 
     def wait(self, cond, ms=90000):
         self.page.wait_for_function(cond, timeout=ms)

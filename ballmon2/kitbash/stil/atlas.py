@@ -17,5 +17,5 @@ def atlas(AK):
     return z
 def trainer():
     """Kampfbilder der Trainer, Name wie in TRSRC"""
-    import m01_champions, m02_unterwegs
+    import m01_champions, m02_unterwegs, m03_waiver
     return {n[2:]: fertig(n, 'vorn', 24) for n in FIG if n.startswith('t_')}

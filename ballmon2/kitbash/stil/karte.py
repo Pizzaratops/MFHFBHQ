@@ -580,6 +580,7 @@ def bild(d, sicht, schritt, sp=False):
         if e in X: z(EXTRA[e][sicht], b)
     if hut: z(HUT[hut][sicht], b)
     if 'kopfhoerer' in X: z(EXTRA['kopfhoerer'][sicht], b)
+    if d.get('gross'): n = d['gross']; g = g[n:27] + [list(g[26]) for _ in range(n)] + g[27:]   # lange Leute: oberhalb der Hüfte ein Stück höher
     if sicht == 's' and sp: g = [r[::-1] for r in g]
     P = farben(d); P.update(zip('123', [P[c] for c in ('Ssd' if 'arme' in X else 'Xxz' if 'aermel' in X else 'Ttu')])); im = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
     for y in range(32):
@@ -638,6 +639,26 @@ LEUTE = dict(
     agent=dict(haut=HE, haar=HE, haare='glatze', oben='#7878b8', hose='#7878b8', schuh='#30303e', band='#30303e', extra=('krawatte', 'brille')),
     wache=dict(haut=HE, haar='#4c3428', kopf='kappe', hut='#a83848', schirm='#702030', oben='#e4e6f0', hose='#4c3c78', schuh='#30303e', band='#a83848', extra=('krawatte',)),
     player=dict(haut=HE, haar='#e0b468', kopf='kappe', hut='#f8a040', schirm='#3c70a0', oben='#4070d0', hose='#48485c', schuh='#cc3438', akzent='#a87848', auge='#3060a8', extra=('arme', 'rucksack')),
+    # Die Waiver
+    fritzi=dict(haut=HE, haar='#30c4ac', haare='stachel', oben='#4c4c5e', hose='#3a3a48', schuh='#f8d43c', band='#f8d43c', akzent='#f8d43c', auge='#1c8c84', extra=('stirnband', 'jacke'), klein=2),
+    wim=dict(haut=MI, haar='#8c5430', kopf='beanie', hut='#f8d43c', oben='#4c4c5e', hose='#3a3a48', schuh='#8c5c34', akzent='#f8d43c', extra=('bart', 'guertel'), gross=2),
+    rest=dict(haut=BL_, haar='#a0a0b0', oben='#f8d43c', hose='#444456', schuh='#8c5c34', mantel='#6c6c82', band='#f8d43c', akzent='#f8d43c', auge='#5c7098', extra=('bart', 'mantel', 'krawatte'), gross=1),
+    # Leute aus den Nebenquests
+    ada=dict(haut=DU, haar='#30303e', haare='zoepfe', kopf='kappe', hut='#28406c', schirm='#1c2c4c', oben='#28406c', hose='#28406c', schuh='#30303e', akzent='#e8b030', extra=('jacke', 'guertel')),
+    greta=dict(haut=BL_, haar='#e4e6f0', haare='dutt', oben='#5c9c6c', hose='#487858', schuh='#8c5c34', akzent='#e8dcc0', extra=('rock', 'schuerze')),
+    milla=dict(haut=MI, haar='#e8447c', oben='#f8b030', hose='#3c4878', schuh='#e8e8f4', akzent='#e8e8f4', auge='#3c2a20', extra=('jacke', 'kopfhoerer')),
+    rosl=dict(haut=HE, haar='#f0c850', haare='zoepfe', oben='#b03848', hose='#b03848', schuh='#8c5c34', auge='#3080c8', extra=('rock', 'schuerze')),
+    emil=dict(haut=HE, haar='#a05c38', kopf='helm', hut='#c8ccd8', oben='#7c8494', hose='#5c6474', schuh='#8c5c34', akzent='#8c5c34', extra=('bart', 'guertel')),
+    enno=dict(haut=HE, haar='#e4e6f0', kopf='regenhut', hut='#3c64a0', oben='#3c64a0', hose='#30487c', schuh='#8c5c34', akzent='#e8b030', extra=('bart', 'jacke')),
+    henni=dict(haut=MI, haar='#30303e', haare='zoepfe', kopf='helm', hut='#f08c30', oben='#5c8cd8', hose='#5c8cd8', schuh='#363648', akzent='#8c5c34', extra=('guertel',), klein=1),
+    skarla=dict(haut=BL_, haar='#ec6c20', haare='zoepfe', kopf='beanie', hut='#cc3438', oben='#cc3438', hose='#4c4c68', schuh='#8c5c34', akzent='#f8d8d8', extra=('jacke',), klein=3),
+    skolle=dict(haut=BL_, haar='#f0c850', kopf='beanie', hut='#3c8c50', oben='#3c8c50', hose='#4c4c68', schuh='#8c5c34', akzent='#d8f0d8', extra=('jacke',), klein=3),
+    juna=dict(haut=DU, haar='#30303e', haare='lang', kopf='beanie', hut='#8c68d4', oben='#8c68d4', hose='#5c4890', schuh='#8c5c34', akzent='#e8dcfc', extra=('jacke',), klein=3),
+    daune=dict(haut=HE, haar='#6c3c30', haare='lang', oben='#c8b8ec', hose='#c8b8ec', schuh='#6c5c8c', hut='#c8b8ec', band='#ffffff', akzent='#f4f0ff', extra=('kapuze', 'jacke', 'rock')),
+    protz=dict(haut=HE, haar='#8c5430', kopf='zylinder', hut='#c43c3c', band='#f8e070', oben='#f0ecdc', hose='#f0ecdc', schuh='#c43c3c', extra=('krawatte', 'bart')),
+    prunk=dict(haut=DU, haar='#443860', haare='dutt', oben='#b83c98', hose='#b83c98', schuh='#e8b030', akzent='#f8e070', auge='#3c2a20', extra=('rock', 'jacke')),
+    ignaz=dict(haut=MI, haar='#e4e6f0', haare='stachel', oben='#6c8cb0', hose='#6c7498', schuh='#8c5c34', akzent='#e8e8f4', extra=('bart', 'schuerze')),
+    scheuche=dict(haut='#e8c468', haar='#e0b850', haare='zoepfe', kopf='stroh', hut='#b07c3c', band='#6c4c2c', oben='#9c4c3c', hose='#4c5c7c', schuh='#e8c468', auge='#2c1c10', extra=('jacke',), akzent='#e8c468'),
     freie=dict(haut=HE, haar='#6c4c34', haare='kurz', oben='#7c2c34', hose='#484c60', schuh='#8c5c34', hut='#4c7c50', band='#2c5434', extra=('kapuze',)),
     varga=dict(haut=HE, haar='#9898a8', kopf='kappe', hut='#3c64c0', schirm='#2c4890', oben='#4c9068', hose='#c8b890', schuh='#8c5c34', akzent='#e8e8f4', extra=('bart', 'jacke')))
 if __name__ == '__main__':

@@ -6,6 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from stil.atlas import atlas, trainer
 import karte, ich, json
 from stil.kartenatlas import kartenatlas
+from stil.dinge import dingatlas
 from f13_legenden import ovistreifen
 HIER = pathlib.Path(__file__).parent
 def uri(im):
@@ -32,7 +33,8 @@ def einsetzen(s):
     m = re.search(r"ATLAS\.src='(data:image/png;base64,[^']+)'", s); AK = re.findall(r'"(\w+)"', re.search(r'const AK=\[(.*?)\]', s).group(1)); return s.replace(m.group(1), uri(atlas(AK)))
 def karten(s):
     """Böden, Dinge und Häuser der Karten ersetzen (Zeile mit KARTA im Spiel)"""
-    A, V = kartenatlas(); L = s.split('\n'); i = next(i for i, l in enumerate(L) if l.startswith('const KARTA=')); L[i] = 'const KARTA=' + json.dumps(V, separators=(',', ':')) + ",KARTI_SRC='" + uri(A) + "';"; print('Kartenatlas', A.size, len(V['h']), 'Häuser'); return '\n'.join(L)
+    A, V = kartenatlas(); L = s.split('\n'); i = next(i for i, l in enumerate(L) if l.startswith('const KARTA=')); L[i] = 'const KARTA=' + json.dumps(V, separators=(',', ':')) + ",KARTI_SRC='" + uri(A) + "';"; print('Kartenatlas', A.size, len(V['h']), 'Häuser')
+    A, V = dingatlas(); i = next(i for i, l in enumerate(L) if l.startswith('const DINGA=')); L[i] = 'const DINGA=' + json.dumps(V, separators=(',', ':')) + ",DING_SRC='" + uri(A) + "';"; return '\n'.join(L)
 if __name__ == '__main__' and '-k' in sys.argv:   # nur die Karten, geht schnell
     P = HIER.parent / 'index.html'; P.write_text(karten(P.read_text(encoding='utf8')), encoding='utf8'); sys.exit()
 if __name__ == '__main__':
