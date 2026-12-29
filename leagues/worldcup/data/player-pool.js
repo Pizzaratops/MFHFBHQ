@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-28T23:02:54.086Z
+//  Stand: 2026-12-29T00:03:00.869Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -306,7 +306,7 @@ const WC_PLAYER_POOL = [
 ["05uxx","DeJon Jarreau","(N/A)","SG","SG,G,Flx","FA"],
 ["042nq","Dejounte Murray","PHO","PG","PG,SG,G,Flx","T"],
 ["03r7h","Delon Wright","(N/A)","PG","PG,SG,G,Flx","FA"],
-["01eon","DeMar DeRozan","DEN","SF","SF,PF,F,Flx","FA"],
+["01eon","DeMar DeRozan","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["04vxy","Deng Adel","(N/A)","C","C,Flx","FA"],
 ["05qtj","Deni Avdija","POR","SF","SG,G,SF,PF,F,Flx","T"],
 ["031m4","Dennis Schroder","CHA","PG","PG,SG,G,Flx","FA"],
