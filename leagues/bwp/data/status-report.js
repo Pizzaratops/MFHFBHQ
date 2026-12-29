@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-29T20:03:42.092Z",
+  "generatedAt": "2026-12-29T22:03:34.718Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -724,7 +724,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.4,
           "last3AvgPoints": 19.3,
-          "projPoints": 19.8
+          "projPoints": 20.2
         },
         {
           "name": "Jayden Daniels",
@@ -757,7 +757,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.6,
           "last3AvgPoints": 11.7,
-          "projPoints": 14.5
+          "projPoints": 14.6
         },
         {
           "name": "Brian Thomas Jr.",
@@ -834,7 +834,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 5.2,
-          "projPoints": 11.3
+          "projPoints": 11.4
         },
         {
           "name": "Luther Burden III",
@@ -845,7 +845,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 13.5,
-          "projPoints": 14.3
+          "projPoints": 14.4
         },
         {
           "name": "David Njoku",
@@ -911,7 +911,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 6,
-          "projPoints": 4.8
+          "projPoints": 5.8
         },
         {
           "name": "Breece Hall",
@@ -970,6 +970,1450 @@ const STATUS_REPORT_DATA = {
         "rid": 2,
         "orid": 3,
         "idle": true
+      }
+    },
+    {
+      "id": "beyaz-sleeper-1312748395584036864",
+      "platform": "sleeper",
+      "season": 2026,
+      "owner": "Bear Down",
+      "leagueName": "Any Given Dynasty",
+      "emoji": "💤",
+      "teamName": "Disaster Expedition ",
+      "record": "6-8-0",
+      "players": [
+        {
+          "name": "Caleb Williams",
+          "pos": "QB",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 7.4,
+          "last3AvgPoints": 19.3,
+          "projPoints": 20.2
+        },
+        {
+          "name": "Rome Odunze",
+          "pos": "WR",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 9.6,
+          "last3AvgPoints": 11.7,
+          "projPoints": 14.6
+        },
+        {
+          "name": "Troy Franklin",
+          "pos": "WR",
+          "nfl": "DEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 5.7,
+          "last3AvgPoints": 8.3,
+          "projPoints": 1
+        },
+        {
+          "name": "Ladd McConkey",
+          "pos": "WR",
+          "nfl": "LAC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 10.2,
+          "last3AvgPoints": 10.8,
+          "projPoints": 12.7
+        },
+        {
+          "name": "Ricky Pearsall",
+          "pos": "WR",
+          "nfl": "SF",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Jalen Coker",
+          "pos": "WR",
+          "nfl": "CAR",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 14.8,
+          "last3AvgPoints": 12.2,
+          "projPoints": 11.1
+        },
+        {
+          "name": "Woody Marks",
+          "pos": "RB",
+          "nfl": "HOU",
+          "isStarter": false,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 9.9,
+          "last3AvgPoints": 7.7,
+          "projPoints": 10
+        },
+        {
+          "name": "Tory Horton",
+          "pos": "WR",
+          "nfl": "SEA",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 1.9,
+          "projPoints": 2.5
+        },
+        {
+          "name": "Omarion Hampton",
+          "pos": "RB",
+          "nfl": "LAC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 10.8,
+          "last3AvgPoints": 10.8,
+          "projPoints": 12
+        },
+        {
+          "name": "TreVeyon Henderson",
+          "pos": "RB",
+          "nfl": "NE",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 3.1
+        },
+        {
+          "name": "Germie Bernard",
+          "pos": "WR",
+          "nfl": "PIT",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 8.3,
+          "last3AvgPoints": 8.2,
+          "projPoints": 7.5
+        },
+        {
+          "name": "Carnell Tate",
+          "pos": "WR",
+          "nfl": "TEN",
+          "isStarter": false,
+          "status": "O",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 14.2,
+          "projPoints": 14.9
+        },
+        {
+          "name": "Nicholas Singleton",
+          "pos": "RB",
+          "nfl": "TEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 1.5,
+          "projPoints": 0.9
+        },
+        {
+          "name": "Drew Allar",
+          "pos": "QB",
+          "nfl": "PIT",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 7.8,
+          "last3AvgPoints": 7.8,
+          "projPoints": 14.7
+        },
+        {
+          "name": "Demond Claiborne",
+          "pos": "RB",
+          "nfl": "MIN",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Hunter Henry",
+          "pos": "TE",
+          "nfl": "NE",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.7,
+          "last3AvgPoints": 8.7,
+          "projPoints": 7.8
+        },
+        {
+          "name": "Aaron Jones Sr.",
+          "pos": "RB",
+          "nfl": "MIN",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 12.5,
+          "last3AvgPoints": 10.5,
+          "projPoints": 10.7
+        },
+        {
+          "name": "Kyler Murray",
+          "pos": "QB",
+          "nfl": "MIN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Brock Purdy",
+          "pos": "QB",
+          "nfl": "SF",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 4.6,
+          "last3AvgPoints": 15.9,
+          "projPoints": 21.7
+        },
+        {
+          "name": "Jordan Mason",
+          "pos": "RB",
+          "nfl": "MIN",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 8.5,
+          "last3AvgPoints": 7.8,
+          "projPoints": 9.2
+        },
+        {
+          "name": "Anthony Richardson Sr.",
+          "pos": "QB",
+          "nfl": "IND",
+          "isStarter": false,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 20.4,
+          "last3AvgPoints": 21.1,
+          "projPoints": 14.5
+        },
+        {
+          "name": "Brenton Strange",
+          "pos": "TE",
+          "nfl": "JAX",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 7.5,
+          "last3AvgPoints": 5.8,
+          "projPoints": 9.7
+        },
+        {
+          "name": "Michael Mayer",
+          "pos": "TE",
+          "nfl": "LV",
+          "isStarter": false,
+          "status": "O",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 4.8,
+          "projPoints": 7.1
+        }
+      ],
+      "flaggedCount": 0,
+      "po": {
+        "week": 17,
+        "state": "raus"
+      }
+    },
+    {
+      "id": "beyaz-sleeper-1318211269970399232",
+      "platform": "sleeper",
+      "season": 2026,
+      "owner": "Bear Down",
+      "leagueName": "Nerdball Dynasty",
+      "emoji": "💤",
+      "teamName": "Milchreis",
+      "record": "3-11-0",
+      "players": [
+        {
+          "name": "Jacob Saylors",
+          "pos": "RB",
+          "nfl": "DET",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 0.3,
+          "last3AvgPoints": 0.5,
+          "projPoints": 0.2
+        },
+        {
+          "name": "Joe Milton",
+          "pos": "QB",
+          "nfl": "PHI",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 12.9,
+          "projPoints": null
+        },
+        {
+          "name": "Brevyn Spann-Ford",
+          "pos": "TE",
+          "nfl": "DAL",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 18.3,
+          "last3AvgPoints": 10.7,
+          "projPoints": 6.1
+        },
+        {
+          "name": "George Holani",
+          "pos": "RB",
+          "nfl": "SEA",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Tez Johnson",
+          "pos": "WR",
+          "nfl": "TB",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 0.1,
+          "last3AvgPoints": 0.6,
+          "projPoints": 2.5
+        },
+        {
+          "name": "Bhayshul Tuten",
+          "pos": "RB",
+          "nfl": "JAX",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 11.5,
+          "last3AvgPoints": 12.9,
+          "projPoints": 11.5
+        },
+        {
+          "name": "Quinn Ewers",
+          "pos": "QB",
+          "nfl": "JAX",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 2.9,
+          "projPoints": null
+        },
+        {
+          "name": "Jordan Watkins",
+          "pos": "WR",
+          "nfl": "SF",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 1.4,
+          "projPoints": 2.5
+        },
+        {
+          "name": "Gavin Bartholomew",
+          "pos": "TE",
+          "nfl": "MIN",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Konata Mumpfield",
+          "pos": "WR",
+          "nfl": "LAR",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 10.3,
+          "last3AvgPoints": 10.5,
+          "projPoints": 10.4
+        },
+        {
+          "name": "Max Klare",
+          "pos": "TE",
+          "nfl": "LAR",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 2.6,
+          "projPoints": 3.4
+        },
+        {
+          "name": "Nicholas Singleton",
+          "pos": "RB",
+          "nfl": "TEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 1,
+          "projPoints": 0.8
+        },
+        {
+          "name": "Makai Lemon",
+          "pos": "WR",
+          "nfl": "PHI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 5.4,
+          "last3AvgPoints": 6.8,
+          "projPoints": 4.9
+        },
+        {
+          "name": "Sam Roush",
+          "pos": "TE",
+          "nfl": "CHI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 2.5,
+          "last3AvgPoints": 3.2,
+          "projPoints": 3.2
+        },
+        {
+          "name": "Chris Brazzell II",
+          "pos": "WR",
+          "nfl": "CAR",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Travis Kelce",
+          "pos": "TE",
+          "nfl": "KC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 9,
+          "last3AvgPoints": 12.4,
+          "projPoints": 10.2
+        },
+        {
+          "name": "Hunter Henry",
+          "pos": "TE",
+          "nfl": "NE",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 2.7,
+          "last3AvgPoints": 7,
+          "projPoints": 6.2
+        },
+        {
+          "name": "Demarcus Robinson",
+          "pos": "WR",
+          "nfl": "SF",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 9.9,
+          "last3AvgPoints": 6,
+          "projPoints": 0.5
+        },
+        {
+          "name": "Cooper Kupp",
+          "pos": "WR",
+          "nfl": "SEA",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 1.7,
+          "last3AvgPoints": 7.3,
+          "projPoints": 5.5
+        },
+        {
+          "name": "George Kittle",
+          "pos": "TE",
+          "nfl": "SF",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.7,
+          "last3AvgPoints": 8.3,
+          "projPoints": 11.4
+        },
+        {
+          "name": "Courtland Sutton",
+          "pos": "WR",
+          "nfl": "DEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 1.3,
+          "last3AvgPoints": 3,
+          "projPoints": 3.3
+        },
+        {
+          "name": "Devin Singletary",
+          "pos": "RB",
+          "nfl": "NYG",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 1,
+          "last3AvgPoints": 1.2,
+          "projPoints": 1.6
+        },
+        {
+          "name": "Colby Parkinson",
+          "pos": "TE",
+          "nfl": "LAR",
+          "isStarter": false,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 5,
+          "last3AvgPoints": 7.5,
+          "projPoints": 5
+        },
+        {
+          "name": "Tutu Atwell",
+          "pos": "WR",
+          "nfl": "LAR",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 2,
+          "last3AvgPoints": 4.2,
+          "projPoints": 2.6
+        },
+        {
+          "name": "Tommy Tremble",
+          "pos": "TE",
+          "nfl": "CAR",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": -0.1,
+          "last3AvgPoints": 12.4,
+          "projPoints": 4
+        },
+        {
+          "name": "Cade Otton",
+          "pos": "TE",
+          "nfl": "TB",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.6,
+          "last3AvgPoints": 8.3,
+          "projPoints": 4.7
+        },
+        {
+          "name": "Brock Purdy",
+          "pos": "QB",
+          "nfl": "SF",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 4.6,
+          "last3AvgPoints": 15.9,
+          "projPoints": 21.7
+        },
+        {
+          "name": "Rashid Shaheed",
+          "pos": "WR",
+          "nfl": "SEA",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3,
+          "last3AvgPoints": 2.5,
+          "projPoints": 4.8
+        },
+        {
+          "name": "Parker Washington",
+          "pos": "WR",
+          "nfl": "JAX",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 0.9,
+          "last3AvgPoints": 3.4,
+          "projPoints": 12.5
+        },
+        {
+          "name": "Kayshon Boutte",
+          "pos": "WR",
+          "nfl": "HOU",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 2.1
+        }
+      ],
+      "flaggedCount": 0,
+      "po": {
+        "week": 17,
+        "state": "raus"
+      }
+    },
+    {
+      "id": "beyaz-sleeper-1427770891743268864",
+      "platform": "sleeper",
+      "season": 2026,
+      "owner": "Bear Down",
+      "leagueName": "Foodball",
+      "emoji": "💤",
+      "teamName": "Milchreis",
+      "record": "1-3-0",
+      "players": [
+        {
+          "name": "Drake Maye",
+          "pos": "QB",
+          "nfl": "NE",
+          "isStarter": false,
+          "status": "O",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Jonathon Brooks",
+          "pos": "RB",
+          "nfl": "CAR",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 2.5,
+          "last3AvgPoints": 7.3,
+          "projPoints": 3.4
+        },
+        {
+          "name": "Rome Odunze",
+          "pos": "WR",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 9.6,
+          "last3AvgPoints": 11.7,
+          "projPoints": 14.6
+        },
+        {
+          "name": "Brian Thomas Jr.",
+          "pos": "WR",
+          "nfl": "JAX",
+          "isStarter": false,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 3.5,
+          "last3AvgPoints": 2.8,
+          "projPoints": 4.1
+        },
+        {
+          "name": "Matthew Golden",
+          "pos": "WR",
+          "nfl": "GB",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 16.5,
+          "last3AvgPoints": 16.8,
+          "projPoints": 16.6
+        },
+        {
+          "name": "Colston Loveland",
+          "pos": "TE",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 5.2,
+          "last3AvgPoints": 5.2,
+          "projPoints": 11.4
+        },
+        {
+          "name": "Omar Cooper Jr.",
+          "pos": "WR",
+          "nfl": "NYJ",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 16.2,
+          "last3AvgPoints": 7.8,
+          "projPoints": 9.1
+        },
+        {
+          "name": "Carnell Tate",
+          "pos": "WR",
+          "nfl": "TEN",
+          "isStarter": false,
+          "status": "O",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 14.2,
+          "projPoints": 14.9
+        },
+        {
+          "name": "Malachi Fields",
+          "pos": "WR",
+          "nfl": "NYG",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 1.9,
+          "last3AvgPoints": 1.7,
+          "projPoints": 8.1
+        },
+        {
+          "name": "Jeremiyah Love",
+          "pos": "RB",
+          "nfl": "ARI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 13.8,
+          "last3AvgPoints": 13.8,
+          "projPoints": 9.9
+        },
+        {
+          "name": "Antonio Williams",
+          "pos": "WR",
+          "nfl": "WAS",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 21.3,
+          "last3AvgPoints": 18,
+          "projPoints": 11
+        },
+        {
+          "name": "Ted Hurst III",
+          "pos": "WR",
+          "nfl": "TB",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 10.1,
+          "last3AvgPoints": 13.2,
+          "projPoints": 6.9
+        },
+        {
+          "name": "Nico Collins",
+          "pos": "WR",
+          "nfl": "HOU",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 4.3,
+          "last3AvgPoints": 9.4,
+          "projPoints": 13.2
+        },
+        {
+          "name": "Garrett Wilson",
+          "pos": "WR",
+          "nfl": "NYJ",
+          "isStarter": true,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 25.6,
+          "last3AvgPoints": 17.6,
+          "projPoints": 12.6
+        },
+        {
+          "name": "Isiah Pacheco",
+          "pos": "RB",
+          "nfl": "DET",
+          "isStarter": false,
+          "status": "O",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 8.7,
+          "projPoints": 1.5
+        },
+        {
+          "name": "Tucker Kraft",
+          "pos": "TE",
+          "nfl": "GB",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 8.7,
+          "projPoints": null
+        },
+        {
+          "name": "Sean Tucker",
+          "pos": "RB",
+          "nfl": "TB",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 21.9,
+          "last3AvgPoints": 15.2,
+          "projPoints": 15.6
+        }
+      ],
+      "flaggedCount": 0,
+      "po": {
+        "week": 17,
+        "state": "raus"
+      }
+    },
+    {
+      "id": "beyaz-sleeper-1401860041555881984",
+      "platform": "sleeper",
+      "season": 2026,
+      "owner": "Bear Down",
+      "leagueName": "Big leagues ",
+      "emoji": "💤",
+      "teamName": "Milchreis",
+      "record": "9-19-0",
+      "players": [
+        {
+          "name": "Xavier Hutchinson",
+          "pos": "WR",
+          "nfl": "HOU",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 2,
+          "last3AvgPoints": 6.7,
+          "projPoints": 4.6
+        },
+        {
+          "name": "Emanuel Wilson",
+          "pos": "RB",
+          "nfl": "SEA",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 12.9,
+          "last3AvgPoints": 10.1,
+          "projPoints": 6
+        },
+        {
+          "name": "Blake Corum",
+          "pos": "RB",
+          "nfl": "LAR",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 14,
+          "last3AvgPoints": 16,
+          "projPoints": 14.9
+        },
+        {
+          "name": "Marvin Harrison Jr.",
+          "pos": "WR",
+          "nfl": "HOU",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 15.6,
+          "last3AvgPoints": 11.9,
+          "projPoints": 5.3
+        },
+        {
+          "name": "Jalen Coker",
+          "pos": "WR",
+          "nfl": "CAR",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 12.3,
+          "last3AvgPoints": 9.5,
+          "projPoints": 9.1
+        },
+        {
+          "name": "Omarion Hampton",
+          "pos": "RB",
+          "nfl": "LAC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 9.8,
+          "last3AvgPoints": 9.6,
+          "projPoints": 11
+        },
+        {
+          "name": "Colston Loveland",
+          "pos": "TE",
+          "nfl": "CHI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.7,
+          "last3AvgPoints": 3.7,
+          "projPoints": 9.1
+        },
+        {
+          "name": "Jeremiyah Love",
+          "pos": "RB",
+          "nfl": "ARI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 12.3,
+          "last3AvgPoints": 12.3,
+          "projPoints": 9
+        },
+        {
+          "name": "Josh Cameron",
+          "pos": "WR",
+          "nfl": "JAX",
+          "isStarter": false,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 5.5,
+          "projPoints": 4.8
+        },
+        {
+          "name": "Darren Waller",
+          "pos": "TE",
+          "nfl": "CAR",
+          "isStarter": true,
+          "status": "O",
+          "flag": true,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 5
+        },
+        {
+          "name": "Patrick Mahomes",
+          "pos": "QB",
+          "nfl": "KC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 14.8,
+          "last3AvgPoints": 12.4,
+          "projPoints": 19.7
+        },
+        {
+          "name": "DJ Moore",
+          "pos": "WR",
+          "nfl": "BUF",
+          "isStarter": true,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 12.5,
+          "last3AvgPoints": 18.4,
+          "projPoints": 12.7
+        },
+        {
+          "name": "Rico Dowdle",
+          "pos": "RB",
+          "nfl": "PIT",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.6,
+          "last3AvgPoints": 4,
+          "projPoints": 9
+        },
+        {
+          "name": "Amon-Ra St. Brown",
+          "pos": "WR",
+          "nfl": "DET",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 12.9,
+          "last3AvgPoints": 12.7,
+          "projPoints": 14.9
+        },
+        {
+          "name": "Parker Washington",
+          "pos": "WR",
+          "nfl": "JAX",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 0.9,
+          "last3AvgPoints": 3.4,
+          "projPoints": 12.5
+        }
+      ],
+      "flaggedCount": 1,
+      "po": {
+        "week": 17,
+        "state": "raus"
+      }
+    },
+    {
+      "id": "beyaz-sleeper-1312955101303824384",
+      "platform": "sleeper",
+      "season": 2026,
+      "owner": "Bear Down",
+      "leagueName": "Bears Interleague",
+      "emoji": "💤",
+      "teamName": "Milchreis",
+      "record": "8-20-0",
+      "players": [
+        {
+          "name": "Bo Nix",
+          "pos": "QB",
+          "nfl": "DEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 18.4,
+          "last3AvgPoints": 19.9,
+          "projPoints": 15
+        },
+        {
+          "name": "Xavier Worthy",
+          "pos": "WR",
+          "nfl": "KC",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 0.2,
+          "last3AvgPoints": 1.2,
+          "projPoints": 5.8
+        },
+        {
+          "name": "Colston Loveland",
+          "pos": "TE",
+          "nfl": "CHI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 5.2,
+          "last3AvgPoints": 5.2,
+          "projPoints": 11.4
+        },
+        {
+          "name": "TreVeyon Henderson",
+          "pos": "RB",
+          "nfl": "NE",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 3.1
+        },
+        {
+          "name": "Kyle Monangai",
+          "pos": "RB",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": "O",
+          "flag": true,
+          "lastGamePoints": 8.3,
+          "last3AvgPoints": 12.5,
+          "projPoints": null
+        },
+        {
+          "name": "Jeremiyah Love",
+          "pos": "RB",
+          "nfl": "ARI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 13.8,
+          "last3AvgPoints": 13.8,
+          "projPoints": 9.9
+        },
+        {
+          "name": "KC Concepcion Jr.",
+          "pos": "WR",
+          "nfl": "CLE",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 5.5,
+          "last3AvgPoints": 9.3,
+          "projPoints": 12.3
+        },
+        {
+          "name": "Keenan Allen",
+          "pos": "WR",
+          "nfl": "SF",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 14.9,
+          "last3AvgPoints": 8,
+          "projPoints": 8.2
+        },
+        {
+          "name": "Mike Evans",
+          "pos": "WR",
+          "nfl": "SF",
+          "isStarter": false,
+          "status": "O",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 9.2,
+          "projPoints": 14.3
+        },
+        {
+          "name": "DJ Moore",
+          "pos": "WR",
+          "nfl": "BUF",
+          "isStarter": true,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 14,
+          "last3AvgPoints": 21.1,
+          "projPoints": 14.8
+        },
+        {
+          "name": "Mike Gesicki",
+          "pos": "TE",
+          "nfl": "CIN",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 8.1,
+          "last3AvgPoints": 7,
+          "projPoints": 9
+        },
+        {
+          "name": "David Montgomery",
+          "pos": "RB",
+          "nfl": "HOU",
+          "isStarter": false,
+          "status": "IR",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "CeeDee Lamb",
+          "pos": "WR",
+          "nfl": "DAL",
+          "isStarter": true,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 11.2,
+          "last3AvgPoints": 7.7,
+          "projPoints": 18.9
+        },
+        {
+          "name": "Justin Herbert",
+          "pos": "QB",
+          "nfl": "LAC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 19.9,
+          "last3AvgPoints": 25.3,
+          "projPoints": 14.5
+        },
+        {
+          "name": "Rachaad White",
+          "pos": "RB",
+          "nfl": "WAS",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.2,
+          "last3AvgPoints": 4,
+          "projPoints": 4.5
+        },
+        {
+          "name": "Chase Brown",
+          "pos": "RB",
+          "nfl": "CIN",
+          "isStarter": true,
+          "status": "O",
+          "flag": true,
+          "lastGamePoints": null,
+          "last3AvgPoints": 16.1,
+          "projPoints": 12.7
+        },
+        {
+          "name": "Zach Charbonnet",
+          "pos": "RB",
+          "nfl": "SEA",
+          "isStarter": false,
+          "status": "O",
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 12.3,
+          "projPoints": 14.5
+        }
+      ],
+      "flaggedCount": 2,
+      "po": {
+        "week": 17,
+        "state": "raus"
+      }
+    },
+    {
+      "id": "beyaz-sleeper-1402001617124884480",
+      "platform": "sleeper",
+      "season": 2026,
+      "owner": "Bear Down",
+      "leagueName": "Draft and Stash",
+      "emoji": "💤",
+      "teamName": "Milchreis",
+      "record": "13-15-0",
+      "players": [
+        {
+          "name": "MarShawn Lloyd",
+          "pos": "RB",
+          "nfl": "GB",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Rome Odunze",
+          "pos": "WR",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 9.6,
+          "last3AvgPoints": 11.7,
+          "projPoints": 14.6
+        },
+        {
+          "name": "Jalen Coker",
+          "pos": "WR",
+          "nfl": "CAR",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 14.8,
+          "last3AvgPoints": 12.2,
+          "projPoints": 11.1
+        },
+        {
+          "name": "Pat Bryant",
+          "pos": "WR",
+          "nfl": "DEN",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 27.1,
+          "last3AvgPoints": 22.1,
+          "projPoints": 13.5
+        },
+        {
+          "name": "Quinshon Judkins",
+          "pos": "RB",
+          "nfl": "CLE",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 5,
+          "last3AvgPoints": 5,
+          "projPoints": 10.2
+        },
+        {
+          "name": "Colston Loveland",
+          "pos": "TE",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 5.2,
+          "last3AvgPoints": 5.2,
+          "projPoints": 11.4
+        },
+        {
+          "name": "Luther Burden III",
+          "pos": "WR",
+          "nfl": "CHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 5.2,
+          "last3AvgPoints": 13.5,
+          "projPoints": 14.4
+        },
+        {
+          "name": "Denzel Boston",
+          "pos": "WR",
+          "nfl": "CLE",
+          "isStarter": false,
+          "status": "Q",
+          "flag": false,
+          "lastGamePoints": 18.9,
+          "last3AvgPoints": 8.2,
+          "projPoints": 11.4
+        },
+        {
+          "name": "Eli Stowers",
+          "pos": "TE",
+          "nfl": "PHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 7.8,
+          "projPoints": 1.7
+        },
+        {
+          "name": "Eli Raridon",
+          "pos": "TE",
+          "nfl": "NE",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 16.5,
+          "projPoints": 5.6
+        },
+        {
+          "name": "Jared Goff",
+          "pos": "QB",
+          "nfl": "DET",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 13,
+          "last3AvgPoints": 15.1,
+          "projPoints": 16.2
+        },
+        {
+          "name": "Chris Godwin Jr.",
+          "pos": "WR",
+          "nfl": "TB",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 8.8,
+          "last3AvgPoints": 8.8,
+          "projPoints": 3.4
+        },
+        {
+          "name": "Lamar Jackson",
+          "pos": "QB",
+          "nfl": "BAL",
+          "isStarter": true,
+          "status": "IR",
+          "flag": true,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Tua Tagovailoa",
+          "pos": "QB",
+          "nfl": "FA",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "DeVonta Smith",
+          "pos": "WR",
+          "nfl": "PHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 7.4,
+          "last3AvgPoints": 13.7,
+          "projPoints": 13.4
+        },
+        {
+          "name": "Rhamondre Stevenson",
+          "pos": "RB",
+          "nfl": "NE",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 8.4,
+          "last3AvgPoints": 10.8,
+          "projPoints": 14.7
+        },
+        {
+          "name": "Trey McBride",
+          "pos": "TE",
+          "nfl": "ARI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 4.2,
+          "last3AvgPoints": 8.7,
+          "projPoints": 16.2
+        },
+        {
+          "name": "Sean Tucker",
+          "pos": "RB",
+          "nfl": "TB",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 21.9,
+          "last3AvgPoints": 15.2,
+          "projPoints": 15.6
+        },
+        {
+          "name": "Keaton Mitchell",
+          "pos": "RB",
+          "nfl": "LAC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 0.7,
+          "last3AvgPoints": 1.3,
+          "projPoints": 2.6
+        },
+        {
+          "name": "Quentin Johnston",
+          "pos": "WR",
+          "nfl": "LAC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 15.4,
+          "last3AvgPoints": 17.4,
+          "projPoints": 7.9
+        }
+      ],
+      "flaggedCount": 1,
+      "po": {
+        "week": 17,
+        "state": "raus"
       }
     },
     {
@@ -1314,1214 +2758,8 @@ const STATUS_REPORT_DATA = {
         ],
         "rid": 1,
         "orid": 9
-      }
-    },
-    {
-      "id": "beyaz-sleeper-1312748395584036864",
-      "platform": "sleeper",
-      "season": 2026,
-      "owner": "Bear Down",
-      "leagueName": "Any Given Dynasty",
-      "emoji": "💤",
-      "teamName": "Disaster Expedition ",
-      "record": "6-8-0",
-      "players": [
-        {
-          "name": "Caleb Williams",
-          "pos": "QB",
-          "nfl": "CHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 7.4,
-          "last3AvgPoints": 19.3,
-          "projPoints": 19.8
-        },
-        {
-          "name": "Rome Odunze",
-          "pos": "WR",
-          "nfl": "CHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 9.6,
-          "last3AvgPoints": 11.7,
-          "projPoints": 14.5
-        },
-        {
-          "name": "Troy Franklin",
-          "pos": "WR",
-          "nfl": "DEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 5.7,
-          "last3AvgPoints": 8.3,
-          "projPoints": 1
-        },
-        {
-          "name": "Ladd McConkey",
-          "pos": "WR",
-          "nfl": "LAC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 10.2,
-          "last3AvgPoints": 10.8,
-          "projPoints": 12.7
-        },
-        {
-          "name": "Ricky Pearsall",
-          "pos": "WR",
-          "nfl": "SF",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Jalen Coker",
-          "pos": "WR",
-          "nfl": "CAR",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 14.8,
-          "last3AvgPoints": 12.2,
-          "projPoints": 11.1
-        },
-        {
-          "name": "Woody Marks",
-          "pos": "RB",
-          "nfl": "HOU",
-          "isStarter": false,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 9.9,
-          "last3AvgPoints": 7.7,
-          "projPoints": 10
-        },
-        {
-          "name": "Tory Horton",
-          "pos": "WR",
-          "nfl": "SEA",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 1.9,
-          "projPoints": 2.5
-        },
-        {
-          "name": "Omarion Hampton",
-          "pos": "RB",
-          "nfl": "LAC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 10.8,
-          "last3AvgPoints": 10.8,
-          "projPoints": 12
-        },
-        {
-          "name": "TreVeyon Henderson",
-          "pos": "RB",
-          "nfl": "NE",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": 3.1
-        },
-        {
-          "name": "Germie Bernard",
-          "pos": "WR",
-          "nfl": "PIT",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 8.3,
-          "last3AvgPoints": 8.2,
-          "projPoints": 7.5
-        },
-        {
-          "name": "Carnell Tate",
-          "pos": "WR",
-          "nfl": "TEN",
-          "isStarter": false,
-          "status": "O",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 14.2,
-          "projPoints": 14.9
-        },
-        {
-          "name": "Nicholas Singleton",
-          "pos": "RB",
-          "nfl": "TEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 1.5,
-          "projPoints": 0.9
-        },
-        {
-          "name": "Drew Allar",
-          "pos": "QB",
-          "nfl": "PIT",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 7.8,
-          "last3AvgPoints": 7.8,
-          "projPoints": 14.7
-        },
-        {
-          "name": "Demond Claiborne",
-          "pos": "RB",
-          "nfl": "MIN",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Hunter Henry",
-          "pos": "TE",
-          "nfl": "NE",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.7,
-          "last3AvgPoints": 8.7,
-          "projPoints": 7.8
-        },
-        {
-          "name": "Aaron Jones Sr.",
-          "pos": "RB",
-          "nfl": "MIN",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 12.5,
-          "last3AvgPoints": 10.5,
-          "projPoints": 10.7
-        },
-        {
-          "name": "Kyler Murray",
-          "pos": "QB",
-          "nfl": "MIN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Brock Purdy",
-          "pos": "QB",
-          "nfl": "SF",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 4.6,
-          "last3AvgPoints": 15.9,
-          "projPoints": 21.7
-        },
-        {
-          "name": "Jordan Mason",
-          "pos": "RB",
-          "nfl": "MIN",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 8.5,
-          "last3AvgPoints": 7.8,
-          "projPoints": 9.2
-        },
-        {
-          "name": "Anthony Richardson Sr.",
-          "pos": "QB",
-          "nfl": "IND",
-          "isStarter": false,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 20.4,
-          "last3AvgPoints": 21.1,
-          "projPoints": 14.5
-        },
-        {
-          "name": "Brenton Strange",
-          "pos": "TE",
-          "nfl": "JAX",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 7.5,
-          "last3AvgPoints": 5.8,
-          "projPoints": 9.7
-        },
-        {
-          "name": "Michael Mayer",
-          "pos": "TE",
-          "nfl": "LV",
-          "isStarter": false,
-          "status": "O",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 4.8,
-          "projPoints": 7.1
-        }
-      ],
-      "flaggedCount": 0,
-      "po": {
-        "week": 17,
-        "state": "raus"
-      }
-    },
-    {
-      "id": "beyaz-sleeper-1318211269970399232",
-      "platform": "sleeper",
-      "season": 2026,
-      "owner": "Bear Down",
-      "leagueName": "Nerdball Dynasty",
-      "emoji": "💤",
-      "teamName": "Milchreis",
-      "record": "3-11-0",
-      "players": [
-        {
-          "name": "Jacob Saylors",
-          "pos": "RB",
-          "nfl": "DET",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 0.3,
-          "last3AvgPoints": 0.5,
-          "projPoints": 0.3
-        },
-        {
-          "name": "Joe Milton",
-          "pos": "QB",
-          "nfl": "PHI",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 12.9,
-          "projPoints": null
-        },
-        {
-          "name": "Brevyn Spann-Ford",
-          "pos": "TE",
-          "nfl": "DAL",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 18.3,
-          "last3AvgPoints": 10.7,
-          "projPoints": 6.1
-        },
-        {
-          "name": "George Holani",
-          "pos": "RB",
-          "nfl": "SEA",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Tez Johnson",
-          "pos": "WR",
-          "nfl": "TB",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 0.1,
-          "last3AvgPoints": 0.6,
-          "projPoints": 2.5
-        },
-        {
-          "name": "Bhayshul Tuten",
-          "pos": "RB",
-          "nfl": "JAX",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 11.5,
-          "last3AvgPoints": 12.9,
-          "projPoints": 11.5
-        },
-        {
-          "name": "Quinn Ewers",
-          "pos": "QB",
-          "nfl": "JAX",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 2.9,
-          "projPoints": null
-        },
-        {
-          "name": "Jordan Watkins",
-          "pos": "WR",
-          "nfl": "SF",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 1.4,
-          "projPoints": 2.5
-        },
-        {
-          "name": "Gavin Bartholomew",
-          "pos": "TE",
-          "nfl": "MIN",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Konata Mumpfield",
-          "pos": "WR",
-          "nfl": "LAR",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 10.3,
-          "last3AvgPoints": 10.5,
-          "projPoints": 10.4
-        },
-        {
-          "name": "Max Klare",
-          "pos": "TE",
-          "nfl": "LAR",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 2.6,
-          "projPoints": 3.4
-        },
-        {
-          "name": "Nicholas Singleton",
-          "pos": "RB",
-          "nfl": "TEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 1,
-          "projPoints": 0.8
-        },
-        {
-          "name": "Makai Lemon",
-          "pos": "WR",
-          "nfl": "PHI",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 5.4,
-          "last3AvgPoints": 6.8,
-          "projPoints": 4.9
-        },
-        {
-          "name": "Sam Roush",
-          "pos": "TE",
-          "nfl": "CHI",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 2.5,
-          "last3AvgPoints": 3.2,
-          "projPoints": 3.2
-        },
-        {
-          "name": "Chris Brazzell II",
-          "pos": "WR",
-          "nfl": "CAR",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Travis Kelce",
-          "pos": "TE",
-          "nfl": "KC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 9,
-          "last3AvgPoints": 12.4,
-          "projPoints": 10.2
-        },
-        {
-          "name": "Hunter Henry",
-          "pos": "TE",
-          "nfl": "NE",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 2.7,
-          "last3AvgPoints": 7,
-          "projPoints": 6.2
-        },
-        {
-          "name": "Demarcus Robinson",
-          "pos": "WR",
-          "nfl": "SF",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 9.9,
-          "last3AvgPoints": 6,
-          "projPoints": 0.5
-        },
-        {
-          "name": "Cooper Kupp",
-          "pos": "WR",
-          "nfl": "SEA",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1.7,
-          "last3AvgPoints": 7.3,
-          "projPoints": 5.5
-        },
-        {
-          "name": "George Kittle",
-          "pos": "TE",
-          "nfl": "SF",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.7,
-          "last3AvgPoints": 8.3,
-          "projPoints": 11.4
-        },
-        {
-          "name": "Courtland Sutton",
-          "pos": "WR",
-          "nfl": "DEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1.3,
-          "last3AvgPoints": 3,
-          "projPoints": 3.3
-        },
-        {
-          "name": "Devin Singletary",
-          "pos": "RB",
-          "nfl": "NYG",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1,
-          "last3AvgPoints": 1.2,
-          "projPoints": 1.3
-        },
-        {
-          "name": "Colby Parkinson",
-          "pos": "TE",
-          "nfl": "LAR",
-          "isStarter": false,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 5,
-          "last3AvgPoints": 7.5,
-          "projPoints": 5
-        },
-        {
-          "name": "Tutu Atwell",
-          "pos": "WR",
-          "nfl": "LAR",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 2,
-          "last3AvgPoints": 4.2,
-          "projPoints": 2.6
-        },
-        {
-          "name": "Tommy Tremble",
-          "pos": "TE",
-          "nfl": "CAR",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": -0.1,
-          "last3AvgPoints": 12.4,
-          "projPoints": 4
-        },
-        {
-          "name": "Cade Otton",
-          "pos": "TE",
-          "nfl": "TB",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.6,
-          "last3AvgPoints": 8.3,
-          "projPoints": 4.7
-        },
-        {
-          "name": "Brock Purdy",
-          "pos": "QB",
-          "nfl": "SF",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 4.6,
-          "last3AvgPoints": 15.9,
-          "projPoints": 21.7
-        },
-        {
-          "name": "Rashid Shaheed",
-          "pos": "WR",
-          "nfl": "SEA",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3,
-          "last3AvgPoints": 2.5,
-          "projPoints": 4.8
-        },
-        {
-          "name": "Parker Washington",
-          "pos": "WR",
-          "nfl": "JAX",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 0.9,
-          "last3AvgPoints": 3.4,
-          "projPoints": 12.5
-        },
-        {
-          "name": "Kayshon Boutte",
-          "pos": "WR",
-          "nfl": "HOU",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": 2.1
-        }
-      ],
-      "flaggedCount": 0,
-      "po": {
-        "week": 17,
-        "state": "raus"
-      }
-    },
-    {
-      "id": "beyaz-sleeper-1427770891743268864",
-      "platform": "sleeper",
-      "season": 2026,
-      "owner": "Bear Down",
-      "leagueName": "Foodball",
-      "emoji": "💤",
-      "teamName": "Milchreis",
-      "record": "1-3-0",
-      "players": [
-        {
-          "name": "Drake Maye",
-          "pos": "QB",
-          "nfl": "NE",
-          "isStarter": false,
-          "status": "O",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Jonathon Brooks",
-          "pos": "RB",
-          "nfl": "CAR",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 2.5,
-          "last3AvgPoints": 7.3,
-          "projPoints": 3.4
-        },
-        {
-          "name": "Rome Odunze",
-          "pos": "WR",
-          "nfl": "CHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 9.6,
-          "last3AvgPoints": 11.7,
-          "projPoints": 14.5
-        },
-        {
-          "name": "Brian Thomas Jr.",
-          "pos": "WR",
-          "nfl": "JAX",
-          "isStarter": false,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 3.5,
-          "last3AvgPoints": 2.8,
-          "projPoints": 4.1
-        },
-        {
-          "name": "Matthew Golden",
-          "pos": "WR",
-          "nfl": "GB",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 16.5,
-          "last3AvgPoints": 16.8,
-          "projPoints": 16.6
-        },
-        {
-          "name": "Colston Loveland",
-          "pos": "TE",
-          "nfl": "CHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 5.2,
-          "last3AvgPoints": 5.2,
-          "projPoints": 11.3
-        },
-        {
-          "name": "Omar Cooper Jr.",
-          "pos": "WR",
-          "nfl": "NYJ",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 16.2,
-          "last3AvgPoints": 7.8,
-          "projPoints": 9.1
-        },
-        {
-          "name": "Carnell Tate",
-          "pos": "WR",
-          "nfl": "TEN",
-          "isStarter": false,
-          "status": "O",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 14.2,
-          "projPoints": 14.9
-        },
-        {
-          "name": "Malachi Fields",
-          "pos": "WR",
-          "nfl": "NYG",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1.9,
-          "last3AvgPoints": 1.7,
-          "projPoints": 8.4
-        },
-        {
-          "name": "Jeremiyah Love",
-          "pos": "RB",
-          "nfl": "ARI",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 13.8,
-          "last3AvgPoints": 13.8,
-          "projPoints": 9.9
-        },
-        {
-          "name": "Antonio Williams",
-          "pos": "WR",
-          "nfl": "WAS",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 21.3,
-          "last3AvgPoints": 18,
-          "projPoints": 11
-        },
-        {
-          "name": "Ted Hurst III",
-          "pos": "WR",
-          "nfl": "TB",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 10.1,
-          "last3AvgPoints": 13.2,
-          "projPoints": 6.9
-        },
-        {
-          "name": "Nico Collins",
-          "pos": "WR",
-          "nfl": "HOU",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 4.3,
-          "last3AvgPoints": 9.4,
-          "projPoints": 13.2
-        },
-        {
-          "name": "Garrett Wilson",
-          "pos": "WR",
-          "nfl": "NYJ",
-          "isStarter": true,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 25.6,
-          "last3AvgPoints": 17.6,
-          "projPoints": 12.6
-        },
-        {
-          "name": "Isiah Pacheco",
-          "pos": "RB",
-          "nfl": "DET",
-          "isStarter": false,
-          "status": "O",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 8.7,
-          "projPoints": 1.5
-        },
-        {
-          "name": "Tucker Kraft",
-          "pos": "TE",
-          "nfl": "GB",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 8.7,
-          "projPoints": null
-        },
-        {
-          "name": "Sean Tucker",
-          "pos": "RB",
-          "nfl": "TB",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 21.9,
-          "last3AvgPoints": 15.2,
-          "projPoints": 15.6
-        }
-      ],
-      "flaggedCount": 0,
-      "po": {
-        "week": 17,
-        "state": "raus"
-      }
-    },
-    {
-      "id": "beyaz-sleeper-1401860041555881984",
-      "platform": "sleeper",
-      "season": 2026,
-      "owner": "Bear Down",
-      "leagueName": "Big leagues ",
-      "emoji": "💤",
-      "teamName": "Milchreis",
-      "record": "9-19-0",
-      "players": [
-        {
-          "name": "Xavier Hutchinson",
-          "pos": "WR",
-          "nfl": "HOU",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 2,
-          "last3AvgPoints": 6.7,
-          "projPoints": 4.6
-        },
-        {
-          "name": "Emanuel Wilson",
-          "pos": "RB",
-          "nfl": "SEA",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 12.9,
-          "last3AvgPoints": 10.1,
-          "projPoints": 6
-        },
-        {
-          "name": "Blake Corum",
-          "pos": "RB",
-          "nfl": "LAR",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 14,
-          "last3AvgPoints": 16,
-          "projPoints": 14.9
-        },
-        {
-          "name": "Marvin Harrison Jr.",
-          "pos": "WR",
-          "nfl": "HOU",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 15.6,
-          "last3AvgPoints": 11.9,
-          "projPoints": 5.3
-        },
-        {
-          "name": "Jalen Coker",
-          "pos": "WR",
-          "nfl": "CAR",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 12.3,
-          "last3AvgPoints": 9.5,
-          "projPoints": 9.1
-        },
-        {
-          "name": "Omarion Hampton",
-          "pos": "RB",
-          "nfl": "LAC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 9.8,
-          "last3AvgPoints": 9.6,
-          "projPoints": 11
-        },
-        {
-          "name": "Colston Loveland",
-          "pos": "TE",
-          "nfl": "CHI",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.7,
-          "last3AvgPoints": 3.7,
-          "projPoints": 9
-        },
-        {
-          "name": "Jeremiyah Love",
-          "pos": "RB",
-          "nfl": "ARI",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 12.3,
-          "last3AvgPoints": 12.3,
-          "projPoints": 9
-        },
-        {
-          "name": "Josh Cameron",
-          "pos": "WR",
-          "nfl": "JAX",
-          "isStarter": false,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 5.5,
-          "projPoints": 4.8
-        },
-        {
-          "name": "Darren Waller",
-          "pos": "TE",
-          "nfl": "CAR",
-          "isStarter": true,
-          "status": "O",
-          "flag": true,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": 5.1
-        },
-        {
-          "name": "Patrick Mahomes",
-          "pos": "QB",
-          "nfl": "KC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 14.8,
-          "last3AvgPoints": 12.4,
-          "projPoints": 19.7
-        },
-        {
-          "name": "DJ Moore",
-          "pos": "WR",
-          "nfl": "BUF",
-          "isStarter": true,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 12.5,
-          "last3AvgPoints": 18.4,
-          "projPoints": 12.7
-        },
-        {
-          "name": "Rico Dowdle",
-          "pos": "RB",
-          "nfl": "PIT",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.6,
-          "last3AvgPoints": 4,
-          "projPoints": 9
-        },
-        {
-          "name": "Amon-Ra St. Brown",
-          "pos": "WR",
-          "nfl": "DET",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 12.9,
-          "last3AvgPoints": 12.7,
-          "projPoints": 15.1
-        },
-        {
-          "name": "Parker Washington",
-          "pos": "WR",
-          "nfl": "JAX",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 0.9,
-          "last3AvgPoints": 3.4,
-          "projPoints": 12.5
-        }
-      ],
-      "flaggedCount": 1,
-      "po": {
-        "week": 17,
-        "state": "raus"
-      }
-    },
-    {
-      "id": "beyaz-sleeper-1312955101303824384",
-      "platform": "sleeper",
-      "season": 2026,
-      "owner": "Bear Down",
-      "leagueName": "Bears Interleague",
-      "emoji": "💤",
-      "teamName": "Milchreis",
-      "record": "8-20-0",
-      "players": [
-        {
-          "name": "Bo Nix",
-          "pos": "QB",
-          "nfl": "DEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 18.4,
-          "last3AvgPoints": 19.9,
-          "projPoints": 15
-        },
-        {
-          "name": "Xavier Worthy",
-          "pos": "WR",
-          "nfl": "KC",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 0.2,
-          "last3AvgPoints": 1.2,
-          "projPoints": 5.8
-        },
-        {
-          "name": "Colston Loveland",
-          "pos": "TE",
-          "nfl": "CHI",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 5.2,
-          "last3AvgPoints": 5.2,
-          "projPoints": 11.3
-        },
-        {
-          "name": "TreVeyon Henderson",
-          "pos": "RB",
-          "nfl": "NE",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": 3.1
-        },
-        {
-          "name": "Kyle Monangai",
-          "pos": "RB",
-          "nfl": "CHI",
-          "isStarter": true,
-          "status": "O",
-          "flag": true,
-          "lastGamePoints": 8.3,
-          "last3AvgPoints": 12.5,
-          "projPoints": null
-        },
-        {
-          "name": "Jeremiyah Love",
-          "pos": "RB",
-          "nfl": "ARI",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 13.8,
-          "last3AvgPoints": 13.8,
-          "projPoints": 9.9
-        },
-        {
-          "name": "KC Concepcion Jr.",
-          "pos": "WR",
-          "nfl": "CLE",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 5.5,
-          "last3AvgPoints": 9.3,
-          "projPoints": 12.3
-        },
-        {
-          "name": "Keenan Allen",
-          "pos": "WR",
-          "nfl": "SF",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 14.9,
-          "last3AvgPoints": 8,
-          "projPoints": 8.2
-        },
-        {
-          "name": "Mike Evans",
-          "pos": "WR",
-          "nfl": "SF",
-          "isStarter": false,
-          "status": "O",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 9.2,
-          "projPoints": 14.3
-        },
-        {
-          "name": "DJ Moore",
-          "pos": "WR",
-          "nfl": "BUF",
-          "isStarter": true,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 14,
-          "last3AvgPoints": 21.1,
-          "projPoints": 14.8
-        },
-        {
-          "name": "Mike Gesicki",
-          "pos": "TE",
-          "nfl": "CIN",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 8.1,
-          "last3AvgPoints": 7,
-          "projPoints": 8.7
-        },
-        {
-          "name": "David Montgomery",
-          "pos": "RB",
-          "nfl": "HOU",
-          "isStarter": false,
-          "status": "IR",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "CeeDee Lamb",
-          "pos": "WR",
-          "nfl": "DAL",
-          "isStarter": true,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 11.2,
-          "last3AvgPoints": 7.7,
-          "projPoints": 18.9
-        },
-        {
-          "name": "Justin Herbert",
-          "pos": "QB",
-          "nfl": "LAC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 19.9,
-          "last3AvgPoints": 25.3,
-          "projPoints": 14.5
-        },
-        {
-          "name": "Rachaad White",
-          "pos": "RB",
-          "nfl": "WAS",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.2,
-          "last3AvgPoints": 4,
-          "projPoints": 4.5
-        },
-        {
-          "name": "Chase Brown",
-          "pos": "RB",
-          "nfl": "CIN",
-          "isStarter": true,
-          "status": "O",
-          "flag": true,
-          "lastGamePoints": null,
-          "last3AvgPoints": 16.1,
-          "projPoints": 12.3
-        },
-        {
-          "name": "Zach Charbonnet",
-          "pos": "RB",
-          "nfl": "SEA",
-          "isStarter": false,
-          "status": "O",
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 12.3,
-          "projPoints": 14.4
-        }
-      ],
-      "flaggedCount": 2,
-      "po": {
-        "week": 17,
-        "state": "raus"
-      }
+      },
+      "stale": true
     },
     {
       "id": "beyaz-sleeper-1402417765519781888",
@@ -2624,244 +2862,8 @@ const STATUS_REPORT_DATA = {
         ],
         "rid": 1,
         "orid": 5
-      }
-    },
-    {
-      "id": "beyaz-sleeper-1402001617124884480",
-      "platform": "sleeper",
-      "season": 2026,
-      "owner": "Bear Down",
-      "leagueName": "Draft and Stash",
-      "emoji": "💤",
-      "teamName": "Milchreis",
-      "record": "13-15-0",
-      "players": [
-        {
-          "name": "MarShawn Lloyd",
-          "pos": "RB",
-          "nfl": "GB",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Rome Odunze",
-          "pos": "WR",
-          "nfl": "CHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 9.6,
-          "last3AvgPoints": 11.7,
-          "projPoints": 14.5
-        },
-        {
-          "name": "Jalen Coker",
-          "pos": "WR",
-          "nfl": "CAR",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 14.8,
-          "last3AvgPoints": 12.2,
-          "projPoints": 11.1
-        },
-        {
-          "name": "Pat Bryant",
-          "pos": "WR",
-          "nfl": "DEN",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 27.1,
-          "last3AvgPoints": 22.1,
-          "projPoints": 13.5
-        },
-        {
-          "name": "Quinshon Judkins",
-          "pos": "RB",
-          "nfl": "CLE",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 5,
-          "last3AvgPoints": 5,
-          "projPoints": 10.2
-        },
-        {
-          "name": "Colston Loveland",
-          "pos": "TE",
-          "nfl": "CHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 5.2,
-          "last3AvgPoints": 5.2,
-          "projPoints": 11.3
-        },
-        {
-          "name": "Luther Burden III",
-          "pos": "WR",
-          "nfl": "CHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 5.2,
-          "last3AvgPoints": 13.5,
-          "projPoints": 14.3
-        },
-        {
-          "name": "Denzel Boston",
-          "pos": "WR",
-          "nfl": "CLE",
-          "isStarter": false,
-          "status": "Q",
-          "flag": false,
-          "lastGamePoints": 18.9,
-          "last3AvgPoints": 8.2,
-          "projPoints": 11.4
-        },
-        {
-          "name": "Eli Stowers",
-          "pos": "TE",
-          "nfl": "PHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 7.8,
-          "projPoints": 1.7
-        },
-        {
-          "name": "Eli Raridon",
-          "pos": "TE",
-          "nfl": "NE",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 16.5,
-          "projPoints": 5.6
-        },
-        {
-          "name": "Jared Goff",
-          "pos": "QB",
-          "nfl": "DET",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 13,
-          "last3AvgPoints": 15.1,
-          "projPoints": 16.4
-        },
-        {
-          "name": "Chris Godwin Jr.",
-          "pos": "WR",
-          "nfl": "TB",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 8.8,
-          "last3AvgPoints": 8.8,
-          "projPoints": 3.4
-        },
-        {
-          "name": "Lamar Jackson",
-          "pos": "QB",
-          "nfl": "BAL",
-          "isStarter": true,
-          "status": "IR",
-          "flag": true,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Tua Tagovailoa",
-          "pos": "QB",
-          "nfl": "FA",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "DeVonta Smith",
-          "pos": "WR",
-          "nfl": "PHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 7.4,
-          "last3AvgPoints": 13.7,
-          "projPoints": 13.3
-        },
-        {
-          "name": "Rhamondre Stevenson",
-          "pos": "RB",
-          "nfl": "NE",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 8.4,
-          "last3AvgPoints": 10.8,
-          "projPoints": 14.7
-        },
-        {
-          "name": "Trey McBride",
-          "pos": "TE",
-          "nfl": "ARI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 4.2,
-          "last3AvgPoints": 8.7,
-          "projPoints": 16.2
-        },
-        {
-          "name": "Sean Tucker",
-          "pos": "RB",
-          "nfl": "TB",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 21.9,
-          "last3AvgPoints": 15.2,
-          "projPoints": 15.6
-        },
-        {
-          "name": "Keaton Mitchell",
-          "pos": "RB",
-          "nfl": "LAC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 0.7,
-          "last3AvgPoints": 1.3,
-          "projPoints": 2.6
-        },
-        {
-          "name": "Quentin Johnston",
-          "pos": "WR",
-          "nfl": "LAC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 15.4,
-          "last3AvgPoints": 17.4,
-          "projPoints": 7.9
-        }
-      ],
-      "flaggedCount": 1,
-      "po": {
-        "week": 17,
-        "state": "raus"
-      }
+      },
+      "stale": true
     },
     {
       "id": "felix-espn-91260355",
@@ -3727,6 +3729,444 @@ const STATUS_REPORT_DATA = {
       }
     },
     {
+      "id": "felix-sleeper-1402417765519781888",
+      "platform": "sleeper",
+      "season": 2026,
+      "owner": "TeamBeermode",
+      "leagueName": "Double Doink",
+      "emoji": "💤",
+      "teamName": "TeamBeermode",
+      "record": "14-9-5",
+      "players": [
+        {
+          "name": "Brandon Aubrey",
+          "pos": "K",
+          "nfl": "DAL",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 8,
+          "last3AvgPoints": 6.5,
+          "projPoints": 9.1
+        },
+        {
+          "name": "Cam Little",
+          "pos": "K",
+          "nfl": "JAX",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 18,
+          "last3AvgPoints": 13,
+          "projPoints": 9.4
+        },
+        {
+          "name": "Baltimore Ravens",
+          "pos": "DEF",
+          "nfl": "BAL",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 10,
+          "last3AvgPoints": 10,
+          "projPoints": 4
+        },
+        {
+          "name": "Chicago Bears",
+          "pos": "DEF",
+          "nfl": "CHI",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 7,
+          "last3AvgPoints": 4.7,
+          "projPoints": 6.7
+        },
+        {
+          "name": "Los Angeles Chargers",
+          "pos": "DEF",
+          "nfl": "LAC",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 11,
+          "last3AvgPoints": 13.3,
+          "projPoints": 4.5
+        },
+        {
+          "name": "Philadelphia Eagles",
+          "pos": "DEF",
+          "nfl": "PHI",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 2,
+          "last3AvgPoints": 4,
+          "projPoints": 3
+        }
+      ],
+      "flaggedCount": 0,
+      "po": {
+        "week": 17,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "Milchreis",
+        "oppRecord": "15-8-5",
+        "oppStarters": [
+          [
+            "Cameron Dicker",
+            "K",
+            "LAC",
+            null
+          ],
+          [
+            "Minnesota Vikings",
+            "DEF",
+            "MIN",
+            null
+          ]
+        ],
+        "rid": 5,
+        "orid": 1
+      }
+    },
+    {
+      "id": "felix-sleeper-1402001617124884480",
+      "platform": "sleeper",
+      "season": 2026,
+      "owner": "TeamBeermode",
+      "leagueName": "Draft and Stash",
+      "emoji": "💤",
+      "teamName": "TeamBeermode",
+      "record": "15-13-0",
+      "players": [
+        {
+          "name": "Jayden Daniels",
+          "pos": "QB",
+          "nfl": "WAS",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 13.4,
+          "last3AvgPoints": 14.6,
+          "projPoints": 17.6
+        },
+        {
+          "name": "Blake Corum",
+          "pos": "RB",
+          "nfl": "LAR",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 15.5,
+          "last3AvgPoints": 17,
+          "projPoints": 15.8
+        },
+        {
+          "name": "Ladd McConkey",
+          "pos": "WR",
+          "nfl": "LAC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 10.2,
+          "last3AvgPoints": 10.8,
+          "projPoints": 12.7
+        },
+        {
+          "name": "Kimani Vidal",
+          "pos": "RB",
+          "nfl": "LAC",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": 3.1
+        },
+        {
+          "name": "Tyrone Tracy Jr.",
+          "pos": "RB",
+          "nfl": "NYG",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 6.8,
+          "last3AvgPoints": 7.4,
+          "projPoints": 12.5
+        },
+        {
+          "name": "Tory Horton",
+          "pos": "WR",
+          "nfl": "SEA",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": null,
+          "last3AvgPoints": 1.9,
+          "projPoints": 2.5
+        },
+        {
+          "name": "Mason Taylor",
+          "pos": "TE",
+          "nfl": "NYJ",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.5,
+          "last3AvgPoints": 8.9,
+          "projPoints": 6.3
+        },
+        {
+          "name": "Emeka Egbuka",
+          "pos": "WR",
+          "nfl": "TB",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 22.9,
+          "last3AvgPoints": 12,
+          "projPoints": 8.6
+        },
+        {
+          "name": "Tyler Shough",
+          "pos": "QB",
+          "nfl": "NO",
+          "isStarter": true,
+          "status": "O",
+          "flag": true,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Omar Cooper Jr.",
+          "pos": "WR",
+          "nfl": "NYJ",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 16.2,
+          "last3AvgPoints": 7.8,
+          "projPoints": 9.1
+        },
+        {
+          "name": "Malachi Fields",
+          "pos": "WR",
+          "nfl": "NYG",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 1.9,
+          "last3AvgPoints": 1.7,
+          "projPoints": 8.1
+        },
+        {
+          "name": "De'Zhaun Stribling",
+          "pos": "WR",
+          "nfl": "SF",
+          "isStarter": true,
+          "status": "IR",
+          "flag": true,
+          "lastGamePoints": null,
+          "last3AvgPoints": null,
+          "projPoints": null
+        },
+        {
+          "name": "Hunter Henry",
+          "pos": "TE",
+          "nfl": "NE",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.7,
+          "last3AvgPoints": 8.7,
+          "projPoints": 7.8
+        },
+        {
+          "name": "Christian McCaffrey",
+          "pos": "RB",
+          "nfl": "SF",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 9.7,
+          "last3AvgPoints": 17.2,
+          "projPoints": 20.5
+        },
+        {
+          "name": "Isaiah Likely",
+          "pos": "TE",
+          "nfl": "NYG",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 22.6,
+          "last3AvgPoints": 15.4,
+          "projPoints": 14.4
+        },
+        {
+          "name": "Rachaad White",
+          "pos": "RB",
+          "nfl": "WAS",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 3.2,
+          "last3AvgPoints": 4,
+          "projPoints": 4.5
+        },
+        {
+          "name": "Chris Olave",
+          "pos": "WR",
+          "nfl": "NO",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 16.9,
+          "last3AvgPoints": 21.3,
+          "projPoints": 15.5
+        },
+        {
+          "name": "Jameson Williams",
+          "pos": "WR",
+          "nfl": "DET",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 16,
+          "last3AvgPoints": 20.4,
+          "projPoints": 13.1
+        },
+        {
+          "name": "Kenneth Walker III",
+          "pos": "RB",
+          "nfl": "KC",
+          "isStarter": true,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 17.1,
+          "last3AvgPoints": 17.5,
+          "projPoints": 21.7
+        },
+        {
+          "name": "Jalen Nailor",
+          "pos": "WR",
+          "nfl": "LV",
+          "isStarter": false,
+          "status": null,
+          "flag": false,
+          "lastGamePoints": 1.5,
+          "last3AvgPoints": 1.6,
+          "projPoints": 3.7
+        }
+      ],
+      "flaggedCount": 2,
+      "po": {
+        "week": 17,
+        "state": "drin",
+        "round": "Halbfinale",
+        "left": 2,
+        "opp": "m0un",
+        "oppRecord": "21-7-0",
+        "oppStarters": [
+          [
+            "Joe Burrow",
+            "QB",
+            "CIN",
+            null
+          ],
+          [
+            "Bo Nix",
+            "QB",
+            "DEN",
+            null
+          ],
+          [
+            "Omarion Hampton",
+            "RB",
+            "LAC",
+            null
+          ],
+          [
+            "Javonte Williams",
+            "RB",
+            "DAL",
+            null
+          ],
+          [
+            "Chuba Hubbard",
+            "RB",
+            "CAR",
+            null
+          ],
+          [
+            "Jaxon Smith-Njigba",
+            "WR",
+            "SEA",
+            null
+          ],
+          [
+            "Mike Evans",
+            "WR",
+            "SF",
+            "O"
+          ],
+          [
+            "Brian Thomas Jr.",
+            "WR",
+            "JAX",
+            "Q"
+          ],
+          [
+            "George Kittle",
+            "TE",
+            "SF",
+            null
+          ],
+          [
+            "Jake Ferguson",
+            "TE",
+            "DAL",
+            "IR"
+          ],
+          [
+            "Woody Marks",
+            "RB",
+            "HOU",
+            "Q"
+          ],
+          [
+            "Stefon Diggs",
+            "WR",
+            "WAS",
+            null
+          ],
+          [
+            "Chris Rodriguez Jr.",
+            "RB",
+            "JAX",
+            null
+          ],
+          [
+            "Deebo Samuel Sr.",
+            "WR",
+            "SF",
+            "O"
+          ],
+          [
+            "Colby Parkinson",
+            "TE",
+            "LAR",
+            "Q"
+          ]
+        ],
+        "rid": 3,
+        "orid": 11
+      }
+    },
+    {
       "id": "felix-sleeper-1312799736218017792",
       "platform": "sleeper",
       "season": 2026,
@@ -3994,7 +4434,8 @@ const STATUS_REPORT_DATA = {
       "po": {
         "week": 17,
         "state": "raus"
-      }
+      },
+      "stale": true
     },
     {
       "id": "felix-sleeper-1427770891743268864",
@@ -4260,445 +4701,8 @@ const STATUS_REPORT_DATA = {
         ],
         "rid": 9,
         "orid": 10
-      }
-    },
-    {
-      "id": "felix-sleeper-1402417765519781888",
-      "platform": "sleeper",
-      "season": 2026,
-      "owner": "TeamBeermode",
-      "leagueName": "Double Doink",
-      "emoji": "💤",
-      "teamName": "TeamBeermode",
-      "record": "14-9-5",
-      "players": [
-        {
-          "name": "Brandon Aubrey",
-          "pos": "K",
-          "nfl": "DAL",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 8,
-          "last3AvgPoints": 6.5,
-          "projPoints": 9.1
-        },
-        {
-          "name": "Cam Little",
-          "pos": "K",
-          "nfl": "JAX",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 18,
-          "last3AvgPoints": 13,
-          "projPoints": 9.4
-        },
-        {
-          "name": "Baltimore Ravens",
-          "pos": "DEF",
-          "nfl": "BAL",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 10,
-          "last3AvgPoints": 10,
-          "projPoints": 4.1
-        },
-        {
-          "name": "Chicago Bears",
-          "pos": "DEF",
-          "nfl": "CHI",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 7,
-          "last3AvgPoints": 4.7,
-          "projPoints": 6.7
-        },
-        {
-          "name": "Los Angeles Chargers",
-          "pos": "DEF",
-          "nfl": "LAC",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 11,
-          "last3AvgPoints": 13.3,
-          "projPoints": 4.5
-        },
-        {
-          "name": "Philadelphia Eagles",
-          "pos": "DEF",
-          "nfl": "PHI",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 2,
-          "last3AvgPoints": 4,
-          "projPoints": 3
-        }
-      ],
-      "flaggedCount": 0,
-      "po": {
-        "week": 17,
-        "state": "drin",
-        "round": "Halbfinale",
-        "left": 2,
-        "opp": "Milchreis",
-        "oppRecord": "15-8-5",
-        "oppStarters": [
-          [
-            "Cameron Dicker",
-            "K",
-            "LAC",
-            null
-          ],
-          [
-            "Minnesota Vikings",
-            "DEF",
-            "MIN",
-            null
-          ]
-        ],
-        "rid": 5,
-        "orid": 1
-      }
-    },
-    {
-      "id": "felix-sleeper-1402001617124884480",
-      "platform": "sleeper",
-      "season": 2026,
-      "owner": "TeamBeermode",
-      "leagueName": "Draft and Stash",
-      "emoji": "💤",
-      "teamName": "TeamBeermode",
-      "record": "15-13-0",
-      "players": [
-        {
-          "name": "Jayden Daniels",
-          "pos": "QB",
-          "nfl": "WAS",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 13.4,
-          "last3AvgPoints": 14.6,
-          "projPoints": 17.6
-        },
-        {
-          "name": "Blake Corum",
-          "pos": "RB",
-          "nfl": "LAR",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 15.5,
-          "last3AvgPoints": 17,
-          "projPoints": 15.8
-        },
-        {
-          "name": "Ladd McConkey",
-          "pos": "WR",
-          "nfl": "LAC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 10.2,
-          "last3AvgPoints": 10.8,
-          "projPoints": 12.7
-        },
-        {
-          "name": "Kimani Vidal",
-          "pos": "RB",
-          "nfl": "LAC",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": 3.1
-        },
-        {
-          "name": "Tyrone Tracy Jr.",
-          "pos": "RB",
-          "nfl": "NYG",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 6.8,
-          "last3AvgPoints": 7.4,
-          "projPoints": 12.3
-        },
-        {
-          "name": "Tory Horton",
-          "pos": "WR",
-          "nfl": "SEA",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": null,
-          "last3AvgPoints": 1.9,
-          "projPoints": 2.5
-        },
-        {
-          "name": "Mason Taylor",
-          "pos": "TE",
-          "nfl": "NYJ",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.5,
-          "last3AvgPoints": 8.9,
-          "projPoints": 6.3
-        },
-        {
-          "name": "Emeka Egbuka",
-          "pos": "WR",
-          "nfl": "TB",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 22.9,
-          "last3AvgPoints": 12,
-          "projPoints": 8.6
-        },
-        {
-          "name": "Tyler Shough",
-          "pos": "QB",
-          "nfl": "NO",
-          "isStarter": true,
-          "status": "O",
-          "flag": true,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Omar Cooper Jr.",
-          "pos": "WR",
-          "nfl": "NYJ",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 16.2,
-          "last3AvgPoints": 7.8,
-          "projPoints": 9.1
-        },
-        {
-          "name": "Malachi Fields",
-          "pos": "WR",
-          "nfl": "NYG",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1.9,
-          "last3AvgPoints": 1.7,
-          "projPoints": 8.4
-        },
-        {
-          "name": "De'Zhaun Stribling",
-          "pos": "WR",
-          "nfl": "SF",
-          "isStarter": true,
-          "status": "IR",
-          "flag": true,
-          "lastGamePoints": null,
-          "last3AvgPoints": null,
-          "projPoints": null
-        },
-        {
-          "name": "Hunter Henry",
-          "pos": "TE",
-          "nfl": "NE",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.7,
-          "last3AvgPoints": 8.7,
-          "projPoints": 7.8
-        },
-        {
-          "name": "Christian McCaffrey",
-          "pos": "RB",
-          "nfl": "SF",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 9.7,
-          "last3AvgPoints": 17.2,
-          "projPoints": 20.5
-        },
-        {
-          "name": "Isaiah Likely",
-          "pos": "TE",
-          "nfl": "NYG",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 22.6,
-          "last3AvgPoints": 15.4,
-          "projPoints": 15
-        },
-        {
-          "name": "Rachaad White",
-          "pos": "RB",
-          "nfl": "WAS",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 3.2,
-          "last3AvgPoints": 4,
-          "projPoints": 4.5
-        },
-        {
-          "name": "Chris Olave",
-          "pos": "WR",
-          "nfl": "NO",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 16.9,
-          "last3AvgPoints": 21.3,
-          "projPoints": 15.5
-        },
-        {
-          "name": "Jameson Williams",
-          "pos": "WR",
-          "nfl": "DET",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 16,
-          "last3AvgPoints": 20.4,
-          "projPoints": 13.2
-        },
-        {
-          "name": "Kenneth Walker III",
-          "pos": "RB",
-          "nfl": "KC",
-          "isStarter": true,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 17.1,
-          "last3AvgPoints": 17.5,
-          "projPoints": 21.7
-        },
-        {
-          "name": "Jalen Nailor",
-          "pos": "WR",
-          "nfl": "LV",
-          "isStarter": false,
-          "status": null,
-          "flag": false,
-          "lastGamePoints": 1.5,
-          "last3AvgPoints": 1.6,
-          "projPoints": 3.7
-        }
-      ],
-      "flaggedCount": 2,
-      "po": {
-        "week": 17,
-        "state": "drin",
-        "round": "Halbfinale",
-        "left": 2,
-        "opp": "m0un",
-        "oppRecord": "21-7-0",
-        "oppStarters": [
-          [
-            "Joe Burrow",
-            "QB",
-            "CIN",
-            null
-          ],
-          [
-            "Bo Nix",
-            "QB",
-            "DEN",
-            null
-          ],
-          [
-            "Omarion Hampton",
-            "RB",
-            "LAC",
-            null
-          ],
-          [
-            "Javonte Williams",
-            "RB",
-            "DAL",
-            null
-          ],
-          [
-            "Chuba Hubbard",
-            "RB",
-            "CAR",
-            null
-          ],
-          [
-            "Jaxon Smith-Njigba",
-            "WR",
-            "SEA",
-            null
-          ],
-          [
-            "Mike Evans",
-            "WR",
-            "SF",
-            "O"
-          ],
-          [
-            "Brian Thomas Jr.",
-            "WR",
-            "JAX",
-            "Q"
-          ],
-          [
-            "George Kittle",
-            "TE",
-            "SF",
-            null
-          ],
-          [
-            "Jake Ferguson",
-            "TE",
-            "DAL",
-            "IR"
-          ],
-          [
-            "Woody Marks",
-            "RB",
-            "HOU",
-            "Q"
-          ],
-          [
-            "Stefon Diggs",
-            "WR",
-            "WAS",
-            null
-          ],
-          [
-            "Chris Rodriguez Jr.",
-            "RB",
-            "JAX",
-            null
-          ],
-          [
-            "Deebo Samuel Sr.",
-            "WR",
-            "SF",
-            "O"
-          ],
-          [
-            "Colby Parkinson",
-            "TE",
-            "LAR",
-            "Q"
-          ]
-        ],
-        "rid": 3,
-        "orid": 11
-      }
+      },
+      "stale": true
     }
   ]
 };
