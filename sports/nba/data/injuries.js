@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T04:01:22.510Z",
+  "updated": "2026-12-29T05:01:09.465Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -27,6 +27,7 @@ const NBA_INJURIES = {
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","OUT","2026-12-30","Knee",0,"2026-12-28"],
     "Dereck Lively II": ["DAL","Out","OUT","2027-01-01","Foot",0,"2026-12-28"],
+    "Derrick Jones Jr.": ["DEN","Day-To-Day","GTD","2026-12-28","Groin",0,"2026-12-29"],
     "Dillon Brooks": ["PHX","Out","OUT","2026-12-30","Knee",0,"2026-12-24"],
     "Donovan Clingan": ["POR","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-29"],
     "Draymond Green": ["GS","Out","OUT","2026-12-30","Rest",0,"2026-12-28"],
