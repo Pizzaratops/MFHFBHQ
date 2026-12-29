@@ -1,16 +1,15 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T23:01:30.934Z",
+  "updated": "2026-12-29T23:28:45.668Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Al Horford": ["GS","Day-To-Day","GTD","2026-12-30","Rest",0,"2026-12-29"],
-    "Anthony Davis": ["GS","Day-To-Day","GTD","2026-12-30","Not Injury Related",0,"2026-12-29"],
+    "Anthony Davis": ["GS","Day-To-Day","OUT","2027-01-02","Not Injury Related",0,"2026-12-29"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
-    "Baba Miller": ["LAC","Day-To-Day","","","",0,"2026-12-29"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bones Hyland": ["MIN","Out","GTD","2026-12-31","Ankle",0,"2026-12-28"],
@@ -20,7 +19,7 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
-    "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-29"],
+    "Darius Garland": ["LAC","Out","OUT","2026-12-31","Ankle",0,"2026-12-29"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Anthony Melton": ["GS","Out","GTD","2026-12-30","Knee",0,"2026-12-28"],
@@ -35,7 +34,6 @@ const NBA_INJURIES = {
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-12-30","Finger",0,"2026-12-29"],
-    "Isaiah Jackson": ["LAC","Out","","","",0,"2026-12-29"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Jalen Duren": ["DET","Out","GTD","2026-12-30","Hamstring",0,"2026-12-29"],
