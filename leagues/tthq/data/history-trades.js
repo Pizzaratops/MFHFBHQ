@@ -6,16 +6,31 @@
 //  players/picks = was das Team ABGIBT. Teamnamen wie damals oder heute. Pick: '2028 R1' oder, wenn er
 //  ursprünglich einem anderen Team gehörte, ['2028 R1', 'Seagulls']. Runden wie notiert: R6 war mit sechs Keepern
 //  die erste Draft-Runde. date = Tag bei ESPN, label = Anzeige, wenn der Tag unbekannt ist.
-//  Drei-Team-Trade: gets statt a/b, hier steht je Team, was es BEKAM.
+//  Drei-Team-Trade: gets statt a/b, hier steht je Team, was es BEKAM. undone = Tag, an dem der Trade rückgängig gemacht wurde.
 // ============================================================
 const HISTORY_TRADES = [
   // Aus den Notizen in picks.js (DRAFT_NOTES) und picks-live.js (manuell)
   { date: '2026-10-03', a: { team: 'Seagulls', picks: ['2026 R2', '2028 R3'] }, b: { team: 'Cooking Show', picks: ['2026 R2'] } },
   { date: '2026-08-12', a: { team: '3-POINT MAFIA', picks: ['2028 R1'] }, b: { team: 'Fighting Illini', picks: [['2026 R1', '3-POINT MAFIA']] } },
   { date: '2026-08-11', a: { team: 'Vancouver Curry-Wurst', picks: ['2027 R2'] }, b: { team: 'Fighting Illini', picks: ['2026 R2', 'zweimal 2026 R3'] } },
-  { date: '2026-01-27', a: { team: 'Neukoelln Hustlers', players: ['Cam Whitmore'], picks: ['2028 R1'] }, b: { team: '3-POINT MAFIA', players: ['Paolo Banchero'] } },
   // Liste „(Almost) All Trades“ von Beyaz (29.12.2026)
+  // Saison 2025/26 und Frühjahr 2025
+  { date: '2026-05-01', label: 'Frühjahr 2026', a: { team: 'Seagulls', players: ['LeBron James', 'Stephen Curry'], picks: ['2026 R1 (#11)', '2027 R2'] }, b: { team: 'Double Dribble Trouble', players: ['Kon Knueppel'] } },
+  { date: '2026-02-07', a: { team: '3-POINT MAFIA', picks: ['2026 R2', '2027 R2'] }, b: { team: 'Always Money In The BananaStand', players: ['Donte DiVincenzo', 'Jarace Walker'] } },
+  { date: '2026-01-28', undone: '2026-02-07', a: { team: 'Fighting Illini', players: ['Jimmy Butler III'] }, b: { team: '3-POINT MAFIA', picks: ['2026 R3'] } },
+  { date: '2026-01-27', a: { team: '3-POINT MAFIA', players: ['Paolo Banchero'], picks: ['2027 R3'] }, b: { team: 'Neukoelln Hustlers', players: ['Cam Whitmore'], picks: ['2027 R1', '2028 R1'] } },
+  { date: '2025-10-17', undone: '2026-02-07', a: { team: '3-POINT MAFIA', players: ['Victor Wembanyama'] }, b: { team: 'S-Town Grizzlies', players: ['Desmond Bane', "Kel'el Ware"], picks: ['2027 R1', '2028 R1'] } },
+  { date: '2025-10-17', a: { team: 'Anadolu Ballers', players: ['VJ Edgecombe'] }, b: { team: 'Fighting Illini', players: ['Bilal Coulibaly'], picks: [['2026 R1', 'Anadolu Ballers']] } },
+  { date: '2025-05-26', a: { team: 'Fighting Illini', players: ['Kristaps Porzingis'] }, b: { team: 'Neukoelln Hustlers', picks: ['2026 R1'] } },
+  { date: '2025-05-02', label: 'Frühjahr 2025', a: { team: 'S-Town Grizzlies', picks: ['2026 R1'] }, b: { team: 'Fighting Illini', picks: ['2025 2. Runde', '2025 3. Runde'] } },
+  { date: '2025-05-01', label: 'Frühjahr 2025', a: { team: 'Fighting Illini', picks: ['2025 1. Runde (#5)'] }, b: { team: 'Double Dribble Trouble', picks: ['2026 R1 (geschützt)'] } },
   // Saison 2024/25, ab Sommer 2024
+  { date: '2025-03-18', a: { team: 'Fighting Illini', players: ['Terrence Shannon Jr.', 'DaRon Holmes II'], picks: ['2025 3. Runde'] }, b: { team: 'Vancouver Curry-Wurst', players: ['Kawhi Leonard'] } },
+  { date: '2025-03-02', a: { team: 'Double Dribble Trouble', players: ['Paul George'] }, b: { team: 'Fighting Illini', players: ['Karlo Matkovic'], picks: ['2025 3. Runde', '2025 4. Runde'] } },
+  { date: '2025-02-05', a: { team: 'Always Money In The BananaStand', players: ['Dyson Daniels'] }, b: { team: 'Fighting Illini', players: ['Tobias Harris', 'Nick Smith Jr.'] } },
+  { date: '2025-01-23', a: { team: 'Always Money In The BananaStand', players: ['Miles McBride', 'Patrick Williams'] }, b: { team: 'Double Dribble Trouble', players: ['Nick Richards', 'Lindy Waters III'] } },
+  { date: '2025-01-06', a: { team: 'Neukoelln Hustlers', players: ['Jimmy Butler III'] }, b: { team: 'Fighting Illini', players: ['Deandre Ayton'] } },
+  { date: '2024-12-15', gets: [{ team: 'Fighting Illini', players: ['Zion Williamson'] }, { team: 'Cooking Show', players: ['Khris Middleton'] }, { team: 'Anadolu Ballers', players: ['Jalen Green', 'Ajay Mitchell'] }] },
   { date: '2024-11-17', a: { team: 'Fighting Illini', players: ['Andre Drummond', 'Jonathan Kuminga'] }, b: { team: 'Always Money In The BananaStand', players: ['Immanuel Quickley'] } },
   { date: '2024-10-30', a: { team: 'Cooking Show', players: ['Bilal Coulibaly'] }, b: { team: 'Fighting Illini', players: ['Matas Buzelis'] } },
   { date: '2024-10-29', a: { team: 'Fighting Illini', players: ['Dillon Jones', 'Nikola Topic'] }, b: { team: 'Double Dribble Trouble', players: ['Khris Middleton'] } },
