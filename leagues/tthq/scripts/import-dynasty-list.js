@@ -6,7 +6,8 @@
 //  node leagues/tthq/scripts/import-dynasty-list.js matt    <datei> [--date=YYYY-MM-DD] [--sheet=Categories]
 //      Matt Lawson, Tab „Categories“ (9-Cat). Ersetzt den Tab „Matt“ auf der Seite.
 //  node leagues/tthq/scripts/import-dynasty-list.js mfhfb   <datei> [--date=…]
-//      Beyaz' eigene Rangliste. Ersetzt die MFHFB-Liste im Mix.
+//      Beyaz' eigene Rangliste. Ersetzt die MFHFB-Liste im Mix. Geht auch ohne Kopfzeile mit
+//      zwei Spalten: Rang | „Name (TEAM - POS)“.
 //  node leagues/tthq/scripts/import-dynasty-list.js verlauf <datei> --date=… --phase=start|mitte|ende
 //      Alte Rangliste nur als Punkt im Verlauf nachtragen, ohne Einfluss auf den Mix.
 //
@@ -36,6 +37,13 @@ const wb = XLSX.readFile(file, { cellDates: true });
 const sheet = opt('sheet') || (kind === 'matt' ? wb.SheetNames.find(n => /^categories$/i.test(n.trim())) : wb.SheetNames[0]);
 if (!sheet || !wb.Sheets[sheet]) fail(`Tab „${opt('sheet') || 'Categories'}“ fehlt. Vorhanden: ${wb.SheetNames.join(', ')}`);
 const table = XLSX.utils.sheet_to_json(wb.Sheets[sheet], { header: 1, raw: false, defval: null, dateNF: 'yyyy-mm-dd' });
+// Ohne Kopfzeile, zwei Spalten: Rang | „Victor Wembanyama (SA - F,C)“ → in das übliche Format bringen
+const PLAIN = /^(.+?)\s*\(([A-Z]{2,4})\s*-\s*([A-Z,\/ ]+)\)$/, plain = r => Number.isFinite(parseInt(r[0], 10)) && String(r[1] || '').trim().match(PLAIN);
+if (table.filter(plain).length > table.length * 0.8) {
+  const rows = table.map(r => [r, plain(r)]), bad = rows.filter(([r, m]) => !m && r.some(c => c != null)).map(([r]) => r.join(' | '));
+  if (bad.length) console.warn(`Nicht lesbar: ${bad.join('; ')}`);
+  table.splice(0, table.length, ['Rank', 'Player', 'Team', 'Pos'], ...rows.filter(x => x[1]).map(([r, m]) => [r[0], m[1], m[2], m[3].replace(/\s*,\s*/g, '/')]));
+}
 const head = table.findIndex(r => r.some(c => /^rank$/i.test(String(c || '').trim())) && r.some(c => /^player$/i.test(String(c || '').trim())));
 if (head < 0) fail('Keine Kopfzeile mit „Rank“ und „Player“ gefunden.');
 const col = re => table[head].findIndex(c => re.test(String(c || '').trim()));

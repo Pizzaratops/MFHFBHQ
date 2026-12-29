@@ -18,6 +18,8 @@
 //    3. Durchschnitt, neu sortieren, 1..N. Fehlt ein Spieler in einer Liste: Liegt
 //       sein Schnitt der übrigen hinter 75 % ihrer Länge, zählt er dort als knapp
 //       hinter dem Ende, sonst zählt die Liste für ihn nicht (Lücke/Namensproblem).
+//       Ausnahme MFHFB: Beyaz' Liste ist kurz (Dezember 2026: 323 Spieler). Wer dort fehlt,
+//       hat nur die anderen Quellen (Beyaz, 29.12.2026).
 //    4. Feste Plätze („fixed“ in dynasty-state.json), nur solange der Spieler kein
 //       NBA-Team hat. Spieler auf NBA-Kadern, die in keiner Liste stehen, ans Ende.
 //    5. Punkt im Verlauf. Danach zählt build-dynasty-live.js nur noch die Form SEIT
@@ -57,7 +59,7 @@ const { DYNASTY_PLAYERS: current, DYNASTY_META: meta } = D.readRanks(), state = 
 if (!current || !meta) fail('rankings.js ist nicht lesbar.');
 const cal = D.calendar(now), isDone = d => state.mix.season === d.season && state.mix.phase === d.phase;
 const due = cal.filter(d => now >= d.at && now < d.at + RETRY * DAY).pop() || null;
-const nextAt = () => iso((due && !isDone(due) ? due : cal.find(d => d.at > now)).at); // ein verpasster Termin bleibt stehen, bis er nachgeholt ist
+const nextAt = () => iso((due && !isDone(due) ? due : cal.find(d => d.at > now && !isDone(d))).at); // vorgezogene Termine zählen als erledigt, ein verpasster Termin bleibt stehen, bis er nachgeholt ist
 
 // ---------- NBA-Teams ----------
 const CANON = { NOP: 'NOR', NO: 'NOR', PHX: 'PHO', WSH: 'WAS', GS: 'GSW', SA: 'SAS', NY: 'NYK', UTAH: 'UTA', BRK: 'BKN' };
@@ -198,7 +200,7 @@ function mix(t) {
     const have = lists.filter(l => l.ranks.has(k)).map(l => l.ranks.get(k));
     if (!have.length) return null;
     const avg = have.reduce((a, b) => a + b, 0) / have.length;
-    const used = lists.map(l => (l.ranks.has(k) ? l.ranks.get(k) : avg > 0.75 * l.len ? l.len + 1 : null)).filter(v => v != null);
+    const used = lists.map(l => (l.ranks.has(k) ? l.ranks.get(k) : l.id !== 'mfhfb' && avg > 0.75 * l.len ? l.len + 1 : null)).filter(v => v != null);
     return { k, ...info.get(k), n: have.length, score: used.reduce((a, b) => a + b, 0) / used.length, by: lists.map(l => (l.ranks.has(k) ? l.ranks.get(k) : null)) };
   }).filter(Boolean).sort((a, b) => a.score - b.score || (own.get(a.k) ?? 9999) - (own.get(b.k) ?? 9999) || a.name.localeCompare(b.name));
 
