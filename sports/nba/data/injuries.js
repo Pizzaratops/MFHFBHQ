@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T01:46:58.442Z",
+  "updated": "2026-12-29T02:17:33.075Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -95,7 +95,7 @@ const NBA_INJURIES = {
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","OUT","2027-01-03","Ankle",0,"2026-12-28"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
-    "Rui Hachimura": ["DEN","Day-To-Day","GTD","2026-12-28","Illness",0,"2026-12-28"],
+    "Rui Hachimura": ["DEN","Day-To-Day","OUT","2026-12-31","Illness",0,"2026-12-28"],
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],

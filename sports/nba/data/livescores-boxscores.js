@@ -4167,9 +4167,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910207",
-      line: "New Orleans Pelicans @ Toronto Raptors (10:01 - 3rd)",
+      line: "New Orleans Pelicans @ Toronto Raptors (3:44 - 3rd)",
       completed: false,
-      statusText: "10:01 - 3rd",
+      statusText: "3:44 - 3rd",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
@@ -4185,9 +4185,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910208",
-      line: "Cleveland Cavaliers @ Boston Celtics (3:39 - 2nd)",
+      line: "Cleveland Cavaliers @ Boston Celtics (Halftime)",
       completed: false,
-      statusText: "3:39 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
@@ -4203,9 +4203,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910209",
-      line: "Golden State Warriors @ Phoenix Suns (12/28 - 9:00 PM EST)",
+      line: "Golden State Warriors @ Phoenix Suns (8:49 - 1st)",
       completed: false,
-      statusText: "12/28 - 9:00 PM EST",
+      statusText: "8:49 - 1st",
       away: {
         abbr: "GS", name: "Golden State Warriors", score: null,
         players: [
