@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-29T13:41:59.065Z
+//  Stand: 2026-12-29T14:03:13.689Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -316,7 +316,7 @@ const WC_PLAYER_POOL = [
 ["0623k","Dereon Seabron","(N/A)","SG","SG,G,Flx","FA"],
 ["06v5h","Derik Queen","NOR","C","PF,C,F,Flx","T"],
 ["05wvw","Derrick Alston","(N/A)","SF","SG,G,SF,F,Flx","FA"],
-["048zt","Derrick Jones","DEN","SF","SF,PF,F,Flx","T"],
+["048zt","Derrick Jones","DEN","SF","SF,PF,F,Flx","FA"],
 ["04ewt","Derrick White","BOS","SG","PG,SG,G,Flx","T"],
 ["05qt3","Desmond Bane","ORL","SG","SG,G,SF,F,Flx","T"],
 ["03nwm","Devin Booker","PHO","SG","PG,SG,G,SF,F,Flx","T"],
@@ -1182,7 +1182,7 @@ const WC_PLAYER_POOL = [
 ["07ag2","Tre Carroll","(N/A)","F","SF,PF,F,Flx","FA"],
 ["076tp","Tre Donaldson","MIA","G","PG,SG,G,Flx","FA"],
 ["06v58","Tre Johnson","WAS","SG","PG,SG,G,Flx","FA"],
-["05qtq","Tre Jones","CHI","PG","PG,G,Flx","FA"],
+["05qtq","Tre Jones","CHI","PG","PG,G,Flx","T"],
 ["05uis","Tre Mann","WAS","PG","PG,G,Flx","FA"],
 ["05r0c","Tre Scott","(N/A)","PF","PF,F,Flx","FA"],
 ["051pv","Tremont Waters","(N/A)","PG","PG,G,Flx","FA"],
