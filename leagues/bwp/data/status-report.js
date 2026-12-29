@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-28T22:04:00.034Z",
+  "generatedAt": "2026-12-29T00:03:44.102Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -155,7 +155,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "DET",
           "isStarter": false,
-          "status": "Q",
+          "status": "O",
           "flag": false,
           "lastGamePoints": 0,
           "last3AvgPoints": 4.4,
@@ -768,7 +768,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "JAX",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2,
@@ -1847,7 +1847,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "LAR",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 11.1,
           "last3AvgPoints": 7.4,
@@ -1985,7 +1985,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "JAX",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 2,
@@ -2106,11 +2106,11 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "DET",
           "isStarter": false,
-          "status": "Q",
+          "status": "O",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 8.7,
-          "projPoints": 1.6
+          "projPoints": null
         },
         {
           "name": "Tucker Kraft",
@@ -2244,7 +2244,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "JAX",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 3.5,
           "last3AvgPoints": 4.5,
@@ -2299,11 +2299,11 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "DET",
           "isStarter": true,
-          "status": "Q",
+          "status": null,
           "flag": false,
           "lastGamePoints": 4.9,
           "last3AvgPoints": 11.4,
-          "projPoints": 15.2
+          "projPoints": 14.9
         },
         {
           "name": "Parker Washington",
@@ -2470,7 +2470,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "DAL",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 4.1,
           "last3AvgPoints": 12.5,
@@ -3888,7 +3888,7 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "LAR",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 15.1,
           "last3AvgPoints": 10.1,
@@ -3943,8 +3943,8 @@ const STATUS_REPORT_DATA = {
           "pos": "QB",
           "nfl": "MIA",
           "isStarter": true,
-          "status": null,
-          "flag": false,
+          "status": "O",
+          "flag": true,
           "lastGamePoints": 12.2,
           "last3AvgPoints": 12.2,
           "projPoints": 17.3
@@ -3994,7 +3994,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 6
         }
       ],
-      "flaggedCount": 1,
+      "flaggedCount": 2,
       "po": {
         "week": 16,
         "state": "raus"
@@ -4162,7 +4162,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 30.2,
           "last3AvgPoints": 26.9,
-          "projPoints": 27.5
+          "projPoints": 27.4
         },
         {
           "name": "Tank Bigsby",
@@ -4655,7 +4655,7 @@ const STATUS_REPORT_DATA = {
             "Brian Thomas Jr.",
             "WR",
             "JAX",
-            null
+            "Q"
           ],
           [
             "George Kittle",
@@ -4697,7 +4697,7 @@ const STATUS_REPORT_DATA = {
             "Colby Parkinson",
             "TE",
             "LAR",
-            null
+            "Q"
           ]
         ],
         "rid": 3,
