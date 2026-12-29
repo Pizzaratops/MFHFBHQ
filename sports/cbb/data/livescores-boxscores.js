@@ -2653,9 +2653,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401921752",
-      line: "Bethune-Cookman Wildcats @ Cincinnati Bearcats (11:46 - 1st)",
+      line: "Bethune-Cookman Wildcats @ Cincinnati Bearcats (11:23 - 1st)",
       completed: false,
-      statusText: "11:46 - 1st",
+      statusText: "11:23 - 1st",
       away: {
         abbr: "BCU", name: "Bethune-Cookman Wildcats", score: null,
         players: [
