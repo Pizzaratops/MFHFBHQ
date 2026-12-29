@@ -3861,9 +3861,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910210",
-      line: "Minnesota Timberwolves @ Denver Nuggets (Halftime)",
+      line: "Minnesota Timberwolves @ Denver Nuggets (2:37 - 4th)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "2:37 - 4th",
       away: {
         abbr: "MIN", name: "Minnesota Timberwolves", score: null,
         players: [

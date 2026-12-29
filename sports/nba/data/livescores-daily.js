@@ -9331,7 +9331,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-28": {
-      games: ["New Orleans Pelicans 95 @ Toronto Raptors 108 (Final)","Cleveland Cavaliers 120 @ Boston Celtics 134 (Final)","Golden State Warriors 107 @ Phoenix Suns 110 (Final)","Minnesota Timberwolves @ Denver Nuggets (Halftime)"],
+      games: ["New Orleans Pelicans 95 @ Toronto Raptors 108 (Final)","Cleveland Cavaliers 120 @ Boston Celtics 134 (Final)","Golden State Warriors 107 @ Phoenix Suns 110 (Final)","Minnesota Timberwolves @ Denver Nuggets (2:37 - 4th)"],
       leagueAvg: { fg: 47.3, ft: 70.7 },
       players: [
         { rank: 1, name: "Paul George", team: "BOS", min: 35, pts: 20, reb: 8, ast: 6, stl: 5, blk: 1, to: 2, tpm: 4, fgPct: 50, ftPct: 0, composite: 10.93, zScores: { pts: 1.169, reb: 1.541, ast: 1.599, stl: 3.852, blk: 1.025, tpm: 1.939, fgImpact: 0.324, ftImpact: -0.001, to: -0.516 } },
