@@ -4167,9 +4167,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910207",
-      line: "New Orleans Pelicans @ Toronto Raptors (9:34 - 1st)",
+      line: "New Orleans Pelicans @ Toronto Raptors (4:52 - 1st)",
       completed: false,
-      statusText: "9:34 - 1st",
+      statusText: "4:52 - 1st",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
