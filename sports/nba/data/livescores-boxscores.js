@@ -4185,9 +4185,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910208",
-      line: "Cleveland Cavaliers @ Boston Celtics (4:34 - 2nd)",
+      line: "Cleveland Cavaliers @ Boston Celtics (3:39 - 2nd)",
       completed: false,
-      statusText: "4:34 - 2nd",
+      statusText: "3:39 - 2nd",
       away: {
         abbr: "CLE", name: "Cleveland Cavaliers", score: null,
         players: [
