@@ -151,6 +151,7 @@ jobs:
         run: |
           node sports/cbb/scripts/sync-torvik.js --soft
           node sports/cbb/scripts/build-college-prospects.js
+          node sports/cbb/scripts/build-bigboard-profiles.js   # Rookie Big Board (Taco Tuesday)
 
       - name: Waiver-Board
         id: board

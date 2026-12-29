@@ -242,6 +242,18 @@ function uncertainty(v, r, p, M, seedStr) {
 const nkey = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z]/g, '');
 
+// Konferenz-Stärke an alle Spieler-Saisons schreiben
+function addConfStr(cur, prev) {
+  // Konferenz-Stärke (= train-prospect-model.py: minutengewichteter Ø-BPM je Konferenz und Saison).
+  // Laufende Saison: früh noch dünn → Vorsaison mit halbem Gewicht dazu (Konferenzen sind stabil).
+  const confAgg = (rows, wf) => rows.reduce((m, r) => { const w = Math.max(r.min, 0) * wf, b = isNaN(r.bpm) ? 0 : r.bpm; const a = m[r.conf] || (m[r.conf] = { b: 0, w: 0 }); a.b += b * w; a.w += w; return m; }, {});
+  const cA = confAgg(cur, 1), pA = confAgg(prev, 0.5);
+  const confStr = c => { const a = cA[c] || { b: 0, w: 0 }, q = pA[c] || { b: 0, w: 0 }; const w = a.w + q.w; return w > 0 ? (a.b + q.b) / w : 0; };
+  const pOnly = confAgg(prev, 1), confPrev = c => { const a = pOnly[c]; return a && a.w > 0 ? a.b / a.w : 0; };
+  cur.forEach(r => { r.confStr = confStr(r.conf); });
+  prev.forEach(r => { r.confStr = confPrev(r.conf); });
+}
+
 function main() {
   const M = JSON.parse(fs.readFileSync(MODEL, 'utf8'));
   const files = fs.existsSync(CACHE) ? fs.readdirSync(CACHE).filter(f => /^torvik_\d{4}\.csv\.gz$/.test(f)).sort() : [];
@@ -254,14 +266,7 @@ function main() {
   let had = null; try { had = new Function(`${fs.readFileSync(OUT, 'utf8')};return COLLEGE_PROSPECTS.meta;`)(); } catch (e) { /* erste Datei */ }
   if (process.env.TORVIK_DIR && !fresh && had && had.season === CUR && had.statsAt) { console.log(`::warning title=College Scouting::Barttorvik nicht erreichbar, der Stand vom ${had.statsAt.slice(0, 10)} bleibt.`); return; }
   const cur = loadYear(CUR, M), prev = loadYear(CUR - 1, M);
-  // Konferenz-Stärke (= train-prospect-model.py: minutengewichteter Ø-BPM je Konferenz und Saison).
-  // Laufende Saison: früh noch dünn → Vorsaison mit halbem Gewicht dazu (Konferenzen sind stabil).
-  const confAgg = (rows, wf) => rows.reduce((m, r) => { const w = Math.max(r.min, 0) * wf, b = isNaN(r.bpm) ? 0 : r.bpm; const a = m[r.conf] || (m[r.conf] = { b: 0, w: 0 }); a.b += b * w; a.w += w; return m; }, {});
-  const cA = confAgg(cur, 1), pA = confAgg(prev, 0.5);
-  const confStr = c => { const a = cA[c] || { b: 0, w: 0 }, q = pA[c] || { b: 0, w: 0 }; const w = a.w + q.w; return w > 0 ? (a.b + q.b) / w : 0; };
-  const pOnly = confAgg(prev, 1), confPrev = c => { const a = pOnly[c]; return a && a.w > 0 ? a.b / a.w : 0; };
-  cur.forEach(r => { r.confStr = confStr(r.conf); });
-  prev.forEach(r => { r.confStr = confPrev(r.conf); });
+  addConfStr(cur, prev);
   const prevBy = new Map(); prev.forEach(r => { if (!prevBy.has(r.pid)) prevBy.set(r.pid, r); });
   console.log(`Saison ${CUR}: ${cur.length} Spieler-Saisons, Vorjahr ${prev.length}.`);
 
@@ -348,4 +353,6 @@ const COLLEGE_PROSPECTS = ${JSON.stringify({ meta, p: out })};
   out.slice(0, 15).forEach(x => console.log(`  ${x.n} (${x.t}, ${x.cl}) — Draft ${Math.round(100 * x.dr.p)} %, Pick ~${x.dr.q[2]} [${x.dr.q[1]}–${x.dr.q[3]}] · Comp: ${x.comps[0] && x.comps[0][0]} ${x.comps[0] && x.comps[0][2]}`));
 }
 
-main();
+if (require.main === module) main();
+// Für build-bigboard-profiles.js (gleiche Formeln, nur die Spieler vom Big Board)
+module.exports = { ROOT, MODEL, CACHE, CLS, loadYear, profile, draft, dnaOf, uncertainty, addConfStr };
