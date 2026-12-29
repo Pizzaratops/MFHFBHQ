@@ -1,282 +1,263 @@
 // ============================================================
-//  2027 DRAFT BOARD DATA
+//  MFHFB ROOKIE BIG BOARD 2027 — Rangliste von Beyaz, Stand 29.12.2026
 // ============================================================
-//  Quelle: MFHFB 2027 Big Board (Fantasy gewichtet, Top 20) ·
-//  Stand 08.08.2026 · v1.2 (abgeglichen mit Dizzle Dynasty, Game Theory Rankings, Ben Pfeifers Archetyp-Board, etc.)
-//  Sortiert nach Dynasty-9cat-Wert, NICHT nach NBA-Draft-Slot.
-//  Gleiche Struktur wie DRAFT_2026 (siehe data/draft2026.js), plus:
-//  { pick, nbaRank, name, pos, school, tier, measurements, stats, fantasy, scouting, link }
-//  pick    = Fantasy-Skillset-Einschätzung, MFHFBs eigener Rang (1-20, dieses Board)
-//  nbaRank = Aggregat-Rang aus mehreren Quellen (Dizzle Dynasty, Game Theory Rankings, Tankathon, etc.)
-//  Grosse Kartennummer zeigt beide: nbaRank/ pick
-//  tier    = Fantasy-Archetyp-Qualität, MFHFBs eigene Einordnung (Board-Struktur), Werte aus Pfeifer-Tier-Spalte
-//  tier ist eine von: 'Tier 1','Tier 2','Tier 3','Tier 4' (lokal, s.o.)
-//  link = externer Scouting-Report bei Grinding Tape (grindingtape.com)
+//  Erzeugt von sports/nba/scripts/import-big-board.js aus der Excel-Datei, Rang nicht von Hand ändern.
+//  { pick Rang, name, school, tier (leere Zeile in der Excel = neues Tier), pos }, dazu bei einigen die
+//  selbst geschriebenen Texte { measurements, fantasy, scouting, link } mit Stand noteAsof.
+//  Stärken, Schwächen, Archetyp und NBA-Projektion: sports/cbb/data/bigboard-profiles.js
+//  Gelesen von: Big Board (tools/nba-bigboard.js), College Scouting, sports/cbb/scripts/model/build-projections.py
+//  (Top 20 = gehen wahrscheinlich in den Draft).
 // ============================================================
+const BIG_BOARD_META = {"asof":"2026-12-29","year":2027,"n":250,"tiers":9};
 const DRAFT_2027 = [
-  {pick:1, nbaRank:1, name:"Tyran Stokes", pos:"SF", school:"Kansas", tier:"Tier 1",
-   measurements:"6'8 · Freshman · Draftalter 19.7",
-   stats:"—",
-   fantasy:"Wing/Forward Handler · Kernkategorien: REB · AST · STL",
-   scouting:"Point Forward Archetyp: liefert Rebounds und Assists aus der Wing Position, was in 9 cat überproportional wertvoll ist. Nr. 1 des 2026er HS Jahrgangs, höchste Wahrscheinlichkeit auf sofortige Volumenrolle. Hauptrisiko: FG%/FT% Effizienz und Off Court Fragen; nicht punt freundlich",
-   link:"https://grindingtape.com/p/tyran-stokes"},
-
-  {pick:2, nbaRank:2, name:"Caleb Holt", pos:"SG/PG", school:"Arizona", tier:"Tier 1",
-   measurements:"6'5 · Freshman · Draftalter 19.6",
-   stats:"—",
-   fantasy:"Off Guard/Wing · Kernkategorien: STL · 3PM · FT% · low TO",
-   scouting:"Derrick White Archetyp ist in 9 cat historisch deutlich wertvoller als im NBA Draft Diskurs, STL + 3PM + FT% + niedrige Turnover ist ein Top 40 Fantasy Profil ohne Star Status. Hauptrisiko: 3P Volumen muss kommen; gedeckelter Ceiling",
-   link:"https://grindingtape.com/p/caleb-holt"},
-
-  {pick:3, nbaRank:5, name:"Anthony Thompson", pos:"SF/PF", school:"Ohio State", tier:"Tier 2",
-   measurements:"6'8 · Freshman · Draftalter 18.9",
-   stats:"—",
-   fantasy:"Off Ball Forward · Kernkategorien: 3PM · PTS · BLK",
-   scouting:"Jüngstes Top Talent + ~7'3 bis 7'4 Spannweite + freie Usage nach Thorntons Abgang. Runter von Platz 1, weil Pfeifers Label 'Off Ball Forward' das AST Ceiling deckelt. Hauptrisiko: Wenn die Off Ball Rolle stimmt, wird er 3PM/PTS Spezialist statt All Cat Wing",
-   link:"https://grindingtape.com/p/anthony-thompson"},
-
-  {pick:4, nbaRank:8, name:"Stefan Joksimović", pos:"PG", school:"Baskonia", tier:"Tier 1",
-   measurements:"6'8 · International · Draftalter 18.6",
-   stats:"8.8 PTS · 4.1 REB · 2.9 AST · 1.5 STL · 0 BLK · 42.1% TS%",
-   fantasy:"Wing/Forward Handler · Kernkategorien: PTS · AST · 3PM · REB",
-   scouting:"Jumbo Initiator ist der wertvollste 9 cat Archetyp überhaupt. U18 EuroBasket MVP: 23,1/6,7/3,7/1,3 STL als Turniertopscorer + erster slowenischer Titel. Hauptrisiko: SIGNALPROBLEM: 11 EuroLeague Einsätze, 2,9 PPG in der ACB, bis zum Draft kaufst du fast blind",
-   link:"https://grindingtape.com/p/stefan-joksimovic"},
-
-  {pick:5, nbaRank:13, name:"Amari Allen", pos:"SF", school:"Alabama", tier:"Tier 2",
-   measurements:"6'5 · Sophomore · Draftalter 21.4",
-   stats:"14.6 PTS · 8.9 REB · 4 AST · 1.3 STL · 0.9 BLK · 57.0% TS%",
-   fantasy:"Wing/Forward Handler · Kernkategorien: REB · AST · STL · TS%",
-   scouting:"Beste Fantasy Statline auf dem gesamten Board: Wing mit Big Man Rebounds und Guard Assists bei nur 18,6% Usage. Der Usage Hebel ist der ganze Case. Hauptrisiko: Combine Messung 6'5.25 statt gelisteter 6'8; Alter 21,4",
-   link:"https://grindingtape.com/p/amari-allen"},
-
-  {pick:6, nbaRank:7, name:"Braylon Mullins", pos:"SG", school:"UConn", tier:"Tier 3",
-   measurements:"6'6 · Sophomore · Draftalter 21.2",
-   stats:"15.3 PTS · 4.5 REB · 1.8 AST · 1.3 STL · 0.8 BLK · 54.4% TS%",
-   fantasy:"Off Guard/Wing · Kernkategorien: 3PM · FT% · STL",
-   scouting:"Elite FT% (88,9%) bei 6,5 3PA/Spiel = punt freundlich und sofort einsetzbar. FT% ist die stabilste Wurf Skill von College zu NBA. Hauptrisiko: 33,5% von drei, TS nur .544; Alter 21,2 kostet Dynasty Jahre",
-   link:"https://grindingtape.com/p/braylon-mullins"},
-
-  {pick:7, nbaRank:16, name:"Patrick Ngongba II", pos:"C", school:"Duke", tier:"Tier 2",
-   measurements:"6'11 · Junior · Draftalter 21.3",
-   stats:"16.6 PTS · 9.6 REB · 3.3 AST · 1 STL · 1.7 BLK · 64.5% TS%",
-   fantasy:"True 5 (Passing Big) · Kernkategorien: BLK · REB · AST · FG%",
-   scouting:"Passing Big mit Blocks bei TS .645, 3,3 AST/36 von einem Fünfer ist genau das Profil, das oben in dieser Klasse fehlt. Hauptrisiko: Chronische Fußprobleme; Games Played ist die eigentliche Frage",
-   link:"https://grindingtape.com/p/patrick-ngongba-ii"},
-
-  {pick:8, nbaRank:3, name:"Jordan Smith Jr.", pos:"PG/SG", school:"Arkansas", tier:"Tier 1",
-   measurements:"6'2 · Freshman · Draftalter 19.8",
-   stats:"—",
-   fantasy:"Combo Guard · Kernkategorien: STL · AST",
-   scouting:"Defensivpotenzial 'durch die Decke' mit 6'9 Spannweite bei 6'2, Steals Profil ist real und translatiert am zuverlässigsten von allen Kategorien. Hauptrisiko: 25% 3P / 68% FT: doppeltes Kategorienrisiko genau dort, wo es weh tut",
-   link:"https://grindingtape.com/p/jordan-smith-jr"},
-
-  {pick:9, nbaRank:17, name:"Ivan Kharchenkov", pos:"SF", school:"Arizona", tier:"Tier 2",
-   measurements:"6'7 · Sophomore · Draftalter 20.7",
-   stats:"13.2 PTS · 5.5 REB · 2.9 AST · 1.7 STL · 0.4 BLK · 57.5% TS%",
-   fantasy:"Wing/Forward Handler · Kernkategorien: STL · REB · AST",
-   scouting:"Glue Wing mit echten Steals (1,7/36) und DBPM 5,5 bei nur 17,6% Usage. Breites Kategorienprofil ohne Volumenbedarf. Hauptrisiko: ~32% von drei bei niedrigem Volumen, der einzige Swing",
-   link:"https://grindingtape.com/p/ivan-kharchenkov"},
-
-  {pick:10, nbaRank:18, name:"Tounde Yessoufou", pos:"SG", school:"St. John's", tier:"Tier 3",
-   measurements:"6'4 · Sophomore · Draftalter 21.1",
-   stats:"19.7 PTS · 6.5 REB · 1.8 AST · 2.2 STL · 0.7 BLK · 55.0% TS%",
-   fantasy:"Wing/Forward Handler · Kernkategorien: STL · PTS · REB",
-   scouting:"2,2 STL/36 bei 26,9% Usage, Volumen plus Steals ist eine seltene Kombination. Pitino System sollte die Defense strukturieren. Hauptrisiko: Wurfmechanik; TS .550 bei hoher Usage ist grenzwertig",
-   link:"https://grindingtape.com/p/tounde-yessoufou"},
-
-  {pick:11, nbaRank:15, name:"Thomas Haugh", pos:"SF/PF", school:"Florida", tier:"Tier 3",
-   measurements:"6'9 · Senior · Draftalter 23.9",
-   stats:"18.4 PTS · 6.6 REB · 2.3 AST · 1.1 STL · 1 BLK · 58.6% TS%",
-   fantasy:"Off Ball Forward · Kernkategorien: PTS · REB · BLK · STL",
-   scouting:"BPM 11,0 und ein sauberes Neun Kategorien Profil ohne Loch. Sofortproduzent vom ersten NBA Tag an. Hauptrisiko: 23,9 Jahre am Draft Tag = harter Dynasty Abschlag, wenige Surplus Jahre",
-   link:"https://grindingtape.com/p/thomas-haugh"},
-
-  {pick:12, nbaRank:6, name:"Bruce Branch III", pos:"SG/SF", school:"BYU", tier:"Tier 2",
-   measurements:"6'7 · Freshman · Draftalter 18.7",
-   stats:"—",
-   fantasy:"Off Guard/Wing · Kernkategorien: 3PM · STL",
-   scouting:"3&D Prototyp mit 7'1 Spannweite und sauberer Wurfmechanik; sehr jung (18,7). Der Archetyp bekommt im NBA Wingflation Umfeld immer Minuten. Hauptrisiko: Niedrige Usage ist im Archetyp eingepreist; 195 lbs",
-   link:"https://grindingtape.com/p/bruce-branch-iii"},
-
-  {pick:13, nbaRank:12, name:"Dylan Mingo", pos:"PG", school:"Baylor", tier:"Tier 2",
-   measurements:"6'5 · Freshman · Draftalter 18.7",
-   stats:"—",
-   fantasy:"Off Guard/Wing · Kernkategorien: AST · STL · PTS",
-   scouting:"Lead Guard Wette mit Größe und Kraft; AST/STL sind in dieser Klasse die knappsten Kategorien. Hauptrisiko: 23% EYBL 3P, Shooting ist der klare Failure Mechanismus",
-   link:"https://grindingtape.com/p/dylan-mingo"},
-
-  {pick:14, nbaRank:4, name:"Cameron Williams", pos:"F/C", school:"Duke", tier:"Tier 3",
-   measurements:"6'11 · Freshman · Draftalter 19.7",
-   stats:"—",
-   fantasy:"Combo Big · Kernkategorien: BLK · 3PM · REB",
-   scouting:"BLK + 3PM in einem Körper ist der seltenste und in 9 cat wertvollste Big Archetyp. Runter von Platz 9 wegen Pfeifers Tier 5 Grade. Hauptrisiko: MINUTENKRISE: Scharnowski + Boumtje Boumtje stehen im Weg; 200 lbs",
-   link:"https://grindingtape.com/p/cameron-williams"},
-
-  {pick:15, nbaRank:22, name:"Motiejus Krivas", pos:"C", school:"Arizona", tier:"Tier 2",
-   measurements:"7'2 · Senior · Draftalter 22.6",
-   stats:"14.8 PTS · 11.6 REB · 1.6 AST · 1 STL · 2.7 BLK · 63.8% TS%",
-   fantasy:"True 5 · Kernkategorien: REB · BLK · FG%",
-   scouting:"11,6 REB + 2,7 BLK/36 bei TS .638. In Punt FT% Builds ein extrem sauberer Baustein. Hauptrisiko: 22,6 Jahre; Verletzungshistorie; null Spacing",
-   link:"https://grindingtape.com/p/motiejus-krivas"},
-
-  {pick:16, nbaRank:32, name:"Tyler Tanner", pos:"PG", school:"Vanderbilt", tier:"Tier 2",
-   measurements:"5'11 · Junior · Draftalter 21.4",
-   stats:"21 PTS · 3.9 REB · 5.5 AST · 2.6 STL · 0.4 BLK · 61.2% TS%",
-   fantasy:"Initiator PG · Kernkategorien: AST · STL · FT% · 3PM",
-   scouting:"NEU IN TOP 20. Pfeifer führt ihn als EINZIGEN Initiator PG über Tier 5, bei AST Knappheit im Jahrgang ist das ein Scarcity Argument. 19,5/5,1/2,4 STL bei 48,5/36,8/85,3% und nur 1,9 TO. Hauptrisiko: 5'10.75 barefoot deckelt Draft Kapital und NBA Minuten hart",
-   link:"https://grindingtape.com/p/tyler-tanner"},
-
-  {pick:17, nbaRank:9, name:"Baba Oladotun", pos:"SF", school:"Maryland", tier:"Tier 4",
-   measurements:"6'9 · Freshman · Draftalter 18.5",
-   stats:"—",
-   fantasy:"Off Ball Forward · Kernkategorien: 3PM · REB · BLK",
-   scouting:"Jüngster relevanter Prospect der Klasse (18,5). Reiner Ceiling Play auf einen 6'10 Shooter. Hauptrisiko: Aktuell mehr Projektion als Produktion; realistisch 2028er Draft",
-   link:"https://grindingtape.com/p/babatunde-oladotun"},
-
-  {pick:18, nbaRank:10, name:"Brandon McCoy Jr.", pos:"SG", school:"Michigan", tier:"Tier 3",
-   measurements:"6'5 · Freshman · Draftalter 19.6",
-   stats:"—",
-   fantasy:"Off Ball Forward · Kernkategorien: STL · REB",
-   scouting:"Multipositionaler Verteidiger Guard mit Rebounding über der Position; Steals Profil. Hauptrisiko: Offense und Jumper völlig offen; ohne Wurf kein Fantasy Wert",
-   link:"https://grindingtape.com/p/brandon-mccoy"},
-
-  {pick:19, nbaRank:29, name:"Malachi Moreno", pos:"C", school:"Kentucky", tier:"Tier 3",
-   measurements:"7'0 · Sophomore · Draftalter 20.7",
-   stats:"12.4 PTS · 10.1 REB · 2.8 AST · 0.8 STL · 2.3 BLK · 62.3% TS%",
-   fantasy:"True 5 · Kernkategorien: REB · BLK · AST",
-   scouting:"10,1 REB + 2,3 BLK + 2,8 AST/36 mit erst 20,7 Jahren. Passing Big Ansätze bei minimaler Usage. Hauptrisiko: 16,4% Usage; Kentucky Frontcourt Konkurrenz; eher 2028",
-   link:"https://grindingtape.com/p/malachi-moreno"},
-
-  {pick:20, nbaRank:20, name:"Luigi Suigo", pos:"C", school:"Villanova", tier:"Tier 3",
-   measurements:"7'3 · Freshman · Draftalter 20.4",
-   stats:"16.9 PTS · 10.6 REB · 1.7 AST · 0.9 STL · 2 BLK · 60.7% TS%",
-   fantasy:"True 5 · Kernkategorien: REB · BLK · FG%",
-   scouting:"10,6 REB + 2,0 BLK/36 bei 7'4/289 lbs. Big Man Kategorien mit Big East Startrolle ab Tag 1. Hauptrisiko: FT% als klassisches Center Loch; roh auf beiden Seiten",
-   link:"https://grindingtape.com/p/luigi-suigo"},
-
+  {pick:1, name:"Quentin Coleman", school:"Illinois", tier:"Tier 1"},
+  {pick:2, name:"Tyran Stokes", school:"Kansas", tier:"Tier 1", pos:"SF", measurements:"6'8 · Freshman · Draftalter 19.7", fantasy:"Wing/Forward Handler · Kernkategorien: REB · AST · STL", scouting:"Point Forward Archetyp: liefert Rebounds und Assists aus der Wing Position, was in 9 cat überproportional wertvoll ist. Nr. 1 des 2026er HS Jahrgangs, höchste Wahrscheinlichkeit auf sofortige Volumenrolle. Hauptrisiko: FG%/FT% Effizienz und Off Court Fragen; nicht punt freundlich", link:"https://grindingtape.com/p/tyran-stokes", noteAsof:"2026-08-08"},
+  {pick:3, name:"Caleb Holt", school:"Arizona", tier:"Tier 1", pos:"SG/PG", measurements:"6'5 · Freshman · Draftalter 19.6", fantasy:"Off Guard/Wing · Kernkategorien: STL · 3PM · FT% · low TO", scouting:"Derrick White Archetyp ist in 9 cat historisch deutlich wertvoller als im NBA Draft Diskurs, STL + 3PM + FT% + niedrige Turnover ist ein Top 40 Fantasy Profil ohne Star Status. Hauptrisiko: 3P Volumen muss kommen; gedeckelter Ceiling", link:"https://grindingtape.com/p/caleb-holt", noteAsof:"2026-08-08"},
+  {pick:4, name:"Motiejus Krivas", school:"Arizona", tier:"Tier 1", pos:"C", measurements:"7'2 · Senior · Draftalter 22.6", fantasy:"True 5 · Kernkategorien: REB · BLK · FG%", scouting:"11,6 REB + 2,7 BLK/36 bei TS .638. In Punt FT% Builds ein extrem sauberer Baustein. Hauptrisiko: 22,6 Jahre; Verletzungshistorie; null Spacing", link:"https://grindingtape.com/p/motiejus-krivas", noteAsof:"2026-08-08"},
+  {pick:5, name:"Jordan Smith Jr.", school:"Arkansas", tier:"Tier 1", pos:"PG/SG", measurements:"6'2 · Freshman · Draftalter 19.8", fantasy:"Combo Guard · Kernkategorien: STL · AST", scouting:"Defensivpotenzial 'durch die Decke' mit 6'9 Spannweite bei 6'2, Steals Profil ist real und translatiert am zuverlässigsten von allen Kategorien. Hauptrisiko: 25% 3P / 68% FT: doppeltes Kategorienrisiko genau dort, wo es weh tut", link:"https://grindingtape.com/p/jordan-smith-jr", noteAsof:"2026-08-08"},
+  {pick:6, name:"Ivan Kharchenkov", school:"Arizona", tier:"Tier 1", pos:"SF", measurements:"6'7 · Sophomore · Draftalter 20.7", fantasy:"Wing/Forward Handler · Kernkategorien: STL · REB · AST", scouting:"Glue Wing mit echten Steals (1,7/36) und DBPM 5,5 bei nur 17,6% Usage. Breites Kategorienprofil ohne Volumenbedarf. Hauptrisiko: ~32% von drei bei niedrigem Volumen, der einzige Swing", link:"https://grindingtape.com/p/ivan-kharchenkov", noteAsof:"2026-08-08"},
+  {pick:7, name:"Stefan Joksimović", school:"Baskonia", tier:"Tier 1", pos:"PG", measurements:"6'8 · International · Draftalter 18.6", fantasy:"Wing/Forward Handler · Kernkategorien: PTS · AST · 3PM · REB", scouting:"Jumbo Initiator ist der wertvollste 9 cat Archetyp überhaupt. U18 EuroBasket MVP: 23,1/6,7/3,7/1,3 STL als Turniertopscorer + erster slowenischer Titel. Hauptrisiko: SIGNALPROBLEM: 11 EuroLeague Einsätze, 2,9 PPG in der ACB, bis zum Draft kaufst du fast blind", link:"https://grindingtape.com/p/stefan-joksimovic", noteAsof:"2026-08-08"},
+  {pick:8, name:"Bruce Branch III", school:"BYU", tier:"Tier 1", pos:"SG/SF", measurements:"6'7 · Freshman · Draftalter 18.7", fantasy:"Off Guard/Wing · Kernkategorien: 3PM · STL", scouting:"3&D Prototyp mit 7'1 Spannweite und sauberer Wurfmechanik; sehr jung (18,7). Der Archetyp bekommt im NBA Wingflation Umfeld immer Minuten. Hauptrisiko: Niedrige Usage ist im Archetyp eingepreist; 195 lbs", link:"https://grindingtape.com/p/bruce-branch-iii", noteAsof:"2026-08-08"},
+  {pick:9, name:"Patrick Ngongba II", school:"Duke", tier:"Tier 2", pos:"C", measurements:"6'11 · Junior · Draftalter 21.3", fantasy:"True 5 (Passing Big) · Kernkategorien: BLK · REB · AST · FG%", scouting:"Passing Big mit Blocks bei TS .645, 3,3 AST/36 von einem Fünfer ist genau das Profil, das oben in dieser Klasse fehlt. Hauptrisiko: Chronische Fußprobleme; Games Played ist die eigentliche Frage", link:"https://grindingtape.com/p/patrick-ngongba-ii", noteAsof:"2026-08-08"},
+  {pick:10, name:"Braylon Mullins", school:"UConn", tier:"Tier 2", pos:"SG", measurements:"6'6 · Sophomore · Draftalter 21.2", fantasy:"Off Guard/Wing · Kernkategorien: 3PM · FT% · STL", scouting:"Elite FT% (88,9%) bei 6,5 3PA/Spiel = punt freundlich und sofort einsetzbar. FT% ist die stabilste Wurf Skill von College zu NBA. Hauptrisiko: 33,5% von drei, TS nur .544; Alter 21,2 kostet Dynasty Jahre", link:"https://grindingtape.com/p/braylon-mullins", noteAsof:"2026-08-08"},
+  {pick:11, name:"Amari Allen", school:"Alabama", tier:"Tier 2", pos:"SF", measurements:"6'5 · Sophomore · Draftalter 21.4", fantasy:"Wing/Forward Handler · Kernkategorien: REB · AST · STL · TS%", scouting:"Beste Fantasy Statline auf dem gesamten Board: Wing mit Big Man Rebounds und Guard Assists bei nur 18,6% Usage. Der Usage Hebel ist der ganze Case. Hauptrisiko: Combine Messung 6'5.25 statt gelisteter 6'8; Alter 21,4", link:"https://grindingtape.com/p/amari-allen", noteAsof:"2026-08-08"},
+  {pick:12, name:"Colben Landrew", school:"UConn", tier:"Tier 2"},
+  {pick:13, name:"Alijah Arenas", school:"USC", tier:"Tier 2"},
+  {pick:14, name:"Thomas Haugh", school:"Florida", tier:"Tier 2", pos:"SF/PF", measurements:"6'9 · Senior · Draftalter 23.9", fantasy:"Off Ball Forward · Kernkategorien: PTS · REB · BLK · STL", scouting:"BPM 11,0 und ein sauberes Neun Kategorien Profil ohne Loch. Sofortproduzent vom ersten NBA Tag an. Hauptrisiko: 23,9 Jahre am Draft Tag = harter Dynasty Abschlag, wenige Surplus Jahre", link:"https://grindingtape.com/p/thomas-haugh", noteAsof:"2026-08-08"},
+  {pick:15, name:"Tounde Yessoufou", school:"St. John's", tier:"Tier 3", pos:"SG", measurements:"6'4 · Sophomore · Draftalter 21.1", fantasy:"Wing/Forward Handler · Kernkategorien: STL · PTS · REB", scouting:"2,2 STL/36 bei 26,9% Usage, Volumen plus Steals ist eine seltene Kombination. Pitino System sollte die Defense strukturieren. Hauptrisiko: Wurfmechanik; TS .550 bei hoher Usage ist grenzwertig", link:"https://grindingtape.com/p/tounde-yessoufou", noteAsof:"2026-08-08"},
+  {pick:16, name:"Miles Sadler", school:"West Virginia", tier:"Tier 3"},
+  {pick:17, name:"Luigi Suigo", school:"Villanova", tier:"Tier 3", pos:"C", measurements:"7'3 · Freshman · Draftalter 20.4", fantasy:"True 5 · Kernkategorien: REB · BLK · FG%", scouting:"10,6 REB + 2,0 BLK/36 bei 7'4/289 lbs. Big Man Kategorien mit Big East Startrolle ab Tag 1. Hauptrisiko: FT% als klassisches Center Loch; roh auf beiden Seiten", link:"https://grindingtape.com/p/luigi-suigo", noteAsof:"2026-08-08"},
+  {pick:18, name:"Jason Crowe Jr.", school:"Missouri", tier:"Tier 3"},
+  {pick:19, name:"Jordan Scott", school:"Michigan State", tier:"Tier 3"},
+  {pick:20, name:"Malachi Moreno", school:"Kentucky", tier:"Tier 3", pos:"C", measurements:"7'0 · Sophomore · Draftalter 20.7", fantasy:"True 5 · Kernkategorien: REB · BLK · AST", scouting:"10,1 REB + 2,3 BLK + 2,8 AST/36 mit erst 20,7 Jahren. Passing Big Ansätze bei minimaler Usage. Hauptrisiko: 16,4% Usage; Kentucky Frontcourt Konkurrenz; eher 2028", link:"https://grindingtape.com/p/malachi-moreno", noteAsof:"2026-08-08"},
+  {pick:21, name:"Billy Richmond III", school:"Arkansas", tier:"Tier 3"},
+  {pick:22, name:"Andrej Stojaković", school:"Illinois", tier:"Tier 3"},
+  {pick:23, name:"Hugo Yimga-Moukouri", school:"Nanterre", tier:"Tier 3"},
+  {pick:24, name:"David Mirković", school:"Illinois", tier:"Tier 3"},
+  {pick:25, name:"Caleb Gaskins", school:"Miami", tier:"Tier 3"},
+  {pick:26, name:"Davis Fogle", school:"Gonzaga", tier:"Tier 3"},
+  {pick:27, name:"Obinna Ekezie Jr.", school:"Louisville", tier:"Tier 3"},
+  {pick:28, name:"Toni Bryant", school:"Missouri", tier:"Tier 4"},
+  {pick:29, name:"Brady Koehler", school:"Notre Dame", tier:"Tier 4"},
+  {pick:30, name:"Na'jai Hines", school:"UConn", tier:"Tier 4"},
+  {pick:31, name:"Tyler Tanner", school:"Vanderbilt", tier:"Tier 4", pos:"PG", measurements:"5'11 · Junior · Draftalter 21.4", fantasy:"Initiator PG · Kernkategorien: AST · STL · FT% · 3PM", scouting:"NEU IN TOP 20. Pfeifer führt ihn als EINZIGEN Initiator PG über Tier 5, bei AST Knappheit im Jahrgang ist das ein Scarcity Argument. 19,5/5,1/2,4 STL bei 48,5/36,8/85,3% und nur 1,9 TO. Hauptrisiko: 5'10.75 barefoot deckelt Draft Kapital und NBA Minuten hart", link:"https://grindingtape.com/p/tyler-tanner", noteAsof:"2026-08-08"},
+  {pick:32, name:"Pryce Sandfort", school:"Nebraska", tier:"Tier 4"},
+  {pick:33, name:"Matas Vokietaitis", school:"Texas", tier:"Tier 4"},
+  {pick:34, name:"Dylan Mingo", school:"Baylor", tier:"Tier 4", pos:"PG", measurements:"6'5 · Freshman · Draftalter 18.7", fantasy:"Off Guard/Wing · Kernkategorien: AST · STL · PTS", scouting:"Lead Guard Wette mit Größe und Kraft; AST/STL sind in dieser Klasse die knappsten Kategorien. Hauptrisiko: 23% EYBL 3P, Shooting ist der klare Failure Mechanismus", link:"https://grindingtape.com/p/dylan-mingo", noteAsof:"2026-08-08"},
+  {pick:35, name:"Sayon Keita", school:"North Carolina", tier:"Tier 4"},
+  {pick:36, name:"Jeremy Fears Jr.", school:"Michigan State", tier:"Tier 4"},
+  {pick:37, name:"Alex Condon", school:"Florida", tier:"Tier 4"},
+  {pick:38, name:"Brandon McCoy Jr.", school:"Michigan", tier:"Tier 4", pos:"SG", measurements:"6'5 · Freshman · Draftalter 19.6", fantasy:"Off Ball Forward · Kernkategorien: STL · REB", scouting:"Multipositionaler Verteidiger Guard mit Rebounding über der Position; Steals Profil. Hauptrisiko: Offense und Jumper völlig offen; ohne Wurf kein Fantasy Wert", link:"https://grindingtape.com/p/brandon-mccoy", noteAsof:"2026-08-08"},
+  {pick:39, name:"Dame Sarr", school:"Duke", tier:"Tier 4"},
+  {pick:40, name:"Christian Collins", school:"USC", tier:"Tier 4"},
+  {pick:41, name:"Dash Daniels", school:"South East Melbourne", tier:"Tier 4"},
+  {pick:42, name:"Trey McKenney", school:"Michigan", tier:"Tier 4"},
+  {pick:43, name:"Austin Goosby", school:"Texas", tier:"Tier 4"},
+  {pick:44, name:"Tim Ibukunoluwa", school:"Siena", tier:"Tier 5"},
+  {pick:45, name:"Adonis Ratliff", school:"USC", tier:"Tier 5"},
+  {pick:46, name:"Michael Ružić", school:"LSU", tier:"Tier 5"},
+  {pick:47, name:"Stefan Vaaks", school:"Illinois", tier:"Tier 5"},
+  {pick:48, name:"Joseph Tugler", school:"Houston", tier:"Tier 5"},
+  {pick:49, name:"Miles Byrd", school:"Providence", tier:"Tier 5"},
+  {pick:50, name:"Daniel Jacobsen", school:"Purdue", tier:"Tier 5"},
+  {pick:51, name:"Rueben Chinyelu", school:"Florida", tier:"Tier 5"},
+  {pick:52, name:"Matt Able", school:"North Carolina", tier:"Tier 5"},
+  {pick:53, name:"Shelton Henderson", school:"Miami", tier:"Tier 5"},
+  {pick:54, name:"Milan Momčilović", school:"Kentucky", tier:"Tier 5"},
+  {pick:55, name:"Cheickh Niang", school:"Trento", tier:"Tier 5"},
+  {pick:56, name:"Anthony Thompson", school:"Ohio State", tier:"Tier 5", pos:"SF/PF", measurements:"6'8 · Freshman · Draftalter 18.9", fantasy:"Off Ball Forward · Kernkategorien: 3PM · PTS · BLK", scouting:"Jüngstes Top Talent + ~7'3 bis 7'4 Spannweite + freie Usage nach Thorntons Abgang. Runter von Platz 1, weil Pfeifers Label 'Off Ball Forward' das AST Ceiling deckelt. Hauptrisiko: Wenn die Off Ball Rolle stimmt, wird er 3PM/PTS Spezialist statt All Cat Wing", link:"https://grindingtape.com/p/anthony-thompson", noteAsof:"2026-08-08"},
+  {pick:57, name:"JJ Andrews", school:"Arkansas", tier:"Tier 5"},
+  {pick:58, name:"Maximo Adams", school:"North Carolina", tier:"Tier 5"},
+  {pick:59, name:"Cameron Williams", school:"Duke", tier:"Tier 5", pos:"F/C", measurements:"6'11 · Freshman · Draftalter 19.7", fantasy:"Combo Big · Kernkategorien: BLK · 3PM · REB", scouting:"BLK + 3PM in einem Körper ist der seltenste und in 9 cat wertvollste Big Archetyp. Runter von Platz 9 wegen Pfeifers Tier 5 Grade. Hauptrisiko: MINUTENKRISE: Scharnowski + Boumtje Boumtje stehen im Weg; 200 lbs", link:"https://grindingtape.com/p/cameron-williams", noteAsof:"2026-08-08"},
+  {pick:60, name:"Miikka Muurinen", school:"Arkansas", tier:"Tier 5"},
+  {pick:61, name:"Juke Harris", school:"Tennessee", tier:"Tier 5"},
+  {pick:62, name:"Abdou Toure", school:"Arkansas", tier:"Tier 5"},
+  {pick:63, name:"Flory Bidunga", school:"Louisville", tier:"Tier 6"},
+  {pick:64, name:"Álvaro Folgueiras", school:"Louisville", tier:"Tier 6"},
+  {pick:65, name:"Paulius Murauskas", school:"Arizona State", tier:"Tier 6"},
+  {pick:66, name:"Tomislav Ivišić", school:"Illinois", tier:"Tier 6"},
+  {pick:67, name:"Zvonimir Ivišić", school:"Illinois", tier:"Tier 6"},
+  {pick:68, name:"Baye Ndongo", school:"Pittsburgh", tier:"Tier 6"},
+  {pick:69, name:"Blue Cain", school:"Georgia", tier:"Tier 6"},
+  {pick:70, name:"Pavle Backo", school:"Mega", tier:"Tier 6"},
+  {pick:71, name:"Klark Riethauser", school:"Élan Chalon", tier:"Tier 6"},
+  {pick:72, name:"Paul McNeil Jr.", school:"NC State", tier:"Tier 6"},
+  {pick:73, name:"Jake Hall", school:"New Mexico", tier:"Tier 6"},
+  {pick:74, name:"Mason Falslev", school:"Utah State", tier:"Tier 6"},
+  {pick:75, name:"Arafan Diané", school:"Houston", tier:"Tier 6"},
+  {pick:76, name:"Isaiah Johnson", school:"Texas", tier:"Tier 6"},
+  {pick:77, name:"Kayden Mingo", school:"Baylor", tier:"Tier 6"},
+  {pick:78, name:"Moustapha Thiam", school:"Michigan", tier:"Tier 6"},
+  {pick:79, name:"Sam Lewis", school:"Virginia", tier:"Tier 6"},
+  {pick:80, name:"Silas Demary Jr.", school:"UConn", tier:"Tier 6"},
+  {pick:81, name:"Collin Chandler", school:"BYU", tier:"Tier 6"},
+  {pick:82, name:"Cameron Houindo", school:"Cedevita", tier:"Tier 6"},
+  {pick:83, name:"Nik Khamenia", school:"UConn", tier:"Tier 6"},
+  {pick:84, name:"Amare Bynum", school:"Ohio State", tier:"Tier 6"},
+  {pick:85, name:"Johann Grünloh", school:"Virginia", tier:"Tier 6"},
+  {pick:86, name:"Baba Oladotun", school:"Maryland", tier:"Tier 6", pos:"SF", measurements:"6'9 · Freshman · Draftalter 18.5", fantasy:"Off Ball Forward · Kernkategorien: 3PM · REB · BLK", scouting:"Jüngster relevanter Prospect der Klasse (18,5). Reiner Ceiling Play auf einen 6'10 Shooter. Hauptrisiko: Aktuell mehr Projektion als Produktion; realistisch 2028er Draft", link:"https://grindingtape.com/p/babatunde-oladotun", noteAsof:"2026-08-08"},
+  {pick:87, name:"Neo Avdalas", school:"North Carolina", tier:"Tier 6"},
+  {pick:88, name:"Ethan Brown", school:"Illinois", tier:"Tier 7"},
+  {pick:89, name:"Anthony Felesi", school:"Oklahoma State", tier:"Tier 7"},
+  {pick:90, name:"Darius Ratliff", school:"USC", tier:"Tier 7"},
+  {pick:91, name:"Mantas Juzenas", school:"Saint Mary's", tier:"Tier 7"},
+  {pick:92, name:"Sebastian Rancik", school:"Florida State", tier:"Tier 7"},
+  {pick:93, name:"Amani Hansberry", school:"Virginia Tech", tier:"Tier 7"},
+  {pick:94, name:"JT Toppin", school:"Texas Tech", tier:"Tier 7"},
+  {pick:95, name:"Money Williams", school:"Boston College", tier:"Tier 7"},
+  {pick:96, name:"Joe Philon III", school:"UCLA", tier:"Tier 7"},
+  {pick:97, name:"Robert Wright III", school:"BYU", tier:"Tier 7"},
+  {pick:98, name:"Mercy Miller", school:"Houston", tier:"Tier 7"},
+  {pick:99, name:"Somto Cyril", school:"Miami", tier:"Tier 7"},
+  {pick:100, name:"Ian Jackson", school:"St. John's", tier:"Tier 7"},
+  {pick:101, name:"Kellen Thames", school:"Saint Louis", tier:"Tier 7"},
+  {pick:102, name:"PJ Haggerty", school:"Texas A&M", tier:"Tier 7"},
+  {pick:103, name:"Davion Thompson", school:"Arkansas", tier:"Tier 7"},
+  {pick:104, name:"Josh Irving", school:"Texas A&M", tier:"Tier 7"},
+  {pick:105, name:"Marcis Ponder", school:"Florida State", tier:"Tier 7"},
+  {pick:106, name:"Chandler Bing", school:"Vanderbilt", tier:"Tier 7"},
+  {pick:107, name:"Hamad Mousa", school:"Cal Poly", tier:"Tier 7"},
+  {pick:108, name:"Kanon Catchings", school:"Georgia", tier:"Tier 7"},
+  {pick:109, name:"Mouhamed Faye", school:"Paris", tier:"Tier 7"},
+  {pick:110, name:"John Blackwell", school:"Duke", tier:"Tier 7"},
+  {pick:111, name:"Adam Atamna", school:"Ulm", tier:"Tier 7"},
+  {pick:112, name:"Cayden Boozer", school:"Duke", tier:"Tier 7"},
+  {pick:113, name:"Bastien Grasshoff", school:"Le Mans", tier:"Tier 7"},
+  {pick:114, name:"Eric Reibe", school:"USC", tier:"Tier 7"},
+  {pick:115, name:"Karter Knox", school:"Louisville", tier:"Tier 7"},
+  {pick:116, name:"Deron Rippey Jr.", school:"Duke", tier:"Tier 7"},
+  {pick:117, name:"Finley Bizjack", school:"West Virginia", tier:"Tier 7"},
+  {pick:118, name:"Cruz Davis", school:"Texas Tech", tier:"Tier 7"},
+  {pick:119, name:"Marc-Owen Fodzo Dada", school:"ASVEL", tier:"Tier 7"},
+  {pick:120, name:"Trevin Jirak", school:"Iowa", tier:"Tier 8"},
+  {pick:121, name:"Aiden Sherrell", school:"Indiana", tier:"Tier 8"},
+  {pick:122, name:"Ben Hammond", school:"Virginia Tech", tier:"Tier 8"},
+  {pick:123, name:"Xavier Edmonds", school:"TCU", tier:"Tier 8"},
+  {pick:124, name:"Darius Bivins", school:"Saint Mary's", tier:"Tier 8"},
+  {pick:125, name:"Aiden Derkack", school:"Dayton", tier:"Tier 8"},
+  {pick:126, name:"Jaden Toombs", school:"SMU", tier:"Tier 8"},
+  {pick:127, name:"Marcus Johnson", school:"South Carolina", tier:"Tier 8"},
+  {pick:128, name:"Kevair Kennedy", school:"Wake Forest", tier:"Tier 8"},
+  {pick:129, name:"Chance Mallory", school:"Virginia", tier:"Tier 8"},
+  {pick:130, name:"King Grace", school:"Mississippi State", tier:"Tier 8"},
+  {pick:131, name:"Bukky Oboye", school:"Auburn", tier:"Tier 8"},
+  {pick:132, name:"Bryson Tiller", school:"Missouri", tier:"Tier 8"},
+  {pick:133, name:"Carey Booth", school:"Colorado State", tier:"Tier 8"},
+  {pick:134, name:"Teagan Moore", school:"Western Kentucky", tier:"Tier 8"},
+  {pick:135, name:"Nasir Meyer", school:"Wyoming", tier:"Tier 8"},
+  {pick:136, name:"Dior Johnson", school:"Central Florida", tier:"Tier 8"},
+  {pick:137, name:"Braden Huff", school:"Gonzaga", tier:"Tier 8"},
+  {pick:138, name:"Kashie Natt", school:"Oklahoma State", tier:"Tier 8"},
+  {pick:139, name:"Nigel James Jr.", school:"Marquette", tier:"Tier 8"},
+  {pick:140, name:"Chase Foster", school:"Pittsburgh", tier:"Tier 8"},
+  {pick:141, name:"Tre Singleton", school:"Iowa State", tier:"Tier 8"},
+  {pick:142, name:"David Punch", school:"Texas", tier:"Tier 8"},
+  {pick:143, name:"Nikola Dzepina", school:"Washington", tier:"Tier 8"},
+  {pick:144, name:"Jake West", school:"Northwestern", tier:"Tier 8"},
+  {pick:145, name:"Alex Wilkins", school:"Kentucky", tier:"Tier 8"},
+  {pick:146, name:"John Mobley Jr.", school:"Ohio State", tier:"Tier 8"},
+  {pick:147, name:"Asim Đulović", school:"Butler", tier:"Tier 8"},
+  {pick:148, name:"Tahaad Pettiford", school:"Auburn", tier:"Tier 8"},
+  {pick:149, name:"Larry Johnson", school:"McNeese State", tier:"Tier 8"},
+  {pick:150, name:"Amaël L'Etang", school:"Dayton", tier:"Tier 8"},
+  {pick:151, name:"Magoon Gwath", school:"DePaul", tier:"Tier 8"},
+  {pick:152, name:"Josiah Lake II", school:"Oregon State", tier:"Tier 8"},
+  {pick:153, name:"Arrinten Page", school:"Providence", tier:"Tier 8"},
+  {pick:154, name:"Tyler Tejada", school:"Cincinnati", tier:"Tier 8"},
+  {pick:155, name:"BJ Davis", school:"Creighton", tier:"Tier 8"},
+  {pick:156, name:"Nolan Winter", school:"Wisconsin", tier:"Tier 8"},
+  {pick:157, name:"Pharrel Payne", school:"Maryland", tier:"Tier 8"},
+  {pick:158, name:"J.P. Estrella", school:"Michigan", tier:"Tier 8"},
+  {pick:159, name:"LeJuan Watts", school:"Washington", tier:"Tier 8"},
+  {pick:160, name:"Rodney Rice", school:"USC", tier:"Tier 8"},
+  {pick:161, name:"Tristan Reed", school:"Mississippi State", tier:"Tier 8"},
+  {pick:162, name:"Billy White III", school:"SMU", tier:"Tier 8"},
+  {pick:163, name:"DeWayne Brown II", school:"Tennessee", tier:"Tier 8"},
+  {pick:164, name:"Tyrin Jones", school:"UNLV", tier:"Tier 8"},
+  {pick:165, name:"Dillan Shaw", school:"Arizona State", tier:"Tier 8"},
+  {pick:166, name:"Gavin Placide", school:"Wake Forest", tier:"Tier 8"},
+  {pick:167, name:"Braden Frager", school:"Nebraska", tier:"Tier 8"},
+  {pick:168, name:"Dante Allen", school:"Miami", tier:"Tier 8"},
+  {pick:169, name:"Isaiah Denis", school:"North Carolina", tier:"Tier 8"},
+  {pick:170, name:"Aleksas Bieliauskas", school:"South Carolina", tier:"Tier 8"},
+  {pick:171, name:"Adrian Wooley", school:"Louisville", tier:"Tier 8"},
+  {pick:172, name:"Joel Foxwell", school:"Arizona State", tier:"Tier 8"},
+  {pick:173, name:"Anthony Robinson II", school:"Florida State", tier:"Tier 8"},
+  {pick:174, name:"Bangot Dak", school:"Vanderbilt", tier:"Tier 8"},
+  {pick:175, name:"Garwey Dual", school:"Syracuse", tier:"Tier 8"},
+  {pick:176, name:"Massamba Diop", school:"Gonzaga", tier:"Tier 8"},
+  {pick:177, name:"Xavier Booker", school:"UCLA", tier:"Tier 8"},
+  {pick:178, name:"KJ Lewis", school:"USC", tier:"Tier 8"},
+  {pick:179, name:"Kwame Evans Jr.", school:"Villanova", tier:"Tier 8"},
+  {pick:180, name:"Jaxon Richardson", school:"Alabama", tier:"Tier 8"},
+  {pick:181, name:"Christian Gurdak", school:"Rutgers", tier:"Tier 8"},
+  {pick:182, name:"Tylis Jordan", school:"Georgia Tech", tier:"Tier 8"},
+  {pick:183, name:"Gallagher Placide", school:"Wake Forest", tier:"Tier 8"},
+  {pick:184, name:"Žak Smrekar", school:"Boston College", tier:"Tier 8"},
+  {pick:185, name:"Elyjah Freeman", school:"Texas", tier:"Tier 8"},
+  {pick:186, name:"Mario Saint-Supery", school:"Valencia", tier:"Tier 8"},
+  {pick:187, name:"Josiah Moseley", school:"Texas Tech", tier:"Tier 8"},
+  {pick:188, name:"Adlan Elamin", school:"Cincinnati", tier:"Tier 8"},
+  {pick:189, name:"Jacob Cofie", school:"USC", tier:"Tier 8"},
+  {pick:190, name:"Jamier Jones", school:"Missouri", tier:"Tier 8"},
+  {pick:191, name:"Kam Williams", school:"Kentucky", tier:"Tier 8"},
+  {pick:192, name:"Naithan George", school:"Pittsburgh", tier:"Tier 8"},
+  {pick:193, name:"Roman Domon", school:"Murray State", tier:"Tier 8"},
+  {pick:194, name:"Trent Perry", school:"UCLA", tier:"Tier 8"},
+  {pick:195, name:"Mackenzie Mgbako", school:"Texas A&M", tier:"Tier 8"},
+  {pick:196, name:"Trent Pierce", school:"Missouri", tier:"Tier 8"},
+  {pick:197, name:"Kanaan Carlyle", school:"Florida Atlantic", tier:"Tier 8"},
+  {pick:198, name:"Miles Rubin", school:"Tennessee", tier:"Tier 8"},
+  {pick:199, name:"Jaland Lowe", school:"Georgetown", tier:"Tier 8"},
+  {pick:200, name:"Jayden Ross", school:"UConn", tier:"Tier 8"},
+  {pick:201, name:"Brock Harding", school:"TCU", tier:"Tier 8"},
+  {pick:202, name:"Alex Egbuonu", school:"Marquette", tier:"Tier 8"},
+  {pick:203, name:"Tajh Ariza", school:"Oregon", tier:"Tier 8"},
+  {pick:204, name:"JJ Mandaquit", school:"Arizona", tier:"Tier 8"},
+  {pick:205, name:"Junior County", school:"UConn", tier:"Tier 8"},
+  {pick:206, name:"Boogie Fland", school:"Florida", tier:"Tier 8"},
+  {pick:207, name:"Killyan Toure", school:"Iowa State", tier:"Tier 8"},
+  {pick:208, name:"Braeden Shrewsberry", school:"Notre Dame", tier:"Tier 8"},
+  {pick:209, name:"Acaden Lewis", school:"Miami", tier:"Tier 8"},
+  {pick:210, name:"Aiden Tobiason", school:"Syracuse", tier:"Tier 8"},
+  {pick:211, name:"Rubén Prey", school:"St. John's", tier:"Tier 8"},
+  {pick:212, name:"Kam Taylor", school:"Florida State", tier:"Tier 8"},
+  {pick:213, name:"Wesley Yates III", school:"Washington", tier:"Tier 8"},
+  {pick:214, name:"Coen Carr", school:"Michigan State", tier:"Tier 8"},
+  {pick:215, name:"Elliot Cadeau", school:"Michigan", tier:"Tier 8"},
+  {pick:216, name:"Solo Ball", school:"UConn", tier:"Tier 8"},
+  {pick:217, name:"Bryson Howard", school:"Duke", tier:"Tier 8"},
+  {pick:218, name:"Lucas Morillo", school:"Illinois", tier:"Tier 8"},
+  {pick:219, name:"Jalen Haralson", school:"Tennessee", tier:"Tier 8"},
+  {pick:220, name:"Isiah Harwell", school:"Gonzaga", tier:"Tier 8"},
+  {pick:221, name:"Sebastian Williams-Adams", school:"Vanderbilt", tier:"Tier 8"},
+  {pick:222, name:"Nojus Indrušaitis", school:"California", tier:"Tier 8"},
+  {pick:223, name:"Zoom Diallo", school:"Kentucky", tier:"Tier 8"},
+  {pick:224, name:"Dedan Thomas Jr.", school:"Houston", tier:"Tier 8"},
+  {pick:225, name:"Taylen Kinney", school:"Kansas", tier:"Tier 8"},
+  {pick:226, name:"Omer Mayer", school:"Purdue", tier:"Tier 8"},
+  {pick:227, name:"Derek Dixon", school:"Arizona", tier:"Tier 8"},
+  {pick:228, name:"Tyler Betsey", school:"BYU", tier:"Tier 8"},
+  {pick:229, name:"Liutauras Lelevicius", school:"Clemson", tier:"Tier 8"},
+  {pick:230, name:"Dwayne Aristode", school:"Oregon", tier:"Tier 8"},
+  {pick:231, name:"William Berg", school:"Wichita State", tier:"Tier 9"},
+  {pick:232, name:"Delrecco Gillespie", school:"Houston", tier:"Tier 9"},
+  {pick:233, name:"Keyshawn Hall", school:"St. John's", tier:"Tier 9"},
+  {pick:234, name:"Malik Reneau", school:"Miami", tier:"Tier 9"},
+  {pick:235, name:"Cade Tyson", school:"Minnesota", tier:"Tier 9"},
+  {pick:236, name:"Vince Iwuchukwu", school:"Georgetown", tier:"Tier 9"},
+  {pick:237, name:"Nick Townsend", school:"Stanford", tier:"Tier 9"},
+  {pick:238, name:"Braeden Smith", school:"Notre Dame", tier:"Tier 9"},
+  {pick:239, name:"Mark Mitchell Jr.", school:"Missouri", tier:"Tier 9"},
+  {pick:240, name:"Darrion Williams", school:"Texas Tech", tier:"Tier 9"},
+  {pick:241, name:"Barrington Hargress", school:"Colorado", tier:"Tier 9"},
+  {pick:242, name:"Jalen Washington", school:"Tennessee", tier:"Tier 9"},
+  {pick:243, name:"Rowan Brumbaugh", school:"SMU", tier:"Tier 9"},
+  {pick:244, name:"Caden Pierce", school:"Purdue", tier:"Tier 9"},
+  {pick:245, name:"Tyler Lundblade", school:"Tennessee", tier:"Tier 9"},
+  {pick:246, name:"Seth Trimble", school:"Louisville", tier:"Tier 9"},
+  {pick:247, name:"Chendall Weaver", school:"Houston", tier:"Tier 9"},
+  {pick:248, name:"Roddy Gayle Jr.", school:"Michigan", tier:"Tier 9"},
+  {pick:249, name:"Denzel Aberdeen", school:"Florida", tier:"Tier 9"},
+  {pick:250, name:"Oziyah Sellers", school:"SMU", tier:"Tier 9"},
 ];
-
-let d27CurrentData = [...DRAFT_2027];
-
-function renderDraft27(data) {
-  const grid = document.getElementById('draft27Grid');
-  const noR  = document.getElementById('draft27NoResults');
-  if (!data.length) { grid.innerHTML = ''; noR.style.display = 'block'; return; }
-  noR.style.display = 'none';
-
-  const isFiltering = document.getElementById('draft27Search').value.trim() !== '';
-  const isLight = document.body.classList.contains('light');
-  const ts = isLight ? TIER_STYLE_LIGHT : TIER_STYLE_DARK;
-
-  let html = '<div class="draft26-grid">';
-  if (isFiltering) {
-    data.forEach(p => { html += draft27Card(p); });
-  } else {
-    TIER_ORDER.forEach(tier => {
-      const picks = data.filter(p => p.tier === tier);
-      if (!picks.length) return;
-      const s = ts[tier] || ts['Tier 6'];
-      html += `<div class="draft26-tier-label" style="color:${s.label};border-color:${s.dot}22;">
-        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.dot};margin-right:8px;vertical-align:middle;"></span>${tier}
-      </div>`;
-      picks.forEach(p => { html += draft27Card(p); });
-    });
-  }
-  html += '</div>';
-  grid.innerHTML = html;
-}
-
-function draft27Card(p) {
-  const c   = posColor(p.pos);
-  const idx = DRAFT_2027.indexOf(p);
-  const iid = 'intel27_' + p.pick;
-  const fp  = p.fantasy ? p.fantasy.split(' · ')[0] : '';
-  const numLabel = (p.nbaRank != null) ? (p.nbaRank + '/ ' + p.pick) : p.pick;
-  const statsLine = (p.stats && p.stats !== '—')
-    ? '<div class="draft26-scout-preview" style="color:var(--muted);font-size:10px;margin-top:3px;">' + p.stats + '</div>' : '';
-  const fpLine = fp
-    ? '<div class="draft26-scout-preview" style="color:var(--accent);font-size:10px;margin-top:2px;font-weight:600;">' + fp + '</div>' : '';
-
-  const intelBar = (p.scouting || p.fantasy) ? (
-    '<div style="border-top:1px solid var(--border);padding:6px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:var(--surface2);" '
-    + 'onclick="toggleDraftIntel(\''+ iid +'\')" '
-    + 'onmouseenter="this.style.background=\'var(--accent-light)\'" '
-    + 'onmouseleave="this.style.background=\'var(--surface2)\'">'
-    + '<span style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);">&#128269; Scout Intel</span>'
-    + '<span id="' + iid + '_arrow" style="font-size:11px;color:var(--muted);transition:transform .2s;">&#9662;</span>'
-    + '</div>'
-    + '<div id="' + iid + '" style="display:none;padding:12px 16px;border-top:1px solid var(--border);background:var(--surface);">'
-    + (p.fantasy ? '<div style="background:var(--accent-light);border:1px solid rgba(108,99,255,.25);border-radius:10px;padding:10px 12px;margin-bottom:10px;"><div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">&#127942; Fantasy 9cat</div><div style="font-size:12px;font-weight:600;color:var(--accent);line-height:1.6;">' + p.fantasy + '</div></div>' : '')
-    + (p.scouting ? '<div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Scouting Report (MFHFBs)</div><div style="font-size:13px;line-height:1.7;color:var(--text);">' + p.scouting + '</div>' : '')
-    + (p.link ? '<a href="' + p.link + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:11px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:6px 12px;">&#127909; Volle Scouting-Reports &amp; Tape auf Grinding Tape &#8594;</a>' : '')
-    + '</div>'
-  ) : '';
-
-  return '<div class="draft26-card-wrap">'
-    + '<div class="draft26-card" style="flex-direction:column;align-items:stretch;padding:0;overflow:hidden;">'
-    + '<div style="display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;" onclick="openScoutModal27(' + idx + ')" '
-    + 'onmouseenter="this.parentElement.style.borderColor=\'var(--accent)\';this.parentElement.style.transform=\'translateY(-2px)\';this.parentElement.style.boxShadow=\'0 6px 20px rgba(108,99,255,.15)\'" '
-    + 'onmouseleave="this.parentElement.style.borderColor=\'var(--border)\';this.parentElement.style.transform=\'\';this.parentElement.style.boxShadow=\'\';">'
-    + '<div class="draft26-pick-num ' + pickNumClass(p.pick, p.tier) + '" style="font-size:15px;white-space:nowrap;">' + numLabel + '</div>'
-    + '<div class="draft26-info">'
-      + '<div class="draft26-name">' + (p.link
-          ? '<a href="' + p.link + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">' + p.name + '</a>'
-          : p.name) + '</div>'
-      + '<div class="draft26-meta">'
-        + '<span class="draft26-pos" style="background:' + c.bg + ';color:' + c.txt + ';font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;">' + p.pos + '</span>'
-        + (p.school ? '<span class="draft26-school">' + p.school + '</span>' : '')
-      + '</div>'
-      + statsLine
-      + fpLine
-    + '</div>'
-    + '<div class="draft26-open-hint">&#128269; &#246;ffnen</div>'
-    + '</div>'
-    + intelBar
-    + '</div></div>';
-}
-
-function openScoutModal27(idx) {
-  const p = DRAFT_2027[idx];
-  const c = posColor(p.pos);
-  const isLight = document.body.classList.contains('light');
-  const ts = isLight ? TIER_STYLE_LIGHT : TIER_STYLE_DARK;
-  const s = ts[p.tier] || ts['Tier 6'];
-  const numLabel = (p.nbaRank != null) ? (p.nbaRank + '/ ' + p.pick) : p.pick;
-  document.getElementById('modalPick').textContent = `Aggregat-Rang ${p.nbaRank} · Fantasy-Skillset #${p.pick} · ${p.tier}`;
-  document.getElementById('modalName').textContent = p.name;
-  document.getElementById('modalMeta').innerHTML = `
-    <span class="draft26-pos" style="background:${c.bg};color:${c.txt};font-size:12px;font-weight:800;padding:3px 9px;border-radius:6px;">${p.pos}</span>
-    ${p.school ? `<span class="scout-modal-tier">${p.school}</span>` : ''}
-    <span class="scout-modal-tier" style="color:${s.label};border-color:${s.dot}44;">${p.tier}</span>
-  `;
-  const measHtml = p.measurements
-    ? `<div style="font-size:11px;color:var(--muted);margin-bottom:12px;">${p.measurements}</div>` : '';
-  const statsHtml = p.stats && p.stats !== '—'
-    ? `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px;"><div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">📊 Per-36 Statistiken</div><div style="font-size:12px;font-weight:600;color:var(--text);line-height:1.6;">${p.stats}</div></div>`
-    : '';
-  const fantasyHtml = p.fantasy
-    ? `<div style="background:${isLight ? 'rgba(192,98,47,0.07)' : 'rgba(108,99,255,0.08)'};border:1px solid ${isLight ? 'rgba(192,98,47,0.25)' : 'rgba(108,99,255,0.25)'};border-radius:10px;padding:10px 14px;margin-bottom:14px;"><div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">🏆 Fantasy 9cat Profil</div><div style="font-size:12px;font-weight:600;color:var(--accent);line-height:1.6;">${p.fantasy}</div></div>`
-    : '';
-  const linkHtml = p.link
-    ? `<a href="${p.link}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;">🎬 Volle Scouting-Reports &amp; Tape auf Grinding Tape →</a>`
-    : '';
-  document.getElementById('modalScouting').innerHTML = `${measHtml}${statsHtml}${fantasyHtml}<div style="font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">🔍 Scouting Report (MFHFBs)</div><div style="font-size:14px;line-height:1.7;color:var(--text);">${p.scouting || 'Kein Scouting Report verfügbar.'}</div>${linkHtml}`;
-  document.getElementById('scoutModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function filterDraft27() {
-  const q = document.getElementById('draft27Search').value.toLowerCase().trim();
-  d27CurrentData = q
-    ? DRAFT_2027.filter(p =>
-        p.name.toLowerCase().includes(q) ||
-        p.pos.toLowerCase().includes(q) ||
-        (p.school || '').toLowerCase().includes(q))
-    : [...DRAFT_2027];
-  renderDraft27(d27CurrentData);
-}
-
-function showDraft27() {
-  renderDraft27(d27CurrentData);
-  navigate('draft27Page');
-}

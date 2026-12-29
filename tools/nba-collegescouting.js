@@ -23,7 +23,7 @@
 //    sports/cbb/data/college-prospects.js  COLLEGE_PROSPECTS (build-college-prospects.js, täglich)
 //    sports/nba/data/prospect-board-nba.js PROSPECT_BOARD_NBA (Konsens aus Tankathon, ESPN, B/R, FanSided;
 //                                          sync-nba-prospect-board.js, dienstags)
-//    sports/nba/data/draft2027.js          DRAFT_2027 (MFHFB-Fantasy-Board, von Hand) — nur noch Karte „MFHFB Big Board“
+//    sports/nba/data/draft2027.js          DRAFT_2027 (Rookie Big Board von Beyaz) — Karte „MFHFB Rookie Big Board“
 //  Nicht drin: internationale Prospects ohne College-Saison (stehen nur über das Big Board da),
 //  Combine/Messungen, Verletzungen, Scouting-Eindruck.
 // ============================================================
@@ -272,9 +272,9 @@
   function boardBox(ctx, b) {
     const e = ctx.ui.esc;
     if (!b) return '';
-    const strip = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    return `<div class="card" style="margin-top:14px"><div class="card-head"><h2>📋 MFHFB Big Board 2027</h2><span class="muted small">MFHFB-Fantasy-Rang #${e(b.pick)}${b.tier ? ' · ' + e(b.tier) : ''} · Stand Sommer 2026</span></div>
-      <div class="cs-pad">${b.measurements ? `<p><b>${e(strip(b.measurements))}</b></p>` : ''}${b.fantasy ? `<p>${e(strip(b.fantasy))}</p>` : ''}${b.scouting ? `<p class="muted">${e(strip(b.scouting))}</p>` : ''}${b.link ? `<p><a href="${e(b.link)}" target="_blank" rel="noopener">Mehr zum Spieler ↗</a></p>` : ''}</div></div>`;
+    const BM = ctx.data.BIG_BOARD_META || {}, page = MFHFB.pages.find(ctx.league, 'bigboard');
+    return `<div class="card" style="margin-top:14px"><div class="card-head"><h2>📋 MFHFB Rookie Big Board 2027</h2><span class="muted small">#${e(b.pick)}${b.tier ? ' · ' + e(b.tier) : ''}${BM.asof ? ' · Stand ' + fmtD(BM.asof) : ''}</span></div>
+      <div class="cs-pad">${b.scouting ? `<p class="muted">${e(b.scouting)}${b.noteAsof ? ` <small>(Notiz vom ${fmtD(b.noteAsof)})</small>` : ''}</p>` : ''}${page ? `<p><a href="${ctx.href('bigboard', encodeURIComponent(b.name))}">Stärken, Schwächen, Archetyp und NBA-Projektion →</a></p>` : ''}${b.link ? `<p><a href="${e(b.link)}" target="_blank" rel="noopener">Mehr zum Spieler ↗</a></p>` : ''}</div></div>`;
   }
 
   // ---------- Liste ----------

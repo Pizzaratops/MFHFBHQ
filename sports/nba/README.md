@@ -62,7 +62,8 @@ leagues/funkytown/          Repo-Layout von Citizens-of-Funkytown gespiegelt
 | last-season-stats-<Saison>.js | bis 2025-26 statisch (BBM-Export), ab 2026-27 build-last-season-stats.js Mitte April | Statistik der ganzen Saison für Planner/Cat Web/Boards |
 | aliases.js | von Hand (`NAME_FIRST_ALIASES`, `NAME_APART`) und `scripts/check-names.js` (`NAME_AUTO_ALIASES`) | nur Schreibweisen, die die Regel in `core/names.js` nicht selbst löst (Spitznamen, Tippfehler). Akzente, Jr./II/III, Punkte und Alex/Alexandre braucht es hier nicht |
 | name-check.js | `scripts/check-names.js` (nba-sync, jede Stunde) | Namen, die vielleicht denselben Spieler meinen. Der Wächter zeigt sie im Hub, leer = alles zugeordnet |
-| rolling-rankings.js (= 2025-26), season-rankings.js, draft2026/2027 | statisch / manuell | |
+| rolling-rankings.js (= 2025-26), season-rankings.js, draft2026 | statisch / manuell | |
+| draft2027.js | `scripts/import-big-board.js <xlsx> --date=…` | Rookie Big Board von Beyaz (Rang, Tier, eigene Texte). Profile dazu: `sports/cbb/data/bigboard-profiles.js`, täglich im CBB Sync |
 
 ### Liga-eigen (`leagues/<liga>/data/`)
 - **beide:** teams-rosters, rosters-live, team-analytics, best-available-board, stats.js, draft-results-*

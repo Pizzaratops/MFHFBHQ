@@ -78,7 +78,8 @@ NIL = {key(p['name']): p for p in NILP}
 DRAFT = {}
 try:
     s = open(os.path.join(REPO, 'sports', 'nba', 'data', 'draft2027.js'), encoding='utf8').read()
-    for m in re.finditer(r'name:"([^"]+)"', s): DRAFT[key(m.group(1))] = len(DRAFT) + 1
+    # Nur die Top 20: So lang war das Board bis 12/2026. Mit allen 250 gälten auch die hinteren zu 75 % als weg
+    for m in list(re.finditer(r'name:"([^"]+)"', s))[:20]: DRAFT[key(m.group(1))] = len(DRAFT) + 1
 except Exception:
     pass
 CLSN = {'FR': 1, 'SO': 2, 'JR': 3, 'SR': 4, 'GR': 5, 'Freshman': 1, 'Sophomore': 2, 'Junior': 3, 'Senior': 4, 'Graduate': 5}
