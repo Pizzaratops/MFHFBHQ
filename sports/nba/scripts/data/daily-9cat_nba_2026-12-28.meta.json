@@ -1,0 +1,14 @@
+{
+  "league": "nba",
+  "date": "2026-12-28",
+  "games": [
+    "New Orleans Pelicans 95 @ Toronto Raptors 108 (Final)",
+    "Cleveland Cavaliers @ Boston Celtics (10:33 - 4th)",
+    "Golden State Warriors @ Phoenix Suns (Halftime)",
+    "Minnesota Timberwolves @ Denver Nuggets (12/28 - 10:30 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 46.7,
+    "ft": 65.2
+  }
+}
