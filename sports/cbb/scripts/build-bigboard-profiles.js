@@ -127,6 +127,7 @@ function main() {
   const group = L => L.reduce((m, r) => { const k = keyOf(r.name); (m.get(k) || m.set(k, []).get(k)).push(r); return m; }, new Map());
   const cBy = group(cur), pBy = group(prev), prevPid = new Map(prev.map(r => [r.pid, r]));
   const INTL = (load(path.join(SPORT_DATA, 'intl-stats.js'), ['INTL_STATS']).INTL_STATS || {}).players || {};
+  const CP = load(path.join(B.ROOT, 'sports', 'cbb', 'data', 'college-prospects.js'), ['COLLEGE_PROSPECTS']).COLLEGE_PROSPECTS, inCs = new Set(((CP || {}).p || []).map(x => String(x.id)));
   const out = {}, none = [], old = [], school = [];
 
   BOARD.forEach(b => {
@@ -145,7 +146,7 @@ function main() {
     const v = B.profile(r, p, M), pr = project(v, r.bucket, r.pid), dn = B.dnaOf(v, M, r.min), d = B.draft(v, M, r.min);
     const src = r.min >= 100 || !p ? r : p, U = B.uncertainty(v, r, p, M, r.pid + ':' + CUR);
     out[okey] = {
-      id: r.pid, cl: r.cls, ht: r.raw.ht || null, role: r.role, b: r.bucket, pos: POS[r.role] || null, age: r.realDob && r.ageReal > 17 && r.ageReal < 28 ? +r.ageReal.toFixed(1) : null,
+      id: r.pid, ...(inCs.has(String(r.pid)) ? { cs: true } : {}), cl: r.cls, ht: r.raw.ht || null, role: r.role, b: r.bucket, pos: POS[r.role] || null, age: r.realDob && r.ageReal > 17 && r.ageReal < 28 ? +r.ageReal.toFixed(1) : null,
       min: [Math.round(r.min), p ? Math.round(p.min) : 0], gp: Math.round(r.gp), ...(isOld ? { old: true } : {}),
       c36: college36(src), c36y: src === r && !isOld ? CUR : CUR - 1, s: [Math.round(src.gp), +src.mpg.toFixed(1), +src.pts.toFixed(1), +(src.oreb + src.dreb).toFixed(1), +src.ast.toFixed(1)],
       now: traits(v, r, p, r.bucket), nba: pr,
@@ -158,7 +159,7 @@ function main() {
   fs.writeFileSync(OUT, `// ============================================================
 //  BIG_BOARD_PROFILES — Profile zum Rookie Big Board (AUTO-GENERIERT von
 //  sports/cbb/scripts/build-bigboard-profiles.js, täglich im CBB Sync). Nicht von Hand ändern.
-//  p[Namensschlüssel] = { id Barttorvik/College Scouting, cl, ht, role, b Gruppe, pos, age (Draft-Tag), min [Saison, Vorsaison], gp,
+//  p[Namensschlüssel] = { id Barttorvik, cs (steht im College Scouting), cl, ht, role, b Gruppe, pos, age (Draft-Tag), min [Saison, Vorsaison], gp,
 //    old (noch kein Spiel in dieser Saison), c36 College pro 36 Min. aus Saison c36y, s [GP, MIN, PTS, REB, AST],
 //    now { up/down: [Text, Wert, Perzentil gegen spätere Draftees derselben Rolle] },
 //    nba { mpg, p36, pct (Perzentil gegen NBA-Rotationsspieler, hoch = gut), up/down Kategorien, arch [[Gruppe, %]] } falls er es schafft,
