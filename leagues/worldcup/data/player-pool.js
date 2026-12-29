@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-29T18:02:56.166Z
+//  Stand: 2026-12-29T19:03:27.031Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -71,7 +71,7 @@ const WC_PLAYER_POOL = [
 ["07atl","Aniwaniwa Tait-Jones","(N/A)","G","PG,SG,G,Flx","FA"],
 ["042ni","Ante Zizic","(N/A)","C","C,Flx","FA"],
 ["06cc5","Anthony Black","ORL","PG","PG,SG,G,Flx","T"],
-["02nf1","Anthony Davis","WAS","PF","PF,C,F,Flx","T"],
+["02nf1","Anthony Davis","GSW","PF","PF,C,F,Flx","T"],
 ["064s8","Anthony Duruji","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["05qug","Anthony Edwards","MIN","SG","SG,G,SF,F,Flx","T"],
 ["05qv9","Anthony Gill","WAS","PF","PF,F,Flx","FA"],
@@ -352,7 +352,7 @@ const WC_PLAYER_POOL = [
 ["03xmu","Dragan Bender","(N/A)","C","C,Flx","FA"],
 ["06375","Drake Jeffries","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["06v5s","Drake Powell","BKN","SG","SG,G,SF,PF,F,Flx","FA"],
-["02nfz","Draymond Green","GSW","PF","PF,C,F,Flx","T"],
+["02nfz","Draymond Green","WAS","PF","PF,C,F,Flx","T"],
 ["04xdu","Drew Eubanks","(N/A)","C","C,Flx","FA"],
 ["06mnq","Drew Pember","(N/A)","F","SF,PF,F,Flx","FA"],
 ["06hdy","Drew Peterson","(N/A)","PF","PF,F,Flx","FA"],
@@ -786,7 +786,7 @@ const WC_PLAYER_POOL = [
 ["04qt0","Kostas Antetokounmpo","(N/A)","PF","PF,F,Flx","FA"],
 ["042n2","Kris Dunn","DEN","PG","PG,SG,G,Flx","T"],
 ["06ca5","Kris Murray","MEM","SF","SF,F,Flx","FA"],
-["03el5","Kristaps Porzingis","GSW","C","PF,C,F,Flx","FA"],
+["03el5","Kristaps Porzingis","WAS","C","PF,C,F,Flx","FA"],
 ["059fx","Ky Bowman","(N/A)","PG","PG,G,Flx","FA"],
 ["076wf","Kylan Boswell","CHA","PG","PG,G,Flx","FA"],
 ["052h3","Kyle Alexander","(N/A)","PF","PF,F,Flx","FA"],
@@ -934,7 +934,7 @@ const WC_PLAYER_POOL = [
 ["076sy","Morez Johnson","DAL","PF","PF,C,F,Flx","T"],
 ["04qs2","Moritz Wagner","BKN","C","C,Flx","FA"],
 ["0598b","Moses Brown","(N/A)","C","C,Flx","FA"],
-["05uio","Moses Moody","GSW","SG","SG,G,SF,F,Flx","FA"],
+["05uio","Moses Moody","WAS","SG","SG,G,SF,F,Flx","FA"],
 ["06ptn","Moses Wood","(N/A)","F","SF,PF,F,Flx","FA"],
 ["05wqi","Moses Wright","(N/A)","PF","PF,F,Flx","FA"],
 ["063u8","Mouhamadou Gueye","(N/A)","PF","PF,F,Flx","FA"],
