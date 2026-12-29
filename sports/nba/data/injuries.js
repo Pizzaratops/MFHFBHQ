@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T22:11:03.498Z",
+  "updated": "2026-12-29T22:20:12.280Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -19,9 +19,7 @@ const NBA_INJURIES = {
     "Cameron Carr": ["LAL","Out","OUT","2026-12-31","Hip",0,"2026-12-29"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
-    "CJ McCollum": ["ATL","Out","GTD","2026-12-29","Calf",0,"2026-12-29"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
-    "Corey Kispert": ["ATL","Day-To-Day","GTD","2026-12-29","Personal",0,"2026-12-28"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-29"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
@@ -121,7 +119,7 @@ const NBA_INJURIES = {
     "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Will Richard": ["GS","Day-To-Day","GTD","2026-12-30","Back",0,"2026-12-29"],
-    "Will Riley": ["WSH","Day-To-Day","GTD","2026-12-30","Head",0,"2026-12-28"],
+    "Will Riley": ["WSH","Day-To-Day","GTD","2026-12-30","Head",0,"2026-12-29"],
     "Zach Collins": ["CHI","Day-To-Day","GTD","2026-12-29","Illness",0,"2026-12-29"]
   }
 };
