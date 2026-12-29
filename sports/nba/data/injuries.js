@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T21:30:15.511Z",
+  "updated": "2026-12-29T21:48:17.156Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -28,6 +28,7 @@ const NBA_INJURIES = {
     "De'Anthony Melton": ["GS","Out","GTD","2026-12-30","Knee",0,"2026-12-28"],
     "Dereck Lively II": ["DAL","Out","OUT","2027-01-01","Foot",0,"2026-12-28"],
     "Derrick Jones Jr.": ["DEN","Day-To-Day","GTD","2026-12-31","Groin",0,"2026-12-29"],
+    "Devin Carter": ["BOS","Day-To-Day","GTD","2026-12-30","Wrist",0,"2026-12-29"],
     "Dillon Brooks": ["PHX","Out","OUT","2027-01-02","Knee",0,"2026-12-24"],
     "Donovan Clingan": ["POR","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-29"],
     "Draymond Green": ["WSH","Day-To-Day","GTD","2026-12-30","Not Injury Related",0,"2026-12-29"],
@@ -35,6 +36,7 @@ const NBA_INJURIES = {
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
+    "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-12-30","Finger",0,"2026-12-29"],
     "Isaiah Jackson": ["LAC","Out","GTD","2026-12-29","Illness",0,"2026-12-29"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
@@ -98,6 +100,7 @@ const NBA_INJURIES = {
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Out","GTD","2026-12-31","Illness",0,"2026-12-29"],
     "Ryan Rollins": ["MIL","Out","OUT","2026-12-31","Back",0,"2026-12-29"],
+    "Saddiq Bey": ["NO","Day-To-Day","GTD","2026-12-30","Illness",0,"2026-12-29"],
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
