@@ -1,6 +1,10 @@
 // ============================================================
 //  TEAMS
 // ============================================================
+//  ownerSince (freiwillig): erste ESPN-Saison des heutigen Managers (2027 = 2026/27), für Wechsel
+//  mitten in der Saison. Ohne Angabe erkennt League History den Wechsel am ESPN-Konto.
+//  Cooking Show: „Felix“ ist NICHT der frühere Felix (Team Beermode, bis Frühjahr 2024 auf
+//  demselben Platz). Danach Stefan Estepham bis Dezember 2026, seitdem der neue Felix.
 const TEAMS = [
   { id:1,  name:"Fighting Illini",                 owner:"Kong Power",          record:"0-0-0", color:"#6c63ff", lightColor:"#E84A27" },
   { id:2,  name:"Seagulls",                        owner:"Möwe",                record:"0-0-0",  color:"#29b6f6", lightColor:"#2a7ab8" },
@@ -10,7 +14,7 @@ const TEAMS = [
   { id:6,  name:"3-POINT MAFIA",                   owner:"Patrick & Bennet",    record:"0-0-0",  color:"#e040fb", lightColor:"#7b3fa8" },
   { id:7,  name:"Always Money In The BananaStand", owner:"KraftPaket Knödel",   record:"0-0-0",  color:"#ff9800", lightColor:"#c06020" },
   { id:8,  name:"Kawhi So Serious",                owner:"Harald Peterson",     record:"0-0-0",  color:"#ef5350", lightColor:"#a83030" },
-  { id:9,  name:"Cooking Show",                    owner:"Stefan Estepham",     record:"0-0-0",  color:"#26c6da", lightColor:"#1a8080" },
+  { id:9,  name:"Cooking Show",                    owner:"Felix",               ownerSince:2027, record:"0-0-0",  color:"#26c6da", lightColor:"#1a8080" },
   { id:10, name:"S-Town Grizzlies",                owner:"Jan Schattschneider", record:"0-0-0",  color:"#66bb6a", lightColor:"#3d7a30" },
   { id:11, name:"Double Dribble Trouble",          owner:"Nils",                record:"0-0-0", color:"#ffa726", lightColor:"#b86020" },
   { id:12, name:"Vancouver Curry-Wurst",           owner:"German Bratwurst",    record:"0-0-0", color:"#78909c", lightColor:"#607080" },
