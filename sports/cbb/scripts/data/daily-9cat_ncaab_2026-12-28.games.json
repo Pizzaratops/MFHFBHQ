@@ -3,60 +3,6 @@
   "date": "2026-12-28",
   "games": [
     {
-      "id": "401909749",
-      "line": "Incarnate Word Cardinals @ Arizona Wildcats (5:48 - 2nd)",
-      "completed": false,
-      "statusText": "5:48 - 2nd",
-      "away": {
-        "abbr": "UIW",
-        "name": "Incarnate Word Cardinals",
-        "score": null,
-        "players": []
-      },
-      "home": {
-        "abbr": "Ariz",
-        "name": "Arizona Wildcats",
-        "score": null,
-        "players": []
-      }
-    },
-    {
-      "id": "401911530",
-      "line": "Pacific Union Pioneers @ UC Davis Aggies (6:16 - 2nd)",
-      "completed": false,
-      "statusText": "6:16 - 2nd",
-      "away": {
-        "abbr": "PUC",
-        "name": "Pacific Union Pioneers",
-        "score": null,
-        "players": []
-      },
-      "home": {
-        "abbr": "UCDav",
-        "name": "UC Davis Aggies",
-        "score": null,
-        "players": []
-      }
-    },
-    {
-      "id": "401924726",
-      "line": "Cornell Big Red @ Washington Huskies (2:11 - 1st)",
-      "completed": false,
-      "statusText": "2:11 - 1st",
-      "away": {
-        "abbr": "Corn",
-        "name": "Cornell Big Red",
-        "score": null,
-        "players": []
-      },
-      "home": {
-        "abbr": "Wash",
-        "name": "Washington Huskies",
-        "score": null,
-        "players": []
-      }
-    },
-    {
       "id": "401921814",
       "line": "Washington State Cougars 63 @ LSU Tigers 86 (Final)",
       "completed": true,
@@ -80,17 +26,17 @@
             "fga": 1,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.24,
+            "composite": -3.06,
             "zScores": {
-              "pts": -0.947,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.374,
+              "pts": -0.906,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.409,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -107,17 +53,17 @@
             "fga": 7,
             "ftm": 2,
             "fta": 2,
-            "composite": 1.31,
+            "composite": 1.58,
             "zScores": {
-              "pts": -0.264,
-              "reb": -0.805,
-              "ast": 0.63,
-              "stl": 0.105,
-              "blk": 2.613,
-              "tpm": -0.569,
-              "fgImpact": -1.315,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": -0.194,
+              "reb": -0.746,
+              "ast": 0.678,
+              "stl": 0.159,
+              "blk": 2.638,
+              "tpm": -0.581,
+              "fgImpact": -1.309,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -134,17 +80,17 @@
             "fga": 11,
             "ftm": 0,
             "fta": 0,
-            "composite": -5.15,
+            "composite": -4.84,
             "zScores": {
-              "pts": -0.093,
-              "reb": -0.456,
-              "ast": 0.111,
-              "stl": 1.75,
-              "blk": 1.029,
-              "tpm": 0.132,
-              "fgImpact": -2.179,
+              "pts": -0.015,
+              "reb": -0.392,
+              "ast": 0.161,
+              "stl": 1.878,
+              "blk": 1.064,
+              "tpm": 0.164,
+              "fgImpact": -2.176,
               "ftImpact": 0,
-              "to": -5.446
+              "to": -5.52
             }
           },
           {
@@ -161,17 +107,17 @@
             "fga": 5,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.41,
+            "composite": -3.18,
             "zScores": {
-              "pts": -0.606,
-              "reb": -0.107,
-              "ast": 0.63,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.489,
+              "pts": -0.55,
+              "reb": -0.039,
+              "ast": 0.678,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.458,
               "ftImpact": 0,
-              "to": -1.815
+              "to": -1.882
             }
           },
           {
@@ -188,17 +134,17 @@
             "fga": 9,
             "ftm": 0,
             "fta": 0,
-            "composite": 1.82,
+            "composite": 2.41,
             "zScores": {
-              "pts": 1.102,
-              "reb": 0.939,
-              "ast": -0.408,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 2.236,
-              "fgImpact": 0.221,
+              "pts": 1.232,
+              "reb": 1.021,
+              "ast": -0.356,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 2.399,
+              "fgImpact": 0.344,
               "ftImpact": 0,
-              "to": -1.815
+              "to": -1.882
             }
           },
           {
@@ -215,17 +161,17 @@
             "fga": 4,
             "ftm": 2,
             "fta": 2,
-            "composite": -0.61,
+            "composite": -0.17,
             "zScores": {
-              "pts": 0.419,
-              "reb": 0.242,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 1.498,
-              "ftImpact": 0.911,
-              "to": -0.908
+              "pts": 0.519,
+              "reb": 0.315,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 1.636,
+              "ftImpact": 1.001,
+              "to": -0.973
             }
           },
           {
@@ -242,17 +188,17 @@
             "fga": 0,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.61,
+            "composite": -3.47,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
+              "pts": -1.262,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
               "fgImpact": 0,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -269,17 +215,17 @@
             "fga": 7,
             "ftm": 0,
             "fta": 2,
-            "composite": -1.09,
+            "composite": -0.68,
             "zScores": {
-              "pts": 0.59,
-              "reb": -0.456,
-              "ast": -0.408,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 1.535,
-              "fgImpact": 0.259,
-              "ftImpact": -2.157,
-              "to": 0
+              "pts": 0.697,
+              "reb": -0.392,
+              "ast": -0.356,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 1.654,
+              "fgImpact": 0.36,
+              "ftImpact": -2.234,
+              "to": -0.063
             }
           },
           {
@@ -296,17 +242,17 @@
             "fga": 4,
             "ftm": 1,
             "fta": 2,
-            "composite": -1.34,
+            "composite": -1.09,
             "zScores": {
-              "pts": -0.264,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": 0.132,
-              "fgImpact": -0.077,
-              "ftImpact": -0.623,
-              "to": 0.908
+              "pts": -0.194,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": 0.164,
+              "fgImpact": -0.033,
+              "ftImpact": -0.616,
+              "to": 0.846
             }
           },
           {
@@ -323,17 +269,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -4.78,
+            "composite": -4.68,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.825,
+              "pts": -1.262,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -350,17 +296,17 @@
             "fga": 3,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.26,
+            "composite": -0.07,
             "zScores": {
-              "pts": -0.776,
-              "reb": -0.107,
-              "ast": 0.63,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": 0.132,
-              "fgImpact": -0.451,
+              "pts": -0.728,
+              "reb": -0.039,
+              "ast": 0.678,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": 0.164,
+              "fgImpact": -0.442,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -377,17 +323,17 @@
             "fga": 1,
             "ftm": 0,
             "fta": 0,
-            "composite": -5.62,
+            "composite": -5.51,
             "zScores": {
-              "pts": -1.289,
-              "reb": -1.154,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.413,
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           }
         ]
@@ -411,17 +357,17 @@
             "fga": 15,
             "ftm": 0,
             "fta": 0,
-            "composite": 7.91,
+            "composite": 8.45,
             "zScores": {
-              "pts": 1.273,
-              "reb": 1.288,
-              "ast": 0.63,
-              "stl": 1.75,
-              "blk": 2.613,
-              "tpm": 0.132,
-              "fgImpact": -0.681,
+              "pts": 1.41,
+              "reb": 1.375,
+              "ast": 0.678,
+              "stl": 1.878,
+              "blk": 2.638,
+              "tpm": 0.164,
+              "fgImpact": -0.539,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -438,17 +384,17 @@
             "fga": 6,
             "ftm": 5,
             "fta": 7,
-            "composite": 6.34,
+            "composite": 6.98,
             "zScores": {
-              "pts": 1.273,
-              "reb": 1.986,
-              "ast": 0.111,
-              "stl": 0.928,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": 1.459,
-              "ftImpact": 0.121,
-              "to": 0
+              "pts": 1.41,
+              "reb": 2.082,
+              "ast": 0.161,
+              "stl": 1.019,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 1.62,
+              "ftImpact": 0.27,
+              "to": -0.063
             }
           },
           {
@@ -465,17 +411,17 @@
             "fga": 11,
             "ftm": 4,
             "fta": 7,
-            "composite": 4.14,
+            "composite": 4.75,
             "zScores": {
-              "pts": 2.126,
-              "reb": 2.335,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": 1.757,
-              "ftImpact": -1.412,
-              "to": 0
+              "pts": 2.3,
+              "reb": 2.435,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 1.996,
+              "ftImpact": -1.348,
+              "to": -0.063
             }
           },
           {
@@ -492,17 +438,17 @@
             "fga": 8,
             "ftm": 5,
             "fta": 8,
-            "composite": 2.36,
+            "composite": 2.71,
             "zScores": {
-              "pts": -0.093,
-              "reb": -0.107,
-              "ast": 3.228,
-              "stl": 2.572,
-              "blk": 2.613,
-              "tpm": -0.569,
-              "fgImpact": -2.515,
-              "ftImpact": -0.957,
-              "to": -1.815
+              "pts": -0.015,
+              "reb": -0.039,
+              "ast": 3.264,
+              "stl": 2.738,
+              "blk": 2.638,
+              "tpm": -0.581,
+              "fgImpact": -2.568,
+              "ftImpact": -0.847,
+              "to": -1.882
             }
           },
           {
@@ -519,17 +465,17 @@
             "fga": 7,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.45,
+            "composite": -2.09,
             "zScores": {
-              "pts": -0.093,
-              "reb": -0.107,
-              "ast": -0.408,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.528,
+              "pts": -0.015,
+              "reb": -0.039,
+              "ast": -0.356,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.474,
               "ftImpact": 0,
-              "to": -1.815
+              "to": -1.882
             }
           },
           {
@@ -546,17 +492,17 @@
             "fga": 4,
             "ftm": 4,
             "fta": 4,
-            "composite": 0.16,
+            "composite": 0.59,
             "zScores": {
-              "pts": 0.077,
-              "reb": 0.591,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.077,
-              "ftImpact": 1.822,
-              "to": 0
+              "pts": 0.163,
+              "reb": 0.668,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.033,
+              "ftImpact": 2.003,
+              "to": -0.063
             }
           },
           {
@@ -573,17 +519,17 @@
             "fga": 10,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.91,
+            "composite": -0.52,
             "zScores": {
-              "pts": 0.248,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 1.535,
-              "fgImpact": -1.766,
+              "pts": 0.341,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 1.654,
+              "fgImpact": -1.75,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -600,17 +546,441 @@
             "fga": 9,
             "ftm": 1,
             "fta": 2,
-            "composite": -5.6,
+            "composite": -5.41,
             "zScores": {
-              "pts": -0.435,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -2.14,
-              "ftImpact": -0.623,
-              "to": 0
+              "pts": -0.372,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -2.159,
+              "ftImpact": -0.616,
+              "to": -0.063
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "401909749",
+      "line": "Incarnate Word Cardinals 61 @ Arizona Wildcats 91 (Final)",
+      "completed": true,
+      "statusText": "Final",
+      "away": {
+        "abbr": "UIW",
+        "name": "Incarnate Word Cardinals",
+        "score": 61,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ariz",
+        "name": "Arizona Wildcats",
+        "score": 91,
+        "players": [
+          {
+            "name": "Ivan Kharchenkov",
+            "min": 15,
+            "pts": 11,
+            "reb": 1,
+            "ast": 3,
+            "stl": 2,
+            "blk": 0,
+            "to": 2,
+            "tpm": 1,
+            "fgm": 4,
+            "fga": 7,
+            "ftm": 2,
+            "fta": 2,
+            "composite": 1.69,
+            "zScores": {
+              "pts": 0.697,
+              "reb": -0.746,
+              "ast": 0.678,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": 0.36,
+              "ftImpact": 1.001,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "Motiejus Krivas",
+            "min": 22,
+            "pts": 17,
+            "reb": 9,
+            "ast": 2,
+            "stl": 1,
+            "blk": 3,
+            "to": 3,
+            "tpm": 1,
+            "fgm": 6,
+            "fga": 11,
+            "ftm": 4,
+            "fta": 4,
+            "composite": 8.99,
+            "zScores": {
+              "pts": 1.766,
+              "reb": 2.082,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": 4.211,
+              "tpm": 0.164,
+              "fgImpact": 0.328,
+              "ftImpact": 2.003,
+              "to": -1.882
+            }
+          },
+          {
+            "name": "Derek Dixon",
+            "min": 29,
+            "pts": 21,
+            "reb": 3,
+            "ast": 3,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 5,
+            "fgm": 7,
+            "fga": 14,
+            "ftm": 2,
+            "fta": 3,
+            "composite": 5.67,
+            "zScores": {
+              "pts": 2.478,
+              "reb": -0.039,
+              "ast": 0.678,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 3.144,
+              "fgImpact": -0.114,
+              "ftImpact": -0.116,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Caleb Holt",
+            "min": 26,
+            "pts": 14,
+            "reb": 4,
+            "ast": 2,
+            "stl": 2,
+            "blk": 1,
+            "to": 2,
+            "tpm": 1,
+            "fgm": 3,
+            "fga": 9,
+            "ftm": 7,
+            "fta": 10,
+            "composite": 1.81,
+            "zScores": {
+              "pts": 1.232,
+              "reb": 0.315,
+              "ast": 0.161,
+              "stl": 1.019,
+              "blk": 1.064,
+              "tpm": 0.164,
+              "fgImpact": -1.325,
+              "ftImpact": 0.154,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "JJ Mandaquit",
+            "min": 21,
+            "pts": 6,
+            "reb": 4,
+            "ast": 7,
+            "stl": 2,
+            "blk": 0,
+            "to": 0,
+            "tpm": 2,
+            "fgm": 2,
+            "fga": 3,
+            "ftm": 0,
+            "fta": 0,
+            "composite": 5.52,
+            "zScores": {
+              "pts": -0.194,
+              "reb": 0.315,
+              "ast": 2.747,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": 0.393,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Maksim Brnovic",
+            "min": 21,
+            "pts": 3,
+            "reb": 4,
+            "ast": 2,
+            "stl": 0,
+            "blk": 0,
+            "to": 1,
+            "tpm": 0,
+            "fgm": 1,
+            "fga": 4,
+            "ftm": 1,
+            "fta": 2,
+            "composite": -3.59,
+            "zScores": {
+              "pts": -0.728,
+              "reb": 0.315,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.867,
+              "ftImpact": -0.616,
+              "to": -0.063
+            }
+          },
+          {
+            "name": "Endurance Aiyamenkhue",
+            "min": 4,
+            "pts": 0,
+            "reb": 1,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 1,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -4.25,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Mabil Mawut",
+            "min": 3,
+            "pts": 0,
+            "reb": 0,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 0,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -4.18,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Evan Otten",
+            "min": 11,
+            "pts": 5,
+            "reb": 3,
+            "ast": 0,
+            "stl": 0,
+            "blk": 1,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 2,
+            "fga": 2,
+            "ftm": 1,
+            "fta": 2,
+            "composite": -0.45,
+            "zScores": {
+              "pts": -0.372,
+              "reb": -0.039,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 0.818,
+              "ftImpact": -0.616,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Ugnius Jarusevicius",
+            "min": 3,
+            "pts": 4,
+            "reb": 0,
+            "ast": 1,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 1,
+            "fga": 1,
+            "ftm": 2,
+            "fta": 2,
+            "composite": -1.54,
+            "zScores": {
+              "pts": -0.55,
+              "reb": -1.099,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.409,
+              "ftImpact": 1.001,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Joaquin Rigdon",
+            "min": 3,
+            "pts": 0,
+            "reb": 1,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 1,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -4.25,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Jackson Cook",
+            "min": 2,
+            "pts": 0,
+            "reb": 0,
+            "ast": 0,
+            "stl": 1,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 0,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -3.32,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Cameron Holmes",
+            "min": 24,
+            "pts": 7,
+            "reb": 4,
+            "ast": 0,
+            "stl": 2,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 3,
+            "fga": 4,
+            "ftm": 1,
+            "fta": 2,
+            "composite": 0.39,
+            "zScores": {
+              "pts": -0.015,
+              "reb": 0.315,
+              "ast": -0.873,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.802,
+              "ftImpact": -0.616,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Bryce James",
+            "min": 13,
+            "pts": 3,
+            "reb": 2,
+            "ast": 2,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 1,
+            "fgm": 1,
+            "fga": 3,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -1.6,
+            "zScores": {
+              "pts": -0.728,
+              "reb": -0.392,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.442,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Addison Arnold",
+            "min": 3,
+            "pts": 0,
+            "reb": 0,
+            "ast": 0,
+            "stl": 0,
+            "blk": 2,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 2,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -1.88,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": 2.638,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
+              "ftImpact": 0,
+              "to": 0.846
             }
           }
         ]
@@ -646,17 +1016,17 @@
             "fga": 7,
             "ftm": 2,
             "fta": 2,
-            "composite": 2.97,
+            "composite": 3.54,
             "zScores": {
-              "pts": 1.102,
-              "reb": 0.939,
-              "ast": 0.111,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 1.834,
-              "ftImpact": 0.911,
-              "to": -0.908
+              "pts": 1.232,
+              "reb": 1.021,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 2.029,
+              "ftImpact": 1.001,
+              "to": -0.973
             }
           },
           {
@@ -673,17 +1043,17 @@
             "fga": 8,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.31,
+            "composite": -0.02,
             "zScores": {
-              "pts": -0.264,
-              "reb": 0.591,
-              "ast": 3.228,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.94,
+              "pts": -0.194,
+              "reb": 0.668,
+              "ast": 3.264,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.9,
               "ftImpact": 0,
-              "to": -2.723
+              "to": -2.791
             }
           },
           {
@@ -700,17 +1070,17 @@
             "fga": 10,
             "ftm": 0,
             "fta": 0,
-            "composite": 4.28,
+            "composite": 4.7,
             "zScores": {
-              "pts": 0.59,
-              "reb": -0.805,
-              "ast": 0.111,
-              "stl": 0.928,
-              "blk": 2.613,
-              "tpm": 0.132,
-              "fgImpact": -0.192,
+              "pts": 0.697,
+              "reb": -0.746,
+              "ast": 0.161,
+              "stl": 1.019,
+              "blk": 2.638,
+              "tpm": 0.164,
+              "fgImpact": -0.081,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -727,17 +1097,17 @@
             "fga": 14,
             "ftm": 1,
             "fta": 1,
-            "composite": 4.28,
+            "composite": 4.97,
             "zScores": {
-              "pts": 1.956,
-              "reb": -0.456,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 3.639,
-              "fgImpact": -1.055,
-              "ftImpact": 0.456,
-              "to": 0.908
+              "pts": 2.122,
+              "reb": -0.392,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 3.889,
+              "fgImpact": -0.948,
+              "ftImpact": 0.501,
+              "to": 0.846
             }
           },
           {
@@ -754,17 +1124,17 @@
             "fga": 6,
             "ftm": 2,
             "fta": 2,
-            "composite": 2.23,
+            "composite": 2.61,
             "zScores": {
-              "pts": 0.077,
-              "reb": 0.242,
-              "ast": 1.669,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": 0.833,
-              "fgImpact": -0.902,
-              "ftImpact": 0.911,
-              "to": -0.908
+              "pts": 0.163,
+              "reb": 0.315,
+              "ast": 1.713,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": 0.909,
+              "fgImpact": -0.883,
+              "ftImpact": 1.001,
+              "to": -0.973
             }
           },
           {
@@ -781,17 +1151,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.03,
+            "composite": -2.94,
             "zScores": {
-              "pts": -1.289,
-              "reb": -1.154,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": -0.825,
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -808,17 +1178,17 @@
             "fga": 4,
             "ftm": 0,
             "fta": 2,
-            "composite": 3.02,
+            "composite": 3.29,
             "zScores": {
-              "pts": 0.077,
-              "reb": 2.684,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": 2.613,
-              "tpm": -0.569,
-              "fgImpact": 1.498,
-              "ftImpact": -2.157,
-              "to": 0
+              "pts": 0.163,
+              "reb": 2.789,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": 2.638,
+              "tpm": -0.581,
+              "fgImpact": 1.636,
+              "ftImpact": -2.234,
+              "to": -0.063
             }
           },
           {
@@ -835,17 +1205,17 @@
             "fga": 0,
             "ftm": 0,
             "fta": 0,
-            "composite": -4.3,
+            "composite": -4.18,
             "zScores": {
-              "pts": -1.289,
-              "reb": -1.154,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
               "fgImpact": 0,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -862,17 +1232,17 @@
             "fga": 0,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.96,
+            "composite": -3.83,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
+              "pts": -1.262,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
               "fgImpact": 0,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -889,17 +1259,17 @@
             "fga": 0,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.93,
+            "composite": -2.81,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": -0.569,
+              "pts": -1.262,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
               "fgImpact": 0,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -916,17 +1286,17 @@
             "fga": 3,
             "ftm": 0,
             "fta": 0,
-            "composite": -1.24,
+            "composite": -0.94,
             "zScores": {
-              "pts": -0.435,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": 0.336,
+              "pts": -0.372,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": 0.393,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -943,17 +1313,17 @@
             "fga": 11,
             "ftm": 1,
             "fta": 1,
-            "composite": 10.67,
+            "composite": 11.51,
             "zScores": {
-              "pts": 2.468,
-              "reb": 1.288,
-              "ast": 0.63,
-              "stl": 0.105,
-              "blk": 1.029,
-              "tpm": 2.937,
-              "fgImpact": 1.757,
-              "ftImpact": 0.456,
-              "to": 0
+              "pts": 2.657,
+              "reb": 1.375,
+              "ast": 0.678,
+              "stl": 0.159,
+              "blk": 1.064,
+              "tpm": 3.144,
+              "fgImpact": 1.996,
+              "ftImpact": 0.501,
+              "to": -0.063
             }
           }
         ]
@@ -989,17 +1359,17 @@
             "fga": 5,
             "ftm": 0,
             "fta": 0,
-            "composite": 3.76,
+            "composite": 4.19,
             "zScores": {
-              "pts": 0.077,
-              "reb": -0.107,
-              "ast": -0.408,
-              "stl": 1.75,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": 1.085,
+              "pts": 0.163,
+              "reb": -0.039,
+              "ast": -0.356,
+              "stl": 1.878,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 1.211,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -1016,17 +1386,17 @@
             "fga": 8,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.17,
+            "composite": 0.26,
             "zScores": {
-              "pts": 0.76,
-              "reb": -0.456,
-              "ast": 1.15,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.833,
-              "fgImpact": 0.634,
+              "pts": 0.875,
+              "reb": -0.392,
+              "ast": 1.195,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": 0.769,
               "ftImpact": 0,
-              "to": -1.815
+              "to": -1.882
             }
           },
           {
@@ -1043,17 +1413,17 @@
             "fga": 10,
             "ftm": 1,
             "fta": 2,
-            "composite": 10.5,
+            "composite": 11.24,
             "zScores": {
-              "pts": 1.785,
-              "reb": 0.242,
-              "ast": 1.669,
-              "stl": 2.572,
-              "blk": 1.029,
-              "tpm": 1.535,
-              "fgImpact": 1.383,
-              "ftImpact": -0.623,
-              "to": 0.908
+              "pts": 1.944,
+              "reb": 0.315,
+              "ast": 1.713,
+              "stl": 2.738,
+              "blk": 1.064,
+              "tpm": 1.654,
+              "fgImpact": 1.587,
+              "ftImpact": -0.616,
+              "to": 0.846
             }
           },
           {
@@ -1070,17 +1440,17 @@
             "fga": 3,
             "ftm": 4,
             "fta": 6,
-            "composite": 5.46,
+            "composite": 5.98,
             "zScores": {
-              "pts": -0.264,
-              "reb": -1.154,
-              "ast": 3.747,
-              "stl": 5.039,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.451,
-              "ftImpact": -0.334,
-              "to": 0
+              "pts": -0.194,
+              "reb": -1.099,
+              "ast": 3.781,
+              "stl": 5.317,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.442,
+              "ftImpact": -0.231,
+              "to": -0.063
             }
           },
           {
@@ -1097,17 +1467,17 @@
             "fga": 9,
             "ftm": 2,
             "fta": 2,
-            "composite": 4.96,
+            "composite": 5.39,
             "zScores": {
-              "pts": 0.419,
-              "reb": 0.591,
-              "ast": 0.63,
-              "stl": 0.928,
-              "blk": 2.613,
-              "tpm": -0.569,
-              "fgImpact": -0.566,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": 0.519,
+              "reb": 0.668,
+              "ast": 0.678,
+              "stl": 1.019,
+              "blk": 2.638,
+              "tpm": -0.581,
+              "fgImpact": -0.49,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -1124,17 +1494,17 @@
             "fga": 0,
             "ftm": 0,
             "fta": 0,
-            "composite": -1.55,
+            "composite": -1.39,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": 1.029,
-              "tpm": -0.569,
+              "pts": -1.262,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": 1.064,
+              "tpm": -0.581,
               "fgImpact": 0,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -1151,17 +1521,17 @@
             "fga": 0,
             "ftm": 2,
             "fta": 2,
-            "composite": -2.35,
+            "composite": -2.11,
             "zScores": {
-              "pts": -0.947,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
+              "pts": -0.906,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
               "fgImpact": 0,
-              "ftImpact": 0.911,
-              "to": 0.908
+              "ftImpact": 1.001,
+              "to": 0.846
             }
           },
           {
@@ -1178,17 +1548,17 @@
             "fga": 2,
             "ftm": 1,
             "fta": 2,
-            "composite": -4.97,
+            "composite": -4.81,
             "zScores": {
-              "pts": -1.118,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.825,
-              "ftImpact": -0.623,
-              "to": 0
+              "pts": -1.084,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
+              "ftImpact": -0.616,
+              "to": -0.063
             }
           },
           {
@@ -1205,17 +1575,17 @@
             "fga": 9,
             "ftm": 2,
             "fta": 2,
-            "composite": 1.1,
+            "composite": 1.43,
             "zScores": {
-              "pts": 0.077,
-              "reb": 0.242,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": 2.613,
-              "tpm": -0.569,
-              "fgImpact": -1.353,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": 0.163,
+              "reb": 0.315,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": 2.638,
+              "tpm": -0.581,
+              "fgImpact": -1.325,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -1232,17 +1602,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -5.34,
+            "composite": -5.23,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.825,
+              "pts": -1.262,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -1259,17 +1629,17 @@
             "fga": 0,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.96,
+            "composite": -3.83,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
+              "pts": -1.262,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
               "fgImpact": 0,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -1286,17 +1656,17 @@
             "fga": 0,
             "ftm": 0,
             "fta": 0,
-            "composite": -4.3,
+            "composite": -4.18,
             "zScores": {
-              "pts": -1.289,
-              "reb": -1.154,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
               "fgImpact": 0,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -1313,17 +1683,17 @@
             "fga": 1,
             "ftm": 1,
             "fta": 2,
-            "composite": -2.82,
+            "composite": -2.58,
             "zScores": {
-              "pts": -0.606,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": 0.374,
-              "ftImpact": -0.623,
-              "to": 0.908
+              "pts": -0.55,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": 0.409,
+              "ftImpact": -0.616,
+              "to": 0.846
             }
           },
           {
@@ -1340,17 +1710,17 @@
             "fga": 1,
             "ftm": 6,
             "fta": 7,
-            "composite": 1.6,
+            "composite": 2.13,
             "zScores": {
-              "pts": 0.077,
-              "reb": -0.805,
-              "ast": -0.408,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.374,
-              "ftImpact": 1.655,
-              "to": 0.908
+              "pts": 0.163,
+              "reb": -0.746,
+              "ast": -0.356,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.409,
+              "ftImpact": 1.887,
+              "to": 0.846
             }
           },
           {
@@ -1367,17 +1737,17 @@
             "fga": 12,
             "ftm": 1,
             "fta": 2,
-            "composite": 1.37,
+            "composite": 1.98,
             "zScores": {
-              "pts": 1.614,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": 0.833,
-              "fgImpact": 0.557,
-              "ftImpact": -0.623,
-              "to": 0
+              "pts": 1.766,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": 0.737,
+              "ftImpact": -0.616,
+              "to": -0.063
             }
           }
         ]
@@ -1413,17 +1783,17 @@
             "fga": 10,
             "ftm": 5,
             "fta": 5,
-            "composite": 2.38,
+            "composite": 2.73,
             "zScores": {
-              "pts": -0.093,
-              "reb": 0.242,
-              "ast": 1.15,
-              "stl": 0.105,
-              "blk": 2.613,
-              "tpm": -0.569,
-              "fgImpact": -3.34,
-              "ftImpact": 2.278,
-              "to": 0
+              "pts": -0.015,
+              "reb": 0.315,
+              "ast": 1.195,
+              "stl": 0.159,
+              "blk": 2.638,
+              "tpm": -0.581,
+              "fgImpact": -3.419,
+              "ftImpact": 2.503,
+              "to": -0.063
             }
           },
           {
@@ -1440,17 +1810,17 @@
             "fga": 6,
             "ftm": 1,
             "fta": 3,
-            "composite": 2.69,
+            "composite": 3.07,
             "zScores": {
-              "pts": 0.59,
-              "reb": 3.033,
-              "ast": 1.15,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 1.459,
-              "ftImpact": -1.701,
-              "to": 0
+              "pts": 0.697,
+              "reb": 3.142,
+              "ast": 1.195,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 1.62,
+              "ftImpact": -1.733,
+              "to": -0.063
             }
           },
           {
@@ -1467,17 +1837,17 @@
             "fga": 10,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.43,
+            "composite": 0.01,
             "zScores": {
-              "pts": 0.59,
-              "reb": -0.456,
-              "ast": 1.15,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 1.535,
-              "fgImpact": -0.979,
+              "pts": 0.697,
+              "reb": -0.392,
+              "ast": 1.195,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 1.654,
+              "fgImpact": -0.916,
               "ftImpact": 0,
-              "to": -1.815
+              "to": -1.882
             }
           },
           {
@@ -1494,17 +1864,17 @@
             "fga": 4,
             "ftm": 6,
             "fta": 9,
-            "composite": 0.52,
+            "composite": 1,
             "zScores": {
-              "pts": 0.419,
-              "reb": 0.242,
-              "ast": 0.63,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.077,
-              "ftImpact": -0.501,
-              "to": 0
+              "pts": 0.519,
+              "reb": 0.315,
+              "ast": 0.678,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.033,
+              "ftImpact": -0.347,
+              "to": -0.063
             }
           },
           {
@@ -1521,17 +1891,17 @@
             "fga": 13,
             "ftm": 2,
             "fta": 2,
-            "composite": 8.62,
+            "composite": 9.34,
             "zScores": {
-              "pts": 2.297,
-              "reb": 0.939,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": 2.613,
-              "tpm": 1.535,
-              "fgImpact": 0.932,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": 2.478,
+              "reb": 1.021,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": 2.638,
+              "tpm": 1.654,
+              "fgImpact": 1.146,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -1548,17 +1918,17 @@
             "fga": 1,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.85,
+            "composite": -2.68,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.107,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.413,
+              "pts": -1.262,
+              "reb": -0.039,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -1575,17 +1945,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.96,
+            "composite": -3.82,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.825,
+              "pts": -1.262,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -1602,17 +1972,17 @@
             "fga": 4,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.85,
+            "composite": -0.58,
             "zScores": {
-              "pts": -0.264,
-              "reb": -0.107,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": 0.71,
+              "pts": -0.194,
+              "reb": -0.039,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 0.802,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -1629,17 +1999,17 @@
             "fga": 6,
             "ftm": 2,
             "fta": 2,
-            "composite": -2.48,
+            "composite": -2.15,
             "zScores": {
-              "pts": -0.093,
-              "reb": -0.456,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.902,
-              "ftImpact": 0.911,
-              "to": -0.908
+              "pts": -0.015,
+              "reb": -0.392,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.883,
+              "ftImpact": 1.001,
+              "to": -0.973
             }
           }
         ]
@@ -1675,17 +2045,17 @@
             "fga": 4,
             "ftm": 0,
             "fta": 0,
-            "composite": -1.65,
+            "composite": -1.33,
             "zScores": {
-              "pts": -0.606,
-              "reb": 0.242,
-              "ast": -0.928,
-              "stl": 1.75,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.077,
+              "pts": -0.55,
+              "reb": 0.315,
+              "ast": -0.873,
+              "stl": 1.878,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.033,
               "ftImpact": 0,
-              "to": -0.908
+              "to": -0.973
             }
           },
           {
@@ -1702,17 +2072,17 @@
             "fga": 8,
             "ftm": 1,
             "fta": 1,
-            "composite": 1.76,
+            "composite": 2.19,
             "zScores": {
-              "pts": 0.59,
-              "reb": 2.335,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.634,
-              "ftImpact": 0.456,
-              "to": 0
+              "pts": 0.697,
+              "reb": 2.435,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.769,
+              "ftImpact": 0.501,
+              "to": -0.063
             }
           },
           {
@@ -1729,17 +2099,17 @@
             "fga": 6,
             "ftm": 0,
             "fta": 1,
-            "composite": 1.46,
+            "composite": 1.75,
             "zScores": {
-              "pts": 0.248,
-              "reb": -0.107,
-              "ast": 2.189,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": 0.132,
-              "fgImpact": 0.672,
-              "ftImpact": -1.078,
-              "to": -0.908
+              "pts": 0.341,
+              "reb": -0.039,
+              "ast": 2.23,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": 0.164,
+              "fgImpact": 0.786,
+              "ftImpact": -1.117,
+              "to": -0.973
             }
           },
           {
@@ -1756,17 +2126,17 @@
             "fga": 15,
             "ftm": 0,
             "fta": 0,
-            "composite": 6.11,
+            "composite": 6.86,
             "zScores": {
-              "pts": 2.126,
-              "reb": -0.107,
-              "ast": 1.669,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": 3.639,
-              "fgImpact": -0.681,
+              "pts": 2.3,
+              "reb": -0.039,
+              "ast": 1.713,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": 3.889,
+              "fgImpact": -0.539,
               "ftImpact": 0,
-              "to": -0.908
+              "to": -0.973
             }
           },
           {
@@ -1783,17 +2153,17 @@
             "fga": 14,
             "ftm": 2,
             "fta": 2,
-            "composite": 5.25,
+            "composite": 5.98,
             "zScores": {
-              "pts": 2.126,
-              "reb": 0.242,
-              "ast": 1.15,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": 0.833,
-              "fgImpact": 0.519,
-              "ftImpact": 0.911,
-              "to": -0.908
+              "pts": 2.3,
+              "reb": 0.315,
+              "ast": 1.195,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": 0.72,
+              "ftImpact": 1.001,
+              "to": -0.973
             }
           },
           {
@@ -1810,17 +2180,17 @@
             "fga": 4,
             "ftm": 4,
             "fta": 4,
-            "composite": 1.42,
+            "composite": 1.85,
             "zScores": {
-              "pts": 0.077,
-              "reb": 0.939,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.077,
-              "ftImpact": 1.822,
-              "to": 0.908
+              "pts": 0.163,
+              "reb": 1.021,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.033,
+              "ftImpact": 2.003,
+              "to": 0.846
             }
           },
           {
@@ -1837,17 +2207,17 @@
             "fga": 7,
             "ftm": 2,
             "fta": 4,
-            "composite": -1.1,
+            "composite": -0.69,
             "zScores": {
-              "pts": 0.419,
-              "reb": -0.107,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.833,
-              "fgImpact": -0.528,
-              "ftImpact": -1.245,
-              "to": 0.908
+              "pts": 0.519,
+              "reb": -0.039,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": -0.474,
+              "ftImpact": -1.232,
+              "to": 0.846
             }
           },
           {
@@ -1864,17 +2234,17 @@
             "fga": 6,
             "ftm": 0,
             "fta": 0,
-            "composite": 1.61,
+            "composite": 2.01,
             "zScores": {
-              "pts": 0.419,
-              "reb": 1.986,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 1.459,
+              "pts": 0.519,
+              "reb": 2.082,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 1.62,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -1891,17 +2261,17 @@
             "fga": 2,
             "ftm": 2,
             "fta": 2,
-            "composite": -1.83,
+            "composite": -1.49,
             "zScores": {
-              "pts": -0.264,
-              "reb": -0.456,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.749,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": -0.194,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.818,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -1918,17 +2288,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.04,
+            "composite": -1.76,
             "zScores": {
-              "pts": -0.435,
-              "reb": -0.805,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": 0.749,
+              "pts": -0.372,
+              "reb": -0.746,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": 0.818,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -1945,17 +2315,17 @@
             "fga": 4,
             "ftm": 3,
             "fta": 3,
-            "composite": 1.45,
+            "composite": 1.8,
             "zScores": {
-              "pts": -0.435,
-              "reb": 1.637,
-              "ast": 1.669,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.864,
-              "ftImpact": 1.367,
-              "to": -0.908
+              "pts": -0.372,
+              "reb": 1.728,
+              "ast": 1.713,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.867,
+              "ftImpact": 1.502,
+              "to": -0.973
             }
           },
           {
@@ -1972,17 +2342,17 @@
             "fga": 1,
             "ftm": 1,
             "fta": 2,
-            "composite": -5.17,
+            "composite": -5.04,
             "zScores": {
-              "pts": -1.118,
-              "reb": -1.154,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.413,
-              "ftImpact": -0.623,
-              "to": 0.908
+              "pts": -1.084,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
+              "ftImpact": -0.616,
+              "to": 0.846
             }
           }
         ]
@@ -2018,17 +2388,17 @@
             "fga": 8,
             "ftm": 1,
             "fta": 3,
-            "composite": 4.67,
+            "composite": 5.33,
             "zScores": {
-              "pts": 1.614,
-              "reb": 0.591,
-              "ast": 0.63,
-              "stl": 2.572,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 2.995,
-              "ftImpact": -1.701,
-              "to": -0.908
+              "pts": 1.766,
+              "reb": 0.668,
+              "ast": 0.678,
+              "stl": 2.738,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 3.273,
+              "ftImpact": -1.733,
+              "to": -0.973
             }
           },
           {
@@ -2045,17 +2415,17 @@
             "fga": 7,
             "ftm": 0,
             "fta": 0,
-            "composite": 0.67,
+            "composite": 1.09,
             "zScores": {
-              "pts": 0.077,
-              "reb": -1.154,
-              "ast": 1.15,
-              "stl": 1.75,
-              "blk": -0.555,
-              "tpm": 0.833,
-              "fgImpact": -0.528,
+              "pts": 0.163,
+              "reb": -1.099,
+              "ast": 1.195,
+              "stl": 1.878,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": -0.474,
               "ftImpact": 0,
-              "to": -0.908
+              "to": -0.973
             }
           },
           {
@@ -2072,17 +2442,17 @@
             "fga": 3,
             "ftm": 0,
             "fta": 0,
-            "composite": -1.06,
+            "composite": -0.7,
             "zScores": {
-              "pts": -0.093,
-              "reb": -0.456,
-              "ast": -0.408,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": 1.123,
+              "pts": -0.015,
+              "reb": -0.392,
+              "ast": -0.356,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": 1.227,
               "ftImpact": 0,
-              "to": -0.908
+              "to": -0.973
             }
           },
           {
@@ -2099,17 +2469,17 @@
             "fga": 6,
             "ftm": 2,
             "fta": 4,
-            "composite": -1,
+            "composite": -0.76,
             "zScores": {
-              "pts": -0.264,
-              "reb": 0.242,
-              "ast": 2.189,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.902,
-              "ftImpact": -1.245,
-              "to": 0
+              "pts": -0.194,
+              "reb": 0.315,
+              "ast": 2.23,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.883,
+              "ftImpact": -1.232,
+              "to": -0.063
             }
           },
           {
@@ -2126,17 +2496,17 @@
             "fga": 6,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.08,
+            "composite": 0.19,
             "zScores": {
-              "pts": -0.264,
-              "reb": 1.637,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.115,
+              "pts": -0.194,
+              "reb": 1.728,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.049,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -2153,17 +2523,17 @@
             "fga": 3,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.85,
+            "composite": -0.63,
             "zScores": {
-              "pts": -0.606,
-              "reb": 0.242,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.336,
+              "pts": -0.55,
+              "reb": 0.315,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.393,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -2180,17 +2550,17 @@
             "fga": 3,
             "ftm": 2,
             "fta": 2,
-            "composite": -0.25,
+            "composite": 0.05,
             "zScores": {
-              "pts": -0.606,
-              "reb": -0.107,
-              "ast": 0.111,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.451,
-              "ftImpact": 0.911,
-              "to": 0.908
+              "pts": -0.55,
+              "reb": -0.039,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.442,
+              "ftImpact": 1.001,
+              "to": 0.846
             }
           },
           {
@@ -2207,17 +2577,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.91,
+            "composite": -2.69,
             "zScores": {
-              "pts": -0.606,
-              "reb": -0.805,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.749,
+              "pts": -0.55,
+              "reb": -0.746,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.818,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -2234,17 +2604,17 @@
             "fga": 3,
             "ftm": 3,
             "fta": 5,
-            "composite": -0.65,
+            "composite": -0.29,
             "zScores": {
-              "pts": -0.093,
-              "reb": 0.939,
-              "ast": -0.928,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.336,
-              "ftImpact": -0.79,
-              "to": 0.908
+              "pts": -0.015,
+              "reb": 1.021,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.393,
+              "ftImpact": -0.732,
+              "to": 0.846
             }
           },
           {
@@ -2261,17 +2631,17 @@
             "fga": 4,
             "ftm": 1,
             "fta": 2,
-            "composite": 1.08,
+            "composite": 1.45,
             "zScores": {
-              "pts": -0.264,
-              "reb": -0.456,
-              "ast": -0.408,
-              "stl": 1.75,
-              "blk": 1.029,
-              "tpm": 0.132,
-              "fgImpact": -0.077,
-              "ftImpact": -0.623,
-              "to": 0
+              "pts": -0.194,
+              "reb": -0.392,
+              "ast": -0.356,
+              "stl": 1.878,
+              "blk": 1.064,
+              "tpm": 0.164,
+              "fgImpact": -0.033,
+              "ftImpact": -0.616,
+              "to": -0.063
             }
           },
           {
@@ -2288,17 +2658,17 @@
             "fga": 7,
             "ftm": 0,
             "fta": 2,
-            "composite": -2.14,
+            "composite": -1.86,
             "zScores": {
-              "pts": 0.419,
-              "reb": -0.107,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 1.047,
-              "ftImpact": -2.157,
-              "to": 0.908
+              "pts": 0.519,
+              "reb": -0.039,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 1.195,
+              "ftImpact": -2.234,
+              "to": 0.846
             }
           },
           {
@@ -2315,17 +2685,17 @@
             "fga": 0,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.78,
+            "composite": -3.66,
             "zScores": {
-              "pts": -1.289,
-              "reb": -1.154,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
               "fgImpact": 0,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -2342,17 +2712,17 @@
             "fga": 5,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.29,
+            "composite": -2.07,
             "zScores": {
-              "pts": -0.606,
-              "reb": -0.805,
-              "ast": 0.63,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.489,
+              "pts": -0.55,
+              "reb": -0.746,
+              "ast": 0.678,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.458,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -2369,17 +2739,17 @@
             "fga": 4,
             "ftm": 0,
             "fta": 1,
-            "composite": -2.98,
+            "composite": -2.86,
             "zScores": {
-              "pts": -0.947,
-              "reb": -1.154,
-              "ast": -0.408,
-              "stl": 0.105,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": -0.864,
-              "ftImpact": -1.078,
-              "to": 0.908
+              "pts": -0.906,
+              "reb": -1.099,
+              "ast": -0.356,
+              "stl": 0.159,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": -0.867,
+              "ftImpact": -1.117,
+              "to": 0.846
             }
           },
           {
@@ -2396,17 +2766,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.78,
+            "composite": -2.56,
             "zScores": {
-              "pts": -0.776,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.038,
+              "pts": -0.728,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.016,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           }
         ]
@@ -2442,17 +2812,17 @@
             "fga": 6,
             "ftm": 3,
             "fta": 3,
-            "composite": 2.27,
+            "composite": 2.8,
             "zScores": {
-              "pts": 0.931,
-              "reb": 0.242,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 1.459,
-              "ftImpact": 1.367,
-              "to": 0
+              "pts": 1.053,
+              "reb": 0.315,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 1.62,
+              "ftImpact": 1.502,
+              "to": -0.063
             }
           },
           {
@@ -2469,17 +2839,17 @@
             "fga": 6,
             "ftm": 5,
             "fta": 5,
-            "composite": 3.23,
+            "composite": 3.82,
             "zScores": {
-              "pts": 0.931,
-              "reb": 1.986,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.672,
-              "ftImpact": 2.278,
-              "to": -0.908
+              "pts": 1.053,
+              "reb": 2.082,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.786,
+              "ftImpact": 2.503,
+              "to": -0.973
             }
           },
           {
@@ -2496,17 +2866,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -0.53,
+            "composite": -0.33,
             "zScores": {
-              "pts": -0.776,
-              "reb": -1.154,
-              "ast": 1.669,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.038,
+              "pts": -0.728,
+              "reb": -1.099,
+              "ast": 1.713,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.016,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -2523,17 +2893,17 @@
             "fga": 5,
             "ftm": 3,
             "fta": 4,
-            "composite": 4.34,
+            "composite": 4.98,
             "zScores": {
-              "pts": 1.273,
-              "reb": -0.107,
-              "ast": 0.63,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.833,
-              "fgImpact": 1.872,
-              "ftImpact": 0.289,
-              "to": 0
+              "pts": 1.41,
+              "reb": -0.039,
+              "ast": 0.678,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": 2.045,
+              "ftImpact": 0.385,
+              "to": -0.063
             }
           },
           {
@@ -2550,17 +2920,17 @@
             "fga": 13,
             "ftm": 2,
             "fta": 2,
-            "composite": 11.19,
+            "composite": 12.04,
             "zScores": {
-              "pts": 2.639,
-              "reb": 0.242,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": 2.613,
-              "tpm": 4.34,
-              "fgImpact": 0.144,
-              "ftImpact": 0.911,
-              "to": 0.908
+              "pts": 2.835,
+              "reb": 0.315,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": 2.638,
+              "tpm": 4.634,
+              "fgImpact": 0.311,
+              "ftImpact": 1.001,
+              "to": 0.846
             }
           },
           {
@@ -2577,17 +2947,17 @@
             "fga": 6,
             "ftm": 0,
             "fta": 0,
-            "composite": -1.83,
+            "composite": -1.58,
             "zScores": {
-              "pts": -0.264,
-              "reb": -0.107,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.115,
+              "pts": -0.194,
+              "reb": -0.039,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.049,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -2604,17 +2974,17 @@
             "fga": 1,
             "ftm": 2,
             "fta": 2,
-            "composite": -0.8,
+            "composite": -0.49,
             "zScores": {
-              "pts": -0.606,
-              "reb": 1.288,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.374,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": -0.55,
+              "reb": 1.375,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.409,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -2631,17 +3001,17 @@
             "fga": 6,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.13,
+            "composite": -2.94,
             "zScores": {
-              "pts": -0.606,
-              "reb": 0.242,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.902,
+              "pts": -0.55,
+              "reb": 0.315,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.883,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -2658,17 +3028,17 @@
             "fga": 4,
             "ftm": 0,
             "fta": 0,
-            "composite": -4.29,
+            "composite": -4.04,
             "zScores": {
-              "pts": -0.435,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.077,
+              "pts": -0.372,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.033,
               "ftImpact": 0,
-              "to": -0.908
+              "to": -0.973
             }
           },
           {
@@ -2685,17 +3055,17 @@
             "fga": 6,
             "ftm": 2,
             "fta": 3,
-            "composite": -1.39,
+            "composite": -1.01,
             "zScores": {
-              "pts": 0.248,
-              "reb": -1.154,
-              "ast": 0.111,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.115,
-              "ftImpact": -0.167,
-              "to": 0
+              "pts": 0.341,
+              "reb": -1.099,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.049,
+              "ftImpact": -0.116,
+              "to": -0.063
             }
           },
           {
@@ -2712,17 +3082,17 @@
             "fga": 1,
             "ftm": 0,
             "fta": 0,
-            "composite": -1.89,
+            "composite": -1.7,
             "zScores": {
-              "pts": -1.289,
-              "reb": -0.107,
-              "ast": 0.111,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.413,
+              "pts": -1.262,
+              "reb": -0.039,
+              "ast": 0.161,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -2739,17 +3109,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -4,
+            "composite": -3.84,
             "zScores": {
-              "pts": -0.947,
-              "reb": -1.154,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.038,
+              "pts": -0.906,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.016,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -2766,17 +3136,17 @@
             "fga": 7,
             "ftm": 0,
             "fta": 1,
-            "composite": 4.32,
+            "composite": 4.78,
             "zScores": {
-              "pts": 0.76,
-              "reb": 0.939,
-              "ast": 1.15,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 1.834,
-              "ftImpact": -1.078,
-              "to": 0.908
+              "pts": 0.875,
+              "reb": 1.021,
+              "ast": 1.195,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 2.029,
+              "ftImpact": -1.117,
+              "to": 0.846
             }
           },
           {
@@ -2793,17 +3163,17 @@
             "fga": 3,
             "ftm": 2,
             "fta": 2,
-            "composite": -0.3,
+            "composite": 0.03,
             "zScores": {
-              "pts": -0.435,
-              "reb": -1.154,
-              "ast": 1.15,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.451,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": -0.372,
+              "reb": -1.099,
+              "ast": 1.195,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.442,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -2820,17 +3190,17 @@
             "fga": 4,
             "ftm": 1,
             "fta": 1,
-            "composite": -3.58,
+            "composite": -3.3,
             "zScores": {
-              "pts": -0.435,
-              "reb": -0.805,
-              "ast": 0.111,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.077,
-              "ftImpact": 0.456,
-              "to": -1.815
+              "pts": -0.372,
+              "reb": -0.746,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.033,
+              "ftImpact": 0.501,
+              "to": -1.882
             }
           }
         ]
@@ -2866,17 +3236,17 @@
             "fga": 7,
             "ftm": 0,
             "fta": 1,
-            "composite": -2.33,
+            "composite": -2.09,
             "zScores": {
-              "pts": -0.093,
-              "reb": 0.242,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": 0.132,
-              "fgImpact": -0.528,
-              "ftImpact": -1.078,
-              "to": -0.908
+              "pts": -0.015,
+              "reb": 0.315,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": 0.164,
+              "fgImpact": -0.474,
+              "ftImpact": -1.117,
+              "to": -0.973
             }
           },
           {
@@ -2893,17 +3263,17 @@
             "fga": 11,
             "ftm": 0,
             "fta": 2,
-            "composite": 3.61,
+            "composite": 4.31,
             "zScores": {
-              "pts": 2.126,
-              "reb": 0.591,
-              "ast": -0.408,
-              "stl": 0.928,
-              "blk": -0.555,
-              "tpm": 2.236,
-              "fgImpact": 1.757,
-              "ftImpact": -2.157,
-              "to": -0.908
+              "pts": 2.3,
+              "reb": 0.668,
+              "ast": -0.356,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": 2.399,
+              "fgImpact": 1.996,
+              "ftImpact": -2.234,
+              "to": -0.973
             }
           },
           {
@@ -2920,17 +3290,17 @@
             "fga": 7,
             "ftm": 0,
             "fta": 3,
-            "composite": 4.81,
+            "composite": 5.2,
             "zScores": {
-              "pts": 0.76,
-              "reb": 4.778,
-              "ast": 0.111,
-              "stl": 0.105,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": 1.834,
-              "ftImpact": -3.235,
-              "to": 0
+              "pts": 0.875,
+              "reb": 4.909,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 2.029,
+              "ftImpact": -3.351,
+              "to": -0.063
             }
           },
           {
@@ -2947,17 +3317,17 @@
             "fga": 6,
             "ftm": 1,
             "fta": 3,
-            "composite": -2.19,
+            "composite": -1.93,
             "zScores": {
-              "pts": 0.077,
-              "reb": -0.456,
-              "ast": 1.15,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.115,
-              "ftImpact": -1.701,
-              "to": 0
+              "pts": 0.163,
+              "reb": -0.392,
+              "ast": 1.195,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.049,
+              "ftImpact": -1.733,
+              "to": -0.063
             }
           },
           {
@@ -2974,17 +3344,17 @@
             "fga": 13,
             "ftm": 4,
             "fta": 5,
-            "composite": 4.29,
+            "composite": 5.12,
             "zScores": {
-              "pts": 2.639,
-              "reb": -0.107,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 2.937,
-              "fgImpact": 0.144,
-              "ftImpact": 0.744,
-              "to": -0.908
+              "pts": 2.835,
+              "reb": -0.039,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 3.144,
+              "fgImpact": 0.311,
+              "ftImpact": 0.886,
+              "to": -0.973
             }
           },
           {
@@ -3001,17 +3371,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 2,
-            "composite": -3.37,
+            "composite": -3.27,
             "zScores": {
-              "pts": -0.947,
-              "reb": 0.591,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.038,
-              "ftImpact": -2.157,
-              "to": 0.908
+              "pts": -0.906,
+              "reb": 0.668,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.016,
+              "ftImpact": -2.234,
+              "to": 0.846
             }
           },
           {
@@ -3028,17 +3398,17 @@
             "fga": 2,
             "ftm": 2,
             "fta": 2,
-            "composite": -1.51,
+            "composite": -1.28,
             "zScores": {
-              "pts": -0.947,
-              "reb": -0.805,
-              "ast": -0.408,
-              "stl": 0.105,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": -0.825,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": -0.906,
+              "reb": -0.746,
+              "ast": -0.356,
+              "stl": 0.159,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -3055,17 +3425,17 @@
             "fga": 9,
             "ftm": 6,
             "fta": 6,
-            "composite": 3.13,
+            "composite": 3.73,
             "zScores": {
-              "pts": 0.76,
-              "reb": 0.242,
-              "ast": 1.15,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.833,
-              "fgImpact": -2.14,
-              "ftImpact": 2.734,
-              "to": 0
+              "pts": 0.875,
+              "reb": 0.315,
+              "ast": 1.195,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": -2.159,
+              "ftImpact": 3.004,
+              "to": -0.063
             }
           },
           {
@@ -3082,17 +3452,17 @@
             "fga": 2,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.08,
+            "composite": -1.86,
             "zScores": {
-              "pts": -0.776,
-              "reb": -0.107,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -0.038,
+              "pts": -0.728,
+              "reb": -0.039,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.016,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           }
         ]
@@ -3128,17 +3498,17 @@
             "fga": 2,
             "ftm": 2,
             "fta": 5,
-            "composite": -5.1,
+            "composite": -4.88,
             "zScores": {
-              "pts": -0.264,
-              "reb": -0.107,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.749,
-              "ftImpact": -2.324,
-              "to": -0.908
+              "pts": -0.194,
+              "reb": -0.039,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.818,
+              "ftImpact": -2.349,
+              "to": -0.973
             }
           },
           {
@@ -3155,17 +3525,17 @@
             "fga": 1,
             "ftm": 2,
             "fta": 2,
-            "composite": -1.68,
+            "composite": -1.39,
             "zScores": {
-              "pts": -0.606,
-              "reb": -0.107,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.374,
-              "ftImpact": 0.911,
-              "to": 0
+              "pts": -0.55,
+              "reb": -0.039,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.409,
+              "ftImpact": 1.001,
+              "to": -0.063
             }
           },
           {
@@ -3182,17 +3552,17 @@
             "fga": 6,
             "ftm": 3,
             "fta": 5,
-            "composite": 2.26,
+            "composite": 2.72,
             "zScores": {
-              "pts": 0.931,
-              "reb": 0.939,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": -0.569,
-              "fgImpact": 1.459,
-              "ftImpact": -0.79,
-              "to": 0.908
+              "pts": 1.053,
+              "reb": 1.021,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 1.62,
+              "ftImpact": -0.732,
+              "to": 0.846
             }
           },
           {
@@ -3209,17 +3579,17 @@
             "fga": 10,
             "ftm": 2,
             "fta": 2,
-            "composite": 6.76,
+            "composite": 7.45,
             "zScores": {
-              "pts": 0.931,
-              "reb": 0.242,
-              "ast": 2.189,
-              "stl": 3.394,
-              "blk": -0.555,
-              "tpm": 1.535,
-              "fgImpact": -0.979,
-              "ftImpact": 0.911,
-              "to": -0.908
+              "pts": 1.053,
+              "reb": 0.315,
+              "ast": 2.23,
+              "stl": 3.598,
+              "blk": -0.509,
+              "tpm": 1.654,
+              "fgImpact": -0.916,
+              "ftImpact": 1.001,
+              "to": -0.973
             }
           },
           {
@@ -3236,17 +3606,17 @@
             "fga": 9,
             "ftm": 3,
             "fta": 3,
-            "composite": 3.81,
+            "composite": 4.43,
             "zScores": {
-              "pts": 1.273,
-              "reb": -0.456,
-              "ast": 0.111,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.833,
-              "fgImpact": 0.221,
-              "ftImpact": 1.367,
-              "to": 0.908
+              "pts": 1.41,
+              "reb": -0.392,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": 0.344,
+              "ftImpact": 1.502,
+              "to": 0.846
             }
           },
           {
@@ -3263,17 +3633,17 @@
             "fga": 0,
             "ftm": 4,
             "fta": 4,
-            "composite": 0.23,
+            "composite": 0.57,
             "zScores": {
-              "pts": -0.606,
-              "reb": 0.591,
-              "ast": -0.408,
-              "stl": -0.717,
-              "blk": 1.029,
-              "tpm": -0.569,
+              "pts": -0.55,
+              "reb": 0.668,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
               "fgImpact": 0,
-              "ftImpact": 1.822,
-              "to": -0.908
+              "ftImpact": 2.003,
+              "to": -0.973
             }
           },
           {
@@ -3290,17 +3660,17 @@
             "fga": 1,
             "ftm": 1,
             "fta": 2,
-            "composite": -2.26,
+            "composite": -2.09,
             "zScores": {
-              "pts": -1.118,
-              "reb": -0.107,
-              "ast": 0.111,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.413,
-              "ftImpact": -0.623,
-              "to": 0.908
+              "pts": -1.084,
+              "reb": -0.039,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
+              "ftImpact": -0.616,
+              "to": 0.846
             }
           },
           {
@@ -3317,17 +3687,17 @@
             "fga": 5,
             "ftm": 0,
             "fta": 0,
-            "composite": -3.06,
+            "composite": -2.85,
             "zScores": {
-              "pts": -0.776,
-              "reb": -0.805,
-              "ast": 0.111,
-              "stl": 0.105,
-              "blk": -0.555,
-              "tpm": 0.132,
-              "fgImpact": -1.277,
+              "pts": -0.728,
+              "reb": -0.746,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -1.292,
               "ftImpact": 0,
-              "to": 0
+              "to": -0.063
             }
           },
           {
@@ -3344,17 +3714,17 @@
             "fga": 3,
             "ftm": 0,
             "fta": 0,
-            "composite": -2.94,
+            "composite": -2.72,
             "zScores": {
-              "pts": -0.606,
-              "reb": -0.805,
-              "ast": -0.928,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": 0.336,
+              "pts": -0.55,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.393,
               "ftImpact": 0,
-              "to": 0.908
+              "to": 0.846
             }
           },
           {
@@ -3371,17 +3741,1163 @@
             "fga": 5,
             "ftm": 2,
             "fta": 2,
-            "composite": -3.5,
+            "composite": -3.2,
             "zScores": {
-              "pts": -0.264,
-              "reb": -0.107,
-              "ast": 0.111,
-              "stl": -0.717,
-              "blk": -0.555,
-              "tpm": -0.569,
-              "fgImpact": -0.489,
-              "ftImpact": 0.911,
-              "to": -1.815
+              "pts": -0.194,
+              "reb": -0.039,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.458,
+              "ftImpact": 1.001,
+              "to": -1.882
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "401911530",
+      "line": "Pacific Union Pioneers 49 @ UC Davis Aggies 103 (Final)",
+      "completed": true,
+      "statusText": "Final",
+      "away": {
+        "abbr": "PUC",
+        "name": "Pacific Union Pioneers",
+        "score": 49,
+        "players": []
+      },
+      "home": {
+        "abbr": "UCDav",
+        "name": "UC Davis Aggies",
+        "score": 103,
+        "players": [
+          {
+            "name": "Isaiah Chappell",
+            "min": 20,
+            "pts": 6,
+            "reb": 4,
+            "ast": 5,
+            "stl": 0,
+            "blk": 0,
+            "to": 2,
+            "tpm": 0,
+            "fgm": 3,
+            "fga": 6,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -0.98,
+            "zScores": {
+              "pts": -0.194,
+              "reb": 0.315,
+              "ast": 1.713,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.049,
+              "ftImpact": 0,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "Ylan Esso-Essis",
+            "min": 13,
+            "pts": 13,
+            "reb": 4,
+            "ast": 1,
+            "stl": 1,
+            "blk": 2,
+            "to": 2,
+            "tpm": 2,
+            "fgm": 4,
+            "fga": 5,
+            "ftm": 3,
+            "fta": 4,
+            "composite": 5.34,
+            "zScores": {
+              "pts": 1.053,
+              "reb": 0.315,
+              "ast": -0.356,
+              "stl": 0.159,
+              "blk": 2.638,
+              "tpm": 0.909,
+              "fgImpact": 1.211,
+              "ftImpact": 0.385,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "Jalen Stokes",
+            "min": 14,
+            "pts": 9,
+            "reb": 2,
+            "ast": 0,
+            "stl": 3,
+            "blk": 0,
+            "to": 2,
+            "tpm": 3,
+            "fgm": 3,
+            "fga": 6,
+            "ftm": 0,
+            "fta": 0,
+            "composite": 1.08,
+            "zScores": {
+              "pts": 0.341,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": 1.878,
+              "blk": -0.509,
+              "tpm": 1.654,
+              "fgImpact": -0.049,
+              "ftImpact": 0,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "Brayden Fagbemi",
+            "min": 16,
+            "pts": 4,
+            "reb": 2,
+            "ast": 3,
+            "stl": 2,
+            "blk": 0,
+            "to": 2,
+            "tpm": 0,
+            "fgm": 2,
+            "fga": 2,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -0.49,
+            "zScores": {
+              "pts": -0.55,
+              "reb": -0.392,
+              "ast": 0.678,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.818,
+              "ftImpact": 0,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "Connor Sevilla",
+            "min": 18,
+            "pts": 11,
+            "reb": 1,
+            "ast": 2,
+            "stl": 1,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 4,
+            "fga": 6,
+            "ftm": 3,
+            "fta": 3,
+            "composite": 2.32,
+            "zScores": {
+              "pts": 0.697,
+              "reb": -0.746,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.786,
+              "ftImpact": 1.502,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Julian Dabrowski",
+            "min": 6,
+            "pts": 4,
+            "reb": 0,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 1,
+            "fga": 4,
+            "ftm": 2,
+            "fta": 4,
+            "composite": -5.57,
+            "zScores": {
+              "pts": -0.55,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.867,
+              "ftImpact": -1.232,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Omer Suljanovic",
+            "min": 16,
+            "pts": 14,
+            "reb": 5,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 2,
+            "tpm": 1,
+            "fgm": 5,
+            "fga": 5,
+            "ftm": 3,
+            "fta": 4,
+            "composite": 1.44,
+            "zScores": {
+              "pts": 1.232,
+              "reb": 0.668,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": 2.045,
+              "ftImpact": 0.385,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "Veniamin Abosi",
+            "min": 21,
+            "pts": 10,
+            "reb": 8,
+            "ast": 2,
+            "stl": 0,
+            "blk": 2,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 3,
+            "fga": 7,
+            "ftm": 4,
+            "fta": 6,
+            "composite": 3.91,
+            "zScores": {
+              "pts": 0.519,
+              "reb": 1.728,
+              "ast": 0.161,
+              "stl": -0.701,
+              "blk": 2.638,
+              "tpm": -0.581,
+              "fgImpact": -0.474,
+              "ftImpact": -0.231,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Aleks Szymczyk",
+            "min": 9,
+            "pts": 6,
+            "reb": 2,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 3,
+            "fga": 4,
+            "ftm": 0,
+            "fta": 2,
+            "composite": -3.84,
+            "zScores": {
+              "pts": -0.194,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.802,
+              "ftImpact": -2.234,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Koby Moir",
+            "min": 9,
+            "pts": 0,
+            "reb": 1,
+            "ast": 0,
+            "stl": 1,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 2,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -3.82,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Chase Rawlins",
+            "min": 25,
+            "pts": 7,
+            "reb": 2,
+            "ast": 7,
+            "stl": 5,
+            "blk": 0,
+            "to": 1,
+            "tpm": 0,
+            "fgm": 3,
+            "fga": 7,
+            "ftm": 1,
+            "fta": 3,
+            "composite": 2.58,
+            "zScores": {
+              "pts": -0.015,
+              "reb": -0.392,
+              "ast": 2.747,
+              "stl": 3.598,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.474,
+              "ftImpact": -1.733,
+              "to": -0.063
+            }
+          },
+          {
+            "name": "Clarence Massamba",
+            "min": 17,
+            "pts": 10,
+            "reb": 6,
+            "ast": 5,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 1,
+            "fgm": 4,
+            "fga": 6,
+            "ftm": 1,
+            "fta": 2,
+            "composite": 3.22,
+            "zScores": {
+              "pts": 0.519,
+              "reb": 1.021,
+              "ast": 1.713,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": 0.786,
+              "ftImpact": -0.616,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Caspian Jones",
+            "min": 16,
+            "pts": 9,
+            "reb": 4,
+            "ast": 1,
+            "stl": 1,
+            "blk": 0,
+            "to": 3,
+            "tpm": 3,
+            "fgm": 3,
+            "fga": 5,
+            "ftm": 0,
+            "fta": 0,
+            "composite": 0.1,
+            "zScores": {
+              "pts": 0.341,
+              "reb": 0.315,
+              "ast": -0.356,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 1.654,
+              "fgImpact": 0.376,
+              "ftImpact": 0,
+              "to": -1.882
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "401924726",
+      "line": "Cornell Big Red 64 @ Washington Huskies 85 (Final)",
+      "completed": true,
+      "statusText": "Final",
+      "away": {
+        "abbr": "Corn",
+        "name": "Cornell Big Red",
+        "score": 64,
+        "players": [
+          {
+            "name": "Quinn Gibson",
+            "min": 21,
+            "pts": 10,
+            "reb": 6,
+            "ast": 1,
+            "stl": 0,
+            "blk": 1,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 3,
+            "fga": 5,
+            "ftm": 4,
+            "fta": 5,
+            "composite": 3.08,
+            "zScores": {
+              "pts": 0.519,
+              "reb": 1.021,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 0.376,
+              "ftImpact": 0.886,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Mikehi Williams",
+            "min": 22,
+            "pts": 6,
+            "reb": 3,
+            "ast": 1,
+            "stl": 2,
+            "blk": 0,
+            "to": 2,
+            "tpm": 0,
+            "fgm": 3,
+            "fga": 7,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -2.11,
+            "zScores": {
+              "pts": -0.194,
+              "reb": -0.039,
+              "ast": -0.356,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.474,
+              "ftImpact": 0,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "Kaspar Sepp",
+            "min": 22,
+            "pts": 5,
+            "reb": 1,
+            "ast": 3,
+            "stl": 0,
+            "blk": 0,
+            "to": 3,
+            "tpm": 1,
+            "fgm": 2,
+            "fga": 6,
+            "ftm": 0,
+            "fta": 1,
+            "composite": -5.37,
+            "zScores": {
+              "pts": -0.372,
+              "reb": -0.746,
+              "ast": 0.678,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.883,
+              "ftImpact": -1.117,
+              "to": -1.882
+            }
+          },
+          {
+            "name": "Mateen Rafiq",
+            "min": 18,
+            "pts": 3,
+            "reb": 2,
+            "ast": 1,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 7,
+            "ftm": 3,
+            "fta": 3,
+            "composite": -3.9,
+            "zScores": {
+              "pts": -0.728,
+              "reb": -0.392,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -2.977,
+              "ftImpact": 1.502,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Jacob Beccles",
+            "min": 25,
+            "pts": 1,
+            "reb": 2,
+            "ast": 3,
+            "stl": 2,
+            "blk": 0,
+            "to": 3,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 6,
+            "ftm": 1,
+            "fta": 2,
+            "composite": -5.92,
+            "zScores": {
+              "pts": -1.084,
+              "reb": -0.392,
+              "ast": 0.678,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -2.552,
+              "ftImpact": -0.616,
+              "to": -1.882
+            }
+          },
+          {
+            "name": "Blake Lecklitner",
+            "min": 4,
+            "pts": 5,
+            "reb": 2,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 2,
+            "fga": 2,
+            "ftm": 1,
+            "fta": 1,
+            "composite": -1.26,
+            "zScores": {
+              "pts": -0.372,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.818,
+              "ftImpact": 0.501,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Jax Abalos",
+            "min": 10,
+            "pts": 9,
+            "reb": 1,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 3,
+            "fgm": 3,
+            "fga": 4,
+            "ftm": 0,
+            "fta": 0,
+            "composite": 0.81,
+            "zScores": {
+              "pts": 0.341,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 1.654,
+              "fgImpact": 0.802,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Ty Iwanonkiw",
+            "min": 1,
+            "pts": 0,
+            "reb": 0,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 0,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -4.18,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Gioacchino Panzini",
+            "min": 11,
+            "pts": 3,
+            "reb": 5,
+            "ast": 0,
+            "stl": 1,
+            "blk": 0,
+            "to": 0,
+            "tpm": 1,
+            "fgm": 1,
+            "fga": 2,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -0.29,
+            "zScores": {
+              "pts": -0.728,
+              "reb": 0.668,
+              "ast": -0.873,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.016,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Ian Imegwu",
+            "min": 6,
+            "pts": 2,
+            "reb": 0,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 1,
+            "fga": 5,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -5.12,
+            "zScores": {
+              "pts": -0.906,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -1.292,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Luke Kennevan",
+            "min": 11,
+            "pts": 6,
+            "reb": 2,
+            "ast": 1,
+            "stl": 1,
+            "blk": 1,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 3,
+            "fga": 5,
+            "ftm": 0,
+            "fta": 1,
+            "composite": -0.19,
+            "zScores": {
+              "pts": -0.194,
+              "reb": -0.392,
+              "ast": -0.356,
+              "stl": 0.159,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": 0.376,
+              "ftImpact": -1.117,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Sage Mateo",
+            "min": 15,
+            "pts": 2,
+            "reb": 2,
+            "ast": 1,
+            "stl": 0,
+            "blk": 0,
+            "to": 1,
+            "tpm": 0,
+            "fgm": 1,
+            "fga": 5,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -4.8,
+            "zScores": {
+              "pts": -0.906,
+              "reb": -0.392,
+              "ast": -0.356,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -1.292,
+              "ftImpact": 0,
+              "to": -0.063
+            }
+          },
+          {
+            "name": "JJ Sanchez",
+            "min": 8,
+            "pts": 0,
+            "reb": 0,
+            "ast": 4,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 1,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -2.54,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": 1.195,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Trey Williams",
+            "min": 1,
+            "pts": 0,
+            "reb": 0,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 0,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -4.18,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Ryan Burbach",
+            "min": 17,
+            "pts": 9,
+            "reb": 3,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 2,
+            "tpm": 2,
+            "fgm": 3,
+            "fga": 5,
+            "ftm": 1,
+            "fta": 2,
+            "composite": -2.08,
+            "zScores": {
+              "pts": 0.341,
+              "reb": -0.039,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.909,
+              "fgImpact": 0.376,
+              "ftImpact": -0.616,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "Elijah Griffin",
+            "min": 4,
+            "pts": 0,
+            "reb": 0,
+            "ast": 2,
+            "stl": 2,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 2,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -2.28,
+            "zScores": {
+              "pts": -1.262,
+              "reb": -1.099,
+              "ast": 0.161,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.851,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "DaMaryon Fishburn",
+            "min": 3,
+            "pts": 3,
+            "reb": 0,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 1,
+            "fgm": 1,
+            "fga": 1,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -2.49,
+            "zScores": {
+              "pts": -0.728,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": 0.409,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          }
+        ]
+      },
+      "home": {
+        "abbr": "Wash",
+        "name": "Washington Huskies",
+        "score": 85,
+        "players": [
+          {
+            "name": "Nikola Dzepina",
+            "min": 7,
+            "pts": 5,
+            "reb": 0,
+            "ast": 0,
+            "stl": 0,
+            "blk": 1,
+            "to": 1,
+            "tpm": 1,
+            "fgm": 2,
+            "fga": 4,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -1.91,
+            "zScores": {
+              "pts": -0.372,
+              "reb": -1.099,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": 0.164,
+              "fgImpact": -0.033,
+              "ftImpact": 0,
+              "to": -0.063
+            }
+          },
+          {
+            "name": "Lathan Sommerville",
+            "min": 24,
+            "pts": 12,
+            "reb": 10,
+            "ast": 5,
+            "stl": 0,
+            "blk": 0,
+            "to": 1,
+            "tpm": 0,
+            "fgm": 5,
+            "fga": 9,
+            "ftm": 2,
+            "fta": 6,
+            "composite": 0.05,
+            "zScores": {
+              "pts": 0.875,
+              "reb": 2.435,
+              "ast": 1.713,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.344,
+              "ftImpact": -3.466,
+              "to": -0.063
+            }
+          },
+          {
+            "name": "Ryan Beasley",
+            "min": 25,
+            "pts": 9,
+            "reb": 3,
+            "ast": 7,
+            "stl": 2,
+            "blk": 0,
+            "to": 2,
+            "tpm": 3,
+            "fgm": 3,
+            "fga": 8,
+            "ftm": 0,
+            "fta": 0,
+            "composite": 3.34,
+            "zScores": {
+              "pts": 0.341,
+              "reb": -0.039,
+              "ast": 2.747,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": 1.654,
+              "fgImpact": -0.9,
+              "ftImpact": 0,
+              "to": -0.973
+            }
+          },
+          {
+            "name": "LeJuan Watts",
+            "min": 32,
+            "pts": 10,
+            "reb": 13,
+            "ast": 3,
+            "stl": 2,
+            "blk": 0,
+            "to": 1,
+            "tpm": 0,
+            "fgm": 4,
+            "fga": 7,
+            "ftm": 2,
+            "fta": 4,
+            "composite": 3.69,
+            "zScores": {
+              "pts": 0.519,
+              "reb": 3.496,
+              "ast": 0.678,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": 0.36,
+              "ftImpact": -1.232,
+              "to": -0.063
+            }
+          },
+          {
+            "name": "Steele Venters",
+            "min": 22,
+            "pts": 16,
+            "reb": 5,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 4,
+            "fgm": 5,
+            "fga": 9,
+            "ftm": 2,
+            "fta": 2,
+            "composite": 4.76,
+            "zScores": {
+              "pts": 1.588,
+              "reb": 0.668,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 2.399,
+              "fgImpact": 0.344,
+              "ftImpact": 1.001,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Wini Braga",
+            "min": 8,
+            "pts": 3,
+            "reb": 2,
+            "ast": 0,
+            "stl": 0,
+            "blk": 1,
+            "to": 4,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 1,
+            "ftm": 3,
+            "fta": 4,
+            "composite": -5.04,
+            "zScores": {
+              "pts": -0.728,
+              "reb": -0.392,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": 1.064,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
+              "ftImpact": 0.385,
+              "to": -2.791
+            }
+          },
+          {
+            "name": "Jasir Rencher",
+            "min": 18,
+            "pts": 4,
+            "reb": 6,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 1,
+            "tpm": 0,
+            "fgm": 1,
+            "fga": 3,
+            "ftm": 2,
+            "fta": 2,
+            "composite": -1.7,
+            "zScores": {
+              "pts": -0.55,
+              "reb": 1.021,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.442,
+              "ftImpact": 1.001,
+              "to": -0.063
+            }
+          },
+          {
+            "name": "BJ Roy",
+            "min": 4,
+            "pts": 3,
+            "reb": 1,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 1,
+            "fgm": 1,
+            "fga": 2,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -2.56,
+            "zScores": {
+              "pts": -0.728,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.016,
+              "ftImpact": 0,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Harun Zrno",
+            "min": 16,
+            "pts": 3,
+            "reb": 3,
+            "ast": 1,
+            "stl": 2,
+            "blk": 0,
+            "to": 0,
+            "tpm": 0,
+            "fgm": 0,
+            "fga": 1,
+            "ftm": 3,
+            "fta": 4,
+            "composite": -0.39,
+            "zScores": {
+              "pts": -0.728,
+              "reb": -0.039,
+              "ast": -0.356,
+              "stl": 1.019,
+              "blk": -0.509,
+              "tpm": -0.581,
+              "fgImpact": -0.425,
+              "ftImpact": 0.385,
+              "to": 0.846
+            }
+          },
+          {
+            "name": "Tayshawn Comer",
+            "min": 23,
+            "pts": 11,
+            "reb": 1,
+            "ast": 2,
+            "stl": 1,
+            "blk": 0,
+            "to": 1,
+            "tpm": 1,
+            "fgm": 5,
+            "fga": 12,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -1.07,
+            "zScores": {
+              "pts": 0.697,
+              "reb": -0.746,
+              "ast": 0.161,
+              "stl": 0.159,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.932,
+              "ftImpact": 0,
+              "to": -0.063
+            }
+          },
+          {
+            "name": "Parker Friedrichsen",
+            "min": 19,
+            "pts": 9,
+            "reb": 1,
+            "ast": 0,
+            "stl": 0,
+            "blk": 0,
+            "to": 0,
+            "tpm": 1,
+            "fgm": 4,
+            "fga": 9,
+            "ftm": 0,
+            "fta": 0,
+            "composite": -1.97,
+            "zScores": {
+              "pts": 0.341,
+              "reb": -0.746,
+              "ast": -0.873,
+              "stl": -0.701,
+              "blk": -0.509,
+              "tpm": 0.164,
+              "fgImpact": -0.49,
+              "ftImpact": 0,
+              "to": 0.846
             }
           }
         ]

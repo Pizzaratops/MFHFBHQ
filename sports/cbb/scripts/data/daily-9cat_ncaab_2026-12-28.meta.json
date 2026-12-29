@@ -2,10 +2,8 @@
   "league": "ncaab",
   "date": "2026-12-28",
   "games": [
-    "Incarnate Word Cardinals @ Arizona Wildcats (5:48 - 2nd)",
-    "Pacific Union Pioneers @ UC Davis Aggies (6:16 - 2nd)",
-    "Cornell Big Red @ Washington Huskies (2:11 - 1st)",
     "Washington State Cougars 63 @ LSU Tigers 86 (Final)",
+    "Incarnate Word Cardinals 61 @ Arizona Wildcats 91 (Final)",
     "Mississippi Valley State Delta Devils 55 @ Texas Tech Red Raiders 93 (Final)",
     "Jackson State Tigers 49 @ Ole Miss Rebels 94 (Final)",
     "Gardner-Webb Runnin' Bulldogs 60 @ Kentucky Wildcats 73 (Final)",
@@ -13,10 +11,12 @@
     "Roberts Wesleyan Redhawks 41 @ St. Bonaventure Bonnies 88 (Final)",
     "Evergreen State Geoducks 78 @ Portland Pilots 119 (Final)",
     "Campbell Fighting Camels 67 @ Mississippi State Bulldogs 89 (Final)",
-    "UL Monroe Warhawks 60 @ Oklahoma Sooners 69 (Final)"
+    "UL Monroe Warhawks 60 @ Oklahoma Sooners 69 (Final)",
+    "Pacific Union Pioneers 49 @ UC Davis Aggies 103 (Final)",
+    "Cornell Big Red 64 @ Washington Huskies 85 (Final)"
   ],
   "leagueAvg": {
-    "fg": 52.4,
-    "ft": 70.3
+    "fg": 51,
+    "ft": 69
   }
 }
