@@ -81,6 +81,8 @@ MFHFB.nbaArchive = (function () {
       f.label = (f.t && f.t.name) || last; f.color = (f.t && f.t.color) || '#7f8ea8'; f.owner = (f.t && f.t.owner) || ''; f.active = !!f.t && !f.t.inactive;
       // Seit wann führt der heutige Besitzer das Team? (gleiches ESPN-Konto)
       const ts = f.ts.slice().sort((a, b) => b.y - a.y); let i = 0; while (i + 1 < ts.length && ts[i + 1].s.o === ts[0].s.o) i++; f.since = ts[i].y; f.changed = i + 1 < ts.length;
+      // Wechsel mitten in der Saison: ownerSince in teams-rosters.js geht vor
+      if (f.t && f.t.ownerSince) { f.since = f.t.ownerSince; f.changed = ts.some(t => t.y < f.since); }
     });
     handTrades(data, years, seasons, fr);
     const list = Object.values(fr).sort((a, b) => a.label.localeCompare(b.label, 'de'));
