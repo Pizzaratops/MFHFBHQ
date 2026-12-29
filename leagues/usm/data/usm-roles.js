@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-29T00:36:09.010Z",
+ "updated": "2026-12-29T11:35:47.230Z",
  "players": {
   "Jared McCain": [
    {
@@ -299,9 +299,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 29,
-     "min": 19.8,
-     "fpg": 10.1
+     "g": 30,
+     "min": 19.7,
+     "fpg": 10
     },
     "without": {
      "g": 3,
@@ -317,9 +317,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 28,
-     "min": 19.1,
-     "fpg": 10.1
+     "g": 29,
+     "min": 19,
+     "fpg": 10.3
     },
     "without": {
      "g": 3,
@@ -376,9 +376,9 @@ const USM_ROLES = {
      "fpg": 17.8
     },
     "without": {
-     "g": 22,
-     "min": 30.7,
-     "fpg": 23.8
+     "g": 23,
+     "min": 30.6,
+     "fpg": 23.6
     }
    }
   ],
@@ -394,9 +394,9 @@ const USM_ROLES = {
      "fpg": 15.5
     },
     "without": {
-     "g": 29,
+     "g": 30,
      "min": 34.2,
-     "fpg": 22.2
+     "fpg": 22.3
     }
    },
    {
@@ -410,9 +410,9 @@ const USM_ROLES = {
      "fpg": 19.3
     },
     "without": {
-     "g": 10,
-     "min": 36.8,
-     "fpg": 26.2
+     "g": 11,
+     "min": 36.5,
+     "fpg": 26.1
     }
    }
   ],
@@ -446,8 +446,8 @@ const USM_ROLES = {
      "fpg": 7.3
     },
     "without": {
-     "g": 29,
-     "min": 21.9,
+     "g": 30,
+     "min": 22,
      "fpg": 12.5
     }
    }
@@ -457,7 +457,7 @@ const USM_ROLES = {
     "mate": "Damian Lillard",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-02",
+    "ret": "2026-12-29",
     "with": {
      "g": 18,
      "min": 30,
@@ -475,7 +475,7 @@ const USM_ROLES = {
     "mate": "Damian Lillard",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-02",
+    "ret": "2026-12-29",
     "with": {
      "g": 18,
      "min": 23.2,
@@ -690,24 +690,6 @@ const USM_ROLES = {
     }
    }
   ],
-  "Jamal Shead": [
-   {
-    "mate": "Scottie Barnes",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-05",
-    "with": {
-     "g": 20,
-     "min": 21.1,
-     "fpg": 11.5
-    },
-    "without": {
-     "g": 11,
-     "min": 27.8,
-     "fpg": 17.3
-    }
-   }
-  ],
   "Luguentz Dort": [
    {
     "mate": "Jalen Johnson",
@@ -853,9 +835,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 20,
-     "min": 24.3,
-     "fpg": 16.2
+     "g": 21,
+     "min": 24.5,
+     "fpg": 16.9
     },
     "without": {
      "g": 6,
@@ -954,6 +936,42 @@ const USM_ROLES = {
     }
    }
   ],
+  "Christian Braun": [
+   {
+    "mate": "Rui Hachimura",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-31",
+    "with": {
+     "g": 3,
+     "min": 23.3,
+     "fpg": 9.2
+    },
+    "without": {
+     "g": 3,
+     "min": 28.3,
+     "fpg": 18.4
+    }
+   }
+  ],
+  "Julian Strawther": [
+   {
+    "mate": "Rui Hachimura",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-31",
+    "with": {
+     "g": 3,
+     "min": 15.7,
+     "fpg": 10.9
+    },
+    "without": {
+     "g": 3,
+     "min": 25.3,
+     "fpg": 15.9
+    }
+   }
+  ],
   "Kyrie Irving": [
    {
     "mate": "P.J. Washington",
@@ -1005,6 +1023,24 @@ const USM_ROLES = {
      "g": 4,
      "min": 10.5,
      "fpg": 7.8
+    }
+   }
+  ],
+  "Dejounte Murray": [
+   {
+    "mate": "Dillon Brooks",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2026-12-30",
+    "with": {
+     "g": 5,
+     "min": 21.6,
+     "fpg": 9.4
+    },
+    "without": {
+     "g": 5,
+     "min": 26.4,
+     "fpg": 14.6
     }
    }
   ],
