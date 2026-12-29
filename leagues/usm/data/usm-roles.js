@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-28T23:17:58.907Z",
+ "updated": "2026-12-29T00:36:09.010Z",
  "players": {
   "Jared McCain": [
    {
@@ -713,7 +713,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-31",
+    "ret": "2027-01-07",
     "with": {
      "g": 19,
      "min": 23.4,
@@ -729,7 +729,7 @@ const USM_ROLES = {
     "mate": "Aaron Wiggins",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-10",
+    "ret": "2027-01-07",
     "with": {
      "g": 24,
      "min": 25,
@@ -747,7 +747,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-31",
+    "ret": "2027-01-07",
     "with": {
      "g": 18,
      "min": 24.1,
@@ -763,7 +763,7 @@ const USM_ROLES = {
     "mate": "Aaron Wiggins",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-10",
+    "ret": "2027-01-07",
     "with": {
      "g": 22,
      "min": 25,
@@ -781,7 +781,7 @@ const USM_ROLES = {
     "mate": "Jalen Johnson",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-31",
+    "ret": "2027-01-07",
     "with": {
      "g": 15,
      "min": 14.2,
@@ -797,7 +797,7 @@ const USM_ROLES = {
     "mate": "Aaron Wiggins",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-10",
+    "ret": "2027-01-07",
     "with": {
      "g": 20,
      "min": 14.9,
