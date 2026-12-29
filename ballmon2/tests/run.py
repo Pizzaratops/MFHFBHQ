@@ -607,6 +607,15 @@ def t_quest_post_und_funk(pw, url):
     g = reise(pw, url, d, 'aurum', ['Eine Bank']); [g.zu(n) for n in ('ignaz', 'ahilde', 'amags', 'aopa', 'ignaz', 'sockel')]; L = g.log(); d = fertig(g); eq([d['q']['sockel'], d['q']['sockel_']], [3, 3], 'Sockel'); assert 'BITTE SETZEN' in L
 
 
+def t_quest_vince_und_zahra(pw, url):
+    """Neonis: Das Autogramm. Oleum: Freier Tag, auch als zweite Chance für die Brunnen von Messis. Wer beim Nichtstun drückt, fängt weiter vorn an."""
+    V = make_save(**{**QVOLL, 'siegel': 7, 'pa': 0, 'tr': {k: 1 for k in ('sora', 'marlo', 'bruno', 'mags', 'vince', 'zahra')}})
+    g = reise(pw, url, V, 'neonis', ['Rennen lassen']); g.zu('nfan'); eq(g.js('__bm.qs("autogramm")'), 1, 'Kind'); g.zu('vince'); L = g.log(); eq(g.js('__bm.qs("autogramm")'), 2, 'Vince'); assert 'Seite 40' in L and 'gar nicht Dienstag' in L, L[-400:]; g.zu('nfan'); d = fertig(g); assert d['party'][-1]['sid'] != V['party'][-1]['sid'], 'Taube'
+    g = reise(pw, url, d, 'oleum', ['Hinsetzen']); g.zu('frei1'); assert 'als Strafe' in g.log(); g.zu('zahra'); [g.zu(k) for k in ('okind', 'oarb', 'ooma')]; eq(g.js('__bm.qs("freitag")'), 2, 'drei Antworten'); g.zu('zahra', 60000); L = g.log(); eq([g.js('__bm.qs("freitag")'), g.js('__bm.F.wells'), g.js('__bm.F.zahraDoubt')], [3, 1, 1], 'Oleum'); assert 'zerreißt die Urkunde' in L and 'Beim' not in L, L[-400:]; g.zu('frei0'); g.zu('zahra'); d = fertig(g); eq(d['we'], 1, 'Brunnen gespeichert')
+    g = reise(pw, url, dict(d, siegel=8, tr=QVOLL['tr'], pa=1, q=dict(d['q'], freitag=1)), 'oleum', ['Später', 'Nein', 'Tschüss']); g.zu('zahra'); assert 'Ich schreib mit' in g.log() and 'Heute treibt hier keiner' in g.log(), g.log()[-300:]; fertig(g)
+    g = offen(pw, url, **QVOLL); g.js("()=>{__bm.starte(__bm.spiele.nichtstun())}"); g.wait('__bm.mini&&__bm.mini.t1'); g.wait('__bm.mini.stufe===1', 9000); g.page.keyboard.press('Enter'); eq(g.js('[__bm.mini.stufe,__bm.mini.oft]'), [0, 1], 'gedrückt'); eq(g.errors, [], 'Fehler'); g.close()
+
+
 def t_quest_nach_dem_finale(pw, url):
     """Nach dem freien Ende reagiert die Welt, Varga ist in Siccum, und niemand steht an zwei Orten zugleich."""
     V = make_save(**QVOLL, li=1, se=1, oi=1, pi=1, gj=9, au=dict(ein=1, seed=3, r=4, da=1, ines=2, varga=1, aur=1, uvor=1, ende='frei', ov=1, gw=1, weg=1), q=dict(sockel=3, sockel_=1, uebrig=6))
