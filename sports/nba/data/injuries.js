@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T21:08:48.561Z",
+  "updated": "2026-12-29T21:30:15.511Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -22,7 +22,6 @@ const NBA_INJURIES = {
     "CJ McCollum": ["ATL","Out","GTD","2026-12-29","Calf",0,"2026-12-29"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
     "Corey Kispert": ["ATL","Day-To-Day","GTD","2026-12-29","Personal",0,"2026-12-28"],
-    "Damian Lillard": ["POR","Out","GTD","2026-12-29","Calf",0,"2026-12-29"],
     "Darius Garland": ["LAC","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-29"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
@@ -46,7 +45,7 @@ const NBA_INJURIES = {
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jarace Walker": ["IND","Day-To-Day","GTD","2026-12-29","Illness",0,"2026-12-28"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
-    "Jaylen Brown": ["PHI","Day-To-Day","GTD","2026-12-30","Hamstring",0,"2026-12-29"],
+    "Jaylen Brown": ["PHI","Out","OUT","2026-12-30","Hamstring",0,"2026-12-29"],
     "Jaylen Clark": ["MIN","Day-To-Day","GTD","2026-12-31","Hamstring",0,"2026-12-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2027-01-06","Illness",0,"2026-12-28"],
     "Jaylon Tyson": ["CLE","Out","OUT","2027-01-02","Ankle",0,"2026-12-23"],
