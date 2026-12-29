@@ -28,7 +28,7 @@ const S = JSON.parse(fs.readFileSync(path.join(__dirname, 'model', 'nba-statline
 const M = JSON.parse(fs.readFileSync(B.MODEL, 'utf8'));
 const COUNT = ['pts', 'tpm', 'reb', 'ast', 'stl', 'blk', 'to'];
 // Board-Name → Barttorvik-Name, wo die gemeinsame Namensregel nicht reicht
-const ALIAS = { 'Kam Taylor': 'Kameron Taylor' };
+const ALIAS = { 'Kam Taylor': 'Kameron Taylor', 'Asim Đulović': 'Asim Djulovic' };
 
 // ---------- Schulen: „Michigan State“ (Board) = „Michigan St.“ (Barttorvik) ----------
 const SCHOOL = { uconn: 'connecticut', miami: 'miamifl', centralflorida: 'ucf' };
