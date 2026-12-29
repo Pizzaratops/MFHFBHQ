@@ -6,6 +6,7 @@
 //  players/picks = was das Team ABGIBT. Teamnamen wie damals oder heute. Pick: '2028 R1' oder, wenn er
 //  ursprünglich einem anderen Team gehörte, ['2028 R1', 'Seagulls']. Runden wie notiert: R6 war mit sechs Keepern
 //  die erste Draft-Runde. date = Tag bei ESPN, label = Anzeige, wenn der Tag unbekannt ist.
+//  Drei-Team-Trade: gets statt a/b, hier steht je Team, was es BEKAM.
 // ============================================================
 const HISTORY_TRADES = [
   // Aus den Notizen in picks.js (DRAFT_NOTES) und picks-live.js (manuell)
@@ -13,7 +14,25 @@ const HISTORY_TRADES = [
   { date: '2026-08-12', a: { team: '3-POINT MAFIA', picks: ['2028 R1'] }, b: { team: 'Fighting Illini', picks: [['2026 R1', '3-POINT MAFIA']] } },
   { date: '2026-08-11', a: { team: 'Vancouver Curry-Wurst', picks: ['2027 R2'] }, b: { team: 'Fighting Illini', picks: ['2026 R2', 'zweimal 2026 R3'] } },
   { date: '2026-01-27', a: { team: 'Neukoelln Hustlers', players: ['Cam Whitmore'], picks: ['2028 R1'] }, b: { team: '3-POINT MAFIA', players: ['Paolo Banchero'] } },
-  // Liste „(Almost) All Trades“ von Beyaz (29.12.2026), Saison 2023/24
+  // Liste „(Almost) All Trades“ von Beyaz (29.12.2026)
+  // Saison 2024/25, ab Sommer 2024
+  { date: '2024-11-17', a: { team: 'Fighting Illini', players: ['Andre Drummond', 'Jonathan Kuminga'] }, b: { team: 'Always Money In The BananaStand', players: ['Immanuel Quickley'] } },
+  { date: '2024-10-30', a: { team: 'Cooking Show', players: ['Bilal Coulibaly'] }, b: { team: 'Fighting Illini', players: ['Matas Buzelis'] } },
+  { date: '2024-10-29', a: { team: 'Fighting Illini', players: ['Dillon Jones', 'Nikola Topic'] }, b: { team: 'Double Dribble Trouble', players: ['Khris Middleton'] } },
+  { date: '2024-10-15', a: { team: 'Cooking Show', players: ['Andre Drummond'] }, b: { team: 'Fighting Illini', players: ['Josh Minott'] } },
+  { date: '2024-10-08', a: { team: 'Fighting Illini', players: ['Kyle Kuzma'], picks: ['2024 3. Runde', '2024 4. Runde'] }, b: { team: 'Seagulls', players: ['Trey Murphy III'], picks: ['2025 2. Runde', '2025 7. Runde'] } },
+  { date: '2024-08-10', label: 'Sommer 2024', a: { team: 'Fighting Illini', picks: ['#11', '2025 3. Runde'] }, b: { team: 'Leaveland Cavaliers', picks: ['2025 #7', '2025 letzte Runde'] } },
+  { date: '2024-08-09', label: 'Sommer 2024', a: { team: '3-POINT MAFIA', players: ['Jordan Poole'] }, b: { team: 'Fighting Illini', players: ['Naz Reid'] } },
+  { date: '2024-08-08', label: 'Sommer 2024', a: { team: 'Fighting Illini', picks: ['2027 R1'] }, b: { team: 'Always Money In The BananaStand', picks: ['2026 R1'] } },
+  { date: '2024-08-07', label: 'Sommer 2024', a: { team: 'Fighting Illini', picks: ['2024 R9', '2025 R9'] }, b: { team: 'S-Town Grizzlies', players: ['Josh Giddey'], picks: ['2024 letzte Runde', '2025 letzte Runde'] } },
+  { date: '2024-08-06', label: 'Sommer 2024', a: { team: 'Fighting Illini', picks: ['2024 R9 (Ausgleichspick)'] }, b: { team: 'Anadolu Ballers', players: ['Bradley Beal'], picks: ['2024 letzte Runde'] } },
+  { date: '2024-08-05', label: 'Sommer 2024', a: { team: 'Double Dribble Trouble', players: ['Russell Westbrook'], picks: ['2024 letzte Runde'] }, b: { team: 'Anadolu Ballers', picks: ['2024 R11'] } },
+  { date: '2024-08-04', label: 'Sommer 2024', a: { team: 'Double Dribble Trouble', players: ['Nikola Vucevic'], picks: ['2024 R9'] }, b: { team: 'Neukoelln Hustlers', players: ['Kristaps Porzingis'], picks: ['2024 letzte Runde'] } },
+  { date: '2024-08-03', label: 'Sommer 2024', a: { team: 'Fighting Illini', picks: [['2024 R6', 'Vancouver Curry-Wurst'], 'zweimal 2024 R9 (Ausgleichspick)'] }, b: { team: '3-POINT MAFIA', picks: ['2024 R6', '2024 letzte Runde', '2024 vorletzte Runde'] } },
+  { date: '2024-08-02', label: 'Sommer 2024', a: { team: 'Vancouver Curry-Wurst', picks: ['2024 R6', '2025 letzte Runde'] }, b: { team: 'Fighting Illini', picks: ['2025 R6', '2024 letzte Runde'] } },
+  { date: '2024-08-01', label: 'Sommer 2024', a: { team: 'Vancouver Curry-Wurst', picks: ['2024 R7', '2025 letzte Runde'] }, b: { team: 'Always Money In The BananaStand', picks: ['2025 R7 (geschützt)', '2024 letzte Runde'] } },
+  { date: '2024-04-25', gets: [{ team: 'Double Dribble Trouble', players: ['Darius Garland', 'Herbert Jones', 'Anthony Black'], picks: ['2025 R9'] }, { team: 'Fighting Illini', players: ['Karl-Anthony Towns'], picks: ['2024 R8', ['2025 letzte Runde', 'Seagulls']] }, { team: 'Seagulls', players: ['LeBron James', 'Trey Murphy III', 'Noah Clowney'] }] },
+  // Saison 2023/24
   { date: '2024-03-24', a: { team: 'Fighting Illini', players: ['Fred VanVleet'] }, b: { team: 'Kawhi So Serious', players: ['Herbert Jones'] } },
   { date: '2024-03-22', a: { team: 'Cooking Show', players: ['Trey Murphy III'], picks: ['2026 R6'] }, b: { team: 'Fighting Illini', players: ['Jalen Johnson', 'Bilal Coulibaly'], picks: ['2026 R9'] } },
   { date: '2024-02-25', a: { team: 'Fighting Illini', players: ['Immanuel Quickley'] }, b: { team: 'Always Money In The BananaStand', players: ['LeBron James', 'Amen Thompson'] } },
@@ -33,5 +52,8 @@ const HISTORY_TRADES = [
   { date: '2023-03-07', a: { team: 'Fighting Illini', picks: ['2023 R7'] }, b: { team: 'Double Dribble Trouble', players: ['Jrue Holiday'], picks: ['2023 R11'] } },
   { date: '2023-03-07', a: { team: 'Fighting Illini', picks: ['2025 R9'] }, b: { team: 'S-Town Grizzlies', players: ['Jarrett Allen'], picks: ['2025 letzte Runde'] } },
   { date: '2023-03-06', a: { team: 'Always Money In The BananaStand', players: ['Giannis Antetokounmpo'], picks: ['2023 R11'] }, b: { team: 'Neukoelln Hustlers', players: ['LaMelo Ball'], picks: ['2023 R9'] } },
+  // Die Spieler sind nicht mehr bekannt, wer die Picks abgab, hat Beyaz am 29.12.2026 bestätigt
+  { date: '2022-07-03', label: '2022', a: { team: 'Seagulls', players: ['unbekannter Spieler'], picks: ['2023 R6', '2023 R7 (Swap)'] }, b: { team: 'Cooking Show', picks: ['2023 R11', '2023 R7 (Swap)'] } },
+  { date: '2022-07-02', label: '2022', a: { team: 'Double Dribble Trouble', players: ['unbekannter Spieler'], picks: ['2023 R11'] }, b: { team: 'Vancouver Curry-Wurst', picks: ['2023 R8'] } },
   { date: '2022-07-01', label: '2022', a: { team: 'Seagulls', picks: ['2023 R8'] }, b: { team: 'Fighting Illini', players: ['Jaren Jackson Jr.'], picks: ['2023 R11'] } },
 ];
