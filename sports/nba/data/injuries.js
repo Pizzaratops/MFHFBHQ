@@ -1,11 +1,12 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T18:43:34.962Z",
+  "updated": "2026-12-29T19:01:18.614Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
     "Al Horford": ["GS","Day-To-Day","GTD","2026-12-30","Rest",0,"2026-12-29"],
+    "Anthony Davis": ["GS","Day-To-Day","GTD","2026-12-30","Not Injury Related",0,"2026-12-29"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -30,6 +31,7 @@ const NBA_INJURIES = {
     "Derrick Jones Jr.": ["DEN","Day-To-Day","GTD","2026-12-31","Groin",0,"2026-12-29"],
     "Dillon Brooks": ["PHX","Out","GTD","2026-12-30","Knee",0,"2026-12-24"],
     "Donovan Clingan": ["POR","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-29"],
+    "Draymond Green": ["WSH","Day-To-Day","GTD","2026-12-30","Not Injury Related",0,"2026-12-29"],
     "Franz Wagner": ["ORL","Out","OUT","2026-12-31","Ankle",0,"2026-12-23"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
@@ -80,6 +82,7 @@ const NBA_INJURIES = {
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","GTD","2026-12-30","Groin",0,"2026-12-26"],
     "Mohamed Diawara": ["NY","Out","GTD","2026-12-30","Calf",0,"2026-12-26"],
+    "Moses Moody": ["WSH","Out","OUT","2027-01-15","Knee",0,"2026-12-29"],
     "Mouhamed Gueye": ["ATL","Out","OUT","2027-01-11","Foot",0,"2026-12-28"],
     "Moussa Diabate": ["CHA","Out","GTD","2026-12-29","Concussion",0,"2026-12-28"],
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
