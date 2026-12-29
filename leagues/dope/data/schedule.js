@@ -483,6 +483,24 @@ const SCHEDULE = {
     "home": "teambeermode",
     "away": "angryducks"
    }
+  ],
+  "17": [
+   {
+    "home": "milchreis",
+    "away": "giantmarv"
+   },
+   {
+    "home": "r4xon",
+    "away": "dickvanhurik"
+   },
+   {
+    "home": "dseinn",
+    "away": "danfre"
+   },
+   {
+    "home": "unicornsruegen",
+    "away": "bomba12"
+   }
   ]
  }
 };
