@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-29T23:19:43.500Z",
+  "generatedAt": "2026-12-30T00:03:36.802Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1279,7 +1279,7 @@ const STATUS_REPORT_DATA = {
             "Stefon Diggs",
             "WR",
             "WAS",
-            null
+            "Q"
           ],
           [
             "Juwan Johnson",
@@ -1478,7 +1478,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.8,
           "last3AvgPoints": 7.8,
-          "projPoints": 14.7
+          "projPoints": 14.9
         },
         {
           "name": "Demond Claiborne",
@@ -1573,11 +1573,11 @@ const STATUS_REPORT_DATA = {
           "pos": "TE",
           "nfl": "LV",
           "isStarter": false,
-          "status": "O",
+          "status": "IR",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 4.8,
-          "projPoints": 7.1
+          "projPoints": null
         }
       ],
       "flaggedCount": 0,
@@ -2288,7 +2288,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.6,
           "last3AvgPoints": 4,
-          "projPoints": 9
+          "projPoints": 9.1
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -2345,7 +2345,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "KC",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 0.2,
           "last3AvgPoints": 1.2,
@@ -3939,7 +3939,7 @@ const STATUS_REPORT_DATA = {
           "pos": "QB",
           "nfl": "MIA",
           "isStarter": true,
-          "status": "O",
+          "status": "IR",
           "flag": true,
           "lastGamePoints": 7.3,
           "last3AvgPoints": 9.8,
@@ -4154,7 +4154,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "DET",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 24.4,
           "last3AvgPoints": 27.3,
@@ -4675,7 +4675,7 @@ const STATUS_REPORT_DATA = {
             "Stefon Diggs",
             "WR",
             "WAS",
-            null
+            "Q"
           ],
           [
             "Chris Rodriguez Jr.",
