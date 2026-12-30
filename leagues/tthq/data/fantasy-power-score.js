@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-30T18:01:41.153Z",
+  "generatedAt": "2026-12-30T18:24:03.433Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 36 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -147,7 +147,7 @@ const FANTASY_POWER_SCORE = {
         "tpm": 2,
         "fgPct": 12,
         "ftPct": 6,
-        "to": 5
+        "to": 6
       },
       "includedCount": 28,
       "projCount": 27,
@@ -349,15 +349,15 @@ const FANTASY_POWER_SCORE = {
       "name": "S-Town Grizzlies",
       "owner": "Jan Schattschneider",
       "values": {
-        "pts": 309.3,
-        "reb": 117.7,
-        "ast": 69.4,
-        "stl": 22.11,
-        "blk": 14.98,
-        "tpm": 34.2,
-        "to": 38.7,
-        "fgPct": 46.8,
-        "ftPct": 78.2
+        "pts": 305.9,
+        "reb": 117.5,
+        "ast": 67.5,
+        "stl": 21.77,
+        "blk": 14.92,
+        "tpm": 33.7,
+        "to": 37.9,
+        "fgPct": 46.9,
+        "ftPct": 78
       },
       "rank": {
         "pts": 10,
@@ -367,8 +367,8 @@ const FANTASY_POWER_SCORE = {
         "blk": 4,
         "tpm": 9,
         "fgPct": 5,
-        "ftPct": 7,
-        "to": 6
+        "ftPct": 8,
+        "to": 5
       },
       "includedCount": 28,
       "projCount": 28,
@@ -398,7 +398,7 @@ const FANTASY_POWER_SCORE = {
         "blk": 6,
         "tpm": 5,
         "fgPct": 9,
-        "ftPct": 8,
+        "ftPct": 7,
         "to": 9
       },
       "includedCount": 28,
