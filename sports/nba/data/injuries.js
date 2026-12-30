@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T22:00:11.533Z",
+  "updated": "2026-12-30T22:02:44.706Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -31,7 +31,7 @@ const NBA_INJURIES = {
     "Dillon Brooks": ["PHX","Out","OUT","2027-01-02","Knee",0,"2026-12-24"],
     "Draymond Green": ["WSH","Out","OUT","2027-01-05","Not Injury Related",0,"2026-12-30"],
     "Felix Okpara": ["WSH","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-30"],
-    "Franz Wagner": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-23"],
+    "Franz Wagner": ["ORL","Out","OUT","2027-01-03","Ankle",0,"2026-12-23"],
     "Fred VanVleet": ["HOU","Out","OUT","2027-01-01","Knee",0,"2026-12-30"],
     "Gabe Vincent": ["SAC","Day-To-Day","GTD","2026-12-31","Knee",0,"2026-12-30"],
     "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-30"],
@@ -97,7 +97,7 @@ const NBA_INJURIES = {
     "Quinten Post": ["MEM","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Out","OUT","2027-01-02","Illness",0,"2026-12-30"],
-    "Ryan Rollins": ["MIL","Day-To-Day","GTD","2026-12-31","Back",0,"2026-12-30"],
+    "Ryan Rollins": ["MIL","Out","OUT","2027-01-01","Back",0,"2026-12-30"],
     "Saddiq Bey": ["NO","Out","OUT","2026-12-31","Illness",0,"2026-12-30"],
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
