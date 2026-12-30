@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T18:23:35.651Z",
+  "updated": "2026-12-30T18:41:04.097Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -12,7 +12,7 @@ const NBA_INJURIES = {
     "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bones Hyland": ["MIN","Out","GTD","2026-12-31","Ankle",0,"2026-12-28"],
-    "Bradley Beal": ["LAC","Out","GTD","2026-12-31","Knee",0,"2026-10-15"],
+    "Bradley Beal": ["LAC","Out","OUT","2027-01-05","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2027-01-10","Knee",0,"2026-12-26"],
     "Cameron Carr": ["LAL","Day-To-Day","GTD","2026-12-31","Hip",0,"2026-12-30"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
@@ -30,7 +30,7 @@ const NBA_INJURIES = {
     "Dillon Brooks": ["PHX","Out","OUT","2027-01-02","Knee",0,"2026-12-24"],
     "Draymond Green": ["WSH","Day-To-Day","GTD","2026-12-30","Not Injury Related",0,"2026-12-29"],
     "Felix Okpara": ["WSH","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-30"],
-    "Franz Wagner": ["ORL","Out","GTD","2026-12-31","Ankle",0,"2026-12-23"],
+    "Franz Wagner": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-23"],
     "Gabe Vincent": ["SAC","Day-To-Day","GTD","2026-12-31","Knee",0,"2026-12-30"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
@@ -43,6 +43,7 @@ const NBA_INJURIES = {
     "Jalen Smith": ["CHI","Out","OUT","2027-01-04","Calf",0,"2026-12-27"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
+    "Jaxson Hayes": ["UTAH","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-30"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
     "Jaylen Brown": ["PHI","Day-To-Day","GTD","2026-12-30","Hamstring",0,"2026-12-30"],
     "Jaylen Clark": ["MIN","Day-To-Day","GTD","2026-12-31","Hamstring",0,"2026-12-29"],
