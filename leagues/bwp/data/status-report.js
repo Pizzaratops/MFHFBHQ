@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-30T12:03:49.741Z",
+  "generatedAt": "2026-12-30T13:56:42.697Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -889,7 +889,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 17.3,
-          "projPoints": 2
+          "projPoints": 1.9
         },
         {
           "name": "Kyren Williams",
@@ -944,7 +944,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 27.2,
           "last3AvgPoints": 28.9,
-          "projPoints": 25
+          "projPoints": 24.8
         },
         {
           "name": "Denver Broncos",
@@ -1211,7 +1211,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 27.2,
           "last3AvgPoints": 28.9,
-          "projPoints": 25
+          "projPoints": 24.8
         },
         {
           "name": "Sean Tucker",
@@ -1390,7 +1390,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.8,
           "last3AvgPoints": 12.2,
-          "projPoints": 11.1
+          "projPoints": 11
         },
         {
           "name": "Woody Marks",
@@ -1803,7 +1803,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.7,
           "last3AvgPoints": 7.3,
-          "projPoints": 5.5
+          "projPoints": 5.4
         },
         {
           "name": "George Kittle",
@@ -1869,7 +1869,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": -0.1,
           "last3AvgPoints": 12.4,
-          "projPoints": 5.8
+          "projPoints": 5.7
         },
         {
           "name": "Cade Otton",
@@ -1963,7 +1963,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2.5,
           "last3AvgPoints": 7.3,
-          "projPoints": 3.3
+          "projPoints": 3.4
         },
         {
           "name": "Rome Odunze",
@@ -2167,7 +2167,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.9,
           "last3AvgPoints": 10.1,
-          "projPoints": 6
+          "projPoints": 6.1
         },
         {
           "name": "Blake Corum",
@@ -2200,7 +2200,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 12.3,
           "last3AvgPoints": 9.5,
-          "projPoints": 9
+          "projPoints": 8.9
         },
         {
           "name": "Omarion Hampton",
@@ -2666,7 +2666,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.8,
           "last3AvgPoints": 12.2,
-          "projPoints": 11.1
+          "projPoints": 11
         },
         {
           "name": "Pat Bryant",
@@ -3920,7 +3920,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": -0.1,
           "last3AvgPoints": 14.2,
-          "projPoints": 7.3
+          "projPoints": 7.2
         },
         {
           "name": "Jahan Dotson",
@@ -4014,7 +4014,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.9,
           "last3AvgPoints": 10.9,
-          "projPoints": 6.5
+          "projPoints": 6.6
         },
         {
           "name": "Brock Bowers",
