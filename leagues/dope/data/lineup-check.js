@@ -12,7 +12,7 @@ const LINEUP_CHECK = {
  "season": 2026,
  "week": 17,
  "round": "Finale",
- "checked": "2026-12-30T12:03:56.728Z",
+ "checked": "2026-12-30T14:03:59.372Z",
  "main": "2027-01-03T18:00:00.000Z",
  "last": "2027-01-05T01:15:00.000Z",
  "teams": [
