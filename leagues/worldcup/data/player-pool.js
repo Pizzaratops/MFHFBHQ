@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-30T10:02:54.625Z
+//  Stand: 2026-12-30T11:02:56.614Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -723,7 +723,7 @@ const WC_PLAYER_POOL = [
 ["0622f","Karlo Matkovic","NOR","PF","PF,C,F,Flx","FA"],
 ["06v55","Kasparas Jakucionis","MIL","SG","SG,G,Flx","FA"],
 ["059vm","Kavion Pippen","(N/A)","C","C,Flx","FA"],
-["027oz","Kawhi Leonard","TOR","SF","SF,PF,F,Flx","T"],
+["027oz","Kawhi Leonard","TOR","SF","SF,PF,F,Flx","FA"],
 ["05qzl","Keandre Cook","(N/A)","SG","SG,G,Flx","FA"],
 ["076tc","Keaton Wagler","LAC","SG","SG,G,Flx","T"],
 ["065b8","Keaton Wallace","(N/A)","PG","PG,G,Flx","FA"],

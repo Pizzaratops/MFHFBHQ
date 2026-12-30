@@ -148,5 +148,6 @@ const WC_MOVES = [
 ["2026-12-28T14:03:08.731Z",3,["Charles Bassey"],["Alex Caruso"]],
 ["2026-12-28T14:03:08.731Z",10,["Oso Ighodaro"],["Luguentz Dort"]],
 ["2026-12-29T14:03:13.689Z",3,["Tre Jones"],["Derrick Jones"]],
-["2026-12-30T00:02:59.176Z",3,[],["Charles Bassey"]]
+["2026-12-30T00:02:59.176Z",3,[],["Charles Bassey"]],
+["2026-12-30T11:02:56.614Z",4,[],["Kawhi Leonard"]]
 ];
