@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T21:37:46.087Z",
+  "updated": "2026-12-30T22:00:11.533Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -72,7 +72,7 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2027-01-07","Hamstring",0,"2026-12-29"],
     "Kris Murray": ["MEM","Day-To-Day","GTD","2027-01-03","Back",0,"2026-12-30"],
     "Kristaps Porzingis": ["WSH","Out","OUT","2027-01-15","Illness",0,"2026-12-29"],
-    "Kyle Kuzma": ["MIL","Day-To-Day","GTD","2026-12-31","Abdomen",0,"2026-12-30"],
+    "Kyle Kuzma": ["MIL","Out","OUT","2027-01-01","Abdomen",0,"2026-12-30"],
     "Kyrie Irving": ["DAL","Out","GTD","2027-01-01","Knee",0,"2026-12-28"],
     "Kyshawn George": ["WSH","Out","OUT","2027-01-01","Groin",0,"2026-12-30"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-30","Toe",0,"2026-12-15"],
