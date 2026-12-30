@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T20:25:29.145Z",
+  "updated": "2026-12-30T20:39:57.785Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -32,6 +32,7 @@ const NBA_INJURIES = {
     "Felix Okpara": ["WSH","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-30"],
     "Franz Wagner": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-23"],
     "Gabe Vincent": ["SAC","Day-To-Day","GTD","2026-12-31","Knee",0,"2026-12-30"],
+    "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-30"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
@@ -92,7 +93,7 @@ const NBA_INJURIES = {
     "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
-    "Rui Hachimura": ["DEN","Out","GTD","2026-12-31","Illness",0,"2026-12-29"],
+    "Rui Hachimura": ["DEN","Out","OUT","2027-01-02","Illness",0,"2026-12-30"],
     "Ryan Rollins": ["MIL","Day-To-Day","GTD","2026-12-31","Back",0,"2026-12-30"],
     "Saddiq Bey": ["NO","Out","OUT","2026-12-31","Illness",0,"2026-12-30"],
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
