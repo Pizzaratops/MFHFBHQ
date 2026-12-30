@@ -14,6 +14,7 @@
 //   6. Beste Gap = die Seite, für die der Run gezeichnet ist (Power, Toss und Outside Zone rechts, Iso links)
 //   7. Key-Verteidiger (FD_KEY): In beiden Fällen ist die Route frei, auf die der Text zeigt, und die andere gedeckt
 //   8. Löcher der Coverages: Die richtige Antwort passt laut Modell, die falschen nicht
+//  19. Pass Protection (cases in lernen.js): Jeder Angreifer hat einen Blocker, nur der Freie nicht
 //   9. Spieler antippen (jobs.js): Jeder Spieler hat in jedem Spielzug einen Satz zum Job und zu dem, was er gerade tut
 //  10. Kleine Bilder der Plays und Coverages (mini.js) sind vollständig
 //  11. Blick des QB (FDJOBS.eyes): Texte ohne Lücken, die Blicke folgen lückenlos aufeinander und enden beim Ziel
@@ -111,6 +112,20 @@ plays.forEach(o => defs.forEach(d => [1, 4, 97].forEach(yl => {
     if (process.argv.includes('--blocks')) console.log(o, d, 'Double Teams je Spielzug', (two / N).toFixed(1), Object.keys(reach).map(k => `${k} ${(reach[k].reduce((a, b) => a + b) / reach[k].length).toFixed(1)}`).join(', '));
   }));
 }
+// 19. Pass Protection: Jeder Angreifer trifft auf einen Blocker, nur wer in free steht, bleibt frei. Der Ball ist weg, bevor der Freie da ist
+Object.keys(N).filter(id => N[id].cases).forEach(id => N[id].cases.forEach(c => {
+  const t = `${id}/${c.key}`, g = c.diagram, SP = { T: 2.6, G: 2.6, C: 2.6, QB: 3.2, HB: 6.5, DE: 4, DT: 3.6, LB: 5, S: 6.6 }, off = X.FD_OFF[g.off]; // Tempo wie in app.js
+  glossary(t, c.x + Object.values(g.tell).join(' '));
+  const at = (F, sp, T) => { let q = F.slice(0, 2), left = T - (sp.delay || 0); for (const w of sp.path) { const z = [F[0] + w[0], F[1] + w[1]], L = Math.hypot(z[0] - q[0], z[1] - q[1]), v = sp.speed || SP[F[2]]; if (left <= 0) return q; if (left * v < L) return [q[0] + (z[0] - q[0]) * left * v / L, q[1] + (z[1] - q[1]) * left * v / L]; left -= L / v; q = z; if (w[2]) left -= w[2]; } return q; };
+  const O = (k, T) => at(off[k], g.paths[k], T), D = (k, T) => at(g.defF[k], g.dpaths[k], T), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const rush = Object.keys(g.dpaths).filter(k => g.dpaths[k].path && g.defF[k][1] + g.dpaths[k].path[g.dpaths[k].path.length - 1][1] < 0), end = g.sack ? g.sack.at : g.ball[0][2], late = Math.max(end, 2.1); // Beim Hot-Pass ist der Ball weg, bevor alle Blocks stehen
+  rush.forEach(k => {
+    const met = Object.keys(g.paths).filter(b => g.paths[b].block && far(O(b, late), D(k, late)) < 1.7), qb = far(O('QB', end), D(k, end)), free = g.free.includes(k);
+    if (process.argv.includes('--blocks')) console.log(t, k, 'geblockt von', met.join(', ') || 'niemandem', '· bis zum QB', qb.toFixed(1));
+    if (free === met.length > 0) err(`${t}: ${k} ${free ? 'soll frei sein, trifft aber auf ' + met : 'hat keinen Blocker'}`);
+    if (g.sack ? g.sack.by === k && qb > 1.5 : qb < 1.6) err(`${t}: ${k} ist beim Ende ${qb.toFixed(1)} yd vom QB weg`);
+  });
+}));
 // 7. Key-Verteidiger
 Object.keys(X.FD_KEY).forEach(o => {
   const K = X.FD_KEY[o], F = X.FD_OFF[S.formOf(o)], D = S.defense(K.cover, F, null, false).F;

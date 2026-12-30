@@ -137,7 +137,7 @@
       target: tgt && tgt.side === 'off' ? tgt.id : null, picker: tgt && tgt.side === 'def' ? tgt.id : null, tThrow: pass && pass.t0, tCatch: pass && pass.t1, result: tgt && tgt.side === 'def' ? 'int' : 'comp',
       carrier: hand && hand.to, tHand: hand && hand.t0, tEnd: hand || !pass ? end - 0.6 : pass.t1 + 0.8, label: '' };
     if (hand) info.label = 'ein paar Yards'; if (tgt && tgt.side === 'off') info.label = `+${Math.max(0, Math.round(pos(tgt, pass.t1)[1]))} Yards`;
-    return { players, pos, ballPos, end, snap, moves, info, holes: dg.holes, hasBall: !!(byId.C && byId.QB), names: dg.names, zones: dg.zones,
+    return { players, pos, ballPos, end, snap, moves, info, holes: dg.holes, tell: dg.tell, hasBall: !!(byId.C && byId.QB), names: dg.names, zones: dg.zones,
       sack: sackInfo && { at: sackInfo.at, pos: t => pos(byId.QB, t) }, note: dg.note && { at: dg.note.at + snap, text: dg.note.text, bad: dg.note.bad },
       passes: ev.filter(e => e.type === 'pass').map(e => [e.a, e.b]) };
   }
@@ -527,6 +527,7 @@
   let cur = { id: null, key: '' };
   function barOf(n) {
     if (n.forms) return { title: 'Formation antippen', first: null, list: n.forms.map(f => ({ key: f.key, label: f.label })) };
+    if (n.cases) return { title: 'Wer kommt nach dem Snap?', first: null, list: n.cases.map(c => ({ key: c.key, label: c.label })) };
     const K = n.play && FD_KEY[n.play], keys = K ? K.cases.map((c, i) => ({ key: 'key' + (i + 1), label: c.chip })) : [], who = K && K.who;
     if (n.only) return K ? { keys, who, list: [] } : null;
     if (n.play) return { keys, who, title: 'Gegen welche Coverage?', first: n.diagram ? 'Skizze' : null, list: Object.keys(CNAME).map(d => ({ key: d, label: CNAME[d], ok: fits(n.play, d) })) };
@@ -551,6 +552,7 @@
       const f = n.forms.find(x => x.key === k);
       return renderScene(buildScene({ off: f.off, defF: SIM.defense('c2', FD_OFF[f.off], null, false).F }), rich(f.x));
     }
+    if (n.cases) { const c = n.cases.find(x => x.key === k); return renderScene(buildScene(c.diagram), rich(c.x)); }
     if (/^key\d$/.test(k)) {
       const K = FD_KEY[n.play], c = K.cases[k[3] - 1];
       return renderScene(keyScene(n.play, k[3] - 1), `🔑 <b>${K.who} ${c.chip}:</b> ${rich(c.x)}`);
