@@ -722,6 +722,57 @@ def t_nie_in_der_wand(pw, url):
         eq(g.js("(()=>{const b=__bm,m=b.MAPS[b.cur],P=b.P;return m.solid.includes(m.g[P.y][P.x])||m.ents.some(e=>e.visible&&e.x===P.x&&e.y===P.y)})()"), False, f'{ort} {y}: {g.js("[__bm.P.x,__bm.P.y]")}'); eq(g.errors, [], 'Fehler'); g.close()
 
 
+# ---------- v43: Dev-Modus ----------
+def dev_los(g):
+    """Nach einem Sprung: warten, bis das Spiel ohne Titelbild läuft"""
+    g.page.wait_for_function('!!(window.__bm&&__bm.devMenue)&&!__bm.dev.titel&&__bm.mode==="map"'); g.page.wait_for_timeout(60)
+
+
+def t_dev_stationen(pw, url):
+    """Jede Station im Dev-Menü lädt einen gültigen Stand auf einem freien Feld. Der echte Spielstand bleibt unberührt."""
+    echt = make_save(name='Echt', siegel=3); g = dev(pw, url, echt=echt); L = g.js("__bm.devMenue.STATIONEN.map(([t,L])=>L.map(([n,f])=>[n,!!f]))"); assert sum(map(len, L)) >= 34, L
+    for i, gruppe in enumerate(L):
+        for j, (n, f) in enumerate(gruppe):
+            if not f: continue
+            g.js(f"()=>{{const M=__bm.devMenue;M.springe(M.STATIONEN[{i}][1][{j}][1]())}}"); dev_los(g)
+            r = g.js("(()=>{const b=__bm,m=b.MAPS[b.cur],P=b.P;return[m.solid.includes(m.g[P.y][P.x]),m.ents.some(e=>e.visible&&e.x===P.x&&e.y===P.y),b.P.party.length>0,b.P.party.every(q=>q.sid>=0)]})()"); eq(r, [False, False, True, True], n); eq(g.errors, [], n)
+            if gruppe is L[1]: assert g.js("Object.keys(__bm.dev.LEG).some(k=>{const e=__bm.MAPS[__bm.cur].ents.find(e=>e.id==='leg_'+k);return e&&e.visible&&Math.abs(e.x-__bm.P.x)<=(e.br||0)+1&&Math.abs(e.y-__bm.P.y)<=1})"), n + ' ist nicht da'
+    eq(g.saved(), echt, 'echter Stand'); g.close()
+
+
+def t_dev_quests(pw, url):
+    """Jede Quest an jeder Stufe: Der Stand passt, und wer als Nächstes dran ist, steht direkt daneben."""
+    g = dev(pw, url); Q = g.js("__bm.QUESTS.map(q=>[q.id,q.ende])")
+    for q, ende in Q:
+        for n in sorted({0, 1, ende - 1, ende}):
+            g.js("([q,n])=>{const M=__bm.devMenue;M.springe(M.questStand(__bm.QUESTS.find(x=>x.id===q),n))}", [q, n]); dev_los(g); eq(g.js('q=>__bm.qs(q)', q), n, f'{q} {n}')
+            r = g.js("""([q,n])=>{const b=__bm,P=b.P,z=b.QUESTS.find(x=>x.id===q).ziel(n)[0],m=b.MAPS[b.cur];if(m.solid.includes(m.g[P.y][P.x]))return 'Wand';if(!z||n>=b.QUESTS.find(x=>x.id===q).ende)return '';if(z[0]!==b.cur)return 'falscher Ort '+b.cur+' statt '+z;const e=m.ents.find(e=>e.id===z[1]);return !e||!e.visible?z[1]+' fehlt':Math.abs(e.x-P.x)+Math.abs(e.y-P.y)===1?'':z[1]+' steht woanders'}""", [q, n]); eq(r, '', f'{q} Stufe {n}'); eq(g.errors, [], q)
+    g.close()
+
+
+def t_dev_menue(pw, url):
+    """Alle Reiter, ein Testkampf mit geliehenem Team und Sofortsieg, der Automat, Team ändern, Schalter, Merkplätze, Bericht und echter Stand."""
+    echt = make_save(name='Echt', siegel=3, party=[mon(8, 12)]); g = dev(pw, url, echt=echt); p = g.page
+    for r in ('Kampf', 'Team', 'Quests', 'Ansehen', 'Schalter', 'Melden', 'Springen'): p.click(f'#dev nav >> text={r}'); assert len(p.inner_text('#dev main')) > 40, r
+    p.click('#dev nav >> text=Kampf'); p.click('text=Hilde Korn · Lv'); assert 'Erst eine Station' in p.inner_text('#dev output'); p.click('#dev nav >> text=Springen'); p.click('text=Portus: Marlo (Regel 3)'); dev_los(g); vor = g.js('JSON.stringify(__bm.P.party.map(m=>[m.sid,m.lvl]))')
+    g.js('()=>{__bm.K30.tempo=.02}')
+    for sieg in (True, False):
+        p.click('#devKnopf'); p.click('#dev nav >> text=Kampf'); p.click('text=Bruno Kessler · Lv')
+        for _ in range(400):
+            if g.js("!!__bm.K30.menue&&__bm.mode==='battle'"): break
+            p.keyboard.press('Enter'); p.wait_for_timeout(25)
+        p.click('#devKnopf'); p.click('text=Sofort ' + ('gewinnen' if sieg else 'verlieren'))
+        for _ in range(500):
+            if g.js("__bm.mode==='map'&&!__bm.dev.busy()"): break
+            p.keyboard.press('Enter'); p.wait_for_timeout(25)
+        assert ('gewonnen' if sieg else 'verloren') in p.inner_text('#toast'), p.inner_text('#toast'); eq(g.js('JSON.stringify(__bm.P.party.map(m=>[m.sid,m.lvl]))'), vor, 'eigenes Team zurück')
+    p.click('#devKnopf'); p.click('#dev nav >> text=Team'); p.fill('#dev input[list]', 'kaihai'); p.click('#dev button:text-is("Holen")'); assert 'Kaihai' in p.inner_text('#dev output'); p.click('text=Alle +5 Level'); p.click('text=Alle 151 in die Box'); assert g.js('__bm.dex') >= 151
+    p.click('#dev nav >> text=Schalter'); p.click('text=Durch Wände'); p.click('#dev >> text=Merken >> nth=0'); p.click('[aria-label=Schließen]'); g.js('()=>{__bm.P.x=5;__bm.P.y=5}'); x = g.js('__bm.P.x'); p.keyboard.down('ArrowLeft'); p.wait_for_timeout(400); p.keyboard.up('ArrowLeft'); assert g.js('__bm.P.x') < x, 'geht durch Wände'
+    p.click('#devKnopf'); p.click('#dev nav >> text=Melden'); p.fill('#dev textarea', 'Testnotiz'); p.click('text=Bericht kopieren'); p.wait_for_function("/Kopiert/.test(document.querySelector('#dev output').textContent)"); s = p.evaluate('navigator.clipboard.readText()'); assert 'Notiz: Testnotiz' in s and 'Ort: portus' in s and 'Stand: BM2.' in s and 'Fehler: keine' in s, s[:600]
+    p.click('#dev nav >> text=Schalter'); p.click('text=Echten Stand testen'); dev_los(g); eq(g.js('[__bm.P.name,__bm.P.party[0].sid]'), ['Echt', 8], 'echter Stand kopiert'); g.js('()=>{__bm.F.kap=77;__bm.dev.save()}'); eq(g.saved(), echt, 'echter Stand unberührt'); eq(g.errors, [], 'Fehler'); g.close()
+    g = offen(pw, url); eq(g.js("[__bm.dev===undefined,!!document.getElementById('devKnopf')]"), [True, False], 'im normalen Spiel nicht da'); g.close()
+
+
 def main():
     want = sys.argv[1:]
     tests = [(n[2:], f) for n, f in globals().items() if n.startswith('t_') and callable(f)]

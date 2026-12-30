@@ -119,3 +119,10 @@ def spot_next_to(pw, url, mp, eid):
     g.close()
     assert r, f'kein freies Feld neben {eid}'
     return r
+
+
+def dev(pw, url, stand=None, echt=None, **kw):
+    """Spiel im Dev-Modus öffnen. stand landet im Dev-Spielstand, echt im normalen"""
+    g = Game(pw, url, None, **kw)
+    g.page.evaluate('([a,b])=>{if(a)localStorage.setItem("mfhfb:ballmon2:dev",JSON.stringify(a));if(b)localStorage.setItem("mfhfb:ballmon2:save2",JSON.stringify(b))}', [stand, echt])
+    g.page.goto(url + '?dev'); g.page.wait_for_function('!!(window.__bm&&__bm.devMenue)'); return g

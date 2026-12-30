@@ -11,6 +11,11 @@ def fertig(name, art, n=16):
     for y in range(a.height):
         for x in range(a.width):
             if p[x, y][3] == 254: q[x, y] = q[x, y][:3] + (254,)
+    # Beim Zusammenlegen der Farben rutscht das Schwarz der Kontur manchmal um eine Stufe. Danach ist es überall wieder dasselbe
+    S = {q[x, y][:3] for y in range(a.height) for x in range(a.width) if p[x, y][3] and p[x, y][:3] == SCHWARZ}
+    for y in range(a.height):
+        for x in range(a.width):
+            if q[x, y][3] and q[x, y][:3] in S: q[x, y] = SCHWARZ + (q[x, y][3],)
     return z
 if __name__ == '__main__':
     laden(); N = sys.argv[2:]; nur = '-v' in N; N = [n for n in N if n != '-v']; z = 5; sp = 6 if nur else 1; t = time.time()
