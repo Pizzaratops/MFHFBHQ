@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T14:39:07.904Z",
+  "updated": "2026-12-30T15:00:02.701Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -69,7 +69,7 @@ const NBA_INJURIES = {
     "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-30","Calf",0,"2026-12-29"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-30","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","OUT","2026-12-31","Foot",0,"2026-12-29"],
-    "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-29","Lower Leg",0,"2026-12-22"],
+    "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-31","Lower Leg",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Miles McBride": ["NY","Out","OUT","2027-01-06","Groin",0,"2026-12-29"],
     "Mohamed Diawara": ["NY","Out","OUT","2027-01-02","Calf",0,"2026-12-26"],
