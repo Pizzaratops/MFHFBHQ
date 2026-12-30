@@ -154,5 +154,6 @@ const WC_MOVES = [
 ["2026-12-30T14:02:59.849Z",6,["Will Riley"],[]],
 ["2026-12-30T14:02:59.849Z",9,["Dennis Schroder"],["Jonathan Kuminga"]],
 ["2026-12-30T14:02:59.849Z",11,["Jaxson Hayes"],["Draymond Green"]],
-["2026-12-30T14:02:59.849Z",12,["Landry Shamet"],["Tyrese Haliburton"]]
+["2026-12-30T14:02:59.849Z",12,["Landry Shamet"],["Tyrese Haliburton"]],
+["2026-12-30T23:02:53.588Z",1,[],["Sam Merrill"]]
 ];

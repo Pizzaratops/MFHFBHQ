@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-30T22:04:24.830Z
+//  Stand: 2026-12-30T23:02:53.589Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -1088,7 +1088,7 @@ const WC_PLAYER_POOL = [
 ["07245","Saint Thomas","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["06va2","Saliou Niang","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["05uug","Sam Hauser","BOS","PF","SF,PF,F,Flx","FA"],
-["05qtb","Sam Merrill","CLE","SG","SG,G,SF,F,Flx","T"],
+["05qtb","Sam Merrill","CLE","SG","SG,G,SF,F,Flx","FA"],
 ["06mop","Samson Froling","(N/A)","C","C,Flx","FA"],
 ["05ujs","Sandro Mamukelashvili","LAL","PF","PF,C,F,Flx","FA"],
 ["05uj4","Santi Aldama","DAL","PF","PF,C,F,Flx","FA"],
