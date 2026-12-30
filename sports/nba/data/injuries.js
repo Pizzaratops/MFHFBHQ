@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T07:01:28.753Z",
+  "updated": "2026-12-30T14:39:07.904Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -102,7 +102,7 @@ const NBA_INJURIES = {
     "Trevon Brazile": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
     "Tristan Vukcevic": ["WSH","Out","OUT","2027-01-05","Hip",0,"2026-12-27"],
     "Ty Jerome": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-10"],
-    "Tyler Nickel": ["NY","Day-To-Day","GTD","2026-12-29","Hamstring",0,"2026-12-28"],
+    "Tyler Nickel": ["NY","Day-To-Day","GTD","2027-01-01","Hamstring",0,"2026-12-28"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Will Richard": ["GS","Day-To-Day","GTD","2026-12-30","Back",0,"2026-12-30"],
