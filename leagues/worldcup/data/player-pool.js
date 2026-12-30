@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-29T23:02:59.733Z
+//  Stand: 2026-12-30T00:02:59.176Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -194,7 +194,7 @@ const WC_PLAYER_POOL = [
 ["07a24","Chance McMillian","(N/A)","PG","PG,G,Flx","FA"],
 ["07asl","Chance Moore","(N/A)","SG","SG,G,Flx","FA"],
 ["0722s","Chaney Johnson","BKN","SF","SF,PF,F,Flx","FA"],
-["05ujr","Charles Bassey","GSW","C","C,Flx","T"],
+["05ujr","Charles Bassey","GSW","C","C,Flx","FA"],
 ["06he2","Charles Bediako","(N/A)","C","C,Flx","FA"],
 ["05qyo","Charles Matthews","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["06mnt","Charles Pride","(N/A)","G","PG,SG,G,Flx","FA"],
