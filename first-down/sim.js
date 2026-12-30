@@ -1245,6 +1245,7 @@
         const zt = { x: zx, d: 3.4, w: 22 };
         view = { x: cam.x + (zt.x - cam.x) * z, d: cam.d + (zt.d - cam.d) * z, w: cam.w + (zt.w - cam.w) * z };
       } else view = Object.assign({}, cam);
+      if (ctx.view) view = ctx.view; // fester Ausschnitt { x, d, w }
       g.imageSmoothingEnabled = false;
       field(ctx);
       const ra = routeAlpha(sim, t), big = ppy() >= 7.5;
@@ -1425,6 +1426,27 @@
     return Object.assign({}, s, { frames: [s.frames[0]], routes: null, play: null });
   }
 
+  // Skizze (off, defF, paths, dpaths, ball, sack wie im Lernbereich) → Frames für die Renderer. t = 0 ist der Snap
+  function sketchSim(dg) {
+    const dt = 1 / 30, F = Object.assign({}, FD_OFF[dg.off], dg.defF), specs = Object.assign({}, dg.paths, dg.dpaths), pass = (dg.ball || []).find(b => b[0] === 'pass'), end = dg.sack ? dg.sack.at : pass[2] + pass[3];
+    const at = (id, t) => {
+      const s = specs[id], p0 = F[id].slice(0, 2); if (!s) return p0;
+      if (s.follow) { const q = at(s.follow, Math.max(0, t - (s.lag || 0))); return lerp(p0, [q[0] + s.off[0], q[1] + s.off[1]], clamp(t / 0.6, 0, 1)); }
+      const v = s.speed || (F[id][2] === 'LB' ? 5 : SPEED[F[id][2]]); let q = p0, left = t - (s.delay || 0); // Tempo wie in app.js
+      for (const w of s.path) { const z = [p0[0] + w[0], p0[1] + w[1]], L = dist(q, z); if (left <= 0) return q; if (left * v < L) return lerp(q, z, left * v / L); left -= L / v + (w[2] || 0); q = z; }
+      return q;
+    };
+    const actors = Object.keys(F).map(id => ({ id, side: FD_OFF[dg.off][id] ? 'off' : 'def', lab: F[id][2], start: F[id].slice(0, 2) })), frames = [];
+    for (let t = 0; t <= end + 0.9; t += dt) {
+      const P = {}; actors.forEach(a => { P[a.id] = at(a.id, dg.sack ? Math.min(t, end) : t); });
+      let ball = { p: P.QB, held: t < 0.22 ? 'C' : 'QB' };
+      if (pass && t >= end) ball = { p: P[pass[1]], held: pass[1] };
+      else if (pass && t >= pass[2]) { const f = (t - pass[2]) / pass[3]; ball = { p: lerp(at('QB', pass[2]), at(pass[1], end), f), air: Math.sin(f * Math.PI) * 1.2 }; }
+      frames.push({ t, P, ball });
+    }
+    return { actors, frames, dt, end, routes: null, tRoutes: 0, play: null };
+  }
+
   // defense, diagOf, routeName, freeY: auch für die Skizzen im Lernbereich (app.js)
-  window.FDSIM = { OPLAYS, DCALLS, buildSim, staticSim, readOptions, defense, diagOf, routeName, freeY, PixelView, TopView, EgoView, extendModel, formOf, FORM_TXT, baseOf, PB };
+  window.FDSIM = { OPLAYS, DCALLS, buildSim, staticSim, sketchSim, readOptions, defense, diagOf, routeName, freeY, PixelView, TopView, EgoView, extendModel, formOf, FORM_TXT, baseOf, PB };
 })();

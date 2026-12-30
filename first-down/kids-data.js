@@ -57,6 +57,7 @@ const KIDS_LEARN = [
   { t: 'Wer ist wer? 🧢', x: 'Der Quarterback (QB) ist der Chef: Er bekommt den Ball und wirft oder gibt ihn ab. Der Running Back (HB) ist der Läufer. Die Wide Receiver (WR) sind die Fänger. Vorne stehen fünf starke Blocker, die den Weg frei machen.', names: { QB: ['QB (Chef)', 'r'], HB: ['HB (Läufer)', 'l'], X: ['WR (Fänger)'], Z: ['WR (Fänger)'], C: ['5 Blocker'] } },
   { t: 'Run (Laufen) 🏃', x: 'Beim Run gibt der QB den Ball dem Running Back (dem Läufer). Der rennt durch eine Lücke. Am besten dorthin, wo kein freier Verteidiger steht! Die freien bekommen einen roten Kreis. Wer schon von einem Blocker festgehalten wird, zählt nicht.', demo: { o: 'iz', d: 'c2', lane: 'best', dec: { type: 'run', yards: 6 } } },
   { t: 'Pass (Werfen) 🎯', x: 'Beim Pass laufen die Receiver (Fänger) ihre Routen (ihre festen Laufwege). Der QB sucht den, der am meisten Platz hat, und wirft ihm den Ball zu. Fängt er ihn, geht es weiter nach vorne!', demo: { o: 'quick', d: 'c2', target: 'best', dec: { type: 'comp', yac: 4 } } },
+  { t: 'Beschützt den QB! 🧱', x: 'Beim Werfen braucht der QB Zeit. Deshalb stellen sich die fünf Blocker vor ihn wie eine Mauer. Stürmt noch ein Verteidiger los, hilft der Running Back (der Läufer) und stellt sich ihm in den Weg. Das heißt Pass Protection (den QB beschützen).', prot: 'rechts' },
   { t: 'Die Verteidigung 🛡️', x: 'Die anderen wollen das verhindern. Sie halten den Läufer fest (das heißt Tackle) oder fangen den Ball selbst. Das ist eine Interception, dann haben sie den Ball!', demo: { o: 'mid', d: 'man', target: 'best', dec: { type: 'int' } } },
   { t: 'Blitz (alle stürmen los)! 🐝', x: 'Manchmal rennen ganz viele Verteidiger auf den QB zu. Das heißt Blitz. Dann muss der Ball schnell weg, sonst wird der QB umgeworfen (ein Sack).', demo: { o: 'deep', d: 'blitz', dec: { type: 'sack' } } },
   { t: 'Play-Action (so tun als ob) 🎭', x: 'Bei Play-Action tut der QB so, als würde er den Ball dem Läufer geben. Die Verteidiger rennen zum Läufer, und hinten wird es frei. Dann wirft er!', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 8 } } },
@@ -81,6 +82,22 @@ const KIDS_LEVELS = [
     drills: [{ o: 'pa', d: 'box' }, { o: 'pa', d: 'box' }, { o: 'deep', d: 'box' }] },
 ];
 
+// „Beschütze den QB!“: Das Kind ist der Running Back. k = Fall aus protCase (tree.js), a = richtige Wahl, no = Antwort auf die anderen
+const KIDS_GUARD = {
+  intro: ['Der QB will werfen, aber die Blitz-Bienen 🐝 wollen ihn umwerfen! Vier Bienen kommen immer. Um die kümmern sich deine fünf starken Blocker.', 'Du bist der Running Back (HB), der Helfer. Manchmal stürmt noch eine Biene los. Dann stellst du dich ihr in den Weg! Kommt keine, läufst du raus und fängst den Ball.'],
+  answers: { LB2: '1️⃣ Biene 1 aufhalten', SS: '2️⃣ Biene 2 aufhalten', raus: '🏃 Keine, ich laufe raus' },
+  rounds: [
+    { k: 'rechts', a: 'LB2', hint: true, tip: 'Eine Biene hat einen roten Kreis. Die ist frei!',
+      yes: 'Super! Du hast Biene 1 aufgehalten, und der QB konnte in Ruhe werfen.', no: { SS: 'Biene 2 ist gar nicht zum QB gelaufen, sie passt auf einen Fänger auf. Biene 1 war frei!', raus: 'Biene 1 war frei und hat den QB umgeworfen. Da musst du helfen!' } },
+    { k: 'vier', a: 'raus', tip: 'Schau genau: Biene 1 und Biene 2 laufen zurück. Kein roter Kreis!',
+      yes: 'Genau! Keine Biene war frei. Also läufst du raus, und der QB wirft dir den Ball zu.', no: { LB2: 'Dem QB ist nichts passiert. Aber Biene 1 ist gar nicht gekommen! Du hättest rauslaufen und den Ball fangen können.', SS: 'Dem QB ist nichts passiert. Aber Biene 2 ist gar nicht gekommen! Du hättest rauslaufen und den Ball fangen können.' } },
+    { k: 'hot', a: 'LB2', tip: 'Zwei Bienen sind frei! Welche hat den kürzeren Weg zum QB?',
+      yes: 'Stark! Zwei kamen, und du hast die mit dem kurzen Weg genommen. Biene 2 braucht länger. Bis dahin ist der Ball schon weg!', no: { SS: 'Fast! Biene 1 hatte den kürzeren Weg zum QB. Nimm immer die, die näher an der Mitte ist!', raus: 'Oh, zwei Bienen waren frei! Biene 1 hat den kürzesten Weg, die musst du aufhalten.' } },
+    { k: 'links', a: 'raus', tip: 'Links stürmt eine Biene los. Aber vor ihr steht schon der Blocker in der Mitte!',
+      yes: 'Adlerauge! Links kam eine Biene, aber die hat der Blocker in der Mitte aufgehalten. Du konntest rauslaufen.', no: { LB2: 'Dem QB ist nichts passiert. Die Biene links hat dein Blocker aufgehalten, und Biene 1 kam gar nicht. Du hättest rauslaufen können!', SS: 'Dem QB ist nichts passiert. Die Biene links hat dein Blocker aufgehalten, und Biene 2 kam gar nicht. Du hättest rauslaufen können!' } },
+  ],
+};
+
 const KIDS_QUIZ = [
   { q: 'Wie viele Punkte bringt ein Touchdown?', o: ['3 Punkte', '6 Punkte', '10 Punkte'], a: 1, why: 'Ein Touchdown bringt 6 Punkte. Mit dem Kick danach meistens 7!' },
   { q: 'Wie viele Versuche hast du für 10 Yards?', o: ['2 Versuche', '4 Versuche', '10 Versuche'], a: 1, why: 'Du hast 4 Versuche. Schaffst du die 10 Yards, gibt es 4 neue!' },
@@ -91,5 +108,6 @@ const KIDS_QUIZ = [
   { q: 'Alle Verteidiger stürmen los (Blitz). Was hilft?', o: ['Ganz weit werfen und lange warten', 'Ganz schnell und kurz werfen', 'Den Ball verstecken'], a: 1, why: 'Bei einem Blitz muss der Ball schnell weg. Kurz werfen!' },
   { q: 'Wo musst du den Ball hinbringen?', o: ['In die Endzone', 'Zum Trainer', 'In die Mitte'], a: 0, why: 'Die Endzone ist die bunte Zone am Ende. Dort gibt es den Touchdown.' },
   { q: 'Wozu sind die starken Blocker vorne da?', o: ['Sie fangen den Ball', 'Sie machen den Weg frei', 'Sie zählen die Punkte'], a: 1, why: 'Die Blocker schieben die Verteidiger weg, damit Läufer und QB Platz haben.' },
+  { q: 'Zwei Verteidiger stürmen zum QB, du kannst nur einen aufhalten. Welchen?', o: ['Den mit dem lustigsten Helm', 'Den mit dem längsten Weg', 'Den mit dem kürzesten Weg zum QB'], a: 2, why: 'Der mit dem kürzesten Weg ist zuerst da. Bis der andere kommt, ist der Ball schon weg!' },
   { q: 'Was ist Play-Action?', o: ['So tun, als ob man läuft, und dann werfen', 'Den Ball fallen lassen', 'Weglaufen'], a: 0, why: 'Die Verteidiger rennen zum Läufer, und hinten wird es frei!' },
 ];
