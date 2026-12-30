@@ -2504,9 +2504,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401925736",
-      line: "Toledo Rockets @ Michigan Wolverines (12/30 - 12:00 PM EST)",
+      line: "Toledo Rockets @ Michigan Wolverines (18:06 - 1st)",
       completed: false,
-      statusText: "12/30 - 12:00 PM EST",
+      statusText: "18:06 - 1st",
       away: {
         abbr: "TOL", name: "Toledo Rockets", score: null,
         players: [
