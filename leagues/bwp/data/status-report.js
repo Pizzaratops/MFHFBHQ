@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-30T06:03:34.773Z",
+  "generatedAt": "2026-12-30T08:03:38.987Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -735,7 +735,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.3
+          "projPoints": 17.2
         },
         {
           "name": "Brock Bowers",
@@ -962,13 +962,13 @@ const STATUS_REPORT_DATA = {
       "po": {
         "week": 17,
         "state": "drin",
-        "round": "Halbfinale",
-        "left": 2,
-        "opp": "American Wildfire Grizz",
-        "oppRecord": "26-2-0",
+        "round": "Finale",
+        "left": 1,
+        "opp": "Team 1",
+        "oppRecord": "28-0-0",
         "oppStarters": [],
         "rid": 2,
-        "orid": 3,
+        "orid": 1,
         "idle": true
       }
     },
@@ -1013,7 +1013,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.3
+          "projPoints": 17.2
         },
         {
           "name": "Bucky Irving",
@@ -1145,7 +1145,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.4,
           "last3AvgPoints": 8.8,
-          "projPoints": 6.6
+          "projPoints": 6.4
         },
         {
           "name": "Derrick Henry",
@@ -1240,80 +1240,80 @@ const STATUS_REPORT_DATA = {
       "po": {
         "week": 17,
         "state": "drin",
-        "round": "Halbfinale",
-        "left": 2,
-        "opp": "Husum Husos",
-        "oppRecord": "25-3-0",
+        "round": "Finale",
+        "left": 1,
+        "opp": "Tempelhof Thunder Turtles",
+        "oppRecord": "15-13-0",
         "oppStarters": [
           [
-            "Brock Purdy",
+            "C.J. Stroud",
             "QB",
+            "HOU",
+            null
+          ],
+          [
+            "James Cook III",
+            "RB",
+            "BUF",
+            null
+          ],
+          [
+            "Rhamondre Stevenson",
+            "RB",
+            "NE",
+            null
+          ],
+          [
+            "DeVonta Smith",
+            "WR",
+            "PHI",
+            null
+          ],
+          [
+            "Khalil Shakir",
+            "WR",
+            "BUF",
+            null
+          ],
+          [
+            "George Pickens",
+            "WR",
+            "DAL",
+            null
+          ],
+          [
+            "George Kittle",
+            "TE",
             "SF",
             null
           ],
           [
-            "Ashton Jeanty",
+            "Jonah Coleman",
             "RB",
-            "LV",
+            "DEN",
             null
           ],
           [
-            "Jaylen Warren",
-            "RB",
-            "PIT",
-            null
-          ],
-          [
-            "Parker Washington",
-            "WR",
-            "JAX",
-            null
-          ],
-          [
-            "Garrett Wilson",
-            "WR",
-            "NYJ",
-            "Q"
-          ],
-          [
-            "Stefon Diggs",
-            "WR",
-            "WAS",
-            "Q"
-          ],
-          [
-            "Juwan Johnson",
+            "Travis Kelce",
             "TE",
-            "NO",
+            "KC",
             null
           ],
           [
-            "Tyler Allgeier",
-            "RB",
-            "ARI",
-            null
-          ],
-          [
-            "Chuba Hubbard",
-            "RB",
-            "CAR",
-            null
-          ],
-          [
-            "Trey Smack",
+            "Jason Sanders",
             "K",
-            "GB",
+            "NYJ",
             null
           ],
           [
-            "Tampa Bay Buccaneers",
+            "Pittsburgh Steelers",
             "DEF",
-            "TB",
+            "PIT",
             null
           ]
         ],
         "rid": 1,
-        "orid": 9
+        "orid": 8
       }
     },
     {
@@ -1500,7 +1500,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 8.7,
-          "projPoints": 7.8
+          "projPoints": 7.9
         },
         {
           "name": "Aaron Jones Sr.",
@@ -1533,7 +1533,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 21.7
+          "projPoints": 21.3
         },
         {
           "name": "Jordan Mason",
@@ -1566,7 +1566,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.5,
           "last3AvgPoints": 5.8,
-          "projPoints": 9.1
+          "projPoints": 9
         },
         {
           "name": "Michael Mayer",
@@ -1682,7 +1682,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 1.4,
-          "projPoints": 2.5
+          "projPoints": 2.4
         },
         {
           "name": "Gavin Bartholomew",
@@ -1737,7 +1737,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.4,
           "last3AvgPoints": 6.8,
-          "projPoints": 4.9
+          "projPoints": 4.8
         },
         {
           "name": "Sam Roush",
@@ -1814,7 +1814,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 8.3,
-          "projPoints": 11.4
+          "projPoints": 11.1
         },
         {
           "name": "Courtland Sutton",
@@ -1891,7 +1891,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 21.7
+          "projPoints": 21.3
         },
         {
           "name": "Rashid Shaheed",
@@ -1913,7 +1913,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.9,
           "last3AvgPoints": 3.4,
-          "projPoints": 12.4
+          "projPoints": 12.3
         },
         {
           "name": "Kayshon Boutte",
@@ -2062,7 +2062,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 21.3,
           "last3AvgPoints": 18,
-          "projPoints": 10.9
+          "projPoints": 10.8
         },
         {
           "name": "Ted Hurst III",
@@ -2244,7 +2244,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 5.5,
-          "projPoints": 4.8
+          "projPoints": 4.7
         },
         {
           "name": "Darren Waller",
@@ -2310,7 +2310,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.9,
           "last3AvgPoints": 3.4,
-          "projPoints": 12.4
+          "projPoints": 12.3
         }
       ],
       "flaggedCount": 1,
@@ -2415,7 +2415,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.9,
           "last3AvgPoints": 8,
-          "projPoints": 8.2
+          "projPoints": 8
         },
         {
           "name": "Mike Evans",
@@ -2426,7 +2426,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 9.2,
-          "projPoints": 14.3
+          "projPoints": 13.9
         },
         {
           "name": "DJ Moore",
@@ -2492,7 +2492,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.2,
           "last3AvgPoints": 4,
-          "projPoints": 4.5
+          "projPoints": 4.4
         },
         {
           "name": "Chase Brown",
@@ -2678,7 +2678,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 27.1,
           "last3AvgPoints": 22.1,
-          "projPoints": 13.4
+          "projPoints": 13.5
         },
         {
           "name": "Quinshon Judkins",
@@ -2733,7 +2733,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 7.8,
-          "projPoints": 1.7
+          "projPoints": 1.6
         },
         {
           "name": "Eli Raridon",
@@ -2799,7 +2799,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.4,
           "last3AvgPoints": 13.7,
-          "projPoints": 13.4
+          "projPoints": 13.1
         },
         {
           "name": "Rhamondre Stevenson",
@@ -2810,7 +2810,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.4,
           "last3AvgPoints": 10.8,
-          "projPoints": 14.8
+          "projPoints": 14.7
         },
         {
           "name": "Trey McBride",
@@ -3844,7 +3844,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.9,
           "last3AvgPoints": 6.9,
-          "projPoints": 6.9
+          "projPoints": 6.7
         },
         {
           "name": "Deebo Samuel Sr.",
@@ -3855,7 +3855,7 @@ const STATUS_REPORT_DATA = {
           "flag": true,
           "lastGamePoints": null,
           "last3AvgPoints": 11.9,
-          "projPoints": 9.3
+          "projPoints": 9.1
         },
         {
           "name": "Ty Johnson",
@@ -4169,7 +4169,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.7,
           "last3AvgPoints": 5.2,
-          "projPoints": 7
+          "projPoints": 7.2
         },
         {
           "name": "De'Von Achane",
@@ -4198,68 +4198,68 @@ const STATUS_REPORT_DATA = {
       "po": {
         "week": 17,
         "state": "drin",
-        "round": "Halbfinale",
-        "left": 2,
-        "opp": "FoodballNFLRunningBisons",
-        "oppRecord": "4-0-0",
+        "round": "Finale",
+        "left": 1,
+        "opp": "Team 12",
+        "oppRecord": "2-2-0",
         "oppStarters": [
           [
-            "Joe Burrow",
+            "Brock Purdy",
             "QB",
-            "CIN",
+            "SF",
             null
           ],
           [
-            "Jonathan Taylor",
+            "Omarion Hampton",
             "RB",
-            "IND",
+            "LAC",
             null
           ],
           [
-            "Jaylen Warren",
+            "Chuba Hubbard",
             "RB",
-            "PIT",
+            "CAR",
             null
           ],
           [
-            "Jaylen Waddle",
+            "Jaxon Smith-Njigba",
+            "WR",
+            "SEA",
+            null
+          ],
+          [
+            "Malik Nabers",
+            "WR",
+            "NYG",
+            null
+          ],
+          [
+            "T.J. Hockenson",
+            "TE",
+            "MIN",
+            null
+          ],
+          [
+            "Pat Bryant",
             "WR",
             "DEN",
             null
           ],
           [
-            "DJ Moore",
-            "WR",
-            "BUF",
-            "Q"
-          ],
-          [
-            "Sam LaPorta",
-            "TE",
-            "DET",
-            null
-          ],
-          [
-            "Christian McCaffrey",
-            "RB",
-            "SF",
-            null
-          ],
-          [
-            "Evan McPherson",
+            "Joey Slye",
             "K",
-            "CIN",
+            "TEN",
             null
           ],
           [
-            "Washington Commanders",
+            "Houston Texans",
             "DEF",
-            "WAS",
+            "HOU",
             null
           ]
         ],
         "rid": 9,
-        "orid": 10
+        "orid": 12
       }
     },
     {
@@ -4384,7 +4384,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.3
+          "projPoints": 17.2
         },
         {
           "name": "Blake Corum",
@@ -4516,7 +4516,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 8.7,
-          "projPoints": 7.8
+          "projPoints": 7.9
         },
         {
           "name": "Christian McCaffrey",
@@ -4527,7 +4527,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.7,
           "last3AvgPoints": 17.2,
-          "projPoints": 20.5
+          "projPoints": 20.6
         },
         {
           "name": "Isaiah Likely",
@@ -4549,7 +4549,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.2,
           "last3AvgPoints": 4,
-          "projPoints": 4.5
+          "projPoints": 4.4
         },
         {
           "name": "Chris Olave",
@@ -4600,104 +4600,104 @@ const STATUS_REPORT_DATA = {
       "po": {
         "week": 17,
         "state": "drin",
-        "round": "Halbfinale",
-        "left": 2,
-        "opp": "m0un",
-        "oppRecord": "21-7-0",
+        "round": "Finale",
+        "left": 1,
+        "opp": "2-3y Dagestan & forget",
+        "oppRecord": "17-11-0",
         "oppStarters": [
           [
-            "Joe Burrow",
+            "Justin Herbert",
             "QB",
-            "CIN",
-            null
-          ],
-          [
-            "Bo Nix",
-            "QB",
-            "DEN",
-            null
-          ],
-          [
-            "Omarion Hampton",
-            "RB",
             "LAC",
             null
           ],
           [
-            "Javonte Williams",
+            "Baker Mayfield",
+            "QB",
+            "TB",
+            null
+          ],
+          [
+            "Jahmyr Gibbs",
             "RB",
-            "DAL",
-            null
-          ],
-          [
-            "Chuba Hubbard",
-            "RB",
-            "CAR",
-            null
-          ],
-          [
-            "Jaxon Smith-Njigba",
-            "WR",
-            "SEA",
-            null
-          ],
-          [
-            "Mike Evans",
-            "WR",
-            "SF",
-            "O"
-          ],
-          [
-            "Brian Thomas Jr.",
-            "WR",
-            "JAX",
+            "DET",
             "Q"
           ],
           [
-            "George Kittle",
-            "TE",
-            "SF",
+            "Jeremiyah Love",
+            "RB",
+            "ARI",
             null
           ],
           [
-            "Jake Ferguson",
-            "TE",
-            "DAL",
-            "IR"
+            "Bucky Irving",
+            "RB",
+            "TB",
+            "O"
           ],
           [
-            "Woody Marks",
-            "RB",
+            "Nico Collins",
+            "WR",
             "HOU",
-            "Q"
+            null
           ],
           [
-            "Stefon Diggs",
+            "Garrett Wilson",
             "WR",
-            "WAS",
+            "NYJ",
             "Q"
           ],
           [
-            "Chris Rodriguez Jr.",
+            "Jordyn Tyson",
+            "WR",
+            "NO",
+            null
+          ],
+          [
+            "Juwan Johnson",
+            "TE",
+            "NO",
+            null
+          ],
+          [
+            "Cade Otton",
+            "TE",
+            "TB",
+            null
+          ],
+          [
+            "Rico Dowdle",
             "RB",
+            "PIT",
+            null
+          ],
+          [
+            "Jakobi Meyers",
+            "WR",
             "JAX",
             null
           ],
           [
-            "Deebo Samuel Sr.",
+            "Jordan Addison",
             "WR",
-            "SF",
+            "MIN",
+            null
+          ],
+          [
+            "Zach Charbonnet",
+            "RB",
+            "SEA",
             "O"
           ],
           [
-            "Colby Parkinson",
-            "TE",
-            "LAR",
-            "Q"
+            "Dylan Sampson",
+            "RB",
+            "CLE",
+            null
           ]
         ],
         "rid": 3,
-        "orid": 11
+        "orid": 6
       }
     }
   ]
