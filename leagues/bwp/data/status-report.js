@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-30T10:03:37.355Z",
+  "generatedAt": "2026-12-30T12:03:49.741Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1167,7 +1167,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 13.7,
-          "projPoints": 15.1
+          "projPoints": 15.2
         },
         {
           "name": "Tyler Bass",
@@ -1478,7 +1478,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.8,
           "last3AvgPoints": 7.8,
-          "projPoints": 15
+          "projPoints": 14.9
         },
         {
           "name": "Demond Claiborne",
@@ -2876,7 +2876,7 @@ const STATUS_REPORT_DATA = {
           "name": "Cam Skattebo",
           "pos": "RB",
           "nfl": "NYG",
-          "isStarter": true,
+          "isStarter": false,
           "status": null,
           "flag": false,
           "lastGamePoints": 4.3,
@@ -3041,7 +3041,7 @@ const STATUS_REPORT_DATA = {
           "name": "Audric Estime",
           "pos": "RB",
           "nfl": "NO",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
