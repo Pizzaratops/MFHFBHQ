@@ -10,16 +10,16 @@
 
 const LINEUP_CHECK = {
  "season": 2026,
- "week": 16,
- "round": "Halbfinale",
- "checked": "2026-12-29T04:03:48.704Z",
- "main": "2026-12-27T18:00:00.000Z",
- "last": "2026-12-29T01:15:00.000Z",
+ "week": 17,
+ "round": "Finale",
+ "checked": "2026-12-30T10:03:51.036Z",
+ "main": "2027-01-03T18:00:00.000Z",
+ "last": "2027-01-05T01:15:00.000Z",
  "teams": [
   "milchreis",
-  "r4xon",
+  "giantmarv",
   "dickvanhurik",
-  "giantmarv"
+  "r4xon"
  ],
  "issues": [],
  "log": {}
