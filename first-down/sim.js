@@ -89,7 +89,7 @@
   if (PB) { Object.assign(OPLAYS, PB.plays); Object.assign(DCALLS, PB.defs); }
   const baseOf = o => (OPLAYS[o] && OPLAYS[o].base) || o;
   const diagOf = o => OPLAYS[o].diagram || FD_NODES[OPLAYS[o].node].diagram;
-  const FORM_TXT = { gun11: 'Shotgun mit 3 WR (11 Personnel)', i21: 'I-Formation mit Fullback (21 Personnel)', trips: 'Trips rechts: 3 Receiver auf einer Seite', bunch: 'Bunch rechts: 3 WR eng zusammen', h13: '13 Personnel: 3 Tight Ends', p20: '20 Personnel: 2 Running Backs' };
+  const FORM_TXT = { gun11: 'Shotgun mit 3 WR (11 Personnel)', i21: 'I-Formation mit Fullback (21 Personnel)', trips: 'Trips rechts: 3 Receiver auf einer Seite', bunch: 'Bunch rechts: 3 WR eng zusammen', h13: '13 Personnel: 3 Tight Ends', p20: '20 Personnel: 2 Running Backs', wing11: 'Shotgun, der Tight End steht hinter der Line (Wing)' };
   const formOf = o => diagOf(o).off;
   // Ergebnis-Modell für neue Plays/Calls aus den bestehenden ableiten
   function extendModel(M, AIR) {
@@ -138,9 +138,9 @@
     const ss = nr === nl ? (rest.length ? 1 : -ns) : nr > nl ? 1 : -1;
 
     const LEx = Math.min(20.9, ...recv.filter(q => q.lab === 'TE' && q.x < MID).map(q => q.x - 1.3));
-    const REx = Math.max(34.6, ...recv.filter(q => q.lab === 'TE' && q.x >= MID).map(q => q.x + 1.3));
+    const REx = Math.max(34.6, ...recv.filter(q => q.lab === 'TE' && q.x >= MID).map(q => q.x + 1.3)), wing = recv.some(q => q.lab === 'TE' && q.d < -2.5); // Steht der TE hinter der Line, rückt der DE an den Tackle heran
     const edge = side => side > 0 ? REx + 1.7 : LEx - 1.7;
-    const F = { LE: [LEx, 1.3, 'DE'], DT1: [25.65, 1.3, 'DT'], DT2: [29.65, 1.3, 'DT'], RE: [REx, 1.3, 'DE'] };
+    const F = { LE: [LEx, 1.3, 'DE'], DT1: [25.65, 1.3, 'DT'], DT2: [29.65, 1.3, 'DT'], RE: [wing ? 32.6 : REx, 1.3, 'DE'] };
     const cush = CUSH[dKey] || 5, cbX = q => q.lab === 'TE' ? q.x + Math.sign(q.x - MID) * 3 : q.x;
     F.CB1 = [outerL ? cbX(outerL) : 8, cush, 'CB']; F.CB2 = [outerR ? cbX(outerR) : 45.3, cush, 'CB'];
     const lbs = nickel ? ['LB1', 'LB2'] : ['LB1', 'LB2', 'LB3'];
@@ -220,6 +220,77 @@
     return { F, specs, sacker };
   }
 
+  // ---------- Blocking-Regeln bei Runs (seit 30.12.2026) ----------
+  // Wer blockt wen? Einmal vor dem Snap festgelegt, wie im echten Playbook:
+  //  1. Jeder Verteidiger an der Line bekommt einen Blocker. Reichen die Blocker nicht, bleibt einer frei (meistens ganz außen).
+  //  2. Wer keinen direkten Gegner hat, hilft nebenan beim Double Team und geht nach dem Handoff weiter zum Linebacker (climb).
+  //  3. Lead Blocker haben ein festes Ziel: edge = der äußerste Mann an der Line auf der Laufseite, lb = der Linebacker an der Lücke.
+  // Prüfen: node sports/nfl/scripts/check-first-down.js (Punkt 18). Der Draw fehlt absichtlich: Dort lässt die Line die Rusher erst kommen.
+  const BLOCK = {
+    iz: { drift: [1.0, 0.8] }, iz13: { drift: [1.0, 0.8] }, oz: { drift: [2.4, 0.3] },
+    toss20: { drift: [2.2, 0.3], lead: { H: 'edge' } }, power: { drift: [-0.7, 0.9], lead: { FB: 'edge', LG: 'lb' } },
+    iso: { drift: [0, 0.9], lead: { FB: 'lb' } }, insert: { drift: [0.5, 0.9], lead: { TE: 'lb' } },
+  };
+  const AT_LINE = 2.7, HIT = 0.95; // bis zu dieser Tiefe steht ein Verteidiger an der Line; Abstand Blocker–Gegner
+  function blockRules(rule, dg, A, aimX) {
+    const byX = (a, b) => a.start[0] - b.start[0], lead = rule.lead || {}, dir = aimX >= MID ? 1 : -1, side = s => A.filter(a => a.side === s).sort(byX);
+    const line = side('off').filter(a => !lead[a.id] && (['T', 'G', 'C'].indexOf(a.lab) >= 0 || (a.lab === 'TE' && dg.paths[a.id] && dg.paths[a.id].block)));
+    let front = side('def').filter(a => a.start[1] <= AT_LINE && a.start[0] > 14 && a.start[0] < 40 && a.lab !== 'CB' && !(a.spec && a.spec.zone)), lbs = side('def').filter(a => a.lab === 'LB' && a.start[1] > AT_LINE);
+    const man = {}, climb = {}, leads = [], near = (list, x) => list.reduce((m, a) => !m || Math.abs(a.start[0] - x) < Math.abs(m.start[0] - x) ? a : m, null);
+    Object.keys(lead).forEach(id => {
+      let t = null;
+      if (lead[id] === 'edge') t = front.filter(a => (a.start[0] - MID) * dir > 5).sort((a, b) => (b.start[0] - a.start[0]) * dir)[0] || null;
+      else t = near(front.filter(a => a.lab === 'LB' && Math.abs(a.start[0] - aimX) < 2.5), aimX) || near(lbs, aimX); // Blitzt ein Linebacker genau in die Lücke, nimmt er den
+      if (t) { front = front.filter(a => a !== t); lbs = lbs.filter(a => a !== t); }
+      else if (lead[id] === 'lb') {
+        // Alle Linebacker blitzen woanders: Dann nimmt er den Nächsten dahinter. Ist außen niemand (DE lässt sich fallen), läuft er einfach vorneweg
+        t = side('def').filter(a => a.start[1] > AT_LINE && a.start[1] < 9 && Math.abs(a.start[0] - aimX) < 9 && a.lab !== 'CB').sort((a, b) => Math.abs(a.start[0] - aimX) + a.start[1] * 0.5 - Math.abs(b.start[0] - aimX) - b.start[1] * 0.5)[0] || null;
+      }
+      if (t) leads.push([id, t.id]);
+    });
+    // Zuteilung von links nach rechts ohne Überkreuzen, kürzeste Wege zuerst. FREE: so teuer ist ein Verteidiger ohne Blocker
+    const FREE = 12, n = line.length, m = front.length, C = Array.from({ length: n + 1 }, () => []);
+    for (let i = n; i >= 0; i--) for (let j = m; j >= 0; j--) {
+      const o = []; if (i === n && j === m) { C[i][j] = [0, null]; continue; }
+      if (i < n && j < m) o.push([(line[i].start[0] - front[j].start[0]) ** 2 + C[i + 1][j + 1][0], 'x']);
+      if (i < n) o.push([C[i + 1][j][0], 'b']); if (j < m) o.push([FREE + C[i][j + 1][0], 'd']);
+      C[i][j] = o.reduce((a, b) => b[0] < a[0] - 1e-9 ? b : a);
+    }
+    for (let i = 0, j = 0; i < n || j < m;) { const k = C[i][j][1]; if (k === 'x') man[line[i++].id] = front[j++].id; else if (k === 'b') i++; else j++; }
+    // Übrige Blocker: Double Team nebenan, danach geht der, der näher dran ist, weiter zum Linebacker. Wege kreuzen sich nicht
+    const extra = line.filter(b => !man[b.id]), of = id => line.filter(b => man[b.id] === id), pair = {};
+    extra.forEach(b => { const t = near(front.filter(a => of(a.id).length === 1 && Math.abs(a.start[0] - b.start[0]) < 2.6), b.start[0]); if (t) { pair[b.id] = of(t.id)[0]; man[b.id] = t.id; } });
+    let best = null; // beste Zuteilung: möglichst viele Linebacker, dann kürzeste Wege
+    const tryAll = (i, j, got, cost) => {
+      if (i === extra.length || j === lbs.length) { if (!best || got.length > best.got.length || (got.length === best.got.length && cost < best.cost)) best = { got, cost }; return; }
+      tryAll(i + 1, j + 1, got.concat([[extra[i], lbs[j]]]), cost + (extra[i].start[0] - lbs[j].start[0]) ** 2); tryAll(i + 1, j, got, cost); tryAll(i, j + 1, got, cost);
+    };
+    tryAll(0, 0, [], 0);
+    best.got.forEach(([b, lb]) => { const m = pair[b.id]; climb[m && Math.abs(m.start[0] - lb.start[0]) < Math.abs(b.start[0] - lb.start[0]) ? m.id : b.id] = lb.id; });
+    // Weder Gegner noch Linebacker übrig (z. B. beim Blitz): der nächste Freie dahinter, etwa ein Safety an der Box
+    const used = {}; [man, climb].forEach(m => Object.keys(m).forEach(b => { used[m[b]] = 1; })); leads.forEach(l => { used[l[1]] = 1; });
+    extra.filter(b => !man[b.id] && !climb[b.id]).forEach(b => {
+      const t = side('def').filter(a => !used[a.id] && a.lab !== 'CB' && a.start[1] > AT_LINE && a.start[1] < 9 && Math.abs(a.start[0] - b.start[0]) < 7).sort((p, q) => Math.abs(p.start[0] - b.start[0]) - Math.abs(q.start[0] - b.start[0]))[0];
+      if (t) { climb[b.id] = t.id; used[t.id] = 1; }
+    });
+    return { man, climb, leads, dir };
+  }
+  // Laufwege dazu: Kontakt an der Line, dann schiebt der Block in Laufrichtung. Der Verteidiger hängt am Blocker
+  function blockTracks(B, rule, byId) {
+    const T1 = 0.25, T2 = 1.4, seg = (t0, t1, a, b) => ({ t0, t1, a, b }), set = (a, segs) => { a.tr = { start: a.start, segs, end: segs[segs.length - 1].t1, last: segs[segs.length - 1].b }; };
+    const of = {}; Object.keys(B.man).forEach(b => { (of[B.man[b]] = of[B.man[b]] || []).push(b); });
+    Object.keys(of).forEach(d => {
+      const a = byId[d], hit = [a.start[0], 0.8], end = [hit[0] + rule.drift[0], hit[1] + rule.drift[1]], two = of[d].sort((p, q) => byId[p].start[0] - byId[q].start[0]);
+      a.spec = { path: [[0, -0.5]] }; set(a, [seg(0, T1, a.start, hit), seg(T1, T2, hit, end)]);
+      two.forEach((id, i) => {
+        const b = byId[id], off = two.length > 1 ? (i ? 0.65 : -0.65) : 0, under = t => { const p = lerp(hit, end, clamp((t - T1) / (T2 - T1), 0, 1)); return [p[0] + off, p[1] - HIT]; }, t1 = Math.min(0.75, Math.max(T1, dist(b.start, under(T1)) / 5.5));
+        set(b, [seg(0, t1, b.start, under(t1)), seg(t1, T2, under(t1), under(T2))]);
+      });
+    });
+    // Ohne Gegner an der Line: gleich zum Linebacker
+    Object.keys(B.climb).filter(id => !B.man[id]).forEach(id => { const b = byId[id], q = byId[B.climb[id]].start, e = [q[0], q[1] - 1.8]; set(b, [seg(0, dist(b.start, e) / 4.6, b.start, e)]); });
+  }
+
   // ---------- Simulation ----------
   // dec: {type:'run'|'fumble', yards} | {type:'sack'|'int'|'inc'} | {type:'comp', yac}
   function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -270,6 +341,9 @@
       A.push(a); byId[id] = a;
     });
     const sPos = (a, t) => a.tr ? tpos(a.tr, t) : a.start;
+    const hand = (dg.ball || []).find(b => b[0] === 'hand'), rule = O.kind === 'run' && BLOCK[oKey];
+    let blk = null, aimX = MID;
+    if (rule) { const hb = byId[hand ? hand[1] : 'HB']; aimX = runPlan(hb, hand ? hand[2] : 0.7).slice(-1)[0][0]; blk = blockRules(rule, dg, A, aimX); blockTracks(blk, rule, byId); }
     const recvA = A.filter(a => a.side === 'off' && a.tr && ['WR', 'TE', 'HB', 'FB'].indexOf(a.lab) >= 0 && !(dg.paths && dg.paths[a.id] && dg.paths[a.id].block));
     // Play-Action: Linebacker und Safeties machen erst einen Schritt nach vorne (je mehr die Defense den Run erwartet, desto länger)
     const fake = (dg.ball || []).find(b => b[0] === 'fake');
@@ -278,6 +352,8 @@
     // Wohin will der Verteidiger zum Zeitpunkt t?
     const want = (a, t) => {
       const sp = a.spec, bite = biteOf(a);
+      // Run: Der Linebacker liest die Blocker und füllt, statt wie bei einem Pass in seine Zone zu laufen
+      if (blk && a.lab === 'LB' && sp.zone) return t < 0.3 ? a.start : [a.start[0] + (aimX - a.start[0]) * 0.3, a.start[1] - 0.9];
       if (bite && t < fake[2] + bite) return [a.start[0], a.start[1] - (t > 0.25 ? 2.2 : 0)];
       if (sp.late && t < sp.late) return [a.start[0], a.start[1] - 1.2];
       if (sp.follow) {
@@ -317,9 +393,8 @@
       return f >= n ? a.mo[n] : lerp(a.mo[f], a.mo[n], k - f);
     };
     const ball = dg.ball || [];
-    const hand = ball.find(b => b[0] === 'hand');
     const pb = ball.find(b => b[0] === 'pass'), pass = pb ? { to: pb[1], t: O.tp || pb[2] } : null; // Ziel und Zeitpunkt des Wurfs
-    return { O, dg, A, byId, sPos, defPre, pk, hand, pass };
+    return { O, dg, A, byId, sPos, defPre, pk, hand, pass, blk };
   }
 
   // Zone-Verteidiger sehen den QB: 0,5 s nach dem Wurf brechen sie auf den Ball. Je länger er fliegt, desto
@@ -344,21 +419,11 @@
     }
     return pts.length ? pts : [hb.tr.last];
   }
-  // Vorblocker (Fullback, ziehender Guard, zweiter Back beim Toss): Jeder nimmt den freien Verteidiger, der seinem
-  // Ziel am nächsten ist. Der zählt dann nicht mehr als frei. Ergebnis: [[Blocker, Verteidiger], …]
-  function leadPairs(S, th, held) {
-    const { A, dg, defPre } = S, pairs = [], taken = {};
-    A.filter(a => { const sp = a.side === 'off' && dg.paths && dg.paths[a.id]; return sp && sp.block && (a.lab === 'FB' || (a.lab === 'G' && Math.abs(a.tr.last[0] - a.start[0]) > 4)); })
-      .sort((a, b) => (b.lab === 'FB') - (a.lab === 'FB')) // zuerst der FB (blockt den Edge nach außen), dann der ziehende Guard (geht durch die Lücke auf den Linebacker)
-      .forEach(b => {
-      const way = b.lab === 'G' ? [b.tr.last] : b.tr.segs.map(q => q.b); let hit = null, bd = b.lab === 'G' ? 5 : 6;
-      A.forEach(a => { if (a.side !== 'def' || taken[a.id] || held(a)) return; const q = defPre(a, th), dd = Math.min(...way.map(p => dist(q, p))); if (dd < bd) { bd = dd; hit = a; } });
-      if (hit) { taken[hit.id] = 1; pairs.push([b.id, hit.id]); }
-    });
-    return pairs;
-  }
-  // Wer hängt im Moment t schon an einem Blocker der Line?
-  const heldAt = (S, t) => { const ol = S.A.filter(a => isBlocker(a, S.dg) && Math.abs(a.tr.last[0] - a.start[0]) <= 4).map(a => S.sPos(a, t)); return a => { const q = S.defPre(a, t); return ol.some(o => Math.abs(q[0] - o[0]) < 1.3 && q[1] < o[1] + 0.9 && q[1] > o[1] - 3); }; };
+  // Wer hängt im Moment t schon an einem Blocker der Line? Mit Blocking-Regeln: wer einen festen Gegner hat (oder beim Linebacker schon angekommen ist)
+  const heldAt = (S, t) => {
+    if (S.blk) { const { man, climb } = S.blk, on = {}; Object.keys(man).forEach(b => { on[man[b]] = 1; }); Object.keys(climb).forEach(b => { if (!man[b] && dist(S.sPos(S.byId[b], t), S.defPre(S.byId[climb[b]], t)) < 1.6) on[climb[b]] = 1; }); return a => !!on[a.id]; }
+    const ol = S.A.filter(a => isBlocker(a, S.dg)).map(a => S.sPos(a, t)); return a => { const q = S.defPre(a, t); return ol.some(o => Math.abs(q[0] - o[0]) < 1.3 && q[1] < o[1] + 0.9 && q[1] > o[1] - 3); };
+  };
   function readOptions(oKey, dKey, seed, mod) {
     const S = setup(oKey, dKey, seed, mod);
     const { O, dg, A, byId, sPos, defPre, hand, pass } = S;
@@ -374,7 +439,9 @@
       const off = [-5, 0, 5].map(q => aimX - cx - q).reduce((a, b) => Math.abs(b) < Math.abs(a) ? b : a); cx += clamp(off, -1.2, 1.2);
       // Seit 09.12.2026: Bewertet wird, was man im Standbild sieht. Zuerst zählt, wie viele
       // Verteidiger in der Lücke stehen (das zeigt die Gap-Anzeige), danach wie nah die übrigen sind.
-      const held = heldAt(S, th), leads = leadPairs(S, th, held), out2 = {}; leads.forEach(([b, d]) => { out2[d] = b; });
+      const held = heldAt(S, th), leads = S.blk ? S.blk.leads.concat(Object.keys(S.blk.climb).filter(b => { const lb = S.byId[S.blk.climb[b]]; return !held(lb) && (!S.blk.man[b] || (lb.spec && lb.spec.zone)); }).map(b => [b, S.blk.climb[b]])) : [], out2 = {}; leads.forEach(([b, d]) => { out2[d] = b; });
+      // Linebacker, zu dem gleich ein Double Team weitergeht: In Zone Coverage liest er erst, der Blocker kommt an. In Man Coverage und
+      // bei 8 in der Box schießt er sofort nach vorne und ist im Moment des Reads noch frei. Wer von Anfang an auf dem Weg zu ihm ist, zählt immer
       // aim: Wie gut passt die Lücke zum gezeichneten Weg? Zählt nur, wenn die Lücken sonst gleich gut sind
       const lanes = [['L', cx - 5], ['M', cx], ['R', cx + 5]].map(([id, x]) => {
         let crowd = 0;
@@ -388,7 +455,7 @@
       const mx = Math.max(...lanes.map(sc));
       // clear bestimmt die Yards: freie Verteidiger in der Lücke zählen am meisten, dazu etwas, ob die eigenen Blocker dort sind
       lanes.forEach(l => { l.open = sc(l) / mx; l.clear = (0.85 + 0.15 * l.aim) / (1 + 0.8 * l.nDef); });
-      return { kind: 'run', tDec: th, opts: lanes, leads, best: lanes.reduce((b, l) => l.open > b.open ? l : b).id };
+      return { kind: 'run', tDec: th, opts: lanes, leads, lead: !!(S.blk && S.blk.leads.length), best: lanes.reduce((b, l) => l.open > b.open ? l : b).id };
     }
     const tp = pass.t;
     const Pq = sPos(byId.QB, tp);
@@ -414,16 +481,17 @@
 
   function buildSim(oKey, dKey, dec, yl, opts) {
     opts = opts || {};
-    const S = setup(oKey, dKey, opts.seed, opts.mod), { O, dg, A, byId, sPos, defPre, pk, hand, pass } = S;
+    const S = setup(oKey, dKey, opts.seed, opts.mod), { O, dg, A, byId, sPos, defPre, pk, hand, pass, blk } = S;
     // Geplante Wege der Angreifer (ohne Line und QB) für die Routen-Anzeige
     const routes = [], fake = (dg.ball || []).some(b => b[0] === 'fake');
+    const leadTE = a => a.lab === 'TE' && !!blk && blk.leads.some(l => l[0] === a.id);
     A.forEach(a => {
       if (a.side !== 'off' || !a.tr || !a.tr.segs.length) return;
       const spec = dg.paths && dg.paths[a.id];
       if (['T', 'G', 'C', 'QB'].indexOf(a.lab) >= 0) return;
       const isRun = O.kind === 'run';
-      let name = spec && spec.block ? (a.lab === 'FB' ? 'LEAD-BLOCK' : null) : a.lab === 'HB' && isRun ? 'RUN' : a.lab === 'HB' && fake ? 'RUN-FAKE' : oKey === 'screen' && a.id === pass.to ? 'SCREEN' : routeName(a.start, spec && spec.path, a.lab);
-      if (isRun && a.lab !== 'HB' && a.lab !== 'FB') return;
+      let name = spec && spec.block ? (a.lab === 'FB' ? 'LEAD-BLOCK' : leadTE(a) ? 'INSERT' : null) : a.lab === 'HB' && isRun ? 'RUN' : a.lab === 'HB' && fake ? 'RUN-FAKE' : oKey === 'screen' && a.id === pass.to ? 'SCREEN' : routeName(a.start, spec && spec.path, a.lab);
+      if (isRun && a.lab !== 'HB' && a.lab !== 'FB' && !leadTE(a)) return;
       if (!name && spec && spec.block) return;
       const tEnd = Math.min(a.routeEnd, 4.5), pts = [];
       for (let t = 0; t <= tEnd + 1e-6; t += 0.08) pts.push(tpos(a.tr, t));
@@ -501,12 +569,15 @@
 
     // Vorblocker (wie in readOptions) halten ihren Verteidiger, außer der Run wird an der Line gestoppt
     const th0 = hand ? hand[2] : 0.7, leadOf = {}, manOf = {}, sideOf = {};
-    if (O.kind === 'run' && dec.yards >= 2) leadPairs(S, th0, heldAt(S, th0)).forEach(([b, d]) => {
+    if (blk && dec.yards >= 2) blk.leads.forEach(([b, d]) => {
       leadOf[d] = b; manOf[b] = d;
       const q = defPre(byId[d], th0), k = way.findIndex(p => p[0][1] >= q[1]), i = k < 1 ? (k < 0 ? way.length - 1 : 1) : k, p0 = way[i - 1][0], p1 = way[i][0];
       const x = p0[0] + (p1[0] - p0[0]) * clamp((q[1] - p0[1]) / ((p1[1] - p0[1]) || 1), 0, 1); sideOf[d] = q[0] >= x ? 1 : -1; // weg vom Laufweg
     });
 
+    // Blocker der Line nach dem Handoff: Wer im Double Team steht und weiter soll, geht jetzt zum Linebacker (up), die anderen bleiben an ihrem Mann
+    const job = {}, onDef = {}, up = {};
+    if (blk) { Object.keys(blk.man).forEach(b => { job[b] = blk.man[b]; }); Object.keys(blk.climb).forEach(b => { job[b] = blk.climb[b]; up[b] = 1; }); Object.keys(job).forEach(b => { if (!leadOf[job[b]]) (onDef[job[b]] = onDef[job[b]] || []).push(b); }); }
     // Niemand sprintet mit 25 Yards/s zum Tackle: Der Lauf dauert mindestens so lange, wie der nächste Verteidiger braucht
     if (carrier && !noTackle) {
       const near = Math.min(...A.filter(a => a.side === 'def' && !leadOf[a.id]).map(a => dist(posAt(a, tReact), cE)));
@@ -533,6 +604,12 @@
         else if (Q && a.id === 'QB' && t >= tSack) P[a.id] = Q;
         else if (picker && t > tf + 0.35 && prev) P[a.id] = chase(prev[a.id], prev[picker.id], SPEED[a.lab] * 0.8, 1.0, dt);
         else if (manOf[a.id] && prev && t > th0 && (t > a.tr.end || dist(prev[a.id], prev[manOf[a.id]]) < 4)) P[a.id] = chase(prev[a.id], prev[manOf[a.id]], (dg.paths[a.id].speed || SPEED[a.lab]), 1.1, dt); // auf den eigenen Mann zu
+        else if (job[a.id] && prev && t > th0) {
+          // Line: am Mann bleiben, zwischen ihm und dem Ball. Hat er sich zum Tackle losgerissen, bleibt der Blocker stehen
+          const d = job[a.id], q = prev[d], c = prev[carrier.id], L = dist(q, c) || 1, mates = onDef[d] || [], off = mates.length > 1 ? (mates.indexOf(a.id) ? 0.65 : -0.65) : 0;
+          const to = up[a.id] ? [q[0] + (c[0] - q[0]) / L, q[1] + (c[1] - q[1]) / L] : [q[0] + off, q[1] - HIT];
+          P[a.id] = tackler && tackler.id === d ? prev[a.id] : chase(prev[a.id], to, SPEED[a.lab] * (up[a.id] ? 1 : 0.8), 0, dt);
+        }
         else P[a.id] = sPos(a, t);
       });
       // Bei Runs blocken die Receiver den nächsten Verteidiger: Sie bleiben zwischen ihm und dem Ball
@@ -548,7 +625,7 @@
       // Defense
       if (carrier && !tackler && !noTackle && t >= tReact) {
         let best = null, bd = 1e9;
-        A.forEach(a => { if (a.side === 'def' && !leadOf[a.id]) { const d = dist(prev ? prev[a.id] : a.start, cE); if (d < bd) { bd = d; best = a; } } });
+        A.forEach(a => { if (a.side === 'def' && !leadOf[a.id]) { const d = dist(prev ? prev[a.id] : a.start, cE) + (onDef[a.id] ? (dec.yards >= 3 && a.start[1] < 2 ? 5 : 2.5) : 0); if (d < bd) { bd = d; best = a; } } }); // wer geblockt wird, macht den Tackle seltener
         tackler = best; tackS = prev ? prev[best.id] : best.start;
       }
       A.forEach(a => {
@@ -566,6 +643,9 @@
           // Hängt am Vorblocker: läuft auf ihn auf (wer schon an der Line steht, bleibt fast stehen) und wird dann zur Seite geschoben
           const q = P[leadOf[a.id]], s = sideOf[a.id], o = prev[a.id];
           P[a.id] = dist(o, q) < 1.5 ? [o[0] + s * 1.3 * dt, o[1] + 0.2 * dt] : chase(o, [q[0] + s, q[1] + 0.7], a.start[1] < 2 ? 1.8 : SPEED[a.lab] * 0.7, 0.2, dt);
+        } else if (onDef[a.id] && prev && cPos && t >= tReact && onDef[a.id].some(b => dist(prev[a.id], P[b]) < 1.7)) {
+          // Hängt an seinem Blocker. Ist der Ball vorbei, kann er sich langsam lösen
+          P[a.id] = chase(prev[a.id], cPos, SPEED[a.lab] * (cPos[1] > prev[a.id][1] + 2.5 ? 0.45 : 0.15), 1.3, dt);
         } else if (t >= tReact && prev && cPos) {
           P[a.id] = chase(prev[a.id], cPos, SPEED[a.lab] * (wrOf && wrOf[a.id] ? 0.25 : 0.9), 1.3, dt);
         } else if (onBall[a.id] && t >= tp + BREAK_T && t < tf + 0.2 && prev) {
@@ -611,7 +691,7 @@
     }
     const actors = A.map(a => ({ id: a.id, side: a.side, lab: a.lab, spec: a.side === 'def' ? a.spec : null })); // spec: Aufgabe des Verteidigers
     R.tDec = O.kind === 'run' ? (hand ? hand[2] : 0.7) : (pass ? pass.t : 0);
-    R.tCatch = tf; R.target = O.kind === 'pass' && dec.type !== 'sack' ? opts.target || pass.to : null; R.leads = manOf;
+    R.tCatch = tf; R.target = O.kind === 'pass' && dec.type !== 'sack' ? opts.target || pass.to : null; R.leads = manOf; R.blocks = blk;
     return Object.assign(R, { frames, actors, dt, end: frames[frames.length - 1].t, ballHolderEnd: frames[frames.length - 1].ball.held });
   }
   function chase(from, to, sp, stopAt, dt) {

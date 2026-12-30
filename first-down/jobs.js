@@ -88,6 +88,14 @@
     pa13: { X: 'Das Ziel, wenn der {S|Safety} nach vorne kommt.', TE3: 'Das Ziel, wenn der {S|Safety} tief bleibt.' },
     screen: { X: 'Er lockt seinen Verteidiger weit weg.', SL: 'Er lockt seinen Verteidiger weit weg.', Z: 'Er lockt seinen Verteidiger weit weg.', TE: 'Er lockt seinen Verteidiger weit weg.' },
   };
+  // Run mit Blocking-Regeln (sim.js): Wen blockt er genau? Leer, wenn er keinen festen Gegner hat
+  function blockJob(p, sc, B) {
+    const lab = id => { const q = sc.players.find(x => x.id === id); return q ? q.lab : ''; }, d = B.man[p.id], up = B.climb[p.id], lead = B.leads.find(l => l[0] === p.id);
+    if (lead) return p.lab === 'G' ? `{Pull}: Er läuft hinter der Line auf die andere Seite und blockt dort den {${lab(lead[1])}}.` : p.lab === 'TE' ? `{Insert}: Er läuft nach innen, geht durch die Lücke und blockt den {${lab(lead[1])}}.` : `{Lead Blocker}: Er läuft vorneweg und räumt den {${lab(lead[1])}} weg.`;
+    if (!d) return up ? `Hat keinen Gegner direkt vor sich und geht gleich zum {${lab(up)}}.` : '';
+    const mate = Object.keys(B.man).find(b => b !== p.id && B.man[b] === d); if (!mate) return `Blockt den {${lab(d)}}.`;
+    return `{Double Team} mit dem ${NOUN[lab(mate)]} gegen den {${lab(d)}}. ` + (up ? `Dann geht er weiter zum {${lab(up)}}.` : B.climb[mate] ? `Geht der ${NOUN[lab(mate)]} weiter zum ${NOUN[lab(B.climb[mate])]}, bleibt er allein dran.` : 'Beide bleiben an ihm dran.');
+  }
   function offJob(p, sc, I) {
     const s = p.spec, o = I.o, end = s && s.path && s.path.length ? s.path[s.path.length - 1] : [0, 0];
     if (OL.indexOf(p.lab) >= 0) {
@@ -98,6 +106,7 @@
         if (I.fake) return low('Blockt erst wie bei einem Run, damit der Fake echt aussieht. Dann schützt er den {QB}.');
         return low('Hält die {Pass Rusher} vom {QB} fern.') + (p.id === 'LT' ? ' Er deckt die Seite ab, der ein rechtshändiger QB den Rücken zudreht.' : '');
       }
+      const plan = I.blocks && I.kind === 'run' ? blockJob(p, sc, I.blocks) : ''; if (plan) return low(plan);
       if (pull) return low('{Pull}: Er läuft hinter der Line auf die andere Seite und blockt dort vorneweg.');
       if (o === 'draw') return low('Weicht erst zurück wie bei einem Pass. Dann schiebt er seinen Mann aus der Mitte.');
       if (o === 'power') return low(p.id === 'LT' ? 'Hält die Seite zu, die der Guard verlässt.' : 'Drückt seinen Mann nach innen und macht so außen die {Gap} auf.');
@@ -111,6 +120,7 @@
       return (I.fake ? 'Zeigt den {Handoff} nur, zieht den Ball zurück und wirft' : 'Geht zurück ({Dropback}) und wirft') + sec + '.' + (I.key ? ` Vorher schaut er auf seinen {Key}, ${I.key}.` : '');
     }
     if (!s || !I.kind) return POS[p.lab];
+    if (I.kind === 'run' && I.blocks && s.block && p.lab !== 'WR') { const t = blockJob(p, sc, I.blocks); if (t) return t; }
     if (p.lab === 'HB' || p.lab === 'FB') {
       if (I.kind === 'run') return p.id === I.carrier ? 'Bekommt den Ball und läuft dem RUN-Pfeil nach.' + (o === 'draw' ? ' Vorher wartet er eine Sekunde.' : '') : '{Lead Blocker}: Er läuft vorneweg und räumt den ersten freien Verteidiger weg.';
       if (p.route === 'RUN-FAKE' || I.fake && p.lab === 'HB') return 'Läuft, als hätte er den Ball, und lockt so die {LB|Linebacker} nach vorne.';

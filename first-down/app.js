@@ -205,7 +205,7 @@
     const isRun = sim.type === 'run' || sim.type === 'fumble', isSack = sim.type === 'sack', hand = (dg.ball || []).find(b => b[0] === 'hand'), tEnd = late(sim.labelAt);
     const near = isSack ? players.filter(p => p.side === 'def').reduce((b, p) => { const q = pos(p, tEnd), c = pos(byId.QB, tEnd), v = Math.hypot(q[0] - c[0], q[1] - c[1]); return v < b.v ? { v, p } : b; }, { v: 99 }).p : null;
     const info = { kind: isRun ? 'run' : 'pass', o, cover: d, fake: (dg.ball || []).some(b => b[0] === 'fake'), sack: isSack ? tEnd : 0, sacker: near && near.id, target: sim.target, tThrow: isRun || isSack ? 0 : late(sim.tDec), tCatch: isRun || isSack ? 0 : late(sim.tCatch),
-      result: sim.type, carrier: isRun ? (hand ? hand[1] : 'HB') : null, tHand: isRun ? late(sim.tDec) : 0, tEnd, label: text || 'gestoppt', hold };
+      result: sim.type, carrier: isRun ? (hand ? hand[1] : 'HB') : null, tHand: isRun ? late(sim.tDec) : 0, tEnd, label: text || 'gestoppt', hold, blocks: sim.blocks };
     return { players, pos, ballPos, end: SNAP + sim.end + hold, snap: SNAP, moves: true, info, hasBall: true, names, zones: FD_COVER[d].zones, soft: true, ok: x.ok, pick: x.pick, sim,
       sack: isSack ? { at: tEnd, pos: t => pos(byId.QB, t) } : null, holdAt: hold ? [tH, tH + hold] : null,
       note: text ? { at: tEnd, text, bad: !x.ok } : null,
@@ -523,7 +523,7 @@
 
   // ---------- Leiste unter dem Feld: dasselbe Play gegen andere Coverages (oder umgekehrt) ----------
   const CNAME = { man: 'Man', press: 'Press', c2: 'Cover 2', c3: 'Cover 3', c4: 'Cover 4', blitz: 'Blitz', c0: 'Cover 0', fire: 'Fire Zone', box: '8 in der Box' };
-  const PNAME = { iz: 'Inside Zone', oz: 'Outside Zone', power: 'Power', iso: 'Iso', draw: 'Draw', toss20: 'Toss', quick: 'Quick Game', stick: 'Stick', mid: 'Intermediate', mesh: 'Mesh', smash: 'Smash', flood: 'Flood', deep: 'Deep Pass', verts: 'Four Verts', screen: 'Screen', pa: 'Play-Action', pa13: 'PA Shot' };
+  const PNAME = { iz: 'Inside Zone', oz: 'Outside Zone', power: 'Power', iso: 'Iso', insert: 'Insert', draw: 'Draw', toss20: 'Toss', quick: 'Quick Game', stick: 'Stick', mid: 'Intermediate', mesh: 'Mesh', smash: 'Smash', flood: 'Flood', deep: 'Deep Pass', verts: 'Four Verts', screen: 'Screen', pa: 'Play-Action', pa13: 'PA Shot' };
   let cur = { id: null, key: '' };
   function barOf(n) {
     if (n.forms) return { title: 'Formation antippen', first: null, list: n.forms.map(f => ({ key: f.key, label: f.label })) };
@@ -600,7 +600,7 @@
     };
     const grp = (name, os) => `<tbody><tr class="grp"><th colspan="10">${name}</th></tr>${os.map(row).join('')}</tbody>`;
     return `<table class="fd-mx"><thead><tr><th></th>${ds.map(d => `<th scope="col"><a href="#/${FD_COVER[d].node}"><span>${CNAME[d]}</span></a></th>`).join('')}</tr></thead>
-      ${grp('Run', ['iz', 'oz', 'power', 'iso', 'draw', 'toss20'])}${grp('Pass', ['quick', 'stick', 'mid', 'mesh', 'smash', 'flood', 'deep', 'verts', 'screen', 'pa', 'pa13'])}</table>
+      ${grp('Run', ['iz', 'oz', 'power', 'iso', 'insert', 'draw', 'toss20'])}${grp('Pass', ['quick', 'stick', 'mid', 'mesh', 'smash', 'flood', 'deep', 'verts', 'screen', 'pa', 'pa13'])}</table>
       <p class="fd-mxnote"><b class="ok">✓</b> klappt oft · <b class="no">✕</b> hat es schwer. Faustregeln aus dem Modell von First Down: Auch ein guter Call geht mal schief.</p>`;
   }
 

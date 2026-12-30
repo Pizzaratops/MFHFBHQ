@@ -22,6 +22,11 @@ Object.assign(FD_OFF, {
     TE: [32.8, -1.0, 'TE'], TE2: [20.5, -1.0, 'TE'], TE3: [35.2, -2.3, 'TE'], QB: [26.65, -1.6, 'QB'], HB: [26.65, -6.5, 'HB'],
     X: [6, -1.6, 'WR'],
   }),
+  // 11 Personnel, der TE steht einen Schritt hinter der Line (Wing): von dort blockt er durch die Mitte (Insert)
+  wing11: Object.assign({}, FD_OL, {
+    TE: [32.4, -2.7, 'TE'], QB: [26.65, -5, 'QB'], HB: [24.6, -5, 'HB'],
+    X: [4.5, -0.8, 'WR'], SL: [13, -1.5, 'WR'], Z: [47.5, -0.8, 'WR'],
+  }),
   // 20 Personnel: 2 RB nebeneinander in der Shotgun, 3 WR, kein TE
   p20: Object.assign({}, FD_OL, {
     QB: [26.65, -5, 'QB'], HB: [24.3, -5.2, 'HB'], H: [29.0, -5.2, 'FB'],
@@ -116,6 +121,19 @@ const FD_PLAYBOOK = {
           QB: { path: [[0.6, -1.2], [-0.8, -2]] }, HB: { delay: 0.2, path: [[1.4, 2.5], [3.5, 6.5], [4, 12]] },
         }),
         ball: [['hand', 'HB', 0.8]],
+      },
+    },
+    insert: {
+      kind: 'run', show: 'c2', fit: 'stark gegen 2 Safeties tief', name: 'Insert', short: 'Tight End blockt durch die Mitte vorneweg', icon: '🪛', node: 'o-run-insert', base: 'iz',
+      vs: { box: -0.8, blitz: -0.3, c0: -0.4, fire: -0.2 },
+      diagram: {
+        off: 'wing11', paths: {
+          LT: blk([[-1.2, 0.8], [-0.9, 1.3]]), LG: blk([[0.4, 0.9], [-0.2, 3.8]]), C: blk([[-0.4, 0.8], [-0.1, 1.6]]), RG: blk([[1.0, 0.8], [1.5, 1.6]]), RT: blk([[1.8, 0.8], [2.2, 1.5]]),
+          TE: { block: true, delay: 0.05, path: [[-4.5, 0.9], [-3.4, 5.4]] },
+          QB: { delay: 0.85, path: [[-1.8, -0.6]] }, HB: { delay: 0.3, path: [[2.5, 1.6], [3.5, 5.8], [3.7, 11.5]] },
+          X: blk([[0, 4]]), SL: blk([[1, 5]]), Z: blk([[0, 4.5]]),
+        },
+        ball: [['hand', 'HB', 0.85]],
       },
     },
     toss20: {

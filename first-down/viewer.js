@@ -196,8 +196,8 @@
     return V;
   }
 
-  // Gelber Kreis im Read: Den nimmt gleich ein Vorblocker
-  const leadNote = ro => ro.kind === 'run' && (ro.leads || []).length ? '<small>Gelb: Den nimmt der Lead Blocker</small>' : '';
+  // Gelber Kreis im Read: Den nimmt gleich ein Vorblocker oder ein Blocker aus dem Double Team
+  const leadNote = ro => ro.kind === 'run' && (ro.leads || []).length ? '<small>Gelb: Den nimmt gleich ein Blocker</small>' : '';
   // ---------- Platz: Tafel, Feld und Panel ins Bild rücken (Größen: fd.css, „Spielfläche“) ----------
   const mq = q => !!(window.matchMedia && window.matchMedia(q).matches), upright = () => mq('(orientation: portrait)');
   const inFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('pseudo-fs'));

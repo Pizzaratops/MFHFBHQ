@@ -24,11 +24,11 @@ const CAREER_TEAMS = {
   yetis: { city: 'Eisental', name: 'Yetis', emoji: '❄️', abbr: 'EIS', jersey: '#e9f1f7', trim: '#3a6ea5', helmet: '#3a6ea5', stripe: '#e9f1f7', pants: '#3a6ea5', end: '#3a6ea5',
     style: 'Harte Box und enge Man Coverage. Vorne mit Fullback und drei Tight Ends.', off: { power: 1.5, iso: 1.5, iz: 1, iz13: 1, pa: 1, pa13: 0.6, quick: 1 }, def: { box: 2.2, c2: 0.5, man: 2, blitz: 0.8 }, rating: 74 },
   skorpione: { city: 'Wüstental', name: 'Skorpione', emoji: '🦂', abbr: 'WÜS', jersey: '#c8752a', trim: '#2b2b2b', helmet: '#2b2b2b', stripe: '#c8752a', pants: '#e8d9b5', end: '#c8752a',
-    style: 'Laufen, laufen, laufen, auch aus der Shotgun.', off: { iz: 2.5, oz: 1.5, power: 2, iso: 1.5, iz13: 0.8, toss20: 0.8, pa: 1, pa13: 0.4, quick: 1.2 }, def: { box: 1, c2: 1, man: 1, blitz: 1 }, rating: 76 },
+    style: 'Laufen, laufen, laufen, auch aus der Shotgun.', off: { iz: 2.2, insert: 0.8, oz: 1.5, power: 2, iso: 1.5, iz13: 0.8, toss20: 0.8, pa: 1, pa13: 0.4, quick: 1.2 }, def: { box: 1, c2: 1, man: 1, blitz: 1 }, rating: 76 },
   moewen: { city: 'Sturmhafen', name: 'Möwen', emoji: '🕊️', abbr: 'STU', jersey: '#1d3557', trim: '#f1faee', helmet: '#f1faee', stripe: '#1d3557', pants: '#f1faee', end: '#1d3557',
     style: 'Wirft viel, besonders kurz und mittel, gern aus Trips und Bunch.', off: { quick: 2.2, stick: 1, mid: 1.6, mesh: 0.8, flood: 0.8, deep: 1, screen: 1.2, iz: 1, draw: 0.6 }, def: { box: 0.5, c2: 2, man: 1.2, blitz: 0.8 }, rating: 78 },
   greifen: { city: 'Goldküste', name: 'Greifen', emoji: '🦅', abbr: 'GOL', jersey: '#2a2a2a', trim: '#d4af37', helmet: '#d4af37', stripe: '#2a2a2a', pants: '#d4af37', end: '#2a2a2a',
-    style: 'Der Champion: kann alles, aus jeder Formation.', off: { iz: 1.3, oz: 0.8, power: 0.8, iz13: 0.5, toss20: 0.5, draw: 0.5, quick: 1.2, stick: 0.6, mid: 1, mesh: 0.6, flood: 0.6, deep: 0.8, verts: 0.4, screen: 0.8, pa: 1, pa13: 0.4 }, def: { box: 1, c2: 1, man: 1, blitz: 1 }, rating: 82 },
+    style: 'Der Champion: kann alles, aus jeder Formation.', off: { iz: 1.1, insert: 0.4, oz: 0.8, power: 0.8, iz13: 0.5, toss20: 0.5, draw: 0.5, quick: 1.2, stick: 0.6, mid: 1, mesh: 0.6, flood: 0.6, deep: 0.8, verts: 0.4, screen: 0.8, pa: 1, pa13: 0.4 }, def: { box: 1, c2: 1, man: 1, blitz: 1 }, rating: 82 },
 };
 
 // Spielerpositionen im Kader (je 6 Schlüsselspieler)
@@ -91,11 +91,11 @@ const CAREER_WEEKS = [
     drills: [{ type: 'call', look: 'blitz' }, { type: 'read', o: 'quick', d: 'blitz' }, { type: 'call', look: 'man' }],
   },
   {
-    n: 5, title: 'Play-Action und Power', opp: 'yetis', unlock: ['pa', 'power', 'iso', 'iz13', 'pa13', 'toss20'], help: false, defense: false,
+    n: 5, title: 'Play-Action und Power', opp: 'yetis', unlock: ['pa', 'power', 'iso', 'insert', 'iz13', 'pa13', 'toss20'], help: false, defense: false,
     goal: 'Play-Action gegen eine Box, die auf den Run wartet, und Power-Runs bei kurzer Distanz. Ab jetzt stellt sich der Gegner auf deine {Tendency|Tendencies} ein.',
     lesson: [
       { t: 'Play-Action', x: 'Der QB macht einen Handoff-Fake. Die Linebacker machen einen Schritt nach vorne, und hinter ihnen wird es frei. Das klappt am besten, wenn die Defense den Run fürchtet, also gegen 8 in der Box.', demo: { o: 'pa', d: 'box', target: 'best', dec: { type: 'comp', yac: 5 } }, more: 'o-pass-pa' },
-      { t: 'Power und Iso', x: 'Bei 3rd & 1 brauchst du Power: Beim {Pull} zieht ein Guard auf die andere Seite und blockt vorneweg, beim Iso räumt der {FB} den Linebacker weg. Lauf dorthin, wo die {Lead Blocker} hingehen. Wen sie gleich umräumen, siehst du im Standbild gelb. Der zählt nicht mit.', demo: { o: 'power', d: 'man', lane: 'best', dec: { type: 'run', yards: 4 } }, more: 'o-run-power' },
+      { t: 'Power und Iso', x: 'Bei 3rd & 1 brauchst du Power: Beim {Pull} zieht ein Guard auf die andere Seite und blockt vorneweg, beim Iso räumt der {FB} den Linebacker weg. Lauf dorthin, wo die {Lead Blocker} hingehen. Wen sie gleich umräumen, siehst du im Standbild gelb. Der zählt nicht mit. Das gilt auch für den {LB}, zu dem gleich ein {Double Team} weitergeht.', demo: { o: 'power', d: 'man', lane: 'best', dec: { type: 'run', yards: 4 } }, more: 'o-run-power' },
       { t: 'Tendencies: Der Gegner merkt sich deine Calls', x: 'Callst du oft dasselbe, stellt sich die Defense darauf ein ({Tendency}). Läufst du ständig, stehen bald 8 Mann in der {Box}. Das kannst du ausnutzen: erst ein paar Runs, dann {Play-Action}. Reagiert dein Gegner, steht im Spiel ein Hinweis mit 📣.', demo: { o: 'pa13', d: 'box', target: 'best', dec: { type: 'comp', yac: 15 } }, more: 'o-pass-pa13' },
     ],
     tip: 'Merksatz: Die Box beißt an, dahinter ist Platz. Kurze Distanz = Power.',
