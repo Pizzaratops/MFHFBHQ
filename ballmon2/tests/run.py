@@ -366,6 +366,7 @@ VOR_LEG = dict(bracho=('messis', 10, 18, 'left'), atlan=('portus', 11, 18, 'left
 KENNT = """(G,p)=>{const X=__bm.K30.regeln,g=G.leg;if(!g)return null;const o=p.haltung.o,r=Math.random;let k;
   if(g.art==='mit')k=o.includes(g.k)?g.k:o[Math.floor(r()*2)];
   else if(g.art==='lass')k=(g.faul||0)<1&&r()<.6?o[1]:X.mutig(p.haltung);
+  else if(g.art==='schatten'){const l=G.letzte[G.letzte.length-1]||'R',a=(g.war||[]).slice(-2),z=['me','foe','gleich'].find(q=>!a.includes(q));k=X.DREI.find(k=>(k===l?'gleich':X.BEATS[k]===l?'me':'foe')===z)}
   else if(g.art==='beides')k=g.nacht?(r()<.7?o[1]:X.mutig(p.haltung)):r()<.3?X.mutig(p.haltung):X.sicher(p.haltung);
   else{const V=p.vorh,h=X.DREI.slice().sort((a,b)=>V[b]-V[a])[0];k=r()<.75?X.LOSES[X.LOSES[h]]:X.DREI[Math.floor(r()*3)]}
   return{m:X.zuege(G,'me','a').find(z=>z.k===k&&!z.sp)}}"""
@@ -442,15 +443,34 @@ def t_kapseln_am_weg(pw, url):
     g = offen(pw, url, siegel=8, kap=1, map='route7', x=13, y=2, dir='up'); g.auto(); g.page.keyboard.press('Enter'); g.idle(500); g.page.keyboard.press('Enter'); g.idle(300); d = g.saved(); eq([d['kap'], sum(d['items'])], [3, 1], 'genommen'); eq(g.errors, [], 'Fehler'); g.close()
 
 
+def t_dex_zaehlt_mit(pw, url):
+    """Das Spiel merkt sich, wer schon dabei war, auch wenn es weg ist. Alte Spielstände bekommen die Vorstufen dazu. Die Dex-Seite zeigt es an."""
+    g = offen(pw, url, party=[mon(0, 40), mon(13, 40)], box=[mon(8, 9)]); n0 = g.js('__bm.dex'); assert n0 >= 3, n0; g.auto(); g.js("async()=>{const P=__bm.P;P.party.pop();P.party.push({sid:9,lvl:9,xp:0,hp:null,bind:50})}"); g.js("()=>document.getElementById('codeBtn').click()"); g.page.wait_for_timeout(300)
+    d = g.saved(); eq(g.js('__bm.dex'), n0 + 1, 'einer mehr, keiner weniger'); assert len(d['dx']) == 38, d['dx']; eq(g.errors, [], 'Fehler')
+    g.page.goto(url.replace('index.html', 'dex.html')); g.page.wait_for_selector('.zahl'); t = g.page.inner_text('.zahl'); assert t.startswith(f'{n0 + 1} von 151'), t; da = g.js("[...document.querySelectorAll('.da b')].map(b=>b.textContent)"); eq(len(da), n0 + 1, 'Kacheln'); assert {'Glimmzisch', 'Pyrothon', 'Hoppkick', 'Igelball'} <= set(da), da
+    g.page.click('[data-f=Dabei]'); eq(g.js("[...document.querySelectorAll('.alle a')].filter(a=>!a.hidden).length"), n0 + 1, 'Filter'); eq(g.errors, [], 'Fehler auf der Dex-Seite'); g.close()
+    g = offen(pw, url, **dict(d, party=[mon(9, 9)], box=[])); eq(g.js('__bm.dex'), n0 + 1, 'nach dem Laden'); g.close()
+
+
+def t_eklipse_im_traum(pw, url):
+    """Nach dem freien Ende und mit Solaris: auf der Bank auf Route 1 einschlafen. Eklipse macht nach, was man gerade gemacht hat, und kommt mit, wenn es nie zweimal gleich ausgeht."""
+    V = make_save(**{**QVOLL, 'au': dict(ein=1, seed=3, r=4, da=1, ines=2, varga=1, aur=1, uvor=1, ende='frei', ov=1, gw=1, weg=1), 'li': 1, 'se': 1, 'oi': 1, 'pi': 1, 'lg': dict(solaris='da')}); da = dict(map='route', x=9, y=25, dir='up')
+    g = offen(pw, url, **{**V, 'lg': {}, **da}); g.auto(tempo=.001, ms=8); g.page.keyboard.press('Enter'); g.idle(600); assert 'SUPERB OWL' not in g.log(), 'erst nach Solaris'; g.close()
+    g = offen(pw, url, **{**V, **da}); g.auto(tempo=.001, ms=8); g.js('()=>{window.__wild=(G,p)=>{const X=__bm.K30.regeln,o=X.zuege(G,"me","a");return{m:o.find(z=>z.k==="R"&&!z.sp)}}}')  # immer derselbe Zug: kein Spaß
+    g.page.keyboard.press('Enter'); g.idle(900); d = g.saved(); L = g.log(); eq([d['lg']['eklipse'], len(d['party'])], [2, 4], 'noch nicht'); assert 'noch 38 Sekunden' in L and 'einen Zug zu spät' in L and 'Leg dich ruhig noch mal hin' in L, L[-500:]
+    g.js('()=>{window.__wild=' + KENNT + '}'); g.page.keyboard.press('Enter'); g.idle(900); d = g.saved(); L = g.log(); eq([d['lg']['eklipse'], d['party'][-1]['sid'], d['q']['traum'], d['map']], ['da', 4, 2, 'route'], 'mitgekommen'); assert 'Keiner pfeift' in L and 'Aus einem TRAUM!' in L, L[-500:]
+    n = len(L); g.page.keyboard.press('Enter'); g.idle(600); assert 'SUPERB' not in g.log()[n:]; eq(g.errors, [], 'Fehler'); g.close()
+
+
 def t_entwicklung_mit_b_abbrechen(pw, url):
     """B oder der Knopf hält eine Entwicklung auf. Beim nächsten Level versucht das Ballmon es wieder. Bindung gibt es nur beim ersten Mal."""
     lvl = "async()=>{const m=__bm.P.party[0],l=m.lvl;for(let i=0;i<40&&m.lvl===l;i++)await __bm.K30.erfahrung([m],120)}"
     g = offen(pw, url, map='altus', x=10, y=8, siegel=2, party=[mon(0, 15, 60)]); g.auto(tempo=.4)
+    # Der Knopf ist mit reduzierter Bewegung nur kurz da. Deshalb drückt ein Beobachter, sobald er erscheint
+    g.js('''()=>{const k=document.getElementById('evoStopp');window.__da=0;new MutationObserver(()=>{if(k.hidden)return;window.__da++;if(window.__s==='taste')dispatchEvent(new KeyboardEvent('keydown',{key:'x',bubbles:true}));if(window.__s==='knopf')k.click()}).observe(k,{attributes:true,attributeFilter:['hidden']})}''')
     for n, (stopp, name, bind) in enumerate((('taste', 'Glimmzisch', 62), ('knopf', 'Glimmzisch', 62), ('', 'Qualmback', 62))):
-        g.js(f"()=>{{window.__f=0;({lvl})().then(()=>window.__f=1)}}"); g.wait("!document.getElementById('evoStopp').hidden", 20000)
-        if stopp == 'taste': g.page.keyboard.press('x')
-        if stopp == 'knopf': g.js("()=>document.getElementById('evoStopp').click()")
-        g.wait('window.__f===1', 30000); eq(g.js('[__bm.STARTERS[__bm.P.party[0].sid].name,__bm.P.party[0].lvl,__bm.P.party[0].bind]'), [name, 16 + n, bind], stopp or 'laufen lassen'); eq(g.js("document.getElementById('evoStopp').hidden"), True, 'Knopf weg')
+        g.js(f"()=>{{window.__s='{stopp}';window.__f=0;({lvl})().then(()=>window.__f=1)}}")
+        g.wait('window.__f===1', 30000); eq(g.js('[__bm.STARTERS[__bm.P.party[0].sid].name,__bm.P.party[0].lvl,__bm.P.party[0].bind]'), [name, 16 + n, bind], stopp or 'laufen lassen'); eq(g.js("[document.getElementById('evoStopp').hidden,window.__da]"), [True, n + 1], 'Knopf')
     eq(g.errors, [], 'Fehler'); g.close()
 
 

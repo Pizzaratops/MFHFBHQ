@@ -186,6 +186,18 @@ def bayou_(b):
 @kulisse('arena', 2)
 def arena_(b):
     k = Kul().himmel(['#101830', '#1c2848', '#2c3c64']); k.raenge(11, 40, ['#e8742a', '#f8f8f0', '#58a0d8', '#f8d040', '#c84848'], '#34446c', b, luft='#24305c', dunst=.4); [k.mast(x, 1, 12) for x in (30, 118, 206)]; return k.bande(40, [(50, '#e8742a', 'BALL', W2), (50, '#34446c', None, ''), (50, '#3c70a0', 'MON', W2), (50, '#34446c', None, '')])
+def traumstadion(b, voll):
+    """Superb Owl: das Stadion aus dem Traum, Violett und Gold. voll = 0: dasselbe Stadion, wenn alle gegangen sind"""
+    k = Kul().himmel(['#180c38', '#2c1454', '#4c2070'], 0, 12); [k.set(hs(i, 3) % BR, hs(i, 5) % 9, '#c8b0f0') for i in range(26)]
+    k.r(0, 9, BR, 39, '#2c1848'); k.raenge(12, 24, ['#f8d040', '#fff4b0', '#c048f0', '#f8f8f0', '#e8742a'], '#4c2c74', b, luft='#2c1454', dunst=.5, voll=voll, treppe=60, reihe=4); k.raenge(26, 41, ['#f8d040', '#fff4b0', '#c048f0', '#f8f8f0', '#e8742a', '#58d0f8'], '#5c3488', b, luft='#2c1454', dunst=.26, voll=voll, treppe=40)
+    for y, h in ((9, 3), (23, 3)): k.r(0, y, BR, h, '#c8901c').r(0, y, BR, 1, '#fff0a0').r(0, y + h - 1, BR, 1, '#7c4c10'); [k.r(x, y + 1, 2, 1, '#fff8d8') for x in range(3, BR, 9)]
+    k.r(98, 3, 44, 20, '#7c4c10').r(99, 4, 42, 18, '#f0b830').r(99, 4, 42, 1, '#fff0a0').r(101, 6, 38, 14, '#1c0c34')
+    for dx, dy, w, h, c in ((0, 0, 14, 11, '#c8901c'), (1, 1, 12, 9, '#f8d050'), (0, -1, 3, 2, '#c8901c'), (11, -1, 3, 2, '#c8901c'), (2, 2, 4, 4, '#fffbe0'), (8, 2, 4, 4, '#fffbe0'), (3, 3, 2, 2, '#241038'), (9, 3, 2, 2, '#241038'), (6, 5, 2, 3, '#e8742a'), (3, 8, 8, 2, '#c8901c')): k.r(113 + dx, 8 + dy, w, h, c)
+    return k.bande(40, [(60, '#f0b830', 'SUPERB OWL', '#4c1c74'), (60, '#4c2c84', None, '')])
+@kulisse('superb', 2)
+def superb_(b): return traumstadion(b, 10)
+@kulisse('leer', 1)
+def leer_(b): return traumstadion(b, 0)
 # ---------- Landschaften ----------
 @kulisse('wiese')
 def wiese_(b):
