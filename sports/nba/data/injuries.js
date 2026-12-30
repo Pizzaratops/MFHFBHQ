@@ -1,10 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T20:39:57.785Z",
+  "updated": "2026-12-30T21:37:46.087Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
+    "Alperen Sengun": ["HOU","Day-To-Day","GTD","2026-12-30","Hand",0,"2026-12-30"],
     "Anthony Davis": ["GS","Out","OUT","2027-01-02","Not Injury Related",0,"2026-12-29"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -31,6 +32,7 @@ const NBA_INJURIES = {
     "Draymond Green": ["WSH","Out","OUT","2027-01-05","Not Injury Related",0,"2026-12-30"],
     "Felix Okpara": ["WSH","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-30"],
     "Franz Wagner": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-23"],
+    "Fred VanVleet": ["HOU","Out","OUT","2027-01-01","Knee",0,"2026-12-30"],
     "Gabe Vincent": ["SAC","Day-To-Day","GTD","2026-12-31","Knee",0,"2026-12-30"],
     "Gary Payton II": ["GS","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-30"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
@@ -65,6 +67,7 @@ const NBA_INJURIES = {
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keegan Murray": ["SAC","Out","GTD","2026-12-31","Ankle",0,"2026-12-24"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
+    "Kevin Durant": ["HOU","Out","OUT","2027-01-01","Rest",0,"2026-12-30"],
     "Koa Peat": ["PHX","Out","OUT","2027-01-02","Ankle",0,"2026-12-24"],
     "Kon Knueppel": ["CHA","Out","OUT","2027-01-07","Hamstring",0,"2026-12-29"],
     "Kris Murray": ["MEM","Day-To-Day","GTD","2027-01-03","Back",0,"2026-12-30"],
