@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-29T23:54:05.669Z",
+  "updated": "2026-12-30T00:20:45.855Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -55,9 +55,8 @@ const NBA_INJURIES = {
     "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2027-01-01","Ankle",0,"2026-12-26"],
-    "Josh Okogie": ["UTAH","Day-To-Day","GTD","2026-12-30","Back",0,"2026-12-28"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
-    "Jusuf Nurkic": ["UTAH","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-28"],
+    "Jusuf Nurkic": ["UTAH","Out","OUT","2027-01-01","Foot",0,"2026-12-30"],
     "Karim Lopez": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keegan Murray": ["SAC","Out","OUT","2026-12-31","Ankle",0,"2026-12-24"],
@@ -109,7 +108,7 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-10"],
     "Tyler Nickel": ["NY","Day-To-Day","GTD","2026-12-29","Hamstring",0,"2026-12-28"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
-    "Victor Wembanyama": ["SA","Day-To-Day","GTD","2026-12-29","Ankle",0,"2026-12-28"],
+    "Victor Wembanyama": ["SA","Day-To-Day","","","",0,"2026-12-28"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Will Richard": ["GS","Day-To-Day","GTD","2026-12-30","Back",0,"2026-12-29"],
     "Will Riley": ["WSH","Day-To-Day","GTD","2026-12-30","Head",0,"2026-12-29"]
