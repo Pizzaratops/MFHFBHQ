@@ -2,13 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-29",
   "games": [
-    "San Diego State Aztecs @ UCLA Bruins (7:30 - 2nd)",
-    "Yale Bulldogs @ San Francisco Dons (0:42 - 2nd)",
-    "Pepperdine Waves @ Loyola Marymount Lions (2:41 - 2nd)",
-    "Princeton Tigers 87 @ Saint Mary's Gaels 97 (Final)",
-    "South Dakota State Jackrabbits @ Nevada Wolf Pack (End of 2nd)",
-    "Air Force Falcons @ Utah Utes (3:01 - 2nd)",
-    "Samford Bulldogs 64 @ Alabama Crimson Tide 82 (Final)",
     "Seattle U Redhawks 76 @ Illinois Fighting Illini 99 (Final)",
     "East Texas A&M Lions 66 @ Texas Longhorns 97 (Final)",
     "Texas A&M-Corpus Christi Islanders 58 @ Houston Cougars 95 (Final)",
@@ -16,6 +9,7 @@
     "Virginia Cavaliers 74 @ Clemson Tigers 65 (Final)",
     "Long Island University Sharks 48 @ Florida Gators 77 (Final)",
     "Alcorn State Braves 71 @ Vanderbilt Commodores 106 (Final)",
+    "San Diego State Aztecs 84 @ UCLA Bruins 85 (Final)",
     "LSU New Orleans Privateers 58 @ Kansas Jayhawks 93 (Final)",
     "Pacific Tigers 53 @ Utah State Aggies 81 (Final)",
     "NC State Wolfpack 75 @ Miami Hurricanes 85 (Final)",
@@ -56,10 +50,16 @@
     "Fresno State Bulldogs 48 @ UC Irvine Anteaters 94 (Final)",
     "Lamar Cardinals 106 @ Boise State Broncos 118 (Final)",
     "Valparaiso Beacons 78 @ Bradley Braves 82 (Final)",
-    "Southern Illinois Salukis 71 @ Arizona State Sun Devils 92 (Final)"
+    "Southern Illinois Salukis 71 @ Arizona State Sun Devils 92 (Final)",
+    "Yale Bulldogs 61 @ San Francisco Dons 77 (Final)",
+    "Pepperdine Waves 77 @ Loyola Marymount Lions 80 (Final)",
+    "Princeton Tigers 87 @ Saint Mary's Gaels 97 (Final)",
+    "South Dakota State Jackrabbits 64 @ Nevada Wolf Pack 86 (Final)",
+    "Air Force Falcons 98 @ Utah Utes 95 (Final/OT)",
+    "Samford Bulldogs 64 @ Alabama Crimson Tide 82 (Final)"
   ],
   "leagueAvg": {
-    "fg": 48.2,
-    "ft": 71.1
+    "fg": 47.8,
+    "ft": 70.4
   }
 }
