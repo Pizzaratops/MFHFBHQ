@@ -3905,9 +3905,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910211",
-      line: "Chicago Bulls @ Atlanta Hawks (7:52 - 1st)",
+      line: "Chicago Bulls @ Atlanta Hawks (2:56 - 2nd)",
       completed: false,
-      statusText: "7:52 - 1st",
+      statusText: "2:56 - 2nd",
       away: {
         abbr: "CHI", name: "Chicago Bulls", score: null,
         players: [
@@ -3923,9 +3923,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910212",
-      line: "Orlando Magic @ Charlotte Hornets (6:14 - 1st)",
+      line: "Orlando Magic @ Charlotte Hornets (6:54 - 2nd)",
       completed: false,
-      statusText: "6:14 - 1st",
+      statusText: "6:54 - 2nd",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -3941,9 +3941,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910213",
-      line: "LA Clippers @ Indiana Pacers (7:15 - 1st)",
+      line: "LA Clippers @ Indiana Pacers (3:55 - 2nd)",
       completed: false,
-      statusText: "7:15 - 1st",
+      statusText: "3:55 - 2nd",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
