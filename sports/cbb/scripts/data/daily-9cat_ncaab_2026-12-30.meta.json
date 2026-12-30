@@ -1,0 +1,34 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-30",
+  "games": [
+    "New Haven Chargers @ Nebraska Cornhuskers (12:00 - 2nd)",
+    "Temple Owls @ Rice Owls (15:03 - 2nd)",
+    "Stanford Cardinal @ Notre Dame Fighting Irish (13:15 - 2nd)",
+    "Toledo Rockets 61 @ Michigan Wolverines 86 (Final)",
+    "Oregon Ducks @ Ohio State Buckeyes (12/30 - 4:00 PM EST)",
+    "Seton Hall Pirates @ DePaul Blue Demons (12/30 - 4:00 PM EST)",
+    "California Golden Bears @ North Carolina Tar Heels (12/30 - 4:00 PM EST)",
+    "St. John's Red Storm @ Providence Friars (12/30 - 6:00 PM EST)",
+    "USC Trojans @ Purdue Boilermakers (12/30 - 6:00 PM EST)",
+    "Saint Louis Billikens @ Fordham Rams (12/30 - 7:00 PM EST)",
+    "Richmond Spiders @ George Mason Patriots (12/30 - 7:00 PM EST)",
+    "Rhode Island Rams @ Saint Joseph's Hawks (12/30 - 7:00 PM EST)",
+    "La Salle Explorers @ Dayton Flyers (12/30 - 7:00 PM EST)",
+    "Davidson Wildcats @ Duquesne Dukes (12/30 - 7:00 PM EST)",
+    "Duke Blue Devils @ Georgia Tech Yellow Jackets (12/30 - 7:30 PM EST)",
+    "Tulane Green Wave @ UAB Blazers (12/30 - 7:30 PM EST)",
+    "South Florida Bulls @ Tulsa Golden Hurricane (12/30 - 8:00 PM EST)",
+    "VCU Rams @ St. Bonaventure Bonnies (12/30 - 8:00 PM EST)",
+    "George Washington Revolutionaries @ Loyola Chicago Ramblers (12/30 - 8:00 PM EST)",
+    "Colorado State Rams @ Wisconsin Badgers (12/30 - 8:00 PM EST)",
+    "Xavier Musketeers @ Georgetown Hoyas (12/30 - 8:00 PM EST)",
+    "Louisville Cardinals @ Virginia Tech Hokies (12/30 - 8:00 PM EST)",
+    "East Carolina Pirates @ Memphis Tigers (12/30 - 9:30 PM EST)",
+    "Western Oregon Wolves @ Oregon State Beavers (12/30 - 10:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 53.2,
+    "ft": 82.4
+  }
+}
