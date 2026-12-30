@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T20:01:19.429Z",
+  "updated": "2026-12-30T20:25:29.145Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -45,13 +45,13 @@ const NBA_INJURIES = {
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaxson Hayes": ["UTAH","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-30"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-03","Knee",0,"2026-12-14"],
-    "Jaylen Brown": ["PHI","Day-To-Day","GTD","2026-12-30","Hamstring",0,"2026-12-30"],
     "Jaylen Clark": ["MIN","Day-To-Day","GTD","2026-12-31","Hamstring",0,"2026-12-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2027-01-06","Illness",0,"2026-12-28"],
     "Jaylon Tyson": ["CLE","Out","OUT","2027-01-02","Ankle",0,"2026-12-23"],
     "Jett Howard": ["DAL","Out","OUT","2027-01-04","Knee",0,"2026-12-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
+    "Joel Embiid": ["PHI","Out","OUT","2027-01-01","Ankle",0,"2026-12-30"],
     "John Collins": ["DET","Out","OUT","2027-01-05","Ankle",0,"2026-12-29"],
     "Jonathan Isaac": ["ORL","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
@@ -73,6 +73,7 @@ const NBA_INJURIES = {
     "Kyshawn George": ["WSH","Out","OUT","2027-01-01","Groin",0,"2026-12-30"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-30","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","GTD","2026-12-31","Foot",0,"2026-12-29"],
+    "LeBron James": ["PHI","Out","OUT","2027-01-01","Back",0,"2026-12-30"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-31","Lower Leg",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Michael Porter Jr.": ["NO","Day-To-Day","GTD","2026-12-30","Illness",0,"2026-12-30"],
