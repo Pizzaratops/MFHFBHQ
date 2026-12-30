@@ -9359,7 +9359,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-29": {
-      games: ["Chicago Bulls 111 @ Atlanta Hawks 112 (Final)","Orlando Magic 79 @ Charlotte Hornets 102 (Final)","LA Clippers 118 @ Indiana Pacers 120 (Final)","Miami Heat 99 @ Dallas Mavericks 115 (Final)","San Antonio Spurs 123 @ Memphis Grizzlies 104 (Final)","Milwaukee Bucks 104 @ Oklahoma City Thunder 116 (Final)","Brooklyn Nets @ Portland Trail Blazers (4:07 - 2nd)","Philadelphia 76ers @ Sacramento Kings (4:35 - 2nd)","Houston Rockets @ Los Angeles Lakers (3:55 - 1st)"],
+      games: ["Chicago Bulls 111 @ Atlanta Hawks 112 (Final)","Orlando Magic 79 @ Charlotte Hornets 102 (Final)","LA Clippers 118 @ Indiana Pacers 120 (Final)","Miami Heat 99 @ Dallas Mavericks 115 (Final)","San Antonio Spurs 123 @ Memphis Grizzlies 104 (Final)","Milwaukee Bucks 104 @ Oklahoma City Thunder 116 (Final)","Brooklyn Nets @ Portland Trail Blazers (8:57 - 4th)","Philadelphia 76ers @ Sacramento Kings (11:35 - 4th)","Houston Rockets @ Los Angeles Lakers (Halftime)"],
       leagueAvg: { fg: 45.3, ft: 77.1 },
       players: [
         { rank: 1, name: "Cooper Flagg", team: "DAL", min: 37, pts: 39, reb: 11, ast: 10, stl: 3, blk: 3, to: 0, tpm: 5, fgPct: 44.8, ftPct: 100, composite: 20.02, zScores: { pts: 3.689, reb: 2.314, ast: 3.058, stl: 2.202, blk: 2.632, tpm: 2.608, fgImpact: -0.095, ftImpact: 2.703, to: 0.911 } },

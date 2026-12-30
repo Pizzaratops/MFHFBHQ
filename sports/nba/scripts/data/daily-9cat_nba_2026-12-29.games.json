@@ -4024,9 +4024,9 @@
     },
     {
       "id": "401910217",
-      "line": "Brooklyn Nets @ Portland Trail Blazers (4:07 - 2nd)",
+      "line": "Brooklyn Nets @ Portland Trail Blazers (8:57 - 4th)",
       "completed": false,
-      "statusText": "4:07 - 2nd",
+      "statusText": "8:57 - 4th",
       "away": {
         "abbr": "BKN",
         "name": "Brooklyn Nets",
@@ -4042,9 +4042,9 @@
     },
     {
       "id": "401910218",
-      "line": "Philadelphia 76ers @ Sacramento Kings (4:35 - 2nd)",
+      "line": "Philadelphia 76ers @ Sacramento Kings (11:35 - 4th)",
       "completed": false,
-      "statusText": "4:35 - 2nd",
+      "statusText": "11:35 - 4th",
       "away": {
         "abbr": "PHI",
         "name": "Philadelphia 76ers",
@@ -4060,9 +4060,9 @@
     },
     {
       "id": "401910219",
-      "line": "Houston Rockets @ Los Angeles Lakers (3:55 - 1st)",
+      "line": "Houston Rockets @ Los Angeles Lakers (Halftime)",
       "completed": false,
-      "statusText": "3:55 - 1st",
+      "statusText": "Halftime",
       "away": {
         "abbr": "HOU",
         "name": "Houston Rockets",
