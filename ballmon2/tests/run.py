@@ -406,6 +406,54 @@ def t_neue_vielper(pw, url):
         eq(g.js('__bm.STARTERS[__bm.P.party[0].sid].name'), n, m); eq(g.errors, [], 'Fehler'); g.close()
 
 
+def bm2(d):
+    """Gepackter Spielstand-Code, wie er im QR-Code steckt"""
+    import base64, zlib
+    c = zlib.compressobj(9, zlib.DEFLATED, -15); t = base64.urlsafe_b64encode(c.compress(json.dumps(d).encode()) + c.flush()).decode().rstrip('='); h = 0x811c9dc5
+    for x in t: h = (h ^ ord(x)) * 0x01000193 & 0xffffffff
+    z = ''
+    while h: h, r = divmod(h, 36); z = '0123456789abcdefghijklmnopqrstuvwxyz'[r] + z
+    return f'BM2.{t}.{z}'
+
+
+def t_qr_code(pw, url):
+    """QR-Code: lässt sich lesen (wenn ein Leser installiert ist), öffnet das Spiel mit dem Stand und lädt erst nach dem Bestätigen. Kaputte Codes werden abgelehnt."""
+    d = make_save(**{**QVOLL, 'name': 'Übertrag', 'box': [mon(i, 20 + i % 9, 50) for i in range(40)]}); g = offen(pw, url, **d); g.page.click('#codeBtn'); g.page.click('#qrBtn'); g.wait("!document.getElementById('qrBild').hidden")
+    try:
+        import io, zxingcpp; from PIL import Image
+        r = zxingcpp.read_barcodes(Image.open(io.BytesIO(g.page.locator('#qrBild').screenshot()))); ziel = r[0].text; assert ziel.startswith(url + '#BM2.'), ziel[:80]
+    except ImportError: ziel = url + '#' + bm2(d)
+    eq(g.errors, [], 'Fehler'); g.close()
+    for adresse, geht in ((ziel, True), (url + '#' + bm2(d), True), (url + '#' + bm2(d)[:-9] + 'x.abc12', False)):
+        b = pw.chromium.launch(); p = b.new_page(); p.goto(adresse); p.wait_for_function("document.getElementById('codeMsg2').textContent"); t = p.inner_text('#codeMsg2')
+        if geht: assert 'Übertrag · 8/8' in t, t; assert '#' not in p.url; p.click('#codeLoad'); p.wait_for_function('__bm.P.name==="Übertrag"&&__bm.F.box.length===40')
+        else: assert 'beschädigt' in t, t; eq(p.is_disabled('#codeLoad'), True, 'gesperrt')
+        b.close()
+
+
+def t_kapseln_am_weg(pw, url):
+    """Auf jeder Route liegen Kapseln: auf freien Feldern, zu Fuß erreichbar, einmal zu nehmen. Alte Spielstände kennen nur die ersten zwei."""
+    g = offen(pw, url, siegel=8, items=[True, False]); L = g.js("()=>__bm.ITEMS.map(i=>[i.k,i.x,i.y,i.taken])"); eq([i[3] for i in L[:3]], [True, False, False], 'alter Stand')
+    schlecht = g.js("""()=>{const b=__bm,o=[];for(const it of b.ITEMS){const M=b.MAPS[it.k],ok=(x,y)=>{const t=(M.g[y]||[])[x];return t!==undefined&&!M.solid.includes(t)&&!M.ents.some(e=>e.visible&&e.x===x&&e.y===y)&&!b.ITEMS.some(i=>i.k===it.k&&i.x===x&&i.y===y)};
+      if(M.solid.includes(M.g[it.y][it.x]))o.push(['Feld',it.k,it.x,it.y]);const R=[];M.g.forEach((r,y)=>[...r].forEach((t,x)=>{if((x===0||y===0||x===M.w-1||y===M.h-1)&&ok(x,y))R.push([x,y])}));
+      const seen=new Set(R.slice(0,1).map(String)),q=R.slice(0,1);while(q.length){const[x,y]=q.shift();for(const[a,c]of[[0,1],[1,0],[-1,0],[0,-1]]){const k=[x+a,y+c];if(ok(...k)&&!seen.has(String(k))){seen.add(String(k));q.push(k)}}}
+      if(![[0,1],[1,0],[-1,0],[0,-1]].some(([a,c])=>seen.has(String([it.x+a,it.y+c]))))o.push(['Weg',it.k,it.x,it.y]);if(R.some(k=>!seen.has(String(k))))o.push(['Rand',it.k])}return o}""")
+    eq(schlecht, [], 'Lage'); eq(sorted({i[0] for i in L}), ['route'] + [f'route{n}' for n in range(2, 9)], 'jede Route'); g.close()
+    g = offen(pw, url, siegel=8, kap=1, map='route7', x=13, y=2, dir='up'); g.auto(); g.page.keyboard.press('Enter'); g.idle(500); g.page.keyboard.press('Enter'); g.idle(300); d = g.saved(); eq([d['kap'], sum(d['items'])], [3, 1], 'genommen'); eq(g.errors, [], 'Fehler'); g.close()
+
+
+def t_entwicklung_mit_b_abbrechen(pw, url):
+    """B oder der Knopf hält eine Entwicklung auf. Beim nächsten Level versucht das Ballmon es wieder. Bindung gibt es nur beim ersten Mal."""
+    lvl = "async()=>{const m=__bm.P.party[0],l=m.lvl;for(let i=0;i<40&&m.lvl===l;i++)await __bm.K30.erfahrung([m],120)}"
+    g = offen(pw, url, map='altus', x=10, y=8, siegel=2, party=[mon(0, 15, 60)]); g.auto(tempo=.4)
+    for n, (stopp, name, bind) in enumerate((('taste', 'Glimmzisch', 62), ('knopf', 'Glimmzisch', 62), ('', 'Qualmback', 62))):
+        g.js(f"()=>{{window.__f=0;({lvl})().then(()=>window.__f=1)}}"); g.wait("!document.getElementById('evoStopp').hidden", 20000)
+        if stopp == 'taste': g.page.keyboard.press('x')
+        if stopp == 'knopf': g.js("()=>document.getElementById('evoStopp').click()")
+        g.wait('window.__f===1', 30000); eq(g.js('[__bm.STARTERS[__bm.P.party[0].sid].name,__bm.P.party[0].lvl,__bm.P.party[0].bind]'), [name, 16 + n, bind], stopp or 'laufen lassen'); eq(g.js("document.getElementById('evoStopp').hidden"), True, 'Knopf weg')
+    eq(g.errors, [], 'Fehler'); g.close()
+
+
 def t_leg_begegnungen(pw, url):
     """Alle neun Legendären: Szene, Spiel nach ihrer Laune, bei vollem Spaß kommen sie mit und stehen danach nicht mehr auf der Karte."""
     for i, (k, (m, x, y, d)) in enumerate(VOR_LEG.items()):
@@ -581,7 +629,11 @@ def t_quest_waiver(pw, url):
 
 def t_quest_niederlage(pw, url):
     """Wer gegen die Waiver verliert, bleibt nicht hängen und kann es noch einmal versuchen."""
-    g = reise(pw, url, make_save(**{**QVOLL, 'party': [dict(mon(0, 5), hp=1)]}, q=dict(scheuche=1)), 'messis', ['Kitzeln']); g.zu('sch3'); eq([g.js('__bm.qs("scheuche")'), g.js('__bm.mode')], [1, 'map'], 'noch offen'); assert 'Bis zum nächsten Mal' in g.log() or 'bis zum nächsten Mal' in g.log(), g.log()[-300:]; g.zu('sch3'); assert 'Noch mal? Ich hab heute Prio' in g.log(); fertig(g)
+    for _ in range(4):  # mit viel Glück gewinnt auch ein Level 5 mit einem Rest Puste
+        g = reise(pw, url, make_save(**{**QVOLL, 'party': [dict(mon(0, 5), hp=1)]}, q=dict(scheuche=1)), 'messis', ['Kitzeln']); g.zu('sch3')
+        if g.js('__bm.qs("scheuche")') == 1: break
+        g.close()
+    eq([g.js('__bm.qs("scheuche")'), g.js('__bm.mode')], [1, 'map'], 'noch offen'); assert 'Bis zum nächsten Mal' in g.log() or 'bis zum nächsten Mal' in g.log(), g.log()[-300:]; g.zu('sch3'); assert 'Noch mal? Ich hab heute Prio' in g.log(); fertig(g)
 
 
 def t_quest_staedte(pw, url):
@@ -630,6 +682,10 @@ def t_notizbuch(pw, url):
     g = offen(pw, url, **{**QVOLL, 'q': dict(anpfiff=5, echo=1)}, map='town', x=12, y=9); eq(g.js("document.getElementById('notizBtn').hidden"), False, 'Knopf'); g.page.keyboard.press('n'); t = g.js("document.getElementById('kbuch').innerText")
     assert 'Geht so' in t and 'Anpfiff' in t and 'Erledigt' in t and 'undefined' not in t, t; g.page.keyboard.down('ArrowRight'); g.page.wait_for_timeout(300); g.page.keyboard.up('ArrowRight'); eq(g.js('__bm.P.x'), 12, 'läuft nicht weg'); g.page.keyboard.press('n'); eq(g.js("document.getElementById('pbook').classList.contains('on')"), False, 'zu')
     eq(g.js("__bm.QUESTS.flatMap(q=>{const o=[];for(let n=0;n<=q.ende;n++){const t=typeof q.notiz==='function'?q.notiz(n):q.notiz[n];if(n&&!t)o.push(q.id+n)}return o})"), [], 'Notizen vollständig'); eq(g.errors, [], 'Fehler'); g.close()
+    assert 'So geht es weiter' in t and 'ohne Ergebnis' in t, t
+    for w, d in (('Route 1', dict(party=[mon(0, 5)])), ('Hilde', {}), ('Sora', dict(siegel=1)), ('Marlo', dict(siegel=2)), ('Bruno', dict(siegel=3)), ('Siccum', dict(siegel=4, sh=2)), ('Mags', dict(siegel=4, sh=2, sc=2)), ('Route 6', dict(siegel=5, sc=2)), ('Vince', dict(siegel=5, sc=2, ne=1)), ('Türsteher', dict(siegel=5, sc=2, ne=1, nl=1)),
+                 ('Kade', dict(siegel=6, sc=2, ne=1)), ('Zahra', dict(siegel=6, sc=2, ne=1, hs=1)), ('Doc', dict(siegel=7, sc=2, ne=1, hs=1)), ('Zug', dict(QVOLL, se=1)), ('Ferrum', dict(QVOLL, se=1, au=dict(ein=1, seed=3, da=1))), ('Thorne', dict(QVOLL, se=1, au=dict(ein=1, seed=3, da=1, r=3))), ('Das Buch ist zu', dict(QVOLL, se=1, au=dict(ein=1, seed=3, da=1, r=4, ende='frei')))):
+        g2 = offen(pw, url, **d); s = g2.js('__bm.weg'); assert w in s and 'undefined' not in s, (w, s); g2.close()
     g = offen(pw, url, **{k: v for k, v in QVOLL.items()}); eq(g.js('[__bm.qs("uebrig"),__bm.MAPS.town.ents.find(e=>e.id==="ada").marke]'), [0, 1], 'alter Stand'); eq(g.errors, [], 'Fehler'); g.close()
 
 

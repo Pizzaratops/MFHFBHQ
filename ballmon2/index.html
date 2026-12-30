@@ -78,7 +78,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 .ktag.an{opacity:1;transform:none;transition:transform .16s cubic-bezier(.3,1.8,.6,1),opacity .1s}.ktag.sieg{transform:scale(1.14);box-shadow:0 0 0 .5cqw #ffd23c}.ktag.ab{opacity:0;transform:translateY(5cqw) rotate(14deg);transition:transform .5s ease-in,opacity .5s .1s}
 .kyd{position:absolute;z-index:2;left:50%;top:21cqw;font:6cqw/1 "Press Start 2P",monospace;color:#fff;-webkit-text-stroke:1.2cqw #1e4a26;paint-order:stroke fill;opacity:0;transform:translateX(-50%)}
 .kyd.f{-webkit-text-stroke-color:#7a3a10}.kyd.rot{color:#ffb0a0;-webkit-text-stroke-color:#6a1a14}.kyd.an{animation:kyd 1.25s forwards}@keyframes kyd{0%{opacity:0;top:27cqw}18%{opacity:1;top:22cqw}72%{opacity:1;top:21cqw}100%{opacity:0;top:18cqw}}
-.knadel #kP,.knadel #kE{opacity:0}.fcam .kszene,.kevo .kbox,.kevo .kpkt{visibility:hidden}
+.knadel #kP,.knadel #kE{opacity:0}.fcam .kszene,.kevo .kbox,.kevo .kpkt{visibility:hidden}#evoStopp{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:4;font:inherit;font-size:max(16px,3.2cqw);min-height:44px;padding:4px 18px;border:3px solid #0c1018;border-radius:8px;background:#2c3648;color:#f4efe0;cursor:pointer}#evoStopp[hidden]{display:none}
 .battle .kunten{display:block;position:absolute;left:0;right:0;bottom:0;height:23.4cqw;z-index:2}
 .battle #tb{left:1.8cqw;right:1.8cqw;top:.8cqw;bottom:1.6cqw;height:auto;padding:1.5cqw 2.4cqw;font-size:3.45cqw;line-height:1.26;cursor:pointer}
 .battle #tbName{top:-4.6cqw;left:1.4cqw;font-size:2.1cqw;padding:1.1cqw 1.8cqw}
@@ -101,6 +101,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 .blatt canvas{width:17cqw;image-rendering:auto}.blatt h2{margin:0;font-size:5cqw;line-height:1.1}.blatt p{margin:0;font-size:3.3cqw;line-height:1.25;color:#444a56}.blatt strong{font-weight:600;color:#b8430c}.blatt button{font:inherit;font-size:max(16px,3.4cqw);font-weight:600;min-height:44px;padding:1cqw 3cqw;border:.6cqw solid #0c1018;border-radius:1.6cqw;background:#c24a10;color:#fff;cursor:pointer}
 #pbook{background:#000a;z-index:6}#kbuch{background:#f8f8f0;border:.9cqw solid #58a0d8;border-radius:1.6cqw;padding:2cqw 2.8cqw;color:#303030;width:92%;max-height:94%;overflow:auto;font-size:max(14px,2.7cqw);line-height:1.3;text-align:left}#kbuch h3{margin:0 0 .4cqw;font-family:"Press Start 2P",monospace;font-size:3cqw}#kbuch ol{margin:1cqw 0;padding-left:1.6em}#kbuch li{margin-bottom:.5em}#kbuch li p{margin:.3em 0 0;color:#505860}#kbuch p{margin:0}#kbuch .kbz{color:#687080}#kbuch img{width:1.15em;image-rendering:auto;vertical-align:-.12em}#kbuch .kbd{margin-top:.3em}#kbuch .go{margin-top:1cqw;text-align:center;color:#687080}
 @container (max-width:600px){#kmenu .n{font-size:3.3cqw}#kmenu .n.lang{font-size:2.8cqw}#kmenu small{font-size:2.4cqw}.battle.wahl #tb{font-size:3.1cqw}#kleiste .n{font-size:2.5cqw}#kleiste small{font-size:2.05cqw}}
+@media (orientation:landscape) and (max-height:560px){#kleiste:has(button:nth-child(6)) img{display:none}#kleiste:has(button:nth-child(6)) button{padding-inline:1cqw;grid-template-columns:minmax(0,1fr) auto}}
 @media (pointer:coarse){.wrap:has(.battle) .pad{display:none}}
 /* Handy hochkant: Bild oben, darunter Text und Züge in Fingergröße */
 @media (max-width:640px) and (orientation:portrait){
@@ -113,8 +114,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 #kleiste.eng .n,#kleiste.eng .q{font-size:15px}#kleiste.eng small{display:block}#kleiste .ohne{grid-template-columns:minmax(0,1fr)}#kleiste .ohne small{grid-column:1}
  .kbox{font-size:4.1cqw;padding:.8cqw 1.8cqw 1cqw}.kbox b.l{font-size:3.5cqw}.kbox b.xl{font-size:2.9cqw}.kpu{font-size:2.2cqw}.kpu>span{height:1.9cqw}.kfuss{font-size:2.7cqw}#kE{width:45cqw;top:8.8cqw}#kP{top:28.6cqw;width:48cqw}.ktag{font-size:3.8cqw}.ktag img{width:4.4cqw}#kTagMe{top:20cqw}.kpkt span{font-size:2cqw}.kpkt b{font-size:3.8cqw}#kUhr,#kWind{font-size:2.05cqw}
  .blatt{border-width:4px;padding:14px 20px;gap:7px}.blatt canvas{width:72px}.blatt h2{font-size:22px}.blatt p{font-size:16px}
- .screen:has(#pbook.on),.screen:has(#ksiegel.on){aspect-ratio:auto;height:min(76vh,540px)}.screen:has(#ksiegel.on){height:330px}.screen:has(#pbook.on) #cv,.screen:has(#ksiegel.on) #cv{height:auto;aspect-ratio:3/2;bottom:auto}
- #teamList div{font-size:12.5px;line-height:1.3}#teamList b{font-size:14px}
+ .screen:has(#pbook.on),.screen:has(#ksiegel.on),.screen:not(.battle):has(#teamOv.on){aspect-ratio:auto;height:min(76vh,540px)}.screen:not(.battle):has(#teamOv.on) #cv{height:auto;aspect-ratio:3/2;bottom:auto}.screen:has(#ksiegel.on){height:330px}.screen:has(#pbook.on) #cv,.screen:has(#ksiegel.on) #cv{height:auto;aspect-ratio:3/2;bottom:auto}
+ #teamOv .go{font-size:13px}#teamList div{font-size:12.5px;line-height:1.3}#teamList b{font-size:14px}
 }
 @media (max-width:365px){#kmenu .yd{display:none}}
 /* Handy quer: Im Kampf passt sich das Bild der Höhe an, damit nichts gescrollt werden muss */
@@ -122,7 +123,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 @media (prefers-reduced-motion:reduce){.kyd.an{opacity:1}}
 #kbuch .plan{list-style:none;padding:0;margin:1cqw 0;columns:2;column-gap:3%}#kbuch .plan li{display:flex;align-items:baseline;gap:.4em;margin:0;padding:.1em .35em;break-inside:avoid;border-radius:.3em;min-height:1.5em}#kbuch .plan i{font-style:normal;color:#687080;min-width:1.2em;text-align:right;font-size:.85em}#kbuch .plan b{white-space:nowrap}#kbuch .plan span{color:#687080;font-size:.85em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#kbuch .plan em{margin-left:auto;font-style:normal;white-space:nowrap;color:#687080}#kbuch .plan .s em{color:#1f7a3a}#kbuch .plan .n em{color:#b03040}#kbuch .plan .jetzt{background:#ffe89a}
 @container (max-width:560px){#kbuch .plan span{display:none}#kbuch .plan{column-gap:5%}}
-#kbuch .noti{list-style:none;padding:0;margin:1cqw 0}#kbuch .noti li{margin:0 0 .5em;padding:.35em .5em;background:#fff6cc;border-left:.35em solid #f0c030;border-radius:.25em}#kbuch .noti span{color:#687080;font-size:.85em;margin-left:.6em}#kbuch .noti p{margin:.1em 0 0}#kbuch .noti .fertig{background:none;border-left-color:#8cc88c;padding:.1em .5em}#kbuch .noti .fertig p{color:#586070;font-size:.92em}
+#kbuch .noti{list-style:none;padding:0;margin:1cqw 0}#kbuch .noti li{margin:0 0 .5em;padding:.35em .5em;background:#fff6cc;border-left:.35em solid #f0c030;border-radius:.25em}#kbuch .noti span{color:#687080;font-size:.85em;margin-left:.6em}#kbuch .noti p{margin:.1em 0 0}#kbuch .noti .weg{background:#dcecfa;border-left-color:#58a0d8}#kbuch .noti .fertig{background:none;border-left-color:#8cc88c;padding:.1em .5em}#kbuch .noti .fertig p{color:#586070;font-size:.92em}
 #toast{position:absolute;left:50%;top:2.2%;transform:translate(-50%,-140%);z-index:5;background:#fff2b0;color:#30281c;border:.6cqw solid #30281c;border-radius:1.2cqw;padding:.7cqw 2cqw;font-size:max(12px,3cqw);line-height:1.2;pointer-events:none;opacity:0;transition:transform .25s ease-out,opacity .25s;white-space:nowrap;max-width:94%}#toast.on{transform:translate(-50%,0);opacity:1}#toast b{margin-right:.5em;color:#a05c00}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 #nameBox form{background:#f8f8f8;border:.9cqw solid #58a0d8;border-radius:1.6cqw;padding:3cqw 4cqw;color:#383838;display:flex;flex-direction:column;gap:2cqw;width:70%}
@@ -138,7 +139,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans
 <div id="kP" class="kbox bui"><div class="r"><b id="kPName"></b><span id="kPLv"></span></div><div class="kpu"><span id="kPArt" style="all:unset">PUSTE</span><span><i id="kPPu"></i></span><em id="kPZahl"></em></div><div class="kfuss"><span id="kPTyp"></span><b id="kPBind"></b><u id="kPForm" hidden></u></div><div class="kep"><i id="kPEp"></i></div></div>
 <div id="kTagMe" class="ktag bui"></div><div id="kTagFoe" class="ktag bui"></div><div id="kYd" class="kyd bui" aria-hidden="true"></div>
 </div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status"></div><button type="button" id="evoStopp" hidden>Bleib so!<span class="maus"> (B)</span></button>
 <div id="pbook" class="ov"><div id="kbuch"></div></div>
 <div id="fade"></div>
 <div id="card"><canvas id="cardCv" width="384" height="384"></canvas><div><b id="cardName"></b><div class="chips" id="cardChips"></div><div id="cardDesc"></div></div></div>
@@ -170,12 +171,16 @@ body.fs .bar2{margin-top:8px;justify-content:center}
 body.fs .bar2 button{min-height:38px;font-size:14px;padding:4px 12px;opacity:.85}
 @media (pointer:coarse){body.fs{--fsx:280px}body.fs .pad{width:100%;max-width:520px}body.fs .bar2 button{white-space:nowrap;font-size:12px;padding:4px 8px}}
 @media (pointer:coarse) and (orientation:landscape){body.fs{--fsx:64px}body.fs .pad{position:fixed;left:0;right:0;bottom:10px;max-width:none;margin:0;padding:0 14px;pointer-events:none;opacity:.7;z-index:10000}body.fs .pad>*{pointer-events:auto}body.fs .dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}body.fs .ab button{width:60px;height:60px}body.fs .bar2{position:fixed;top:4px;right:6px;margin:0}body.fs .bar2 button{min-height:32px;font-size:12px}}
+/* Handy quer ohne Vollbild: Bild in der Mitte, Steuerkreuz links, A und B rechts, alles ohne Scrollen */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){body:not(.fs) .wrap{position:relative;max-width:none;padding:6px 6px 24px}body:not(.fs) .hd{display:none}body:not(.fs) .screen:not(.battle){width:min(calc(100vw - 300px),calc((100vh - 18px)*1.5));width:min(calc(100vw - 300px),calc((100dvh - 18px)*1.5));margin-inline:auto}
+ body:not(.fs) .pad{position:absolute;left:0;right:0;top:calc(50vh - 70px);top:calc(50dvh - 70px);margin:0;padding:0 3px;pointer-events:none}body:not(.fs) .pad>*{pointer-events:auto}body:not(.fs) .dpad{grid-template-columns:repeat(3,47px);grid-template-rows:repeat(3,47px)}body:not(.fs) .ab{gap:8px}body:not(.fs) .ab button{width:62px;height:62px}body:not(.fs) .bar2{margin-top:16px;justify-content:center}}
+.finger{display:none}@media (pointer:coarse){.maus{display:none}.finger{display:inline}}
 </style>
 <div class="pad" aria-label="Touch-Steuerung">
 <div class="dpad"><button class="u" data-d="up" aria-label="Hoch">&#9650;</button><button class="l" data-d="left" aria-label="Links">&#9664;</button><button class="r" data-d="right" aria-label="Rechts">&#9654;</button><button class="d" data-d="down" aria-label="Runter">&#9660;</button></div>
 <div class="ab"><button class="b" data-k="b" aria-label="B-Knopf">B</button><button class="a" data-k="a" aria-label="A-Knopf">A</button></div>
 </div>
-<div class="bar2"><span>Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller) · N: Notizbuch</span><span style="display:flex;gap:8px"><button type="button" id="fsBtn">Vollbild (F)</button><button type="button" id="teamBtn">Team (T)</button><button type="button" id="codeBtn">Spielstand</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="pbBtn">Playbook</button><button type="button" id="planBtn" hidden>Spielplan (P)</button><button type="button" id="notizBtn" hidden>Notizen (N)</button><button type="button" id="tempoBtn">Kampf: normal</button><button type="button" id="mute">Musik: an</button></span></div>
+<div class="bar2"><span><span class="maus">Laufen: Pfeiltasten oder WASD · A: Enter, Leertaste oder Z · B: X (Text schneller) · N: Notizbuch</span><span class="finger">A: reden, lesen, bestätigen · B: Text schneller, zurück</span></span><span style="display:flex;gap:8px"><button type="button" id="fsBtn">Vollbild<span class="maus"> (F)</span></button><button type="button" id="teamBtn">Team<span class="maus"> (T)</span></button><button type="button" id="codeBtn">Spielstand</button><button type="button" id="camBtn">Kamera: an</button><button type="button" id="pbBtn">Playbook</button><button type="button" id="planBtn" hidden>Spielplan<span class="maus"> (P)</span></button><button type="button" id="notizBtn" hidden>Notizen<span class="maus"> (N)</span></button><button type="button" id="tempoBtn">Kampf: normal</button><button type="button" id="mute">Musik: an</button></span></div>
 <style>
 .bar2>span:last-child{flex-wrap:wrap}
 #codeDlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:18px;border:3px solid #0c1018;border-radius:10px;background:#232d3e;color:var(--ink);font:16px/1.45 "Pixelify Sans",system-ui,sans-serif;font-variant-ligatures:none}
@@ -185,12 +190,13 @@ body.fs .bar2 button{min-height:38px;font-size:14px;padding:4px 12px;opacity:.85
 #codeDlg button{font:inherit;min-height:44px;padding:6px 14px;margin:8px 8px 0 0;border:3px solid #0c1018;border-radius:8px;background:#2c3648;color:var(--ink);cursor:pointer}
 #codeDlg button.go{background:#b85018;color:#fff}#codeDlg button:disabled{opacity:.45;cursor:default}
 #codeDlg :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#qrBild{display:block;margin:8px auto;border-radius:6px;image-rendering:pixelated}#qrBild[hidden],#codeDlg button[hidden]{display:none}#codeDlg #qrText:empty{display:none}
 #codeDlg output{display:block;min-height:1.45em;margin-top:8px;color:#ffd166}
 </style>
 <dialog id="codeDlg" aria-labelledby="codeH"><h2 id="codeH">Spielstand</h2>
 <p>Mit dem Code nimmst du deinen Spielstand auf ein anderes Gerät mit oder hebst ihn als Backup auf.</p>
 <h3><label for="codeOut">Dein Code</label></h3><p id="codeInfo"></p><textarea id="codeOut" readonly spellcheck="false"></textarea>
-<button type="button" class="go" id="codeCopy">Code kopieren</button><output id="codeMsg1"></output>
+<button type="button" class="go" id="codeCopy">Code kopieren</button><button type="button" id="qrBtn" hidden>QR-Code zeigen</button><output id="codeMsg1"></output><canvas id="qrBild" hidden role="img" aria-label="QR-Code mit deinem Spielstand"></canvas><p id="qrText" role="status"></p>
 <h3><label for="codeIn">Code laden</label></h3><p>Code hier einfügen. Du siehst erst, was drinsteckt, bevor etwas überschrieben wird.</p><textarea id="codeIn" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="BM1..."></textarea>
 <button type="button" class="go" id="codeLoad" disabled>Spielstand laden</button><button type="button" id="codeBak" hidden>Vorherigen Stand zurückholen</button><button type="button" id="codeAlt" hidden>Stand aus der ersten Fassung holen</button><output id="codeMsg2" aria-live="polite"></output>
 <button type="button" id="codeClose">Schließen</button></dialog>
@@ -666,7 +672,8 @@ rrect(11,0,2,7,'=');rrect(5,5,8,2,'=');rrect(5,5,2,10,'=');rrect(5,13,13,2,'=');
 [[10,3],[3,6],[20,24],[1,20],[10,28],[14,12],[22,20],[8,13]].forEach(([x,y])=>{if(RM[y][x]==='.')rset(x,y,'f')});
 rset(13,1,'S');rset(10,33,'S');rset(9,24,'n');
 const RSIGNS={'13,1':'ROUTE 1. Praetempus im Norden, Messis im Süden. Achtung: wilde Ballmons im hohen Gras!','10,33':'MESSIS. Kornkammer der Liga. Nur für Teams ab zwei Ballmons.'};
-const ITEMS=[{x:2,y:10,n:2,taken:false},{x:21,y:16,n:1,taken:false}];
+/* Kapseln, die am Wegrand liegen. Neue immer hinten anhängen, im Spielstand zählt die Reihenfolge */
+const ITEMS=[['route',2,10,2],['route',21,16,1],['route2',2,12,2],['route2',21,25,1],['route3',1,1,2],['route3',28,12,2],['route4',16,2,2],['route4',1,24,1],['route5',12,12,1],['route5',28,12,2],['route6',1,1,1],['route6',28,9,2],['route7',1,27,2],['route7',13,1,2],['route8',1,12,2],['route8',28,8,2]].map(([k,x,y,n])=>({k,x,y,n,taken:false}));
 
 
 /* ---------- Messis ---------- */
@@ -1003,7 +1010,7 @@ const ent=id=>MAPS.town.ents.concat(MAPS.hall.ents,MAPS.route.ents,MAPS.messis.e
 const tileAt=(x,y)=>{const m=MAPS[cur];return(m.g[y]||[])[x]};
 function allEnts(){return[...MAPS[cur].ents,P,...(follower&&follower.map===cur?[follower]:[])]}
 function entAt(x,y,ex){return allEnts().find(e=>e!==ex&&e.visible&&e!==follower&&e.y===y&&(e.x===x||e.br&&Math.abs(e.x-x)<=e.br))}
-function blocked(x,y,e){const m=MAPS[cur];if(x<0||y<0||x>=m.w||y>=m.h)return true;if(cur==='route'&&ITEMS.some(i=>!i.taken&&i.x===x&&i.y===y))return true;if(m.solid.includes(m.g[y][x]))return true;return !!entAt(x,y,e)}
+function blocked(x,y,e){const m=MAPS[cur];if(x<0||y<0||x>=m.w||y>=m.h)return true;if(ITEMS.some(i=>i.k===cur&&!i.taken&&i.x===x&&i.y===y))return true;if(m.solid.includes(m.g[y][x]))return true;return !!entAt(x,y,e)}
 function step(e,dir,force){
   e.dir=dir;const[dx,dy]=DV[dir],nx=e.x+dx,ny=e.y+dy;if(!force&&blocked(nx,ny,e))return false;
   const ox=e.x,oy=e.y;e.fx=ox;e.fy=oy;e.x=nx;e.y=ny;e.t=0;e.moving=true;e.parity^=1;
@@ -1197,6 +1204,7 @@ function interact(){
   const[dx,dy]=DV[P.dir],tx=P.x+dx,ty=P.y+dy;
   const n=entAt(tx,ty,P);
   if(n){runScript(async()=>{if(n.kind==='char'&&!n.fest)n.dir=OPP[P.dir];else n.dir=dx>0?'left':dx<0?'right':'down';if(n.talk)await n.talk()});return}
+  {const it=ITEMS.find(i=>i.k===cur&&!i.taken&&i.x===tx&&i.y===ty);if(it){runScript(async()=>{it.taken=true;F.kap+=it.n;sfxPop();await say('','{N} findet '+it.n+' Ball-Kapsel'+(it.n>1?'n':'')+'!');save()});return}}
   if(follower&&follower.map===cur&&follower.x===tx&&follower.y===ty){runScript(async()=>{sfxPop();const L=P.party[0]||{sid:F.starter,bind:F.bind};const rg=K30.raenge(L),ernst=!F.licht&&(F.regel||0)>=5&&rg.R+rg.S+rg.P>=4&&Math.random()<.45;await say('',L.bind<50?sName()+' hält etwas Abstand zu dir.':sName()+' '+(ernst?['schaut kurz hoch, ob irgendwo eine Tafel hängt.','geht in Position. Dabei wolltest du nur Hallo sagen.','macht drei Aufwärmübungen und wartet auf ein Kommando.'][Math.floor(Math.random()*3)]:STARTERS[L.sid].happy||'schaut dich neugierig an.'))});return}
   const tuer=nebenTuer(cur,tx,ty);if(tuer){runScript(tuer);return}
   if(cur==='hall'){const pi=PODS.findIndex(p=>p.x===tx&&p.y===ty&&!p.taken);if(pi>=0){runScript(()=>podTalk(pi));return}
@@ -1247,7 +1255,7 @@ function interact(){
     const s=AUSIGNS[k];if(s)runScript(async()=>{await say('',s)});return}
   if(cur==='gewoelbe'){const t=tileAt(tx,ty);if(t==='8'){runScript(()=>buchTalk());return}if(t==='7'){runScript(async()=>{await say('','Regale voller Bücher. Auf jedem Rücken steht eine Saison. Ganz oben links: Saison 1. Das Buch ist sehr dünn.')});return}return}
   if(cur==='town'){const s=SIGNS[tx+','+ty];if(s)runScript(async()=>{await say('',s)})}
-  if(cur==='route'){const it=ITEMS.find(i=>!i.taken&&i.x===tx&&i.y===ty);if(it){runScript(async()=>{it.taken=true;F.kap+=it.n;sfxPop();await say('','{N} findet '+it.n+' Ball-Kapsel'+(it.n>1?'n':'')+'!');save()});return}
+  if(cur==='route'){
     if(tileAt(tx,ty)==='n'){runScript(async()=>{await say('','Du setzt dich mit deinem Team auf die Bank und ruhst dich aus.');healAll();jingle();await wait(reduced?100:1200);await say('','Alle sind wieder bei Kräften.');save()});return}
     const s=RSIGNS[tx+','+ty];if(s)runScript(async()=>{await say('',s)})}
 }
@@ -1551,7 +1559,7 @@ document.addEventListener('visibilitychange',()=>{if(ac){if(document.hidden)ac.s
 $('teamBtn').addEventListener('click',()=>press('t'));
 const tempoBtn=$('tempoBtn');const showTempo=()=>tempoBtn.textContent='Kampf: '+(K30.tempo<1?'schnell':'normal');tempoBtn.addEventListener('click',()=>{K30.tempo=K30.tempo<1?1:.6;try{localStorage.setItem('mfhfb:ballmon2:tempo',K30.tempo<1?'1':'0')}catch(e){}showTempo()});
 const fsBtn=$('fsBtn'),fsWrap=document.querySelector('.wrap');
-function setFs(on){document.body.classList.toggle('fs',on);fsBtn.textContent=on?'Vollbild aus (F)':'Vollbild (F)';setTimeout(()=>window.dispatchEvent(new Event('resize')),60)}
+function setFs(on){document.body.classList.toggle('fs',on);fsBtn.innerHTML=(on?'Vollbild aus':'Vollbild')+'<span class="maus"> (F)</span>';setTimeout(()=>window.dispatchEvent(new Event('resize')),60)}
 function toggleFs(){const on=!document.body.classList.contains('fs');
   if(on){setFs(true);const r=fsWrap.requestFullscreen||fsWrap.webkitRequestFullscreen;if(r){try{const pr=r.call(fsWrap);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
   else{setFs(false);const x=document.exitFullscreen||document.webkitExitFullscreen;if((document.fullscreenElement||document.webkitFullscreenElement)&&x){try{const pr=x.call(document);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}}}
@@ -2318,7 +2326,15 @@ function kapselBild(col){if(KAPS[col])return KAPS[col];const z=mk(16,11),c=z.get
 const malWurf=c=>{for(const q of B.wurf||[])if(q.an){const f=kapselBild(q.col),v=verdreht(f,q.rot,1,1);hin(c,v.im,v,q.x,q.y)}};
 /* Stufe 2: Nadel zum Kicken. Wer sie im grünen Feld anhält, trifft */
 function malNadel(c){const n=B.nadel;if(!n)return;const x=60,w=120,y=113-23;p(c,'#282030',x-3,y-3,w+6,14);p(c,'#f8f8f0',x-2,y-2,w+4,12);p(c,'#c8503c',x,y,w,8);p(c,'#e8b83c',x+w*(.5-n.b),y,w*n.b*2,8);p(c,'#4cb850',x+w*(.5-n.g),y,w*n.g*2,8);p(c,'#282030',x+w*n.x-1,y-4,3,16);p(c,'#ffffff',x+w*n.x,y-3,1,14)}
-function malEvo(c,jetzt){const e=B.evo;p(c,'#101828',0,0,240,160);for(let i=0;i<40;i++){const h=hash(i,3,8);p(c,'#f8f0a0',h%240,(h>>8)%160)}const el=jetzt-e.t0,per=Math.max(50,320-el/9),id=e.fertig?e.b:(Math.floor(el/per)%2?e.b:e.a);oval(c,120,88,46,9,'#2a3a58');c.drawImage(STARTERS[id].cv,88,26,64,64);if(e.fertig&&jetzt-e.t1<300){c.fillStyle='rgba(255,255,255,'+(1-(jetzt-e.t1)/300)+')';c.fillRect(0,0,240,160)}}
+/* Entwicklung: helle Umrisse wechseln immer schneller, Strahlen in der Farbe des Typs, dann der Blitz */
+const UMRISS={};function umriss(sid){if(UMRISS[sid])return UMRISS[sid];const q=mk(64,64),g=q.getContext('2d');g.drawImage(STARTERS[sid].cv,0,0,64,64);g.globalCompositeOperation='source-in';g.fillStyle='#fffbe8';g.fillRect(0,0,64,64);return UMRISS[sid]=q}
+const EVOF={Feuer:['#5c1c18','#a83c20'],Wasser:['#14305c','#2458a0'],Wald:['#183c20','#2c6c34'],Erde:['#3c2a1c','#6c4c2c'],Blitz:['#4c3c10','#8c7418'],Wind:['#24405c','#4878a0'],Eis:['#1c4454','#3c8098'],Stahl:['#2c3444','#54627c'],Licht:['#544818','#a08c30'],Schatten:['#28183c','#4c2c70'],Normal:['#38343c','#645c68']};
+function malEvo(c,jetzt){const e=B.evo,el=jetzt-e.t0,F=EVOF[STARTERS[e.b].type.split('/')[0]]||EVOF.Normal,dreh=reduced?0:el/2600,weit=e.fertig?1:Math.min(1,el/2600);p(c,'#101828',0,0,240,160);
+  c.fillStyle=F[0];for(let i=0;i<12;i++){const w=i*Math.PI/6+dreh,b=.05+weit*.16;c.beginPath();c.moveTo(120,62);c.lineTo(120+Math.cos(w-b)*220,62+Math.sin(w-b)*220);c.lineTo(120+Math.cos(w+b)*220,62+Math.sin(w+b)*220);c.fill()}
+  for(let r=0;r<3;r++){c.globalAlpha=.35;oval(c,120,62,34+r*13+weit*10,34+r*13+weit*10,F[1]);}c.globalAlpha=1;
+  for(let i=0;i<26;i++){const h=hash(i,3,8),u=((h%1000)/1000+el/(1500+h%900))%1,r=e.fertig?u*130:(1-u)*130,w=(h>>>10)%628/100;p(c,i%3?'#f8f0a0':'#ffffff',Math.round(120+Math.cos(w)*r),Math.round(62+Math.sin(w)*r*.8),i%4?1:2,i%4?1:2)}
+  oval(c,120,94,40,7,'#0c1220');const per=Math.max(45,340-el/8.5),id=e.fertig?e.b:(Math.floor(el/per)%2?e.b:e.a),hell=!e.fertig&&el>500;if(!e.fertig&&el<=500)c.drawImage(STARTERS[e.a].cv,88,32,64,64);else c.drawImage(hell?umriss(id):STARTERS[id].cv,88,32,64,64);
+  if(e.fertig&&jetzt-e.t1<300){c.fillStyle='rgba(255,255,255,'+(1-(jetzt-e.t1)/300)+')';c.fillRect(0,0,240,160)}}
 let vorZeit=0;
 function male(jetzt){
   if(BT&&BT.cam){drawFieldCam(jetzt);return}
@@ -2535,6 +2551,7 @@ function waehleAn(m,i){m.i=i;m.bs.forEach((b,j)=>b.classList.toggle('sel',j===i)
 async function frag(name,text,opts){if(mode!=='battle'){await say(name,text);return choose(opts)}leer();if(TEMPO){tb.classList.add('on');tbName.textContent=name;tbName.hidden=!name;tbArrow.hidden=true;tbText.textContent=fmt(text)}const l=await knoepfe(opts.map((t,i)=>({t,i,kl:'zeile'})),'liste');leer();return l.i}
 /* Tasten und Steuerkreuz. Gibt true zurück, wenn der Kampf sie verbraucht hat */
 function taste(k){
+  if(B.evo&&B.evo.an){if(k==='b')B.evo.stopp=1;return true}
   if(mode!=='battle')return false;tastatur=true;
   if(nadelStopp&&k==='a'){nadelStopp();return true}
   if(menue){const m=menue;
@@ -2734,8 +2751,10 @@ async function lerne(mon){
     if(k==='P'&&n===1&&!F.purzelTold){F.purzelTold=1;await sag('Ovi','Den Purzelbaum? ... Den mochte ich.')}}
   else{mon.mv.nein=(mon.mv.nein||'')+k+n+' ';await sag('',k==='P'&&n===1?`${nm} behält Purzelbaum und macht gleich zwei davon.`:`${nm} bleibt bei ${alt[0]}.`)}
 }
-async function erfahrung(mons,xp){
-  for(const m of mons){const nm=STARTERS[m.sid].name,lv=gainXP(m,xp);kl('ep');await liesZeile(`${nm} bekommt ${xp} EP.`,-100);
+/* gl: Level der anderen. Wer weit darüber liegt, lernt wenig dazu, wer darunter liegt, holt auf */
+const schnitt=team=>team.reduce((s,[,l])=>s+l,0)/team.length,passt=(gl,l)=>Math.max(.3,Math.min(1.6,((2*gl+10)/(gl+l+10))**3.2));
+async function erfahrung(mons,basis,gl){
+  for(const m of mons){const xp=gl?Math.max(1,Math.round(basis*passt(gl,m.lvl))):basis,nm=STARTERS[m.sid].name,lv=gainXP(m,xp);kl('ep');await liesZeile(`${nm} bekommt ${xp} EP.`,-100);
     for(const l of lv){if(G&&B.me.sid===m.sid){tusch('level');B.me.hell=1;lauf(500,K=>{B.me.hell=1-K})}else tusch('level');await sag('',`${nm} erreicht Level ${l}!`);const x=learnAt(m,l);if(x)await sag('',`${nm} lernt ${x.sig?'den Signature Play ':'den Spezialzug '}${x.n}!`);if(m.mv||l<=6)await lerne(Object.assign(m,{mv:m.mv||{R:0,S:0,P:0}}))}
     if(lv.length)await entwickle(m);await apCheck30(m)}
 }
@@ -2744,7 +2763,9 @@ async function entwickle(mon){
   if(base==='Vielper'){if(!VIELORT[cur]){if(mon.lvl%4===2)await sag('','Vielper schaut sich um. Hier drängt es keiner, etwas zu werden. Vielleicht woanders.');return}e=[VIELORT[cur],e[1]]}
   if(e[2]&&mon.bind<e[2]){await sag('',sp.name+' zögert ... Es vertraut dir noch nicht genug.');return}
   const burn=mon.bind<30,to=sidOf(e[0]+(burn?' (Burnout)':''));if(to<0)return;const k0=screenEl.classList.contains('kaesten');zeigeKaesten(false);screenEl.classList.add('kevo');
-  B.evo={a:mon.sid,b:to,t0:performance.now(),fertig:false};await sag('','Was? '+sp.name+' entwickelt sich!');hideTB();await warte(reduced?300:2600);
+  B.evo={a:mon.sid,b:to,t0:performance.now(),fertig:false};await sag('','Was? '+sp.name+' entwickelt sich!');hideTB();const st=$('evoStopp');st.hidden=false;B.evo.an=1;for(let i=0;i<26&&!B.evo.stopp;i++)await warte(reduced?12:100);st.hidden=true;B.evo.an=0;
+  /* Mit B bleibt es, wie es ist. Beim nächsten Level versucht es das wieder */
+  if(B.evo.stopp){const nm=sp.name.replace(' (Burnout)','');B.evo.b=mon.sid;B.evo.fertig=true;B.evo.t1=performance.now();kl('pop');await warte(reduced?60:400);await sag('',nm+' bleibt '+nm+'.');if(!mon.bl){mon.bl=1;mon.bind=Math.min(100,(mon.bind||0)+2);await sag('','Es schaut dich an und wackelt. Bindung +2.')}B.evo=null;screenEl.classList.remove('kevo');zeigeKaesten(k0);return}
   B.evo.fertig=true;B.evo.t1=performance.now();jingle();const alt=mon.sid;mon.sid=to;for(const k of ALLE)if(dr(k)>0&&B[k].sid===alt){B[k].sid=to;B[k].name=STARTERS[to].name.replace(' (Burnout)','');B[k].typ=STARTERS[to].type}await warte(reduced?100:900);
   if(burn){await sag('',sp.name+' hat sich zu '+STARTERS[to].name.replace(' (Burnout)','')+' entwickelt ...');await sag('','... aber etwas stimmt nicht. Die Augen glühen rot. Burnout-Form!')}
   else await sag('',sp.name+' hat sich zu '+STARTERS[to].name+' entwickelt!');
@@ -2835,7 +2856,7 @@ async function liga(T){
   B.blase=null;B.tafel=null;B.korn=false;B.ziel=null;B.versuche=null;B.richtung=0;kl('pfiff');tusch(r>0?'sieg':'verloren');if(r>0&&st<6)B.konfetti=.8;
   await liesZeile(aus==='sieg'?`${K} hat keine fitten Ballmons mehr. Du gewinnst!`:aus==='niederlage'?`Dein Team kann nicht mehr. ${K} gewinnt.`:r>0?`Abpfiff! ${G.pkt.me} zu ${G.pkt.foe} für dich.`:r<0?`Abpfiff. ${G.pkt.me} zu ${G.pkt.foe}, ${K} gewinnt.`:`Abpfiff. ${G.pkt.me} zu ${G.pkt.foe}, unentschieden.`,900);B.konfetti=0;
   gibZurueck(G.me);ergebnis(T,G.pkt.me,G.pkt.foe,r);
-  if(r>0){const xp=Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*[1,1,.75,.5][G.me.n]);for(const m of G.me.mons)if(m.mon)m.mon.bind=Math.min(100,(m.mon.bind||50)+(G.an>4?0:3));await erfahrung(G.me.mons.map(m=>m.mon),xp)}
+  if(r>0){const xp=Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*[1,1,.75,.5][G.me.n]);for(const m of G.me.mons)if(m.mon)m.mon.bind=Math.min(100,(m.mon.bind||50)+(G.an>4?0:3));await erfahrung(G.me.mons.map(m=>m.mon),xp,schnitt(T.team))}
   await raus_();return r}
 /* Die Partie selbst. Gibt 'sieg' oder 'niederlage' zurück, wenn ein Team nicht mehr kann, sonst null */
 async function spielLiga(T,wer='me'){
@@ -2926,7 +2947,7 @@ async function wiesenTrainer(T){
   if(['moor','moorwiese'].includes(B.thema)){B.thema='moorwiese';B.nebel=.3;B.glueh=8}
   await fade(0);await trainerRein(T.tr);await sag('',T.opp+(T.frei?' hat Zeit. Und keine Kreide dabei.':' will spielen!'));await monsRein(`${kurz(T)} schickt ${B.foe.name} auf die Wiese!`,`Los, ${B.me.name}!`);kasten2(G);zeigeKaesten(true);await oviRein();
   await runde0({});await hinlegen();gibZurueck(G.me);if(G.me.mons[0].mon.hp<1)G.me.mons[0].mon.hp=1;
-  G.me.mons[0].mon.bind=Math.min(100,(G.me.mons[0].mon.bind||50)+3);await erfahrung([G.me.mons[0].mon],Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*(T.frei?.2:1)));for(const k of['me','foe'])await aufstehen(k);
+  G.me.mons[0].mon.bind=Math.min(100,(G.me.mons[0].mon.bind||50)+3);await erfahrung([G.me.mons[0].mon],Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*(T.frei?.2:1)),schnitt(T.team));for(const k of['me','foe'])await aufstehen(k);
   await raus_();return 1}
 /* Siccum: Die Kinder dort spielen es noch. Ohne Ball, ohne Linien, ohne Ergebnis */
 async function kinderSpiel(o={}){
@@ -2961,7 +2982,7 @@ async function wild(w){
     while(F.kap>0&&!erg){const a=await frag('',`${N} liegt zufrieden im Gras. Spaß: ${Math.round(G.spass)} %.`,[`Kapsel anbieten (${Math.round(fangP()*100)} %)`,'Winken und weitergehen']);if(a===1)break;if(await kapselWurf())erg='mit';else if(Z()<.3){await liesZeile(`${N} schüttelt den Kopf, rollt sich herum und schläft ein.`);break}}
     if(!erg){erg='gespielt';await liesZeile(F.kap>0?`${N} winkt dir hinterher.`:`Keine Kapsel mehr. ${N} winkt dir hinterher.`)}}
   if(erg!=='weg')F.gespielt=(F.gespielt||0)+1;zuege_=G.zug;gibZurueck(G.me);const M=G.me.mons[0].mon;if(M.hp<1)M.hp=1;
-  if(zuege_>1&&erg!=='weg'||zuege_>4){M.bind=Math.min(100,(M.bind||50)+2);await erfahrung([M],Math.round(w.lvl*9*Math.min(1,zuege_/5)))}
+  if(zuege_>1&&erg!=='weg'||zuege_>4){M.bind=Math.min(100,(M.bind||50)+2);await erfahrung([M],Math.round(w.lvl*9*Math.min(1,zuege_/5)),w.lvl)}
   await raus_();save()}
 async function kapselWurf(){
   F.kap--;const N=B.foe.name,c=fangP(),h=heimOrt('foe'),s=heimOrt('me');B.blase=null;zeile(`{N} hält ${N} eine Kapsel hin ...`);
@@ -3002,7 +3023,7 @@ async function legende(o){
     await sag('',`${N} kommt mit! Ganz ohne Kapsel.${inTeam?'':' Dein Team ist voll, es wartet in der Box im Reha-Center.'}`)}}
   else{erg='gespielt';await hinlegen();await liesZeile(o.art==='rechnet'?`„SPIEL BEENDET. ERGEBNIS UNKLAR.“ Spaß: ${Math.round(G.spass)} %. ${N} wartet auf die nächste Runde.`:`Spaß: ${Math.round(G.spass)} %. ${N} gähnt zufrieden. Es läuft nicht weg. Beim nächsten Mal kennt es dich schon.`,400)}
   const M=G.me.mons[0].mon;gibZurueck(G.me);if(M.hp<1)M.hp=1;
-  if(erg!=='weg'){F.gespielt=(F.gespielt||0)+1;M.bind=Math.min(100,(M.bind||50)+3);await erfahrung([M],Math.round(o.lvl*10))}
+  if(erg!=='weg'){F.gespielt=(F.gespielt||0)+1;M.bind=Math.min(100,(M.bind||50)+3);await erfahrung([M],Math.round(o.lvl*10),o.lvl)}
   await raus_();return erg}
 /* Penumbra: Der Himmel wechselt im Spiel zwischen Tag und Nacht. B.nacht: 0 Tag, 1 Nacht */
 const HIMMEL=[['#6cbcf0','#0a1030'],['#8ccff4','#121a44'],['#b0e0f8','#1c2456'],['#d4f0fa','#2c3068'],['#f4f4dc','#46407c']].map(q=>q.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))));
@@ -3111,7 +3132,7 @@ async function moorSpiel(T){
   await lauf(900,k=>{B.nebel=lerp(.62,.3,k)});await sag('','Keiner pfeift. Irgendwo quakt der Frosch aus der Uhr.');
   const a=await frag(T.opp,'Willst du wissen, wie es stand?',['Ja','Nein']);F.moorFrage=a;
   await sag(T.opp,a===0?'Ich auch. Weißt du was? Ich hab es vergessen.':'Dachte ich mir.');
-  const xp=Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*.5);for(const m of fit.slice(0,3))m.bind=Math.min(100,(m.bind||50)+5);await erfahrung(fit.slice(0,3),xp);for(const k of['me','foe'])await aufstehen(k);F.tafelAus=Taf;
+  const xp=Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*.5);for(const m of fit.slice(0,3))m.bind=Math.min(100,(m.bind||50)+5);await erfahrung(fit.slice(0,3),xp,schnitt(T.team));for(const k of['me','foe'])await aufstehen(k);F.tafelAus=Taf;
   await raus_();return 1}
 /* Mit dem achten Siegel spielen alle noch einmal einfach so. Wer war, der weiß: Da zählt keiner */
 const freiSpiel=T=>{const l=(firstHealthy()||P.party[0]).lvl,gross=n=>{for(let i=0;i<3;i++){const e=EVO[n];if(!e||l-1<e[1])break;n=e[0]}return n};   // die anderen sind auch gewachsen
@@ -3198,7 +3219,7 @@ async function ultimaSpiel(T){
   if(!erg){const r=aus==='sieg'?1:aus==='niederlage'?-1:Math.sign(G.pkt.me-G.pkt.foe);
     if(r<=0){B.blase=null;B.tafel=null;kl('pfiff');tusch('verloren');T.stand=[G.pkt.me,G.pkt.foe];await liesZeile(aus==='niederlage'?`Dein Team kann nicht mehr. ${K} gewinnt die Ultima.`:`Abpfiff. ${G.pkt.me} zu ${G.pkt.foe}. ${K} gewinnt die Ultima.`,900);gibZurueck(G.me);await raus_();return'verloren'}
     erg=await wahlNachPfiff(T)}
-  const xp=Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*.6);for(const m of fit.slice(0,3))m.bind=Math.min(100,(m.bind||50)+(erg==='frei'?8:0));await erfahrung(fit.slice(0,3),xp);
+  const xp=Math.round(T.team.reduce((s,[,l])=>s+l*14,0)*.6);for(const m of fit.slice(0,3))m.bind=Math.min(100,(m.bind||50)+(erg==='frei'?8:0));await erfahrung(fit.slice(0,3),xp,schnitt(T.team));
   await raus_();return erg}
 async function wahlMoment(T){
   T.stand=[G.pkt.me,G.pkt.foe];const A='Stadionsprecher',M=B.me.name,s=Math.max(1,Math.round(G.uhr));B.blase=null;B.tafel=null;for(const k of ALLE){B[k].haltung=null;B[k].blick=null;B[k].glut=null}
@@ -4299,10 +4320,42 @@ const codeDlg=$('codeDlg');let codePend=null;
 function curSave(){if(!titleOn&&F.prologue&&!busy()&&!P.moving)save();if(lastSave)return lastSave;try{return localStorage.getItem(SKEY)}catch(e){return null}}
 function readBak(){try{const d=JSON.parse(localStorage.getItem(BKEY)||'null');return d&&checkSave(d)?d:null}catch(e){return null}}
 function ersteFassung(){try{const d=JSON.parse(localStorage.getItem('mfhfb:ballmon:save2')||'null');return d&&checkSave(d)?d:null}catch(e){return null}}
+/* ---------- QR-Code zum Spielstand (v41): eigener kleiner Zeichner nach ISO 18004, nur Bytes, Stufe L ---------- */
+function qrBild(text){
+  const E=[0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30],N=[0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17];
+  const roh=v=>{let r=(16*v+128)*v+64;if(v>1){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>6)r-=36}return r},platz=v=>Math.floor(roh(v)/8)-E[v]*N[v];
+  const by=new TextEncoder().encode(text);let v=1;while(v<33&&by.length*8+4+(v<10?8:16)>platz(v)*8)v++;if(v>32)return null;
+  const bits=[],put=(w,k)=>{for(let i=k-1;i>=0;i--)bits.push(w>>>i&1)},cap=platz(v)*8;put(4,4);put(by.length,v<10?8:16);by.forEach(b=>put(b,8));put(0,Math.min(4,cap-bits.length));while(bits.length%8)bits.push(0);for(let p=236;bits.length<cap;p^=253)put(p,8);
+  const cw=[];for(let i=0;i<cap;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));
+  const mal=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>>7)*0x11d;z^=(y>>>i&1)*x}return z},el=E[v],nb=N[v],teiler=Array(el).fill(0);teiler[el-1]=1;
+  for(let i=0,w=1;i<el;i++){for(let j=0;j<el;j++){teiler[j]=mal(teiler[j],w);if(j+1<el)teiler[j]^=teiler[j+1]}w=mal(w,2)}
+  const alle=Math.floor(roh(v)/8),kurz=nb-alle%nb,lang=Math.floor(alle/nb),bl=[];for(let i=0,k=0;i<nb;i++){const d=cw.slice(k,k+lang-el+(i<kurz?0:1));k+=d.length;const r=teiler.map(()=>0);for(const b of d){const f=b^r.shift();r.push(0);teiler.forEach((c,q)=>r[q]^=mal(c,f))}if(i<kurz)d.push(-1);bl.push(d.concat(r))}
+  const out=[];for(let i=0;i<bl[0].length;i++)for(const b of bl)if(b[i]>=0)out.push(b[i]);
+  const n=v*4+17,M=Array.from({length:n},()=>Array(n).fill(0)),fest=Array.from({length:n},()=>Array(n).fill(0)),set=(x,y,d)=>{if(x<0||y<0||x>=n||y>=n)return;M[y][x]=d?1:0;fest[y][x]=1};
+  for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  for(const[a,b]of[[3,3],[n-4,3],[3,n-4]])for(let y=-4;y<5;y++)for(let x=-4;x<5;x++){const d=Math.max(Math.abs(x),Math.abs(y));set(a+x,b+y,d!==2&&d!==4)}
+  if(v>1){const z=Math.floor(v/7)+2,st=v===32?26:Math.ceil((v*4+4)/(z*2-2))*2,P=[6];for(let p=n-7;P.length<z;p-=st)P.splice(1,0,p);P.forEach((a,i)=>P.forEach((b,j)=>{if(i===0&&j===0||i===0&&j===z-1||i===z-1&&j===0)return;for(let y=-2;y<3;y++)for(let x=-2;x<3;x++)set(a+x,b+y,Math.max(Math.abs(x),Math.abs(y))!==1)}))}
+  if(v>6){let r=v;for(let i=0;i<12;i++)r=r<<1^(r>>>11)*0x1f25;const w=v<<12|r;for(let i=0;i<18;i++){const a=n-11+i%3,b=Math.floor(i/3);set(a,b,w>>>i&1);set(b,a,w>>>i&1)}}
+  const kopf=m=>{const d=8|m;let r=d;for(let i=0;i<10;i++)r=r<<1^(r>>>9)*0x537;const w=(d<<10|r)^0x5412,q=i=>w>>>i&1;for(let i=0;i<6;i++)set(8,i,q(i));set(8,7,q(6));set(8,8,q(7));set(7,8,q(8));for(let i=9;i<15;i++)set(14-i,8,q(i));for(let i=0;i<8;i++)set(n-1-i,8,q(i));for(let i=8;i<15;i++)set(8,n-15+i,q(i));set(8,n-8,1)};
+  kopf(0);for(let r=n-1,i=0;r>0;r-=2){if(r===6)r=5;for(let k=0;k<n;k++)for(let j=0;j<2;j++){const x=r-j,y=(r+1&2)===0?n-1-k:k;if(!fest[y][x]&&i<out.length*8){M[y][x]=out[i>>>3]>>>(7-(i&7))&1;i++}}}
+  const MA=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2],dreh=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!fest[y][x]&&MA[m](x,y)===0)M[y][x]^=1};
+  const strafe=()=>{let s=0,an=0;for(let a=0;a<n;a++)for(const g of[i=>M[a][i],i=>M[i][a]])for(let i=1,l=1;i<=n;i++){if(i<n&&g(i)===g(i-1))l++;else{if(l>4)s+=l-2;l=1}}for(let y=0;y<n;y++)for(let x=0;x<n;x++){an+=M[y][x];if(x&&y&&M[y][x]===M[y-1][x]&&M[y][x]===M[y][x-1]&&M[y][x]===M[y-1][x-1])s+=3}return s+Math.floor(Math.abs(an/n/n-.5)*20)*10};
+  let gut=0,best=1e9;for(let m=0;m<8;m++){dreh(m);kopf(m);const s=strafe();if(s<best){best=s;gut=m}dreh(m)}dreh(gut);kopf(gut);return M}
+const b64=by=>{let b='';by.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const stroemen=async(by,S)=>{const w=S.writable.getWriter();w.write(by).catch(()=>{});w.close().catch(()=>{});return new Uint8Array(await new Response(S.readable).arrayBuffer())};
+/* BM2 ist derselbe Code, nur gepackt. Er steckt in der Adresse hinter dem # und geht damit an keinen Server */
+async function packen(json){const t=b64(await stroemen(new TextEncoder().encode(json),new CompressionStream('deflate-raw')));return'BM2.'+t+'.'+codeSum(t)}
+async function entpacken(m){if(codeSum(m[1])!==m[2])throw 0;const by=await stroemen(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),new DecompressionStream('deflate-raw'));return new TextDecoder().decode(by)}
+const BM2=/BM2\.([A-Za-z0-9_-]+)\.([a-z0-9]+)/,qrGeht=/^https?:$/.test(location.protocol)&&window.top===window&&typeof CompressionStream==='function';
+async function qrZeigen(){const c=$('qrBild'),j=curSave();if(!c.hidden){c.hidden=true;$('qrText').textContent='';$('qrBtn').textContent='QR-Code zeigen';return}
+  let M=null;try{M=qrBild(location.origin+location.pathname+'#'+await packen(j))}catch(e){}
+  if(!M){$('qrText').textContent='Das klappt hier nicht. Nimm den Code oben.';return}
+  const d=window.devicePixelRatio||1,n=M.length+8,k=Math.max(2,Math.round(Math.min(340,innerWidth-70)*d/n));c.width=c.height=n*k;c.style.width=c.style.height=n*k/d+'px';const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';M.forEach((z,y)=>z.forEach((q,i)=>{if(q)x.fillRect((i+4)*k,(y+4)*k,k,k)}));
+  c.hidden=false;$('qrBtn').textContent='QR-Code ausblenden';$('qrText').textContent='Mit der Kamera eines anderen Handys scannen. Dort öffnet sich das Spiel und fragt, ob es diesen Stand laden soll.'}
 function openCode(){
   dirStack.length=0;holdB=false;const j=curSave();let d=null;try{d=JSON.parse(j||'null')}catch(e){}
   $('codeOut').value=d?encodeSave(j):'';$('codeCopy').disabled=!d;$('codeInfo').textContent=d?saveLine(d)+(!titleOn&&busy()?' (letzter automatischer Speicherpunkt)':''):'Noch kein Spielstand. Den ersten gibt es nach dem Prolog.';
-  $('codeIn').value='';$('codeMsg1').textContent='';$('codeMsg2').textContent='';codePend=null;$('codeLoad').disabled=true;$('codeBak').hidden=!readBak();$('codeAlt').hidden=!ersteFassung();
+  $('qrBtn').hidden=!d||!qrGeht;$('qrBild').hidden=true;$('qrText').textContent='';$('qrBtn').textContent='QR-Code zeigen';$('codeIn').value='';$('codeMsg1').textContent='';$('codeMsg2').textContent='';codePend=null;$('codeLoad').disabled=true;$('codeBak').hidden=!readBak();$('codeAlt').hidden=!ersteFassung();
   if(!codeDlg.open)codeDlg.showModal()}
 function loadCode(d){
   const old=curSave(),t=JSON.stringify(d);if(old&&old!==t)backupSave(old);
@@ -4312,17 +4365,23 @@ function loadCode(d){
   saveLock=true;$('codeMsg2').textContent='Geladen. Falls das Titelbild nicht von selbst erscheint, lade die Seite neu.';location.reload()}
 $('ksOk').addEventListener('click',e=>{e.stopPropagation();if(K30.siegelZu)K30.siegelZu()});$('pbBtn').addEventListener('click',()=>{if(!titleOn&&!pbRes&&!teamRes)openPB();else closePB()});$('planBtn').addEventListener('click',()=>press('p'));$('notizBtn').addEventListener('click',()=>press('n'));
 /* Tippen auf den Text oder ins Bild wirkt wie der A-Knopf */
+$('evoStopp').addEventListener('click',()=>press('b'));
 screenEl.addEventListener('click',e=>{if(titleOn||teamRes||pbRes||K30.siegelZu||e.target.closest('button,form'))return;if(mode==='mini'){const r=screenEl.getBoundingClientRect();if(MINI)MINI.tipp((e.clientX-r.left)/r.width*240,(e.clientY-r.top)/r.height*160);return}if(mode==='battle'?!dlg&&K30.tippen():false)return;if(dlg)press('a')});
-$('codeBtn').addEventListener('click',openCode);$('codeClose').addEventListener('click',()=>codeDlg.close());
-$('codeIn').addEventListener('input',()=>{const v=$('codeIn').value.trim();codePend=null;if(!v)$('codeMsg2').textContent='';else{const r=decodeSave(v);if(r.err)$('codeMsg2').textContent=r.err;else{codePend=r.d;$('codeMsg2').textContent='Gefunden: '+saveLine(r.d)+(curSave()?'. Dein jetziger Stand wird ersetzt und als Backup behalten.':'')}}$('codeLoad').disabled=!codePend});
+$('qrBtn').addEventListener('click',qrZeigen);$('codeBtn').addEventListener('click',openCode);$('codeClose').addEventListener('click',()=>codeDlg.close());
+$('codeIn').addEventListener('input',()=>{const v=$('codeIn').value.trim(),m2=BM2.exec(v);codePend=null;
+  if(m2){$('codeLoad').disabled=true;const neu=()=>$('codeIn').value.trim()===v;entpacken(m2).then(j=>{if(neu()){$('codeIn').value=encodeSave(j);$('codeIn').dispatchEvent(new Event('input'))}},()=>{if(neu())$('codeMsg2').textContent=typeof DecompressionStream==='function'?'Der Code ist beschädigt oder unvollständig. Scanne ihn noch einmal.':'Dieser Browser kann den QR-Code nicht lesen. Nimm auf dem alten Gerät „Code kopieren“.'});return}
+  if(!v)$('codeMsg2').textContent='';else{const r=decodeSave(v);if(r.err)$('codeMsg2').textContent=r.err;else{codePend=r.d;$('codeMsg2').textContent='Gefunden: '+saveLine(r.d)+(curSave()?'. Dein jetziger Stand wird ersetzt und als Backup behalten.':'')}}$('codeLoad').disabled=!codePend});
 $('codeLoad').addEventListener('click',()=>{if(codePend)loadCode(codePend)});
 $('codeBak').addEventListener('click',()=>{const d=readBak();if(!d)return;$('codeIn').value=encodeSave(JSON.stringify(d));$('codeIn').dispatchEvent(new Event('input'))});
 $('codeAlt').addEventListener('click',()=>{const d=ersteFassung();if(!d)return;$('codeIn').value=encodeSave(JSON.stringify(d));$('codeIn').dispatchEvent(new Event('input'))});
+/* Über den QR-Code gekommen: Der Stand steht hinter dem #. Geladen wird erst, wenn man es bestätigt */
+function ausAdresse(){const m=BM2.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname+location.search);openCode();$('codeIn').value=m[0];$('codeIn').dispatchEvent(new Event('input'));$('codeIn').scrollIntoView({block:'center'})}
+addEventListener('hashchange',ausAdresse);setTimeout(ausAdresse,0);
 /* Wer hier noch nichts gespielt hat, kann im Titelbild mit dem alten Stand weitermachen */
 {const d=SV?null:ersteFassung();if(d){const b=document.createElement('button');b.type='button';b.id='altBtn';b.textContent=`Alten Stand übernehmen (${d.siegel}/8 Siegel)`;b.addEventListener('click',e=>{e.stopPropagation();SV=d;start(false);save()});$('tbtns').prepend(b);$('titleGo').textContent='A: Neues Spiel'}}
 $('codeCopy').addEventListener('click',async()=>{const o=$('codeOut');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.select();try{ok=document.execCommand('copy')}catch(x){}}
   if(!ok){o.focus();o.select()}$('codeMsg1').textContent=ok?'Kopiert! Sichere ihn z. B. in deinen Notizen.':'Automatisch kopieren ging nicht. Der Code ist markiert: jetzt selbst kopieren.'});
-window.__bm={get QUESTS(){return QUESTS},qs:(...a)=>qs(...a),qSetz:(...a)=>qSetz(...a),nebenStellen,get mini(){return MINI},spiele:{leuchtfeuer,takt,schneeball,greifer,inDenLauf,nichtstun},starte:M=>runScript(async()=>{window.__erg=undefined;window.__erg=await mini(M)}),karteBild,KARTI_READY,LEG,legStellen,pickWild,extra:extraMoves,set uhr(v){__uhr=v},K30,SPR_READY,STARTERS,EVO,laden(d){if(SV)backupSave(SV);SV=d;start(false)},TRAINERS,CHAMPS:{ferrum:PLAYOFF[0],aquila:PLAYOFF[1],aurelian:PLAYOFF[2],ultima:PLAYOFF[3],hilde:HILDE,sora:SORA,marlo:MARLO,bruno:BRUNO,mags:MAGS,vince:VINCE,thorne:THORNE,zahra:ZAHRA,aufseher:AUFSEHER,doc:DOC},gainXP,get dlg(){return dlg},get ch(){return ch},get MAPS(){return MAPS},get P(){return P},get F(){return F},get BT(){return BT},get cur(){return cur},get mode(){return mode}};
+window.__bm={get QUESTS(){return QUESTS},qs:(...a)=>qs(...a),qSetz:(...a)=>qSetz(...a),nebenStellen,get mini(){return MINI},spiele:{leuchtfeuer,takt,schneeball,greifer,inDenLauf,nichtstun},qrBild,ITEMS,get weg(){return hauptweg()},starte:M=>runScript(async()=>{window.__erg=undefined;window.__erg=await mini(M)}),karteBild,KARTI_READY,LEG,legStellen,pickWild,extra:extraMoves,set uhr(v){__uhr=v},K30,SPR_READY,STARTERS,EVO,laden(d){if(SV)backupSave(SV);SV=d;start(false)},TRAINERS,CHAMPS:{ferrum:PLAYOFF[0],aquila:PLAYOFF[1],aurelian:PLAYOFF[2],ultima:PLAYOFF[3],hilde:HILDE,sora:SORA,marlo:MARLO,bruno:BRUNO,mags:MAGS,vince:VINCE,thorne:THORNE,zahra:ZAHRA,aufseher:AUFSEHER,doc:DOC},gainXP,get dlg(){return dlg},get ch(){return ch},get MAPS(){return MAPS},get P(){return P},get F(){return F},get BT(){return BT},get cur(){return cur},get mode(){return mode}};
 
 /* ---------- Kleine Zwischenspiele (v39) ----------
    mini(M) blendet um, spielt M und gibt zurück, was M.fertig bekommt. M: male(c,ms), taste(k), tipp(x,y) mit Bildkoordinaten, soll() sagt, was gerade richtig wäre (für die Tests) */
@@ -4565,11 +4624,26 @@ let toastZeit=0;
 function toast(kopf,text){const e=$('toast');e.replaceChildren();const b=document.createElement('b');b.textContent=kopf;e.append(b,document.createTextNode(text));e.classList.add('on');clearTimeout(toastZeit);toastZeit=setTimeout(()=>e.classList.remove('on'),3600)}
 function qSetz(id,n){const q=QU[id],alt=qs(id);if(n<=alt)return;Q()[id]=n;$('notizBtn').hidden=false;
   if(n>=q.ende)toast('Erledigt',q.name);else toast(alt?'Notizbuch':'Neue Notiz',q.name);n>=q.ende?sfxTrain():K30.ton('ok');nebenStellen();save()}
+/* Wo die Hauptgeschichte weitergeht, in einem Satz. Für alle, die nach einer Pause wieder einsteigen */
+function hauptweg(){const n=F.siegel||0,A=F.au||{},fehlt=F.sn?GEZAEHLT.filter(k=>!F.sn[k]):[],PO=['Ferrum','Aquila','Aurelian','Magnus Thorne'];
+  if(A.ende==='knie'&&!A.strich)return'Unter dem Colosseum in Aurum liegt das Buch. Deine Zeile steht noch drin.';
+  if(A.ende)return'Das Buch ist zu. Spielt, wo ihr wollt, mit wem ihr wollt.';
+  if(A.da)return A.ines===1?'Ines hat dein erstes Ballmon mitgenommen. Such sie in Aurum.':`Im Colosseum Ultima in Aurum wartet ${PO[Math.min(3,A.r||0)]}.`;
+  if(F.saisonEnde)return'Der Zug nach Aurum fährt in Praetempus ab.';
+  if(n>=8){const M=SAISON.filter(([id])=>fehlt.includes(id)).map(([,nm,ort])=>`${nm} (${ort})`),k=3-(F.frei||[]).length;return[k>0?`Noch ${k===1?'ein Spiel':k+' Spiele'} ohne Ergebnis. Kade wartet auf der Lichtung hinter Palus, die Champions spielen auch wieder.`:'',M.length?'Im Spielplan fehlt noch: '+M.join(', ')+'.':''].filter(Boolean).join(' ')}
+  if(n===7)return'Durch das Osttor von Oleum und über Route 8 nach Palus. Dort wartet Doc Thibodeaux.';
+  if(n===6)return F.heist?'Von Siccum nach Süden, über Route 7 nach Meridian Oleum. Dort wartet Zahra Benali.':'Kade wartet in Neonis vor der Thorne Arena.';
+  if(n===5)return F.neon?F.neonLow&&!F.refproof?'Vinces Schiris sind gekauft. Der Türsteher am Golden Snap in Neonis bewacht irgendwas.':'Vince Calloway wartet in Neonis vor der Thorne Arena. Er spielt nur gegen drei Ballmons.':'Durch das Osttor von Fornax und über Route 6 nach Neonis.';
+  if(n===4)return F.siccum?'Durch das Osttor von Altus und über Route 5 nach Glacies. Dort wartet Mags Lindqvist.':'Bye-Week. Auf Route 4 führt ein staubiger Pfad nach Westen, nach Siccum. Varga soll dort sein.';
+  if(n===3)return'Durch das Nordtor von Portus Magnus und über Route 4 nach Furnace Fornax. Dort wartet Bruno Kessler.';
+  if(n===2)return'Durch das Osttor von Messis und über Route 3 nach Portus Magnus. Dort wartet Marlo Reyes.';
+  if(n===1)return'Durch das Südtor von Messis und über Route 2 nach Altus. Dort wartet Sora Vehn.';
+  return P.party.length<2?'Im hohen Gras auf Route 1 mitspielen. Mit zwei Ballmons kommst du nach Messis.':'Route 1 nach Süden, nach Messis. Dort wartet Hilde Korn.'}
 /* Notizbuch: was offen ist, was erledigt ist. Taste N */
 function notizSeite(){
   const satz=q=>{const n=qs(q.id);return typeof q.notiz==='function'?q.notiz(n):q.notiz[Math.min(n,q.notiz.length-1)]},zeile=(q,k)=>`<li class="${k}"><b>${q.name}</b><span>${q.ort}</span><p>${satz(q)}</p></li>`;
   const an=QUESTS.filter(q=>qs(q.id)>0&&!qFertig(q)),zu=QUESTS.filter(qFertig),neu=QUESTS.filter(q=>!qs(q.id)&&q.wenn()&&F.prologue);
-  $('kbuch').innerHTML='<h3>Notizbuch</h3>'+(an.length?`<ol class="noti">${an.map(q=>zeile(q,'')).join('')}</ol>`:'<p>Gerade ist nichts offen.</p>')+
+  $('kbuch').innerHTML=`<h3>Notizbuch</h3><ol class="noti"><li class="weg"><b>So geht es weiter</b><p>${hauptweg()}</p></li></ol>`+(an.length?`<h3>Nebenbei</h3><ol class="noti">${an.map(q=>zeile(q,'')).join('')}</ol>`:'')+
     (neu.length?`<p class="kbz">Gehört, aber noch nicht gefragt: ${[...new Set(neu.map(q=>q.ort==='überall'?'unterwegs':q.ort))].join(', ')}. Achte auf das Ausrufezeichen.</p>`:'')+
     (zu.length?`<h3>Erledigt</h3><ol class="noti">${zu.map(q=>zeile(q,'fertig')).join('')}</ol>`:'')+'<div class="go">Tippen oder B schließt</div>';$('kbuch').scrollTop=0}
 function openNotiz(){if(pbRes)return;notizSeite();pbEl.classList.add('on');pbRes=1}
@@ -5023,7 +5097,7 @@ function draw(now){
   const cx=(mw<=240?-(240-mw)/2:cl(P.px+8-120,0,mw-240))+(beben?Math.sin(now/22)*beben:0),cy=mh<=160?-(160-mh)/2:cl(P.py+8-80,0,mh-160);
   ctx.fillStyle='#000';ctx.fillRect(0,0,240,160);if(!karteBild(m))return;ctx.drawImage(m.cv,Math.round(-cx),Math.round(-cy));
   if(cur==='hall')PODS.forEach(p=>{if(!p.taken)drawPod(ctx,Math.round(p.x*16-cx),Math.round(p.y*16-cy),STARTERS[p.sid].col)});
-  if(cur==='route')ITEMS.forEach(i=>{if(!i.taken)drawPod(ctx,Math.round(i.x*16-cx),Math.round(i.y*16-cy+3),'#e8742a')});
+  ITEMS.forEach(i=>{if(i.k===cur&&!i.taken)drawPod(ctx,Math.round(i.x*16-cx),Math.round(i.y*16-cy+3),'#e8742a')});
   allEnts().filter(e=>e.visible).sort((a,b)=>a.py-b.py).forEach(e=>{
     const X=Math.round(e.px-cx),Y=Math.round(e.py-cy),fr=e.moving&&e.t<.6?(e.parity?1:2):0;
     if(e.kind==='ovi')drawOvi(ctx,X+(e.friert&&!reduced&&Math.floor(now/55)%2?1:0),Y,now,e.dir);
