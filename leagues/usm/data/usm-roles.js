@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-30T20:10:56.272Z",
+ "updated": "2026-12-30T22:00:07.065Z",
  "players": {
   "Jared McCain": [
    {
@@ -961,7 +961,7 @@ const USM_ROLES = {
     "mate": "Rui Hachimura",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-31",
+    "ret": "2027-01-02",
     "with": {
      "g": 3,
      "min": 23.3,
@@ -979,7 +979,7 @@ const USM_ROLES = {
     "mate": "Rui Hachimura",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-31",
+    "ret": "2027-01-02",
     "with": {
      "g": 3,
      "min": 15.7,
