@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-30T04:03:38.641Z",
+  "generatedAt": "2026-12-30T05:47:12.621Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1167,7 +1167,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.6,
           "last3AvgPoints": 13.7,
-          "projPoints": 15.2
+          "projPoints": 15.1
         },
         {
           "name": "Tyler Bass",
@@ -1456,7 +1456,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 14.2,
-          "projPoints": 14.9
+          "projPoints": 14.8
         },
         {
           "name": "Nicholas Singleton",
@@ -1478,7 +1478,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.8,
           "last3AvgPoints": 7.8,
-          "projPoints": 14.9
+          "projPoints": 15
         },
         {
           "name": "Demond Claiborne",
@@ -2029,7 +2029,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 14.2,
-          "projPoints": 14.9
+          "projPoints": 14.8
         },
         {
           "name": "Malachi Fields",
@@ -2288,7 +2288,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.6,
           "last3AvgPoints": 4,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -2810,7 +2810,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.4,
           "last3AvgPoints": 10.8,
-          "projPoints": 14.7
+          "projPoints": 14.8
         },
         {
           "name": "Trey McBride",
