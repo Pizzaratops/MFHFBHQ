@@ -2,10 +2,10 @@
   "league": "ncaab",
   "date": "2026-12-30",
   "games": [
-    "New Haven Chargers @ Nebraska Cornhuskers (12:00 - 2nd)",
-    "Temple Owls @ Rice Owls (15:03 - 2nd)",
-    "Stanford Cardinal @ Notre Dame Fighting Irish (13:15 - 2nd)",
+    "Temple Owls 59 @ Rice Owls 60 (Final)",
+    "New Haven Chargers 53 @ Nebraska Cornhuskers 93 (Final)",
     "Toledo Rockets 61 @ Michigan Wolverines 86 (Final)",
+    "Stanford Cardinal 49 @ Notre Dame Fighting Irish 60 (Final)",
     "Oregon Ducks @ Ohio State Buckeyes (12/30 - 4:00 PM EST)",
     "Seton Hall Pirates @ DePaul Blue Demons (12/30 - 4:00 PM EST)",
     "California Golden Bears @ North Carolina Tar Heels (12/30 - 4:00 PM EST)",
@@ -28,7 +28,7 @@
     "Western Oregon Wolves @ Oregon State Beavers (12/30 - 10:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 53.2,
-    "ft": 82.4
+    "fg": 43.9,
+    "ft": 71.8
   }
 }
