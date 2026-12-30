@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-30T18:41:46.631Z",
+ "updated": "2026-12-30T20:10:56.272Z",
  "players": {
   "Jared McCain": [
    {
@@ -873,7 +873,7 @@ const USM_ROLES = {
     "mate": "Franz Wagner",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-31",
+    "ret": "2027-01-01",
     "with": {
      "g": 21,
      "min": 17,
@@ -891,7 +891,7 @@ const USM_ROLES = {
     "mate": "Franz Wagner",
     "kind": "out",
     "status": "Out",
-    "ret": "2026-12-31",
+    "ret": "2027-01-01",
     "with": {
      "g": 20,
      "min": 12.4,
