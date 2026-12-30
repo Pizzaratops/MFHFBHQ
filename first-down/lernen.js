@@ -6,7 +6,7 @@
 //   play:  Play aus FDSIM.OPLAYS  → Leiste „Gegen welche Coverage?“ unter dem Feld
 //   cover: Coverage aus FDSIM.DCALLS → Leiste „Was machen diese Plays damit?“, Auswahl in vs
 //   start: Knopf, der beim Öffnen aktiv ist (ohne eigenes diagram Pflicht bei play)
-//   forms: Formationen zum Durchtippen
+//   forms: Formationen zum Durchtippen · cases: Fälle zum Durchtippen, jeder mit eigenem diagram
 //   FD_KEY: der Verteidiger, auf den der QB schaut, mit beiden Fällen (Knöpfe key1 und key2)
 //   FD_COVER.holes/quiz: die Löcher der Coverage und eine Frage dazu (Knopf „Löcher“)
 //   nfl:   Kasten „Aus der NFL“
@@ -133,6 +133,42 @@ function FD_KEYBEST(o, i) {
     if (!best || v > best.v + 0.01) best = { v, go, alt, seed: n * 104729, mod };
   }
   return best;
+}
+
+// ---------- Pass Protection ----------
+// Fünf Fälle aus derselben Aufstellung: Vier Linemen kommen immer, dazu der linke LB, der rechte LB oder der rechte LB mit dem Safety.
+// free: wer keinen Blocker hat (prüft der Selbsttest), tell: Texte beim Antippen eines Spielers
+function protCase(k) {
+  const F = Object.assign({}, FD_DEF.nickel, { FS: [25, 14, 'S'], SS: [38, 4.5, 'S'] }), L = k === 'links', R = k === 'rechts' || k === 'hot' || k === 'fehler', S = k === 'hot' || k === 'fehler';
+  const rush = 'Pass Rush: Er will so schnell wie möglich zum {QB}. Er kommt immer.';
+  const tell = {
+    LT: 'Nimmt den linken {DE}.', LG: 'Nimmt den linken {DT}.' + (L ? '' : ' Weil der linke {LB} nicht kommt, hilft ihm der Center.'), RG: 'Nimmt den rechten {DT}. Er hat keine Hilfe.', RT: 'Nimmt den rechten {DE}. Er hat keine Hilfe.',
+    C: 'Gibt den {Snap}. Danach achtet er auf den linken {LB}. ' + (L ? 'Der blitzt, also blockt er ihn.' : 'Der blitzt nicht, also hilft er links gegen den {DT}.'),
+    HB: { vier: 'Schaut zuerst auf den rechten {LB}. Der kommt nicht, also läuft er raus und ist kurz anspielbar.', links: 'Schaut auf den rechten {LB}. Der kommt nicht, also läuft er raus und ist kurz anspielbar.', rechts: 'Sein Mann ist der rechte {LB}. Der blitzt, also blockt er ihn.', hot: 'Zwei kommen auf seiner Seite. Er nimmt den inneren, den {LB}, weil der den kürzeren Weg zum {QB} hat.', fehler: 'Zwei kommen auf seiner Seite. Er nimmt den äußeren, und das ist der Fehler: Innen ist der Weg frei.' }[k],
+    LE: rush, DT1: rush, DT2: rush, RE: rush,
+    LB1: L ? '{Blitz}: Er stürmt durch die Mitte. Für ihn ist der Center zuständig.' : 'Lässt sich fallen und deckt die Mitte. Vor dem Snap weiß die Offense das nicht.',
+    LB2: R ? '{Blitz}: Er stürmt zwischen Guard und Tackle durch. ' + (k === 'fehler' ? 'Niemand blockt ihn.' : 'Für ihn ist der {HB} zuständig.') : 'Lässt sich fallen und deckt kurz rechts. Der {HB} hat ihn trotzdem im Blick.',
+    SS: S ? '{Blitz} von außen. ' + (k === 'hot' ? 'Für ihn hat die Offense keinen Blocker mehr. Dafür fehlt er beim {TE}.' : 'Der {HB} nimmt ihn auf, aber der falsche Mann bleibt frei.') : '{Man Coverage}: Er folgt dem {TE}.',
+  };
+  const paths = {
+    LT: { block: true, path: [[-0.5, -1.6], [-0.2, -3.0]] }, LG: { block: true, path: [[0.1, -1.2], [L ? -0.2 : 0.2, -2.6]] }, C: { block: true, path: L ? [[-0.3, -1.1], [-0.1, -2.6]] : [[-0.4, -1.1], [-0.6, -2.7]] },
+    RG: { block: true, path: [[0, -1.2], [-0.3, -2.6]] }, RT: { block: true, path: [[0.7, -1.6], [0.5, -3.0]] },
+    QB: { path: [[0, -1.6]] },
+    X: { path: [[0, 11], [9, 11.5]] }, SL: { path: [[0, 5.5], [-0.3, 4.8]] }, Z: { path: [[0, 14]] }, TE: { path: S ? [[0.6, 3], [6, 4.6]] : [[0.4, 8], [0.4, 12]] },
+    HB: k === 'rechts' || k === 'hot' ? { block: true, path: [[2.0, 1.0], [4.6, 1.2]] } : k === 'fehler' ? { block: true, path: [[2.0, 1.0], [6.9, 0.2]] } : { path: [[1.6, 0.9, 0.45], [9.0, -0.5], [13.0, 3.5]] },
+  };
+  const dpaths = {
+    LE: { path: [[0.0, -2.6], [1.0, -4.8]] }, DT1: { path: [[-0.7, -1.6], [-0.9, -3.5]] }, DT2: { path: [[-0.5, -1.6], [-1.0, -3.5]] }, RE: { path: [[-0.4, -2.6], [-2.2, -4.8]] },
+    LB1: L ? { delay: 0.1, path: [[1.9, -4.0], [2.4, -7.2]] } : { delay: 0.3, path: [[-1.5, 3.5]] },
+    LB2: k === 'fehler' ? { delay: 0.1, speed: 5.8, path: [[0.8, -4.4], [0.2, -7.4], [-2.4, -11.2]] } : R ? { delay: 0.1, path: [[0.8, -4.4], [0.3, -7.4]] } : { delay: 0.3, path: [[2.0, 3.0]] },
+    SS: k === 'hot' ? { path: [[-2.4, -5.2], [-6, -9.4], [-9.6, -10.6]] } : k === 'fehler' ? { path: [[-2.4, -5.2], [-5.4, -8.6]] } : { follow: 'TE', lag: 0.25, off: [0.4, 1.3] },
+    CB1: { follow: 'X', lag: 0.3, off: [0.3, 1.4] }, NB: { follow: 'SL', lag: 0.3, off: [1.4, 3.4] }, CB2: { follow: 'Z', lag: 0.2, off: [-0.3, 1.6] }, FS: { delay: 0.3, path: [[1.6, 4]] },
+  };
+  return {
+    off: 'gun11', defF: F, snap: 0.9, paths, dpaths, tell, free: S ? [k === 'hot' ? 'SS' : 'LB2'] : [],
+    ball: k === 'fehler' ? [] : [k === 'hot' ? ['pass', 'TE', 1.15, 0.4] : k === 'rechts' ? ['pass', 'SL', 1.9, 0.45] : ['pass', 'HB', 2.6, 0.4]],
+    sack: k === 'fehler' ? { by: 'LB2', at: 2.25 } : null,
+  };
 }
 
 Object.assign(FD_NODES, {
@@ -283,6 +319,29 @@ Object.assign(FD_NODES, {
     ],
     choices: [{ to: 'o-start', label: 'Zurück zur Entscheidung', sub: 'Run oder Pass?' }, { to: 'o-positions', label: 'Wer steht da?', sub: 'Die Positionen kurz erklärt', ghost: true }],
     see: 'd-start',
+  },
+
+  // Pass Protection: Half Slide mit sechs Blockern. Aufstellung immer gleich, erst nach dem Snap zeigt sich, wer kommt (protCase)
+  'o-pass-protect': {
+    side: 'off', title: 'Pass Protection: Wer nimmt wen?', crumb: 'Pass Protection', kicker: 'Pass · Blocken für den QB',
+    text: 'Beim Pass blocken meistens sechs: die fünf Mann der {Offensive Line} und der {HB}. Vor dem Snap sagen {QB} und Center an, wer wen nimmt. Hier spielt die Line einen {Half Slide}: Die Line kümmert sich um die vier vorne und den linken {LB}, der HB um den rechten. Tippe unter dem Feld durch, wer wirklich kommt. Vor dem Snap sieht es jedes Mal gleich aus.',
+    list: [
+      'Erst zählen: Wie viele können kommen, und wie viele Blocker haben wir auf dieser Seite?',
+      'Der HB blockt von innen nach außen. Durch die Mitte ist der Weg zum QB am kürzesten.',
+      'Kommt einer mehr, als Blocker da sind, muss der Ball schnell weg ({Hot Route}).',
+    ],
+    why: 'Ein Pass klappt nur, wenn der QB Zeit hat. Dafür muss jeder Blocker schon vor dem Snap wissen, wer sein Mann ist.',
+    risk: 'Bleibt der HB zum Blocken, fehlt er als Anspielstation. Läuft er gleich eine Route, blocken nur fünf.',
+    nfl: 'Wie viel am {HB} hängt, zeigte ein Testspiel der Giants im August 2026: Tyrone Tracy rutschte beim Blocken aus, und Vikings-{S|Safety} Jay Ward traf Quarterback Jaxson Dart mit voller Wucht. Dart musste zum Check auf eine Gehirnerschütterung, durfte danach aber weiterspielen.',
+    cases: [
+      { key: 'vier', label: 'Nur vier kommen', x: '<b>Nur vier kommen:</b> Beide {LB} lassen sich fallen. Der Center hilft beim linken {DT}. Der {HB} schaut kurz, ob sein Linebacker kommt, und läuft dann raus: Jetzt ist er der {Checkdown}.', diagram: protCase('vier') },
+      { key: 'links', label: 'Linker LB blitzt', x: '<b>Linker LB blitzt:</b> Um den kümmert sich die Line. Der Center geht nach links und nimmt ihn auf. Der {HB} hat damit nichts zu tun.', diagram: protCase('links') },
+      { key: 'rechts', label: 'Rechter LB blitzt', x: '<b>Rechter LB blitzt:</b> Das ist der Mann des {HB}. Er läuft vor dem {QB} vorbei und stellt sich ihm in den Weg. Sechs Blocker gegen fünf Angreifer: Das geht auf.', diagram: protCase('rechts') },
+      { key: 'hot', label: 'LB und Safety', x: '<b>LB und Safety blitzen rechts:</b> Zwei kommen, aber dort ist nur der {HB} übrig. Er nimmt den inneren, also den {LB}. Der {S|Safety} bleibt frei. Deshalb wirft der {QB} sofort zum {TE}: Genau dort, wo der Safety herkam, ist jetzt Platz.', diagram: protCase('hot') },
+      { key: 'fehler', label: 'HB nimmt den Falschen', x: '<b>Der Fehler:</b> Dieselben zwei blitzen, aber der {HB} geht nach außen zum {S|Safety}. Innen kommt der {LB} frei durch, und der {QB} hält den Ball zu lange: {Sack}.', diagram: protCase('fehler') },
+    ],
+    choices: [{ to: 'o-pass', label: 'Zurück zu „Pass“', sub: 'Welche Art Pass?' }, { to: 'o-pass-screen', label: 'Screen', sub: 'Die Blitzer absichtlich durchlassen', ghost: true }],
+    see: 'd-blitz',
   },
 
   'matrix': {
