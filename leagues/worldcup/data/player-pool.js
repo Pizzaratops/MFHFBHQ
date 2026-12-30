@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-30T13:03:03.221Z
+//  Stand: 2026-12-30T14:02:59.849Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -135,7 +135,7 @@ const WC_PLAYER_POOL = [
 ["06cca","Brandon Miller","CHA","SF","SG,G,SF,PF,F,Flx","T"],
 ["04xm0","Brandon Sampson","(N/A)","PG","PG,G,Flx","FA"],
 ["06mnv","Brandon Slater","(N/A)","F","SF,PF,F,Flx","FA"],
-["05y9y","Brandon Williams","GSW","PG","PG,G,Flx","FA"],
+["05y9y","Brandon Williams","GSW","PG","PG,G,Flx","T"],
 ["05ycx","Braxton Key","(N/A)","SF","SF,F,Flx","FA"],
 ["076tl","Brayden Burries","MIL","SG","SG,G,Flx","T"],
 ["05qxt","Breein Tyree","(N/A)","PG","PG,SG,G,Flx","FA"],
@@ -309,7 +309,7 @@ const WC_PLAYER_POOL = [
 ["01eon","DeMar DeRozan","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["04vxy","Deng Adel","(N/A)","C","C,Flx","FA"],
 ["05qtj","Deni Avdija","POR","SF","SG,G,SF,PF,F,Flx","T"],
-["031m4","Dennis Schroder","CHA","PG","PG,SG,G,Flx","FA"],
+["031m4","Dennis Schroder","CHA","PG","PG,SG,G,Flx","T"],
 ["049s5","Dennis Smith","(N/A)","PG","PG,G,Flx","FA"],
 ["06cc8","Dereck Lively","DAL","C","C,Flx","FA"],
 ["05xp3","Derek Culver","(N/A)","C","C,Flx","FA"],
@@ -352,7 +352,7 @@ const WC_PLAYER_POOL = [
 ["03xmu","Dragan Bender","(N/A)","C","C,Flx","FA"],
 ["06375","Drake Jeffries","(N/A)","SG","PG,SG,G,Flx","FA"],
 ["06v5s","Drake Powell","BKN","SG","SG,G,SF,PF,F,Flx","FA"],
-["02nfz","Draymond Green","WAS","PF","PF,C,F,Flx","T"],
+["02nfz","Draymond Green","WAS","PF","PF,C,F,Flx","FA"],
 ["04xdu","Drew Eubanks","(N/A)","C","C,Flx","FA"],
 ["06mnq","Drew Pember","(N/A)","F","SF,PF,F,Flx","FA"],
 ["06hdy","Drew Peterson","(N/A)","PF","PF,F,Flx","FA"],
@@ -586,7 +586,7 @@ const WC_PLAYER_POOL = [
 ["06fzs","Javonte Cooke","(N/A)","SG","SG,G,Flx","FA"],
 ["0558v","Javonte Green","DET","SG","SG,G,SF,F,Flx","FA"],
 ["05wqq","Javonte Smart","(N/A)","PG","PG,G,Flx","FA"],
-["051oo","Jaxson Hayes","UTA","C","C,Flx","FA"],
+["051oo","Jaxson Hayes","UTA","C","C,Flx","T"],
 ["07ard","Jaxson Robinson","(N/A)","SG","SG,G,Flx","FA"],
 ["05uup","Jay Huff","IND","C","C,Flx","FA"],
 ["05qsy","Jay Scrubb","(N/A)","SG","SG,G,Flx","FA"],
@@ -650,7 +650,7 @@ const WC_PLAYER_POOL = [
 ["027oo","Jonas Valanciunas","(N/A)","C","C,Flx","FA"],
 ["04ewb","Jonathan Isaac","ORL","PF","PF,F,Flx","FA"],
 ["049s7","Jonathan Jeanne","(N/A)","C","C,Flx","FA"],
-["05uih","Jonathan Kuminga","MIN","PF","PF,C,F,Flx","T"],
+["05uih","Jonathan Kuminga","MIN","PF","PF,C,F,Flx","FA"],
 ["06mld","Jonathan Mogbo","SAC","PF","PF,C,F,Flx","FA"],
 ["07235","Jonathan Pierre","(N/A)","SF","SF,PF,F,Flx","FA"],
 ["051q1","Jordan Bone","(N/A)","PG","PG,G,Flx","FA"],
@@ -809,7 +809,7 @@ const WC_PLAYER_POOL = [
 ["0728s","Lamont Butler","(N/A)","PG","PG,SG,G,Flx","FA"],
 ["06mon","Lance Jones","(N/A)","G","PG,SG,G,Flx","FA"],
 ["06hhm","Landers Nolley","(N/A)","SG","SG,G,Flx","FA"],
-["04qs3","Landry Shamet","NYK","SG","SG,G,Flx","FA"],
+["04qs3","Landry Shamet","NYK","SG","SG,G,Flx","T"],
 ["03r7l","Larry Nance","IND","PF","PF,C,F,Flx","FA"],
 ["07atk","Latrell Wrightsell","(N/A)","G","PG,SG,G,Flx","FA"],
 ["04azw","Lauri Markkanen","UTA","PF","SF,PF,F,Flx","T"],
@@ -1223,7 +1223,7 @@ const WC_PLAYER_POOL = [
 ["06mlf","Tyler Smith","(N/A)","PF","PF,F,Flx","FA"],
 ["06moj","Tyrece Radford","(N/A)","PG","PG,G,Flx","FA"],
 ["074lu","Tyreke Key","TOR","PG","PG,SG,G,Flx","FA"],
-["05qtv","Tyrese Haliburton","IND","PG","PG,SG,G,Flx","T"],
+["05qtv","Tyrese Haliburton","IND","PG","PG,SG,G,Flx","FA"],
 ["0622e","Tyrese Martin","(N/A)","SG","SG,G,Flx","FA"],
 ["05qsq","Tyrese Maxey","PHI","PG","PG,SG,G,Flx","T"],
 ["06v8f","Tyrese Proctor","CLE","PG","PG,G,Flx","FA"],
@@ -1260,7 +1260,7 @@ const WC_PLAYER_POOL = [
 ["04vu2","Wenyen Gabriel","(N/A)","PF","PF,F,Flx","FA"],
 ["05qz2","Will Magnay","(N/A)","C","SF,PF,C,F,Flx","FA"],
 ["06v8p","Will Richard","GSW","SG","SG,G,Flx","FA"],
-["06v59","Will Riley","WAS","SF","SF,F,Flx","FA"],
+["06v59","Will Riley","WAS","SF","SF,F,Flx","T"],
 ["07aor","William Kyle","(N/A)","F","SF,PF,F,Flx","FA"],
 ["059fy","William McDowell-White","(N/A)","SG","SG,G,Flx","FA"],
 ["07apj","Wyatt Fricks","(N/A)","F","SF,PF,F,Flx","FA"],
