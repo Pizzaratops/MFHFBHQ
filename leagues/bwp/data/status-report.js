@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-30T20:03:41.459Z",
+  "generatedAt": "2026-12-30T20:38:59.460Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -746,7 +746,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19,
           "last3AvgPoints": 15.8,
-          "projPoints": 18.8
+          "projPoints": 18.5
         },
         {
           "name": "Rome Odunze",
@@ -867,7 +867,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.8,
           "last3AvgPoints": 6.8,
-          "projPoints": 12.2
+          "projPoints": 12.1
         },
         {
           "name": "David Montgomery",
@@ -911,7 +911,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 6,
-          "projPoints": 6
+          "projPoints": 6.4
         },
         {
           "name": "Breece Hall",
@@ -1046,7 +1046,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19,
           "last3AvgPoints": 15.8,
-          "projPoints": 18.8
+          "projPoints": 18.5
         },
         {
           "name": "Rome Odunze",
@@ -1533,7 +1533,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 20.2
+          "projPoints": 20.8
         },
         {
           "name": "Jordan Mason",
@@ -1682,7 +1682,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 1.4,
-          "projPoints": 2.3
+          "projPoints": 4.4
         },
         {
           "name": "Gavin Bartholomew",
@@ -1792,7 +1792,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.9,
           "last3AvgPoints": 6,
-          "projPoints": 0.4
+          "projPoints": 6.1
         },
         {
           "name": "Cooper Kupp",
@@ -1814,7 +1814,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 8.3,
-          "projPoints": 10.5
+          "projPoints": 10.8
         },
         {
           "name": "Courtland Sutton",
@@ -1891,7 +1891,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 20.2
+          "projPoints": 20.8
         },
         {
           "name": "Rashid Shaheed",
@@ -1996,7 +1996,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 16.8,
-          "projPoints": 15.4
+          "projPoints": 15.3
         },
         {
           "name": "Colston Loveland",
@@ -2415,7 +2415,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.9,
           "last3AvgPoints": 8,
-          "projPoints": 7.5
+          "projPoints": 10.5
         },
         {
           "name": "Mike Evans",
@@ -2426,7 +2426,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 9.2,
-          "projPoints": 13.1
+          "projPoints": null
         },
         {
           "name": "DJ Moore",
@@ -3843,7 +3843,7 @@ const STATUS_REPORT_DATA = {
           "flag": true,
           "lastGamePoints": null,
           "last3AvgPoints": 11.9,
-          "projPoints": 8.7
+          "projPoints": null
         },
         {
           "name": "Ty Johnson",
@@ -4014,7 +4014,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19,
           "last3AvgPoints": 15.8,
-          "projPoints": 18.8
+          "projPoints": 18.5
         },
         {
           "name": "Cam Skattebo",
@@ -4058,7 +4058,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.2,
           "last3AvgPoints": 16.8,
-          "projPoints": 21.5
+          "projPoints": 20.9
         },
         {
           "name": "Caleb Douglas",
@@ -4515,7 +4515,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.7,
           "last3AvgPoints": 17.2,
-          "projPoints": 21
+          "projPoints": 21.5
         },
         {
           "name": "Isaiah Likely",
