@@ -490,16 +490,24 @@ const SCHEDULE = {
     "away": "giantmarv"
    },
    {
-    "home": "r4xon",
-    "away": "dickvanhurik"
+    "home": "dickvanhurik",
+    "away": "r4xon"
    },
    {
     "home": "dseinn",
     "away": "danfre"
    },
    {
-    "home": "unicornsruegen",
-    "away": "bomba12"
+    "home": "bomba12",
+    "away": "unicornsruegen"
+   },
+   {
+    "home": "svennyg",
+    "away": "americagrizlies"
+   },
+   {
+    "home": "jiggydee2312",
+    "away": "lovethecheesehead"
    }
   ]
  }
