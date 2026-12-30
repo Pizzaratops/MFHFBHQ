@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T18:41:04.097Z",
+  "updated": "2026-12-30T19:01:10.810Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -36,7 +36,7 @@ const NBA_INJURIES = {
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2026-12-30","Finger",0,"2026-12-29"],
-    "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-01","Ankle",0,"2026-12-11"],
+    "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Jalen Duren": ["DET","Out","GTD","2026-12-30","Hamstring",0,"2026-12-29"],
     "Jalen Johnson": ["ATL","Out","OUT","2027-01-07","Ankle",0,"2026-12-28"],
@@ -44,26 +44,26 @@ const NBA_INJURIES = {
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaxson Hayes": ["UTAH","Day-To-Day","GTD","2026-12-30","Knee",0,"2026-12-30"],
-    "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
+    "Jayden Quaintance": ["SA","Out","OUT","2027-01-03","Knee",0,"2026-12-14"],
     "Jaylen Brown": ["PHI","Day-To-Day","GTD","2026-12-30","Hamstring",0,"2026-12-30"],
     "Jaylen Clark": ["MIN","Day-To-Day","GTD","2026-12-31","Hamstring",0,"2026-12-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2027-01-06","Illness",0,"2026-12-28"],
     "Jaylon Tyson": ["CLE","Out","OUT","2027-01-02","Ankle",0,"2026-12-23"],
-    "Jett Howard": ["DAL","Out","GTD","2027-01-01","Knee",0,"2026-12-23"],
+    "Jett Howard": ["DAL","Out","OUT","2027-01-04","Knee",0,"2026-12-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "John Collins": ["DET","Out","OUT","2027-01-05","Ankle",0,"2026-12-29"],
     "Jonathan Isaac": ["ORL","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
-    "Josh Green": ["UTAH","Out","OUT","2027-01-01","Ankle",0,"2026-12-26"],
+    "Josh Green": ["UTAH","Out","OUT","2027-01-04","Ankle",0,"2026-12-26"],
     "Julian Phillips": ["HOU","Day-To-Day","GTD","2027-01-02","Hamstring",0,"2026-12-30"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Jusuf Nurkic": ["UTAH","Out","OUT","2027-01-01","Foot",0,"2026-12-30"],
     "Karim Lopez": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keegan Murray": ["SAC","Out","GTD","2026-12-31","Ankle",0,"2026-12-24"],
-    "Keldon Johnson": ["SA","Out","OUT","2027-01-01","Hamstring",0,"2026-12-10"],
+    "Keldon Johnson": ["SA","Out","OUT","2027-01-03","Hamstring",0,"2026-12-10"],
     "Koa Peat": ["PHX","Out","OUT","2027-01-02","Ankle",0,"2026-12-24"],
     "Kon Knueppel": ["CHA","Out","OUT","2027-01-07","Hamstring",0,"2026-12-29"],
     "Kris Murray": ["MEM","Day-To-Day","GTD","2027-01-03","Back",0,"2026-12-30"],
@@ -83,6 +83,7 @@ const NBA_INJURIES = {
     "Myles Turner": ["MIL","Out","OUT","2027-01-12","Knee",0,"2026-11-30"],
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Nate Bittle": ["TOR","Day-To-Day","GTD","2026-12-30","Lower Leg",0,"2026-12-29"],
+    "Nic Claxton": ["CHI","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-30"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-12","Hamstring",0,"2026-12-30"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2027-01-04","Finger",0,"2026-12-28"],
@@ -112,6 +113,7 @@ const NBA_INJURIES = {
     "Ugonna Onyenso": ["DET","Day-To-Day","GTD","2026-12-31","Knee",0,"2026-12-30"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Will Richard": ["GS","Day-To-Day","GTD","2026-12-30","Back",0,"2026-12-30"],
-    "Will Riley": ["WSH","Out","OUT","2027-01-01","Head",0,"2026-12-30"]
+    "Will Riley": ["WSH","Out","OUT","2027-01-01","Head",0,"2026-12-30"],
+    "Zach Collins": ["CHI","Day-To-Day","GTD","2026-12-30","Illness",0,"2026-12-30"]
   }
 };
