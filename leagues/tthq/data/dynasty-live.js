@@ -16,7 +16,7 @@
 //  Spiele am Tag des Mischens (DYNASTY_LIVE_META.since).
 // ============================================================
 
-const DYNASTY_LIVE_META = {"mode":"season","date":"2026-12-29","pool":351,"expectation":"snapshots/projections-2026-27-opening-night.js","since":"2026-12-29"};
+const DYNASTY_LIVE_META = {"mode":"season","date":"2026-12-29","pool":353,"expectation":"snapshots/projections-2026-27-opening-night.js","since":"2026-12-29"};
 
 const DYNASTY_LIVE = [
 
