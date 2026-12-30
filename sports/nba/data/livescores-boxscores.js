@@ -3905,9 +3905,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910211",
-      line: "Chicago Bulls @ Atlanta Hawks (7:44 - 3rd)",
+      line: "Chicago Bulls @ Atlanta Hawks (7:15 - 4th)",
       completed: false,
-      statusText: "7:44 - 3rd",
+      statusText: "7:15 - 4th",
       away: {
         abbr: "CHI", name: "Chicago Bulls", score: null,
         players: [
@@ -3923,9 +3923,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910212",
-      line: "Orlando Magic @ Charlotte Hornets (10:23 - 3rd)",
+      line: "Orlando Magic @ Charlotte Hornets (11:42 - 4th)",
       completed: false,
-      statusText: "10:23 - 3rd",
+      statusText: "11:42 - 4th",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -3941,9 +3941,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910213",
-      line: "LA Clippers @ Indiana Pacers (8:08 - 3rd)",
+      line: "LA Clippers @ Indiana Pacers (9:11 - 4th)",
       completed: false,
-      statusText: "8:08 - 3rd",
+      statusText: "9:11 - 4th",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
@@ -3959,9 +3959,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910214",
-      line: "Miami Heat @ Dallas Mavericks (4:55 - 1st)",
+      line: "Miami Heat @ Dallas Mavericks (6:10 - 2nd)",
       completed: false,
-      statusText: "4:55 - 1st",
+      statusText: "6:10 - 2nd",
       away: {
         abbr: "MIA", name: "Miami Heat", score: null,
         players: [
@@ -3977,9 +3977,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910215",
-      line: "San Antonio Spurs @ Memphis Grizzlies (3:39 - 1st)",
+      line: "San Antonio Spurs @ Memphis Grizzlies (3:46 - 2nd)",
       completed: false,
-      statusText: "3:39 - 1st",
+      statusText: "3:46 - 2nd",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
@@ -3995,9 +3995,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910216",
-      line: "Milwaukee Bucks @ Oklahoma City Thunder (1:20 - 1st)",
+      line: "Milwaukee Bucks @ Oklahoma City Thunder (1:41 - 2nd)",
       completed: false,
-      statusText: "1:20 - 1st",
+      statusText: "1:41 - 2nd",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [
