@@ -48,7 +48,7 @@
 
   // ---------- Defense: Was callst du? ----------
   // Wie oft kommt welches Play? Bei kurzer Distanz mehr Runs, bei langer mehr Pässe
-  const MIX = { iz: 2, oz: 1.2, power: 1.5, iso: 1.5, draw: 0.4, iz13: 1.5, toss20: 1.5, quick: 1.5, mid: 1.5, deep: 0.8, screen: 0.8, pa: 1, verts: 0.4, smash: 0.5, pa13: 0.5, stick: 1, flood: 1, mesh: 1 };
+  const MIX = { iz: 2, insert: 0.8, oz: 1.2, power: 1.5, iso: 1.5, draw: 0.4, iz13: 1.5, toss20: 1.5, quick: 1.5, mid: 1.5, deep: 0.8, screen: 0.8, pa: 1, verts: 0.4, smash: 0.5, pa13: 0.5, stick: 1, flood: 1, mesh: 1 };
   const mixOf = st => { const m = {}; PLAYS.forEach(o => { const r = isRun(o); m[o] = (MIX[o] || 1) * (st.toGo <= 2 ? (r ? 1.8 : 0.6) : st.toGo >= 7 && st.down > 1 ? (r ? 0.25 : 1.2) : 1); }); return m; };
   const JOB = { box: 'Acht Mann vorne: Gegen den Run bist du in der Überzahl.', c2: 'Zwei Safeties tief, die Cornerbacks lauern kurz außen.', c3: 'Drei teilen sich die Tiefe, vier decken kurz: Nichts geht lang.', c4: 'Vier Mann tief: Der Ball bleibt vor dir.',
     man: 'Jeder hat seinen Mann, kurze Pässe werden eng.', press: 'Die Cornerbacks stören die Routen schon beim Start.', blitz: 'Sechs Rusher: Der QB hat kaum Zeit.', c0: 'Sechs Rusher und keiner tief: Der QB muss sofort werfen.', fire: 'Fünf Rusher, dahinter Zone Coverage: Druck, ohne hinten alles aufzumachen.' };
@@ -69,7 +69,8 @@
 
   // ---------- Formation erkennen ----------
   const FORM = {
-    gun11: ['11 Personnel (Shotgun)', 'Ein Running Back, ein Tight End, drei Receiver, der QB steht 5 Yards hinter dem Center. Daraus geht alles, meistens kommt ein Pass.', ['X', 'SL', 'Z', 'TE'], []],
+    gun11: ['11 Personnel (Shotgun)', 'Ein Running Back, ein Tight End, drei Receiver, der QB steht 5 Yards hinter dem Center. Daraus geht alles, meistens kommt ein Pass.', ['X', 'SL', 'Z', 'TE'], ['wing11']],
+    wing11: ['11 Personnel, Tight End als Wing', 'Der Tight End steht nicht an der Line, sondern einen Schritt dahinter. Von dort kann er durch die Mitte vorneweg blocken.', ['TE'], ['gun11']],
     i21: ['21 Personnel (I-Formation)', 'Zwei Running Backs hintereinander, der Fullback vorne. Das riecht nach einem Run.', ['FB', 'HB'], []],
     h13: ['13 Personnel', 'Drei Tight Ends und nur ein Receiver: sehr schwer, sehr nah an der Line. Ein Run oder ein tiefer Pass nach dem Run-Fake.', ['TE', 'TE2', 'TE3'], []],
     p20: ['20 Personnel', 'Zwei Running Backs neben dem QB, kein Tight End. Der zweite Back blockt oft vorneweg.', ['HB', 'H'], []],
@@ -171,7 +172,7 @@
     return out;
   }
   // Wo steht das im Lernbereich? Regeln und NFL-Zahlen haben keine eigene Seite
-  const FORM_PAGE = { gun11: '11', i21: '21', h13: '13', p20: '20', trips: 'trips', bunch: 'bunch' };
+  const FORM_PAGE = { wing11: 'wing', gun11: '11', i21: '21', h13: '13', p20: '20', trips: 'trips', bunch: 'bunch' };
   function page(q) {
     const o = q.look && q.look[0], d = q.look && q.look[1], right = q.play && q.play[q.a];
     if (q.kind === 'cover') return [DCALLS[d].node, DCALLS[d].name];

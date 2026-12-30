@@ -23,6 +23,7 @@
 //  15. Reads (reads.js): Rückmeldung zu jeder Auswahl ohne Lücken, und sie passt zum Urteil ✅ oder ❌
 //  16. „NFL aktuell“ (liga.js): Jede Zeile hat eine Seite, Zahlen in data/nfl-week.js und die richtige Reihenfolge; bei Bye, Saisonbeginn oder ohne Daten bleibt sie heil oder weg
 //  17. Die vier Seiten: gleiche Skript-Version, alle Dateien da, Reiter überall gleich benannt und gleich angeordnet
+//  18. Blocking-Regeln bei Runs: Jeder Blocker hat ein Ziel, niemand wird vergessen, Double Teams und Lead Blocker stimmen, und im Bild kommen sie dort auch an
 // ============================================================
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -78,10 +79,38 @@ plays.forEach(o => defs.forEach(d => [1, 4, 97].forEach(yl => {
   });
 })));
 // 6. Beste Gap: gegen normale Coverages zeigt sie dorthin, wo der Run gezeichnet ist
-[['power', 'R'], ['toss20', 'R'], ['oz', 'R'], ['iso', 'L'], ['iz', 'M', 16], ['iz13', 'M'], ['draw', 'M']].forEach(([o, want, min]) => ['man', 'c2', 'c4'].forEach(d => {
+[['power', 'R'], ['toss20', 'R'], ['oz', 'R'], ['iso', 'L'], ['iz', 'M', 16], ['iz13', 'M'], ['insert', 'M'], ['draw', 'M']].forEach(([o, want, min]) => ['man', 'c2', 'c4'].forEach(d => {
   let hit = 0; for (let s = 1; s <= 40; s++) if (S.readOptions(o, d, s * 7919).best === want) hit++;
   if (hit < (min || 28)) err(`${o} gegen ${d}: Die beste Gap ist nur in ${hit} von 40 Fällen ${S.LANE_NAMES ? S.LANE_NAMES[want] : want}`);
 }));
+// 18. Blocking-Regeln (Draw ausgenommen: Dort lässt die Line die Rusher erst kommen)
+{
+  const LEAD = { power: { FB: ['DE', 'LB', 'S'], LG: ['LB'] }, iso: { FB: ['LB'] }, insert: { TE: ['LB'] }, toss20: { H: ['DE', 'NB', 'LB', 'S'] } }; // wen der Lead Blocker nehmen darf
+  plays.filter(o => S.OPLAYS[o].kind === 'run' && o !== 'draw').forEach(o => defs.forEach(d => {
+    const N = 20, reach = {}; let two = 0;
+    for (let n = 1; n <= N; n++) {
+      const s = S.buildSim(o, d, { type: 'run', yards: 5 }, 25, { seed: n * 104729 }), B = s.blocks, t = `Blocking ${o}/${d}`;
+      if (!B) return err(`${t}: keine Regeln`);
+      const lab = {}, X0 = s.frames[0].P; s.actors.forEach(a => { lab[a.id] = a.lab; });
+      const line = s.actors.filter(a => a.side === 'def' && X0[a.id][1] <= 2.7 && Math.abs(X0[a.id][0] - 26.65) < 13 && a.lab !== 'CB' && !(a.spec && a.spec.zone)).map(a => a.id), on = id => Object.keys(B.man).filter(b => B.man[b] === id), led = B.leads.map(l => l[1]);
+      const open = line.filter(id => !on(id).length && !led.includes(id)), blockers = s.actors.filter(a => a.side === 'off' && ['T', 'G', 'C'].includes(a.lab)).map(a => a.id);
+      // Einer darf frei bleiben: der Blitzer ganz außen, gegen den die Blocker nicht reichen
+      if (open.length > 1 || open.some(id => Math.abs(X0[id][0] - 26.65) < 5.5)) err(`${t}: ${open.join(', ')} an der Line bleibt frei`);
+      blockers.forEach(b => { if (!B.man[b] && !B.climb[b] && !B.leads.some(l => l[0] === b) && d !== 'fire') err(`${t}: ${b} hat keinen Gegner`); });
+      line.forEach(id => { if (on(id).length > 2 || (on(id).length && led.includes(id))) err(`${t}: zu viele Blocker gegen ${id}`); });
+      two += line.filter(id => lab[id] === 'DT' && on(id).length === 2).length;
+      const L = LEAD[o] || {}; if (B.leads.length !== Object.keys(L).length && !(o === 'toss20' && d === 'fire')) err(`${t}: ${B.leads.length} Lead Blocker statt ${Object.keys(L).length}`);
+      B.leads.forEach(([b, x]) => { if (!L[b] || !(L[b].includes(lab[x]) || (d === 'c0' && lab[x] === 'S'))) err(`${t}: ${b} blockt ${x}`); }); // Cover 0: Alle Linebacker blitzen, dann kann auch ein Safety übrig bleiben
+      const all = B.leads.concat(Object.entries(B.man), Object.entries(B.climb)), end = s.frames.findIndex(f => f.t >= s.labelAt);
+      const near = ([b, x]) => { let m = 99; s.frames.slice(0, end).forEach(f => { m = Math.min(m, Math.hypot(f.P[b][0] - f.P[x][0], f.P[b][1] - f.P[x][1])); }); return m; };
+      all.forEach(p => { const k = p.join('→'); (reach[k] = reach[k] || []).push(near(p)); });
+      Object.keys(B.man).forEach(b => { if (near([b, B.man[b]]) > 1.4) err(`${t}: ${b} erreicht ${B.man[b]} nicht (${near([b, B.man[b]]).toFixed(1)} yd)`); });
+      B.leads.forEach(p => { if (near(p) > 2.2) err(`${t}: Lead Blocker ${p.join('→')} kommt nicht an (${near(p).toFixed(1)} yd)`); });
+    }
+    if (['man', 'press', 'c2', 'c3', 'c4', 'box'].includes(d) && two < N) err(`Blocking ${o}/${d}: nur ${two} Double Teams in ${N} Spielzügen`);
+    if (process.argv.includes('--blocks')) console.log(o, d, 'Double Teams je Spielzug', (two / N).toFixed(1), Object.keys(reach).map(k => `${k} ${(reach[k].reduce((a, b) => a + b) / reach[k].length).toFixed(1)}`).join(', '));
+  }));
+}
 // 7. Key-Verteidiger
 Object.keys(X.FD_KEY).forEach(o => {
   const K = X.FD_KEY[o], F = X.FD_OFF[S.formOf(o)], D = S.defense(K.cover, F, null, false).F;
@@ -110,7 +139,7 @@ plays.forEach(o => defs.forEach(d => {
   (s.routes || []).forEach(r => { routes[r.id] = r.name; });
   const players = s.actors.map(a => ({ id: a.id, side: a.side, lab: a.lab, start: s.frames[0].P[a.id], spec: a.side === 'off' ? (dg.paths || {})[a.id] : {}, job: a.spec, route: routes[a.id] })), hand = (dg.ball || []).find(b => b[0] === 'hand');
   const sc = { players, pos: (p, t) => s.frames[Math.max(0, Math.min(last, Math.round(t / s.dt)))].P[p.id], snap: 0, moves: true, zones: X.FD_COVER[d].zones,
-    info: { kind: run ? 'run' : 'pass', o, cover: d, fake: (dg.ball || []).some(b => b[0] === 'fake'), target: s.target, tThrow: run ? 0 : s.tDec, tCatch: run ? 0 : s.tCatch, result: s.type, carrier: run ? (hand ? hand[1] : 'HB') : null, tHand: s.tDec, tEnd: s.labelAt, label: '+5 Yards' } };
+    info: { kind: run ? 'run' : 'pass', o, cover: d, fake: (dg.ball || []).some(b => b[0] === 'fake'), target: s.target, tThrow: run ? 0 : s.tDec, tCatch: run ? 0 : s.tCatch, result: s.type, carrier: run ? (hand ? hand[1] : 'HB') : null, blocks: s.blocks, tHand: s.tDec, tEnd: s.labelAt, label: '+5 Yards' } };
   players.forEach(p => {
     const t = `${o}/${d} ${p.id}`, name = J.title(p, sc).name, job = J.job(p, sc), now = [0, 0.4, 1, 1.6, 2.4, s.labelAt, s.end].map(x => J.now(p, x, sc));
     if (!name || !job) err(`${t}: Name oder Job fehlt`);

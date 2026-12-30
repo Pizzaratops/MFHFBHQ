@@ -80,7 +80,7 @@
     const pr = o.passRate && o.passRate[s] != null ? o.passRate[s] : LG.passRate, run = 1 - pr, ins = o.insideRun != null ? o.insideRun : 0.5, uc = o.ucInside != null ? o.ucInside : 0.5, dp = o.depth || { quick: 0.45, mid: 0.33, deep: 0.22 };
     const k = s === 'short' ? 1.8 : 1;
     w.power = run * ins * uc * 0.35 * k; w.iso = run * ins * uc * 0.25 * k;
-    split(w, 'iz', run * ins * (1 - uc * 0.6), { draw: s === 'long' ? 0.35 : 0.08, iz13: s === 'long' ? 0 : 0.28 });
+    split(w, 'iz', run * ins * (1 - uc * 0.6), { draw: s === 'long' ? 0.35 : 0.08, iz13: s === 'long' ? 0 : 0.28, insert: 0.1 });
     split(w, 'oz', run * (1 - ins), { toss20: 0.2 });
     const pa = pr * (o.pa != null ? o.pa : LG.pa) * (s === 'long' ? 0.4 : 1), scr = pr * (o.screen != null ? o.screen : LG.screen), rest = Math.max(0, pr - pa - scr);
     w.screen = scr;
@@ -255,7 +255,7 @@
   const V = FV.make($('#gViewer'));
   function showIdle() { const pd = G && G.pending; if (pd) V.still(pd.look ? staticSim('iz', pd.look, pd.seed) : staticSim(pd.o, 'c2', pd.seed), ctxOf(G.st)); }
 
-  const FORM_DESC = { i21: '2 Running Backs, 1 Tight End, QB direkt hinter dem Center.', gun11: '1 Running Back, 1 Tight End, QB 5 Yards hinter dem Center.', h13: 'Drei Tight Ends und nur ein WR: sehr schwer, sehr nah an der Line.', p20: 'Zwei Running Backs neben dem QB, kein Tight End.', trips: 'Drei Receiver stehen zusammen auf einer Seite.', bunch: 'Drei Receiver eng im Dreieck: unangenehm für Press Man.' };
+  const FORM_DESC = { wing11: '1 Running Back, 1 Tight End schräg hinter dem Tackle, QB 5 Yards hinter dem Center.', i21: '2 Running Backs, 1 Tight End, QB direkt hinter dem Center.', gun11: '1 Running Back, 1 Tight End, QB 5 Yards hinter dem Center.', h13: 'Drei Tight Ends und nur ein WR: sehr schwer, sehr nah an der Line.', p20: 'Zwei Running Backs neben dem QB, kein Tight End.', trips: 'Drei Receiver stehen zusammen auf einer Seite.', bunch: 'Drei Receiver eng im Dreieck: unangenehm für Press Man.' };
   function prepareCall() {
     if (G.pending) return;
     const seed = Math.floor(rnd() * 1e9), me = userOnOffense();
@@ -340,7 +340,7 @@
           <button class="g-cat" data-cat="pass"><b>🎯 Pass</b><span>Quick, Intermediate, Deep, Screen</span></button>
           <button class="g-cat" data-cat="pa"><b>🎭 Play-Action</b><span>Run-Fake, dann werfen</span></button></div>`;
       else body = `<p class="g-q">${G.sub === 'run' ? 'Welcher Run?' : G.sub === 'pa' ? 'Welche Play-Action?' : 'Welcher Pass?'} <button class="g-back" data-act="back">← zurück</button></p>
-          <div class="g-calls pics">${({ run: ['iz', 'oz', 'power', 'iso', 'iz13', 'toss20', 'draw'], pass: ['quick', 'stick', 'mesh', 'mid', 'smash', 'flood', 'deep', 'verts', 'screen'], pa: ['pa', 'pa13'] }[G.sub]).filter(k => OPLAYS[k]).map(k => window.FDMINI.card('o', k)).join('')}</div>`;
+          <div class="g-calls pics">${({ run: ['iz', 'oz', 'power', 'iso', 'insert', 'iz13', 'toss20', 'draw'], pass: ['quick', 'stick', 'mesh', 'mid', 'smash', 'flood', 'deep', 'verts', 'screen'], pa: ['pa', 'pa13'] }[G.sub]).filter(k => OPLAYS[k]).map(k => window.FDMINI.card('o', k)).join('')}</div>`;
       p.innerHTML = `${lastLine}${note}${head}${body}${replayBtn}`;
     } else {
       const head = `<div class="g-look"><small>Du siehst</small><b>${formTxt(pend.o)}</b><span>${FORM_DESC[formOf(pend.o)] || ''}</span>${G.showTip ? `<em>💡 ${FM.defTip(FM.expect(offMix(st), pend.o).run)}</em>` : tipBtn}</div>`;

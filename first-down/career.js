@@ -273,7 +273,7 @@
     }
   }
   // Typische Offense für die Defense-Drills
-  const DRILL_MIX = { iz: 2, oz: 1.2, power: 1.5, iso: 1.5, quick: 1.5, mid: 1.5, deep: 0.8, screen: 0.8, pa: 1, draw: 0.4 };
+  const DRILL_MIX = { iz: 2, insert: 0.6, oz: 1.2, power: 1.5, iso: 1.5, quick: 1.5, mid: 1.5, deep: 0.8, screen: 0.8, pa: 1, draw: 0.4 };
 
   // ---------- Spiel ----------
   const DRIVES = 6; // je 3 Drives, danach bei Gleichstand höchstens zwei Overtime-Runden

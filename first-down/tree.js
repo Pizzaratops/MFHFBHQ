@@ -51,8 +51,9 @@ const RUSH = (dx = 0) => ({ path: [[dx * 0.3, -1.2], [dx, -2.2]] });
 const D_INSIDE_ZONE = {
   off: 'gun11', def: 'nickel',
   paths: {
-    LT: { block: true, path: [[1.2, 1.1]] }, LG: { block: true, path: [[1.2, 1.2]] }, C: { block: true, path: [[1.1, 1.2]] },
-    RG: { block: true, path: [[1.1, 1.2]] }, RT: { block: true, path: [[1.0, 1.2]] }, TE: { block: true, path: [[1.0, 1.3]] },
+    // Double Teams: LG und C am linken DT, RG und RT am rechten. Die Guards gehen danach weiter zu den Linebackern
+    LT: { block: true, path: [[-0.9, 0.9], [-0.6, 1.2]] }, LG: { block: true, path: [[0.6, 1.0], [1.6, 3.7]] }, C: { block: true, path: [[-0.1, 0.9], [0.3, 1.6]] },
+    RG: { block: true, path: [[0.6, 1.0], [1.5, 3.9]] }, RT: { block: true, path: [[-0.1, 1.0], [0.3, 1.6]] }, TE: { block: true, path: [[1.3, 1.0], [1.8, 1.6]] },
     HB: { delay: 0.25, path: [[2.6, 0.4], [5.0, 5.2], [5.6, 10.5]] },
     QB: { delay: 0.8, path: [[-1.8, -0.6]] },
     X: { block: true, path: [[0, 4]] }, Z: { block: true, path: [[0, 4.5]] }, SL: { block: true, path: [[1, 5]] },
@@ -63,7 +64,7 @@ const D_INSIDE_ZONE = {
     SS: { delay: 0.6, path: [[-3, -4]] },
   },
   ball: [['hand', 'HB', 0.72]],
-  caption: 'Alle Blocker schieben gemeinsam nach rechts. Der HB sucht sich die Lücke, die dabei aufgeht.',
+  caption: 'Alle Blocker schieben gemeinsam nach rechts. Innen blocken je zwei einen DT, dann gehen die Guards weiter zu den Linebackern. Der HB sucht sich die Lücke.',
 };
 
 // Grund-Passschutz für Passspiele
@@ -93,6 +94,8 @@ const FD_GLOSSARY = {
   'Handoff': 'Der QB übergibt den Ball direkt von Hand zu Hand an einen Back.',
   'Gap': 'Die Lücke zwischen zwei Blockern. A-Gap: neben dem Center, B-Gap: zwischen Guard und Tackle, C-Gap: außerhalb des Tackles.',
   'Zone-Block': 'Blocker sichern eine Richtung bzw. einen Bereich statt eines festen Gegners. Alle bewegen sich gemeinsam.',
+  'Double Team': 'Zwei Blocker gegen einen Verteidiger, meistens gegen einen Defensive Tackle. Sitzt der Block, löst sich einer der beiden und geht weiter zum Linebacker.',
+  'Insert': 'Ein Tight End steht hinter der Line und blockt durch eine Lücke innen den Linebacker, statt außen zu bleiben.',
   'Pull': 'Ein Guard verlässt seinen Platz, läuft hinter der Line zur anderen Seite und blockt dort vorneweg.',
   'Lead Blocker': 'Vorblocker: Er läuft vor dem Ballträger durch die Lücke und räumt den ersten freien Verteidiger weg. Meistens der FB oder ein Guard, der pullt.',
   'Route': 'Der vorher festgelegte Laufweg eines Passempfängers.',
@@ -225,6 +228,7 @@ const FD_NODES = {
       { to: 'o-run-oz', label: 'Outside Zone', sub: 'Alle laufen zur Seite, HB nach außen' },
       { to: 'o-run-power', label: 'Power', sub: 'Ein Guard zieht rüber und blockt vorneweg' },
       { to: 'o-run-iso', label: 'Iso mit Fullback', sub: 'Der FB räumt den Linebacker weg' },
+      { to: 'o-run-insert', label: 'Insert', sub: 'Der TE räumt den Linebacker weg' },
       { to: 'o-run-draw', label: 'Draw', sub: 'Pass-Fake, dann doch ein Run' },
       { to: 'o-run-toss', label: 'Toss', sub: 'Ball schnell nach außen' },
     ],
@@ -233,7 +237,7 @@ const FD_NODES = {
 
   'o-run-iz': {
     side: 'off', title: 'Inside Zone', kicker: 'Run · Zone-Block innen',
-    text: 'Alle Blocker machen einen {Zone-Block}: Sie bewegen sich gemeinsam einen Schritt in dieselbe Richtung und nehmen, wer vor ihnen auftaucht. Der {HB} zielt auf die Mitte ({Gap|A- oder B-Gap}) und sucht sich die Lücke, die dabei aufgeht.',
+    text: 'Alle Blocker machen einen {Zone-Block}: Sie bewegen sich gemeinsam einen Schritt in dieselbe Richtung und nehmen, wer vor ihnen auftaucht. Die beiden {DT} bekommen zuerst je zwei Blocker ({Double Team}), dann geht einer davon weiter zum {LB}. Der {HB} zielt auf die Mitte ({Gap|A- oder B-Gap}) und sucht sich die Lücke, die dabei aufgeht.',
     who: 'Blocken: die 5 Linemen plus der {TE}. Die {WR} blocken außen ihren Cornerback.',
     why: 'Einfach, schwer auszurechnen. Der HB entscheidet erst im Lauf, wo es durchgeht.',
     risk: 'Gewinnt ein starker {DT} innen sein Duell, ist die Mitte zu.',
@@ -273,8 +277,8 @@ const FD_NODES = {
 
   'o-run-power': {
     side: 'off', title: 'Power', kicker: 'Run · Gap-Block mit Pull',
-    text: 'Hier blockt jeder einen festen Gegner. Auf der Laufseite blocken die Linemen schräg nach innen. Der linke Guard verlässt seinen Platz ({Pull}), läuft hinter der Line rüber und blockt als {Lead Blocker} den {LB}. Der {FB} räumt den Verteidiger außen ({DE}) weg.',
-    who: 'Blocken: Laufseite schräg nach innen, Guard zieht rüber, FB auf den DE. Der {HB} läuft hinter dem Guard her.',
+    text: 'Hier blockt jeder einen festen Gegner. Auf der Laufseite schieben zwei Linemen den {DT} im {Double Team} nach innen. Der linke Guard verlässt seinen Platz ({Pull}), läuft hinter der Line rüber und blockt als {Lead Blocker} den {LB}. Der {FB} räumt den Verteidiger außen ({DE}) weg.',
+    who: 'Blocken: Double Team auf der Laufseite, Guard zieht rüber auf den {LB}, FB auf den DE, {TE} auf den mittleren {LB}. Der {HB} läuft hinter dem Guard her.',
     why: 'An der Lücke stehen plötzlich mehr Blocker als Verteidiger. Gut für kurze Distanzen und kräftige Läufer.',
     risk: 'Braucht Zeit. Kommt ein Verteidiger durch die Lücke, die der Guard verlassen hat, ist der Lauf tot.',
     example: 'Fehlen im dritten oder vierten Versuch nur 1 oder 2 Yards, sind die Bears per Run stark: In 27 von 35 Fällen hat es gereicht. Green Bays Defense ließ es in 25 von 33 Fällen zu. Beides liegt über dem Ligaschnitt von 70 %.',
@@ -282,9 +286,9 @@ const FD_NODES = {
     diagram: {
       off: 'i21', def: 'base43',
       paths: {
-        LT: { block: true, path: [[0.6, 1.0]] }, LG: { block: true, speed: 5.6, path: [[0.3, -1.1], [6.6, -1.0], [7.0, 4.0]] },
-        C: { block: true, path: [[-0.9, 1.1]] }, RG: { block: true, path: [[-1.0, 1.2]] }, RT: { block: true, path: [[-1.0, 1.2]] },
-        TE: { block: true, path: [[-1.4, 1.6]] },
+        LT: { block: true, path: [[-0.6, 0.9]] }, LG: { block: true, speed: 5.6, path: [[0.3, -1.1], [6.6, -1.0], [7.0, 4.0]] },
+        C: { block: true, path: [[-0.9, 1.1]] }, RG: { block: true, path: [[0.4, 1.0], [-2.6, 4.0]] }, RT: { block: true, path: [[-0.6, 1.0], [-1.1, 1.8]] },
+        TE: { block: true, path: [[-2.6, 3.9]] },
         FB: { block: true, delay: 0.1, path: [[6.9, 5.0]] },
         QB: { path: [[0.6, -1.2], [-0.6, -2.2, 0.3]] },
         HB: { delay: 0.35, path: [[0.6, 2.6], [5.0, 6.4], [5.6, 13]] },
@@ -303,7 +307,7 @@ const FD_NODES = {
 
   'o-run-iso': {
     side: 'off', title: 'Iso mit Fullback', kicker: 'Run · FB als Lead Blocker',
-    text: 'Die Linemen blocken ihren direkten Gegner. Genau einer bleibt frei: der {LB} in der Mitte. Den „isoliert“ der {FB} und rennt ihn um. Der {HB} läuft direkt hinter dem FB durch dieselbe Lücke.',
+    text: 'Die Linemen blocken die Verteidiger vor sich, am linken {DT} sogar zu zweit ({Double Team}). Einen lassen sie absichtlich frei: den {LB} an der Lücke. Den „isoliert“ der {FB} und rennt ihn um. Der {HB} läuft direkt hinter dem FB durch dieselbe Lücke.',
     who: 'HB oder FB? Der {HB} ist der Läufer mit Tempo und Ballgefühl. Der {FB} ist der {Lead Blocker}, ein Lineman mit Anlauf. Er trägt den Ball fast nie.',
     why: 'Direkt, kraftvoll, schnell an der Line. Der HB hat einen Bodyguard vor sich.',
     risk: 'Braucht einen echten FB auf dem Feld. Das verrät der Defense früh: Jetzt wird wahrscheinlich gelaufen.',
@@ -312,8 +316,8 @@ const FD_NODES = {
     diagram: {
       off: 'i21', def: 'base43',
       paths: {
-        LT: { block: true, path: [[-0.4, 1.0]] }, LG: { block: true, path: [[0.4, 1.2]] }, C: { block: true, path: [[-0.4, 1.0]] },
-        RG: { block: true, path: [[0.3, 1.2]] }, RT: { block: true, path: [[0.6, 1.0]] }, TE: { block: true, path: [[0.8, 1.1]] },
+        LT: { block: true, path: [[-1.0, 1.0]] }, LG: { block: true, path: [[0.5, 1.0], [0.6, 1.6]] }, C: { block: true, path: [[-0.3, 0.9], [-0.4, 4.0]] },
+        RG: { block: true, path: [[0.5, 1.0], [0.6, 1.6]] }, RT: { block: true, path: [[-0.4, 1.0], [0.5, 3.6]] }, TE: { block: true, path: [[1.5, 1.1]] },
         FB: { block: true, path: [[-2.9, 9.3]] },
         QB: { path: [[-0.6, -1.3], [0.4, -2.3, 0.2]] },
         HB: { delay: 0.15, path: [[-1.2, 4.0], [-2.9, 8.2], [-3.5, 15]] },

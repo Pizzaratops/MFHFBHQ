@@ -46,7 +46,7 @@
       const best = bestOf(ro), df = x => x.nDef === 0 ? 'kein freier Verteidiger' : x.nDef === 1 ? 'ein freier Verteidiger' : `${x.nDef} freie Verteidiger`;
       if (!pick) return `Zu lange gezögert! Die beste Gap war ${best.name} (${df(best)}).`;
       if (pick.open >= 0.9) return `Gute Gap: ${pick.name} (${df(pick)}).`;
-      if (pick.nDef === best.nDef && best.aim > pick.aim + 0.4) return `${best.name} war besser: ${(ro.leads || []).length ? 'Dorthin gehen deine Lead Blocker' : 'Dorthin blocken deine Leute, siehe RUN-Pfeil'}.`;
+      if (pick.nDef === best.nDef && best.aim > pick.aim + 0.4) return `${best.name} war besser: ${ro.lead ? 'Dorthin gehen deine Lead Blocker' : 'Dorthin blocken deine Leute, siehe RUN-Pfeil'}.`;
       return pick.nDef === best.nDef ? `${best.name} war freier: Vor ${pick.name} standen die Verteidiger näher.` : `${best.name} war freier (${df(best)}). In ${pick.name} ${pick.nDef === 1 ? 'stand' : 'standen'} ${df(pick)}.`;
     }
     nameOpts(ro); const best = bestOf(ro);

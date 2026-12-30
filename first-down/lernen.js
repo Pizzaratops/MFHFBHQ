@@ -18,6 +18,7 @@
 // Seite nicht erst rechnen muss. Prüfen nach Änderungen am Modell: node sports/nfl/scripts/check-first-down.js
 const FD_FIT = {
   iz: 'man press c2 c4 c0 fire', oz: 'man press c2 c4 fire', power: 'man press c2 c4 fire', iso: 'man press c2 c4 fire',
+  insert: 'man press c2 c4 fire',
   draw: 'man press c2 c4 blitz c0 fire', toss20: 'man press c2 c4', iz13: 'man press c2 c4 c0 fire',
   quick: 'man press c3 c4 blitz c0 fire', stick: 'man c3 c4 blitz c0 fire box', mid: 'man press c2 c3 c4 fire box',
   mesh: 'man press c2 c3 c4 c0', smash: 'man c2 c3 c4 fire box', flood: 'man press c2 c3 c4 fire box',
@@ -231,6 +232,18 @@ Object.assign(FD_NODES, {
     see: 'd-box',
   },
 
+  'o-run-insert': {
+    side: 'off', title: 'Insert', kicker: 'Run · TE als Lead Blocker', play: 'insert', start: 'c2',
+    text: 'Der {TE} steht nicht an der Line, sondern einen Schritt dahinter. Nach dem {Snap} läuft er nach innen, geht durch die {Gap|A-Gap} neben dem Center und blockt den {LB}, den die Line absichtlich frei lässt ({Insert}). Der {HB} läuft direkt hinter ihm her.',
+    who: 'Blocken: {Double Team} am linken {DT}, die anderen Linemen haben je einen Gegner. Der {TE} ist der {Lead Blocker}, also das, was bei Iso der {FB} macht.',
+    why: 'Ein Run mit Vorblocker, ohne dass ein Fullback auf dem Feld steht. Mit drei Receivern rechnet die Defense eher mit einem Pass und stellt weniger Leute in die {Box}.',
+    risk: 'Der TE braucht einen Moment, bis er innen ist. Steht bei einem {Blitz} schon jemand in der Lücke, kommt er zu spät.',
+    nfl: 'Bears-Coach Ben Johnson ließ Insert schon 2024 bei den Lions spielen, damals noch als Offensive Coordinator. Ein {TE}, der hinter der Line steht, nahm dort den mittleren {LB}.',
+    result: 'Typisch: 3–5 Yards → 2nd & 5 bis 7.',
+    choices: [{ to: 'o-run-iso', label: 'Zum Vergleich: Iso', sub: 'Dasselbe mit Fullback' }, { to: 'o-run', label: 'Anderer Run', sub: 'Zurück zu „Run“' }],
+    see: 'd-zone',
+  },
+
   'o-run-draw': {
     side: 'off', title: 'Draw', kicker: 'Run · Pass-Fake', play: 'draw', start: 'blitz',
     text: 'Sieht erst aus wie ein Pass: Der {QB} geht zurück, die {Offensive Line} weicht nach hinten, die Receiver laufen los. Dann bekommt der {HB} doch den Ball und läuft durch die Mitte, vorbei an den {Pass Rusher|Pass Rushern}, die schon auf dem Weg zum QB sind.',
@@ -261,6 +274,7 @@ Object.assign(FD_NODES, {
     why: 'Jede Formation verrät etwas: Viele Backs und Tight Ends sprechen für einen Run, drei Receiver eher für einen Pass. Gute Offenses spielen deshalb aus jeder Formation beides.',
     forms: [
       { key: '11', off: 'gun11', label: '11 Personnel', x: '<b>11 Personnel:</b> 1 HB, 1 TE, 3 WR. Die Standardformation der NFL, von hier geht alles. Der {QB} steht in der {Shotgun}.' },
+      { key: 'wing', off: 'wing11', label: 'TE als Wing', x: '<b>11 Personnel, TE als Wing:</b> Dieselben Spieler, aber der {TE} steht einen Schritt hinter der Line. Von dort kann er vorneweg blocken, zum Beispiel beim {Insert}.' },
       { key: '21', off: 'i21', label: '21 (I-Formation)', x: '<b>21 Personnel, I-Formation:</b> 2 Backs ({FB} vor dem {HB}), 1 TE, 2 WR, der QB {Under Center}. Meistens kommt ein Run oder Play-Action.' },
       { key: '13', off: 'h13', label: '13 Personnel', x: '<b>13 Personnel:</b> 1 HB, 3 TE, nur 1 WR. Sehr schwer, gut für kurze Distanzen. Oder für einen tiefen Shot, wenn alle den Run erwarten.' },
       { key: '20', off: 'p20', label: '20 Personnel', x: '<b>20 Personnel:</b> 2 Running Backs neben dem QB, kein TE, 3 WR. Gut für schnelle Läufe nach außen wie den {Toss}.' },
