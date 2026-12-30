@@ -1,0 +1,438 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-30",
+  "games": [
+    {
+      "id": "401925736",
+      "line": "Toledo Rockets @ Michigan Wolverines (12/30 - 12:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 12:00 PM EST",
+      "away": {
+        "abbr": "TOL",
+        "name": "Toledo Rockets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mich",
+        "name": "Michigan Wolverines",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401926066",
+      "line": "New Haven Chargers @ Nebraska Cornhuskers (12/30 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 2:00 PM EST",
+      "away": {
+        "abbr": "NHVN",
+        "name": "New Haven Chargers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Nebras",
+        "name": "Nebraska Cornhuskers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927750",
+      "line": "Temple Owls @ Rice Owls (12/30 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 2:00 PM EST",
+      "away": {
+        "abbr": "Tem",
+        "name": "Temple Owls",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Rice",
+        "name": "Rice Owls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918097",
+      "line": "Stanford Cardinal @ Notre Dame Fighting Irish (12/30 - 2:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 2:00 PM EST",
+      "away": {
+        "abbr": "Stan",
+        "name": "Stanford Cardinal",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ND",
+        "name": "Notre Dame Fighting Irish",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921891",
+      "line": "Oregon Ducks @ Ohio State Buckeyes (12/30 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 4:00 PM EST",
+      "away": {
+        "abbr": "Oreg",
+        "name": "Oregon Ducks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OhSt",
+        "name": "Ohio State Buckeyes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920580",
+      "line": "Seton Hall Pirates @ DePaul Blue Demons (12/30 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 4:00 PM EST",
+      "away": {
+        "abbr": "Seton",
+        "name": "Seton Hall Pirates",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DeP",
+        "name": "DePaul Blue Demons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918096",
+      "line": "California Golden Bears @ North Carolina Tar Heels (12/30 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 4:00 PM EST",
+      "away": {
+        "abbr": "Cal",
+        "name": "California Golden Bears",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UNC",
+        "name": "North Carolina Tar Heels",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920581",
+      "line": "St. John's Red Storm @ Providence Friars (12/30 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 6:00 PM EST",
+      "away": {
+        "abbr": "StJon",
+        "name": "St. John's Red Storm",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Prov",
+        "name": "Providence Friars",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401921892",
+      "line": "USC Trojans @ Purdue Boilermakers (12/30 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 6:00 PM EST",
+      "away": {
+        "abbr": "USC",
+        "name": "USC Trojans",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Pur",
+        "name": "Purdue Boilermakers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927339",
+      "line": "Saint Louis Billikens @ Fordham Rams (12/30 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 7:00 PM EST",
+      "away": {
+        "abbr": "StLou",
+        "name": "Saint Louis Billikens",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Ford",
+        "name": "Fordham Rams",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927338",
+      "line": "Richmond Spiders @ George Mason Patriots (12/30 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 7:00 PM EST",
+      "away": {
+        "abbr": "Rich",
+        "name": "Richmond Spiders",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GMas",
+        "name": "George Mason Patriots",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927337",
+      "line": "Rhode Island Rams @ Saint Joseph's Hawks (12/30 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 7:00 PM EST",
+      "away": {
+        "abbr": "URI",
+        "name": "Rhode Island Rams",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StJos",
+        "name": "Saint Joseph's Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927336",
+      "line": "La Salle Explorers @ Dayton Flyers (12/30 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 7:00 PM EST",
+      "away": {
+        "abbr": "LaSal",
+        "name": "La Salle Explorers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Dayt",
+        "name": "Dayton Flyers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927334",
+      "line": "Davidson Wildcats @ Duquesne Dukes (12/30 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 7:00 PM EST",
+      "away": {
+        "abbr": "David",
+        "name": "Davidson Wildcats",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Duques",
+        "name": "Duquesne Dukes",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918098",
+      "line": "Duke Blue Devils @ Georgia Tech Yellow Jackets (12/30 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 7:30 PM EST",
+      "away": {
+        "abbr": "Duke",
+        "name": "Duke Blue Devils",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GaTec",
+        "name": "Georgia Tech Yellow Jackets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927748",
+      "line": "Tulane Green Wave @ UAB Blazers (12/30 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 7:30 PM EST",
+      "away": {
+        "abbr": "Tul",
+        "name": "Tulane Green Wave",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UAB",
+        "name": "UAB Blazers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927751",
+      "line": "South Florida Bulls @ Tulsa Golden Hurricane (12/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "SoFL",
+        "name": "South Florida Bulls",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Tuls",
+        "name": "Tulsa Golden Hurricane",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927340",
+      "line": "VCU Rams @ St. Bonaventure Bonnies (12/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "VCU",
+        "name": "VCU Rams",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "StBon",
+        "name": "St. Bonaventure Bonnies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927335",
+      "line": "George Washington Revolutionaries @ Loyola Chicago Ramblers (12/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "GrgWas",
+        "name": "George Washington Revolutionaries",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "LoyIL",
+        "name": "Loyola Chicago Ramblers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920899",
+      "line": "Colorado State Rams @ Wisconsin Badgers (12/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "ColSt",
+        "name": "Colorado State Rams",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Wisc",
+        "name": "Wisconsin Badgers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920579",
+      "line": "Xavier Musketeers @ Georgetown Hoyas (12/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "Xav",
+        "name": "Xavier Musketeers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GTown",
+        "name": "Georgetown Hoyas",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401918099",
+      "line": "Louisville Cardinals @ Virginia Tech Hokies (12/30 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 8:00 PM EST",
+      "away": {
+        "abbr": "Lou",
+        "name": "Louisville Cardinals",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "VaTec",
+        "name": "Virginia Tech Hokies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927749",
+      "line": "East Carolina Pirates @ Memphis Tigers (12/30 - 9:30 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 9:30 PM EST",
+      "away": {
+        "abbr": "ECU",
+        "name": "East Carolina Pirates",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mem",
+        "name": "Memphis Tigers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401929195",
+      "line": "Western Oregon Wolves @ Oregon State Beavers (12/30 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "12/30 - 10:00 PM EST",
+      "away": {
+        "abbr": "WORU",
+        "name": "Western Oregon Wolves",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OrSt",
+        "name": "Oregon State Beavers",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
