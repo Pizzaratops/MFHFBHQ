@@ -135,42 +135,6 @@ function FD_KEYBEST(o, i) {
   return best;
 }
 
-// ---------- Pass Protection ----------
-// Fünf Fälle aus derselben Aufstellung: Vier Linemen kommen immer, dazu der linke LB, der rechte LB oder der rechte LB mit dem Safety.
-// free: wer keinen Blocker hat (prüft der Selbsttest), tell: Texte beim Antippen eines Spielers
-function protCase(k) {
-  const F = Object.assign({}, FD_DEF.nickel, { FS: [25, 14, 'S'], SS: [38, 4.5, 'S'] }), L = k === 'links', R = k === 'rechts' || k === 'hot' || k === 'fehler', S = k === 'hot' || k === 'fehler';
-  const rush = 'Pass Rush: Er will so schnell wie möglich zum {QB}. Er kommt immer.';
-  const tell = {
-    LT: 'Nimmt den linken {DE}.', LG: 'Nimmt den linken {DT}.' + (L ? '' : ' Weil der linke {LB} nicht kommt, hilft ihm der Center.'), RG: 'Nimmt den rechten {DT}. Er hat keine Hilfe.', RT: 'Nimmt den rechten {DE}. Er hat keine Hilfe.',
-    C: 'Gibt den {Snap}. Danach achtet er auf den linken {LB}. ' + (L ? 'Der blitzt, also blockt er ihn.' : 'Der blitzt nicht, also hilft er links gegen den {DT}.'),
-    HB: { vier: 'Schaut zuerst auf den rechten {LB}. Der kommt nicht, also läuft er raus und ist kurz anspielbar.', links: 'Schaut auf den rechten {LB}. Der kommt nicht, also läuft er raus und ist kurz anspielbar.', rechts: 'Sein Mann ist der rechte {LB}. Der blitzt, also blockt er ihn.', hot: 'Zwei kommen auf seiner Seite. Er nimmt den inneren, den {LB}, weil der den kürzeren Weg zum {QB} hat.', fehler: 'Zwei kommen auf seiner Seite. Er nimmt den äußeren, und das ist der Fehler: Innen ist der Weg frei.' }[k],
-    LE: rush, DT1: rush, DT2: rush, RE: rush,
-    LB1: L ? '{Blitz}: Er stürmt durch die Mitte. Für ihn ist der Center zuständig.' : 'Lässt sich fallen und deckt die Mitte. Vor dem Snap weiß die Offense das nicht.',
-    LB2: R ? '{Blitz}: Er stürmt zwischen Guard und Tackle durch. ' + (k === 'fehler' ? 'Niemand blockt ihn.' : 'Für ihn ist der {HB} zuständig.') : 'Lässt sich fallen und deckt kurz rechts. Der {HB} hat ihn trotzdem im Blick.',
-    SS: S ? '{Blitz} von außen. ' + (k === 'hot' ? 'Für ihn hat die Offense keinen Blocker mehr. Dafür fehlt er beim {TE}.' : 'Der {HB} nimmt ihn auf, aber der falsche Mann bleibt frei.') : '{Man Coverage}: Er folgt dem {TE}.',
-  };
-  const paths = {
-    LT: { block: true, path: [[-0.5, -1.6], [-0.2, -3.0]] }, LG: { block: true, path: [[0.1, -1.2], [L ? -0.2 : 0.2, -2.6]] }, C: { block: true, path: L ? [[-0.3, -1.1], [-0.1, -2.6]] : [[-0.4, -1.1], [-0.6, -2.7]] },
-    RG: { block: true, path: [[0, -1.2], [-0.3, -2.6]] }, RT: { block: true, path: [[0.7, -1.6], [0.5, -3.0]] },
-    QB: { path: [[0, -1.6]] },
-    X: { path: [[0, 11], [9, 11.5]] }, SL: { path: [[0, 5.5], [-0.3, 4.8]] }, Z: { path: [[0, 14]] }, TE: { path: S ? [[0.6, 3], [6, 4.6]] : [[0.4, 8], [0.4, 12]] },
-    HB: k === 'rechts' || k === 'hot' ? { block: true, path: [[2.0, 1.0], [4.6, 1.2]] } : k === 'fehler' ? { block: true, path: [[2.0, 1.0], [6.9, 0.2]] } : { path: [[1.6, 0.9, 0.45], [9.0, -0.5], [13.0, 3.5]] },
-  };
-  const dpaths = {
-    LE: { path: [[0.0, -2.6], [1.0, -4.8]] }, DT1: { path: [[-0.7, -1.6], [-0.9, -3.5]] }, DT2: { path: [[-0.5, -1.6], [-1.0, -3.5]] }, RE: { path: [[-0.4, -2.6], [-2.2, -4.8]] },
-    LB1: L ? { delay: 0.1, path: [[1.9, -4.0], [2.4, -7.2]] } : { delay: 0.3, path: [[-1.5, 3.5]] },
-    LB2: k === 'fehler' ? { delay: 0.1, speed: 5.8, path: [[0.8, -4.4], [0.2, -7.4], [-2.4, -11.2]] } : R ? { delay: 0.1, path: [[0.8, -4.4], [0.3, -7.4]] } : { delay: 0.3, path: [[2.0, 3.0]] },
-    SS: k === 'hot' ? { path: [[-2.4, -5.2], [-6, -9.4], [-9.6, -10.6]] } : k === 'fehler' ? { path: [[-2.4, -5.2], [-5.4, -8.6]] } : { follow: 'TE', lag: 0.25, off: [0.4, 1.3] },
-    CB1: { follow: 'X', lag: 0.3, off: [0.3, 1.4] }, NB: { follow: 'SL', lag: 0.3, off: [1.4, 3.4] }, CB2: { follow: 'Z', lag: 0.2, off: [-0.3, 1.6] }, FS: { delay: 0.3, path: [[1.6, 4]] },
-  };
-  return {
-    off: 'gun11', defF: F, snap: 0.9, paths, dpaths, tell, free: S ? [k === 'hot' ? 'SS' : 'LB2'] : [],
-    ball: k === 'fehler' ? [] : [k === 'hot' ? ['pass', 'TE', 1.15, 0.4] : k === 'rechts' ? ['pass', 'SL', 1.9, 0.45] : ['pass', 'HB', 2.6, 0.4]],
-    sack: k === 'fehler' ? { by: 'LB2', at: 2.25 } : null,
-  };
-}
-
 Object.assign(FD_NODES, {
 
   // ================= OFFENSE =================
@@ -321,7 +285,7 @@ Object.assign(FD_NODES, {
     see: 'd-start',
   },
 
-  // Pass Protection: Half Slide mit sechs Blockern. Aufstellung immer gleich, erst nach dem Snap zeigt sich, wer kommt (protCase)
+  // Pass Protection: Half Slide mit sechs Blockern. Aufstellung immer gleich, erst nach dem Snap zeigt sich, wer kommt (protCase in tree.js)
   'o-pass-protect': {
     side: 'off', title: 'Pass Protection: Wer nimmt wen?', crumb: 'Pass Protection', kicker: 'Pass · Blocken für den QB',
     text: 'Beim Pass blocken meistens sechs: die fünf Mann der {Offensive Line} und der {HB}. Vor dem Snap sagen {QB} und Center an, wer wen nimmt. Hier spielt die Line einen {Half Slide}: Die Line kümmert sich um die vier vorne und den linken {LB}, der HB um den rechten. Tippe unter dem Feld durch, wer wirklich kommt. Vor dem Snap sieht es jedes Mal gleich aus.',

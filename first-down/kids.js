@@ -8,7 +8,7 @@
 // ============================================================
 (function () {
   'use strict';
-  const { OPLAYS, buildSim, staticSim, readOptions, TopView } = window.FDSIM;
+  const { OPLAYS, buildSim, staticSim, sketchSim, readOptions, TopView } = window.FDSIM;
   const FM = window.FDMODEL, FV = window.FDVIEW, { scoreRead, bestOf, goodRead, pickW } = FM;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -95,7 +95,7 @@
   let R = { s: K ? 'hub' : 'start' };
   function halt() { if (V) V.cancel(); V = null; cancelAnimationFrame(R.demoRaf); }
   function go(s, x) { halt(); R = Object.assign({ s }, x || {}); render(); scrollTo({ top: 0 }); }
-  function render() { ({ start, hub, learn, level, drill, game, done, quiz })[R.s](); }
+  function render() { ({ start, hub, learn, level, drill, game, done, quiz, guard })[R.s](); }
 
   function start() {
     app.innerHTML = `<section class="k-card k-mid">
@@ -124,7 +124,8 @@
       ${runTile()}
       <div class="k-tiles">
         <button class="k-tile t1" data-act="learn"><b>📖 Football in 5 Minuten</b><span>Bruno erklärt dir alles</span></button>
-        <button class="k-tile t2" data-act="quiz"><b>❔ Quiz</b><span>10 Fragen, wie viel weißt du?</span></button>
+        <button class="k-tile t2" data-act="quiz"><b>❔ Quiz</b><span>${KIDS_QUIZ.length} Fragen, wie viel weißt du?</span></button>
+        <button class="k-tile t3" data-act="guard"><b>🧱 Beschütze den QB!</b><span>${K.guard === KIDS_GUARD.rounds.length ? 'Geschafft! ✅ Nochmal spielen?' : 'Halte die Blitz-Bienen auf'}</span></button>
       </div>
       <h3 class="k-h3">🏕️ Brunos Trainingslager</h3>
       <div class="k-levels">${KIDS_LEVELS.map(l => { const st = K.levels[l.n], open = l.n <= K.level, t = KIDS_TEAMS[l.opp];
@@ -138,7 +139,7 @@
     app.innerHTML = `<section class="k-learn">
       <div class="c-crumb"><a href="#" data-act="hub">← Zurück</a> · Football in 5 Minuten · ${i + 1}/${KIDS_LEARN.length}</div>
       <div class="k-progress">${KIDS_LEARN.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
-      <div class="c-lgrid"><div>${c.demo ? '<canvas class="c-demo" id="kDemo"></canvas><button class="fd-btn" data-act="demo">↺ Nochmal zeigen</button>' : '<canvas class="c-demo" id="kDemo"></canvas>'}</div>
+      <div class="c-lgrid"><div>${c.demo || c.prot ? '<canvas class="c-demo" id="kDemo"></canvas><button class="fd-btn" data-act="demo">↺ Nochmal zeigen</button>' : '<canvas class="c-demo" id="kDemo"></canvas>'}</div>
       <div class="k-card"><h2 class="k-title">${c.t}</h2>${bruno(esc(c.x), 'happy')}
         <div class="g-row">${i > 0 ? '<button class="fd-btn" data-act="lprev">← Zurück</button>' : ''}<button class="k-big" data-act="lnext">${i < KIDS_LEARN.length - 1 ? 'Weiter →' : 'Fertig! 🎉'}</button></div></div></div></section>`;
     playDemo(c);
@@ -146,13 +147,54 @@
   function playDemo(c) {
     const cv = $('#kDemo'); if (!cv) return;
     const tv = TopView(cv), ctx = { yl: (c.demo && c.demo.yl) || 30, toGo: 10, offTeam: myTeam(), defTeam: KIDS_TEAMS.wuermer, kids: true };
+    if (c.prot) { ctx.view = PROT_VIEW; ctx.defTeam = KIDS_TEAMS.bienen; ctx.names = { HB: ['HB hilft!', 'l'] }; return runSim(tv, sketchSim(protCase(c.prot)), ctx, cv, 0, Infinity); }
     if (!c.demo) { tv.draw(staticSim('iz', 'c2'), 0, Object.assign(ctx, { names: c.names })); return; }
     const dm = c.demo, ro = readsOf(dm.o, dm.d, 7, { down: 1, toGo: 10 });
     if (dm.lane && ro && ro.kind === 'run') Object.assign(ctx, { readT: ro.tDec, readRun: true, gaps: ro, gapHint: true });
     const sim = buildSim(dm.o, dm.d, dm.dec, ctx.yl, aim(ro, (dm.target || dm.lane) && ro ? bestOf(ro) : null, 7));
-    let fi = 0, last = 0, acc = 0; cancelAnimationFrame(R.demoRaf);
-    const step = ts => { if (!last) last = ts; acc += Math.min((ts - last) / 1000, 0.25) * 0.8; last = ts; while (acc >= sim.dt && fi < sim.frames.length - 1) { fi++; acc -= sim.dt; } tv.draw(sim, fi, ctx); if (fi < sim.frames.length - 1 && document.body.contains(cv)) R.demoRaf = requestAnimationFrame(step); };
+    runSim(tv, sim, ctx, cv, 0, Infinity);
+  }
+  // Bilder von from bis to abspielen, danach then()
+  function runSim(tv, sim, ctx, cv, from, to, then) {
+    let fi = from, last = 0, acc = 0; const end = Math.min(to, sim.frames.length - 1); cancelAnimationFrame(R.demoRaf);
+    const step = ts => { if (!last) last = ts; acc += Math.min((ts - last) / 1000, 0.25) * 0.8; last = ts; while (acc >= sim.dt && fi < end) { fi++; acc -= sim.dt; } tv.draw(sim, fi, ctx); if (!document.body.contains(cv)) return; if (fi < end) R.demoRaf = requestAnimationFrame(step); else if (then) then(); };
     R.demoRaf = requestAnimationFrame(step);
+  }
+  // ---------- „Beschütze den QB!“ (Pass Protection) ----------
+  // Kurz nach dem Snap bleibt das Bild stehen: Welche Biene hält der HB auf? Danach läuft genau diese Wahl weiter
+  const PROT_VIEW = { x: 26.5, d: 0.2, w: 30 }, STOP = 0.7;
+  function guard() {
+    const D = KIDS_GUARD, n = D.rounds.length, back = '<a href="#" data-act="hub">← Zurück</a> · Beschütze den QB!';
+    if (R.gi == null) { R.gi = -D.intro.length; R.gok = 0; }
+    if (R.gi < 0) { app.innerHTML = `<section class="k-card k-mid"><div class="c-crumb">${back}</div><h2 class="k-title">Pass Protection (den QB beschützen) 🧱</h2>${bruno(esc(D.intro[R.gi + D.intro.length]), 'happy')}<button class="k-big" data-act="gnext">${R.gi < -1 ? 'Weiter →' : 'Los geht\'s! 🐝'}</button></section>`; return; }
+    if (R.gi >= n) {
+      const all = R.gok === n; if (R.gok > (K.guard || 0)) { K.guard = R.gok; save(); }
+      app.innerHTML = `<section class="k-card k-mid"><h2 class="k-title">${R.gok} von ${n} richtig!</h2>${bruno(all ? 'Der QB sagt Danke! Du bist der beste Beschützer! 🧱' : 'Gut gemacht! Merk dir: Erst schauen, wer frei ist. Kommen zwei, nimm die mit dem kürzesten Weg.', 'wow')}
+        <div class="g-row"><button class="k-big" data-act="guard">Nochmal</button><button class="fd-btn" data-act="hub">Zurück</button></div></section>`;
+      if (all) { confetti(); AU('win'); } return;
+    }
+    const q = D.rounds[R.gi];
+    app.innerHTML = `<section class="k-learn"><div class="c-crumb">${back} · ${R.gi + 1}/${n} · ${R.gok} richtig</div><div class="c-lgrid"><div><canvas class="c-demo" id="kDemo"></canvas></div><div class="k-card" id="kPanel">${bruno('Schau genau hin … 👀', 'wow')}</div></div></section>`;
+    const cv = $('#kDemo'), tv = TopView(cv), sim = sketchSim(protCase(q.k, q.a, STOP)), fi = Math.round(STOP / sim.dt), rings = {};
+    protCase(q.k, 'raus').free.forEach(id => { rings[id] = '#ff3b3b'; });
+    const ctx = { yl: 30, toGo: 10, offTeam: myTeam(), defTeam: KIDS_TEAMS.bienen, kids: true, view: PROT_VIEW, names: { HB: ['DU', 'l'], QB: ['QB', 'r'] } };
+    tv.draw(sim, 0, ctx); AU('snap');
+    R.guard = { q, tv, cv, ctx, fi, tip: () => { ctx.rings = rings; tv.draw(sim, fi, ctx); } };
+    runSim(tv, sim, ctx, cv, 0, fi, () => {
+      Object.assign(ctx.names, { LB2: ['Biene 1'], SS: ['Biene 2'] }); if (q.hint) R.guard.tip(); else tv.draw(sim, fi, ctx);
+      $('#kPanel').innerHTML = `${bruno('Welche Biene hältst du auf?' + (q.hint ? ' ' + q.tip : ''), 'happy')}<div class="k-answers">${Object.keys(D.answers).map(a => `<button class="k-ans" data-kg="${a}">${D.answers[a]}</button>`).join('')}</div>${q.hint ? '' : '<button class="fd-btn" data-act="gtip">💡 Bruno fragen</button>'}<div id="kAfter" aria-live="polite"></div>`;
+    });
+  }
+  function guardPick(a) {
+    const { q, tv, cv, ctx, fi } = R.guard, ok = a === q.a, dg = protCase(q.k, a, STOP), sim = sketchSim(dg);
+    if (ok) R.gok++; ctx.rings = null; ctx.names = { HB: ['DU', 'l'] };
+    document.querySelectorAll('[data-kg]').forEach(b => { b.disabled = true; b.classList.toggle('right', b.dataset.kg === q.a); b.classList.toggle('wrong', b.dataset.kg === a && !ok); });
+    const t = $('[data-act=gtip]'); if (t) t.remove();
+    runSim(tv, sim, ctx, cv, fi, Infinity, () => {
+      AU(ok ? 'right' : 'wrong'); if (dg.sack) { ctx.names = { QB: ['SACK! 😵'] }; tv.draw(sim, sim.frames.length - 1, ctx); }
+      $('#kAfter').innerHTML = bruno(esc(ok ? q.yes : q.no[a]), ok ? 'wow' : 'happy') + '<button class="k-big" data-act="gnext">Weiter →</button>';
+      $('#kAfter').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // am Handy steht die Antwort sonst unter dem Rand
+    });
   }
   function level() {
     const l = KIDS_LEVELS[R.n - 1], i = R.i || 0;
@@ -348,6 +390,10 @@
       document.querySelectorAll('.k-ans').forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === q.a); b.classList.toggle('wrong', k === i && !ok); });
       $('#kAfter').innerHTML = bruno((ok ? 'Richtig! 🎉 ' : 'Nicht ganz! ') + esc(q.why), ok ? 'wow' : 'happy') + '<button class="k-big" data-act="qnext">Weiter →</button>';
     }
+    else if (a === 'guard') { if (window.FDAUDIO) FDAUDIO.start(); go('guard'); }
+    else if (a === 'gnext') { R.gi++; cancelAnimationFrame(R.demoRaf); guard(); scrollTo({ top: 0 }); }
+    else if (a === 'gtip') { R.guard.tip(); t.outerHTML = `<p class="k-note">💡 ${esc(R.guard.q.tip)}</p>`; }
+    else if (t.dataset.kg) guardPick(t.dataset.kg);
     else if (a === 'qnext') { R.qi++; quiz(); }
     else if (a === 'reset') { const now = Date.now(); if (now - resetArmed < 4000) { K = null; try { localStorage.removeItem(KEY); } catch (er) {} go('start'); } else { resetArmed = now; t.textContent = 'Sicher? Nochmal klicken'; } }
   });

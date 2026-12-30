@@ -29,8 +29,8 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DIR = path.join(__dirname, '../../../first-down');
-const names = ['FD_NODES', 'FD_OFF', 'FD_GLOSSARY', 'FD_PLAYBOOK', 'FD_FIT', 'FD_COVER', 'FD_AIM', 'FD_SHOW', 'FD_KEY', 'FD_KEYBEST'];
-const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js', 'quiz.js', 'reads.js', 'liga.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
+const names = ['FD_NODES', 'FD_OFF', 'FD_GLOSSARY', 'FD_PLAYBOOK', 'FD_FIT', 'FD_COVER', 'FD_AIM', 'FD_SHOW', 'FD_KEY', 'FD_KEYBEST', 'protCase', 'KIDS_GUARD', 'KIDS_QUIZ'];
+const code = ['tree.js', 'playbook.js', 'sim.js', 'mini.js', 'model.js', 'lernen.js', 'jobs.js', 'quiz.js', 'reads.js', 'liga.js', 'kids-data.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + `\n;window.X = { ${names.join(', ')} };`;
 const win = { FDVIEW: { view: 'top' } }, ctx = vm.createContext({ window: win, document: { createElement: () => ({}) }, console, setTimeout: () => 0 });
 vm.runInContext(code, ctx, { filename: 'first-down' });
 const { FDSIM: S, FDMODEL: M, FDJOBS: J, X } = win, plays = Object.keys(S.OPLAYS), defs = Object.keys(S.DCALLS), st = { down: 1, toGo: 10 };
@@ -113,19 +113,27 @@ plays.forEach(o => defs.forEach(d => [1, 4, 97].forEach(yl => {
   }));
 }
 // 19. Pass Protection: Jeder Angreifer trifft auf einen Blocker, nur wer in free steht, bleibt frei. Der Ball ist weg, bevor der Freie da ist
-Object.keys(N).filter(id => N[id].cases).forEach(id => N[id].cases.forEach(c => {
-  const t = `${id}/${c.key}`, g = c.diagram, SP = { T: 2.6, G: 2.6, C: 2.6, QB: 3.2, HB: 6.5, DE: 4, DT: 3.6, LB: 5, S: 6.6 }, off = X.FD_OFF[g.off]; // Tempo wie in app.js
-  glossary(t, c.x + Object.values(g.tell).join(' '));
-  const at = (F, sp, T) => { let q = F.slice(0, 2), left = T - (sp.delay || 0); for (const w of sp.path) { const z = [F[0] + w[0], F[1] + w[1]], L = Math.hypot(z[0] - q[0], z[1] - q[1]), v = sp.speed || SP[F[2]]; if (left <= 0) return q; if (left * v < L) return [q[0] + (z[0] - q[0]) * left * v / L, q[1] + (z[1] - q[1]) * left * v / L]; left -= L / v; q = z; if (w[2]) left -= w[2]; } return q; };
-  const O = (k, T) => at(off[k], g.paths[k], T), D = (k, T) => at(g.defF[k], g.dpaths[k], T), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  const rush = Object.keys(g.dpaths).filter(k => g.dpaths[k].path && g.defF[k][1] + g.dpaths[k].path[g.dpaths[k].path.length - 1][1] < 0), end = g.sack ? g.sack.at : g.ball[0][2], late = Math.max(end, 2.1); // Beim Hot-Pass ist der Ball weg, bevor alle Blocks stehen
-  rush.forEach(k => {
-    const met = Object.keys(g.paths).filter(b => g.paths[b].block && far(O(b, late), D(k, late)) < 1.7), qb = far(O('QB', end), D(k, end)), free = g.free.includes(k);
-    if (process.argv.includes('--blocks')) console.log(t, k, 'geblockt von', met.join(', ') || 'niemandem', '· bis zum QB', qb.toFixed(1));
-    if (free === met.length > 0) err(`${t}: ${k} ${free ? 'soll frei sein, trifft aber auf ' + met : 'hat keinen Blocker'}`);
-    if (g.sack ? g.sack.by === k && qb > 1.5 : qb < 1.6) err(`${t}: ${k} ist beim Ende ${qb.toFixed(1)} yd vom QB weg`);
-  });
-}));
+{
+  const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const prot = (t, g) => {
+    const sim = S.sketchSim(g), P = T => sim.frames[Math.min(sim.frames.length - 1, Math.round(T / sim.dt))].P, end = g.sack ? g.sack.at : g.ball[0][2], A = P(end), B = P(Math.max(end, 2.1)); // Beim Hot-Pass ist der Ball weg, bevor alle Blocks stehen
+    Object.keys(g.dpaths).filter(k => g.dpaths[k].path && g.defF[k][1] + g.dpaths[k].path[g.dpaths[k].path.length - 1][1] < 0).forEach(k => {
+      const met = Object.keys(g.paths).filter(b => g.paths[b].block && far(B[b], B[k]) < 1.7), qb = far(A.QB, A[k]), free = g.free.includes(k);
+      if (process.argv.includes('--blocks')) console.log(t, k, 'geblockt von', met.join(', ') || 'niemandem', '· bis zum QB', qb.toFixed(1));
+      if (free === met.length > 0) err(`${t}: ${k} ${free ? 'soll frei sein, trifft aber auf ' + met : 'hat keinen Blocker'}`);
+      if (g.sack && g.sack.by === k ? qb > 1.5 : qb < 1.6) err(`${t}: ${k} ist beim Ende ${qb.toFixed(1)} yd vom QB weg`);
+    });
+    return sim;
+  };
+  Object.keys(N).filter(id => N[id].cases).forEach(id => N[id].cases.forEach(c => { glossary(`${id}/${c.key}`, c.x + Object.values(c.diagram.tell).join(' ')); prot(`${id}/${c.key}`, c.diagram); }));
+  // Kids, „Beschütze den QB!“: jede Wahl in jeder Runde. Bis zum Standbild sieht alles gleich aus, einen Sack gibt es nur nach einer falschen Wahl
+  const G = X.KIDS_GUARD, stop = Number((fs.readFileSync(path.join(DIR, 'kids.js'), 'utf8').match(/STOP = ([\d.]+)/) || [])[1]);
+  G.rounds.forEach(q => { const first = []; Object.keys(G.answers).forEach(a => {
+    const t = `Kids Beschützen ${q.k}/${a}`, g = X.protCase(q.k, a, stop), sim = prot(t, g); first.push(JSON.stringify(sim.frames.slice(0, Math.round(stop / sim.dt) + 1).map(f => f.P)));
+    if (a === q.a ? g.sack || !q.yes : !q.no[a]) err(`${t}: Ausgang oder Text passt nicht`);
+  }); if (new Set(first).size !== 1) err(`Kids Beschützen ${q.k}: Das Bild vor der Wahl verrät die Antwort`); });
+  X.KIDS_QUIZ.forEach(q => { if (!q.o[q.a] || !q.why) err(`Kids-Quiz: „${q.q}“ ohne richtige Antwort`); });
+}
 // 7. Key-Verteidiger
 Object.keys(X.FD_KEY).forEach(o => {
   const K = X.FD_KEY[o], F = X.FD_OFF[S.formOf(o)], D = S.defense(K.cover, F, null, false).F;

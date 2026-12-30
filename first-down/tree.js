@@ -71,6 +71,45 @@ const D_INSIDE_ZONE = {
 const OL_PASS = { LT: PASS_SET, LG: PASS_SET, C: PASS_SET, RG: PASS_SET, RT: PASS_SET };
 const DL_RUSH = { LE: RUSH(1.2), DT1: RUSH(0.3), DT2: RUSH(-0.3), RE: RUSH(-1.2) };
 
+// ---------- Pass Protection ----------
+// Fünf Fälle aus derselben Aufstellung: Vier Linemen kommen immer, dazu der linke LB, der rechte LB oder der rechte LB mit dem Safety.
+// free: wer keinen Blocker hat (prüft der Selbsttest), tell: Texte beim Antippen eines Spielers
+// Kids („Beschütze den QB!“) wählen selbst, was der HB macht: hb = LB2, SS oder raus. wait: So lange steht er still, bis die Wahl fällt
+function protCase(k, hb, wait) {
+  if (k === 'fehler') { k = 'hot'; hb = 'SS'; }
+  hb = hb || (k === 'rechts' || k === 'hot' ? 'LB2' : 'raus');
+  const F = Object.assign({}, FD_DEF.nickel, { FS: [25, 14, 'S'], SS: [38, 4.5, 'S'] }), L = k === 'links', S = k === 'hot', R = k === 'rechts' || S, sack = R && hb !== 'LB2'; // Kommt der rechte LB, muss der HB ihn nehmen
+  const rush = 'Pass Rush: Er will so schnell wie möglich zum {QB}. Er kommt immer.';
+  const tell = {
+    LT: 'Nimmt den linken {DE}.', LG: 'Nimmt den linken {DT}.' + (L ? '' : ' Weil der linke {LB} nicht kommt, hilft ihm der Center.'), RG: 'Nimmt den rechten {DT}. Er hat keine Hilfe.', RT: 'Nimmt den rechten {DE}. Er hat keine Hilfe.',
+    C: 'Gibt den {Snap}. Danach achtet er auf den linken {LB}. ' + (L ? 'Der blitzt, also blockt er ihn.' : 'Der blitzt nicht, also hilft er links gegen den {DT}.'),
+    HB: { vier: 'Schaut zuerst auf den rechten {LB}. Der kommt nicht, also läuft er raus und ist kurz anspielbar.', links: 'Schaut auf den rechten {LB}. Der kommt nicht, also läuft er raus und ist kurz anspielbar.', rechts: 'Sein Mann ist der rechte {LB}. Der blitzt, also blockt er ihn.', hot: sack ? 'Zwei kommen auf seiner Seite. Er nimmt den äußeren, und das ist der Fehler: Innen ist der Weg frei.' : 'Zwei kommen auf seiner Seite. Er nimmt den inneren, den {LB}, weil der den kürzeren Weg zum {QB} hat.' }[k],
+    LE: rush, DT1: rush, DT2: rush, RE: rush,
+    LB1: L ? '{Blitz}: Er stürmt durch die Mitte. Für ihn ist der Center zuständig.' : 'Lässt sich fallen und deckt die Mitte. Vor dem Snap weiß die Offense das nicht.',
+    LB2: R ? '{Blitz}: Er stürmt zwischen Guard und Tackle durch. ' + (sack ? 'Niemand blockt ihn.' : 'Für ihn ist der {HB} zuständig.') : 'Lässt sich fallen und deckt kurz rechts. Der {HB} hat ihn trotzdem im Blick.',
+    SS: S ? '{Blitz} von außen. ' + (!sack ? 'Für ihn hat die Offense keinen Blocker mehr. Dafür fehlt er beim {TE}.' : 'Der {HB} nimmt ihn auf, aber der falsche Mann bleibt frei.') : '{Man Coverage}: Er folgt dem {TE}.',
+  };
+  const paths = {
+    LT: { block: true, path: [[-0.5, -1.6], [-0.2, -3.0]] }, LG: { block: true, path: [[0.1, -1.2], [L ? -0.2 : 0.2, -2.6]] }, C: { block: true, path: L ? [[-0.3, -1.1], [-0.1, -2.6]] : [[-0.4, -1.1], [-0.6, -2.7]] },
+    RG: { block: true, path: [[0, -1.2], [-0.3, -2.6]] }, RT: { block: true, path: [[0.7, -1.6], [0.5, -3.0]] },
+    QB: { path: [[0, -1.6]] },
+    X: { path: [[0, 11], [9, 11.5]] }, SL: { path: [[0, 5.5], [-0.3, 4.8]] }, Z: { path: [[0, 14]] }, TE: { path: S ? [[0.6, 3], [6, 4.6]] : [[0.4, 8], [0.4, 12]] },
+    HB: hb === 'raus' ? { delay: wait, path: [[1.6, 0.9, wait ? 0 : 0.45], [9.0, -0.5], [13.0, 3.5]] } : { block: true, delay: wait, path: [[2.0, 1.0], hb === 'SS' ? [6.9, 0.2] : [4.6, 1.2]] },
+  };
+  const dpaths = {
+    LE: { path: [[0.0, -2.6], [1.0, -4.8]] }, DT1: { path: [[-0.7, -1.6], [-0.9, -3.5]] }, DT2: { path: [[-0.5, -1.6], [-1.0, -3.5]] }, RE: { path: [[-0.4, -2.6], [-2.2, -4.8]] },
+    LB1: L ? { delay: 0.1, path: [[1.9, -4.0], [2.4, -7.2]] } : { delay: 0.3, path: [[-1.5, 3.5]] },
+    LB2: R ? { delay: 0.1, speed: 5.8, path: sack ? [[0.8, -4.4], [0.2, -7.4], [-2.4, -11.2]] : [[0.8, -4.4], [0.3, -7.4]] } : { delay: 0.3, path: [[2.0, 3.0]] },
+    SS: S ? { path: hb === 'SS' ? [[-2.4, -5.2], [-5.4, -8.6]] : [[-2.4, -5.2], [-6, -9.4], [-9.6, -10.6]] } : { follow: 'TE', lag: 0.25, off: [0.4, 1.3] },
+    CB1: { follow: 'X', lag: 0.3, off: [0.3, 1.4] }, NB: { follow: 'SL', lag: 0.3, off: [1.4, 3.4] }, CB2: { follow: 'Z', lag: 0.2, off: [-0.3, 1.6] }, FS: { delay: 0.3, path: [[1.6, 4]] },
+  };
+  return {
+    off: 'gun11', defF: F, snap: 0.9, paths, dpaths, tell, free: (sack ? ['LB2'] : []).concat(S && hb !== 'SS' ? ['SS'] : []),
+    ball: sack ? [] : [S ? ['pass', 'TE', 1.15, 0.4] : hb !== 'raus' ? ['pass', 'SL', 1.9, 0.45] : ['pass', 'HB', wait ? 2.75 : 2.6, 0.4]],
+    sack: sack ? { by: 'LB2', at: 2.25 } : null,
+  };
+}
+
 // ---------- Glossar ----------
 const FD_GLOSSARY = {
   'Down': 'Ein Versuch. Die Offense hat 4 Downs, um 10 Yards zu schaffen. Schafft sie es, gibt es wieder einen 1st Down.',
