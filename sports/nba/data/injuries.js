@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T17:56:02.712Z",
+  "updated": "2026-12-30T18:01:16.013Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -69,7 +69,7 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["WSH","Out","OUT","2027-01-15","Illness",0,"2026-12-29"],
     "Kyle Kuzma": ["MIL","Day-To-Day","GTD","2026-12-31","Abdomen",0,"2026-12-30"],
     "Kyrie Irving": ["DAL","Out","GTD","2027-01-01","Knee",0,"2026-12-28"],
-    "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-30","Groin",0,"2026-12-29"],
+    "Kyshawn George": ["WSH","Out","OUT","2027-01-01","Groin",0,"2026-12-30"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-30","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","GTD","2026-12-31","Foot",0,"2026-12-29"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-31","Lower Leg",0,"2026-12-22"],
@@ -111,6 +111,6 @@ const NBA_INJURIES = {
     "Ugonna Onyenso": ["DET","Day-To-Day","GTD","2026-12-31","Knee",0,"2026-12-30"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "Will Richard": ["GS","Day-To-Day","GTD","2026-12-30","Back",0,"2026-12-30"],
-    "Will Riley": ["WSH","Day-To-Day","OUT","2027-01-01","Head",0,"2026-12-29"]
+    "Will Riley": ["WSH","Out","OUT","2027-01-01","Head",0,"2026-12-30"]
   }
 };
