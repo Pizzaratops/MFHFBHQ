@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T06:01:31.604Z",
+  "updated": "2026-12-30T07:01:28.753Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -14,7 +14,7 @@ const NBA_INJURIES = {
     "Bones Hyland": ["MIN","Out","GTD","2026-12-31","Ankle",0,"2026-12-28"],
     "Bradley Beal": ["LAC","Out","GTD","2026-12-31","Knee",0,"2026-10-15"],
     "Cade Cunningham": ["DET","Out","OUT","2027-01-10","Knee",0,"2026-12-26"],
-    "Cameron Carr": ["LAL","Out","OUT","2026-12-31","Hip",0,"2026-12-29"],
+    "Cameron Carr": ["LAL","Day-To-Day","GTD","2026-12-31","Hip",0,"2026-12-30"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-02","Knee",0,"2026-10-31"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
@@ -41,7 +41,7 @@ const NBA_INJURIES = {
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-01","Knee",0,"2026-12-14"],
-    "Jaylen Brown": ["PHI","Out","OUT","2026-12-30","Hamstring",0,"2026-12-29"],
+    "Jaylen Brown": ["PHI","Day-To-Day","GTD","2026-12-30","Hamstring",0,"2026-12-30"],
     "Jaylen Clark": ["MIN","Day-To-Day","GTD","2026-12-31","Hamstring",0,"2026-12-29"],
     "Jaylin Williams": ["OKC","Out","OUT","2027-01-06","Illness",0,"2026-12-28"],
     "Jaylon Tyson": ["CLE","Out","OUT","2027-01-02","Ankle",0,"2026-12-23"],
@@ -92,7 +92,7 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
     "Stephen Curry": ["GS","Out","OUT","2027-01-02","Knee",0,"2026-12-30"],
-    "Tari Eason": ["HOU","Out","OUT","2026-12-30","Thigh",0,"2026-12-30"],
+    "Tari Eason": ["HOU","Day-To-Day","GTD","2026-12-30","Thigh",0,"2026-12-30"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2027-01-05","Wrist",0,"2026-12-28"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
