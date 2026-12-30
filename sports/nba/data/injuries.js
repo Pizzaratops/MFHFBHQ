@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-30T17:15:19.711Z",
+  "updated": "2026-12-30T17:33:21.606Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -70,11 +70,11 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Day-To-Day","GTD","2026-12-31","Abdomen",0,"2026-12-30"],
     "Kyrie Irving": ["DAL","Out","GTD","2027-01-01","Knee",0,"2026-12-28"],
     "Kyshawn George": ["WSH","Day-To-Day","GTD","2026-12-30","Groin",0,"2026-12-29"],
-    "Landry Shamet": ["NY","Day-To-Day","GTD","2026-12-30","Calf",0,"2026-12-29"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2026-12-30","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","GTD","2026-12-31","Foot",0,"2026-12-29"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-31","Lower Leg",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
+    "Michael Porter Jr.": ["NO","Day-To-Day","GTD","2026-12-30","Illness",0,"2026-12-30"],
     "Miles McBride": ["NY","Out","OUT","2027-01-06","Groin",0,"2026-12-29"],
     "Mohamed Diawara": ["NY","Out","OUT","2027-01-02","Calf",0,"2026-12-26"],
     "Moses Moody": ["WSH","Out","OUT","2027-01-15","Knee",0,"2026-12-29"],
@@ -91,7 +91,7 @@ const NBA_INJURIES = {
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Out","GTD","2026-12-31","Illness",0,"2026-12-29"],
     "Ryan Rollins": ["MIL","Day-To-Day","GTD","2026-12-31","Back",0,"2026-12-30"],
-    "Saddiq Bey": ["NO","Day-To-Day","OUT","2026-12-31","Illness",0,"2026-12-29"],
+    "Saddiq Bey": ["NO","Out","OUT","2026-12-31","Illness",0,"2026-12-30"],
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
