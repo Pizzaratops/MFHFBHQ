@@ -432,6 +432,12 @@ def t_qr_code(pw, url):
         b.close()
 
 
+def t_reha_fuellt_kapseln(pw, url):
+    """Mit leerer Kapseltasche gibt es im Reha-Center drei neue, sonst keine. So bleibt niemand mit zu kleinem Team hängen."""
+    for kap, danach in ((0, 3), (1, 1)):
+        g = offen(pw, url, siegel=3, kap=kap, map='portus', x=4, y=6, dir='up', party=[mon(0, 20)]); g.auto(); g.page.keyboard.press('Enter'); g.idle(500); eq(g.saved()['kap'], danach, f'mit {kap}'); eq(g.errors, [], 'Fehler'); g.close()
+
+
 def t_kapseln_am_weg(pw, url):
     """Auf jeder Route liegen Kapseln: auf freien Feldern, zu Fuß erreichbar, einmal zu nehmen. Alte Spielstände kennen nur die ersten zwei."""
     g = offen(pw, url, siegel=8, items=[True, False]); L = g.js("()=>__bm.ITEMS.map(i=>[i.k,i.x,i.y,i.taken])"); eq([i[3] for i in L[:3]], [True, False, False], 'alter Stand')

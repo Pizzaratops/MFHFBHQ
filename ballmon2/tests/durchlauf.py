@@ -105,6 +105,13 @@ class Lauf:
             if self.js(z) - a >= n: break
         self.nach(heim); self.heilen(); print(f"         {n} wilde Spiele auf {route}, Lv {lv} -> {self.js('Math.max(...__bm.P.party.map(m=>m.lvl))')}", flush=True)
 
+    def genug(self, n, route):
+        """Ab Portus spielt man zu zweit, ab Fornax zu dritt. Leere Kapseltasche: Das Reha-Center füllt nach"""
+        for _ in range(8):
+            if self.js('__bm.P.party.length') >= n: return
+            self.heilen(); self.trainieren(route, 3)
+        raise Haengt(f'kein Team mit {n} Ballmons, Kapseln {self.stand()["kap"]}')
+
     def champion(self, wer, fertig, route, wahl=()):
         """Bis zum Sieg. Nach jeder Niederlage wird trainiert, wie ein Mensch es auch täte."""
         lv = self.js('__bm.P.party.map(m=>m.lvl)')
@@ -141,12 +148,12 @@ def spiel(L):
         while L.js('__bm.P.party.length') < 2: L.trainieren('route', 2)
         L.nach('messis'); L.melde('In Messis'); L.champion('hilde', '__bm.F.siegel>=1', 'route')
     if s() < 2: L.nach('altus'); L.melde('In Altus'); L.champion('sora', '__bm.F.siegel>=2', 'route2')
-    if s() < 3: L.nach('portus'); L.melde('In Portus'); L.champion('marlo', '__bm.F.siegel>=3', 'route3')
-    if s() < 4: L.nach('route4'); L.trainer('ole'); L.nach('fornax'); L.melde('In Fornax'); L.champion('bruno', '__bm.F.siegel>=4', 'route4')
+    if s() < 3: L.nach('portus'); L.melde('In Portus'); L.genug(2, 'route3'); L.champion('marlo', '__bm.F.siegel>=3', 'route3')
+    if s() < 4: L.genug(3, 'route3'); L.nach('route4'); L.trainer('ole'); L.nach('fornax'); L.melde('In Fornax'); L.champion('bruno', '__bm.F.siegel>=4', 'route4')
     if not L.js('__bm.F.siccum'):
         L.nach('portus'); L.rede('marlo'); L.nach('siccum'); L.geh(18, 8) if not L.js('__bm.F.siccum') else 0; L.ruhe(900); L.melde('Siccum'); L.rede('skj', False)
     if s() < 5: L.nach('glacies'); L.ruhe(900); L.melde('In Glacies'); L.champion('mags', '__bm.F.siegel>=5', 'route5')
-    if s() < 6: L.nach('neonis'); L.geh(3, 9) if not L.js('__bm.F.neon') else 0; L.ruhe(900); L.melde('In Neonis, Trade Deadline'); L.trainer('rocco'); L.champion('vince', '__bm.F.siegel>=6', 'route6', ['Ja'])
+    if s() < 6: L.nach('neonis'); L.geh(3, 9) if not L.js('__bm.F.neon') else 0; L.ruhe(900); L.melde('In Neonis, Trade Deadline'); L.genug(3, 'route6'); L.trainer('rocco'); L.champion('vince', '__bm.F.siegel>=6', 'route6', ['Ja'])
     if not L.js('__bm.F.heist'):
         L.nach('neonis')
         for n in range(12):

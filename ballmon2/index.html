@@ -3921,6 +3921,8 @@ const HILDE={opp:'Hilde Korn',tr:'hilde',team:[['Kieselkopf',7],['Zahnlöwe',9]]
 
 async function rehaTalk(who,greet){
   await say(who,greet);
+  /* Ohne Kapseln und mit zu kleinem Team käme man ab Fornax nicht weiter. Deshalb gibt es hier immer Nachschub */
+  if(F.kap<1){await say(who,'Deine Kapseltasche ist ja leer! Warte. Wir haben eine ganze Schublade davon.');await kapseln(3);save()}
   const c=await choose(['Heilen','Box'].concat(F.planDa?['Spielplan']:[],['Tschüss']));
   if(c===0){healAll();jingle();await wait(reduced?100:1200);await say('','Dein Team ist wieder topfit!');save()}
   else if(c===1)await boxFlow();else if(c===2&&F.planDa)await zeigPlan();
