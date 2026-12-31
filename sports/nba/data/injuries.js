@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T17:27:57.874Z",
+  "updated": "2026-12-31T18:36:03.998Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -27,7 +27,7 @@ const NBA_INJURIES = {
     "Darius Garland": ["LAC","Out","GTD","2026-12-31","Ankle",0,"2026-12-30"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
-    "De'Andre Hunter": ["SAC","Day-To-Day","GTD","2026-12-31","Hip",0,"2026-12-31"],
+    "De'Andre Hunter": ["SAC","Out","OUT","2027-01-02","Hip",0,"2026-12-31"],
     "De'Anthony Melton": ["GS","Out","GTD","2027-01-02","Knee",0,"2026-12-30"],
     "Dereck Lively II": ["DAL","Out","GTD","2027-01-01","Foot",0,"2026-12-31"],
     "Derrick Jones Jr.": ["DEN","Out","OUT","2027-01-02","Groin",0,"2026-12-30"],
@@ -69,7 +69,6 @@ const NBA_INJURIES = {
     "Karim Lopez": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keaton Wagler": ["LAC","Day-To-Day","GTD","2026-12-31","Shoulder",0,"2026-12-30"],
-    "Keegan Murray": ["SAC","Out","GTD","2026-12-31","Ankle",0,"2026-12-31"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-30"],
     "Kevin Durant": ["HOU","Day-To-Day","GTD","2027-01-01","Rest",0,"2026-12-31"],
     "Koa Peat": ["PHX","Out","OUT","2027-01-07","Ankle",0,"2026-12-30"],
@@ -95,7 +94,7 @@ const NBA_INJURIES = {
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2027-01-04","Finger",0,"2026-12-28"],
     "Paolo Banchero": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
-    "Quenton Jackson": ["IND","Out","OUT","2027-03-02","Foot",0,"2026-12-04"],
+    "Quenton Jackson": ["IND","Out","OUT","2027-03-22","Foot",0,"2026-12-04"],
     "Quinten Post": ["MEM","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Out","OUT","2027-01-02","Illness",0,"2026-12-30"],
@@ -110,6 +109,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2027-01-05","Wrist",0,"2026-12-28"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
+    "Tim Hardaway Jr.": ["MIA","Day-To-Day","GTD","2026-12-31","Illness",0,"2026-12-31"],
     "Tobe Awaka": ["CHI","Day-To-Day","GTD","2027-01-01","Shoulder",0,"2026-12-31"],
     "Tobi Lawal": ["DAL","Out","GTD","2027-01-01","Ankle",0,"2026-12-28"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2027-01-05","Ankle",0,"2026-12-27"],
