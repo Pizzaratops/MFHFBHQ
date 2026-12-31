@@ -1,0 +1,168 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-31",
+  "games": [
+    {
+      "id": "401924709",
+      "line": "Sarah Lawrence Gryphons @ Columbia Lions (12/31 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 1:00 PM EST",
+      "away": {
+        "abbr": "SLC",
+        "name": "Sarah Lawrence Gryphons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Colum",
+        "name": "Columbia Lions",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401929147",
+      "line": "Life Pacific Warriors @ San Diego State Aztecs (12/31 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 5:00 PM EST",
+      "away": {
+        "abbr": "LPU",
+        "name": "Life Pacific Warriors",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SDSU",
+        "name": "San Diego State Aztecs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920582",
+      "line": "Marquette Golden Eagles @ Creighton Bluejays (12/31 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 5:00 PM EST",
+      "away": {
+        "abbr": "Marq",
+        "name": "Marquette Golden Eagles",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Crei",
+        "name": "Creighton Bluejays",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917387",
+      "line": "UC San Diego Tritons @ Cal State Fullerton Titans (12/31 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 5:00 PM EST",
+      "away": {
+        "abbr": "UCSD",
+        "name": "UC San Diego Tritons",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CSUF",
+        "name": "Cal State Fullerton Titans",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927752",
+      "line": "Charlotte 49ers @ Florida Atlantic Owls (12/31 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 6:00 PM EST",
+      "away": {
+        "abbr": "UNCC",
+        "name": "Charlotte 49ers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "FAU",
+        "name": "Florida Atlantic Owls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401920583",
+      "line": "UConn Huskies @ Butler Bulldogs (12/31 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 7:00 PM EST",
+      "away": {
+        "abbr": "UConn",
+        "name": "UConn Huskies",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Butl",
+        "name": "Butler Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401927753",
+      "line": "North Texas Mean Green @ Wichita State Shockers (12/31 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 8:00 PM EST",
+      "away": {
+        "abbr": "N TX",
+        "name": "North Texas Mean Green",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "WichSt",
+        "name": "Wichita State Shockers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401924727",
+      "line": "Cornell Big Red @ Gonzaga Bulldogs (12/31 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 8:00 PM EST",
+      "away": {
+        "abbr": "Corn",
+        "name": "Cornell Big Red",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Gonz",
+        "name": "Gonzaga Bulldogs",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401917389",
+      "line": "UC Santa Barbara Gauchos @ California Baptist Lancers (12/31 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 9:00 PM EST",
+      "away": {
+        "abbr": "UCSB",
+        "name": "UC Santa Barbara Gauchos",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CBU",
+        "name": "California Baptist Lancers",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}

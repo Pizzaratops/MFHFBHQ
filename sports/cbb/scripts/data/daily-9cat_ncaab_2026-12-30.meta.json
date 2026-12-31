@@ -2,19 +2,9 @@
   "league": "ncaab",
   "date": "2026-12-30",
   "games": [
-    "Duke Blue Devils @ Georgia Tech Yellow Jackets (16:36 - 2nd)",
-    "Saint Louis Billikens @ Fordham Rams (11:56 - 2nd)",
-    "Richmond Spiders @ George Mason Patriots (9:01 - 2nd)",
-    "Rhode Island Rams @ Saint Joseph's Hawks (4:50 - 2nd)",
-    "La Salle Explorers @ Dayton Flyers (3:59 - 2nd)",
-    "Davidson Wildcats @ Duquesne Dukes (4:33 - 2nd)",
-    "Tulane Green Wave @ UAB Blazers (12:51 - 2nd)",
-    "South Florida Bulls @ Tulsa Golden Hurricane (6:00 - 1st)",
-    "VCU Rams @ St. Bonaventure Bonnies (3:21 - 1st)",
-    "George Washington Revolutionaries @ Loyola Chicago Ramblers (2:47 - 1st)",
-    "Colorado State Rams @ Wisconsin Badgers (4:22 - 1st)",
-    "Xavier Musketeers @ Georgetown Hoyas (6:50 - 1st)",
-    "Louisville Cardinals @ Virginia Tech Hokies (2:54 - 1st)",
+    "East Carolina Pirates 73 @ Memphis Tigers 89 (Final)",
+    "Western Oregon Wolves @ Oregon State Beavers (3:41 - 2nd)",
+    "Duke Blue Devils 80 @ Georgia Tech Yellow Jackets 60 (Final)",
     "St. John's Red Storm 58 @ Providence Friars 79 (Final)",
     "USC Trojans 76 @ Purdue Boilermakers 81 (Final)",
     "New Haven Chargers 53 @ Nebraska Cornhuskers 93 (Final)",
@@ -24,11 +14,21 @@
     "Oregon Ducks 76 @ Ohio State Buckeyes 94 (Final)",
     "Seton Hall Pirates 64 @ DePaul Blue Demons 73 (Final)",
     "California Golden Bears 62 @ North Carolina Tar Heels 79 (Final)",
-    "East Carolina Pirates @ Memphis Tigers (12/30 - 9:30 PM EST)",
-    "Western Oregon Wolves @ Oregon State Beavers (12/30 - 10:00 PM EST)"
+    "Saint Louis Billikens 82 @ Fordham Rams 91 (Final)",
+    "Richmond Spiders 74 @ George Mason Patriots 87 (Final)",
+    "Rhode Island Rams 62 @ Saint Joseph's Hawks 75 (Final)",
+    "La Salle Explorers 66 @ Dayton Flyers 81 (Final)",
+    "Davidson Wildcats 85 @ Duquesne Dukes 57 (Final)",
+    "Tulane Green Wave 81 @ UAB Blazers 80 (Final)",
+    "South Florida Bulls 88 @ Tulsa Golden Hurricane 87 (Final)",
+    "VCU Rams 64 @ St. Bonaventure Bonnies 78 (Final)",
+    "George Washington Revolutionaries 98 @ Loyola Chicago Ramblers 93 (Final/2OT)",
+    "Colorado State Rams 61 @ Wisconsin Badgers 69 (Final)",
+    "Xavier Musketeers 83 @ Georgetown Hoyas 85 (Final)",
+    "Louisville Cardinals 84 @ Virginia Tech Hokies 80 (Final)"
   ],
   "leagueAvg": {
-    "fg": 43.7,
-    "ft": 74.9
+    "fg": 44.7,
+    "ft": 72.8
   }
 }
