@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T19:45:54.279Z",
+  "updated": "2026-12-31T20:01:16.121Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -23,7 +23,6 @@ const NBA_INJURIES = {
     "Chucky Hepburn": ["UTAH","Day-To-Day","GTD","2027-01-02","Undisclosed",0,"2026-12-31"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
     "Cooper Flagg": ["DAL","Day-To-Day","GTD","2027-01-01","Arm",0,"2026-12-31"],
-    "Darius Garland": ["LAC","Out","GTD","2026-12-31","Ankle",0,"2026-12-30"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Andre Hunter": ["SAC","Out","OUT","2027-01-02","Hip",0,"2026-12-31"],
