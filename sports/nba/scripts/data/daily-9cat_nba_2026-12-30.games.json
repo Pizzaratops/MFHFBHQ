@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401910220",
-      "line": "New Orleans Pelicans @ Detroit Pistons (5:07 - 1st)",
+      "line": "New Orleans Pelicans @ Detroit Pistons (20.8 - 1st)",
       "completed": false,
-      "statusText": "5:07 - 1st",
+      "statusText": "20.8 - 1st",
       "away": {
         "abbr": "NO",
         "name": "New Orleans Pelicans",
