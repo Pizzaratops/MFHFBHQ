@@ -3,9 +3,9 @@
   "date": "2026-12-31",
   "games": [
     "San Antonio Spurs 115 @ Charlotte Hornets 93 (Final)",
-    "Milwaukee Bucks @ Atlanta Hawks (3:44 - 1st)",
-    "LA Clippers @ Cleveland Cavaliers (3:22 - 1st)",
-    "Orlando Magic @ Indiana Pacers (3:52 - 1st)",
+    "Milwaukee Bucks @ Atlanta Hawks (10:06 - 2nd)",
+    "LA Clippers @ Cleveland Cavaliers (9:58 - 2nd)",
+    "Orlando Magic @ Indiana Pacers (10:24 - 2nd)",
     "Denver Nuggets @ Minnesota Timberwolves (12/31 - 4:00 PM EST)",
     "Brooklyn Nets @ Sacramento Kings (12/31 - 6:00 PM EST)",
     "Los Angeles Lakers @ New Orleans Pelicans (12/31 - 8:00 PM EST)",
@@ -13,7 +13,7 @@
     "New York Knicks @ Phoenix Suns (12/31 - 9:00 PM EST)"
   ],
   "leagueAvg": {
-    "fg": 45.1,
+    "fg": 45.9,
     "ft": 83.7
   }
 }
