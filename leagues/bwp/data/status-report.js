@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-31T04:03:38.490Z",
+  "generatedAt": "2026-12-31T06:03:35.024Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1996,7 +1996,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 16.8,
-          "projPoints": 15.4
+          "projPoints": 15.3
         },
         {
           "name": "Colston Loveland",
@@ -2222,7 +2222,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.1
+          "projPoints": 9.2
         },
         {
           "name": "Jeremiyah Love",
