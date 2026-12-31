@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T18:36:03.998Z",
+  "updated": "2026-12-31T18:58:25.217Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -9,7 +9,7 @@ const NBA_INJURIES = {
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
-    "Baba Miller": ["LAC","Day-To-Day","GTD","2026-12-31","Foot",0,"2026-12-30"],
+    "Baba Miller": ["LAC","Out","OUT","2027-01-01","Foot",0,"2026-12-31"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bones Hyland": ["MIN","Out","OUT","2027-01-02","Ankle",0,"2026-12-30"],
@@ -76,7 +76,7 @@ const NBA_INJURIES = {
     "Kris Murray": ["MEM","Day-To-Day","GTD","2027-01-03","Back",0,"2026-12-30"],
     "Kristaps Porzingis": ["WSH","Out","OUT","2027-01-15","Illness",0,"2026-12-29"],
     "Kyle Kuzma": ["MIL","Out","OUT","2027-01-01","Abdomen",0,"2026-12-30"],
-    "Kyrie Irving": ["DAL","Out","GTD","2027-01-01","Knee",0,"2026-12-28"],
+    "Kyrie Irving": ["DAL","Out","OUT","2027-01-02","Knee",0,"2026-12-31"],
     "Kyshawn George": ["WSH","Out","GTD","2027-01-01","Groin",0,"2026-12-30"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2027-01-02","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","OUT","2027-01-08","Foot",0,"2026-12-31"],
@@ -94,7 +94,7 @@ const NBA_INJURIES = {
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
     "P.J. Washington": ["DAL","Out","OUT","2027-01-04","Finger",0,"2026-12-28"],
     "Paolo Banchero": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
-    "Quenton Jackson": ["IND","Out","OUT","2027-03-22","Foot",0,"2026-12-04"],
+    "Quenton Jackson": ["IND","Out","OUT","2027-03-22","Foot",0,"2026-12-31"],
     "Quinten Post": ["MEM","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Richie Saunders": ["MEM","Out","OUT","2027-01-18","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Out","OUT","2027-01-02","Illness",0,"2026-12-30"],
