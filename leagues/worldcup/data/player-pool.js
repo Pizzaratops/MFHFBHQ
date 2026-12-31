@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2026-12-31T13:02:56.875Z
+//  Stand: 2026-12-31T14:03:31.009Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -39,7 +39,7 @@ const WC_PLAYER_POOL = [
 ["05qud","Aleksej Pokusevski","(N/A)","PF","PF,F,Flx","FA"],
 ["051pj","Alen Smailagic","(N/A)","PF","PF,F,Flx","FA"],
 ["0728q","Alex Antetokounmpo","(N/A)","SF","SF,F,Flx","FA"],
-["0496e","Alex Caruso","OKC","SG","PG,SG,G,SF,F,Flx","FA"],
+["0496e","Alex Caruso","OKC","SG","PG,SG,G,SF,F,Flx","T"],
 ["06mmj","Alex Ducas","(N/A)","SG","SG,G,SF,F,Flx","FA"],
 ["06fwl","Alex Fudge","(N/A)","SF","SF,F,Flx","FA"],
 ["076t5","Alex Karaban","SAC","SF","SF,F,Flx","FA"],
@@ -214,7 +214,7 @@ const WC_PLAYER_POOL = [
 ["06z4q","Chris Manon","LAL","SG","SG,G,Flx","FA"],
 ["05uuk","Chris Smith","(N/A)","PF","PG,SG,G,PF,F,Flx","FA"],
 ["0723f","Chris Youngblood","POR","SG","PG,SG,G,Flx","FA"],
-["076th","Christian Anderson","CHA","PG","PG,G,Flx","FA"],
+["076th","Christian Anderson","CHA","PG","PG,G,Flx","T"],
 ["0621k","Christian Braun","DEN","SG","SG,G,SF,F,Flx","T"],
 ["0621w","Christian Koloko","(N/A)","C","C,Flx","FA"],
 ["0723k","Christian Shumate","(N/A)","SF","SF,PF,F,Flx","FA"],
@@ -549,7 +549,7 @@ const WC_PLAYER_POOL = [
 ["07ari","Jalon Moore","(N/A)","SF","SF,F,Flx","FA"],
 ["0661b","Jamal Cain","ORL","SF","SG,G,SF,F,Flx","FA"],
 ["042n4","Jamal Murray","DEN","PG","PG,SG,G,Flx","T"],
-["06mlr","Jamal Shead","TOR","PG","PG,G,Flx","T"],
+["06mlr","Jamal Shead","TOR","PG","PG,G,Flx","FA"],
 ["0623l","Jamaree Bouyea","PHO","PG","PG,G,Flx","FA"],
 ["06nz5","Jamarion Sharp","(N/A)","C","C,Flx","FA"],
 ["06moh","Jameer Nelson","(N/A)","PG","PG,G,Flx","FA"],
@@ -1027,7 +1027,7 @@ const WC_PLAYER_POOL = [
 ["06rur","Phillip Wheeler","(N/A)","PF","PF,F,Flx","FA"],
 ["04ik2","PJ Dozier","(N/A)","SG","SG,G,Flx","FA"],
 ["06mm5","PJ Hall","CHA","C","C,Flx","FA"],
-["05qtm","Precious Achiuwa","SAC","C","PF,C,F,Flx","FA"],
+["05qtm","Precious Achiuwa","SAC","C","PF,C,F,Flx","T"],
 ["076um","Quadir Copeland","HOU","PG","PG,G,Flx","FA"],
 ["05uiz","Quentin Grimes","LAL","SG","SG,G,SF,F,Flx","T"],
 ["064tp","Quenton Jackson","IND","PG","PG,G,Flx","FA"],
