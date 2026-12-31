@@ -3930,9 +3930,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910227",
-      line: "Milwaukee Bucks @ Atlanta Hawks (7:54 - 3rd)",
+      line: "Milwaukee Bucks @ Atlanta Hawks (11:39 - 4th)",
       completed: false,
-      statusText: "7:54 - 3rd",
+      statusText: "11:39 - 4th",
       away: {
         abbr: "MIL", name: "Milwaukee Bucks", score: null,
         players: [
@@ -3948,9 +3948,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910228",
-      line: "LA Clippers @ Cleveland Cavaliers (8:28 - 3rd)",
+      line: "LA Clippers @ Cleveland Cavaliers (End of 3rd)",
       completed: false,
-      statusText: "8:28 - 3rd",
+      statusText: "End of 3rd",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
@@ -3966,9 +3966,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910229",
-      line: "Orlando Magic @ Indiana Pacers (7:42 - 3rd)",
+      line: "Orlando Magic @ Indiana Pacers (36.0 - 3rd)",
       completed: false,
-      statusText: "7:42 - 3rd",
+      statusText: "36.0 - 3rd",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -3984,9 +3984,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910230",
-      line: "Denver Nuggets @ Minnesota Timberwolves (2:58 - 1st)",
+      line: "Denver Nuggets @ Minnesota Timberwolves (8:09 - 2nd)",
       completed: false,
-      statusText: "2:58 - 1st",
+      statusText: "8:09 - 2nd",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
