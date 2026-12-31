@@ -3892,9 +3892,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910226",
-      line: "San Antonio Spurs @ Charlotte Hornets (5:33 - 2nd)",
+      line: "San Antonio Spurs @ Charlotte Hornets (5:12 - 2nd)",
       completed: false,
-      statusText: "5:33 - 2nd",
+      statusText: "5:12 - 2nd",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
