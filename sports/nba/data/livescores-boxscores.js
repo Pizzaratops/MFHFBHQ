@@ -4047,9 +4047,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910230",
-      line: "Denver Nuggets @ Minnesota Timberwolves (10:27 - 4th)",
+      line: "Denver Nuggets @ Minnesota Timberwolves (1:25 - 4th)",
       completed: false,
-      statusText: "10:27 - 4th",
+      statusText: "1:25 - 4th",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
@@ -4065,9 +4065,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910231",
-      line: "Brooklyn Nets @ Sacramento Kings (12/31 - 6:00 PM EST)",
+      line: "Brooklyn Nets @ Sacramento Kings (3:52 - 1st)",
       completed: false,
-      statusText: "12/31 - 6:00 PM EST",
+      statusText: "3:52 - 1st",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
