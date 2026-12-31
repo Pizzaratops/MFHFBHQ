@@ -684,9 +684,9 @@
     },
     {
       "id": "401910227",
-      "line": "Milwaukee Bucks @ Atlanta Hawks (Halftime)",
+      "line": "Milwaukee Bucks @ Atlanta Hawks (7:54 - 3rd)",
       "completed": false,
-      "statusText": "Halftime",
+      "statusText": "7:54 - 3rd",
       "away": {
         "abbr": "MIL",
         "name": "Milwaukee Bucks",
@@ -702,9 +702,9 @@
     },
     {
       "id": "401910228",
-      "line": "LA Clippers @ Cleveland Cavaliers (Halftime)",
+      "line": "LA Clippers @ Cleveland Cavaliers (8:28 - 3rd)",
       "completed": false,
-      "statusText": "Halftime",
+      "statusText": "8:28 - 3rd",
       "away": {
         "abbr": "LAC",
         "name": "LA Clippers",
@@ -720,9 +720,9 @@
     },
     {
       "id": "401910229",
-      "line": "Orlando Magic @ Indiana Pacers (Halftime)",
+      "line": "Orlando Magic @ Indiana Pacers (7:42 - 3rd)",
       "completed": false,
-      "statusText": "Halftime",
+      "statusText": "7:42 - 3rd",
       "away": {
         "abbr": "ORL",
         "name": "Orlando Magic",
@@ -738,9 +738,9 @@
     },
     {
       "id": "401910230",
-      "line": "Denver Nuggets @ Minnesota Timberwolves (6:47 - 1st)",
+      "line": "Denver Nuggets @ Minnesota Timberwolves (2:58 - 1st)",
       "completed": false,
-      "statusText": "6:47 - 1st",
+      "statusText": "2:58 - 1st",
       "away": {
         "abbr": "DEN",
         "name": "Denver Nuggets",
