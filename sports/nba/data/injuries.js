@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T22:49:52.993Z",
+  "updated": "2026-12-31T23:01:18.656Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -17,6 +17,7 @@ const NBA_INJURIES = {
     "Bradley Beal": ["LAC","Out","OUT","2027-01-05","Knee",0,"2026-10-15"],
     "Brandin Podziemski": ["GS","Out","OUT","2027-01-15","Oblique",0,"2026-12-31"],
     "Cade Cunningham": ["DET","Out","OUT","2027-01-10","Knee",0,"2026-12-26"],
+    "Caleb Martin": ["DAL","Day-To-Day","GTD","2027-01-01","Ankle",0,"2026-12-31"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-07","Knee",0,"2026-12-30"],
     "Chris Manon": ["LAL","Day-To-Day","GTD","2027-01-03","Knee",0,"2026-12-31"],
@@ -24,6 +25,7 @@ const NBA_INJURIES = {
     "Chucky Hepburn": ["UTAH","Day-To-Day","GTD","2027-01-02","Undisclosed",0,"2026-12-31"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
     "Cooper Flagg": ["DAL","Day-To-Day","GTD","2027-01-01","Arm",0,"2026-12-31"],
+    "Daniel Gafford": ["DAL","Day-To-Day","GTD","2027-01-01","Knee",0,"2026-12-31"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Andre Hunter": ["SAC","Out","OUT","2027-01-02","Hip",0,"2026-12-31"],
@@ -34,7 +36,6 @@ const NBA_INJURIES = {
     "Dillon Brooks": ["PHX","Out","OUT","2027-01-08","Knee",0,"2026-12-30"],
     "Draymond Green": ["WSH","Out","OUT","2027-01-05","Not Injury Related",0,"2026-12-30"],
     "Franz Wagner": ["ORL","Out","OUT","2027-01-03","Ankle",0,"2026-12-30"],
-    "Fred VanVleet": ["HOU","Day-To-Day","GTD","2027-01-01","Knee",0,"2026-12-31"],
     "Gabe Vincent": ["SAC","Out","OUT","2027-01-15","Knee",0,"2026-12-31"],
     "Gary Payton II": ["GS","Day-To-Day","GTD","2027-01-02","Knee",0,"2026-12-31"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
@@ -72,7 +73,6 @@ const NBA_INJURIES = {
     "Karim Lopez": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-30"],
-    "Kevin Durant": ["HOU","Day-To-Day","GTD","2027-01-01","Rest",0,"2026-12-31"],
     "Koa Peat": ["PHX","Out","OUT","2027-01-07","Ankle",0,"2026-12-30"],
     "Kon Knueppel": ["CHA","Out","OUT","2027-01-07","Hamstring",0,"2026-12-29"],
     "Kris Murray": ["MEM","Day-To-Day","GTD","2027-01-03","Back",0,"2026-12-30"],

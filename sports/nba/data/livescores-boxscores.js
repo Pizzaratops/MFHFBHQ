@@ -4047,9 +4047,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910230",
-      line: "Denver Nuggets @ Minnesota Timberwolves (1:41 - 3rd)",
+      line: "Denver Nuggets @ Minnesota Timberwolves (10:27 - 4th)",
       completed: false,
-      statusText: "1:41 - 3rd",
+      statusText: "10:27 - 4th",
       away: {
         abbr: "DEN", name: "Denver Nuggets", score: null,
         players: [
