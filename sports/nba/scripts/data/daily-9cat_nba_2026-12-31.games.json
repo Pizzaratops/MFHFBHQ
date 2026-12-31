@@ -4,9 +4,9 @@
   "games": [
     {
       "id": "401910226",
-      "line": "San Antonio Spurs @ Charlotte Hornets (10:04 - 4th)",
+      "line": "San Antonio Spurs @ Charlotte Hornets (8:16 - 4th)",
       "completed": false,
-      "statusText": "10:04 - 4th",
+      "statusText": "8:16 - 4th",
       "away": {
         "abbr": "SA",
         "name": "San Antonio Spurs",
