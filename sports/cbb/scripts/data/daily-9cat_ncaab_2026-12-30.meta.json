@@ -2,8 +2,6 @@
   "league": "ncaab",
   "date": "2026-12-30",
   "games": [
-    "East Carolina Pirates 73 @ Memphis Tigers 89 (Final)",
-    "Western Oregon Wolves @ Oregon State Beavers (3:41 - 2nd)",
     "Duke Blue Devils 80 @ Georgia Tech Yellow Jackets 60 (Final)",
     "St. John's Red Storm 58 @ Providence Friars 79 (Final)",
     "USC Trojans 76 @ Purdue Boilermakers 81 (Final)",
@@ -25,10 +23,12 @@
     "George Washington Revolutionaries 98 @ Loyola Chicago Ramblers 93 (Final/2OT)",
     "Colorado State Rams 61 @ Wisconsin Badgers 69 (Final)",
     "Xavier Musketeers 83 @ Georgetown Hoyas 85 (Final)",
-    "Louisville Cardinals 84 @ Virginia Tech Hokies 80 (Final)"
+    "Louisville Cardinals 84 @ Virginia Tech Hokies 80 (Final)",
+    "East Carolina Pirates 73 @ Memphis Tigers 89 (Final)",
+    "Western Oregon Wolves 50 @ Oregon State Beavers 109 (Final)"
   ],
   "leagueAvg": {
-    "fg": 44.7,
+    "fg": 45,
     "ft": 72.8
   }
 }
