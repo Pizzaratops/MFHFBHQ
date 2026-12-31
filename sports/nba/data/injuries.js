@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T23:28:01.762Z",
+  "updated": "2026-12-31T23:51:37.563Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -34,7 +34,7 @@ const NBA_INJURIES = {
     "Derrick Jones Jr.": ["DEN","Out","OUT","2027-01-02","Groin",0,"2026-12-30"],
     "Devin Carter": ["BOS","Day-To-Day","GTD","2027-01-01","Wrist",0,"2026-12-31"],
     "Dillon Brooks": ["PHX","Out","OUT","2027-01-08","Knee",0,"2026-12-30"],
-    "Draymond Green": ["WSH","Out","OUT","2027-01-05","Not Injury Related",0,"2026-12-30"],
+    "Draymond Green": ["WSH","Out","OUT","2027-01-05","Not Injury Related",0,"2026-12-31"],
     "Franz Wagner": ["ORL","Out","OUT","2027-01-03","Ankle",0,"2026-12-30"],
     "Gabe Vincent": ["SAC","Out","OUT","2027-01-15","Knee",0,"2026-12-31"],
     "Gary Payton II": ["GS","Day-To-Day","GTD","2027-01-02","Knee",0,"2026-12-31"],
@@ -111,7 +111,7 @@ const NBA_INJURIES = {
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2027-01-05","Wrist",0,"2026-12-28"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
-    "Tim Hardaway Jr.": ["MIA","Day-To-Day","GTD","2026-12-31","Illness",0,"2026-12-31"],
+    "Tim Hardaway Jr.": ["MIA","Out","OUT","2027-01-02","Illness",0,"2026-12-31"],
     "Tobe Awaka": ["CHI","Day-To-Day","GTD","2027-01-01","Shoulder",0,"2026-12-31"],
     "Tobi Lawal": ["DAL","Out","OUT","2027-01-02","Ankle",0,"2026-12-31"],
     "Trayce Jackson-Davis": ["TOR","Out","OUT","2027-01-05","Ankle",0,"2026-12-27"],
