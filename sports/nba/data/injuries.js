@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T22:37:25.674Z",
+  "updated": "2026-12-31T22:49:52.993Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -10,7 +10,7 @@ const NBA_INJURIES = {
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
-    "Baba Miller": ["LAC","Out","OUT","2027-01-01","Foot",0,"2026-12-31"],
+    "Baba Miller": ["LAC","Day-To-Day","GTD","2027-01-01","Foot",0,"2026-12-31"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bones Hyland": ["MIN","Out","OUT","2027-01-02","Ankle",0,"2026-12-30"],
@@ -59,7 +59,7 @@ const NBA_INJURIES = {
     "Jett Howard": ["DAL","Out","OUT","2027-01-04","Knee",0,"2026-12-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
-    "Jock Landale": ["ATL","Out","GTD","2027-01-02","Knee",0,"2026-12-31"],
+    "Jock Landale": ["ATL","Day-To-Day","GTD","2027-01-02","Knee",0,"2026-12-31"],
     "Joel Embiid": ["PHI","Day-To-Day","GTD","2027-01-01","Ankle",0,"2026-12-31"],
     "John Collins": ["DET","Out","OUT","2027-01-05","Ankle",0,"2026-12-29"],
     "Jonathan Isaac": ["ORL","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
@@ -77,7 +77,7 @@ const NBA_INJURIES = {
     "Kon Knueppel": ["CHA","Out","OUT","2027-01-07","Hamstring",0,"2026-12-29"],
     "Kris Murray": ["MEM","Day-To-Day","GTD","2027-01-03","Back",0,"2026-12-30"],
     "Kristaps Porzingis": ["WSH","Out","OUT","2027-01-15","Illness",0,"2026-12-29"],
-    "Kyle Kuzma": ["MIL","Out","OUT","2027-01-01","Abdomen",0,"2026-12-30"],
+    "Kyle Kuzma": ["MIL","Out","GTD","2027-01-01","Abdomen",0,"2026-12-30"],
     "Kyrie Irving": ["DAL","Out","OUT","2027-01-02","Knee",0,"2026-12-31"],
     "Kyshawn George": ["WSH","Out","OUT","2027-01-03","Groin",0,"2026-12-31"],
     "Landry Shamet": ["NY","Out","OUT","2027-01-02","Calf",0,"2026-12-31"],
