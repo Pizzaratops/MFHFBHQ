@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-31T10:03:54.888Z",
+  "generatedAt": "2026-12-31T12:02:06.372Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -801,7 +801,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.5,
           "last3AvgPoints": 13.1,
-          "projPoints": 12.5
+          "projPoints": 12.4
         },
         {
           "name": "Tory Horton",
@@ -1566,7 +1566,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.5,
           "last3AvgPoints": 5.8,
-          "projPoints": 9
+          "projPoints": 9.1
         },
         {
           "name": "Michael Mayer",
@@ -1913,7 +1913,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.9,
           "last3AvgPoints": 3.4,
-          "projPoints": 12
+          "projPoints": 12.1
         },
         {
           "name": "Kayshon Boutte",
@@ -2062,7 +2062,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 21.3,
           "last3AvgPoints": 18,
-          "projPoints": 10.8
+          "projPoints": 10.9
         },
         {
           "name": "Ted Hurst III",
@@ -2084,7 +2084,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.3,
           "last3AvgPoints": 9.4,
-          "projPoints": 13.2
+          "projPoints": 13.1
         },
         {
           "name": "Garrett Wilson",
@@ -2310,7 +2310,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.9,
           "last3AvgPoints": 3.4,
-          "projPoints": 12
+          "projPoints": 12.1
         }
       ],
       "flaggedCount": 0,
@@ -2492,7 +2492,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.2,
           "last3AvgPoints": 4,
-          "projPoints": 4.4
+          "projPoints": 4.5
         },
         {
           "name": "Chase Brown",
@@ -4537,7 +4537,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.2,
           "last3AvgPoints": 4,
-          "projPoints": 4.4
+          "projPoints": 4.5
         },
         {
           "name": "Chris Olave",
