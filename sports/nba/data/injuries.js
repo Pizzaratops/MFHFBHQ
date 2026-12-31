@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T16:41:07.828Z",
+  "updated": "2026-12-31T17:27:57.874Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -19,6 +19,7 @@ const NBA_INJURIES = {
     "Cameron Carr": ["LAL","Day-To-Day","GTD","2026-12-31","Hip",0,"2026-12-30"],
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-07","Knee",0,"2026-12-30"],
+    "Chris Manon": ["LAL","Day-To-Day","GTD","2027-01-03","Knee",0,"2026-12-31"],
     "Chris Youngblood": ["POR","Day-To-Day","GTD","2026-12-31","Ankle",0,"2026-12-30"],
     "Chucky Hepburn": ["UTAH","Day-To-Day","GTD","2027-01-02","Undisclosed",0,"2026-12-31"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
@@ -33,7 +34,6 @@ const NBA_INJURIES = {
     "Devin Carter": ["BOS","Day-To-Day","GTD","2027-01-01","Wrist",0,"2026-12-31"],
     "Dillon Brooks": ["PHX","Out","OUT","2027-01-08","Knee",0,"2026-12-30"],
     "Draymond Green": ["WSH","Out","OUT","2027-01-05","Not Injury Related",0,"2026-12-30"],
-    "Felix Okpara": ["WSH","Day-To-Day","GTD","2026-12-30","Foot",0,"2026-12-30"],
     "Franz Wagner": ["ORL","Out","OUT","2027-01-03","Ankle",0,"2026-12-30"],
     "Fred VanVleet": ["HOU","Day-To-Day","GTD","2027-01-01","Knee",0,"2026-12-31"],
     "Gabe Vincent": ["SAC","Out","OUT","2027-01-15","Knee",0,"2026-12-31"],
