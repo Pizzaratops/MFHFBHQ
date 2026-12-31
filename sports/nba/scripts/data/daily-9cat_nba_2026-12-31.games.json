@@ -1,0 +1,168 @@
+{
+  "league": "nba",
+  "date": "2026-12-31",
+  "games": [
+    {
+      "id": "401910226",
+      "line": "San Antonio Spurs @ Charlotte Hornets (12/31 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 1:00 PM EST",
+      "away": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910227",
+      "line": "Milwaukee Bucks @ Atlanta Hawks (12/31 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 3:00 PM EST",
+      "away": {
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910228",
+      "line": "LA Clippers @ Cleveland Cavaliers (12/31 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 3:00 PM EST",
+      "away": {
+        "abbr": "LAC",
+        "name": "LA Clippers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910229",
+      "line": "Orlando Magic @ Indiana Pacers (12/31 - 3:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 3:00 PM EST",
+      "away": {
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910230",
+      "line": "Denver Nuggets @ Minnesota Timberwolves (12/31 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 4:00 PM EST",
+      "away": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910231",
+      "line": "Brooklyn Nets @ Sacramento Kings (12/31 - 6:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 6:00 PM EST",
+      "away": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910232",
+      "line": "Los Angeles Lakers @ New Orleans Pelicans (12/31 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 8:00 PM EST",
+      "away": {
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NO",
+        "name": "New Orleans Pelicans",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910233",
+      "line": "Miami Heat @ Oklahoma City Thunder (12/31 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 8:00 PM EST",
+      "away": {
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910234",
+      "line": "New York Knicks @ Phoenix Suns (12/31 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "12/31 - 9:00 PM EST",
+      "away": {
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
