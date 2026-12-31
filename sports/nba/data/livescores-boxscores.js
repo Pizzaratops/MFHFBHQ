@@ -4176,9 +4176,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910220",
-      line: "New Orleans Pelicans @ Detroit Pistons (20.8 - 1st)",
+      line: "New Orleans Pelicans @ Detroit Pistons (6:49 - 2nd)",
       completed: false,
-      statusText: "20.8 - 1st",
+      statusText: "6:49 - 2nd",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
@@ -4194,9 +4194,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910221",
-      line: "Washington Wizards @ Toronto Raptors (12/30 - 7:30 PM EST)",
+      line: "Washington Wizards @ Toronto Raptors (5:39 - 1st)",
       completed: false,
-      statusText: "12/30 - 7:30 PM EST",
+      statusText: "5:39 - 1st",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
