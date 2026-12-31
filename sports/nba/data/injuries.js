@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T20:01:16.121Z",
+  "updated": "2026-12-31T20:29:32.613Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -45,6 +45,7 @@ const NBA_INJURIES = {
     "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2027-01-01","Finger",0,"2026-12-31"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
+    "Jalen Brunson": ["NY","Day-To-Day","GTD","2026-12-31","Neck",0,"2026-12-31"],
     "Jalen Johnson": ["ATL","Out","OUT","2027-01-07","Ankle",0,"2026-12-28"],
     "Jalen Smith": ["CHI","Out","OUT","2027-01-04","Calf",0,"2026-12-27"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
@@ -77,6 +78,7 @@ const NBA_INJURIES = {
     "Kyle Kuzma": ["MIL","Out","OUT","2027-01-01","Abdomen",0,"2026-12-30"],
     "Kyrie Irving": ["DAL","Out","OUT","2027-01-02","Knee",0,"2026-12-31"],
     "Kyshawn George": ["WSH","Out","GTD","2027-01-01","Groin",0,"2026-12-30"],
+    "Landry Shamet": ["NY","Out","OUT","2027-01-02","Calf",0,"2026-12-31"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2027-01-02","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","OUT","2027-01-08","Foot",0,"2026-12-31"],
     "LeBron James": ["PHI","Day-To-Day","GTD","2027-01-01","Back",0,"2026-12-31"],
@@ -91,6 +93,7 @@ const NBA_INJURIES = {
     "Nae'Qwan Tomlin": ["CLE","Out","OUT","2027-01-06","Back",0,"2026-12-14"],
     "Noah Penda": ["ORL","Out","OUT","2027-01-12","Hamstring",0,"2026-12-30"],
     "Nolan Traore": ["BKN","Out","OUT","2027-01-27","Hamstring",0,"2026-11-23"],
+    "OG Anunoby": ["NY","Out","OUT","2027-01-02","Toe",0,"2026-12-31"],
     "P.J. Washington": ["DAL","Out","OUT","2027-01-04","Finger",0,"2026-12-28"],
     "Paolo Banchero": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-22","Foot",0,"2026-12-31"],
