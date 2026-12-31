@@ -1,0 +1,19 @@
+{
+  "league": "ncaab",
+  "date": "2026-12-31",
+  "games": [
+    "Sarah Lawrence Gryphons 52 @ Columbia Lions 112 (Final)",
+    "Life Pacific Warriors @ San Diego State Aztecs (12/31 - 5:00 PM EST)",
+    "Marquette Golden Eagles @ Creighton Bluejays (12/31 - 5:00 PM EST)",
+    "UC San Diego Tritons @ Cal State Fullerton Titans (12/31 - 5:00 PM EST)",
+    "Charlotte 49ers @ Florida Atlantic Owls (12/31 - 6:00 PM EST)",
+    "UConn Huskies @ Butler Bulldogs (12/31 - 7:00 PM EST)",
+    "North Texas Mean Green @ Wichita State Shockers (12/31 - 8:00 PM EST)",
+    "Cornell Big Red @ Gonzaga Bulldogs (12/31 - 8:00 PM EST)",
+    "UC Santa Barbara Gauchos @ California Baptist Lancers (12/31 - 9:00 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 61.8,
+    "ft": 72.7
+  }
+}
