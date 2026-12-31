@@ -9297,7 +9297,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-31": {
-      games: ["San Antonio Spurs 115 @ Charlotte Hornets 93 (Final)","Milwaukee Bucks @ Atlanta Hawks (1:28 - 2nd)","LA Clippers @ Cleveland Cavaliers (2:21 - 2nd)","Orlando Magic @ Indiana Pacers (1:24 - 2nd)","Denver Nuggets @ Minnesota Timberwolves (12/31 - 4:00 PM EST)","Brooklyn Nets @ Sacramento Kings (12/31 - 6:00 PM EST)","Los Angeles Lakers @ New Orleans Pelicans (12/31 - 8:00 PM EST)","Miami Heat @ Oklahoma City Thunder (12/31 - 8:00 PM EST)","New York Knicks @ Phoenix Suns (12/31 - 9:00 PM EST)"],
+      games: ["San Antonio Spurs 115 @ Charlotte Hornets 93 (Final)","Milwaukee Bucks @ Atlanta Hawks (Halftime)","LA Clippers @ Cleveland Cavaliers (Halftime)","Orlando Magic @ Indiana Pacers (Halftime)","Denver Nuggets @ Minnesota Timberwolves (6:47 - 1st)","Brooklyn Nets @ Sacramento Kings (12/31 - 6:00 PM EST)","Los Angeles Lakers @ New Orleans Pelicans (12/31 - 8:00 PM EST)","Miami Heat @ Oklahoma City Thunder (12/31 - 8:00 PM EST)","New York Knicks @ Phoenix Suns (12/31 - 9:00 PM EST)"],
       leagueAvg: { fg: 45.9, ft: 83.7 },
       players: [
         { rank: 1, name: "Stephon Castle", team: "SA", min: 35, pts: 28, reb: 2, ast: 14, stl: 3, blk: 0, to: 1, tpm: 4, fgPct: 43.8, ftPct: 83.3, composite: 9.56, zScores: { pts: 2.204, reb: -0.518, ast: 3.792, stl: 2.61, blk: -0.46, tpm: 2.364, fgImpact: -0.258, ftImpact: -0.142, to: -0.043 } },
