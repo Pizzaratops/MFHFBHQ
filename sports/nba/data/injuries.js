@@ -1,10 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2026-12-31T22:01:04.344Z",
+  "updated": "2026-12-31T22:04:31.083Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
+    "Alex Sarr": ["WSH","Day-To-Day","GTD","2027-01-01","Thumb",0,"2026-12-31"],
     "Anthony Davis": ["GS","Day-To-Day","GTD","2027-01-02","Not Injury Related",0,"2026-12-31"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
@@ -78,7 +79,7 @@ const NBA_INJURIES = {
     "Kristaps Porzingis": ["WSH","Out","OUT","2027-01-15","Illness",0,"2026-12-29"],
     "Kyle Kuzma": ["MIL","Out","OUT","2027-01-01","Abdomen",0,"2026-12-30"],
     "Kyrie Irving": ["DAL","Out","OUT","2027-01-02","Knee",0,"2026-12-31"],
-    "Kyshawn George": ["WSH","Out","OUT","2027-01-03","Groin",0,"2026-12-30"],
+    "Kyshawn George": ["WSH","Out","OUT","2027-01-03","Groin",0,"2026-12-31"],
     "Landry Shamet": ["NY","Out","OUT","2027-01-02","Calf",0,"2026-12-31"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2027-01-02","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","OUT","2027-01-08","Foot",0,"2026-12-31"],
