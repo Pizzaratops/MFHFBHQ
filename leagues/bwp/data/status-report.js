@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-31T20:03:29.427Z",
+  "generatedAt": "2026-12-31T20:50:09.152Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1068,7 +1068,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.8,
           "last3AvgPoints": 7.4,
-          "projPoints": 10.9
+          "projPoints": 10.8
         },
         {
           "name": "Cam Skattebo",
@@ -1079,7 +1079,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.3,
           "last3AvgPoints": 9.9,
-          "projPoints": 12.5
+          "projPoints": 12.4
         },
         {
           "name": "Tory Horton",
@@ -2349,7 +2349,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.2,
           "last3AvgPoints": 1.2,
-          "projPoints": 6.4
+          "projPoints": null
         },
         {
           "name": "Colston Loveland",
@@ -2437,7 +2437,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14,
           "last3AvgPoints": 21.1,
-          "projPoints": 14.6
+          "projPoints": 14.5
         },
         {
           "name": "Mike Gesicki",
@@ -2921,7 +2921,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": false,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 18.9,
           "last3AvgPoints": 8.2,
@@ -3635,7 +3635,7 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "CLE",
           "isStarter": true,
-          "status": null,
+          "status": "Q",
           "flag": false,
           "lastGamePoints": 18.9,
           "last3AvgPoints": 8.2,
@@ -4025,7 +4025,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.3,
           "last3AvgPoints": 9.9,
-          "projPoints": 12.5
+          "projPoints": 12.4
         },
         {
           "name": "Elic Ayomanor",
@@ -4124,7 +4124,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 22.6,
           "last3AvgPoints": 15.4,
-          "projPoints": 14.7
+          "projPoints": 14.6
         },
         {
           "name": "Chris Olave",
@@ -4416,7 +4416,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.8,
           "last3AvgPoints": 7.4,
-          "projPoints": 10.9
+          "projPoints": 10.8
         },
         {
           "name": "Tory Horton",
@@ -4526,7 +4526,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 22.6,
           "last3AvgPoints": 15.4,
-          "projPoints": 14.7
+          "projPoints": 14.6
         },
         {
           "name": "Rachaad White",
