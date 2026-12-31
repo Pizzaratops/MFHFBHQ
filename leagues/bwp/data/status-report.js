@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-31T16:03:37.845Z",
+  "generatedAt": "2026-12-31T17:20:33.619Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -735,7 +735,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.4
+          "projPoints": 17.7
         },
         {
           "name": "Brock Bowers",
@@ -1013,7 +1013,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.4
+          "projPoints": 17.7
         },
         {
           "name": "Bucky Irving",
@@ -1156,7 +1156,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.4,
           "last3AvgPoints": 7.5,
-          "projPoints": 11.4
+          "projPoints": 11.5
         },
         {
           "name": "Josh Jacobs",
@@ -1814,7 +1814,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 8.3,
-          "projPoints": 10.8
+          "projPoints": 10.9
         },
         {
           "name": "Courtland Sutton",
@@ -2062,7 +2062,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 21.3,
           "last3AvgPoints": 18,
-          "projPoints": 10.9
+          "projPoints": 11
         },
         {
           "name": "Ted Hurst III",
@@ -2503,7 +2503,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 16.1,
-          "projPoints": 13.8
+          "projPoints": 13.7
         },
         {
           "name": "Zach Charbonnet",
@@ -3964,7 +3964,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.2,
           "last3AvgPoints": 13.6,
-          "projPoints": 9.9
+          "projPoints": 9.8
         },
         {
           "name": "San Francisco 49ers",
@@ -4372,7 +4372,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.4
+          "projPoints": 17.7
         },
         {
           "name": "Blake Corum",
