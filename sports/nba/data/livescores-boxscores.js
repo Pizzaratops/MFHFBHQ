@@ -4176,9 +4176,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910220",
-      line: "New Orleans Pelicans @ Detroit Pistons (Halftime)",
+      line: "New Orleans Pelicans @ Detroit Pistons (44.2 - 3rd)",
       completed: false,
-      statusText: "Halftime",
+      statusText: "44.2 - 3rd",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
@@ -4194,9 +4194,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910221",
-      line: "Washington Wizards @ Toronto Raptors (10:44 - 2nd)",
+      line: "Washington Wizards @ Toronto Raptors (Halftime)",
       completed: false,
-      statusText: "10:44 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "WSH", name: "Washington Wizards", score: null,
         players: [
@@ -4212,9 +4212,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910222",
-      line: "Boston Celtics @ Chicago Bulls (9:37 - 1st)",
+      line: "Boston Celtics @ Chicago Bulls (3:13 - 2nd)",
       completed: false,
-      statusText: "9:37 - 1st",
+      statusText: "3:13 - 2nd",
       away: {
         abbr: "BOS", name: "Boston Celtics", score: null,
         players: [
