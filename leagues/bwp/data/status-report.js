@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2026-12-31T02:21:22.858Z",
+  "generatedAt": "2026-12-31T04:03:38.490Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -845,7 +845,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 13.5,
-          "projPoints": 14.2
+          "projPoints": 14.1
         },
         {
           "name": "David Njoku",
@@ -1123,7 +1123,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 13.5,
-          "projPoints": 14.2
+          "projPoints": 14.1
         },
         {
           "name": "Omar Cooper Jr.",
@@ -1996,7 +1996,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.5,
           "last3AvgPoints": 16.8,
-          "projPoints": 15.3
+          "projPoints": 15.4
         },
         {
           "name": "Colston Loveland",
@@ -2222,7 +2222,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 3.7,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Jeremiyah Love",
@@ -2710,7 +2710,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.2,
           "last3AvgPoints": 13.5,
-          "projPoints": 14.2
+          "projPoints": 14.1
         },
         {
           "name": "Denzel Boston",
@@ -3744,7 +3744,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7,
           "last3AvgPoints": 9.2,
-          "projPoints": 6.4
+          "projPoints": 6.3
         },
         {
           "name": "Jaylin Noel",
@@ -3832,7 +3832,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.9,
           "last3AvgPoints": 6.9,
-          "projPoints": 6.3
+          "projPoints": 6.4
         },
         {
           "name": "Deebo Samuel Sr.",
