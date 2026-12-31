@@ -4176,9 +4176,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910220",
-      line: "New Orleans Pelicans @ Detroit Pistons (12/30 - 7:00 PM EST)",
+      line: "New Orleans Pelicans @ Detroit Pistons (5:07 - 1st)",
       completed: false,
-      statusText: "12/30 - 7:00 PM EST",
+      statusText: "5:07 - 1st",
       away: {
         abbr: "NO", name: "New Orleans Pelicans", score: null,
         players: [
