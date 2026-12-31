@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2026-12-31T02:01:37.786Z",
+  "generatedAt": "2026-12-31T03:01:58.208Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 36 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -66,14 +66,14 @@ const FANTASY_POWER_SCORE = {
       "name": "Fighting Illini",
       "owner": "Kong Power",
       "values": {
-        "pts": 432.7,
-        "reb": 157.2,
-        "ast": 104.1,
-        "stl": 27.52,
-        "blk": 17.87,
-        "tpm": 40.5,
-        "to": 53.7,
-        "fgPct": 47.6,
+        "pts": 431.9,
+        "reb": 157,
+        "ast": 103.9,
+        "stl": 27.51,
+        "blk": 17.89,
+        "tpm": 40.4,
+        "to": 53.6,
+        "fgPct": 47.5,
         "ftPct": 79
       },
       "rank": {
@@ -97,15 +97,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Seagulls",
       "owner": "Möwe",
       "values": {
-        "pts": 326.7,
-        "reb": 120,
-        "ast": 75.6,
-        "stl": 23.63,
-        "blk": 13.8,
-        "tpm": 39.7,
-        "to": 41,
+        "pts": 327.5,
+        "reb": 120.2,
+        "ast": 76,
+        "stl": 23.77,
+        "blk": 13.78,
+        "tpm": 39.8,
+        "to": 41.1,
         "fgPct": 46.5,
-        "ftPct": 79.2
+        "ftPct": 79.3
       },
       "rank": {
         "pts": 6,
@@ -128,13 +128,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Neukoelln Hustlers",
       "owner": "Timo Xtremo",
       "values": {
-        "pts": 343.4,
-        "reb": 114.8,
-        "ast": 78.7,
-        "stl": 25.43,
-        "blk": 11.79,
+        "pts": 343.9,
+        "reb": 115.2,
+        "ast": 78.9,
+        "stl": 25.45,
+        "blk": 11.8,
         "tpm": 45.7,
-        "to": 38.5,
+        "to": 38.6,
         "fgPct": 45,
         "ftPct": 78.5
       },
@@ -161,13 +161,13 @@ const FANTASY_POWER_SCORE = {
       "values": {
         "pts": 381.6,
         "reb": 125.5,
-        "ast": 85.7,
-        "stl": 24.75,
-        "blk": 12.27,
-        "tpm": 48.4,
-        "to": 45.5,
+        "ast": 85.6,
+        "stl": 24.73,
+        "blk": 12.33,
+        "tpm": 48.5,
+        "to": 45.6,
         "fgPct": 45.5,
-        "ftPct": 81.1
+        "ftPct": 81.2
       },
       "rank": {
         "pts": 2,
@@ -190,15 +190,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Anadolu Ballers",
       "owner": "Murat Oguz",
       "values": {
-        "pts": 311.1,
-        "reb": 113.1,
-        "ast": 73.4,
-        "stl": 21.35,
-        "blk": 12.27,
-        "tpm": 36.9,
-        "to": 37.4,
+        "pts": 312.1,
+        "reb": 113.2,
+        "ast": 73.3,
+        "stl": 21.34,
+        "blk": 12.26,
+        "tpm": 37,
+        "to": 37.3,
         "fgPct": 45.9,
-        "ftPct": 81
+        "ftPct": 81.1
       },
       "rank": {
         "pts": 8,
@@ -255,10 +255,10 @@ const FANTASY_POWER_SCORE = {
       "owner": "KraftPaket Knödel",
       "values": {
         "pts": 348.3,
-        "reb": 150.6,
-        "ast": 83.6,
-        "stl": 23.57,
-        "blk": 18.83,
+        "reb": 150.5,
+        "ast": 83.5,
+        "stl": 23.59,
+        "blk": 18.81,
         "tpm": 34.9,
         "to": 44.8,
         "fgPct": 47.5,
@@ -287,13 +287,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Kawhi So Serious",
       "owner": "Harald Peterson",
       "values": {
-        "pts": 310.9,
-        "reb": 145.2,
-        "ast": 76.7,
-        "stl": 22.36,
-        "blk": 16.12,
+        "pts": 310.5,
+        "reb": 144.8,
+        "ast": 76.6,
+        "stl": 22.33,
+        "blk": 16.05,
         "tpm": 33,
-        "to": 41.3,
+        "to": 41.2,
         "fgPct": 47.5,
         "ftPct": 76
       },
@@ -318,15 +318,15 @@ const FANTASY_POWER_SCORE = {
       "name": "Cooking Show",
       "owner": "Felix",
       "values": {
-        "pts": 312.8,
-        "reb": 113,
-        "ast": 66.6,
-        "stl": 23.36,
-        "blk": 12.23,
-        "tpm": 33.1,
-        "to": 36.8,
+        "pts": 313.4,
+        "reb": 113.2,
+        "ast": 66.7,
+        "stl": 23.37,
+        "blk": 12.24,
+        "tpm": 33.2,
+        "to": 37,
         "fgPct": 47.4,
-        "ftPct": 77.7
+        "ftPct": 77.6
       },
       "rank": {
         "pts": 7,
@@ -334,7 +334,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 10,
         "stl": 7,
         "blk": 10,
-        "tpm": 11,
+        "tpm": 10,
         "fgPct": 4,
         "ftPct": 9,
         "to": 3
@@ -349,13 +349,13 @@ const FANTASY_POWER_SCORE = {
       "name": "S-Town Grizzlies",
       "owner": "Jan Schattschneider",
       "values": {
-        "pts": 305.9,
-        "reb": 117.5,
-        "ast": 67.5,
-        "stl": 21.77,
+        "pts": 305.5,
+        "reb": 117.4,
+        "ast": 67.3,
+        "stl": 21.74,
         "blk": 14.92,
-        "tpm": 33.7,
-        "to": 37.9,
+        "tpm": 33.6,
+        "to": 37.8,
         "fgPct": 46.9,
         "ftPct": 78
       },
@@ -380,11 +380,11 @@ const FANTASY_POWER_SCORE = {
       "name": "Double Dribble Trouble",
       "owner": "Nils",
       "values": {
-        "pts": 337.1,
+        "pts": 336.9,
         "reb": 121,
         "ast": 86.5,
-        "stl": 24.17,
-        "blk": 14.11,
+        "stl": 24.21,
+        "blk": 14.16,
         "tpm": 38.5,
         "to": 44,
         "fgPct": 46.2,
@@ -411,13 +411,13 @@ const FANTASY_POWER_SCORE = {
       "name": "Vancouver Curry-Wurst",
       "owner": "German Bratwurst",
       "values": {
-        "pts": 275.6,
-        "reb": 89.8,
+        "pts": 275.2,
+        "reb": 89.6,
         "ast": 60.4,
-        "stl": 19.54,
-        "blk": 10.26,
+        "stl": 19.48,
+        "blk": 10.24,
         "tpm": 33.2,
-        "to": 34.7,
+        "to": 34.6,
         "fgPct": 46.4,
         "ftPct": 78.9
       },
@@ -427,7 +427,7 @@ const FANTASY_POWER_SCORE = {
         "ast": 11,
         "stl": 12,
         "blk": 12,
-        "tpm": 10,
+        "tpm": 11,
         "fgPct": 8,
         "ftPct": 5,
         "to": 1
