@@ -12,7 +12,7 @@ const LINEUP_CHECK = {
  "season": 2026,
  "week": 17,
  "round": "Finale",
- "checked": "2027-01-01T18:03:10.903Z",
+ "checked": "2027-01-01T20:03:26.781Z",
  "main": "2027-01-03T18:00:00.000Z",
  "last": "2027-01-05T01:15:00.000Z",
  "teams": [
@@ -22,6 +22,20 @@ const LINEUP_CHECK = {
   "running-bisons"
  ],
  "issues": [
+  {
+   "team": "running-bisons",
+   "key": "running-bisons|DJ Moore",
+   "player": "DJ Moore",
+   "pos": "WR",
+   "slot": "WR",
+   "nfl": "BUF",
+   "type": "out",
+   "status": "O",
+   "kickoff": "2027-01-03T18:00:00.000Z",
+   "text": "DJ Moore (WR) ist Out",
+   "frist": "2027-01-03T18:00:00.000Z",
+   "since": "2027-01-01T20:03:26.781Z"
+  },
   {
    "team": "running-bisons",
    "key": "running-bisons|Christian McCaffrey",
