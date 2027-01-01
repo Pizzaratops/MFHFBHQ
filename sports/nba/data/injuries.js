@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T18:27:42.648Z",
+  "updated": "2027-01-01T18:48:55.523Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -57,7 +57,7 @@ const NBA_INJURIES = {
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
     "Jaxson Hayes": ["UTAH","Out","OUT","2027-01-02","Knee",0,"2027-01-01"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-07","Knee",0,"2026-12-30"],
-    "Jaylen Clark": ["MIN","Out","GTD","2027-01-05","Hamstring",0,"2026-12-30"],
+    "Jaylen Clark": ["MIN","Out","OUT","2027-01-05","Hamstring",0,"2026-12-30"],
     "Jaylon Tyson": ["CLE","Out","GTD","2027-01-07","Ankle",0,"2026-12-30"],
     "Jayson Tatum": ["BOS","Day-To-Day","GTD","2027-01-01","Rest",0,"2027-01-01"],
     "Jett Howard": ["DAL","Out","OUT","2027-01-04","Knee",0,"2026-12-23"],
@@ -87,7 +87,7 @@ const NBA_INJURIES = {
     "Kyshawn George": ["WSH","Out","OUT","2027-01-03","Groin",0,"2026-12-31"],
     "Landry Shamet": ["NY","Day-To-Day","GTD","2027-01-02","Calf",0,"2027-01-01"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2027-01-02","Toe",0,"2026-12-15"],
-    "Leaky Black": ["SAC","Out","GTD","2027-01-08","Foot",0,"2026-12-31"],
+    "Leaky Black": ["SAC","Out","OUT","2027-01-08","Foot",0,"2026-12-31"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2027-01-03","Lower Leg",0,"2026-12-22"],
     "Marcus Smart": ["HOU","Day-To-Day","GTD","2027-01-01","Illness",0,"2027-01-01"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
