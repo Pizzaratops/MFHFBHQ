@@ -1,12 +1,11 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T19:44:23.181Z",
+  "updated": "2027-01-01T21:15:51.615Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
-    "Alex Sarr": ["WSH","Day-To-Day","GTD","2027-01-01","Thumb",0,"2026-12-31"],
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
@@ -131,7 +130,7 @@ const NBA_INJURIES = {
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "VJ Edgecombe": ["PHI","Day-To-Day","GTD","2027-01-01","Back",0,"2026-12-31"],
     "Walker Kessler": ["LAL","Out","OUT","2027-01-02","Illness",0,"2026-12-31"],
-    "Will Riley": ["WSH","Day-To-Day","GTD","2027-01-01","Head",0,"2026-12-31"],
+    "Will Riley": ["WSH","Day-To-Day","OUT","2027-01-03","Head",0,"2026-12-31"],
     "Zion Williamson": ["NO","Day-To-Day","GTD","2027-01-02","Back",0,"2027-01-01"]
   }
 };
