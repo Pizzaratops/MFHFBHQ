@@ -11,7 +11,7 @@
 //  den Radar-Plot-Wert per (N+1)-Rang-Trick.
 // ============================================================
 const FANTASY_POWER_SCORE = {
-  "generatedAt": "2027-01-01T07:01:32.755Z",
+  "generatedAt": "2027-01-01T08:01:37.592Z",
   "sourceSeason": "Live Projections 2026/27 (Projection + bisherige Saison, bis zu 37 Spiele) je aktuellem Kader, pro Spiel; fehlende Spieler mit Vorjahreswerten 2025/26",
   "categories": [
     {
@@ -98,20 +98,20 @@ const FANTASY_POWER_SCORE = {
       "owner": "Möwe",
       "values": {
         "pts": 328.6,
-        "reb": 119.5,
-        "ast": 76.3,
-        "stl": 23.55,
-        "blk": 13.77,
-        "tpm": 39.6,
-        "to": 41.1,
-        "fgPct": 46.6,
-        "ftPct": 79.3
+        "reb": 119.8,
+        "ast": 76.8,
+        "stl": 23.84,
+        "blk": 13.94,
+        "tpm": 39.4,
+        "to": 41.7,
+        "fgPct": 46.5,
+        "ftPct": 79.2
       },
       "rank": {
         "pts": 6,
         "reb": 6,
-        "ast": 7,
-        "stl": 6,
+        "ast": 6,
+        "stl": 5,
         "blk": 7,
         "tpm": 4,
         "fgPct": 6,
@@ -300,7 +300,7 @@ const FANTASY_POWER_SCORE = {
       "rank": {
         "pts": 9,
         "reb": 3,
-        "ast": 6,
+        "ast": 7,
         "stl": 8,
         "blk": 3,
         "tpm": 10,
@@ -332,7 +332,7 @@ const FANTASY_POWER_SCORE = {
         "pts": 7,
         "reb": 10,
         "ast": 9,
-        "stl": 5,
+        "stl": 6,
         "blk": 9,
         "tpm": 11,
         "fgPct": 4,
