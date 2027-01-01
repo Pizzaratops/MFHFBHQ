@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T06:01:05.183Z",
+  "updated": "2027-01-01T15:45:34.921Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -22,7 +22,7 @@ const NBA_INJURIES = {
     "Cason Wallace": ["OKC","Out","OUT","2027-03-02","Shoulder",0,"2026-10-31"],
     "Chet Holmgren": ["OKC","Out","OUT","2027-01-07","Knee",0,"2026-12-30"],
     "Chris Manon": ["LAL","Day-To-Day","GTD","2027-01-03","Knee",0,"2026-12-31"],
-    "Chris Youngblood": ["POR","Day-To-Day","GTD","2026-12-31","Ankle",0,"2026-12-30"],
+    "Chris Youngblood": ["POR","Day-To-Day","GTD","2027-01-06","Ankle",0,"2026-12-30"],
     "Chucky Hepburn": ["UTAH","Day-To-Day","GTD","2027-01-02","Undisclosed",0,"2026-12-31"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
     "Cooper Flagg": ["DAL","Day-To-Day","GTD","2027-01-01","Arm",0,"2026-12-31"],
@@ -86,7 +86,7 @@ const NBA_INJURIES = {
     "Landry Shamet": ["NY","Day-To-Day","GTD","2027-01-02","Calf",0,"2027-01-01"],
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2027-01-02","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","GTD","2027-01-08","Foot",0,"2026-12-31"],
-    "Maliq Brown": ["SA","Day-To-Day","GTD","2026-12-31","Lower Leg",0,"2026-12-22"],
+    "Maliq Brown": ["SA","Day-To-Day","GTD","2027-01-03","Lower Leg",0,"2026-12-22"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Michael Porter Jr.": ["NO","Day-To-Day","GTD","2027-01-02","Illness",0,"2027-01-01"],
     "Miles McBride": ["NY","Out","OUT","2027-01-09","Groin",0,"2026-12-31"],
@@ -123,7 +123,7 @@ const NBA_INJURIES = {
     "Ty Jerome": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-10"],
     "Tyler Nickel": ["NY","Day-To-Day","GTD","2027-01-01","Hamstring",0,"2026-12-28"],
     "Tyrese Haliburton": ["IND","Out","OUT","2027-01-09","Hamstring",0,"2026-12-19"],
-    "Ugonna Onyenso": ["DET","Day-To-Day","GTD","2026-12-31","Knee",0,"2026-12-30"],
+    "Ugonna Onyenso": ["DET","Day-To-Day","GTD","2027-01-02","Knee",0,"2026-12-30"],
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "VJ Edgecombe": ["PHI","Day-To-Day","GTD","2027-01-01","Back",0,"2026-12-31"],
     "Walker Kessler": ["LAL","Out","OUT","2027-01-02","Illness",0,"2026-12-31"],
