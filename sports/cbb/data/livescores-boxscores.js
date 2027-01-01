@@ -3428,9 +3428,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401929294",
-      line: "Westminster (UT) Griffins @ Utah State Aggies (1/1 - 4:00 PM EST)",
+      line: "Westminster (UT) Griffins @ Utah State Aggies (19:12 - 1st)",
       completed: false,
-      statusText: "1/1 - 4:00 PM EST",
+      statusText: "19:12 - 1st",
       away: {
         abbr: "WUUT", name: "Westminster (UT) Griffins", score: null,
         players: [
