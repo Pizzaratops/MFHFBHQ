@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T21:40:12.961Z",
+  "updated": "2027-01-01T22:01:18.592Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -54,10 +54,11 @@ const NBA_INJURIES = {
     "Jalen Smith": ["CHI","Out","OUT","2027-01-04","Calf",0,"2026-12-27"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
+    "Jarrett Allen": ["CLE","Day-To-Day","GTD","2027-01-02","Knee",0,"2027-01-01"],
     "Jaxson Hayes": ["UTAH","Out","OUT","2027-01-02","Knee",0,"2027-01-01"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-07","Knee",0,"2026-12-30"],
     "Jaylen Clark": ["MIN","Out","OUT","2027-01-05","Hamstring",0,"2026-12-30"],
-    "Jaylon Tyson": ["CLE","Out","GTD","2027-01-07","Ankle",0,"2026-12-30"],
+    "Jaylon Tyson": ["CLE","Out","GTD","2027-01-02","Ankle",0,"2027-01-01"],
     "Jayson Tatum": ["BOS","Out","OUT","2027-01-02","Rest",0,"2027-01-01"],
     "Jett Howard": ["DAL","Out","OUT","2027-01-04","Knee",0,"2026-12-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
