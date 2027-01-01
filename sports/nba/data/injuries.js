@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T00:01:20.988Z",
+  "updated": "2027-01-01T00:13:33.740Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ajay Mitchell": ["OKC","Out","OFS","2027-10-01","Knee",1,"2026-12-19"],
@@ -52,7 +52,7 @@ const NBA_INJURIES = {
     "Jalen Smith": ["CHI","Out","OUT","2027-01-04","Calf",0,"2026-12-27"],
     "Jalen Williams": ["OKC","Out","OUT","2027-03-02","Leg",0,"2026-11-23"],
     "Jamir Watkins": ["WSH","Out","OUT","2027-04-02","Knee",0,"2026-07-30"],
-    "Jaxson Hayes": ["UTAH","Day-To-Day","GTD","2027-01-01","Knee",0,"2026-12-31"],
+    "Jaxson Hayes": ["UTAH","Out","OUT","2027-01-02","Knee",0,"2027-01-01"],
     "Jayden Quaintance": ["SA","Out","OUT","2027-01-07","Knee",0,"2026-12-30"],
     "Jaylen Clark": ["MIN","Out","OUT","2027-01-05","Hamstring",0,"2026-12-30"],
     "Jaylon Tyson": ["CLE","Out","OUT","2027-01-07","Ankle",0,"2026-12-30"],
@@ -67,7 +67,7 @@ const NBA_INJURIES = {
     "Josh Green": ["UTAH","Out","OUT","2027-01-04","Ankle",0,"2026-12-26"],
     "Julian Phillips": ["HOU","Day-To-Day","GTD","2027-01-02","Hamstring",0,"2026-12-30"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
-    "Jusuf Nurkic": ["UTAH","Out","GTD","2027-01-01","Foot",0,"2026-12-30"],
+    "Jusuf Nurkic": ["UTAH","Out","OUT","2027-01-02","Foot",0,"2026-12-30"],
     "Karim Lopez": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-30"],

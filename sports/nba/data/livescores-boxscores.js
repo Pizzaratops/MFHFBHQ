@@ -4082,9 +4082,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910231",
-      line: "Brooklyn Nets @ Sacramento Kings (2:22 - 2nd)",
+      line: "Brooklyn Nets @ Sacramento Kings (Halftime)",
       completed: false,
-      statusText: "2:22 - 2nd",
+      statusText: "Halftime",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
