@@ -9297,7 +9297,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-31": {
-      games: ["San Antonio Spurs 115 @ Charlotte Hornets 93 (Final)","Milwaukee Bucks 111 @ Atlanta Hawks 128 (Final)","LA Clippers 123 @ Cleveland Cavaliers 135 (Final)","Orlando Magic 135 @ Indiana Pacers 110 (Final)","Denver Nuggets 123 @ Minnesota Timberwolves 114 (Final)","Brooklyn Nets @ Sacramento Kings (10:07 - 4th)","Los Angeles Lakers @ New Orleans Pelicans (12/31 - 8:00 PM EST)","Miami Heat @ Oklahoma City Thunder (12/31 - 8:00 PM EST)","New York Knicks @ Phoenix Suns (12/31 - 9:00 PM EST)"],
+      games: ["San Antonio Spurs 115 @ Charlotte Hornets 93 (Final)","Milwaukee Bucks 111 @ Atlanta Hawks 128 (Final)","LA Clippers 123 @ Cleveland Cavaliers 135 (Final)","Orlando Magic 135 @ Indiana Pacers 110 (Final)","Denver Nuggets 123 @ Minnesota Timberwolves 114 (Final)","Brooklyn Nets @ Sacramento Kings (1:34 - 4th)","Los Angeles Lakers @ New Orleans Pelicans (6:47 - 1st)","Miami Heat @ Oklahoma City Thunder (6:35 - 1st)","New York Knicks @ Phoenix Suns (12/31 - 9:00 PM EST)"],
       leagueAvg: { fg: 49.8, ft: 75.9 },
       players: [
         { rank: 1, name: "Kel'el Ware", team: "MIL", min: 36, pts: 29, reb: 13, ast: 4, stl: 1, blk: 2, to: 3, tpm: 5, fgPct: 66.7, ftPct: 0, composite: 10.95, zScores: { pts: 2.147, reb: 2.89, ast: 0.468, stl: 0.289, blk: 2.001, tpm: 2.824, fgImpact: 1.984, ftImpact: 0.001, to: -1.651 } },

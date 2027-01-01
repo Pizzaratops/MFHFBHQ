@@ -4082,9 +4082,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910231",
-      line: "Brooklyn Nets @ Sacramento Kings (10:07 - 4th)",
+      line: "Brooklyn Nets @ Sacramento Kings (1:34 - 4th)",
       completed: false,
-      statusText: "10:07 - 4th",
+      statusText: "1:34 - 4th",
       away: {
         abbr: "BKN", name: "Brooklyn Nets", score: null,
         players: [
@@ -4100,9 +4100,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910232",
-      line: "Los Angeles Lakers @ New Orleans Pelicans (12/31 - 8:00 PM EST)",
+      line: "Los Angeles Lakers @ New Orleans Pelicans (6:47 - 1st)",
       completed: false,
-      statusText: "12/31 - 8:00 PM EST",
+      statusText: "6:47 - 1st",
       away: {
         abbr: "LAL", name: "Los Angeles Lakers", score: null,
         players: [
@@ -4118,9 +4118,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910233",
-      line: "Miami Heat @ Oklahoma City Thunder (12/31 - 8:00 PM EST)",
+      line: "Miami Heat @ Oklahoma City Thunder (6:35 - 1st)",
       completed: false,
-      statusText: "12/31 - 8:00 PM EST",
+      statusText: "6:35 - 1st",
       away: {
         abbr: "MIA", name: "Miami Heat", score: null,
         players: [
