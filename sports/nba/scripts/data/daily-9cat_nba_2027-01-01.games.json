@@ -1,0 +1,114 @@
+{
+  "league": "nba",
+  "date": "2027-01-01",
+  "games": [
+    {
+      "id": "401910235",
+      "line": "San Antonio Spurs @ Washington Wizards (1/1 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 5:00 PM EST",
+      "away": {
+        "abbr": "SA",
+        "name": "San Antonio Spurs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "WSH",
+        "name": "Washington Wizards",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910236",
+      "line": "Orlando Magic @ Detroit Pistons (1/1 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 7:30 PM EST",
+      "away": {
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DET",
+        "name": "Detroit Pistons",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910237",
+      "line": "LA Clippers @ Toronto Raptors (1/1 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 7:30 PM EST",
+      "away": {
+        "abbr": "LAC",
+        "name": "LA Clippers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "TOR",
+        "name": "Toronto Raptors",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910238",
+      "line": "Philadelphia 76ers @ Milwaukee Bucks (1/1 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 8:00 PM EST",
+      "away": {
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "MIL",
+        "name": "Milwaukee Bucks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910239",
+      "line": "Dallas Mavericks @ Houston Rockets (1/1 - 8:30 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 8:30 PM EST",
+      "away": {
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "HOU",
+        "name": "Houston Rockets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910240",
+      "line": "Boston Celtics @ Utah Jazz (1/1 - 9:30 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 9:30 PM EST",
+      "away": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UTAH",
+        "name": "Utah Jazz",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
