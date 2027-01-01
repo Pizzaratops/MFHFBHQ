@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T01:33:42.250Z",
+  "updated": "2027-01-01T04:01:05.898Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -66,6 +66,7 @@ const NBA_INJURIES = {
     "John Collins": ["DET","Out","OUT","2027-01-05","Ankle",0,"2026-12-29"],
     "Jonathan Isaac": ["ORL","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
+    "Jordan Clarkson": ["NY","Out","OUT","2027-01-02","Foot",0,"2027-01-01"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2027-01-04","Ankle",0,"2027-01-01"],
     "Julian Phillips": ["HOU","Day-To-Day","GTD","2027-01-02","Hamstring",0,"2026-12-30"],
