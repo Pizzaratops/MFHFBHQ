@@ -73,7 +73,7 @@
 
   // ---------------- Landing ----------------
   function leagueCard(l) {
-    const native = l.mode === 'native';
+    const native = l.mode === 'native' || l.embed;
     return `
       <a class="league-card" href="#/${l.key}" style="--card-accent:${l.accent};--card-accent2:${l.accent2}">
         <div class="league-card-head">
