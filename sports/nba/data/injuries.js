@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T17:01:06.717Z",
+  "updated": "2027-01-01T17:40:04.640Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -69,12 +69,13 @@ const NBA_INJURIES = {
     "Jordan Clarkson": ["NY","Day-To-Day","GTD","2027-01-02","Foot",0,"2027-01-01"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
     "Josh Green": ["UTAH","Out","OUT","2027-01-04","Ankle",0,"2027-01-01"],
+    "Julian Champagnie": ["SA","Out","OUT","2027-01-03","Rest",0,"2027-01-01"],
     "Julian Phillips": ["HOU","Day-To-Day","GTD","2027-01-02","Hamstring",0,"2026-12-30"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Jusuf Nurkic": ["UTAH","Out","OUT","2027-01-02","Foot",0,"2027-01-01"],
     "Karim Lopez": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-21"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
-    "Keldon Johnson": ["SA","Out","GTD","2027-01-06","Hamstring",0,"2026-12-30"],
+    "Keldon Johnson": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2027-01-01"],
     "Kentavious Caldwell-Pope": ["PHI","Day-To-Day","GTD","2027-01-01","Toe",0,"2026-12-31"],
     "Koa Peat": ["PHX","Out","OUT","2027-01-07","Ankle",0,"2026-12-30"],
     "Kon Knueppel": ["CHA","Out","OUT","2027-01-07","Hamstring",0,"2026-12-29"],
@@ -110,6 +111,7 @@ const NBA_INJURIES = {
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
     "Stephen Curry": ["GS","Day-To-Day","GTD","2027-01-02","Knee",0,"2026-12-31"],
+    "Stephon Castle": ["SA","Out","OUT","2027-01-03","Rest",0,"2027-01-01"],
     "Tari Eason": ["HOU","Day-To-Day","GTD","2027-01-01","Thigh",0,"2026-12-31"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","OUT","2027-01-05","Wrist",0,"2026-12-28"],
