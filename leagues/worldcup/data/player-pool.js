@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2027-01-01T13:03:09.139Z
+//  Stand: 2027-01-01T14:02:49.528Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -525,7 +525,7 @@ const WC_PLAYER_POOL = [
 ["0621i","Jake LaRavia","LAL","PF","PF,F,Flx","T"],
 ["06hso","Jake Stephens","(N/A)","C","C,Flx","FA"],
 ["042n6","Jakob Poeltl","TOR","C","C,Flx","T"],
-["06mkb","JaKobe Walter","TOR","SG","PG,SG,G,Flx","FA"],
+["06mkb","JaKobe Walter","TOR","SG","PG,SG,G,Flx","T"],
 ["076uk","JaKobi Gillespie","SAS","PG","PG,G,Flx","FA"],
 ["06238","Jalen Adaway","(N/A)","SG","SG,G,Flx","FA"],
 ["06mma","Jalen Bridges","(N/A)","SF","SF,F,Flx","FA"],
@@ -586,7 +586,7 @@ const WC_PLAYER_POOL = [
 ["06fzs","Javonte Cooke","(N/A)","SG","SG,G,Flx","FA"],
 ["0558v","Javonte Green","DET","SG","SG,G,SF,F,Flx","FA"],
 ["05wqq","Javonte Smart","(N/A)","PG","PG,G,Flx","FA"],
-["051oo","Jaxson Hayes","UTA","C","C,Flx","T"],
+["051oo","Jaxson Hayes","UTA","C","C,Flx","FA"],
 ["07ard","Jaxson Robinson","(N/A)","SG","SG,G,Flx","FA"],
 ["05uup","Jay Huff","IND","C","C,Flx","FA"],
 ["05qsy","Jay Scrubb","(N/A)","SG","SG,G,Flx","FA"],
@@ -1001,7 +1001,7 @@ const WC_PLAYER_POOL = [
 ["0622z","Orlando Robinson","(N/A)","C","C,Flx","FA"],
 ["06cef","Oscar Tshiebwe","HOU","C","C,Flx","FA"],
 ["059ca","Oshae Brissett","(N/A)","SF","SF,F,Flx","FA"],
-["06mlm","Oso Ighodaro","PHO","PF","PF,C,F,Flx","T"],
+["06mlm","Oso Ighodaro","PHO","PF","PF,C,F,Flx","WW"],
 ["076u7","Otega Oweh","(N/A)","SG","SG,G,Flx","FA"],
 ["0621a","Ousmane Dieng","MIL","C","PF,C,F,Flx","FA"],
 ["051os","P.J. Washington","DAL","PF","SF,PF,C,F,Flx","T"],
@@ -1223,7 +1223,7 @@ const WC_PLAYER_POOL = [
 ["06mlf","Tyler Smith","(N/A)","PF","PF,F,Flx","FA"],
 ["06moj","Tyrece Radford","(N/A)","PG","PG,G,Flx","FA"],
 ["074lu","Tyreke Key","TOR","PG","PG,SG,G,Flx","FA"],
-["05qtv","Tyrese Haliburton","IND","PG","PG,SG,G,Flx","FA"],
+["05qtv","Tyrese Haliburton","IND","PG","PG,SG,G,Flx","T"],
 ["0622e","Tyrese Martin","(N/A)","SG","SG,G,Flx","FA"],
 ["05qsq","Tyrese Maxey","PHI","PG","PG,SG,G,Flx","T"],
 ["06v8f","Tyrese Proctor","CLE","PG","PG,G,Flx","FA"],
