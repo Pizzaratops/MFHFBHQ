@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2027-01-01T10:03:25.405Z",
+  "generatedAt": "2027-01-01T12:03:24.572Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -402,7 +402,7 @@ const STATUS_REPORT_DATA = {
           "name": "Brian Robinson Jr.",
           "pos": "RB",
           "nfl": "ATL",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 5.2,
@@ -656,9 +656,9 @@ const STATUS_REPORT_DATA = {
           "name": "Christian McCaffrey",
           "pos": "RB",
           "nfl": "SF",
-          "isStarter": true,
+          "isStarter": false,
           "status": "D",
-          "flag": true,
+          "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
           "projPoints": null
@@ -667,7 +667,7 @@ const STATUS_REPORT_DATA = {
           "name": "Justin Jefferson",
           "pos": "WR",
           "nfl": "MIN",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": null,
@@ -697,7 +697,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": null
         }
       ],
-      "flaggedCount": 1,
+      "flaggedCount": 0,
       "po": {
         "week": 17,
         "state": "guillotine",
