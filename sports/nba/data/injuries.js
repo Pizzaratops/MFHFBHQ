@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T18:01:01.261Z",
+  "updated": "2027-01-01T18:27:42.648Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -10,7 +10,7 @@ const NBA_INJURIES = {
     "Anthony Edwards": ["MIN","Out","OUT","2027-01-18","Knee",0,"2026-12-24"],
     "Ariel Hukporti": ["PHI","Out","OFS","2027-10-01","Achilles",1,"2026-10-06"],
     "Asa Newell": ["ATL","Out","OUT","2027-03-17","Toe",0,"2026-11-17"],
-    "Baba Miller": ["LAC","Day-To-Day","GTD","2027-01-01","Foot",0,"2026-12-31"],
+    "Baba Miller": ["LAC","Out","OUT","2027-01-03","Foot",0,"2027-01-01"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
     "Bones Hyland": ["MIN","Out","GTD","2027-01-02","Ankle",0,"2026-12-30"],
@@ -26,6 +26,7 @@ const NBA_INJURIES = {
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
     "Cooper Flagg": ["DAL","Day-To-Day","GTD","2027-01-01","Arm",0,"2026-12-31"],
     "Daniel Gafford": ["DAL","Day-To-Day","GTD","2027-01-01","Knee",0,"2026-12-31"],
+    "Darius Garland": ["LAC","Out","OUT","2027-01-03","Ankle",0,"2027-01-01"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Andre Hunter": ["SAC","Day-To-Day","GTD","2027-01-02","Hip",0,"2027-01-01"],
