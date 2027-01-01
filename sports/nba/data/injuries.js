@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T22:12:28.406Z",
+  "updated": "2027-01-01T22:24:48.892Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -12,7 +12,7 @@ const NBA_INJURIES = {
     "Baba Miller": ["LAC","Out","OUT","2027-01-03","Foot",0,"2027-01-01"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bones Hyland": ["MIN","Out","OUT","2027-01-05","Ankle",0,"2026-12-30"],
+    "Bones Hyland": ["MIN","Out","OUT","2027-01-05","Ankle",0,"2027-01-01"],
     "Bradley Beal": ["LAC","Out","OUT","2027-01-05","Knee",0,"2026-10-15"],
     "Brandin Podziemski": ["GS","Out","OUT","2027-01-15","Oblique",0,"2026-12-31"],
     "Cade Cunningham": ["DET","Out","OUT","2027-01-10","Knee",0,"2026-12-26"],
@@ -63,7 +63,7 @@ const NBA_INJURIES = {
     "Jett Howard": ["DAL","Out","OUT","2027-01-04","Knee",0,"2026-12-23"],
     "Jimmy Butler III": ["GS","Out","OUT","2027-01-15","Knee",0,"2026-12-11"],
     "Joan Beringer": ["MIN","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
-    "Jock Landale": ["ATL","Day-To-Day","GTD","2027-01-02","Knee",0,"2026-12-31"],
+    "Jock Landale": ["ATL","Out","OUT","2027-01-04","Knee",0,"2027-01-01"],
     "John Collins": ["DET","Out","OUT","2027-01-05","Ankle",0,"2026-12-29"],
     "Jonathan Isaac": ["ORL","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
@@ -117,7 +117,7 @@ const NBA_INJURIES = {
     "Stephon Castle": ["SA","Out","OUT","2027-01-03","Rest",0,"2027-01-01"],
     "Tari Eason": ["HOU","Day-To-Day","GTD","2027-01-01","Thigh",0,"2026-12-31"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
-    "Terrence Shannon Jr.": ["MIN","Out","OUT","2027-01-05","Wrist",0,"2026-12-28"],
+    "Terrence Shannon Jr.": ["MIN","Out","GTD","2027-01-02","Wrist",0,"2027-01-01"],
     "Thomas Sorber": ["OKC","Out","OUT","2027-01-31","Knee",0,"2026-11-18"],
     "Tim Hardaway Jr.": ["MIA","Day-To-Day","GTD","2027-01-02","Illness",0,"2027-01-01"],
     "Tobe Awaka": ["CHI","Day-To-Day","GTD","2027-01-01","Shoulder",0,"2026-12-31"],
