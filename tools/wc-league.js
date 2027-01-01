@@ -5,7 +5,7 @@
 //                                   wertet) + Rang in der ganzen Conference West
 //  #/worldcup/wcschedule[/<id>]     Spielplan: 14 Perioden, Division-Matchups
 //  #/worldcup/wcdraftonly            Beyaz' Platz in seinen FBI-Draft-Only-Ligen (seit 23.11.2026,
-//                                   Daten: draft-only.js aus scripts/sync-draft-only.js)
+//                                   Daten: draft-only.js aus scripts/import-draft-only.js)
 //
 //  Daten (leagues/worldcup/data, aus Fantrax: leagues/worldcup/scripts/sync-fantrax.js):
 //   TEAMS, ROSTERS_LIVE, TEAM_RECORDS_LIVE (records, standings mit confRank), WC_SCHEDULE
@@ -110,7 +110,7 @@
   function draftOnly(ctx) {
     const { data, ui } = ctx, e = ui.esc;
     const D = data.WC_DRAFT_ONLY;
-    if (!D || !(D.leagues || []).length) return ui.empty('Noch keine Daten', 'Der Draft-Only-Sync ist noch nicht gelaufen.', '📋');
+    if (!D || !(D.leagues || []).length) return ui.empty('Noch keine Daten', 'Die Tabellen wurden noch nicht eingelesen.', '📋');
     const de = (x, d = 1) => (x == null ? '' : Number(x).toFixed(d).replace('.', ','));
     const L = D.leagues, ok = L.filter(l => l.rank);
     const po = ok.filter(l => l.type === 'h2h' && l.playoffTeams);
@@ -120,7 +120,7 @@
     const when = D.updated ? new Date(D.updated).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
     const row = l => {
       const url = `https://www.fantrax.com/fantasy/league/${encodeURIComponent(l.id)}/standings`;
-      const liga = `<a href="${url}" target="_blank" rel="noopener" title="${e(l.name)} auf Fantrax öffnen">${e(l.short || l.name)}</a>${l.stale ? ' <span class="muted small" title="Letzter Abruf fehlgeschlagen, Stand vom vorherigen Sync">⚠</span>' : ''}`;
+      const liga = `<a href="${url}" target="_blank" rel="noopener" title="${e(l.name)} auf Fantrax öffnen">${e(l.short || l.name)}</a>${l.stale ? ' <span class="muted small" title="Beim letzten Update nicht lesbar, Stand von davor">⚠</span>' : ''}`;
       if (!l.rank) {
         const why = l.error ? `Fehler: ${l.error}` : `Kein Team mit Hawkward/Pizzaratops/Steakosaurus/MFHFB gefunden. Teams: ${(l.teamsSeen || []).join(', ')}`;
         return `<tr><td>${liga}</td><td colspan="6" class="muted" title="${e(why)}">${l.error ? 'Abruf fehlgeschlagen' : 'eigenes Team nicht gefunden'}</td></tr>`;
@@ -156,8 +156,8 @@
         <th class="num" title="Nur H2H: Vorsprung auf den ersten Nicht-Playoff-Platz (✅) bzw. Rückstand auf den letzten Playoff-Platz">Playoffs</th>
         <th title="Wer die Liga gerade anführt">Spitzenreiter</th></tr></thead>
       <tbody>${sorted.map(row).join('')}</tbody></table></div>
-      ${Date.now() - new Date(D.updated) > 2 * 864e5 ? `<p class="small" style="margin:.6rem 0">⏸️ Eingefroren auf dem Stand vom ${e(when)}: Fantrax verlangt seit 15.12.2026 für jede Liga einen eigenen API-Key, deshalb ruht der automatische Abruf.</p>` : ''}
-      <p class="muted small explain">Daten: Fantrax. Sortierung ab Werk nach relativem Platz (Platz ÷ Teams); jede Spalte per Klick sortierbar.</p>`;
+      ${Date.now() - new Date(D.updated) > 9 * 864e5 ? `<p class="small" style="margin:.6rem 0">⏸️ Das wöchentliche Update ist ausgefallen, das hier ist der Stand vom ${e(when)}.</p>` : ''}
+      <p class="muted small explain">Daten: Fantrax-Tabellen, einmal pro Woche eingelesen. Sortierung ab Werk nach relativem Platz (Platz ÷ Teams); jede Spalte per Klick sortierbar.</p>`;
   }
 
   const D = ['teams', '?rosters-live', '?fantasy-schedule'];

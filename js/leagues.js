@@ -430,6 +430,18 @@ const HUB_TOOLS = [
     accent2: '#13294b',
   },
   {
+    // Beyaz' Platz in 39 Draft-Only-Ligen auf Fantrax (Kachel seit 01.01.2027), Seite in tools/wc-league.js,
+    // Daten wöchentlich: leagues/worldcup/scripts/import-draft-only.js
+    key: 'draft-only',
+    name: 'Draft Only',
+    short: 'Meine Draft-Only-Ligen auf Fantrax',
+    emoji: '🎯',
+    href: '#/worldcup/wcdraftonly',
+    chips: ['39 Ligen', 'Plätze & Playoffs', 'Jede Woche neu'],
+    accent: '#16a34a',
+    accent2: '#13294b',
+  },
+  {
     // Basketball-Taktikboard für die Vereinskinder (seit 21.11.2026), Ordner ghost-screen/
     key: 'ghost-screen',
     name: 'Ghost Screen',
