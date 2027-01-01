@@ -1,0 +1,60 @@
+{
+  "league": "ncaab",
+  "date": "2027-01-01",
+  "games": [
+    {
+      "id": "401929294",
+      "line": "Westminster (UT) Griffins @ Utah State Aggies (1/1 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 4:00 PM EST",
+      "away": {
+        "abbr": "WUUT",
+        "name": "Westminster (UT) Griffins",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "UtSt",
+        "name": "Utah State Aggies",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401922526",
+      "line": "Drake Bulldogs @ Murray State Racers (1/1 - 4:00 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 4:00 PM EST",
+      "away": {
+        "abbr": "Drake",
+        "name": "Drake Bulldogs",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Mur",
+        "name": "Murray State Racers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401922527",
+      "line": "UIC Flames @ Belmont Bruins (1/1 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "1/1 - 5:00 PM EST",
+      "away": {
+        "abbr": "UIC",
+        "name": "UIC Flames",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "Belm",
+        "name": "Belmont Bruins",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}

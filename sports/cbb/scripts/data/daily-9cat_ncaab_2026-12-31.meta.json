@@ -2,18 +2,18 @@
   "league": "ncaab",
   "date": "2026-12-31",
   "games": [
-    "UConn Huskies @ Butler Bulldogs (7:55 - 2nd)",
-    "North Texas Mean Green @ Wichita State Shockers (0:41 - 1st)",
-    "Cornell Big Red @ Gonzaga Bulldogs (0:47 - 1st)",
+    "UConn Huskies 72 @ Butler Bulldogs 60 (Final)",
     "Sarah Lawrence Gryphons 52 @ Columbia Lions 112 (Final)",
     "Life Pacific Warriors 67 @ San Diego State Aztecs 99 (Final)",
     "Marquette Golden Eagles 81 @ Creighton Bluejays 91 (Final)",
     "UC San Diego Tritons 101 @ Cal State Fullerton Titans 92 (Final/OT)",
     "Charlotte 49ers 77 @ Florida Atlantic Owls 82 (Final)",
-    "UC Santa Barbara Gauchos @ California Baptist Lancers (12/31 - 9:00 PM EST)"
+    "North Texas Mean Green 78 @ Wichita State Shockers 80 (Final)",
+    "Cornell Big Red 66 @ Gonzaga Bulldogs 112 (Final)",
+    "UC Santa Barbara Gauchos 64 @ California Baptist Lancers 57 (Final)"
   ],
   "leagueAvg": {
-    "fg": 49.7,
-    "ft": 73.7
+    "fg": 47.3,
+    "ft": 72.8
   }
 }
