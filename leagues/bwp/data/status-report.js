@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2027-01-01T21:13:43.082Z",
+  "generatedAt": "2027-01-01T22:03:25.886Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -657,7 +657,7 @@ const STATUS_REPORT_DATA = {
           "pos": "RB",
           "nfl": "SF",
           "isStarter": false,
-          "status": "D",
+          "status": "O",
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": null,
@@ -746,7 +746,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19,
           "last3AvgPoints": 15.8,
-          "projPoints": 19.6
+          "projPoints": 18.5
         },
         {
           "name": "Rome Odunze",
@@ -790,7 +790,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6,
           "last3AvgPoints": 6.3,
-          "projPoints": 8.5
+          "projPoints": 8.4
         },
         {
           "name": "Bhayshul Tuten",
@@ -922,7 +922,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8,
           "last3AvgPoints": 7.5,
-          "projPoints": 8.5
+          "projPoints": 8.6
         },
         {
           "name": "Evan Hull",
@@ -1046,7 +1046,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19,
           "last3AvgPoints": 15.8,
-          "projPoints": 19.6
+          "projPoints": 18.5
         },
         {
           "name": "Rome Odunze",
@@ -1134,7 +1134,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 7.8,
-          "projPoints": 8.5
+          "projPoints": 8.6
         },
         {
           "name": "Makai Lemon",
@@ -1200,7 +1200,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8,
           "last3AvgPoints": 7.5,
-          "projPoints": 8.5
+          "projPoints": 8.6
         },
         {
           "name": "Jaxon Smith-Njigba",
@@ -1544,7 +1544,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 8.5,
           "last3AvgPoints": 7.8,
-          "projPoints": 9.2
+          "projPoints": 9.1
         },
         {
           "name": "Anthony Richardson Sr.",
@@ -2018,7 +2018,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 7.8,
-          "projPoints": 8.5
+          "projPoints": 8.6
         },
         {
           "name": "Carnell Tate",
@@ -2095,7 +2095,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 25.6,
           "last3AvgPoints": 17.6,
-          "projPoints": 12.8
+          "projPoints": 12.9
         },
         {
           "name": "Isiah Pacheco",
@@ -4014,7 +4014,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 19,
           "last3AvgPoints": 15.8,
-          "projPoints": 19.6
+          "projPoints": 18.5
         },
         {
           "name": "Cam Skattebo",
@@ -4058,7 +4058,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.2,
           "last3AvgPoints": 16.8,
-          "projPoints": 22.2
+          "projPoints": 20.3
         },
         {
           "name": "Caleb Douglas",
@@ -4438,7 +4438,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.5,
           "last3AvgPoints": 8.9,
-          "projPoints": 5.8
+          "projPoints": 5.9
         },
         {
           "name": "Emeka Egbuka",
@@ -4471,7 +4471,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 16.2,
           "last3AvgPoints": 7.8,
-          "projPoints": 8.5
+          "projPoints": 8.6
         },
         {
           "name": "Malachi Fields",
@@ -4581,7 +4581,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 1.5,
           "last3AvgPoints": 1.6,
-          "projPoints": 3.6
+          "projPoints": 5.2
         }
       ],
       "flaggedCount": 3,

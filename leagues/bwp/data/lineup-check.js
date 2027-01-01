@@ -12,7 +12,7 @@ const LINEUP_CHECK = {
  "season": 2026,
  "week": 17,
  "round": "Finale",
- "checked": "2027-01-01T21:13:27.007Z",
+ "checked": "2027-01-01T22:03:10.704Z",
  "main": "2027-01-03T18:00:00.000Z",
  "last": "2027-01-05T01:15:00.000Z",
  "teams": [
@@ -43,12 +43,12 @@ const LINEUP_CHECK = {
    "pos": "RB",
    "slot": "Flex",
    "nfl": "SF",
-   "type": "wackelt",
-   "status": "D",
+   "type": "out",
+   "status": "O",
    "kickoff": "2027-01-03T21:25:00.000Z",
-   "text": "Christian McCaffrey (RB) ist Doubtful",
+   "text": "Christian McCaffrey (RB) ist Out",
    "frist": "2027-01-03T21:25:00.000Z",
-   "since": "2027-01-01T00:03:39.867Z"
+   "since": "2027-01-01T22:03:10.704Z"
   }
  ],
  "log": {}
