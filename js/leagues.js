@@ -8,6 +8,7 @@
 //    'legacy' = Phase 0: die bisherige Seite wird eingebettet (iframe,
 //               gleiche Origin pizzaratops.github.io). Alte Repos bleiben
 //               unangetastet und live.
+//               embed: true = bleibt dauerhaft eingebettet (NBAFO).
 //    'native' = Liga ist ins Monorepo migriert (ab Phase 1). Dann rendert
 //               die Shell die Liga selbst statt der Einbettung.
 //
@@ -193,6 +194,25 @@ const LEAGUES = [
     announcements: [GRUNDREGEL],
     espn: {}, // Saison: js/espn-sync.js, stellt roll-season.js zum Draft um
     pages: ['ptshome', 'schedule', 'ptsstand', 'ptsrolling', 'ptsmatch', 'ptsplanner', 'ptsteams', 'ptswaiver', 'ptstx', 'ptstrade', 'draftresults', 'ptsplayers', 'insights', 'nbateams', 'erklaerung'],
+  },
+  {
+    // NBA Front Office (seit 01.01.2027 hier sichtbar): Salary-Cap-Liga auf Fantrax, Beyaz = Philly + Utah.
+    // Eigenes Repo mit eigenem Sync (Liga-Sheet), deshalb dauerhaft eingebettet statt migriert.
+    key: 'nbafo',
+    name: 'NBA Front Office',
+    short: 'NBAFO',
+    emoji: '💼',
+    sport: 'nba',
+    platform: 'Fantrax',
+    format: 'Dynasty, Salary Cap',
+    scoring: 'points',
+    platformLeagueId: 'mfr0b97kmqgsztrm',
+    accent: '#3b82f6',
+    accent2: '#ed174c',
+    mode: 'legacy',
+    embed: true, // eingebettet, aber aktuell: Karte zeigt „Im HQ“ statt „Bisherige Seite“
+    legacyUrl: 'https://pizzaratops.github.io/NBA-Front-Office/',
+    repo: 'NBA-Front-Office',
   },
   {
     key: 'bwp',
