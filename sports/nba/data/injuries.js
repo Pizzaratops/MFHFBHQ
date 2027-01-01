@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T21:15:51.615Z",
+  "updated": "2027-01-01T21:27:15.692Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -130,7 +130,7 @@ const NBA_INJURIES = {
     "Vit Krejci": ["POR","Out","OUT","2027-01-12","Ankle",0,"2026-11-11"],
     "VJ Edgecombe": ["PHI","Day-To-Day","GTD","2027-01-01","Back",0,"2026-12-31"],
     "Walker Kessler": ["LAL","Out","OUT","2027-01-02","Illness",0,"2026-12-31"],
-    "Will Riley": ["WSH","Day-To-Day","OUT","2027-01-03","Head",0,"2026-12-31"],
+    "Will Riley": ["WSH","Out","OUT","2027-01-03","Head",0,"2027-01-01"],
     "Zion Williamson": ["NO","Day-To-Day","GTD","2027-01-02","Back",0,"2027-01-01"]
   }
 };
