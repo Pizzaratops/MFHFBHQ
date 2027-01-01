@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T22:01:18.592Z",
+  "updated": "2027-01-01T22:12:28.406Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -12,7 +12,7 @@ const NBA_INJURIES = {
     "Baba Miller": ["LAC","Out","OUT","2027-01-03","Foot",0,"2027-01-01"],
     "Ben Sheppard": ["IND","Out","OUT","2027-01-04","Knee",0,"2026-10-28"],
     "Ben Simmons": ["SAC","Out","OFS","2027-10-01","Achilles",0,"2026-10-21"],
-    "Bones Hyland": ["MIN","Out","GTD","2027-01-02","Ankle",0,"2026-12-30"],
+    "Bones Hyland": ["MIN","Out","OUT","2027-01-05","Ankle",0,"2026-12-30"],
     "Bradley Beal": ["LAC","Out","OUT","2027-01-05","Knee",0,"2026-10-15"],
     "Brandin Podziemski": ["GS","Out","OUT","2027-01-15","Oblique",0,"2026-12-31"],
     "Cade Cunningham": ["DET","Out","OUT","2027-01-10","Knee",0,"2026-12-26"],
