@@ -12,7 +12,7 @@ const LINEUP_CHECK = {
  "season": 2026,
  "week": 17,
  "round": "Finale",
- "checked": "2026-12-31T22:03:15.764Z",
+ "checked": "2027-01-01T00:03:39.867Z",
  "main": "2027-01-03T18:00:00.000Z",
  "last": "2027-01-05T01:15:00.000Z",
  "teams": [
@@ -21,6 +21,21 @@ const LINEUP_CHECK = {
   "beastmode",
   "running-bisons"
  ],
- "issues": [],
+ "issues": [
+  {
+   "team": "running-bisons",
+   "key": "running-bisons|Christian McCaffrey",
+   "player": "Christian McCaffrey",
+   "pos": "RB",
+   "slot": "Flex",
+   "nfl": "SF",
+   "type": "wackelt",
+   "status": "D",
+   "kickoff": "2027-01-03T21:25:00.000Z",
+   "text": "Christian McCaffrey (RB) ist Doubtful",
+   "frist": "2027-01-03T21:25:00.000Z",
+   "since": "2027-01-01T00:03:39.867Z"
+  }
+ ],
  "log": {}
 };
