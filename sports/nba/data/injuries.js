@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T17:40:04.640Z",
+  "updated": "2027-01-01T18:01:01.261Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -88,6 +88,7 @@ const NBA_INJURIES = {
     "Lawson Lovering": ["MEM","Day-To-Day","GTD","2027-01-02","Toe",0,"2026-12-15"],
     "Leaky Black": ["SAC","Out","GTD","2027-01-08","Foot",0,"2026-12-31"],
     "Maliq Brown": ["SA","Day-To-Day","GTD","2027-01-03","Lower Leg",0,"2026-12-22"],
+    "Marcus Smart": ["HOU","Day-To-Day","GTD","2027-01-01","Illness",0,"2027-01-01"],
     "Mark Williams": ["PHX","Out","OUT","2027-02-03","Shoulder",0,"2026-09-11"],
     "Michael Porter Jr.": ["NO","Day-To-Day","GTD","2027-01-02","Illness",0,"2027-01-01"],
     "Miles McBride": ["NY","Out","OUT","2027-01-09","Groin",0,"2026-12-31"],
