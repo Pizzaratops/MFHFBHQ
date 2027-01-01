@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2027-01-01T02:03:46.918Z",
+  "generatedAt": "2027-01-01T02:33:34.411Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1533,7 +1533,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 22.5
+          "projPoints": 22.3
         },
         {
           "name": "Jordan Mason",
@@ -1737,7 +1737,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.4,
           "last3AvgPoints": 6.8,
-          "projPoints": 4.5
+          "projPoints": 4.4
         },
         {
           "name": "Sam Roush",
@@ -1814,7 +1814,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 8.3,
-          "projPoints": 11.2
+          "projPoints": 11.1
         },
         {
           "name": "Courtland Sutton",
@@ -1891,7 +1891,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 22.5
+          "projPoints": 22.3
         },
         {
           "name": "Rashid Shaheed",
@@ -2156,7 +2156,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 2,
           "last3AvgPoints": 6.7,
-          "projPoints": 4.6
+          "projPoints": 4.5
         },
         {
           "name": "Emanuel Wilson",
@@ -2437,7 +2437,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14,
           "last3AvgPoints": 21.1,
-          "projPoints": 14.8
+          "projPoints": 14.9
         },
         {
           "name": "Mike Gesicki",
@@ -2798,7 +2798,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.4,
           "last3AvgPoints": 13.7,
-          "projPoints": 12.1
+          "projPoints": 12
         },
         {
           "name": "Rhamondre Stevenson",
