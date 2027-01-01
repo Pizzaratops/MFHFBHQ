@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T22:52:15.398Z",
+  "updated": "2027-01-01T23:01:04.553Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -46,7 +46,7 @@ const NBA_INJURIES = {
     "Harrison Ingram": ["UTAH","Day-To-Day","GTD","2027-01-02","Undisclosed",0,"2026-12-31"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Herbert Jones": ["NO","Day-To-Day","GTD","2027-01-02","Ankle",0,"2027-01-01"],
-    "Immanuel Quickley": ["TOR","Day-To-Day","GTD","2027-01-01","Finger",0,"2026-12-31"],
+    "Immanuel Quickley": ["TOR","Day-To-Day","","","",0,"2026-12-31"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-11"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Jakob Poeltl": ["TOR","Day-To-Day","GTD","2027-01-01","Ribs",0,"2026-12-31"],

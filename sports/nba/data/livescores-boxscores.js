@@ -4129,9 +4129,9 @@ const LIVESCORES_BOXSCORES = {
     games: [
       {
       id: "401910235",
-      line: "San Antonio Spurs @ Washington Wizards (6:21 - 2nd)",
+      line: "San Antonio Spurs @ Washington Wizards (1:36 - 2nd)",
       completed: false,
-      statusText: "6:21 - 2nd",
+      statusText: "1:36 - 2nd",
       away: {
         abbr: "SA", name: "San Antonio Spurs", score: null,
         players: [
