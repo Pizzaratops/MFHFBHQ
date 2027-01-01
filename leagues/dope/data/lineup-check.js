@@ -12,7 +12,7 @@ const LINEUP_CHECK = {
  "season": 2026,
  "week": 17,
  "round": "Finale",
- "checked": "2027-01-01T17:04:28.334Z",
+ "checked": "2027-01-01T18:03:38.093Z",
  "main": "2027-01-03T18:00:00.000Z",
  "last": "2027-01-05T01:15:00.000Z",
  "teams": [
@@ -21,6 +21,21 @@ const LINEUP_CHECK = {
   "dickvanhurik",
   "r4xon"
  ],
- "issues": [],
+ "issues": [
+  {
+   "team": "dickvanhurik",
+   "key": "dickvanhurik|CeeDee Lamb",
+   "player": "CeeDee Lamb",
+   "pos": "WR",
+   "slot": "WR",
+   "nfl": "DAL",
+   "type": "wackelt",
+   "status": "D",
+   "kickoff": "2027-01-03T18:00:00.000Z",
+   "text": "CeeDee Lamb (WR) ist Doubtful",
+   "frist": "2027-01-03T18:00:00.000Z",
+   "since": "2027-01-01T18:03:38.093Z"
+  }
+ ],
  "log": {}
 };
