@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2027-01-01T16:03:24.771Z",
+  "generatedAt": "2027-01-01T17:03:52.435Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -2084,7 +2084,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.3,
           "last3AvgPoints": 9.4,
-          "projPoints": 13.4
+          "projPoints": 13.5
         },
         {
           "name": "Garrett Wilson",
@@ -2437,7 +2437,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14,
           "last3AvgPoints": 21.1,
-          "projPoints": 14.9
+          "projPoints": 14.8
         },
         {
           "name": "Mike Gesicki",
@@ -3525,8 +3525,8 @@ const STATUS_REPORT_DATA = {
           "pos": "WR",
           "nfl": "DAL",
           "isStarter": true,
-          "status": "Q",
-          "flag": false,
+          "status": "D",
+          "flag": true,
           "lastGamePoints": 11.2,
           "last3AvgPoints": 5.1,
           "projPoints": 19.5
@@ -3708,7 +3708,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 17
         }
       ],
-      "flaggedCount": 0,
+      "flaggedCount": 1,
       "po": {
         "week": 17,
         "state": "raus"
