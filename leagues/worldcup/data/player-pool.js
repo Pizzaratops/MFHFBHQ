@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2027-01-01T04:02:47.218Z
+//  Stand: 2027-01-01T05:02:45.377Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -1205,7 +1205,7 @@ const WC_PLAYER_POOL = [
 ["06qf7","Trhae Mitchell","(N/A)","G","PG,SG,G,Flx","FA"],
 ["06mka","Tristan da Silva","ORL","SF","SF,PF,F,Flx","T"],
 ["06prk","Tristan Enaruna","(N/A)","SF","SF,F,Flx","FA"],
-["06ccu","Tristan Vukcevic","WAS","C","C,Flx","FA"],
+["06ccu","Tristan Vukcevic","(N/A)","C","C,Flx","FA"],
 ["06mlv","Tristen Newton","(N/A)","SG","SG,G,Flx","FA"],
 ["04qrs","Troy Brown","(N/A)","SF","SF,F,Flx","FA"],
 ["07apg","Tucker DeVries","(N/A)","F","SF,PF,F,Flx","FA"],
