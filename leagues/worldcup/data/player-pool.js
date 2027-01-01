@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2027-01-01T21:03:02.102Z
+//  Stand: 2027-01-01T22:02:44.927Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
@@ -658,7 +658,7 @@ const WC_PLAYER_POOL = [
 ["05xok","Jordan Burns","(N/A)","PG","PG,G,Flx","FA"],
 ["03byk","Jordan Clarkson","NYK","SG","SG,G,SF,F,Flx","FA"],
 ["05qzf","Jordan Ford","(N/A)","PG","PG,G,Flx","FA"],
-["05ux3","Jordan Goodwin","PHO","PG","PG,SG,G,Flx","T"],
+["05ux3","Jordan Goodwin","PHO","PG","PG,SG,G,Flx","FA"],
 ["06303","Jordan Hall","(N/A)","SG","PG,SG,G,SF,PF,F,Flx","FA"],
 ["06ca9","Jordan Hawkins","CHI","SG","SG,G,Flx","FA"],
 ["04xhz","Jordan McLaughlin","SAS","PG","PG,G,Flx","FA"],

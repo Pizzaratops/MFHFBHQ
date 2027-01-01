@@ -160,5 +160,6 @@ const WC_MOVES = [
 ["2026-12-31T14:03:31.009Z",3,["Precious Achiuwa"],[]],
 ["2026-12-31T14:03:31.009Z",10,["Christian Anderson"],["Jamal Shead"]],
 ["2027-01-01T14:02:49.528Z",10,["JaKobe Walter"],["Oso Ighodaro"]],
-["2027-01-01T14:02:49.528Z",11,["Tyrese Haliburton"],["Jaxson Hayes"]]
+["2027-01-01T14:02:49.528Z",11,["Tyrese Haliburton"],["Jaxson Hayes"]],
+["2027-01-01T22:02:44.927Z",1,[],["Jordan Goodwin"]]
 ];
