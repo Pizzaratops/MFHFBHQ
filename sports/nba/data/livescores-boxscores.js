@@ -4125,9 +4125,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910232",
-      line: "Los Angeles Lakers @ New Orleans Pelicans (1:36 - 1st)",
+      line: "Los Angeles Lakers @ New Orleans Pelicans (3:04 - 2nd)",
       completed: false,
-      statusText: "1:36 - 1st",
+      statusText: "3:04 - 2nd",
       away: {
         abbr: "LAL", name: "Los Angeles Lakers", score: null,
         players: [
@@ -4143,9 +4143,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910233",
-      line: "Miami Heat @ Oklahoma City Thunder (2:20 - 1st)",
+      line: "Miami Heat @ Oklahoma City Thunder (3:53 - 2nd)",
       completed: false,
-      statusText: "2:20 - 1st",
+      statusText: "3:53 - 2nd",
       away: {
         abbr: "MIA", name: "Miami Heat", score: null,
         players: [

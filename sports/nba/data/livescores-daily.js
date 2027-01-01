@@ -9297,7 +9297,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2026-12-31": {
-      games: ["San Antonio Spurs 115 @ Charlotte Hornets 93 (Final)","Milwaukee Bucks 111 @ Atlanta Hawks 128 (Final)","LA Clippers 123 @ Cleveland Cavaliers 135 (Final)","Orlando Magic 135 @ Indiana Pacers 110 (Final)","Denver Nuggets 123 @ Minnesota Timberwolves 114 (Final)","Brooklyn Nets 129 @ Sacramento Kings 105 (Final)","Los Angeles Lakers @ New Orleans Pelicans (1:36 - 1st)","Miami Heat @ Oklahoma City Thunder (2:20 - 1st)","New York Knicks @ Phoenix Suns (12/31 - 9:00 PM EST)"],
+      games: ["San Antonio Spurs 115 @ Charlotte Hornets 93 (Final)","Milwaukee Bucks 111 @ Atlanta Hawks 128 (Final)","LA Clippers 123 @ Cleveland Cavaliers 135 (Final)","Orlando Magic 135 @ Indiana Pacers 110 (Final)","Denver Nuggets 123 @ Minnesota Timberwolves 114 (Final)","Brooklyn Nets 129 @ Sacramento Kings 105 (Final)","Los Angeles Lakers @ New Orleans Pelicans (3:04 - 2nd)","Miami Heat @ Oklahoma City Thunder (3:53 - 2nd)","New York Knicks @ Phoenix Suns (12/31 - 9:00 PM EST)"],
       leagueAvg: { fg: 49.4, ft: 76.7 },
       players: [
         { rank: 1, name: "Donovan Mitchell", team: "CLE", min: 35, pts: 42, reb: 3, ast: 9, stl: 2, blk: 0, to: 3, tpm: 3, fgPct: 61.5, ftPct: 100, composite: 11.35, zScores: { pts: 3.751, reb: -0.197, ast: 2.553, stl: 1.367, blk: -0.454, tpm: 1.267, fgImpact: 2.177, ftImpact: 2.64, to: -1.747 } },
