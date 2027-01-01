@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2026-12-31T21:50:43.100Z",
+ "updated": "2027-01-01T11:35:39.108Z",
  "players": {
   "Jared McCain": [
    {
@@ -16,9 +16,9 @@ const USM_ROLES = {
      "fpg": 6.4
     },
     "without": {
-     "g": 30,
-     "min": 30.1,
-     "fpg": 17.5
+     "g": 31,
+     "min": 30.2,
+     "fpg": 17.9
     }
    },
    {
@@ -32,9 +32,9 @@ const USM_ROLES = {
      "fpg": 6.4
     },
     "without": {
-     "g": 30,
-     "min": 30.1,
-     "fpg": 17.5
+     "g": 31,
+     "min": 30.2,
+     "fpg": 17.9
     }
    }
   ],
@@ -50,9 +50,9 @@ const USM_ROLES = {
      "fpg": 12.8
     },
     "without": {
-     "g": 27,
+     "g": 28,
      "min": 28.1,
-     "fpg": 22.4
+     "fpg": 22.1
     }
    },
    {
@@ -66,9 +66,9 @@ const USM_ROLES = {
      "fpg": 12.8
     },
     "without": {
-     "g": 27,
+     "g": 28,
      "min": 28.1,
-     "fpg": 22.4
+     "fpg": 22.1
     }
    },
    {
@@ -82,9 +82,9 @@ const USM_ROLES = {
      "fpg": 19.2
     },
     "without": {
-     "g": 7,
-     "min": 32,
-     "fpg": 28.8
+     "g": 8,
+     "min": 31.3,
+     "fpg": 27
     }
    }
   ],
@@ -100,9 +100,9 @@ const USM_ROLES = {
      "fpg": 4.4
     },
     "without": {
-     "g": 30,
-     "min": 25.1,
-     "fpg": 14
+     "g": 31,
+     "min": 25.2,
+     "fpg": 14.3
     }
    },
    {
@@ -116,9 +116,9 @@ const USM_ROLES = {
      "fpg": 4.4
     },
     "without": {
-     "g": 30,
-     "min": 25.1,
-     "fpg": 14
+     "g": 31,
+     "min": 25.2,
+     "fpg": 14.3
     }
    }
   ],
@@ -134,9 +134,9 @@ const USM_ROLES = {
      "fpg": 5.7
     },
     "without": {
-     "g": 25,
+     "g": 26,
      "min": 26.1,
-     "fpg": 22.5
+     "fpg": 22
     }
    },
    {
@@ -150,25 +150,9 @@ const USM_ROLES = {
      "fpg": 5.7
     },
     "without": {
-     "g": 25,
+     "g": 26,
      "min": 26.1,
-     "fpg": 22.5
-    }
-   },
-   {
-    "mate": "Isaiah Hartenstein",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 25,
-     "min": 23.9,
-     "fpg": 19.5
-    },
-    "without": {
-     "g": 3,
-     "min": 31,
-     "fpg": 30.6
+     "fpg": 22
     }
    }
   ],
@@ -184,8 +168,8 @@ const USM_ROLES = {
      "fpg": 1
     },
     "without": {
-     "g": 30,
-     "min": 22.7,
+     "g": 31,
+     "min": 22.8,
      "fpg": 12.8
     }
    },
@@ -200,25 +184,9 @@ const USM_ROLES = {
      "fpg": 1
     },
     "without": {
-     "g": 30,
-     "min": 22.7,
+     "g": 31,
+     "min": 22.8,
      "fpg": 12.8
-    }
-   },
-   {
-    "mate": "Isaiah Hartenstein",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 30,
-     "min": 20.4,
-     "fpg": 11.2
-    },
-    "without": {
-     "g": 3,
-     "min": 28,
-     "fpg": 17.4
     }
    }
   ],
@@ -392,9 +360,9 @@ const USM_ROLES = {
      "fpg": 17.8
     },
     "without": {
-     "g": 23,
+     "g": 24,
      "min": 30.6,
-     "fpg": 23.6
+     "fpg": 23.5
     }
    }
   ],
@@ -410,8 +378,8 @@ const USM_ROLES = {
      "fpg": 15.5
     },
     "without": {
-     "g": 30,
-     "min": 34.2,
+     "g": 31,
+     "min": 34.1,
      "fpg": 22.3
     }
    },
@@ -426,9 +394,9 @@ const USM_ROLES = {
      "fpg": 19.3
     },
     "without": {
-     "g": 11,
-     "min": 36.5,
-     "fpg": 26.1
+     "g": 12,
+     "min": 36,
+     "fpg": 25.9
     }
    }
   ],
@@ -462,9 +430,9 @@ const USM_ROLES = {
      "fpg": 7.3
     },
     "without": {
-     "g": 30,
-     "min": 22,
-     "fpg": 12.5
+     "g": 31,
+     "min": 21.7,
+     "fpg": 12.4
     }
    }
   ],
@@ -511,9 +479,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 24,
-     "min": 27.3,
-     "fpg": 13.1
+     "g": 25,
+     "min": 27.5,
+     "fpg": 13.2
     },
     "without": {
      "g": 7,
@@ -597,9 +565,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 17,
-     "min": 16.1,
-     "fpg": 8.8
+     "g": 18,
+     "min": 16.5,
+     "fpg": 9.2
     },
     "without": {
      "g": 6,
@@ -618,7 +586,7 @@ const USM_ROLES = {
      "fpg": 6.1
     },
     "without": {
-     "g": 9,
+     "g": 10,
      "min": 24.1,
      "fpg": 16.9
     }
@@ -634,9 +602,9 @@ const USM_ROLES = {
      "fpg": 6.9
     },
     "without": {
-     "g": 13,
-     "min": 21.8,
-     "fpg": 13
+     "g": 14,
+     "min": 22,
+     "fpg": 13.2
     }
    },
    {
@@ -650,8 +618,8 @@ const USM_ROLES = {
      "fpg": 8.3
     },
     "without": {
-     "g": 6,
-     "min": 23,
+     "g": 7,
+     "min": 23.1,
      "fpg": 16.3
     }
    }
@@ -663,9 +631,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 28,
-     "min": 22.9,
-     "fpg": 17.6
+     "g": 29,
+     "min": 23.3,
+     "fpg": 18.5
     },
     "without": {
      "g": 6,
@@ -684,9 +652,9 @@ const USM_ROLES = {
      "fpg": 16.2
     },
     "without": {
-     "g": 10,
-     "min": 31.3,
-     "fpg": 27.4
+     "g": 11,
+     "min": 31.7,
+     "fpg": 28.8
     }
    },
    {
@@ -700,9 +668,9 @@ const USM_ROLES = {
      "fpg": 16.4
     },
     "without": {
-     "g": 15,
-     "min": 29.9,
-     "fpg": 23.4
+     "g": 16,
+     "min": 30.3,
+     "fpg": 24.6
     }
    }
   ],
@@ -736,8 +704,8 @@ const USM_ROLES = {
      "fpg": 10.5
     },
     "without": {
-     "g": 11,
-     "min": 30.3,
+     "g": 12,
+     "min": 30.2,
      "fpg": 16.1
     }
    }
@@ -754,9 +722,9 @@ const USM_ROLES = {
      "fpg": 12.1
     },
     "without": {
-     "g": 10,
+     "g": 11,
      "min": 30.7,
-     "fpg": 19.5
+     "fpg": 19.8
     }
    },
    {
@@ -770,9 +738,9 @@ const USM_ROLES = {
      "fpg": 13
     },
     "without": {
-     "g": 6,
-     "min": 31.7,
-     "fpg": 21
+     "g": 7,
+     "min": 31.6,
+     "fpg": 21.2
     }
    }
   ],
@@ -788,9 +756,9 @@ const USM_ROLES = {
      "fpg": 7.3
     },
     "without": {
-     "g": 11,
-     "min": 19.8,
-     "fpg": 14.1
+     "g": 12,
+     "min": 20,
+     "fpg": 14.3
     }
    },
    {
@@ -804,9 +772,9 @@ const USM_ROLES = {
      "fpg": 9
     },
     "without": {
-     "g": 6,
+     "g": 7,
      "min": 22,
-     "fpg": 14.3
+     "fpg": 14.6
     }
    }
   ],
@@ -822,9 +790,9 @@ const USM_ROLES = {
      "fpg": 16.3
     },
     "without": {
-     "g": 10,
-     "min": 30.5,
-     "fpg": 22
+     "g": 11,
+     "min": 31.1,
+     "fpg": 22.5
     }
    },
    {
@@ -838,25 +806,9 @@ const USM_ROLES = {
      "fpg": 16.4
     },
     "without": {
-     "g": 8,
-     "min": 29.5,
-     "fpg": 23.2
-    }
-   },
-   {
-    "mate": "Ryan Rollins",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-01",
-    "with": {
-     "g": 31,
-     "min": 24.9,
-     "fpg": 17.1
-    },
-    "without": {
-     "g": 3,
+     "g": 9,
      "min": 30.3,
-     "fpg": 26.3
+     "fpg": 23.7
     }
    }
   ],
@@ -919,7 +871,7 @@ const USM_ROLES = {
     "mate": "Kyshawn George",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-01",
+    "ret": "2027-01-03",
     "with": {
      "g": 30,
      "min": 26.5,
@@ -929,6 +881,24 @@ const USM_ROLES = {
      "g": 3,
      "min": 31.7,
      "fpg": 27.2
+    }
+   }
+  ],
+  "Baba Miller": [
+   {
+    "mate": "Darius Garland",
+    "kind": "back",
+    "status": null,
+    "ret": null,
+    "with": {
+     "g": 22,
+     "min": 11.6,
+     "fpg": 8.3
+    },
+    "without": {
+     "g": 3,
+     "min": 24,
+     "fpg": 14.7
     }
    }
   ],
@@ -962,9 +932,9 @@ const USM_ROLES = {
      "fpg": 7
     },
     "without": {
-     "g": 9,
-     "min": 24.3,
-     "fpg": 18.8
+     "g": 10,
+     "min": 24.7,
+     "fpg": 19.8
     }
    }
   ],
@@ -1014,43 +984,9 @@ const USM_ROLES = {
      "fpg": 10.1
     },
     "without": {
-     "g": 3,
-     "min": 21.7,
-     "fpg": 21.8
-    }
-   },
-   {
-    "mate": "Ryan Rollins",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-01",
-    "with": {
-     "g": 20,
-     "min": 16.4,
-     "fpg": 9.2
-    },
-    "without": {
-     "g": 3,
-     "min": 23,
-     "fpg": 27.7
-    }
-   }
-  ],
-  "Tyler Herro": [
-   {
-    "mate": "Ryan Rollins",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-01",
-    "with": {
-     "g": 25,
-     "min": 32.3,
-     "fpg": 23.7
-    },
-    "without": {
-     "g": 3,
-     "min": 26.7,
-     "fpg": 13.1
+     "g": 4,
+     "min": 21.3,
+     "fpg": 18.7
     }
    }
   ],
@@ -1084,9 +1020,9 @@ const USM_ROLES = {
      "fpg": 9.2
     },
     "without": {
-     "g": 3,
-     "min": 28.3,
-     "fpg": 18.4
+     "g": 4,
+     "min": 30.5,
+     "fpg": 20.8
     }
    }
   ],
@@ -1102,9 +1038,9 @@ const USM_ROLES = {
      "fpg": 10.9
     },
     "without": {
-     "g": 3,
-     "min": 25.3,
-     "fpg": 15.9
+     "g": 4,
+     "min": 24.5,
+     "fpg": 16.2
     }
    }
   ],
