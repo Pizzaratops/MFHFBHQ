@@ -1,7 +1,7 @@
 // ============================================================
 //  CBB_PLAYER_POOL — Spielerpool der Liga (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, Schule, Position, eligiblePos, Status (T = vergeben, FA = frei)]
-//  Stand: 2027-01-01T01:24:48.046Z
+//  Stand: 2027-01-01T01:54:52.177Z
 // ============================================================
 
 const CBB_PLAYER_POOL = [
@@ -1823,6 +1823,7 @@ const CBB_PLAYER_POOL = [
 ["076r4","Nasir Hines","SouthCar","F","F/C,Flx","FA"],
 ["07125","Nasir Meyer","Wyo","G","G,Flx","T"],
 ["06h4n","Nasir Whitlock","GaTec","G","G,Flx","FA"],
+["06513","Nate Calmese","UCSD","G","G,Flx","FA"],
 ["070i9","Nate Garcia","AzSt","C","F/C,Flx","FA"],
 ["06mxx","Nate Kasher","DeP","G","G,Flx","FA"],
 ["07a7o","Nate Muriithi","NM","F","F/C,Flx","FA"],
