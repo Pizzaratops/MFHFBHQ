@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-01T21:27:15.692Z",
+  "updated": "2027-01-01T21:40:12.961Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -68,12 +68,13 @@ const NBA_INJURIES = {
     "Jonathan Kuminga": ["MIN","Out","OUT","2027-01-27","Shoulder",0,"2026-12-28"],
     "Jordan Clarkson": ["NY","Day-To-Day","GTD","2027-01-02","Foot",0,"2027-01-01"],
     "Jordan Miller": ["LAC","Out","OUT","2027-03-02","Shoulder",0,"2026-08-26"],
+    "Josh Giddey": ["CHI","Day-To-Day","GTD","2027-01-02","Back",0,"2027-01-01"],
     "Josh Green": ["UTAH","Out","OUT","2027-01-04","Ankle",0,"2027-01-01"],
     "Julian Champagnie": ["SA","Out","OUT","2027-01-03","Rest",0,"2027-01-01"],
     "Julian Phillips": ["HOU","Day-To-Day","GTD","2027-01-02","Hamstring",0,"2026-12-30"],
     "Justin Champagnie": ["WSH","Out","OUT","2027-02-25","Foot",0,"2026-10-28"],
     "Jusuf Nurkic": ["UTAH","Out","OUT","2027-01-02","Foot",0,"2027-01-01"],
-    "Karim Lopez": ["MEM","Out","OUT","2027-01-05","Hamstring",0,"2026-12-21"],
+    "Karim Lopez": ["MEM","Out","OFS","2027-07-01","Hamstring",1,"2027-01-01"],
     "Kawhi Leonard": ["TOR","Out","OUT","2027-02-26","Knee",0,"2026-12-17"],
     "Keldon Johnson": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2027-01-01"],
     "Kentavious Caldwell-Pope": ["PHI","Day-To-Day","GTD","2027-01-01","Toe",0,"2026-12-31"],
