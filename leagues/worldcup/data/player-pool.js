@@ -1,7 +1,7 @@
 // ============================================================
 //  WC_PLAYER_POOL — Spielerpool der Division (Fantrax), AUTO-GENERIERT (sync-fantrax.js).
 //  Zeile: [fantraxId, Name, NBA-Team, Position, eligiblePos, Status (T = in Seattle vergeben, FA = frei, WW = Waiver)]
-//  Stand: 2027-01-02T06:03:07.509Z
+//  Stand: 2027-01-02T07:02:46.090Z
 // ============================================================
 
 const WC_PLAYER_POOL = [
