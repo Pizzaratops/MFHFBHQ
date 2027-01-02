@@ -1,0 +1,13 @@
+{
+  "league": "ncaab",
+  "date": "2027-01-01",
+  "games": [
+    "Westminster (UT) Griffins 57 @ Utah State Aggies 87 (Final)",
+    "Drake Bulldogs 67 @ Murray State Racers 88 (Final)",
+    "UIC Flames 66 @ Belmont Bruins 78 (Final)"
+  ],
+  "leagueAvg": {
+    "fg": 50.4,
+    "ft": 70
+  }
+}
