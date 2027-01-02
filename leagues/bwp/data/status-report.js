@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2027-01-02T04:03:26.117Z",
+  "generatedAt": "2027-01-02T06:03:29.347Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1156,7 +1156,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.4,
           "last3AvgPoints": 8.8,
-          "projPoints": 7.3
+          "projPoints": 7.4
         },
         {
           "name": "Derrick Henry",
@@ -1544,7 +1544,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 22.1
+          "projPoints": 22.2
         },
         {
           "name": "Jordan Mason",
@@ -1803,7 +1803,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 9.9,
           "last3AvgPoints": 6,
-          "projPoints": 6.7
+          "projPoints": 6.8
         },
         {
           "name": "Cooper Kupp",
@@ -1825,7 +1825,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 8.3,
-          "projPoints": 11
+          "projPoints": 11.1
         },
         {
           "name": "Courtland Sutton",
@@ -1902,7 +1902,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 22.1
+          "projPoints": 22.2
         },
         {
           "name": "Rashid Shaheed",
@@ -2426,7 +2426,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.9,
           "last3AvgPoints": 8,
-          "projPoints": 11.5
+          "projPoints": 11.6
         },
         {
           "name": "Mike Evans",
