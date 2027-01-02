@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-02T15:42:57.492Z",
+  "updated": "2027-01-02T17:01:05.942Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Day-To-Day","GTD","2027-01-02","Hip",0,"2027-01-02"],
@@ -113,6 +113,7 @@ const NBA_INJURIES = {
     "Quinten Post": ["MEM","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Richie Saunders": ["MEM","Out","GTD","2027-01-02","Knee",0,"2026-11-07"],
     "Rui Hachimura": ["DEN","Out","OUT","2027-01-03","Illness",0,"2027-01-01"],
+    "Ryan Kalkbrenner": ["CHA","Out","OUT","2027-01-03","Thigh",0,"2027-01-02"],
     "Ryan Rollins": ["MIL","Out","GTD","2027-01-03","Back",0,"2027-01-01"],
     "Saddiq Bey": ["NO","Day-To-Day","GTD","2027-01-02","Illness",0,"2027-01-01"],
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
