@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-02T14:46:51.049Z",
+  "updated": "2027-01-02T15:42:57.492Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Day-To-Day","GTD","2027-01-02","Hip",0,"2027-01-02"],
@@ -24,6 +24,7 @@ const NBA_INJURIES = {
     "Chucky Hepburn": ["UTAH","Day-To-Day","GTD","2027-01-02","Undisclosed",0,"2026-12-31"],
     "Coby White": ["CHA","Out","OUT","2027-01-07","Groin",0,"2026-12-29"],
     "Cooper Flagg": ["DAL","Day-To-Day","GTD","2027-01-02","Arm",0,"2027-01-02"],
+    "Craig Porter Jr.": ["CLE","Day-To-Day","GTD","2027-01-02","Illness",0,"2027-01-02"],
     "Daniel Gafford": ["DAL","Day-To-Day","GTD","2027-01-02","Knee",0,"2027-01-02"],
     "Darius Garland": ["LAC","Out","GTD","2027-01-03","Ankle",0,"2027-01-01"],
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
@@ -36,7 +37,7 @@ const NBA_INJURIES = {
     "Dillon Brooks": ["PHX","Out","OUT","2027-01-08","Knee",0,"2026-12-30"],
     "Draymond Green": ["WSH","Out","OUT","2027-01-05","Not Injury Related",0,"2026-12-31"],
     "Ernest Udeh Jr.": ["CLE","Day-To-Day","GTD","2027-01-02","Personal",0,"2027-01-01"],
-    "Franz Wagner": ["ORL","Out","OUT","2027-01-03","Ankle",0,"2026-12-30"],
+    "Franz Wagner": ["ORL","Out","GTD","2027-01-03","Ankle",0,"2026-12-30"],
     "Gabe Vincent": ["SAC","Out","OUT","2027-01-15","Knee",0,"2026-12-31"],
     "Gary Payton II": ["GS","Out","OUT","2027-01-06","Knee",0,"2027-01-02"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
