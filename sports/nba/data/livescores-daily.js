@@ -9409,7 +9409,7 @@ const LIVESCORES_DAILY = {
       ]
     },
     "2027-01-01": {
-      games: ["San Antonio Spurs 120 @ Washington Wizards 101 (Final)","Orlando Magic @ Detroit Pistons (11:16 - 2nd)","LA Clippers @ Toronto Raptors (End of 1st)","Philadelphia 76ers @ Milwaukee Bucks (1/1 - 8:00 PM EST)","Dallas Mavericks @ Houston Rockets (1/1 - 8:30 PM EST)","Boston Celtics @ Utah Jazz (1/1 - 9:30 PM EST)"],
+      games: ["San Antonio Spurs 120 @ Washington Wizards 101 (Final)","Orlando Magic @ Detroit Pistons (4:38 - 2nd)","LA Clippers @ Toronto Raptors (4:03 - 2nd)","Philadelphia 76ers @ Milwaukee Bucks (3:51 - 1st)","Dallas Mavericks @ Houston Rockets (1/1 - 8:30 PM EST)","Boston Celtics @ Utah Jazz (1/1 - 9:30 PM EST)"],
       leagueAvg: { fg: 46.7, ft: 85.7 },
       players: [
         { rank: 1, name: "Victor Wembanyama", team: "SA", min: 28, pts: 24, reb: 10, ast: 1, stl: 2, blk: 2, to: 3, tpm: 1, fgPct: 47.4, ftPct: 100, composite: 6.96, zScores: { pts: 1.745, reb: 2.217, ast: -0.567, stl: 1.522, blk: 2.305, tpm: -0.037, fgImpact: 0.098, ftImpact: 1.171, to: -1.496 } },
