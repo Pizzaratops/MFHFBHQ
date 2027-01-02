@@ -10,7 +10,7 @@
 // ============================================================
 const NBA_POWER_SCORE = {
   "season": 2027,
-  "generatedAt": "2027-01-02T08:01:06.978Z",
+  "generatedAt": "2027-01-02T15:15:15.949Z",
   "categories": [
     {
       "key": "ortg",
@@ -13358,29 +13358,29 @@ const NBA_POWER_SCORE = {
             "ptsPg": 12,
             "oppPtsPg": 15,
             "tovPg": 11,
-            "drebPg": 10
+            "drebPg": 9
           }
         },
         {
           "abbr": "BOS",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 34,
+          "gamesPlayed": 35,
           "values": {
-            "ortg": 115,
-            "drtg": 105.2,
-            "ptsPg": 114.2,
-            "oppPtsPg": 103.6,
-            "tovPg": 13.8,
-            "drebPg": 32.1
+            "ortg": 115.2,
+            "drtg": 105.3,
+            "ptsPg": 114.4,
+            "oppPtsPg": 103.7,
+            "tovPg": 13.7,
+            "drebPg": 32.3
           },
           "rank": {
             "ortg": 5,
             "drtg": 1,
-            "ptsPg": 11,
+            "ptsPg": 10,
             "oppPtsPg": 1,
-            "tovPg": 13,
-            "drebPg": 11
+            "tovPg": 12,
+            "drebPg": 6
           }
         },
         {
@@ -13399,7 +13399,7 @@ const NBA_POWER_SCORE = {
           "rank": {
             "ortg": 21,
             "drtg": 26,
-            "ptsPg": 22,
+            "ptsPg": 23,
             "oppPtsPg": 21,
             "tovPg": 27,
             "drebPg": 26
@@ -13424,7 +13424,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 30,
             "oppPtsPg": 6,
             "tovPg": 24,
-            "drebPg": 18
+            "drebPg": 17
           }
         },
         {
@@ -13446,7 +13446,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 6,
             "oppPtsPg": 28,
             "tovPg": 21,
-            "drebPg": 19
+            "drebPg": 18
           }
         },
         {
@@ -13466,31 +13466,31 @@ const NBA_POWER_SCORE = {
             "ortg": 3,
             "drtg": 28,
             "ptsPg": 4,
-            "oppPtsPg": 24,
+            "oppPtsPg": 23,
             "tovPg": 10,
-            "drebPg": 6
+            "drebPg": 7
           }
         },
         {
           "abbr": "DAL",
           "conference": "West",
           "division": "Southwest",
-          "gamesPlayed": 31,
+          "gamesPlayed": 32,
           "values": {
-            "ortg": 115.1,
-            "drtg": 111.5,
-            "ptsPg": 114.5,
-            "oppPtsPg": 111.4,
-            "tovPg": 14.6,
+            "ortg": 115.3,
+            "drtg": 111.3,
+            "ptsPg": 114.4,
+            "oppPtsPg": 111.1,
+            "tovPg": 14.5,
             "drebPg": 30.6
           },
           "rank": {
             "ortg": 4,
-            "drtg": 13,
-            "ptsPg": 10,
+            "drtg": 12,
+            "ptsPg": 11,
             "oppPtsPg": 13,
             "tovPg": 16,
-            "drebPg": 24
+            "drebPg": 25
           }
         },
         {
@@ -13507,7 +13507,7 @@ const NBA_POWER_SCORE = {
             "drebPg": 31.8
           },
           "rank": {
-            "ortg": 7,
+            "ortg": 8,
             "drtg": 14,
             "ptsPg": 5,
             "oppPtsPg": 20,
@@ -13519,17 +13519,17 @@ const NBA_POWER_SCORE = {
           "abbr": "DET",
           "conference": "East",
           "division": "Central",
-          "gamesPlayed": 33,
+          "gamesPlayed": 34,
           "values": {
-            "ortg": 112.9,
-            "drtg": 108.9,
-            "ptsPg": 111.3,
-            "oppPtsPg": 107.6,
-            "tovPg": 13.2,
-            "drebPg": 29.6
+            "ortg": 113.3,
+            "drtg": 109,
+            "ptsPg": 111.5,
+            "oppPtsPg": 107.5,
+            "tovPg": 13.1,
+            "drebPg": 29.7
           },
           "rank": {
-            "ortg": 13,
+            "ortg": 12,
             "drtg": 4,
             "ptsPg": 20,
             "oppPtsPg": 4,
@@ -13563,21 +13563,21 @@ const NBA_POWER_SCORE = {
           "abbr": "HOU",
           "conference": "West",
           "division": "Southwest",
-          "gamesPlayed": 33,
+          "gamesPlayed": 34,
           "values": {
-            "ortg": 118.7,
-            "drtg": 110.3,
-            "ptsPg": 117.2,
-            "oppPtsPg": 109.9,
-            "tovPg": 13.7,
-            "drebPg": 31.8
+            "ortg": 118.3,
+            "drtg": 110.6,
+            "ptsPg": 116.8,
+            "oppPtsPg": 110,
+            "tovPg": 13.8,
+            "drebPg": 31.7
           },
           "rank": {
             "ortg": 1,
             "drtg": 10,
-            "ptsPg": 1,
+            "ptsPg": 2,
             "oppPtsPg": 9,
-            "tovPg": 12,
+            "tovPg": 13,
             "drebPg": 15
           }
         },
@@ -13595,34 +13595,34 @@ const NBA_POWER_SCORE = {
             "drebPg": 32.1
           },
           "rank": {
-            "ortg": 12,
-            "drtg": 16,
+            "ortg": 13,
+            "drtg": 17,
             "ptsPg": 13,
             "oppPtsPg": 19,
             "tovPg": 9,
-            "drebPg": 12
+            "drebPg": 10
           }
         },
         {
           "abbr": "LAC",
           "conference": "West",
           "division": "Pacific",
-          "gamesPlayed": 33,
+          "gamesPlayed": 34,
           "values": {
-            "ortg": 108.2,
-            "drtg": 115.4,
-            "ptsPg": 109.1,
-            "oppPtsPg": 116.8,
-            "tovPg": 15.4,
-            "drebPg": 30.6
+            "ortg": 107.7,
+            "drtg": 115.7,
+            "ptsPg": 108.7,
+            "oppPtsPg": 117.2,
+            "tovPg": 15.5,
+            "drebPg": 30.7
           },
           "rank": {
-            "ortg": 27,
+            "ortg": 29,
             "drtg": 27,
-            "ptsPg": 24,
-            "oppPtsPg": 23,
-            "tovPg": 25,
-            "drebPg": 25
+            "ptsPg": 26,
+            "oppPtsPg": 24,
+            "tovPg": 26,
+            "drebPg": 23
           }
         },
         {
@@ -13641,7 +13641,7 @@ const NBA_POWER_SCORE = {
           "rank": {
             "ortg": 2,
             "drtg": 11,
-            "ptsPg": 2,
+            "ptsPg": 1,
             "oppPtsPg": 16,
             "tovPg": 22,
             "drebPg": 28
@@ -13661,8 +13661,8 @@ const NBA_POWER_SCORE = {
             "drebPg": 32.7
           },
           "rank": {
-            "ortg": 6,
-            "drtg": 9,
+            "ortg": 7,
+            "drtg": 8,
             "ptsPg": 7,
             "oppPtsPg": 8,
             "tovPg": 18,
@@ -13684,9 +13684,9 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 11,
-            "drtg": 23,
+            "drtg": 22,
             "ptsPg": 3,
-            "oppPtsPg": 26,
+            "oppPtsPg": 25,
             "tovPg": 15,
             "drebPg": 16
           }
@@ -13695,17 +13695,17 @@ const NBA_POWER_SCORE = {
           "abbr": "MIL",
           "conference": "East",
           "division": "Central",
-          "gamesPlayed": 35,
+          "gamesPlayed": 36,
           "values": {
             "ortg": 108.2,
-            "drtg": 118.5,
-            "ptsPg": 108.6,
-            "oppPtsPg": 119.8,
-            "tovPg": 15,
-            "drebPg": 31.2
+            "drtg": 118.7,
+            "ptsPg": 108.4,
+            "oppPtsPg": 119.6,
+            "tovPg": 14.9,
+            "drebPg": 31.1
           },
           "rank": {
-            "ortg": 28,
+            "ortg": 27,
             "drtg": 30,
             "ptsPg": 28,
             "oppPtsPg": 30,
@@ -13727,7 +13727,7 @@ const NBA_POWER_SCORE = {
             "drebPg": 33.7
           },
           "rank": {
-            "ortg": 14,
+            "ortg": 15,
             "drtg": 3,
             "ptsPg": 8,
             "oppPtsPg": 7,
@@ -13749,8 +13749,8 @@ const NBA_POWER_SCORE = {
             "drebPg": 30.8
           },
           "rank": {
-            "ortg": 29,
-            "drtg": 25,
+            "ortg": 28,
+            "drtg": 24,
             "ptsPg": 21,
             "oppPtsPg": 27,
             "tovPg": 17,
@@ -13772,8 +13772,8 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 18,
-            "drtg": 8,
-            "ptsPg": 27,
+            "drtg": 7,
+            "ptsPg": 25,
             "oppPtsPg": 3,
             "tovPg": 4,
             "drebPg": 5
@@ -13794,55 +13794,55 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 9,
-            "drtg": 12,
+            "drtg": 13,
             "ptsPg": 14,
             "oppPtsPg": 10,
             "tovPg": 2,
-            "drebPg": 7
+            "drebPg": 8
           }
         },
         {
           "abbr": "ORL",
           "conference": "East",
           "division": "Southeast",
-          "gamesPlayed": 33,
+          "gamesPlayed": 34,
           "values": {
             "ortg": 111.7,
-            "drtg": 109.9,
-            "ptsPg": 109.1,
-            "oppPtsPg": 107.8,
-            "tovPg": 15,
-            "drebPg": 32.2
+            "drtg": 110.4,
+            "ptsPg": 108.9,
+            "oppPtsPg": 108.1,
+            "tovPg": 14.9,
+            "drebPg": 32.1
           },
           "rank": {
             "ortg": 19,
-            "drtg": 7,
-            "ptsPg": 25,
+            "drtg": 9,
+            "ptsPg": 24,
             "oppPtsPg": 5,
             "tovPg": 20,
-            "drebPg": 8
+            "drebPg": 11
           }
         },
         {
           "abbr": "PHI",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 34,
+          "gamesPlayed": 35,
           "values": {
-            "ortg": 112.6,
-            "drtg": 112.2,
+            "ortg": 113,
+            "drtg": 112.1,
             "ptsPg": 111.7,
-            "oppPtsPg": 111.8,
-            "tovPg": 11.4,
-            "drebPg": 31.3
+            "oppPtsPg": 111.5,
+            "tovPg": 11.3,
+            "drebPg": 31.2
           },
           "rank": {
-            "ortg": 15,
+            "ortg": 14,
             "drtg": 15,
             "ptsPg": 18,
             "oppPtsPg": 14,
             "tovPg": 1,
-            "drebPg": 17
+            "drebPg": 19
           }
         },
         {
@@ -13884,7 +13884,7 @@ const NBA_POWER_SCORE = {
             "ortg": 23,
             "drtg": 5,
             "ptsPg": 15,
-            "oppPtsPg": 11,
+            "oppPtsPg": 12,
             "tovPg": 29,
             "drebPg": 3
           }
@@ -13907,25 +13907,25 @@ const NBA_POWER_SCORE = {
             "drtg": 29,
             "ptsPg": 29,
             "oppPtsPg": 29,
-            "tovPg": 26,
-            "drebPg": 23
+            "tovPg": 25,
+            "drebPg": 24
           }
         },
         {
           "abbr": "SAS",
           "conference": "West",
           "division": "Southwest",
-          "gamesPlayed": 37,
+          "gamesPlayed": 38,
           "values": {
-            "ortg": 114.8,
+            "ortg": 115,
             "drtg": 105.4,
-            "ptsPg": 114.7,
-            "oppPtsPg": 104.3,
+            "ptsPg": 114.9,
+            "oppPtsPg": 104.2,
             "tovPg": 12,
             "drebPg": 35.2
           },
           "rank": {
-            "ortg": 8,
+            "ortg": 6,
             "drtg": 2,
             "ptsPg": 9,
             "oppPtsPg": 2,
@@ -13937,20 +13937,20 @@ const NBA_POWER_SCORE = {
           "abbr": "TOR",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 33,
+          "gamesPlayed": 34,
           "values": {
-            "ortg": 111.1,
-            "drtg": 112.9,
-            "ptsPg": 110.4,
-            "oppPtsPg": 110.9,
-            "tovPg": 12.8,
-            "drebPg": 28
+            "ortg": 111.6,
+            "drtg": 112.3,
+            "ptsPg": 111,
+            "oppPtsPg": 110.5,
+            "tovPg": 12.7,
+            "drebPg": 28.2
           },
           "rank": {
             "ortg": 20,
-            "drtg": 17,
-            "ptsPg": 23,
-            "oppPtsPg": 12,
+            "drtg": 16,
+            "ptsPg": 22,
+            "oppPtsPg": 11,
             "tovPg": 5,
             "drebPg": 30
           }
@@ -13959,41 +13959,41 @@ const NBA_POWER_SCORE = {
           "abbr": "UTA",
           "conference": "West",
           "division": "Northwest",
-          "gamesPlayed": 34,
+          "gamesPlayed": 35,
           "values": {
             "ortg": 109.4,
-            "drtg": 114.8,
-            "ptsPg": 111.7,
-            "oppPtsPg": 117.3,
-            "tovPg": 16.3,
-            "drebPg": 32.2
+            "drtg": 115,
+            "ptsPg": 111.6,
+            "oppPtsPg": 117.4,
+            "tovPg": 16.1,
+            "drebPg": 32.1
           },
           "rank": {
             "ortg": 25,
-            "drtg": 24,
+            "drtg": 25,
             "ptsPg": 19,
-            "oppPtsPg": 25,
+            "oppPtsPg": 26,
             "tovPg": 30,
-            "drebPg": 9
+            "drebPg": 12
           }
         },
         {
           "abbr": "WAS",
           "conference": "East",
           "division": "Southeast",
-          "gamesPlayed": 34,
+          "gamesPlayed": 35,
           "values": {
-            "ortg": 109.1,
-            "drtg": 114.5,
-            "ptsPg": 108.9,
-            "oppPtsPg": 115.2,
-            "tovPg": 13.9,
-            "drebPg": 32.1
+            "ortg": 109,
+            "drtg": 114.8,
+            "ptsPg": 108.7,
+            "oppPtsPg": 115.3,
+            "tovPg": 13.8,
+            "drebPg": 32
           },
           "rank": {
             "ortg": 26,
-            "drtg": 22,
-            "ptsPg": 26,
+            "drtg": 23,
+            "ptsPg": 27,
             "oppPtsPg": 22,
             "tovPg": 14,
             "drebPg": 13
@@ -14015,34 +14015,34 @@ const NBA_POWER_SCORE = {
             "drebPg": 35.5
           },
           "rank": {
-            "ortg": 13,
-            "drtg": 4,
-            "ptsPg": 8,
+            "ortg": 14,
+            "drtg": 3,
+            "ptsPg": 6,
             "oppPtsPg": 12,
             "tovPg": 6,
-            "drebPg": 5
+            "drebPg": 4
           }
         },
         {
           "abbr": "BOS",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "values": {
-            "ortg": 124.3,
-            "drtg": 112.6,
-            "ptsPg": 124.5,
-            "oppPtsPg": 110,
-            "tovPg": 12.5,
-            "drebPg": 29.5
+            "ortg": 123.4,
+            "drtg": 111.4,
+            "ptsPg": 123.3,
+            "oppPtsPg": 109,
+            "tovPg": 12.3,
+            "drebPg": 31.7
           },
           "rank": {
-            "ortg": 4,
-            "drtg": 15,
-            "ptsPg": 3,
-            "oppPtsPg": 11,
-            "tovPg": 11,
-            "drebPg": 18
+            "ortg": 5,
+            "drtg": 12,
+            "ptsPg": 5,
+            "oppPtsPg": 10,
+            "tovPg": 13,
+            "drebPg": 11
           }
         },
         {
@@ -14059,12 +14059,12 @@ const NBA_POWER_SCORE = {
             "drebPg": 24.5
           },
           "rank": {
-            "ortg": 7,
-            "drtg": 24,
-            "ptsPg": 4,
-            "oppPtsPg": 23,
+            "ortg": 8,
+            "drtg": 23,
+            "ptsPg": 3,
+            "oppPtsPg": 24,
             "tovPg": 4,
-            "drebPg": 29
+            "drebPg": 30
           }
         },
         {
@@ -14082,11 +14082,11 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 24,
-            "drtg": 7,
+            "drtg": 6,
             "ptsPg": 29,
-            "oppPtsPg": 1,
-            "tovPg": 15,
-            "drebPg": 8
+            "oppPtsPg": 2,
+            "tovPg": 17,
+            "drebPg": 9
           }
         },
         {
@@ -14104,11 +14104,11 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 28,
-            "drtg": 12,
-            "ptsPg": 24,
-            "oppPtsPg": 17,
+            "drtg": 11,
+            "ptsPg": 23,
+            "oppPtsPg": 16,
             "tovPg": 27,
-            "drebPg": 11
+            "drebPg": 13
           }
         },
         {
@@ -14130,29 +14130,29 @@ const NBA_POWER_SCORE = {
             "ptsPg": 2,
             "oppPtsPg": 29,
             "tovPg": 8,
-            "drebPg": 15
+            "drebPg": 14
           }
         },
         {
           "abbr": "DAL",
           "conference": "West",
           "division": "Southwest",
-          "gamesPlayed": 1,
+          "gamesPlayed": 2,
           "values": {
-            "ortg": 119.9,
-            "drtg": 104.6,
-            "ptsPg": 115,
-            "oppPtsPg": 99,
-            "tovPg": 15,
-            "drebPg": 31
+            "ortg": 121.4,
+            "drtg": 106.2,
+            "ptsPg": 114.5,
+            "oppPtsPg": 101.5,
+            "tovPg": 13,
+            "drebPg": 30
           },
           "rank": {
-            "ortg": 10,
-            "drtg": 5,
-            "ptsPg": 11,
+            "ortg": 9,
+            "drtg": 7,
+            "ptsPg": 14,
             "oppPtsPg": 5,
-            "tovPg": 21,
-            "drebPg": 12
+            "tovPg": 18,
+            "drebPg": 17
           }
         },
         {
@@ -14170,10 +14170,10 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 23,
-            "drtg": 6,
+            "drtg": 5,
             "ptsPg": 16,
-            "oppPtsPg": 18,
-            "tovPg": 12,
+            "oppPtsPg": 17,
+            "tovPg": 14,
             "drebPg": 23
           }
         },
@@ -14181,21 +14181,21 @@ const NBA_POWER_SCORE = {
           "abbr": "DET",
           "conference": "East",
           "division": "Central",
-          "gamesPlayed": 1,
+          "gamesPlayed": 2,
           "values": {
-            "ortg": 114.6,
-            "drtg": 92.8,
-            "ptsPg": 115,
-            "oppPtsPg": 97,
-            "tovPg": 15,
-            "drebPg": 32
+            "ortg": 120.5,
+            "drtg": 102,
+            "ptsPg": 117,
+            "oppPtsPg": 100.5,
+            "tovPg": 11,
+            "drebPg": 32.5
           },
           "rank": {
-            "ortg": 14,
-            "drtg": 1,
-            "ptsPg": 12,
-            "oppPtsPg": 2,
-            "tovPg": 22,
+            "ortg": 10,
+            "drtg": 2,
+            "ptsPg": 10,
+            "oppPtsPg": 4,
+            "tovPg": 9,
             "drebPg": 10
           }
         },
@@ -14213,34 +14213,34 @@ const NBA_POWER_SCORE = {
             "drebPg": 33.5
           },
           "rank": {
-            "ortg": 26,
+            "ortg": 25,
             "drtg": 10,
-            "ptsPg": 23,
-            "oppPtsPg": 9,
-            "tovPg": 23,
-            "drebPg": 7
+            "ptsPg": 21,
+            "oppPtsPg": 8,
+            "tovPg": 24,
+            "drebPg": 8
           }
         },
         {
           "abbr": "HOU",
           "conference": "West",
           "division": "Southwest",
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "values": {
-            "ortg": 109.9,
-            "drtg": 117.6,
-            "ptsPg": 109,
-            "oppPtsPg": 118.5,
-            "tovPg": 14,
-            "drebPg": 28
+            "ortg": 109.2,
+            "drtg": 119.3,
+            "ptsPg": 107.3,
+            "oppPtsPg": 117,
+            "tovPg": 15.3,
+            "drebPg": 27.7
           },
           "rank": {
             "ortg": 20,
-            "drtg": 20,
-            "ptsPg": 19,
-            "oppPtsPg": 24,
-            "tovPg": 20,
-            "drebPg": 24
+            "drtg": 21,
+            "ptsPg": 20,
+            "oppPtsPg": 21,
+            "tovPg": 23,
+            "drebPg": 26
           }
         },
         {
@@ -14257,34 +14257,34 @@ const NBA_POWER_SCORE = {
             "drebPg": 28
           },
           "rank": {
-            "ortg": 12,
+            "ortg": 13,
             "drtg": 28,
-            "ptsPg": 13,
+            "ptsPg": 12,
             "oppPtsPg": 27,
-            "tovPg": 9,
-            "drebPg": 25
+            "tovPg": 10,
+            "drebPg": 24
           }
         },
         {
           "abbr": "LAC",
           "conference": "West",
           "division": "Pacific",
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "values": {
-            "ortg": 119.6,
-            "drtg": 129.2,
-            "ptsPg": 120.5,
-            "oppPtsPg": 127.5,
-            "tovPg": 12.5,
-            "drebPg": 30.5
+            "ortg": 110.6,
+            "drtg": 128.7,
+            "ptsPg": 112,
+            "oppPtsPg": 128.3,
+            "tovPg": 15,
+            "drebPg": 31.3
           },
           "rank": {
-            "ortg": 11,
+            "ortg": 18,
             "drtg": 30,
-            "ptsPg": 7,
+            "ptsPg": 17,
             "oppPtsPg": 28,
-            "tovPg": 13,
-            "drebPg": 16
+            "tovPg": 22,
+            "drebPg": 12
           }
         },
         {
@@ -14303,9 +14303,9 @@ const NBA_POWER_SCORE = {
           "rank": {
             "ortg": 6,
             "drtg": 14,
-            "ptsPg": 5,
+            "ptsPg": 4,
             "oppPtsPg": 13,
-            "tovPg": 24,
+            "tovPg": 25,
             "drebPg": 27
           }
         },
@@ -14328,7 +14328,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 25,
             "oppPtsPg": 26,
             "tovPg": 1,
-            "drebPg": 28
+            "drebPg": 29
           }
         },
         {
@@ -14345,34 +14345,34 @@ const NBA_POWER_SCORE = {
             "drebPg": 29
           },
           "rank": {
-            "ortg": 22,
-            "drtg": 22,
+            "ortg": 21,
+            "drtg": 20,
             "ptsPg": 26,
-            "oppPtsPg": 19,
+            "oppPtsPg": 18,
             "tovPg": 28,
-            "drebPg": 20
+            "drebPg": 19
           }
         },
         {
           "abbr": "MIL",
           "conference": "East",
           "division": "Central",
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "values": {
-            "ortg": 110.8,
-            "drtg": 125.5,
-            "ptsPg": 107.5,
-            "oppPtsPg": 122,
-            "tovPg": 13.5,
-            "drebPg": 31
+            "ortg": 110.6,
+            "drtg": 125.6,
+            "ptsPg": 105.3,
+            "oppPtsPg": 119,
+            "tovPg": 12.7,
+            "drebPg": 30.3
           },
           "rank": {
             "ortg": 19,
             "drtg": 27,
-            "ptsPg": 21,
+            "ptsPg": 24,
             "oppPtsPg": 25,
-            "tovPg": 18,
-            "drebPg": 13
+            "tovPg": 16,
+            "drebPg": 16
           }
         },
         {
@@ -14416,7 +14416,7 @@ const NBA_POWER_SCORE = {
             "ptsPg": 27,
             "oppPtsPg": 15,
             "tovPg": 29,
-            "drebPg": 17
+            "drebPg": 18
           }
         },
         {
@@ -14434,11 +14434,11 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 15,
-            "drtg": 23,
-            "ptsPg": 20,
-            "oppPtsPg": 21,
-            "tovPg": 14,
-            "drebPg": 26
+            "drtg": 22,
+            "ptsPg": 19,
+            "oppPtsPg": 19,
+            "tovPg": 15,
+            "drebPg": 25
           }
         },
         {
@@ -14455,10 +14455,10 @@ const NBA_POWER_SCORE = {
             "drebPg": 28.5
           },
           "rank": {
-            "ortg": 8,
-            "drtg": 16,
-            "ptsPg": 14,
-            "oppPtsPg": 8,
+            "ortg": 11,
+            "drtg": 15,
+            "ptsPg": 13,
+            "oppPtsPg": 7,
             "tovPg": 2,
             "drebPg": 22
           }
@@ -14467,44 +14467,44 @@ const NBA_POWER_SCORE = {
           "abbr": "ORL",
           "conference": "East",
           "division": "Southeast",
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "values": {
-            "ortg": 111.6,
-            "drtg": 110,
-            "ptsPg": 107,
-            "oppPtsPg": 106,
-            "tovPg": 11.5,
-            "drebPg": 29.5
+            "ortg": 111.9,
+            "drtg": 115.5,
+            "ptsPg": 106,
+            "oppPtsPg": 110.3,
+            "tovPg": 11.3,
+            "drebPg": 29
           },
           "rank": {
-            "ortg": 18,
-            "drtg": 11,
+            "ortg": 17,
+            "drtg": 17,
             "ptsPg": 22,
-            "oppPtsPg": 7,
-            "tovPg": 10,
-            "drebPg": 19
+            "oppPtsPg": 11,
+            "tovPg": 11,
+            "drebPg": 20
           }
         },
         {
           "abbr": "PHI",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "values": {
-            "ortg": 120.2,
-            "drtg": 101,
-            "ptsPg": 122.5,
-            "oppPtsPg": 104,
-            "tovPg": 9.5,
-            "drebPg": 37.5
+            "ortg": 121.9,
+            "drtg": 103.8,
+            "ptsPg": 119.3,
+            "oppPtsPg": 103,
+            "tovPg": 9.3,
+            "drebPg": 34.3
           },
           "rank": {
-            "ortg": 9,
-            "drtg": 2,
-            "ptsPg": 6,
+            "ortg": 7,
+            "drtg": 4,
+            "ptsPg": 7,
             "oppPtsPg": 6,
-            "tovPg": 5,
-            "drebPg": 2
+            "tovPg": 3,
+            "drebPg": 5
           }
         },
         {
@@ -14521,10 +14521,10 @@ const NBA_POWER_SCORE = {
             "drebPg": 29
           },
           "rank": {
-            "ortg": 5,
-            "drtg": 17,
-            "ptsPg": 10,
-            "oppPtsPg": 10,
+            "ortg": 4,
+            "drtg": 16,
+            "ptsPg": 9,
+            "oppPtsPg": 9,
             "tovPg": 7,
             "drebPg": 21
           }
@@ -14544,10 +14544,10 @@ const NBA_POWER_SCORE = {
           },
           "rank": {
             "ortg": 1,
-            "drtg": 19,
+            "drtg": 18,
             "ptsPg": 1,
             "oppPtsPg": 22,
-            "tovPg": 16,
+            "tovPg": 19,
             "drebPg": 6
           }
         },
@@ -14569,96 +14569,96 @@ const NBA_POWER_SCORE = {
             "drtg": 25,
             "ptsPg": 30,
             "oppPtsPg": 30,
-            "tovPg": 25,
-            "drebPg": 3
+            "tovPg": 26,
+            "drebPg": 2
           }
         },
         {
           "abbr": "SAS",
           "conference": "West",
           "division": "Southwest",
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "values": {
-            "ortg": 126.5,
-            "drtg": 108.1,
-            "ptsPg": 119,
-            "oppPtsPg": 98.5,
-            "tovPg": 9,
-            "drebPg": 36
+            "ortg": 126.1,
+            "drtg": 107.2,
+            "ptsPg": 119.3,
+            "oppPtsPg": 99.3,
+            "tovPg": 9.7,
+            "drebPg": 35.7
           },
           "rank": {
             "ortg": 3,
             "drtg": 8,
-            "ptsPg": 9,
-            "oppPtsPg": 4,
-            "tovPg": 3,
-            "drebPg": 4
+            "ptsPg": 8,
+            "oppPtsPg": 3,
+            "tovPg": 5,
+            "drebPg": 3
           }
         },
         {
           "abbr": "TOR",
           "conference": "East",
           "division": "Atlantic",
-          "gamesPlayed": 2,
+          "gamesPlayed": 3,
           "values": {
-            "ortg": 111.8,
-            "drtg": 102.7,
-            "ptsPg": 110.5,
-            "oppPtsPg": 97.5,
-            "tovPg": 13.5,
-            "drebPg": 32.5
+            "ortg": 117.1,
+            "drtg": 99.3,
+            "ptsPg": 117,
+            "oppPtsPg": 96.7,
+            "tovPg": 11.7,
+            "drebPg": 34
           },
           "rank": {
-            "ortg": 17,
-            "drtg": 3,
-            "ptsPg": 18,
-            "oppPtsPg": 3,
-            "tovPg": 19,
-            "drebPg": 9
+            "ortg": 12,
+            "drtg": 1,
+            "ptsPg": 11,
+            "oppPtsPg": 1,
+            "tovPg": 12,
+            "drebPg": 7
           }
         },
         {
           "abbr": "UTA",
           "conference": "West",
           "division": "Northwest",
-          "gamesPlayed": 1,
+          "gamesPlayed": 2,
           "values": {
-            "ortg": 109.1,
-            "drtg": 114.1,
-            "ptsPg": 111,
-            "oppPtsPg": 115,
-            "tovPg": 17,
-            "drebPg": 31
+            "ortg": 109,
+            "drtg": 117.8,
+            "ptsPg": 109,
+            "oppPtsPg": 118,
+            "tovPg": 14,
+            "drebPg": 30.5
           },
           "rank": {
-            "ortg": 21,
-            "drtg": 18,
-            "ptsPg": 17,
-            "oppPtsPg": 20,
-            "tovPg": 26,
-            "drebPg": 14
+            "ortg": 22,
+            "drtg": 19,
+            "ptsPg": 18,
+            "oppPtsPg": 23,
+            "tovPg": 21,
+            "drebPg": 15
           }
         },
         {
           "abbr": "WAS",
           "conference": "East",
           "division": "Southeast",
-          "gamesPlayed": 1,
+          "gamesPlayed": 2,
           "values": {
-            "ortg": 106.8,
-            "drtg": 118,
-            "ptsPg": 100,
-            "oppPtsPg": 113,
+            "ortg": 106.2,
+            "drtg": 121.6,
+            "ptsPg": 100.5,
+            "oppPtsPg": 116.5,
             "tovPg": 13,
-            "drebPg": 24
+            "drebPg": 26.5
           },
           "rank": {
-            "ortg": 25,
-            "drtg": 21,
+            "ortg": 26,
+            "drtg": 24,
             "ptsPg": 28,
-            "oppPtsPg": 16,
-            "tovPg": 17,
-            "drebPg": 30
+            "oppPtsPg": 20,
+            "tovPg": 20,
+            "drebPg": 28
           }
         }
       ]
