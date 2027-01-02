@@ -24,7 +24,7 @@ const TRADES_HISTORY = [
   { season: 2024, a: "milchreis", aGives: ["Drake Maye", "2025 3rd (via Blowout Arctic Yetis)"], b: "jiggydee2312", bGives: ["2025 2nd"] },
   { season: 2024, a: "r4xon", aGives: ["Josh Jacobs", "2025 4th", "2026 4th", "2027 4th"], b: "lovethecheesehead", bGives: ["Braelon Allen", "2026 3rd", "2027 3rd"],
     note: "Pick-Swap: 4th gegen 3rd in 2026 und 2027" },
-  { season: 2024, a: "milchreis", aGives: ["2025 1st (via Tempelhof Thunder Turtles)"], b: "bomba12", bGives: ["Kyle Pitts Sr.", "Rome Odunze", "David Njoku", "2025 4th"],
+  { season: 2024, a: "milchreis", aGives: ["2025 1st (via Tempelhof Thunder Turtles)", "Kyle Pitts Sr."], b: "bomba12", bGives: ["Rome Odunze", "David Njoku", "2025 4th"],
     note: "Konditional: TTT-1st 2025 oder eigener 1st 2026 — es wurde der TTT-1st 2025" },
   { season: 2024, a: "lovethecheesehead", aGives: ["Najee Harris", "2025 4th (via Husum Husos)"], b: "svennyg", bGives: ["2025 2nd (2.02)"] },
 
