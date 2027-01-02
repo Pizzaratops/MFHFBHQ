@@ -1,0 +1,16 @@
+{
+  "league": "nba",
+  "date": "2027-01-01",
+  "games": [
+    "San Antonio Spurs 120 @ Washington Wizards 101 (Final)",
+    "Orlando Magic @ Detroit Pistons (1/1 - 7:30 PM EST)",
+    "LA Clippers @ Toronto Raptors (1/1 - 7:30 PM EST)",
+    "Philadelphia 76ers @ Milwaukee Bucks (1/1 - 8:00 PM EST)",
+    "Dallas Mavericks @ Houston Rockets (1/1 - 8:30 PM EST)",
+    "Boston Celtics @ Utah Jazz (1/1 - 9:30 PM EST)"
+  ],
+  "leagueAvg": {
+    "fg": 46.7,
+    "ft": 85.7
+  }
+}
