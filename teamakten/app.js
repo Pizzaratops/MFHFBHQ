@@ -28,7 +28,7 @@
     const list = t.claims.filter(c => S.gilt === 'alle' || c.gilt === S.gilt);
     return `<section class="ta-sec">
       <h2 class="display">Im Sommer gesagt, im Winter geprüft</h2>
-      <p class="ta-sub">Was Bootleg Football vor der Saison über die ${esc(t.nick)} gesagt hat, ob es ${D.season} gilt und was daraus folgt.</p>
+      <p class="ta-sub">Was Bootleg Football vor der Saison über die ${esc(t.nick)} gesagt hat, ob es ${D.season} gilt und was daraus folgt.${t.video ? ` <a href="${esc(t.video)}" target="_blank" rel="noopener">Zur Folge</a>` : ''}</p>
       <div class="ta-chips" role="group" aria-label="Aussagen filtern">${chip('alle', 'Alle', t.claims.length)}${Object.keys(GILT).filter(count).map(g => chip(g, GILT[g][1], count(g))).join('')}</div>
       <table class="table ta-claims">
         <thead><tr><th scope="col">Aussage vor der Saison</th><th scope="col">Gilt ${D.season}?</th><th scope="col">Stand ${esc(D.stand)}</th><th scope="col">Was daraus folgt</th></tr></thead>
@@ -78,8 +78,8 @@
     </section>`;
   }
 
-  function game() {
-    const g = D.game;
+  function game(t) {
+    const g = (D.games || []).find(x => x.teams.includes(t.key));
     if (!g) return '';
     return `<section class="ta-sec ta-game">
       <h2 class="display">${esc(g.title)}</h2>
@@ -99,7 +99,7 @@
         <p class="ta-meta">${esc(t.record)} nach ${esc(D.stand)} (2025: ${esc(t.record25)}) · Coach ${esc(t.coach)} · Stand ${esc(D.updated)}</p>
       </header>
       <div class="ta-keys">${t.keys.map(([h, p]) => `<div><h2>${esc(h)}</h2><p>${rich(p)}</p></div>`).join('')}</div>
-      ${claims(t)}${ranks(t)}${game()}${habits()}
+      ${claims(t)}${ranks(t)}${game(t)}${habits()}
       <section class="ta-sec ta-src"><h2 class="display">Quellen</h2><ul>${D.sources.map(([n, p, u, l]) =>
         `<li><b>${esc(n)}:</b> ${esc(p)} ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>` : ''}</li>`).join('')}</ul></section>`;
   }

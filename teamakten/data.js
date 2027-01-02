@@ -39,6 +39,12 @@ MFHFB.teamakten = {
     'Linebacker': 'Verteidiger in der zweiten Reihe, zwischen Defensive Line und den Spielern in der Tiefe.',
     'PPR': 'Fantasy-Wertung, bei der jeder gefangene Pass einen Punkt extra bringt.',
     'Ballgewinn': 'Interception oder eroberter Fumble.',
+    'RPO': 'Run-Pass-Option: Der Quarterback entscheidet erst nach dem Snap, ob er den Ball übergibt oder wirft.',
+    'Screen': 'Kurzer Pass hinter die Linie, vor dem Empfänger laufen schon Blocker.',
+    'Luftyards': 'So weit fliegt der Ball vor dem Fang, gemessen ab der Linie.',
+    'Under Center': 'Der Quarterback steht direkt hinter dem Center. Bei der Shotgun steht er ein paar Yards dahinter.',
+    'Blitz': 'Die Defense schickt zusätzliche Verteidiger auf den Quarterback.',
+    'Fullback': 'Kräftiger Vorblocker im Backfield, heute selten geworden.',
     'Anspiel': 'Ein Pass in Richtung dieses Spielers, gefangen oder nicht (englisch: Target).',
   },
 
@@ -100,7 +106,7 @@ MFHFB.teamakten = {
     },
     {
       key: 'lions', abbr: 'DET', name: 'Detroit Lions', nick: 'Lions', record: '12-3', record25: '9-8',
-      coach: 'Dan Campbell', c: '#0076b6', cDark: '#4db2ec',
+      coach: 'Dan Campbell', c: '#0076b6', cDark: '#4db2ec', video: 'https://www.youtube.com/watch?v=xs-E7vDi_v8',
       lead: 'Das Laufspiel ist wieder stark, hängt aber an Penei Sewell. Und der fehlt.',
       keys: [
         ['Repariert, aber nur mit Sewell', 'Bis Week 12 liefen die Lions für 5,1 Yards pro Lauf. In den vier Spielen ohne Penei Sewell waren es 3,8.'],
@@ -132,6 +138,58 @@ MFHFB.teamakten = {
         [8, '3,0', 22, '1,7'], [16, '6,2 %', 10, '5,6 %'], [14, '+0,02', 17, '+0,05'], [20, '0,00', 17, '−0,03'], [4, '2,9', 1, '3,6'], [18, '1,1', 25, '0,9'],
       ],
     },
+    {
+      key: 'giants', abbr: 'NYG', name: 'New York Giants', nick: 'Giants', record: '8-6-1', record25: '4-13',
+      coach: 'John Harbaugh', c: '#1f4fbf', cDark: '#86a3f8', video: 'https://www.youtube.com/watch?v=5w4p9JAmKOo',
+      lead: 'Sie gewinnen die knappen Spiele, werfen tief und laufen bei kurzem Weg fast immer.',
+      keys: [
+        ['Doppelt so viele Siege, aber kaum besser', 'In engen Spielen (höchstens 8 Punkte Abstand) steht es 7-3-1, 2025 war es 1-7. Bei der Punktdifferenz ging es nur von Rang 22 auf Rang 21.'],
+        ['Harbaugh brachte seine Handschrift mit', 'Bei 3. [[Down]] und 1 bis 2 Yards laufen die Giants in 89 % der Fälle, öfter als alle anderen. Auch Baltimore lag da von 2018 bis 2025 jedes Jahr unter den ersten drei.'],
+        ['Skattebo ist die Nummer 1, teilt aber', 'Im Schnitt spielt er 58 % der Spielzüge, seit Tracys Rückkehr in Week 14 noch 47 %. Das ist typisch für Harbaugh: In Baltimore spielte seine Nummer 1 seit 2016 jedes Jahr weniger als bei den meisten Teams (Rang 24 bis 32).'],
+      ],
+      claims: [
+        { say: 'Harbaugh und Greg Roman setzen auf schwere Aufstellungen.', gilt: 'ja',
+          now: '1,7 [[Tight End|Tight Ends]] und [[Fullback|Fullbacks]] pro Spielzug (Rang 5), 2025 waren es 1,4 (Rang 19). Harbaughs Ravens lagen 2025 auf Rang 1.',
+          so: 'Der Gewinner ist Isaiah Likely: 879 Yards und 10 Touchdowns, nur ein Tight End hat mehr Touchdowns.' },
+        { say: 'Die Offense wird zu verspielt: viele RPOs und Screens, wenig tiefe Pässe.', gilt: 'nein',
+          now: 'Das Gegenteil. [[RPO|RPOs]] fielen von 12 % auf 5 % (Rang 2 auf 13). Im Schnitt fliegen Pässe 10,2 [[Luftyards]] weit, so viel wie bei keinem anderen Team.',
+          so: 'Der Ertrag ist nur Mittelmaß: Bei Pässen ab 20 Luftyards liegen sie nach [[EPA]] auf Rang 19.' },
+        { say: 'Die Aufstellung verrät, ob Lauf oder Pass kommt.', gilt: 'nein',
+          now: '[[Under Center]] laufen sie 44 Prozentpunkte öfter als aus der Shotgun. Ligaweit sind es 47.',
+          so: 'Verräterisch ist die Distanz. Bei 2. Down und 3 bis 6 Yards passen nur zwei Teams seltener.' },
+        { say: 'Dennard Wilson lässt wenig blitzen.', gilt: 'nein',
+          now: 'Nur in den ersten drei Spielen (26 %, Rang 22). Seit dem Kreuzbandriss von Brian Burns kommt der [[Blitz]] bei 41 % der Pässe (Rang 3).',
+          so: 'Ein Coach ändert seine Gewohnheit, wenn das Personal fehlt. Mit Blitz steht die Defense in dieser Zeit auf Rang 19.' },
+        { say: 'Ohne Dexter Lawrence muss D.J. Reader die Mitte halten.', gilt: 'ja',
+          now: 'Sie hält deutlich besser. Die Laufabwehr stieg nach [[EPA]] von Rang 32 auf Rang 8.',
+          so: 'Nach Yards pro Lauf ist es nur Rang 20. Lange Läufe gibt es seltener: 10 statt 16 % gehen über mindestens 10 Yards.' },
+        { say: 'Arvell Reese wird als Linebacker etwas Besonderes.', gilt: 'ja',
+          now: 'Er verpasst fast keinen Spielzug und kommt auf 5,5 [[Sack|Sacks]] und 2 Interceptions.',
+          so: 'Nur Abdul Carter hat im Team mehr Sacks (6).' },
+        { say: 'Malik Nabers könnte sechs bis acht Spiele fehlen.', gilt: 'nein',
+          now: 'Er hat alle 15 Spiele gemacht: 134 [[Anspiel|Anspiele]] (Rang 7 der Receiver) und 1.045 Yards.',
+          so: 'Er und Likely bekommen zusammen mehr als die Hälfte der Pässe.' },
+        { say: 'Malachi Fields fängt drei bis vier Bälle pro Spiel, zwei davon sind groß.', gilt: 'teils',
+          now: 'Rund zwei Fänge pro Spiel, dafür 17 Yards pro Fang (553 Yards).',
+          so: 'Er steht bei über 80 % der Spielzüge auf dem Feld und ist klar die Nummer 2 der Receiver.' },
+        { say: 'Die Offensive Line ist gut besetzt.', gilt: 'teils',
+          now: 'Andrew Thomas überzeugt. Insgesamt reicht es nur zu Rang 25 beim Schutz vor Sacks und Rang 20 bei erfolgreichen Läufen.',
+          so: 'Center Schmitz fehlte neun Spiele, am Sonntag fehlt Francis Mauigoa.' },
+        { say: 'Jaxson Dart könnte unter den neuen Coaches zurückfallen.', gilt: 'offen',
+          now: 'Er verletzte sich in Week 2 am Knie, nach 39 [[Dropback|Dropbacks]]. Seitdem spielten Winston und McCarthy.',
+          so: 'Jetzt fehlt auch McCarthy (Daumen). In Dallas startet Jameis Winston.' },
+        { say: 'Beim Verspielen von Führungen kann es nicht schlimmer werden.', gilt: 'ja',
+          now: '2025 verloren sie fünf Spiele nach zweistelliger Führung, mehr als alle anderen. 2026 war es eins von acht.',
+          so: 'Auf enge Siege ist aber kein Verlass, sie halten ligaweit nicht.' },
+        { say: 'Es werden fünf bis neun Siege.', gilt: 'ja',
+          now: '8-6-1 bei zwei ausstehenden Spielen.',
+          so: 'Gewinnen sie in Dallas und Washington siegt nicht, sind sie Meister der NFC East.' },
+      ],
+      ranks: [
+        [17, '22,4', 21, '21,6'], [26, '25,8', 20, '23,0'], [19, '+0,03', 17, '+0,04'], [15, '−0,01', 20, '−0,06'], [19, '42 %', 20, '42 %'],
+        [13, '2,6', 24, '1,5'], [23, '7,7 %', 25, '7,9 %'], [16, '+0,04', 22, '+0,06'], [32, '+0,13', 8, '−0,05'], [15, '2,3', 24, '2,0'], [25, '0,9', 11, '1,4'],
+      ],
+    },
   ],
 
   // Welche Trainer-Gewohnheiten halten? r = Zusammenhang gerade/ungerade Wochen, 288 Team-Saisons 2018–2026
@@ -147,24 +205,40 @@ MFHFB.teamakten = {
 
   general: [
     ['Muster zeigen den Spielplan, nicht den Sieger', 'Wir haben 16 Duelle von Trainer-Mustern in 1.436 Team-Spielen getestet. 15 davon machten die Prognose nicht besser.'],
-    ['Aufstellungen ziehen eher mit um als Ziele', 'Drew Petzing brachte seine zwei [[Tight End|Tight Ends]] aus Arizona mit nach Detroit, die vielen Pässe auf sie aber nicht. Wer den Ball bekommt, hängt an den Spielern.'],
+    ['Aufstellung und Tempo ziehen mit dem Coach um', 'Das sagt Bootleg Football, und unser Test passt dazu: Bei 16 Wechseln von Head Coaches seit 2016 kamen schwere Aufstellungen (r = 0,62) und die Zahl der Spielzüge (0,61) mit, Vorlieben für Lauf oder Pass kaum (0,2 bis 0,3). Die Stichprobe ist klein.'],
+    ['Die Ziele ziehen nicht mit um', 'Drew Petzing brachte seine zwei [[Tight End|Tight Ends]] aus Arizona mit nach Detroit, die vielen Pässe auf sie aber nicht. Wer den Ball bekommt, hängt an den Spielern.'],
     ['Ballgewinne halten nicht', 'Viele [[Ballgewinn|Ballgewinne]] in der ersten Saisonhälfte sagen fast nichts über die zweite (320 Team-Saisons).'],
+    ['Enge Siege halten nicht', 'Wer in der ersten Saisonhälfte die knappen Spiele gewinnt, tut das in der zweiten nicht öfter (r = 0,07, 572 Team-Saisons). Die Punktdifferenz hält deutlich besser (0,50).'],
     ['Bei Tight Ends zählt der Anteil an den Pässen', 'In 3.480 Spielen half er der Prognose am meisten. Viel [[Manndeckung]] beim Gegner machte keinen Unterschied (1.301 Spiele).'],
   ],
 
-  game: {
-    title: 'Lions bei den Bears', when: 'Sonntag, 3.1.2027, 22:25 Uhr', tip: 'Unser Tipp: Bears 27:24, Siegchance rund 67 %',
-    points: [
-      ['Chicago mit dem Ball', 'Bei kurzem 2. [[Down]] ist [[Play-Action]] auf Loveland oder Swift wahrscheinlich. Ohne Campbell ist die Mitte bei Detroit anfälliger.'],
-      ['Detroit mit dem Ball', 'Der Lauf wäre gegen Chicagos Defense der richtige Hebel (Rang 20). Ohne Sewell fehlt dafür der wichtigste Blocker.'],
-      ['Colston Loveland', 'Unsere Rechnung sieht ihn bei rund 12 [[PPR]]-Punkten. Die Spanne ist groß: Bei ähnlichen Prognosen lag die Hälfte der Ergebnisse zwischen 6 und 15.'],
-    ],
-  },
+  // Nächstes Spiel, erscheint bei allen Teams aus `teams`
+  games: [
+    {
+      teams: ['bears', 'lions'],
+      title: 'Lions bei den Bears', when: 'Sonntag, 3.1.2027, 22:25 Uhr', tip: 'Unser Tipp: Bears 27:24, Siegchance rund 67 %',
+      points: [
+        ['Chicago mit dem Ball', 'Bei kurzem 2. [[Down]] ist [[Play-Action]] auf Loveland oder Swift wahrscheinlich. Ohne Campbell ist die Mitte bei Detroit anfälliger.'],
+        ['Detroit mit dem Ball', 'Der Lauf wäre gegen Chicagos Defense der richtige Hebel (Rang 20). Ohne Sewell fehlt dafür der wichtigste Blocker.'],
+        ['Colston Loveland', 'Unsere Rechnung sieht ihn bei rund 12 [[PPR]]-Punkten. Die Spanne ist groß: Bei ähnlichen Prognosen lag die Hälfte der Ergebnisse zwischen 6 und 15.'],
+      ],
+    },
+    {
+      teams: ['giants'],
+      title: 'Giants bei den Cowboys', when: 'Sonntag, 3.1.2027, 19:00 Uhr', tip: 'Die Buchmacher sehen Dallas knapp vorn, rund 58 %',
+      points: [
+        ['New York mit dem Ball', 'Dallas hat die schwächste Laufabwehr der Liga (155 Yards pro Spiel). Das passt zu schweren Aufstellungen und Läufen bei kurzem Weg.'],
+        ['Dallas mit dem Ball', 'Der Pass um Dak Prescott ist stark (Rang 5). Gegen den [[Blitz]] war es nur Rang 13, solche Unterschiede halten aber selten. CeeDee Lamb fehlt wohl nach einer Gehirnerschütterung.'],
+        ['Cam Skattebo', 'Unsere Rechnung sieht ihn bei 12 bis 14 [[PPR]]-Punkten. Der Gegner hilft, die Aufteilung mit Tracy bremst.'],
+      ],
+    },
+  ],
 
   sources: [
-    ['Bootleg Football', 'Die Aussagen stammen aus den Saisonvorschauen vom Sommer 2026 von Brett Kollmann und EJ Snyder. Ihr Podcast, ihr Projekt. Hier sinngemäß auf Deutsch zusammengefasst.', 'https://www.youtube.com/watch?v=xs-E7vDi_v8', 'Folge zu den Lions'],
+    ['Bootleg Football', 'Die Aussagen stammen aus den Saisonvorschauen vom Sommer 2026 von Brett Kollmann und EJ Snyder. Ihr Podcast, ihr Projekt. Hier sinngemäß auf Deutsch zusammengefasst. Ihre Ränge können leicht abweichen, weil sie zum Beispiel Läufe des Quarterbacks anders zählen.', '', ''],
     ['nflverse', 'Play-by-Play, Spielplan und Snap-Daten. Alle Auswertungen daraus sind unsere.', 'https://github.com/nflverse', 'nflverse'],
-    ['FTN Data', 'Charting zu Play-Action und Pass Rushern, über nflverse, Lizenz CC-BY-SA 4.0.', 'https://www.ftnfantasy.com', 'FTN'],
+    ['FTN Data', 'Charting zu Play-Action, RPOs, Screens und Blitzes, über nflverse, Lizenz CC-BY-SA 4.0.', 'https://www.ftnfantasy.com', 'FTN'],
     ['FOX Sports', 'Zahlen von Next Gen Stats zu Detroits Deckung in der Saison 2026.', 'https://www.foxsports.com/stories/nfl/how-the-detroit-lions-defense-transformed-into-capable-unit-ahead-of-matchup-vs-bears', 'Artikel'],
+    ['Giants.com', 'Verletzungen und Playoff-Szenarien vor Week 17.', 'https://www.giants.com/news/injury-report-statuses-for-giants-vs-cowboys-week-17', 'Report vom 1.1.2027'],
   ],
 };

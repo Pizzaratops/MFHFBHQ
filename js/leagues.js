@@ -470,7 +470,7 @@ const HUB_TOOLS = [
     short: 'Was über NFL-Teams wirklich stimmt',
     emoji: '🗂️',
     href: 'teamakten/',
-    chips: ['Bears', 'Lions', 'Aussagen im Check'],
+    chips: ['Bears', 'Lions', 'Giants'],
     accent: '#0e9488',
     accent2: '#13294b',
   },
