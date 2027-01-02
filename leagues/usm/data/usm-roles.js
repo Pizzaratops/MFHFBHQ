@@ -2,7 +2,7 @@
 // kind 'out' = Mitspieler fehlt aktuell, 'back' = Mitspieler ist gerade zurück; with/without = Spiele mit/ohne ihn.
 // pf = Fouls je Minute je Spieler (Schlüssel aus core/names.js), pfBase = Schnitt je Position.
 const USM_ROLES = {
- "updated": "2027-01-01T22:10:56.693Z",
+ "updated": "2027-01-02T11:35:40.209Z",
  "players": {
   "Jared McCain": [
    {
@@ -197,9 +197,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 16,
+     "g": 17,
      "min": 11.8,
-     "fpg": 5.8
+     "fpg": 5.6
     },
     "without": {
      "g": 10,
@@ -213,9 +213,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 19,
-     "min": 13.2,
-     "fpg": 7.2
+     "g": 20,
+     "min": 13.1,
+     "fpg": 6.9
     },
     "without": {
      "g": 7,
@@ -236,25 +236,9 @@ const USM_ROLES = {
      "fpg": 10.4
     },
     "without": {
-     "g": 17,
-     "min": 30,
-     "fpg": 20.7
-    }
-   },
-   {
-    "mate": "Paul Reed",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 17,
-     "min": 25.6,
-     "fpg": 17.2
-    },
-    "without": {
-     "g": 5,
-     "min": 32,
-     "fpg": 22.2
+     "g": 18,
+     "min": 29.9,
+     "fpg": 20.9
     }
    }
   ],
@@ -276,57 +260,21 @@ const USM_ROLES = {
     }
    }
   ],
-  "Sam Hauser": [
+  "Carter Bryant": [
    {
-    "mate": "Payton Pritchard",
-    "kind": "back",
-    "status": null,
-    "ret": null,
+    "mate": "De'Aaron Fox",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-06",
     "with": {
-     "g": 31,
-     "min": 19.6,
-     "fpg": 9.9
+     "g": 22,
+     "min": 14.2,
+     "fpg": 6
     },
     "without": {
-     "g": 3,
-     "min": 28.7,
-     "fpg": 18.6
-    }
-   }
-  ],
-  "Baylor Scheierman": [
-   {
-    "mate": "Payton Pritchard",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 30,
-     "min": 19.2,
-     "fpg": 10.3
-    },
-    "without": {
-     "g": 3,
-     "min": 28.7,
-     "fpg": 24.4
-    }
-   }
-  ],
-  "Mike Conley": [
-   {
-    "mate": "Payton Pritchard",
-    "kind": "back",
-    "status": null,
-    "ret": null,
-    "with": {
-     "g": 10,
-     "min": 9.6,
-     "fpg": 8.8
-    },
-    "without": {
-     "g": 3,
-     "min": 17.7,
-     "fpg": 14.1
+     "g": 15,
+     "min": 21.5,
+     "fpg": 11.9
     }
    }
   ],
@@ -387,7 +335,7 @@ const USM_ROLES = {
     "mate": "Terrence Shannon Jr.",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-05",
+    "ret": "2027-01-02",
     "with": {
      "g": 23,
      "min": 31.7,
@@ -565,9 +513,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 18,
-     "min": 16.5,
-     "fpg": 9.2
+     "g": 19,
+     "min": 16.9,
+     "fpg": 9.3
     },
     "without": {
      "g": 6,
@@ -586,9 +534,9 @@ const USM_ROLES = {
      "fpg": 6.1
     },
     "without": {
-     "g": 10,
+     "g": 11,
      "min": 24.1,
-     "fpg": 16.9
+     "fpg": 16.3
     }
    },
    {
@@ -602,9 +550,9 @@ const USM_ROLES = {
      "fpg": 6.9
     },
     "without": {
-     "g": 14,
-     "min": 22,
-     "fpg": 13.2
+     "g": 15,
+     "min": 22.1,
+     "fpg": 13
     }
    },
    {
@@ -618,9 +566,9 @@ const USM_ROLES = {
      "fpg": 8.3
     },
     "without": {
-     "g": 7,
-     "min": 23.1,
-     "fpg": 16.3
+     "g": 8,
+     "min": 23.3,
+     "fpg": 15.6
     }
    }
   ],
@@ -631,9 +579,9 @@ const USM_ROLES = {
     "status": null,
     "ret": null,
     "with": {
-     "g": 29,
-     "min": 23.3,
-     "fpg": 18.5
+     "g": 30,
+     "min": 23.5,
+     "fpg": 18.8
     },
     "without": {
      "g": 6,
@@ -652,8 +600,8 @@ const USM_ROLES = {
      "fpg": 16.2
     },
     "without": {
-     "g": 11,
-     "min": 31.7,
+     "g": 12,
+     "min": 31.5,
      "fpg": 28.8
     }
    },
@@ -668,9 +616,25 @@ const USM_ROLES = {
      "fpg": 16.4
     },
     "without": {
-     "g": 16,
-     "min": 30.3,
-     "fpg": 24.6
+     "g": 17,
+     "min": 30.2,
+     "fpg": 24.8
+    }
+   },
+   {
+    "mate": "Ryan Rollins",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-03",
+    "with": {
+     "g": 31,
+     "min": 23.8,
+     "fpg": 19.4
+    },
+    "without": {
+     "g": 5,
+     "min": 28.6,
+     "fpg": 26.7
     }
    }
   ],
@@ -686,9 +650,9 @@ const USM_ROLES = {
      "fpg": 11.5
     },
     "without": {
-     "g": 13,
-     "min": 28.1,
-     "fpg": 17.1
+     "g": 14,
+     "min": 27.4,
+     "fpg": 16.9
     }
    }
   ],
@@ -790,9 +754,9 @@ const USM_ROLES = {
      "fpg": 16.3
     },
     "without": {
-     "g": 11,
-     "min": 31.1,
-     "fpg": 22.5
+     "g": 12,
+     "min": 31.5,
+     "fpg": 21.9
     }
    },
    {
@@ -806,9 +770,25 @@ const USM_ROLES = {
      "fpg": 16.4
     },
     "without": {
-     "g": 9,
-     "min": 30.3,
-     "fpg": 23.7
+     "g": 10,
+     "min": 30.9,
+     "fpg": 22.9
+    }
+   },
+   {
+    "mate": "Ryan Rollins",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-03",
+    "with": {
+     "g": 31,
+     "min": 24.9,
+     "fpg": 17.1
+    },
+    "without": {
+     "g": 5,
+     "min": 32.8,
+     "fpg": 24.4
     }
    }
   ],
@@ -866,30 +846,12 @@ const USM_ROLES = {
     }
    }
   ],
-  "Alex Sarr": [
-   {
-    "mate": "Kyshawn George",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-03",
-    "with": {
-     "g": 30,
-     "min": 26.5,
-     "fpg": 17.4
-    },
-    "without": {
-     "g": 3,
-     "min": 31.7,
-     "fpg": 27.2
-    }
-   }
-  ],
   "Baba Miller": [
    {
     "mate": "Darius Garland",
-    "kind": "back",
-    "status": null,
-    "ret": null,
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-03",
     "with": {
      "g": 22,
      "min": 11.6,
@@ -932,9 +894,43 @@ const USM_ROLES = {
      "fpg": 7
     },
     "without": {
+     "g": 11,
+     "min": 24.9,
+     "fpg": 20.1
+    }
+   }
+  ],
+  "Morez Johnson Jr.": [
+   {
+    "mate": "Kyrie Irving",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-02",
+    "with": {
+     "g": 19,
+     "min": 17.9,
+     "fpg": 10.2
+    },
+    "without": {
+     "g": 12,
+     "min": 24.6,
+     "fpg": 15.4
+    }
+   },
+   {
+    "mate": "P.J. Washington",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-04",
+    "with": {
+     "g": 21,
+     "min": 18,
+     "fpg": 8.9
+    },
+    "without": {
      "g": 10,
-     "min": 24.7,
-     "fpg": 19.8
+     "min": 25.9,
+     "fpg": 19.2
     }
    }
   ],
@@ -950,9 +946,9 @@ const USM_ROLES = {
      "fpg": 8.3
     },
     "without": {
-     "g": 8,
-     "min": 24,
-     "fpg": 15.7
+     "g": 9,
+     "min": 25.1,
+     "fpg": 17.7
     }
    },
    {
@@ -966,9 +962,9 @@ const USM_ROLES = {
      "fpg": 8.8
     },
     "without": {
-     "g": 9,
-     "min": 22.8,
-     "fpg": 14.3
+     "g": 10,
+     "min": 23.9,
+     "fpg": 16.2
     }
    }
   ],
@@ -984,9 +980,25 @@ const USM_ROLES = {
      "fpg": 10.1
     },
     "without": {
-     "g": 4,
-     "min": 21.3,
-     "fpg": 18.7
+     "g": 5,
+     "min": 20.8,
+     "fpg": 16.5
+    }
+   },
+   {
+    "mate": "Ryan Rollins",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-03",
+    "with": {
+     "g": 20,
+     "min": 16.4,
+     "fpg": 9.2
+    },
+    "without": {
+     "g": 5,
+     "min": 21.6,
+     "fpg": 20
     }
    }
   ],
@@ -1013,7 +1025,7 @@ const USM_ROLES = {
     "mate": "Rui Hachimura",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-02",
+    "ret": "2027-01-03",
     "with": {
      "g": 3,
      "min": 23.3,
@@ -1031,7 +1043,7 @@ const USM_ROLES = {
     "mate": "Rui Hachimura",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-02",
+    "ret": "2027-01-03",
     "with": {
      "g": 3,
      "min": 15.7,
@@ -1041,6 +1053,24 @@ const USM_ROLES = {
      "g": 4,
      "min": 24.5,
      "fpg": 16.2
+    }
+   }
+  ],
+  "Zaccharie Risacher": [
+   {
+    "mate": "P.J. Washington",
+    "kind": "out",
+    "status": "Out",
+    "ret": "2027-01-04",
+    "with": {
+     "g": 22,
+     "min": 23.5,
+     "fpg": 12.9
+    },
+    "without": {
+     "g": 10,
+     "min": 28.3,
+     "fpg": 18
     }
    }
   ],
@@ -1062,30 +1092,12 @@ const USM_ROLES = {
     }
    }
   ],
-  "Morez Johnson Jr.": [
-   {
-    "mate": "P.J. Washington",
-    "kind": "out",
-    "status": "Out",
-    "ret": "2027-01-04",
-    "with": {
-     "g": 21,
-     "min": 18,
-     "fpg": 8.9
-    },
-    "without": {
-     "g": 9,
-     "min": 25.7,
-     "fpg": 18.5
-    }
-   }
-  ],
   "Joan Beringer": [
    {
     "mate": "Terrence Shannon Jr.",
     "kind": "out",
     "status": "Out",
-    "ret": "2027-01-05",
+    "ret": "2027-01-02",
     "with": {
      "g": 21,
      "min": 18.9,
