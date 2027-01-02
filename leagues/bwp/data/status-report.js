@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2027-01-02T12:03:34.646Z",
+  "generatedAt": "2027-01-02T14:03:26.588Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -1156,7 +1156,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 7.4,
           "last3AvgPoints": 8.8,
-          "projPoints": 7.4
+          "projPoints": 7.3
         },
         {
           "name": "Derrick Henry",
@@ -1544,7 +1544,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 22.3
+          "projPoints": 22.1
         },
         {
           "name": "Jordan Mason",
@@ -1693,7 +1693,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": null,
           "last3AvgPoints": 1.4,
-          "projPoints": 6.2
+          "projPoints": 6.1
         },
         {
           "name": "Gavin Bartholomew",
@@ -1748,7 +1748,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 5.4,
           "last3AvgPoints": 6.8,
-          "projPoints": 5.5
+          "projPoints": 5.4
         },
         {
           "name": "Sam Roush",
@@ -1825,7 +1825,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 3.7,
           "last3AvgPoints": 8.3,
-          "projPoints": 11.2
+          "projPoints": 11.1
         },
         {
           "name": "Courtland Sutton",
@@ -1902,7 +1902,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 4.6,
           "last3AvgPoints": 15.9,
-          "projPoints": 22.3
+          "projPoints": 22.1
         },
         {
           "name": "Rashid Shaheed",
@@ -2426,7 +2426,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 14.9,
           "last3AvgPoints": 8,
-          "projPoints": 11.7
+          "projPoints": 11.6
         },
         {
           "name": "Mike Evans",
@@ -4168,7 +4168,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.7,
           "last3AvgPoints": 5.2,
-          "projPoints": 6.9
+          "projPoints": 6.7
         },
         {
           "name": "De'Von Achane",
