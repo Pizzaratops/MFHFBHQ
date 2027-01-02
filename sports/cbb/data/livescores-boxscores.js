@@ -3505,7 +3505,7 @@ const LIVESCORES_BOXSCORES = {
           { name: "Mekhi Lowery", min: 31, pts: 10, reb: 4, ast: 3, stl: 1, blk: 2, to: 1, tpm: 1, fgm: 4, fga: 8, ftm: 1, fta: 3, composite: 4.08, zScores: { pts: 0.381, reb: 0.471, ast: 0.941, stl: 0.602, blk: 3.016, tpm: 0.261, fgImpact: -0.024, ftImpact: -1.499, to: -0.073 } },
           { name: "Benny Gealer", min: 34, pts: 26, reb: 2, ast: 2, stl: 0, blk: 0, to: 1, tpm: 6, fgm: 6, fga: 14, ftm: 8, fta: 9, composite: 7.55, zScores: { pts: 2.623, reb: -0.309, ast: 0.285, stl: -0.625, blk: -0.349, tpm: 4.575, fgImpact: -0.892, ftImpact: 2.317, to: -0.073 } },
           { name: "Gabe Cupps", min: 23, pts: 2, reb: 1, ast: 4, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 1, fga: 4, ftm: 0, fta: 0, composite: -1.13, zScores: { pts: -0.74, reb: -0.699, ast: 1.598, stl: 0.602, blk: -0.349, tpm: -0.602, fgImpact: -0.862, ftImpact: 0, to: -0.073 } },
-          { name: "Nano Barrantes", min: 4, pts: 0, reb: 1, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.62, zScores: { pts: -1.021, reb: -0.699, ast: -1.028, stl: -0.625, blk: -0.349, tpm: -0.602, fgImpact: 0, ftImpact: 0, to: 0.701 } },
+          { name: "Nano Barrantes", min: 5, pts: 0, reb: 1, ast: 0, stl: 0, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 0, ftm: 0, fta: 0, composite: -3.62, zScores: { pts: -1.021, reb: -0.699, ast: -1.028, stl: -0.625, blk: -0.349, tpm: -0.602, fgImpact: 0, ftImpact: 0, to: 0.701 } },
           { name: "Lucas Scroggins", min: 11, pts: 4, reb: 4, ast: 0, stl: 0, blk: 1, to: 0, tpm: 0, fgm: 2, fga: 2, ftm: 0, fta: 0, composite: 0.63, zScores: { pts: -0.46, reb: 0.471, ast: -1.028, stl: -0.625, blk: 1.334, tpm: -0.602, fgImpact: 0.845, ftImpact: 0, to: 0.701 } },
           { name: "Jayce Nathaniel", min: 16, pts: 2, reb: 3, ast: 0, stl: 1, blk: 0, to: 1, tpm: 0, fgm: 1, fga: 4, ftm: 0, fta: 0, composite: -2.97, zScores: { pts: -0.74, reb: 0.081, ast: -1.028, stl: 0.602, blk: -0.349, tpm: -0.602, fgImpact: -0.862, ftImpact: 0, to: -0.073 } },
           { name: "Andy Johnson", min: 17, pts: 2, reb: 0, ast: 1, stl: 1, blk: 0, to: 0, tpm: 0, fgm: 0, fga: 5, ftm: 2, fta: 2, composite: -3.17, zScores: { pts: -0.74, reb: -1.089, ast: -0.372, stl: 0.602, blk: -0.349, tpm: -0.602, fgImpact: -2.141, ftImpact: 0.818, to: 0.701 } },
@@ -3525,6 +3525,1072 @@ const LIVESCORES_BOXSCORES = {
           { name: "Ethan Sage", min: 15, pts: 1, reb: 3, ast: 1, stl: 0, blk: 1, to: 1, tpm: 0, fgm: 0, fga: 0, ftm: 1, fta: 2, composite: -1.68, zScores: { pts: -0.88, reb: 0.081, ast: -0.372, stl: -0.625, blk: 1.334, tpm: -0.602, fgImpact: 0, ftImpact: -0.545, to: -0.073 } },
           { name: "Aleksa Ristic", min: 14, pts: 3, reb: 2, ast: 2, stl: 0, blk: 0, to: 1, tpm: 1, fgm: 1, fga: 3, ftm: 0, fta: 0, composite: -1.84, zScores: { pts: -0.6, reb: -0.309, ast: 0.285, stl: -0.625, blk: -0.349, tpm: 0.261, fgImpact: -0.434, ftImpact: 0, to: -0.073 } },
           { name: "Cooper Haynes", min: 15, pts: 9, reb: 0, ast: 0, stl: 1, blk: 0, to: 0, tpm: 2, fgm: 2, fga: 3, ftm: 3, fta: 3, composite: 1.84, zScores: { pts: 0.241, reb: -1.089, ast: -1.028, stl: 0.602, blk: -0.349, tpm: 1.123, fgImpact: 0.416, ftImpact: 1.226, to: 0.701 } }
+        ]
+      }
+    }
+    ]
+  },
+    "2027-01-02": {
+    games: [
+      {
+      id: "401922769",
+      line: "Arizona Wildcats @ Iowa State Cyclones (1/2 - 12:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 12:00 PM EST",
+      away: {
+        abbr: "Ariz", name: "Arizona Wildcats", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "IaSt", name: "Iowa State Cyclones", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922774",
+      line: "Texas Tech Red Raiders @ Cincinnati Bearcats (1/2 - 12:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 12:00 PM EST",
+      away: {
+        abbr: "TxTch", name: "Texas Tech Red Raiders", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Cin", name: "Cincinnati Bearcats", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922772",
+      line: "Kansas State Wildcats @ Baylor Bears (1/2 - 12:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 12:00 PM EST",
+      away: {
+        abbr: "KSU", name: "Kansas State Wildcats", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Baylor", name: "Baylor Bears", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401921898",
+      line: "Rutgers Scarlet Knights @ Purdue Boilermakers (1/2 - 12:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 12:00 PM EST",
+      away: {
+        abbr: "Rut", name: "Rutgers Scarlet Knights", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Pur", name: "Purdue Boilermakers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401921893",
+      line: "Ohio State Buckeyes @ Iowa Hawkeyes (1/2 - 12:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 12:00 PM EST",
+      away: {
+        abbr: "OhSt", name: "Ohio State Buckeyes", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Iowa", name: "Iowa Hawkeyes", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401920585",
+      line: "Seton Hall Pirates @ Xavier Musketeers (1/2 - 12:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 12:00 PM EST",
+      away: {
+        abbr: "Seton", name: "Seton Hall Pirates", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Xav", name: "Xavier Musketeers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401918105",
+      line: "Georgia Tech Yellow Jackets @ Syracuse Orange (1/2 - 12:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 12:00 PM EST",
+      away: {
+        abbr: "GaTec", name: "Georgia Tech Yellow Jackets", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Syr", name: "Syracuse Orange", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927217",
+      line: "Duquesne Dukes @ VCU Rams (1/2 - 12:30 PM EST)",
+      completed: false,
+      statusText: "1/2 - 12:30 PM EST",
+      away: {
+        abbr: "Duques", name: "Duquesne Dukes", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "VCU", name: "VCU Rams", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401902308",
+      line: "Georgia Bulldogs @ Ole Miss Rebels (1/2 - 1:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 1:00 PM EST",
+      away: {
+        abbr: "UGA", name: "Georgia Bulldogs", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Miss", name: "Ole Miss Rebels", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401918104",
+      line: "Clemson Tigers @ NC State Wolfpack (1/2 - 1:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 1:00 PM EST",
+      away: {
+        abbr: "Clem", name: "Clemson Tigers", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "NCSU", name: "NC State Wolfpack", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922776",
+      line: "West Virginia Mountaineers @ Kansas Jayhawks (1/2 - 1:30 PM EST)",
+      completed: false,
+      statusText: "1/2 - 1:30 PM EST",
+      away: {
+        abbr: "WVU", name: "West Virginia Mountaineers", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Kan", name: "Kansas Jayhawks", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401921782",
+      line: "USC Trojans @ Indiana Hoosiers (1/2 - 2:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:00 PM EST",
+      away: {
+        abbr: "USC", name: "USC Trojans", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Ind", name: "Indiana Hoosiers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401918103",
+      line: "Miami Hurricanes @ Pittsburgh Panthers (1/2 - 2:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:00 PM EST",
+      away: {
+        abbr: "Mia-FL", name: "Miami Hurricanes", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Pitt", name: "Pittsburgh Panthers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927638",
+      line: "UTSA Roadrunners @ Temple Owls (1/2 - 2:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:00 PM EST",
+      away: {
+        abbr: "UTSA", name: "UTSA Roadrunners", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Tem", name: "Temple Owls", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927637",
+      line: "East Carolina Pirates @ UAB Blazers (1/2 - 2:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:00 PM EST",
+      away: {
+        abbr: "ECU", name: "East Carolina Pirates", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "UAB", name: "UAB Blazers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922528",
+      line: "Evansville Purple Aces @ Northern Iowa Panthers (1/2 - 2:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:00 PM EST",
+      away: {
+        abbr: "Evans", name: "Evansville Purple Aces", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "NrthIA", name: "Northern Iowa Panthers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401921897",
+      line: "Oregon Ducks @ Penn State Nittany Lions (1/2 - 2:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:00 PM EST",
+      away: {
+        abbr: "Oreg", name: "Oregon Ducks", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "PSU", name: "Penn State Nittany Lions", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401921895",
+      line: "Washington Huskies @ Michigan Wolverines (1/2 - 2:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:00 PM EST",
+      away: {
+        abbr: "Wash", name: "Washington Huskies", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Mich", name: "Michigan Wolverines", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401920584",
+      line: "Providence Friars @ DePaul Blue Demons (1/2 - 2:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:00 PM EST",
+      away: {
+        abbr: "Prov", name: "Providence Friars", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "DeP", name: "DePaul Blue Demons", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401918100",
+      line: "California Golden Bears @ Duke Blue Devils (1/2 - 2:15 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:15 PM EST",
+      away: {
+        abbr: "Cal", name: "California Golden Bears", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Duke", name: "Duke Blue Devils", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927216",
+      line: "Dayton Flyers @ Davidson Wildcats (1/2 - 2:30 PM EST)",
+      completed: false,
+      statusText: "1/2 - 2:30 PM EST",
+      away: {
+        abbr: "Dayt", name: "Dayton Flyers", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "David", name: "Davidson Wildcats", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922530",
+      line: "Southern Illinois Salukis @ Valparaiso Beacons (1/2 - 3:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 3:00 PM EST",
+      away: {
+        abbr: "SIU", name: "Southern Illinois Salukis", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Valpa", name: "Valparaiso Beacons", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401902304",
+      line: "South Carolina Gamecocks @ LSU Tigers (1/2 - 3:30 PM EST)",
+      completed: false,
+      statusText: "1/2 - 3:30 PM EST",
+      away: {
+        abbr: "SouthCar", name: "South Carolina Gamecocks", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "LSU", name: "LSU Tigers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401921896",
+      line: "Michigan State Spartans @ Nebraska Cornhuskers (1/2 - 3:45 PM EST)",
+      completed: false,
+      statusText: "1/2 - 3:45 PM EST",
+      away: {
+        abbr: "MSU", name: "Michigan State Spartans", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Nebras", name: "Nebraska Cornhuskers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401902306",
+      line: "Kentucky Wildcats @ Oklahoma Sooners (1/2 - 4:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:00 PM EST",
+      away: {
+        abbr: "KY", name: "Kentucky Wildcats", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Okla", name: "Oklahoma Sooners", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927222",
+      line: "St. Bonaventure Bonnies @ Saint Louis Billikens (1/2 - 4:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:00 PM EST",
+      away: {
+        abbr: "StBon", name: "St. Bonaventure Bonnies", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "StLou", name: "Saint Louis Billikens", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927221",
+      line: "Saint Joseph's Hawks @ George Washington Revolutionaries (1/2 - 4:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:00 PM EST",
+      away: {
+        abbr: "StJos", name: "Saint Joseph's Hawks", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "GrgWas", name: "George Washington Revolutionaries", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927218",
+      line: "Fordham Rams @ La Salle Explorers (1/2 - 4:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:00 PM EST",
+      away: {
+        abbr: "Ford", name: "Fordham Rams", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "LaSal", name: "La Salle Explorers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922775",
+      line: "Utah Utes @ UCF Knights (1/2 - 4:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:00 PM EST",
+      away: {
+        abbr: "Utah", name: "Utah Utes", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "UCF", name: "UCF Knights", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401918107",
+      line: "North Carolina Tar Heels @ Boston College Eagles (1/2 - 4:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:00 PM EST",
+      away: {
+        abbr: "UNC", name: "North Carolina Tar Heels", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "BC", name: "Boston College Eagles", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401917395",
+      line: "UC Santa Barbara Gauchos @ UC Riverside Highlanders (1/2 - 4:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:00 PM EST",
+      away: {
+        abbr: "UCSB", name: "UC Santa Barbara Gauchos", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "UCR", name: "UC Riverside Highlanders", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401902303",
+      line: "Missouri Tigers @ Arkansas Razorbacks (1/2 - 4:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:00 PM EST",
+      away: {
+        abbr: "Mizzou", name: "Missouri Tigers", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Ark", name: "Arkansas Razorbacks", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927219",
+      line: "George Mason Patriots @ Rhode Island Rams (1/2 - 4:30 PM EST)",
+      completed: false,
+      statusText: "1/2 - 4:30 PM EST",
+      away: {
+        abbr: "GMas", name: "George Mason Patriots", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "URI", name: "Rhode Island Rams", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922529",
+      line: "Indiana State Sycamores @ Illinois State Redbirds (1/2 - 5:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 5:00 PM EST",
+      away: {
+        abbr: "IndSt", name: "Indiana State Sycamores", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "IlSt", name: "Illinois State Redbirds", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401911422",
+      line: "Hawai'i Rainbow Warriors @ San José State Spartans (1/2 - 5:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 5:00 PM EST",
+      away: {
+        abbr: "HI", name: "Hawai'i Rainbow Warriors", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "SJSU", name: "San José State Spartans", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401902310",
+      line: "Florida Gators @ Texas Longhorns (1/2 - 6:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 6:00 PM EST",
+      away: {
+        abbr: "Fla", name: "Florida Gators", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Tex", name: "Texas Longhorns", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401918102",
+      line: "SMU Mustangs @ Virginia Cavaliers (1/2 - 6:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 6:00 PM EST",
+      away: {
+        abbr: "SMU", name: "SMU Mustangs", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "UVA", name: "Virginia Cavaliers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401921894",
+      line: "UCLA Bruins @ Maryland Terrapins (1/2 - 6:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 6:00 PM EST",
+      away: {
+        abbr: "UCLA", name: "UCLA Bruins", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "MD", name: "Maryland Terrapins", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401927220",
+      line: "Loyola Chicago Ramblers @ Richmond Spiders (1/2 - 6:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 6:00 PM EST",
+      away: {
+        abbr: "LoyIL", name: "Loyola Chicago Ramblers", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Rich", name: "Richmond Spiders", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401918101",
+      line: "Stanford Cardinal @ Louisville Cardinals (1/2 - 6:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 6:00 PM EST",
+      away: {
+        abbr: "Stan", name: "Stanford Cardinal", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Lou", name: "Louisville Cardinals", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401902305",
+      line: "Alabama Crimson Tide @ Mississippi State Bulldogs (1/2 - 6:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 6:00 PM EST",
+      away: {
+        abbr: "Bama", name: "Alabama Crimson Tide", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "MissSt", name: "Mississippi State Bulldogs", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401929178",
+      line: "CSU Pueblo Thunderwolves @ Colorado State Rams (1/2 - 6:30 PM EST)",
+      completed: false,
+      statusText: "1/2 - 6:30 PM EST",
+      away: {
+        abbr: "CSUP", name: "CSU Pueblo Thunderwolves", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "ColSt", name: "Colorado State Rams", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401917599",
+      line: "Denver Pioneers @ San Francisco Dons (1/2 - 7:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 7:00 PM EST",
+      away: {
+        abbr: "Denv", name: "Denver Pioneers", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "USF", name: "San Francisco Dons", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401917597",
+      line: "Santa Clara Broncos @ Pacific Tigers (1/2 - 7:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 7:00 PM EST",
+      away: {
+        abbr: "SCla", name: "Santa Clara Broncos", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Pacif", name: "Pacific Tigers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401921836",
+      line: "Illinois Fighting Illini @ Wisconsin Badgers (1/2 - 8:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:00 PM EST",
+      away: {
+        abbr: "Ill", name: "Illinois Fighting Illini", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Wisc", name: "Wisconsin Badgers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922773",
+      line: "TCU Horned Frogs @ Houston Cougars (1/2 - 8:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:00 PM EST",
+      away: {
+        abbr: "TCU", name: "TCU Horned Frogs", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Hou", name: "Houston Cougars", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401902309",
+      line: "Vanderbilt Commodores @ Tennessee Volunteers (1/2 - 8:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:00 PM EST",
+      away: {
+        abbr: "Vand", name: "Vanderbilt Commodores", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Tenn", name: "Tennessee Volunteers", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401924917",
+      line: "North Dakota Fighting Hawks @ UNLV Rebels (1/2 - 8:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:00 PM EST",
+      away: {
+        abbr: "UND", name: "North Dakota Fighting Hawks", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "UNLV", name: "UNLV Rebels", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922771",
+      line: "Colorado Buffaloes @ Oklahoma State Cowboys (1/2 - 8:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:00 PM EST",
+      away: {
+        abbr: "Col", name: "Colorado Buffaloes", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "OkSt", name: "Oklahoma State Cowboys", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401917598",
+      line: "Pepperdine Waves @ Portland Pilots (1/2 - 8:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:00 PM EST",
+      away: {
+        abbr: "Pepp", name: "Pepperdine Waves", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Portl", name: "Portland Pilots", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401911537",
+      line: "New Mexico Lobos @ UTEP Miners (1/2 - 8:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:00 PM EST",
+      away: {
+        abbr: "NM", name: "New Mexico Lobos", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "UTEP", name: "UTEP Miners", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401911403",
+      line: "Grand Canyon Lopes @ UC Davis Aggies (1/2 - 8:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:00 PM EST",
+      away: {
+        abbr: "GrCan", name: "Grand Canyon Lopes", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "UCDav", name: "UC Davis Aggies", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401911438",
+      line: "Nevada Wolf Pack @ Wyoming Cowboys (1/2 - 8:15 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:15 PM EST",
+      away: {
+        abbr: "Nev", name: "Nevada Wolf Pack", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Wyo", name: "Wyoming Cowboys", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401902307",
+      line: "Auburn Tigers @ Texas A&M Aggies (1/2 - 8:30 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:30 PM EST",
+      away: {
+        abbr: "Aub", name: "Auburn Tigers", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "TAMU", name: "Texas A&M Aggies", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401918106",
+      line: "Virginia Tech Hokies @ Wake Forest Demon Deacons (1/2 - 8:30 PM EST)",
+      completed: false,
+      statusText: "1/2 - 8:30 PM EST",
+      away: {
+        abbr: "VaTec", name: "Virginia Tech Hokies", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "Wake", name: "Wake Forest Demon Deacons", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401917396",
+      line: "UC San Diego Tritons @ Long Beach State Beach (1/2 - 9:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 9:00 PM EST",
+      away: {
+        abbr: "UCSD", name: "UC San Diego Tritons", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "LBSU", name: "Long Beach State Beach", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401922770",
+      line: "BYU Cougars @ Arizona State Sun Devils (1/2 - 10:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 10:00 PM EST",
+      away: {
+        abbr: "BYU", name: "BYU Cougars", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "AzSt", name: "Arizona State Sun Devils", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401917596",
+      line: "Loyola Marymount Lions @ Seattle U Redhawks (1/2 - 10:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 10:00 PM EST",
+      away: {
+        abbr: "LoyMa", name: "Loyola Marymount Lions", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "SeatU", name: "Seattle U Redhawks", score: null,
+        players: [
+
+        ]
+      }
+    },
+      {
+      id: "401917595",
+      line: "San Diego Toreros @ Saint Mary's Gaels (1/2 - 10:00 PM EST)",
+      completed: false,
+      statusText: "1/2 - 10:00 PM EST",
+      away: {
+        abbr: "USD", name: "San Diego Toreros", score: null,
+        players: [
+
+        ]
+      },
+      home: {
+        abbr: "StMar", name: "Saint Mary's Gaels", score: null,
+        players: [
+
         ]
       }
     }
