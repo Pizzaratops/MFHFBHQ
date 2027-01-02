@@ -12,7 +12,7 @@ const LINEUP_CHECK = {
  "season": 2026,
  "week": 17,
  "round": "Finale",
- "checked": "2027-01-02T06:03:40.640Z",
+ "checked": "2027-01-02T08:03:59.254Z",
  "main": "2027-01-03T18:00:00.000Z",
  "last": "2027-01-05T01:15:00.000Z",
  "teams": [
@@ -21,21 +21,6 @@ const LINEUP_CHECK = {
   "dickvanhurik",
   "r4xon"
  ],
- "issues": [
-  {
-   "team": "giantmarv",
-   "key": "giantmarv|DeVonta Smith",
-   "player": "DeVonta Smith",
-   "pos": "WR",
-   "slot": "WR",
-   "nfl": "PHI",
-   "type": "out",
-   "status": "O",
-   "kickoff": "2027-01-03T21:25:00.000Z",
-   "text": "DeVonta Smith (WR) ist Out",
-   "frist": "2027-01-03T21:25:00.000Z",
-   "since": "2027-01-01T22:03:38.894Z"
-  }
- ],
+ "issues": [],
  "log": {}
 };
