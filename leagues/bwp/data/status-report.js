@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2027-01-02T10:03:37.723Z",
+  "generatedAt": "2027-01-02T11:14:37.644Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -3535,9 +3535,9 @@ const STATUS_REPORT_DATA = {
           "name": "CeeDee Lamb",
           "pos": "WR",
           "nfl": "DAL",
-          "isStarter": true,
+          "isStarter": false,
           "status": "D",
-          "flag": true,
+          "flag": false,
           "lastGamePoints": 11.2,
           "last3AvgPoints": 5.1,
           "projPoints": 0
@@ -3700,7 +3700,7 @@ const STATUS_REPORT_DATA = {
           "name": "Caleb Douglas",
           "pos": "WR",
           "nfl": "MIA",
-          "isStarter": false,
+          "isStarter": true,
           "status": null,
           "flag": false,
           "lastGamePoints": 26,
@@ -3719,7 +3719,7 @@ const STATUS_REPORT_DATA = {
           "projPoints": 17
         }
       ],
-      "flaggedCount": 1,
+      "flaggedCount": 0,
       "po": {
         "week": 17,
         "state": "raus"
@@ -3843,7 +3843,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 6.9,
           "last3AvgPoints": 6.9,
-          "projPoints": 6.3
+          "projPoints": 6.2
         },
         {
           "name": "Deebo Samuel Sr.",
