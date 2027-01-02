@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-02T01:29:31.280Z",
+  "updated": "2027-01-02T01:55:11.998Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -29,7 +29,7 @@ const NBA_INJURIES = {
     "Darryn Peterson": ["UTAH","Out","OUT","2027-01-04","Groin",0,"2026-12-26"],
     "De'Aaron Fox": ["SA","Out","OUT","2027-01-06","Hamstring",0,"2026-12-14"],
     "De'Andre Hunter": ["SAC","Day-To-Day","GTD","2027-01-02","Hip",0,"2027-01-02"],
-    "De'Anthony Melton": ["GS","Out","OUT","2027-01-06","Knee",0,"2026-12-30"],
+    "De'Anthony Melton": ["GS","Out","OUT","2027-01-06","Knee",0,"2027-01-02"],
     "Dereck Lively II": ["DAL","Out","OUT","2027-01-04","Foot",0,"2026-12-31"],
     "Derrick Jones Jr.": ["DEN","Out","OUT","2027-01-03","Groin",0,"2027-01-01"],
     "Devin Carter": ["BOS","Out","OUT","2027-01-02","Wrist",0,"2027-01-01"],
@@ -41,11 +41,12 @@ const NBA_INJURIES = {
     "Gary Payton II": ["GS","Out","OUT","2027-01-06","Knee",0,"2027-01-02"],
     "GG Jackson": ["MEM","Out","OUT","2027-01-18","Foot",0,"2026-11-17"],
     "Goga Bitadze": ["ORL","Out","OFS","2027-10-01","Pectoral",1,"2026-12-20"],
-    "Grant Williams": ["CHA","Day-To-Day","GTD","2027-01-02","Personal",0,"2026-12-31"],
+    "Grant Williams": ["CHA","Day-To-Day","","","",0,"2026-12-31"],
     "Harrison Ingram": ["UTAH","Day-To-Day","GTD","2027-01-02","Undisclosed",0,"2026-12-31"],
     "Henri Veesaar": ["ATL","Out","OFS","2027-07-01","Knee",0,"2026-09-21"],
     "Herbert Jones": ["NO","Day-To-Day","GTD","2027-01-02","Ankle",0,"2027-01-01"],
     "Izaiyah Nelson": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-11"],
+    "Ja Morant": ["POR","Day-To-Day","GTD","2027-01-02","Illness",0,"2027-01-02"],
     "Jaime Jaquez Jr.": ["MIL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
     "Jakob Poeltl": ["TOR","Out","OUT","2027-01-03","Ribs",0,"2027-01-01"],
     "Jalen Johnson": ["ATL","Out","OUT","2027-01-07","Ankle",0,"2026-12-28"],
@@ -113,7 +114,7 @@ const NBA_INJURIES = {
     "Scottie Barnes": ["TOR","Out","OUT","2027-01-05","Knee",0,"2026-12-28"],
     "Shaedon Sharpe": ["POR","Out","OUT","2027-03-02","Knee",0,"2026-08-24"],
     "Spencer Jones": ["DEN","Out","OUT","2027-01-05","Thumb",0,"2026-12-28"],
-    "Stephen Curry": ["GS","Day-To-Day","GTD","2027-01-02","Knee",0,"2026-12-31"],
+    "Stephen Curry": ["GS","Day-To-Day","GTD","2027-01-02","Knee",0,"2027-01-02"],
     "Stephon Castle": ["SA","Out","OUT","2027-01-03","Rest",0,"2027-01-01"],
     "Taurean Prince": ["DET","Out","OUT","2027-01-05","Knee",0,"2026-12-27"],
     "Terrence Shannon Jr.": ["MIN","Out","GTD","2027-01-02","Wrist",0,"2027-01-01"],
