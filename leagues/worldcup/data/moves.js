@@ -161,5 +161,8 @@ const WC_MOVES = [
 ["2026-12-31T14:03:31.009Z",10,["Christian Anderson"],["Jamal Shead"]],
 ["2027-01-01T14:02:49.528Z",10,["JaKobe Walter"],["Oso Ighodaro"]],
 ["2027-01-01T14:02:49.528Z",11,["Tyrese Haliburton"],["Jaxson Hayes"]],
-["2027-01-01T22:02:44.927Z",1,[],["Jordan Goodwin"]]
+["2027-01-01T22:02:44.927Z",1,[],["Jordan Goodwin"]],
+["2027-01-02T14:02:49.323Z",4,["Luguentz Dort","Baylor Scheierman"],["Tristan da Silva","Julian Champagnie"]],
+["2027-01-02T14:02:49.323Z",9,["Kevin Porter"],["Dennis Schroder"]],
+["2027-01-02T14:02:49.323Z",12,["Sam Merrill"],["Rui Hachimura"]]
 ];
