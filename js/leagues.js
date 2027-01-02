@@ -464,6 +464,17 @@ const HUB_TOOLS = [
     accent2: '#13294b',
   },
   {
+    // Je NFL-Team: Aussagen vor der Saison, nachgerechnet, und was daraus folgt (seit 02.01.2027), Ordner teamakten/, Inhalte in teamakten/data.js
+    key: 'teamakten',
+    name: 'Teamakten',
+    short: 'Was über NFL-Teams wirklich stimmt',
+    emoji: '🗂️',
+    href: 'teamakten/',
+    chips: ['Bears', 'Lions', 'Aussagen im Check'],
+    accent: '#0e9488',
+    accent2: '#13294b',
+  },
+  {
     // Kinder-Version von First Down (8–12 J.) mit Maskottchen Bruno (seit 26.11.2026)
     key: 'first-down-kids',
     name: 'First Down Kids',
