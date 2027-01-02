@@ -1,7 +1,7 @@
 // AUTO-GENERIERT von scripts/sync-injuries.js (ESPN-Verletzungsliste). Nicht von Hand editieren.
 // [Team, Status, Fantasy, Rückkehr, Art, saisonAus, Meldung]
 const NBA_INJURIES = {
-  "updated": "2027-01-02T04:01:03.297Z",
+  "updated": "2027-01-02T05:01:00.508Z",
   "players": {
     "Aaron Wiggins": ["ATL","Out","OUT","2027-01-07","Achilles",0,"2026-12-28"],
     "Ace Bailey": ["UTAH","Out","OUT","2027-01-02","Hip",0,"2027-01-01"],
@@ -105,6 +105,7 @@ const NBA_INJURIES = {
     "OG Anunoby": ["NY","Day-To-Day","GTD","2027-01-02","Toe",0,"2027-01-01"],
     "P.J. Washington": ["DAL","Out","OUT","2027-01-04","Finger",0,"2026-12-28"],
     "Paolo Banchero": ["ORL","Out","OUT","2027-01-05","Ankle",0,"2026-12-28"],
+    "Paul George": ["BOS","Day-To-Day","GTD","2027-01-01","Arm",0,"2027-01-02"],
     "Paul Reed": ["DET","Day-To-Day","GTD","2027-01-03","Head",0,"2027-01-02"],
     "Pelle Larsson": ["MIA","Day-To-Day","GTD","2027-01-02","Ankle",0,"2027-01-01"],
     "Quenton Jackson": ["IND","Out","OUT","2027-03-22","Foot",0,"2026-12-31"],

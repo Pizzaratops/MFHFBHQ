@@ -1,0 +1,186 @@
+{
+  "league": "nba",
+  "date": "2027-01-02",
+  "games": [
+    {
+      "id": "401910241",
+      "line": "Cleveland Cavaliers @ Charlotte Hornets (1/2 - 1:00 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 1:00 PM EST",
+      "away": {
+        "abbr": "CLE",
+        "name": "Cleveland Cavaliers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CHA",
+        "name": "Charlotte Hornets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910242",
+      "line": "New York Knicks @ Denver Nuggets (1/2 - 5:00 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 5:00 PM EST",
+      "away": {
+        "abbr": "NY",
+        "name": "New York Knicks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910243",
+      "line": "Minnesota Timberwolves @ Indiana Pacers (1/2 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 7:00 PM EST",
+      "away": {
+        "abbr": "MIN",
+        "name": "Minnesota Timberwolves",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910244",
+      "line": "Miami Heat @ New Orleans Pelicans (1/2 - 7:00 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 7:00 PM EST",
+      "away": {
+        "abbr": "MIA",
+        "name": "Miami Heat",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "NO",
+        "name": "New Orleans Pelicans",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910245",
+      "line": "Dallas Mavericks @ Atlanta Hawks (1/2 - 7:30 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 7:30 PM EST",
+      "away": {
+        "abbr": "DAL",
+        "name": "Dallas Mavericks",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "ATL",
+        "name": "Atlanta Hawks",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910246",
+      "line": "Los Angeles Lakers @ Chicago Bulls (1/2 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 8:00 PM EST",
+      "away": {
+        "abbr": "LAL",
+        "name": "Los Angeles Lakers",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "CHI",
+        "name": "Chicago Bulls",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910247",
+      "line": "Utah Jazz @ Oklahoma City Thunder (1/2 - 8:00 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 8:00 PM EST",
+      "away": {
+        "abbr": "UTAH",
+        "name": "Utah Jazz",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "OKC",
+        "name": "Oklahoma City Thunder",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910248",
+      "line": "Brooklyn Nets @ Golden State Warriors (1/2 - 8:30 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 8:30 PM EST",
+      "away": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "GS",
+        "name": "Golden State Warriors",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910249",
+      "line": "Sacramento Kings @ Phoenix Suns (1/2 - 9:00 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 9:00 PM EST",
+      "away": {
+        "abbr": "SAC",
+        "name": "Sacramento Kings",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "score": null,
+        "players": []
+      }
+    },
+    {
+      "id": "401910250",
+      "line": "Boston Celtics @ Portland Trail Blazers (1/2 - 10:00 PM EST)",
+      "completed": false,
+      "statusText": "1/2 - 10:00 PM EST",
+      "away": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "score": null,
+        "players": []
+      },
+      "home": {
+        "abbr": "POR",
+        "name": "Portland Trail Blazers",
+        "score": null,
+        "players": []
+      }
+    }
+  ]
+}
