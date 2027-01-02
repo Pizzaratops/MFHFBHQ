@@ -4167,9 +4167,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910236",
-      line: "Orlando Magic @ Detroit Pistons (4:38 - 2nd)",
+      line: "Orlando Magic @ Detroit Pistons (10:31 - 3rd)",
       completed: false,
-      statusText: "4:38 - 2nd",
+      statusText: "10:31 - 3rd",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -4185,9 +4185,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910237",
-      line: "LA Clippers @ Toronto Raptors (4:03 - 2nd)",
+      line: "LA Clippers @ Toronto Raptors (8:44 - 3rd)",
       completed: false,
-      statusText: "4:03 - 2nd",
+      statusText: "8:44 - 3rd",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
@@ -4203,9 +4203,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910238",
-      line: "Philadelphia 76ers @ Milwaukee Bucks (3:51 - 1st)",
+      line: "Philadelphia 76ers @ Milwaukee Bucks (3:20 - 2nd)",
       completed: false,
-      statusText: "3:51 - 1st",
+      statusText: "3:20 - 2nd",
       away: {
         abbr: "PHI", name: "Philadelphia 76ers", score: null,
         players: [
@@ -4221,9 +4221,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910239",
-      line: "Dallas Mavericks @ Houston Rockets (1/1 - 8:30 PM EST)",
+      line: "Dallas Mavericks @ Houston Rockets (2:31 - 1st)",
       completed: false,
-      statusText: "1/1 - 8:30 PM EST",
+      statusText: "2:31 - 1st",
       away: {
         abbr: "DAL", name: "Dallas Mavericks", score: null,
         players: [
