@@ -19,6 +19,7 @@ for (const t of D.teams) {
   if (t.ranks.length !== D.metrics.length) bad(`${t.key}: ${t.ranks.length} Plätze für ${D.metrics.length} Bereiche`);
   t.ranks.forEach((r, i) => { if (r.length !== 4 || ![r[0], r[2]].every(x => Number.isInteger(x) && x >= 1 && x <= 32)) bad(`${t.key}: Platz ${D.metrics[i]} ungültig`); });
 }
+for (const g of D.games) for (const k of g.teams) if (!D.teams.some(t => t.key === k)) bad(`Spiel „${g.title}“: Team ${k} gibt es nicht`);
 const file = path.join(dir, 'index.html');
 let html = fs.readFileSync(file, 'utf8');
 for (const f of ['style.css', 'data.js', 'app.js']) {

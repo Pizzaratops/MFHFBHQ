@@ -53,7 +53,7 @@ meine-teams/          Meine Teams – eigene Teams aller Ligen auf einen Blick, 
                       (nach jeder Änderung laufen lassen, es nennt auch die neuen ?v=-Nummern für index.html)
                       Runde und Gegner je NFL-Liga: Feld `po` in leagues/bwp/data/status-report.js (leagues/bwp/scripts/lib/playoff-stand.js)
 teamakten/            Teamakten – je NFL-Team: Aussagen vor der Saison, was davon gilt, was daraus folgt (eigene Seite, Kachel über HUB_TOOLS)
-                      data.js (alle Inhalte, neues Team = ein Block in `teams`), app.js (Oberfläche), Adresse #/bears, #/lions …
+                      data.js (alle Inhalte, neues Team = ein Block in `teams`, nächstes Spiel in `games`), app.js (Oberfläche), Adresse #/bears, #/lions, #/giants …
                       Prüfscript: node teamakten/check.js --fix (nach jeder Änderung, trägt auch die ?v=-Nummern in index.html ein)
 ballmon/              Ball-Mon – Monster-RPG im GBA-Stil mit Football-Kämpfen (eigene Seite, Kachel über HUB_TOOLS)
                       index.html (Spiel), soundtrack.html (Jukebox), sprites.html (Sprite-Vergleich), README dort
