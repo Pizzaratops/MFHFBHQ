@@ -6,7 +6,7 @@
 // ============================================================
 
 const STATUS_REPORT_DATA = {
-  "generatedAt": "2027-01-02T16:03:20.031Z",
+  "generatedAt": "2027-01-02T17:03:29.396Z",
   "leagues": [
     {
       "id": "beyaz-espn-91260355",
@@ -746,7 +746,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.5
+          "projPoints": 17.4
         },
         {
           "name": "Brock Bowers",
@@ -812,7 +812,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.5,
           "last3AvgPoints": 13.1,
-          "projPoints": 12.8
+          "projPoints": 12.7
         },
         {
           "name": "Tory Horton",
@@ -1024,7 +1024,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.5
+          "projPoints": 17.4
         },
         {
           "name": "Bucky Irving",
@@ -1671,7 +1671,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 11.5,
           "last3AvgPoints": 12.9,
-          "projPoints": 11.7
+          "projPoints": 11.6
         },
         {
           "name": "Quinn Ewers",
@@ -1924,7 +1924,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.9,
           "last3AvgPoints": 3.4,
-          "projPoints": 12.2
+          "projPoints": 12.1
         },
         {
           "name": "Kayshon Boutte",
@@ -2073,7 +2073,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 21.3,
           "last3AvgPoints": 18,
-          "projPoints": 11.3
+          "projPoints": 11.2
         },
         {
           "name": "Ted Hurst III",
@@ -2321,7 +2321,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 0.9,
           "last3AvgPoints": 3.4,
-          "projPoints": 12.2
+          "projPoints": 12.1
         }
       ],
       "flaggedCount": 2,
@@ -4291,7 +4291,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 18,
           "last3AvgPoints": 13,
-          "projPoints": 9.3
+          "projPoints": 9.2
         },
         {
           "name": "Baltimore Ravens",
@@ -4383,7 +4383,7 @@ const STATUS_REPORT_DATA = {
           "flag": false,
           "lastGamePoints": 13.4,
           "last3AvgPoints": 14.6,
-          "projPoints": 17.5
+          "projPoints": 17.4
         },
         {
           "name": "Blake Corum",
