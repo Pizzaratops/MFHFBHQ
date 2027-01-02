@@ -4167,9 +4167,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910236",
-      line: "Orlando Magic @ Detroit Pistons (1/1 - 7:30 PM EST)",
+      line: "Orlando Magic @ Detroit Pistons (5:03 - 1st)",
       completed: false,
-      statusText: "1/1 - 7:30 PM EST",
+      statusText: "5:03 - 1st",
       away: {
         abbr: "ORL", name: "Orlando Magic", score: null,
         players: [
@@ -4185,9 +4185,9 @@ const LIVESCORES_BOXSCORES = {
     },
       {
       id: "401910237",
-      line: "LA Clippers @ Toronto Raptors (1/1 - 7:30 PM EST)",
+      line: "LA Clippers @ Toronto Raptors (6:44 - 1st)",
       completed: false,
-      statusText: "1/1 - 7:30 PM EST",
+      statusText: "6:44 - 1st",
       away: {
         abbr: "LAC", name: "LA Clippers", score: null,
         players: [
