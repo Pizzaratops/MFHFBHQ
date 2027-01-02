@@ -1,6 +1,6 @@
 // ============================================================
 //  BEST_AVAILABLE_BOARD — Dizzle CBB, AUTO-GENERIERT von
-//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2027-01-02T16:21:05.013Z
+//  leagues/cbb/scripts/build-best-available-board.js. Stand: 2027-01-02T17:02:23.831Z
 // ============================================================
 
 const BEST_AVAILABLE_BOARD = [
