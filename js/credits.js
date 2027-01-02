@@ -47,6 +47,10 @@
       `${A('https://collegefootballdata.com', 'CollegeFootballData.com')}: College Scouting, Comps, Draft Range.`,
       '<b>Bootleg Power Score:</b> Idee von Brett Kollmann und EJ Snyder (NFL Bootleg), übernommen und abgeändert (NFL-Teams und Fantasy-Positionen).',
     ]],
+    ['🗂️ Teamakten (NFL-Teams im Check)', [
+      'Geprüfte Aussagen sinngemäß aus den Saisonvorschauen von <b>Bootleg Football</b> (Brett Kollmann und EJ Snyder, Sommer 2026). Ihr Podcast, ihr Projekt.',
+      `Nachgerechnet mit ${A('https://github.com/nflverse', 'nflverse')} (Play-by-Play, Snap Counts) und FTN-Charting (FTN Data via nflverse, CC-BY-SA 4.0). Auswertung und Schlüsse sind unsere.`,
+    ]],
     ['👻 Ghost Screen (Basketball-Taktikboard)', [
       `Idee nach ${A('https://four-verts.com/', 'Four Verts')} (Football-Play-Calling mit Play Builder), übertragen auf Basketball als Lernwerkzeug.`,
       `Aktionen und Begriffe u. a. nach ${A('https://www.coachesclipboard.net/basketball-ghost-screens.html', 'Coach\'s Clipboard')} (Ghost Screens, Zipper- und Iverson-Cuts) und der ${A('https://basketball-bund.de/wp-content/uploads/sites/2/2022/12/SPIELKONZEPTION-ZUR-ENTWICKLUNG-VON-NATIONALSPIELERN-NATIONALSPIELERIN....pdf', 'DBB-Spielkonzeption')}. Laufwege, Erklärungen und Varianten sind eigene Darstellungen; Feldmaße nach FIBA.`,
